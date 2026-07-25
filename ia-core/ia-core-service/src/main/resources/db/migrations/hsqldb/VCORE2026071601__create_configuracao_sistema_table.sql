@@ -2,7 +2,7 @@
 CREATE SCHEMA IF NOT EXISTS core;
 
 -- Create configuracao_sistema table
-CREATE TABLE core.configuracao_sistema (
+CREATE TABLE BIBLIA.BBL_CONFIGURACAO (
     id BIGINT NOT NULL,
     version BIGINT NOT NULL DEFAULT 1,
     chave VARCHAR(255) NOT NULL UNIQUE,
@@ -15,6 +15,6 @@ CREATE TABLE core.configuracao_sistema (
 );
 
 -- Create indexes for performance
-CREATE INDEX idx_configuracao_sistema_modulo ON core.configuracao_sistema (modulo);
-CREATE INDEX idx_configuracao_sistema_categoria ON core.configuracao_sistema (categoria);
-CREATE INDEX idx_configuracao_sistema_tipo ON core.configuracao_sistema (tipo);
+CREATE INDEX idx_configuracao_sistema_modulo ON BIBLIA.BBL_CONFIGURACAO (modulo);
+CREATE INDEX idx_configuracao_sistema_categoria ON BIBLIA.BBL_CONFIGURACAO (categoria);
+CREATE INDEX idx_configuracao_sistema_tipo ON BIBLIA.BBL_CONFIGURACAO (tipo);

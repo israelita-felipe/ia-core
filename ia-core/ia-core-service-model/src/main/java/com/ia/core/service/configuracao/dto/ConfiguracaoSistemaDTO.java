@@ -56,7 +56,7 @@ public class ConfiguracaoSistemaDTO<T extends ConfiguracaoSistema> extends Abstr
     @NotBlank(message = ConfiguracaoSistemaTranslator.VALIDATION.MODULO_NOT_NULL)
     private String modulo;
 
-    /**
+/**
      * Categoria para agrupamento na UI (ex: "Geral", "Segurança", "Notificações").
      */
     @NotBlank(message = ConfiguracaoSistemaTranslator.VALIDATION.CATEGORIA_NOT_NULL)
@@ -69,9 +69,19 @@ public class ConfiguracaoSistemaDTO<T extends ConfiguracaoSistema> extends Abstr
 
     /**
      * Tipo de dado da configuração.
+     * <p>
+     * Define como o valor deve ser interpretado e validado.
      */
     @NotNull(message = ConfiguracaoSistemaTranslator.VALIDATION.TIPO_NOT_NULL)
     private TipoConfiguracao tipo;
+
+    /**
+     * Indicativo de que a configuração é somente leitura.
+     * <p>
+     * Configurações somente leitura não podem ser modificadas pelo usuário,
+     * mas são exibidas para visualização. Por padrão é true.
+     */
+    private boolean somenteLeitura = true;
 
     /**
      * Retorna o request de pesquisa para este DTO.
@@ -142,13 +152,18 @@ public class ConfiguracaoSistemaDTO<T extends ConfiguracaoSistema> extends Abstr
         public static final String TIPO = "tipo";
 
         /**
+         * Somente leitura
+         */
+        public static final String SOMENTE_LEITURA = "somenteLeitura";
+
+        /**
          * Retorna todos os nomes de campos deste DTO incluindo os da superclasse.
          *
          * @return conjunto de strings com os nomes dos campos
          */
         public static Set<String> values() {
             var baseValues = AbstractBaseEntityDTO.CAMPOS.values();
-            var currentValues = Set.of(CHAVE, VALOR, MODULO, CATEGORIA, DESCRICAO, TIPO);
+            var currentValues = Set.of(CHAVE, VALOR, MODULO, CATEGORIA, DESCRICAO, TIPO, SOMENTE_LEITURA);
             var allValues = new java.util.HashSet<String>();
             allValues.addAll(baseValues);
             allValues.addAll(currentValues);

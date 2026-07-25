@@ -75,7 +75,6 @@ public class FlywayExecutionPageView<T extends FlywayExecutionDTO<?>>
         return PageAction.<T>builder().icon(VaadinIcon.PLAY)
             .enableFunction(object -> true)
             .action(this::migrate)
-            .label($(FlywayExecutionTranslator.ACTION.MIGRATE))
             .helpDescription($(FlywayExecutionTranslator.HELP_ACTION.MIGRATE))
             .build();
     }
@@ -107,7 +106,6 @@ public class FlywayExecutionPageView<T extends FlywayExecutionDTO<?>>
         return PageAction.<T>builder().icon(VaadinIcon.WRENCH)
             .enableFunction(object -> true)
             .action(this::repair)
-            .label($(FlywayExecutionTranslator.ACTION.REPAIR))
             .helpDescription($(FlywayExecutionTranslator.HELP_ACTION.REPAIR))
             .build();
     }
@@ -139,7 +137,6 @@ public class FlywayExecutionPageView<T extends FlywayExecutionDTO<?>>
         return PageAction.<T>builder().icon(VaadinIcon.STAR)
             .enableFunction(object -> true)
             .action(this::baseline)
-            .label($(FlywayExecutionTranslator.ACTION.BASELINE))
             .helpDescription($(FlywayExecutionTranslator.HELP_ACTION.BASELINE))
             .build();
     }
@@ -172,7 +169,6 @@ public class FlywayExecutionPageView<T extends FlywayExecutionDTO<?>>
         return PageAction.<T>builder().icon(VaadinIcon.CHECK)
             .enableFunction(object -> true)
             .action(this::validate)
-            .label($(FlywayExecutionTranslator.ACTION.VALIDATE))
             .helpDescription($(FlywayExecutionTranslator.HELP_ACTION.VALIDATE))
             .build();
     }
@@ -204,7 +200,6 @@ public class FlywayExecutionPageView<T extends FlywayExecutionDTO<?>>
         return PageAction.<T>builder().icon(VaadinIcon.ARROW_FORWARD)
             .enableFunction(this::canMigrateToVersion)
             .action(this::migrateToVersion)
-            .label($(FlywayExecutionTranslator.ACTION.MIGRATE_TO_VERSION))
             .helpDescription($(FlywayExecutionTranslator.HELP_ACTION.MIGRATE_TO_VERSION))
             .build();
     }
@@ -245,7 +240,6 @@ public class FlywayExecutionPageView<T extends FlywayExecutionDTO<?>>
         return PageAction.<T>builder().icon(VaadinIcon.TRASH)
             .enableFunction(object -> true)
             .action(this::clean)
-            .label($(FlywayExecutionTranslator.ACTION.CLEAN))
             .helpDescription($(FlywayExecutionTranslator.HELP_ACTION.CLEAN))
             .build();
     }

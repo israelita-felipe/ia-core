@@ -258,89 +258,89 @@ public class FlywayConfigurationProvider implements ConfigurationProvider {
         List<ConfiguracaoSistemaDTO<?>> configs = new ArrayList<>();
 
         // Connection
-        add(configs, FlywayPropertiesConstants.URL, flywayProperties.getUrl(), TipoConfiguracao.STRING, "Connection", "URL de conexão");
-        add(configs, FlywayPropertiesConstants.USER, flywayProperties.getUser(), TipoConfiguracao.STRING, "Connection", "Usuário");
-        add(configs, FlywayPropertiesConstants.PASSWORD, flywayProperties.getPassword(), TipoConfiguracao.ENCRYPTED_STRING, "Connection", "Senha");
-        add(configs, FlywayPropertiesConstants.DRIVER, flywayProperties.getDriver(), TipoConfiguracao.STRING, "Connection", "Driver JDBC");
+        add(configs, FlywayPropertiesConstants.URL, flywayProperties.getUrl(), TipoConfiguracao.STRING, "Connection", "URL de conexão", true);
+        add(configs, FlywayPropertiesConstants.USER, flywayProperties.getUser(), TipoConfiguracao.STRING, "Connection", "Usuário", true);
+        add(configs, FlywayPropertiesConstants.PASSWORD, flywayProperties.getPassword(), TipoConfiguracao.ENCRYPTED_STRING, "Connection", "Senha", false);
+        add(configs, FlywayPropertiesConstants.DRIVER, flywayProperties.getDriver(), TipoConfiguracao.STRING, "Connection", "Driver JDBC", true);
 
         // Core
-        add(configs, FlywayPropertiesConstants.ENABLED, flywayProperties.isEnabled(), TipoConfiguracao.BOOLEAN, "Flyway", "Habilitar Flyway");
-        add(configs, FlywayPropertiesConstants.VALIDATE_ON_MIGRATE, flywayProperties.isValidateOnMigrate(), TipoConfiguracao.BOOLEAN, "Validation", "Validar em migração");
-        add(configs, FlywayPropertiesConstants.REPAIR_ON_FAILURE, flywayProperties.isRepairOnFailure(), TipoConfiguracao.BOOLEAN, "Flyway", "Reparar em falha");
-        add(configs, FlywayPropertiesConstants.BASELINE_ON_MIGRATE, flywayProperties.isBaselineOnMigrate(), TipoConfiguracao.BOOLEAN, "Baseline", "Baseline ao executar migrações");
-        add(configs, FlywayPropertiesConstants.BASELINE_ON_EMPTY, flywayProperties.isBaselineOnEmpty(), TipoConfiguracao.BOOLEAN, "Baseline", "Baseline se vazio");
-        add(configs, FlywayPropertiesConstants.QUOTE_IDENTIFIERS, flywayProperties.isQuoteIdentifiers(), TipoConfiguracao.BOOLEAN, "Flyway", "Quote identifiers");
+        add(configs, FlywayPropertiesConstants.ENABLED, flywayProperties.isEnabled(), TipoConfiguracao.BOOLEAN, "Flyway", "Habilitar Flyway", false);
+        add(configs, FlywayPropertiesConstants.VALIDATE_ON_MIGRATE, flywayProperties.isValidateOnMigrate(), TipoConfiguracao.BOOLEAN, "Validation", "Validar em migração", false);
+        add(configs, FlywayPropertiesConstants.REPAIR_ON_FAILURE, flywayProperties.isRepairOnFailure(), TipoConfiguracao.BOOLEAN, "Flyway", "Reparar em falha", false);
+        add(configs, FlywayPropertiesConstants.BASELINE_ON_MIGRATE, flywayProperties.isBaselineOnMigrate(), TipoConfiguracao.BOOLEAN, "Baseline", "Baseline ao executar migrações", false);
+        add(configs, FlywayPropertiesConstants.BASELINE_ON_EMPTY, flywayProperties.isBaselineOnEmpty(), TipoConfiguracao.BOOLEAN, "Baseline", "Baseline se vazio", false);
+        add(configs, FlywayPropertiesConstants.QUOTE_IDENTIFIERS, flywayProperties.isQuoteIdentifiers(), TipoConfiguracao.BOOLEAN, "Flyway", "Quote identifiers", false);
 
         // Schema
-        add(configs, FlywayPropertiesConstants.SCHEMAS, String.join(",", flywayProperties.getSchemas()), TipoConfiguracao.STRING, "Schema", "Schemas gerenciados");
-        add(configs, FlywayPropertiesConstants.DEFAULT_SCHEMA, flywayProperties.getDefaultSchema(), TipoConfiguracao.STRING, "Schema", "Schema padrão");
-        add(configs, FlywayPropertiesConstants.TABLE, flywayProperties.getTable(), TipoConfiguracao.STRING, "Schema", "Tabela de histórico");
-        add(configs, FlywayPropertiesConstants.CREATE_SCHEMAS, flywayProperties.isCreateSchemas(), TipoConfiguracao.BOOLEAN, "Schema", "Criar schemas");
-        add(configs, FlywayPropertiesConstants.TABLESPACE, flywayProperties.getTablespace(), TipoConfiguracao.STRING, "Schema", "Tablespace");
+        add(configs, FlywayPropertiesConstants.SCHEMAS, String.join(",", flywayProperties.getSchemas()), TipoConfiguracao.STRING, "Schema", "Schemas gerenciados", true);
+        add(configs, FlywayPropertiesConstants.DEFAULT_SCHEMA, flywayProperties.getDefaultSchema(), TipoConfiguracao.STRING, "Schema", "Schema padrão", true);
+        add(configs, FlywayPropertiesConstants.TABLE, flywayProperties.getTable(), TipoConfiguracao.STRING, "Schema", "Tabela de histórico", true);
+        add(configs, FlywayPropertiesConstants.CREATE_SCHEMAS, flywayProperties.isCreateSchemas(), TipoConfiguracao.BOOLEAN, "Schema", "Criar schemas", false);
+        add(configs, FlywayPropertiesConstants.TABLESPACE, flywayProperties.getTablespace(), TipoConfiguracao.STRING, "Schema", "Tablespace", true);
 
         // Migration
-        add(configs, FlywayPropertiesConstants.LOCATIONS, flywayProperties.getLocations(), TipoConfiguracao.STRING, "Migration", "Locais de scripts de migração");
-        add(configs, FlywayPropertiesConstants.FAIL_ON_MISSING_LOCATIONS, flywayProperties.isFailOnMissingLocations(), TipoConfiguracao.BOOLEAN, "Migration", "Falhar se locais não encontrados");
-        add(configs, FlywayPropertiesConstants.JAR_DIRS, String.join(",", flywayProperties.getJarDirs()), TipoConfiguracao.STRING, "Migration", "Diretórios de JARs");
-        add(configs, FlywayPropertiesConstants.CONFIG_FILE_ENCODING, flywayProperties.getConfigFileEncoding(), TipoConfiguracao.STRING, "Migration", "Codificação dos arquivos");
-        add(configs, FlywayPropertiesConstants.SQL_MIGRATION_PREFIX, flywayProperties.getSqlMigrationPrefix(), TipoConfiguracao.STRING, "Migration", "Prefixo de migrações");
-        add(configs, FlywayPropertiesConstants.REPEATABLE_SQL_MIGRATION_PREFIX, flywayProperties.getRepeatableSqlMigrationPrefix(), TipoConfiguracao.STRING, "Migration", "Prefixo de migrações repetíveis");
-        add(configs, FlywayPropertiesConstants.SQL_MIGRATION_SEPARATOR, flywayProperties.getSqlMigrationSeparator(), TipoConfiguracao.STRING, "Migration", "Separador de migrações");
-        add(configs, FlywayPropertiesConstants.SQL_MIGRATION_SUFFIX, flywayProperties.getSqlMigrationSuffix(), TipoConfiguracao.STRING, "Migration", "Sufixo de migrações");
-        add(configs, FlywayPropertiesConstants.ENCODING, flywayProperties.getEncoding(), TipoConfiguracao.STRING, "Migration", "Codificação SQL");
+        add(configs, FlywayPropertiesConstants.LOCATIONS, flywayProperties.getLocations(), TipoConfiguracao.STRING, "Migration", "Locais de scripts de migração", true);
+        add(configs, FlywayPropertiesConstants.FAIL_ON_MISSING_LOCATIONS, flywayProperties.isFailOnMissingLocations(), TipoConfiguracao.BOOLEAN, "Migration", "Falhar se locais não encontrados", false);
+        add(configs, FlywayPropertiesConstants.JAR_DIRS, String.join(",", flywayProperties.getJarDirs()), TipoConfiguracao.STRING, "Migration", "Diretórios de JARs", true);
+        add(configs, FlywayPropertiesConstants.CONFIG_FILE_ENCODING, flywayProperties.getConfigFileEncoding(), TipoConfiguracao.STRING, "Migration", "Codificação dos arquivos", true);
+        add(configs, FlywayPropertiesConstants.SQL_MIGRATION_PREFIX, flywayProperties.getSqlMigrationPrefix(), TipoConfiguracao.STRING, "Migration", "Prefixo de migrações", true);
+        add(configs, FlywayPropertiesConstants.REPEATABLE_SQL_MIGRATION_PREFIX, flywayProperties.getRepeatableSqlMigrationPrefix(), TipoConfiguracao.STRING, "Migration", "Prefixo de migrações repetíveis", true);
+        add(configs, FlywayPropertiesConstants.SQL_MIGRATION_SEPARATOR, flywayProperties.getSqlMigrationSeparator(), TipoConfiguracao.STRING, "Migration", "Separador de migrações", true);
+        add(configs, FlywayPropertiesConstants.SQL_MIGRATION_SUFFIX, flywayProperties.getSqlMigrationSuffix(), TipoConfiguracao.STRING, "Migration", "Sufixo de migrações", true);
+        add(configs, FlywayPropertiesConstants.ENCODING, flywayProperties.getEncoding(), TipoConfiguracao.STRING, "Migration", "Codificação SQL", true);
 
         // Baseline
-        add(configs, FlywayPropertiesConstants.BASELINE_VERSION, flywayProperties.getBaselineVersion(), TipoConfiguracao.STRING, "Baseline", "Versão do baseline");
-        add(configs, FlywayPropertiesConstants.BASELINE_DESCRIPTION, flywayProperties.getBaselineDescription(), TipoConfiguracao.STRING, "Baseline", "Descrição do baseline");
+        add(configs, FlywayPropertiesConstants.BASELINE_VERSION, flywayProperties.getBaselineVersion(), TipoConfiguracao.STRING, "Baseline", "Versão do baseline", true);
+        add(configs, FlywayPropertiesConstants.BASELINE_DESCRIPTION, flywayProperties.getBaselineDescription(), TipoConfiguracao.STRING, "Baseline", "Descrição do baseline", true);
 
         // Cleanup
-        add(configs, FlywayPropertiesConstants.CLEAN_DISABLED, flywayProperties.isCleanDisabled(), TipoConfiguracao.BOOLEAN, "Cleanup", "Desabilitar comando clean");
-        add(configs, FlywayPropertiesConstants.CLEAN_ON_VALIDATION_ERROR, flywayProperties.isCleanOnValidationError(), TipoConfiguracao.BOOLEAN, "Cleanup", "Limpar em erro de validação");
-        add(configs, FlywayPropertiesConstants.OUT_OF_ORDER, flywayProperties.isOutOfOrder(), TipoConfiguracao.BOOLEAN, "Migration", "Permitir migrações out-of-order");
-        add(configs, FlywayPropertiesConstants.VALIDATE_MIGRATION_NAMING, flywayProperties.isValidateMigrationNaming(), TipoConfiguracao.BOOLEAN, "Validation", "Validar nomenclatura");
+        add(configs, FlywayPropertiesConstants.CLEAN_DISABLED, flywayProperties.isCleanDisabled(), TipoConfiguracao.BOOLEAN, "Cleanup", "Desabilitar comando clean", false);
+        add(configs, FlywayPropertiesConstants.CLEAN_ON_VALIDATION_ERROR, flywayProperties.isCleanOnValidationError(), TipoConfiguracao.BOOLEAN, "Cleanup", "Limpar em erro de validação", false);
+        add(configs, FlywayPropertiesConstants.OUT_OF_ORDER, flywayProperties.isOutOfOrder(), TipoConfiguracao.BOOLEAN, "Migration", "Permitir migrações out-of-order", false);
+        add(configs, FlywayPropertiesConstants.VALIDATE_MIGRATION_NAMING, flywayProperties.isValidateMigrationNaming(), TipoConfiguracao.BOOLEAN, "Validation", "Validar nomenclatura", false);
 
         // Placeholder
-        add(configs, FlywayPropertiesConstants.PLACEHOLDER_REPLACEMENT, flywayProperties.isPlaceholderReplacement(), TipoConfiguracao.BOOLEAN, "Placeholder", "Habilitar substituição");
-        add(configs, FlywayPropertiesConstants.PLACEHOLDER_PREFIX, flywayProperties.getPlaceholderPrefix(), TipoConfiguracao.STRING, "Placeholder", "Prefixo");
-        add(configs, FlywayPropertiesConstants.PLACEHOLDER_SUFFIX, flywayProperties.getPlaceholderSuffix(), TipoConfiguracao.STRING, "Placeholder", "Sufixo");
-        add(configs, FlywayPropertiesConstants.PLACEHOLDER_SEPARATOR, flywayProperties.getPlaceholderSeparator(), TipoConfiguracao.STRING, "Placeholder", "Separador");
+        add(configs, FlywayPropertiesConstants.PLACEHOLDER_REPLACEMENT, flywayProperties.isPlaceholderReplacement(), TipoConfiguracao.BOOLEAN, "Placeholder", "Habilitar substituição", false);
+        add(configs, FlywayPropertiesConstants.PLACEHOLDER_PREFIX, flywayProperties.getPlaceholderPrefix(), TipoConfiguracao.STRING, "Placeholder", "Prefixo", true);
+        add(configs, FlywayPropertiesConstants.PLACEHOLDER_SUFFIX, flywayProperties.getPlaceholderSuffix(), TipoConfiguracao.STRING, "Placeholder", "Sufixo", true);
+        add(configs, FlywayPropertiesConstants.PLACEHOLDER_SEPARATOR, flywayProperties.getPlaceholderSeparator(), TipoConfiguracao.STRING, "Placeholder", "Separador", true);
 
         // Execution
-        add(configs, FlywayPropertiesConstants.BATCH, flywayProperties.isBatch(), TipoConfiguracao.BOOLEAN, "Execution", "Execução em lote");
-        add(configs, FlywayPropertiesConstants.GROUP, flywayProperties.isGroup(), TipoConfiguracao.BOOLEAN, "Execution", "Agrupar em transação");
-        add(configs, FlywayPropertiesConstants.MIXED, flywayProperties.isMixed(), TipoConfiguracao.BOOLEAN, "Execution", "Misturar migrações");
-        add(configs, FlywayPropertiesConstants.EXECUTE_IN_TRANSACTION, flywayProperties.isExecuteInTransaction(), TipoConfiguracao.BOOLEAN, "Execution", "Executar em transação");
+        add(configs, FlywayPropertiesConstants.BATCH, flywayProperties.isBatch(), TipoConfiguracao.BOOLEAN, "Execution", "Execução em lote", false);
+        add(configs, FlywayPropertiesConstants.GROUP, flywayProperties.isGroup(), TipoConfiguracao.BOOLEAN, "Execution", "Agrupar em transação", false);
+        add(configs, FlywayPropertiesConstants.MIXED, flywayProperties.isMixed(), TipoConfiguracao.BOOLEAN, "Execution", "Misturar migrações", false);
+        add(configs, FlywayPropertiesConstants.EXECUTE_IN_TRANSACTION, flywayProperties.isExecuteInTransaction(), TipoConfiguracao.BOOLEAN, "Execution", "Executar em transação", false);
 
         // Target
-        add(configs, FlywayPropertiesConstants.TARGET, flywayProperties.getTarget(), TipoConfiguracao.STRING, "Target", "Versão alvo");
-        add(configs, FlywayPropertiesConstants.INSTALLED_BY, flywayProperties.getInstalledBy(), TipoConfiguracao.STRING, "Target", "Instalado por");
-        add(configs, FlywayPropertiesConstants.CHERRY_PICK, flywayProperties.getCherryPick(), TipoConfiguracao.STRING, "Target", "Cherry-pick");
+        add(configs, FlywayPropertiesConstants.TARGET, flywayProperties.getTarget(), TipoConfiguracao.STRING, "Target", "Versão alvo", true);
+        add(configs, FlywayPropertiesConstants.INSTALLED_BY, flywayProperties.getInstalledBy(), TipoConfiguracao.STRING, "Target", "Instalado por", true);
+        add(configs, FlywayPropertiesConstants.CHERRY_PICK, flywayProperties.getCherryPick(), TipoConfiguracao.STRING, "Target", "Cherry-pick", true);
 
         // Callbacks
-        add(configs, FlywayPropertiesConstants.CALLBACKS, String.join(",", flywayProperties.getCallbacks()), TipoConfiguracao.STRING, "Callback", "Callbacks personalizadas");
-        add(configs, FlywayPropertiesConstants.SKIP_DEFAULT_CALLBACKS, flywayProperties.isSkipDefaultCallbacks(), TipoConfiguracao.BOOLEAN, "Callback", "Ignorar callbacks padrão");
+        add(configs, FlywayPropertiesConstants.CALLBACKS, String.join(",", flywayProperties.getCallbacks()), TipoConfiguracao.STRING, "Callback", "Callbacks personalizadas", true);
+        add(configs, FlywayPropertiesConstants.SKIP_DEFAULT_CALLBACKS, flywayProperties.isSkipDefaultCallbacks(), TipoConfiguracao.BOOLEAN, "Callback", "Ignorar callbacks padrão", false);
 
         // Resolvers
-        add(configs, FlywayPropertiesConstants.RESOLVERS, String.join(",", flywayProperties.getResolvers()), TipoConfiguracao.STRING, "Resolver", "Resolvers personalizadas");
-        add(configs, FlywayPropertiesConstants.SKIP_DEFAULT_RESOLVERS, flywayProperties.isSkipDefaultResolvers(), TipoConfiguracao.BOOLEAN, "Resolver", "Ignorar resolvers padrão");
+        add(configs, FlywayPropertiesConstants.RESOLVERS, String.join(",", flywayProperties.getResolvers()), TipoConfiguracao.STRING, "Resolver", "Resolvers personalizadas", true);
+        add(configs, FlywayPropertiesConstants.SKIP_DEFAULT_RESOLVERS, flywayProperties.isSkipDefaultResolvers(), TipoConfiguracao.BOOLEAN, "Resolver", "Ignorar resolvers padrão", false);
 
         // Retry
-        add(configs, FlywayPropertiesConstants.LOCK_RETRY_COUNT, String.valueOf(flywayProperties.getLockRetryCount()), TipoConfiguracao.INTEGER, "Retry", "Tentativas de lock");
-        add(configs, FlywayPropertiesConstants.CONNECT_RETRIES, String.valueOf(flywayProperties.getConnectRetries()), TipoConfiguracao.INTEGER, "Retry", "Tentativas de conexão");
+        add(configs, FlywayPropertiesConstants.LOCK_RETRY_COUNT, String.valueOf(flywayProperties.getLockRetryCount()), TipoConfiguracao.INTEGER, "Retry", "Tentativas de lock", false);
+        add(configs, FlywayPropertiesConstants.CONNECT_RETRIES, String.valueOf(flywayProperties.getConnectRetries()), TipoConfiguracao.INTEGER, "Retry", "Tentativas de conexão", false);
 
         // Migration Ignore
-        add(configs, FlywayPropertiesConstants.IGNORE_MISSING_MIGRATIONS, flywayProperties.isIgnoreMissingMigrations(), TipoConfiguracao.BOOLEAN, "Migration", "Ignorar migrações ausentes");
-        add(configs, FlywayPropertiesConstants.IGNORE_FUTURE_MIGRATIONS, flywayProperties.isIgnoreFutureMigrations(), TipoConfiguracao.BOOLEAN, "Migration", "Ignorar migrações futuras");
-        add(configs, FlywayPropertiesConstants.INIT_SQLS, String.join(",", flywayProperties.getInitSqls()), TipoConfiguracao.STRING, "Migration", "SQLs iniciais");
+        add(configs, FlywayPropertiesConstants.IGNORE_MISSING_MIGRATIONS, flywayProperties.isIgnoreMissingMigrations(), TipoConfiguracao.BOOLEAN, "Migration", "Ignorar migrações ausentes", false);
+        add(configs, FlywayPropertiesConstants.IGNORE_FUTURE_MIGRATIONS, flywayProperties.isIgnoreFutureMigrations(), TipoConfiguracao.BOOLEAN, "Migration", "Ignorar migrações futuras", false);
+        add(configs, FlywayPropertiesConstants.INIT_SQLS, String.join(",", flywayProperties.getInitSqls()), TipoConfiguracao.STRING, "Migration", "SQLs iniciais", true);
 
         // Oracle
-        add(configs, FlywayPropertiesConstants.ORACLE_SQLPLUS, flywayProperties.isOracleSqlplus(), TipoConfiguracao.BOOLEAN, "Oracle", "SQL*Plus");
-        add(configs, FlywayPropertiesConstants.ORACLE_SQLPLUS_WARN, flywayProperties.isOracleSqlplusWarn(), TipoConfiguracao.BOOLEAN, "Oracle", "Aviso SQL*Plus");
+        add(configs, FlywayPropertiesConstants.ORACLE_SQLPLUS, flywayProperties.isOracleSqlplus(), TipoConfiguracao.BOOLEAN, "Oracle", "SQL*Plus", false);
+        add(configs, FlywayPropertiesConstants.ORACLE_SQLPLUS_WARN, flywayProperties.isOracleSqlplusWarn(), TipoConfiguracao.BOOLEAN, "Oracle", "Aviso SQL*Plus", false);
 
         return configs;
     }
 
-    private void add(List<ConfiguracaoSistemaDTO<?>> configs, String chave, Object valor, TipoConfiguracao tipo, String categoria, String descricao) {
+    private void add(List<ConfiguracaoSistemaDTO<?>> configs, String chave, Object valor, TipoConfiguracao tipo, String categoria, String descricao, boolean somenteLeitura) {
         configs.add(ConfiguracaoSistemaDTO.builder()
             .modulo(getModulo())
             .chave(chave)
@@ -348,6 +348,7 @@ public class FlywayConfigurationProvider implements ConfigurationProvider {
             .tipo(tipo)
             .categoria(categoria)
             .descricao(descricao)
+            .somenteLeitura(somenteLeitura)
             .build());
     }
 

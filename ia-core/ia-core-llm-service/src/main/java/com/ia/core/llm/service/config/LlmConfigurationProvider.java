@@ -248,66 +248,66 @@ public class LlmConfigurationProvider implements ConfigurationProvider {
         List<ConfiguracaoSistemaDTO<?>> configs = new ArrayList<>();
 
         // Core
-        add(configs, LlmModulePropertiesConstants.ENABLED, llmProperties.isEnabled(), TipoConfiguracao.BOOLEAN, "LLM", "Habilitar LLM");
+        add(configs, LlmModulePropertiesConstants.ENABLED, llmProperties.isEnabled(), TipoConfiguracao.BOOLEAN, "LLM", "Habilitar LLM", false);
 
         // Security
-        add(configs, LlmModulePropertiesConstants.SECURITY_PROTECTED_PATHS, String.join(",", llmProperties.getSecurity().getProtectedPaths()), TipoConfiguracao.STRING, "Security", "Protected paths");
+        add(configs, LlmModulePropertiesConstants.SECURITY_PROTECTED_PATHS, String.join(",", llmProperties.getSecurity().getProtectedPaths()), TipoConfiguracao.STRING, "Security", "Protected paths", true);
 
         // Agent
-        add(configs, LlmModulePropertiesConstants.AGENT_ENABLED, llmProperties.getAgent().isEnabled(), TipoConfiguracao.BOOLEAN, "Agent", "Habilitar agente");
-        add(configs, LlmModulePropertiesConstants.AGENT_ORCHESTRATOR_ID, llmProperties.getAgent().getOrchestratorId(), TipoConfiguracao.STRING, "Agent", "ID do orquestrador");
-        add(configs, LlmModulePropertiesConstants.AGENT_TOOL_SCAN_PACKAGES, String.join(",", llmProperties.getAgent().getToolScanPackages()), TipoConfiguracao.STRING, "Agent", "Pacotes para scan de tools");
-        add(configs, LlmModulePropertiesConstants.AGENT_MAX_SUB_AGENT_TURNS, llmProperties.getAgent().getMaxSubAgentTurns(), TipoConfiguracao.INTEGER, "Agent", "Máximo de sub-agent turns");
-        add(configs, LlmModulePropertiesConstants.AGENT_SUBAGENT_RESOLVER_ENABLED, llmProperties.getAgent().getSubagentResolver().isEnabled(), TipoConfiguracao.BOOLEAN, "Agent", "Habilitar subagent resolver");
-        add(configs, LlmModulePropertiesConstants.AGENT_SUBAGENT_RESOLVER_TYPE, llmProperties.getAgent().getSubagentResolver().getType(), TipoConfiguracao.STRING, "Agent", "Tipo de subagent resolver");
-        add(configs, LlmModulePropertiesConstants.AGENT_BUILT_IN_TOOLS_WEB_SEARCH_ENABLED, llmProperties.getAgent().getBuiltInTools().getWebSearch().isEnabled(), TipoConfiguracao.BOOLEAN, "Agent", "Habilitar web search tool");
-        add(configs, LlmModulePropertiesConstants.AGENT_A2A_ENABLED, llmProperties.getAgent().getA2a().isEnabled(), TipoConfiguracao.BOOLEAN, "Agent", "Habilitar A2A");
-        add(configs, LlmModulePropertiesConstants.AGENT_A2A_SERVER_URL, llmProperties.getAgent().getA2a().getServerUrl(), TipoConfiguracao.STRING, "Agent", "URL do servidor A2A");
-        add(configs, LlmModulePropertiesConstants.AGENT_A2A_AGENT_ID, llmProperties.getAgent().getA2a().getAgentId(), TipoConfiguracao.STRING, "Agent", "ID do agente A2A");
-        add(configs, LlmModulePropertiesConstants.AGENT_MULTI_MODEL_ENABLED, llmProperties.getAgent().getMultiModel().isEnabled(), TipoConfiguracao.BOOLEAN, "Agent", "Habilitar multi-modelo");
-        add(configs, LlmModulePropertiesConstants.AGENT_MULTI_MODEL_DEFAULT_MODEL, llmProperties.getAgent().getMultiModel().getDefaultModel(), TipoConfiguracao.STRING, "Agent", "Modelo padrão multi-modelo");
+        add(configs, LlmModulePropertiesConstants.AGENT_ENABLED, llmProperties.getAgent().isEnabled(), TipoConfiguracao.BOOLEAN, "Agent", "Habilitar agente", false);
+        add(configs, LlmModulePropertiesConstants.AGENT_ORCHESTRATOR_ID, llmProperties.getAgent().getOrchestratorId(), TipoConfiguracao.STRING, "Agent", "ID do orquestrador", true);
+        add(configs, LlmModulePropertiesConstants.AGENT_TOOL_SCAN_PACKAGES, String.join(",", llmProperties.getAgent().getToolScanPackages()), TipoConfiguracao.STRING, "Agent", "Pacotes para scan de tools", true);
+        add(configs, LlmModulePropertiesConstants.AGENT_MAX_SUB_AGENT_TURNS, llmProperties.getAgent().getMaxSubAgentTurns(), TipoConfiguracao.INTEGER, "Agent", "Máximo de sub-agent turns", false);
+        add(configs, LlmModulePropertiesConstants.AGENT_SUBAGENT_RESOLVER_ENABLED, llmProperties.getAgent().getSubagentResolver().isEnabled(), TipoConfiguracao.BOOLEAN, "Agent", "Habilitar subagent resolver", false);
+        add(configs, LlmModulePropertiesConstants.AGENT_SUBAGENT_RESOLVER_TYPE, llmProperties.getAgent().getSubagentResolver().getType(), TipoConfiguracao.STRING, "Agent", "Tipo de subagent resolver", true);
+        add(configs, LlmModulePropertiesConstants.AGENT_BUILT_IN_TOOLS_WEB_SEARCH_ENABLED, llmProperties.getAgent().getBuiltInTools().getWebSearch().isEnabled(), TipoConfiguracao.BOOLEAN, "Agent", "Habilitar web search tool", false);
+        add(configs, LlmModulePropertiesConstants.AGENT_A2A_ENABLED, llmProperties.getAgent().getA2a().isEnabled(), TipoConfiguracao.BOOLEAN, "Agent", "Habilitar A2A", false);
+        add(configs, LlmModulePropertiesConstants.AGENT_A2A_SERVER_URL, llmProperties.getAgent().getA2a().getServerUrl(), TipoConfiguracao.STRING, "Agent", "URL do servidor A2A", true);
+        add(configs, LlmModulePropertiesConstants.AGENT_A2A_AGENT_ID, llmProperties.getAgent().getA2a().getAgentId(), TipoConfiguracao.STRING, "Agent", "ID do agente A2A", true);
+        add(configs, LlmModulePropertiesConstants.AGENT_MULTI_MODEL_ENABLED, llmProperties.getAgent().getMultiModel().isEnabled(), TipoConfiguracao.BOOLEAN, "Agent", "Habilitar multi-modelo", false);
+        add(configs, LlmModulePropertiesConstants.AGENT_MULTI_MODEL_DEFAULT_MODEL, llmProperties.getAgent().getMultiModel().getDefaultModel(), TipoConfiguracao.STRING, "Agent", "Modelo padrão multi-modelo", true);
 
         // Skill
-        add(configs, LlmModulePropertiesConstants.SKILL_PROGRESSIVE_DISCLOSURE, llmProperties.getFerramenta().isProgressiveDisclosure(), TipoConfiguracao.BOOLEAN, "Skill", "Progressive disclosure");
+        add(configs, LlmModulePropertiesConstants.SKILL_PROGRESSIVE_DISCLOSURE, llmProperties.getFerramenta().isProgressiveDisclosure(), TipoConfiguracao.BOOLEAN, "Skill", "Progressive disclosure", false);
 
         // Ferramenta
-        add(configs, LlmModulePropertiesConstants.FERRAMENTA_DISCOVERY_ENABLED, llmProperties.getFerramenta().getDiscovery().isEnabled(), TipoConfiguracao.BOOLEAN, "Ferramenta", "Habilitar descoberta");
-        add(configs, LlmModulePropertiesConstants.FERRAMENTA_DISCOVERY_SCAN_PACKAGES, String.join(",", llmProperties.getFerramenta().getDiscovery().getScanPackages()), TipoConfiguracao.STRING, "Ferramenta", "Pacotes para scan");
-        add(configs, LlmModulePropertiesConstants.FERRAMENTA_DISCOVERY_REFRESH_ON_STARTUP, llmProperties.getFerramenta().getDiscovery().isRefreshOnStartup(), TipoConfiguracao.BOOLEAN, "Ferramenta", "Refresh no startup");
+        add(configs, LlmModulePropertiesConstants.FERRAMENTA_DISCOVERY_ENABLED, llmProperties.getFerramenta().getDiscovery().isEnabled(), TipoConfiguracao.BOOLEAN, "Ferramenta", "Habilitar descoberta", false);
+        add(configs, LlmModulePropertiesConstants.FERRAMENTA_DISCOVERY_SCAN_PACKAGES, String.join(",", llmProperties.getFerramenta().getDiscovery().getScanPackages()), TipoConfiguracao.STRING, "Ferramenta", "Pacotes para scan", true);
+        add(configs, LlmModulePropertiesConstants.FERRAMENTA_DISCOVERY_REFRESH_ON_STARTUP, llmProperties.getFerramenta().getDiscovery().isRefreshOnStartup(), TipoConfiguracao.BOOLEAN, "Ferramenta", "Refresh no startup", false);
 
         // Audit
-        add(configs, LlmModulePropertiesConstants.AUDIT_ENABLED, llmProperties.getAudit().isEnabled(), TipoConfiguracao.BOOLEAN, "Audit", "Habilitar auditoria");
-        add(configs, LlmModulePropertiesConstants.AUDIT_TABLE, llmProperties.getAudit().getTable(), TipoConfiguracao.STRING, "Audit", "Tabela de auditoria");
+        add(configs, LlmModulePropertiesConstants.AUDIT_ENABLED, llmProperties.getAudit().isEnabled(), TipoConfiguracao.BOOLEAN, "Audit", "Habilitar auditoria", false);
+        add(configs, LlmModulePropertiesConstants.AUDIT_TABLE, llmProperties.getAudit().getTable(), TipoConfiguracao.STRING, "Audit", "Tabela de auditoria", true);
 
         // Model
-        add(configs, LlmModulePropertiesConstants.SPRING_AI_MODEL_CHAT, springAiProperties.getModel().getChat(), TipoConfiguracao.STRING, "Model", "Modelo de chat");
-        add(configs, LlmModulePropertiesConstants.SPRING_AI_MODEL_EMBEDDING, springAiProperties.getModel().getEmbedding(), TipoConfiguracao.STRING, "Model", "Modelo de embedding");
+        add(configs, LlmModulePropertiesConstants.SPRING_AI_MODEL_CHAT, springAiProperties.getModel().getChat(), TipoConfiguracao.STRING, "Model", "Modelo de chat", true);
+        add(configs, LlmModulePropertiesConstants.SPRING_AI_MODEL_EMBEDDING, springAiProperties.getModel().getEmbedding(), TipoConfiguracao.STRING, "Model", "Modelo de embedding", true);
 
         // Ollama
-        add(configs, LlmModulePropertiesConstants.SPRING_AI_OLLAMA_BASE_URL, springAiProperties.getOllama().getBaseUrl(), TipoConfiguracao.STRING, "Ollama", "URL base do Ollama");
-        add(configs, LlmModulePropertiesConstants.SPRING_AI_OLLAMA_CHAT_OPTIONS_MODEL, springAiProperties.getOllama().getChat().getModel(), TipoConfiguracao.STRING, "Ollama", "Modelo de chat");
-        add(configs, LlmModulePropertiesConstants.SPRING_AI_OLLAMA_CHAT_OPTIONS_TEMPERATURE, String.valueOf(springAiProperties.getOllama().getChat().getTemperature()), TipoConfiguracao.STRING, "Ollama", "Temperatura");
-        add(configs, LlmModulePropertiesConstants.SPRING_AI_OLLAMA_EMBEDDING_OPTIONS_MODEL, springAiProperties.getOllama().getEmbedding().getModel(), TipoConfiguracao.STRING, "Ollama", "Modelo de embedding");
+        add(configs, LlmModulePropertiesConstants.SPRING_AI_OLLAMA_BASE_URL, springAiProperties.getOllama().getBaseUrl(), TipoConfiguracao.STRING, "Ollama", "URL base do Ollama", true);
+        add(configs, LlmModulePropertiesConstants.SPRING_AI_OLLAMA_CHAT_OPTIONS_MODEL, springAiProperties.getOllama().getChat().getModel(), TipoConfiguracao.STRING, "Ollama", "Modelo de chat", true);
+        add(configs, LlmModulePropertiesConstants.SPRING_AI_OLLAMA_CHAT_OPTIONS_TEMPERATURE, String.valueOf(springAiProperties.getOllama().getChat().getTemperature()), TipoConfiguracao.STRING, "Ollama", "Temperatura", false);
+        add(configs, LlmModulePropertiesConstants.SPRING_AI_OLLAMA_EMBEDDING_OPTIONS_MODEL, springAiProperties.getOllama().getEmbedding().getModel(), TipoConfiguracao.STRING, "Ollama", "Modelo de embedding", true);
 
         // MCP Server
-        add(configs, LlmModulePropertiesConstants.SPRING_AI_MCP_SERVER_ENABLED, springAiProperties.getMcp().isEnabled(), TipoConfiguracao.BOOLEAN, "MCP", "Habilitar MCP server");
-        add(configs, LlmModulePropertiesConstants.SPRING_AI_MCP_SERVER_NAME, springAiProperties.getMcp().getName(), TipoConfiguracao.STRING, "MCP", "Nome do servidor MCP");
-        add(configs, LlmModulePropertiesConstants.SPRING_AI_MCP_SERVER_VERSION, springAiProperties.getMcp().getVersion(), TipoConfiguracao.STRING, "MCP", "Versão do servidor MCP");
-        add(configs, LlmModulePropertiesConstants.SPRING_AI_MCP_SERVER_SSE_ENDPOINT, springAiProperties.getMcp().getSseEndpoint(), TipoConfiguracao.STRING, "MCP", "Endpoint SSE");
-        add(configs, LlmModulePropertiesConstants.SPRING_AI_MCP_SERVER_PATH, springAiProperties.getMcp().getPath(), TipoConfiguracao.STRING, "MCP", "Caminho base");
-        add(configs, LlmModulePropertiesConstants.SPRING_AI_MCP_SERVER_AGENT_CARD_ENABLED, springAiProperties.getMcp().getAgentCard().isEnabled(), TipoConfiguracao.BOOLEAN, "MCP", "Habilitar agent-card");
-        add(configs, LlmModulePropertiesConstants.SPRING_AI_MCP_SERVER_AGENT_CARD_PATH, springAiProperties.getMcp().getAgentCard().getPath(), TipoConfiguracao.STRING, "MCP", "Caminho do agent-card");
-        add(configs, LlmModulePropertiesConstants.SPRING_AI_MCP_TOOLS_USECASE_SCAN_ENABLED, springAiProperties.getMcp().getTools().getUsecaseScan().isEnabled(), TipoConfiguracao.BOOLEAN, "MCP", "Habilitar usecase scan");
-        add(configs, LlmModulePropertiesConstants.SPRING_AI_MCP_TOOLS_USECASE_SCAN_BASE_PACKAGE, springAiProperties.getMcp().getTools().getUsecaseScan().getBasePackage(), TipoConfiguracao.STRING, "MCP", "Base package para usecase scan");
+        add(configs, LlmModulePropertiesConstants.SPRING_AI_MCP_SERVER_ENABLED, springAiProperties.getMcp().isEnabled(), TipoConfiguracao.BOOLEAN, "MCP", "Habilitar MCP server", false);
+        add(configs, LlmModulePropertiesConstants.SPRING_AI_MCP_SERVER_NAME, springAiProperties.getMcp().getName(), TipoConfiguracao.STRING, "MCP", "Nome do servidor MCP", true);
+        add(configs, LlmModulePropertiesConstants.SPRING_AI_MCP_SERVER_VERSION, springAiProperties.getMcp().getVersion(), TipoConfiguracao.STRING, "MCP", "Versão do servidor MCP", true);
+        add(configs, LlmModulePropertiesConstants.SPRING_AI_MCP_SERVER_SSE_ENDPOINT, springAiProperties.getMcp().getSseEndpoint(), TipoConfiguracao.STRING, "MCP", "Endpoint SSE", true);
+        add(configs, LlmModulePropertiesConstants.SPRING_AI_MCP_SERVER_PATH, springAiProperties.getMcp().getPath(), TipoConfiguracao.STRING, "MCP", "Caminho base", true);
+        add(configs, LlmModulePropertiesConstants.SPRING_AI_MCP_SERVER_AGENT_CARD_ENABLED, springAiProperties.getMcp().getAgentCard().isEnabled(), TipoConfiguracao.BOOLEAN, "MCP", "Habilitar agent-card", false);
+        add(configs, LlmModulePropertiesConstants.SPRING_AI_MCP_SERVER_AGENT_CARD_PATH, springAiProperties.getMcp().getAgentCard().getPath(), TipoConfiguracao.STRING, "MCP", "Caminho do agent-card", true);
+        add(configs, LlmModulePropertiesConstants.SPRING_AI_MCP_TOOLS_USECASE_SCAN_ENABLED, springAiProperties.getMcp().getTools().getUsecaseScan().isEnabled(), TipoConfiguracao.BOOLEAN, "MCP", "Habilitar usecase scan", false);
+        add(configs, LlmModulePropertiesConstants.SPRING_AI_MCP_TOOLS_USECASE_SCAN_BASE_PACKAGE, springAiProperties.getMcp().getTools().getUsecaseScan().getBasePackage(), TipoConfiguracao.STRING, "MCP", "Base package para usecase scan", true);
 
         // HTTP
-        add(configs, LlmModulePropertiesConstants.SPRING_HTTP_CLIENT_READ_TIMEOUT, llmProperties.getHttp().getReadTimeout(), TipoConfiguracao.INTEGER, "HTTP", "Read timeout");
-        add(configs, LlmModulePropertiesConstants.SPRING_HTTP_CLIENT_CONNECT_TIMEOUT, llmProperties.getHttp().getConnectTimeout(), TipoConfiguracao.INTEGER, "HTTP", "Connect timeout");
+        add(configs, LlmModulePropertiesConstants.SPRING_HTTP_CLIENT_READ_TIMEOUT, llmProperties.getHttp().getReadTimeout(), TipoConfiguracao.INTEGER, "HTTP", "Read timeout", false);
+        add(configs, LlmModulePropertiesConstants.SPRING_HTTP_CLIENT_CONNECT_TIMEOUT, llmProperties.getHttp().getConnectTimeout(), TipoConfiguracao.INTEGER, "HTTP", "Connect timeout", false);
 
         return configs;
     }
 
-    private void add(List<ConfiguracaoSistemaDTO<?>> configs, String chave, Object valor, TipoConfiguracao tipo, String categoria, String descricao) {
+    private void add(List<ConfiguracaoSistemaDTO<?>> configs, String chave, Object valor, TipoConfiguracao tipo, String categoria, String descricao, boolean somenteLeitura) {
         configs.add(ConfiguracaoSistemaDTO.builder()
             .modulo(getModulo())
             .chave(chave)
@@ -315,6 +315,7 @@ public class LlmConfigurationProvider implements ConfigurationProvider {
             .tipo(tipo)
             .categoria(categoria)
             .descricao(descricao)
+            .somenteLeitura(somenteLeitura)
             .build());
     }
 

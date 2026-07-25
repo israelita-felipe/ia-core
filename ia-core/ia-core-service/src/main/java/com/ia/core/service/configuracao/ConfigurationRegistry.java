@@ -44,6 +44,11 @@ public abstract class ConfigurationRegistry<T extends ConfiguracaoSistema, D ext
     private void initializeDefaultConfigurations(ConfigurationProvider provider) {
         log.debug("Processando configurações do módulo: {}", provider.getModulo());
         new ArrayList<>(provider.getConfigurations()).forEach(configDto -> {
+            // Pula configurações somente leitura - não devem ser persistidas
+            if (configDto.isSomenteLeitura()) {
+                log.debug("Pulando configuração somente leitura: {}", configDto.getChave());
+                return;
+            }
             try {
                 upsertConfiguration(provider, build(configDto));
             } catch (Exception e) {
@@ -91,6 +96,11 @@ public abstract class ConfigurationRegistry<T extends ConfiguracaoSistema, D ext
         for (String modulo : modules) {
             List<T> moduleConfigs = repository.findByModulo(modulo);
             for (T config : moduleConfigs) {
+                // Não remove configurações somente leitura, mesmo sendo órfãs
+                if (config.isSomenteLeitura()) {
+                    log.debug("Mantendo configuração somente leitura órfã: chave={}, modulo={}", config.getChave(), modulo);
+                    continue;
+                }
                 if (!validChaves.contains(config.getChave())) {
                     log.info("Removendo configuração órfã: chave={}, modulo={}", config.getChave(), modulo);
                     repository.delete(config);

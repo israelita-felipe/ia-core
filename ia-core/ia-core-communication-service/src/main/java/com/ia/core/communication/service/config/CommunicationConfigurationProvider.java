@@ -232,57 +232,57 @@ public class CommunicationConfigurationProvider implements ConfigurationProvider
         CommunicationProperties.NotificationConfig notification = communicationProperties.getNotification();
 
         // SMS
-        add(configs, CommunicationPropertiesConstants.SMS_ENABLED, sms.isEnabled(), TipoConfiguracao.BOOLEAN, "SMS", "Habilitar envio de SMS");
-        add(configs, CommunicationPropertiesConstants.SMS_PROVIDER, sms.getProvider(), TipoConfiguracao.STRING, "SMS", "Provedor de SMS");
-        add(configs, CommunicationPropertiesConstants.SMS_ACCOUNT_SID, sms.getAccountSid(), TipoConfiguracao.STRING, "SMS", "Account SID do provedor");
-        add(configs, CommunicationPropertiesConstants.SMS_AUTH_TOKEN, sms.getAuthToken(), TipoConfiguracao.STRING, "SMS", "Auth token do provedor");
-        add(configs, CommunicationPropertiesConstants.SMS_FROM_NUMBER, sms.getFromNumber(), TipoConfiguracao.STRING, "SMS", "Número de origem");
-        add(configs, CommunicationPropertiesConstants.SMS_TIMEOUT, sms.getTimeout(), TipoConfiguracao.INTEGER, "SMS", "Timeout em milissegundos");
-        add(configs, CommunicationPropertiesConstants.SMS_API_VERSION, sms.getApiVersion(), TipoConfiguracao.STRING, "SMS", "Versão da API");
-        add(configs, CommunicationPropertiesConstants.SMS_MESSAGING_SERVICE_SID, sms.getMessagingServiceSid(), TipoConfiguracao.STRING, "SMS", "SID do serviço de mensagens");
+        add(configs, CommunicationPropertiesConstants.SMS_ENABLED, sms.isEnabled(), TipoConfiguracao.BOOLEAN, "SMS", "Habilitar envio de SMS", false);
+        add(configs, CommunicationPropertiesConstants.SMS_PROVIDER, sms.getProvider(), TipoConfiguracao.STRING, "SMS", "Provedor de SMS", true);
+        add(configs, CommunicationPropertiesConstants.SMS_ACCOUNT_SID, sms.getAccountSid(), TipoConfiguracao.STRING, "SMS", "Account SID do provedor", false);
+        add(configs, CommunicationPropertiesConstants.SMS_AUTH_TOKEN, sms.getAuthToken(), TipoConfiguracao.STRING, "SMS", "Auth token do provedor", false);
+        add(configs, CommunicationPropertiesConstants.SMS_FROM_NUMBER, sms.getFromNumber(), TipoConfiguracao.STRING, "SMS", "Número de origem", true);
+        add(configs, CommunicationPropertiesConstants.SMS_TIMEOUT, sms.getTimeout(), TipoConfiguracao.INTEGER, "SMS", "Timeout em milissegundos", false);
+        add(configs, CommunicationPropertiesConstants.SMS_API_VERSION, sms.getApiVersion(), TipoConfiguracao.STRING, "SMS", "Versão da API", true);
+        add(configs, CommunicationPropertiesConstants.SMS_MESSAGING_SERVICE_SID, sms.getMessagingServiceSid(), TipoConfiguracao.STRING, "SMS", "SID do serviço de mensagens", true);
 
         // Email
-        add(configs, CommunicationPropertiesConstants.EMAIL_ENABLED, email.isEnabled(), TipoConfiguracao.BOOLEAN, "E-mail", "Habilitar envio de e-mail");
-        add(configs, CommunicationPropertiesConstants.EMAIL_HOST, email.getHost(), TipoConfiguracao.STRING, "E-mail", "Servidor SMTP");
-        add(configs, CommunicationPropertiesConstants.EMAIL_PORT, email.getPort(), TipoConfiguracao.INTEGER, "E-mail", "Porta SMTP");
-        add(configs, CommunicationPropertiesConstants.EMAIL_USERNAME, email.getUsername(), TipoConfiguracao.STRING, "E-mail", "Usuário SMTP");
-        add(configs, CommunicationPropertiesConstants.EMAIL_PASSWORD, email.getPassword(), TipoConfiguracao.STRING, "E-mail", "Senha SMTP");
-        add(configs, CommunicationPropertiesConstants.EMAIL_FROM_ADDRESS, email.getFromAddress(), TipoConfiguracao.STRING, "E-mail", "E-mail de origem");
-        add(configs, CommunicationPropertiesConstants.EMAIL_USE_TLS, email.isUseTls(), TipoConfiguracao.BOOLEAN, "E-mail", "Usar TLS");
-        add(configs, CommunicationPropertiesConstants.EMAIL_PROTOCOL, email.getProtocol(), TipoConfiguracao.STRING, "E-mail", "Protocolo SMTP");
-        add(configs, CommunicationPropertiesConstants.EMAIL_CONNECTION_TIMEOUT, email.getConnectionTimeout(), TipoConfiguracao.INTEGER, "E-mail", "Timeout de conexão em ms");
-        add(configs, CommunicationPropertiesConstants.EMAIL_WRITE_TIMEOUT, email.getWriteTimeout(), TipoConfiguracao.INTEGER, "E-mail", "Timeout de escrita em ms");
-        add(configs, CommunicationPropertiesConstants.EMAIL_READ_TIMEOUT, email.getReadTimeout(), TipoConfiguracao.INTEGER, "E-mail", "Timeout de leitura em ms");
-        add(configs, CommunicationPropertiesConstants.EMAIL_DEBUG, email.isDebug(), TipoConfiguracao.BOOLEAN, "E-mail", "Habilitar debug de e-mail");
+        add(configs, CommunicationPropertiesConstants.EMAIL_ENABLED, email.isEnabled(), TipoConfiguracao.BOOLEAN, "E-mail", "Habilitar envio de e-mail", false);
+        add(configs, CommunicationPropertiesConstants.EMAIL_HOST, email.getHost(), TipoConfiguracao.STRING, "E-mail", "Servidor SMTP", true);
+        add(configs, CommunicationPropertiesConstants.EMAIL_PORT, email.getPort(), TipoConfiguracao.INTEGER, "E-mail", "Porta SMTP", false);
+        add(configs, CommunicationPropertiesConstants.EMAIL_USERNAME, email.getUsername(), TipoConfiguracao.STRING, "E-mail", "Usuário SMTP", true);
+        add(configs, CommunicationPropertiesConstants.EMAIL_PASSWORD, email.getPassword(), TipoConfiguracao.STRING, "E-mail", "Senha SMTP", false);
+        add(configs, CommunicationPropertiesConstants.EMAIL_FROM_ADDRESS, email.getFromAddress(), TipoConfiguracao.STRING, "E-mail", "E-mail de origem", true);
+        add(configs, CommunicationPropertiesConstants.EMAIL_USE_TLS, email.isUseTls(), TipoConfiguracao.BOOLEAN, "E-mail", "Usar TLS", false);
+        add(configs, CommunicationPropertiesConstants.EMAIL_PROTOCOL, email.getProtocol(), TipoConfiguracao.STRING, "E-mail", "Protocolo SMTP", true);
+        add(configs, CommunicationPropertiesConstants.EMAIL_CONNECTION_TIMEOUT, email.getConnectionTimeout(), TipoConfiguracao.INTEGER, "E-mail", "Timeout de conexão em ms", false);
+        add(configs, CommunicationPropertiesConstants.EMAIL_WRITE_TIMEOUT, email.getWriteTimeout(), TipoConfiguracao.INTEGER, "E-mail", "Timeout de escrita em ms", false);
+        add(configs, CommunicationPropertiesConstants.EMAIL_READ_TIMEOUT, email.getReadTimeout(), TipoConfiguracao.INTEGER, "E-mail", "Timeout de leitura em ms", false);
+        add(configs, CommunicationPropertiesConstants.EMAIL_DEBUG, email.isDebug(), TipoConfiguracao.BOOLEAN, "E-mail", "Habilitar debug de e-mail", false);
 
         // WhatsApp
-        add(configs, CommunicationPropertiesConstants.WHATSAPP_ENABLED, whatsapp.isEnabled(), TipoConfiguracao.BOOLEAN, "WhatsApp", "Habilitar WhatsApp");
-        add(configs, CommunicationPropertiesConstants.WHATSAPP_API_URL, whatsapp.getApiUrl(), TipoConfiguracao.STRING, "WhatsApp", "URL da API");
-        add(configs, CommunicationPropertiesConstants.WHATSAPP_API_KEY, whatsapp.getApiKey(), TipoConfiguracao.STRING, "WhatsApp", "Chave da API");
-        add(configs, CommunicationPropertiesConstants.WHATSAPP_PHONE_NUMBER_ID, whatsapp.getPhoneNumberId(), TipoConfiguracao.STRING, "WhatsApp", "ID do número de telefone");
-        add(configs, CommunicationPropertiesConstants.WHATSAPP_BUSINESS_ACCOUNT_ID, whatsapp.getBusinessAccountId(), TipoConfiguracao.STRING, "WhatsApp", "ID da conta business");
+        add(configs, CommunicationPropertiesConstants.WHATSAPP_ENABLED, whatsapp.isEnabled(), TipoConfiguracao.BOOLEAN, "WhatsApp", "Habilitar WhatsApp", false);
+        add(configs, CommunicationPropertiesConstants.WHATSAPP_API_URL, whatsapp.getApiUrl(), TipoConfiguracao.STRING, "WhatsApp", "URL da API", true);
+        add(configs, CommunicationPropertiesConstants.WHATSAPP_API_KEY, whatsapp.getApiKey(), TipoConfiguracao.STRING, "WhatsApp", "Chave da API", false);
+        add(configs, CommunicationPropertiesConstants.WHATSAPP_PHONE_NUMBER_ID, whatsapp.getPhoneNumberId(), TipoConfiguracao.STRING, "WhatsApp", "ID do número de telefone", true);
+        add(configs, CommunicationPropertiesConstants.WHATSAPP_BUSINESS_ACCOUNT_ID, whatsapp.getBusinessAccountId(), TipoConfiguracao.STRING, "WhatsApp", "ID da conta business", true);
 
         // Telegram
-        add(configs, CommunicationPropertiesConstants.TELEGRAM_ENABLED, telegram.isEnabled(), TipoConfiguracao.BOOLEAN, "Telegram", "Habilitar Telegram");
-        add(configs, CommunicationPropertiesConstants.TELEGRAM_BOT_TOKEN, telegram.getBotToken(), TipoConfiguracao.STRING, "Telegram", "Token do bot");
-        add(configs, CommunicationPropertiesConstants.TELEGRAM_API_URL, telegram.getApiUrl(), TipoConfiguracao.STRING, "Telegram", "URL da API");
-        add(configs, CommunicationPropertiesConstants.TELEGRAM_PARSE_MODE, telegram.getParseMode(), TipoConfiguracao.STRING, "Telegram", "Modo de parse");
-        add(configs, CommunicationPropertiesConstants.TELEGRAM_WEBHOOK_URL, telegram.getWebhookUrl(), TipoConfiguracao.STRING, "Telegram", "URL do webhook");
-        add(configs, CommunicationPropertiesConstants.TELEGRAM_CHAT_ID, telegram.getChatId(), TipoConfiguracao.STRING, "Telegram", "ID do chat padrão");
-        add(configs, CommunicationPropertiesConstants.TELEGRAM_ENABLE_HTML, telegram.isEnableHtml(), TipoConfiguracao.BOOLEAN, "Telegram", "Habilitar HTML");
-        add(configs, CommunicationPropertiesConstants.TELEGRAM_TIMEOUT, telegram.getTimeout(), TipoConfiguracao.INTEGER, "Telegram", "Timeout em milissegundos");
+        add(configs, CommunicationPropertiesConstants.TELEGRAM_ENABLED, telegram.isEnabled(), TipoConfiguracao.BOOLEAN, "Telegram", "Habilitar Telegram", false);
+        add(configs, CommunicationPropertiesConstants.TELEGRAM_BOT_TOKEN, telegram.getBotToken(), TipoConfiguracao.STRING, "Telegram", "Token do bot", false);
+        add(configs, CommunicationPropertiesConstants.TELEGRAM_API_URL, telegram.getApiUrl(), TipoConfiguracao.STRING, "Telegram", "URL da API", true);
+        add(configs, CommunicationPropertiesConstants.TELEGRAM_PARSE_MODE, telegram.getParseMode(), TipoConfiguracao.STRING, "Telegram", "Modo de parse", true);
+        add(configs, CommunicationPropertiesConstants.TELEGRAM_WEBHOOK_URL, telegram.getWebhookUrl(), TipoConfiguracao.STRING, "Telegram", "URL do webhook", true);
+        add(configs, CommunicationPropertiesConstants.TELEGRAM_CHAT_ID, telegram.getChatId(), TipoConfiguracao.STRING, "Telegram", "ID do chat padrão", true);
+        add(configs, CommunicationPropertiesConstants.TELEGRAM_ENABLE_HTML, telegram.isEnableHtml(), TipoConfiguracao.BOOLEAN, "Telegram", "Habilitar HTML", false);
+        add(configs, CommunicationPropertiesConstants.TELEGRAM_TIMEOUT, telegram.getTimeout(), TipoConfiguracao.INTEGER, "Telegram", "Timeout em milissegundos", false);
 
         // Notificações gerais
-        add(configs, CommunicationPropertiesConstants.NOTIFICATION_DEFAULT_CHANNEL, notification.getDefaultChannel(), TipoConfiguracao.STRING, "Notificações", "Canal padrão");
-        add(configs, CommunicationPropertiesConstants.NOTIFICATION_ASYNC_ENABLED, notification.isAsyncEnabled(), TipoConfiguracao.BOOLEAN, "Notificações", "Envio assíncrono");
-        add(configs, CommunicationPropertiesConstants.NOTIFICATION_RETRY_ATTEMPTS, notification.getRetryAttempts(), TipoConfiguracao.INTEGER, "Notificações", "Tentativas de reenvio");
-        add(configs, CommunicationPropertiesConstants.NOTIFICATION_RETRY_DELAY, notification.getRetryDelay(), TipoConfiguracao.STRING, "Notificações", "Atraso entre reenvios em ms");
-        add(configs, CommunicationPropertiesConstants.NOTIFICATION_TEMPLATES_ENABLED, notification.isTemplatesEnabled(), TipoConfiguracao.BOOLEAN, "Notificações", "Habilitar templates");
+        add(configs, CommunicationPropertiesConstants.NOTIFICATION_DEFAULT_CHANNEL, notification.getDefaultChannel(), TipoConfiguracao.STRING, "Notificações", "Canal padrão", false);
+        add(configs, CommunicationPropertiesConstants.NOTIFICATION_ASYNC_ENABLED, notification.isAsyncEnabled(), TipoConfiguracao.BOOLEAN, "Notificações", "Envio assíncrono", false);
+        add(configs, CommunicationPropertiesConstants.NOTIFICATION_RETRY_ATTEMPTS, notification.getRetryAttempts(), TipoConfiguracao.INTEGER, "Notificações", "Tentativas de reenvio", false);
+        add(configs, CommunicationPropertiesConstants.NOTIFICATION_RETRY_DELAY, notification.getRetryDelay(), TipoConfiguracao.STRING, "Notificações", "Atraso entre reenvios em ms", false);
+        add(configs, CommunicationPropertiesConstants.NOTIFICATION_TEMPLATES_ENABLED, notification.isTemplatesEnabled(), TipoConfiguracao.BOOLEAN, "Notificações", "Habilitar templates", false);
 
         return configs;
     }
 
-    private void add(List<ConfiguracaoSistemaDTO<?>> configs, String chave, Object valor, TipoConfiguracao tipo, String categoria, String descricao) {
+    private void add(List<ConfiguracaoSistemaDTO<?>> configs, String chave, Object valor, TipoConfiguracao tipo, String categoria, String descricao, boolean somenteLeitura) {
         configs.add(ConfiguracaoSistemaDTO.builder()
             .modulo(getModulo())
             .chave(chave)
@@ -290,6 +290,7 @@ public class CommunicationConfigurationProvider implements ConfigurationProvider
             .tipo(tipo)
             .categoria(categoria)
             .descricao(descricao)
+            .somenteLeitura(somenteLeitura)
             .build());
     }
 

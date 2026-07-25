@@ -3,6 +3,7 @@ package com.ia.core.view.components.configuracao.page;
 import com.ia.core.service.configuracao.dto.ConfiguracaoSistemaDTO;
 import com.ia.core.service.exception.ServiceException;
 import com.ia.core.view.components.form.viewModel.FormViewModel;
+import lombok.extern.slf4j.Slf4j;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -18,6 +19,7 @@ import java.util.stream.Collectors;
  * @param <T> Tipo da configuração
  * @author Israel Araújo
  */
+@Slf4j
 public abstract class ConfigurationPageViewModel<T extends ConfiguracaoSistemaDTO<?>>
     extends FormViewModel<ArrayList<T>> {
 
@@ -72,6 +74,11 @@ public abstract class ConfigurationPageViewModel<T extends ConfiguracaoSistemaDT
     protected void save() {
         ServiceException ex = new ServiceException();
         getModel().forEach(config -> {
+            // Pula configurações somente leitura - não devem ser salvas
+            if (config.isSomenteLeitura()) {
+                log.debug("Pulando save de configuração somente leitura: {}", config.getChave());
+                return;
+            }
             try {
                 getConfig().getConfigurationManager().save(config);
             } catch (Exception e) {

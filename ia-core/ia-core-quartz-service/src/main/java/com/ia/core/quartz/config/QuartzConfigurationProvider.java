@@ -234,50 +234,50 @@ public class QuartzConfigurationProvider implements ConfigurationProvider {
         QuartzProperties.JobStoreConfig jobStore = quartzProperties.getJobStore();
 
         // Scheduler
-        add(configs, QuartzPropertiesConstants.SCHEDULER_INSTANCE_NAME, scheduler.getInstanceName(), TipoConfiguracao.STRING, "Scheduler", "Nome da instância do scheduler");
-        add(configs, QuartzPropertiesConstants.SCHEDULER_INSTANCE_ID, scheduler.getInstanceId(), TipoConfiguracao.STRING, "Scheduler", "ID da instância do scheduler");
-        add(configs, QuartzPropertiesConstants.SCHEDULER_INSTANCE_ID_GENERATOR_CLASS, scheduler.getInstanceIdGeneratorClass(), TipoConfiguracao.STRING, "Scheduler", "Classe do gerador de ID de instância");
-        add(configs, QuartzPropertiesConstants.SCHEDULER_THREAD_NAME, scheduler.getThreadName(), TipoConfiguracao.STRING, "Scheduler", "Nome da thread do scheduler");
-        add(configs, QuartzPropertiesConstants.SCHEDULER_MAKE_THREAD_DAEMON, scheduler.isMakeSchedulerThreadDaemon(), TipoConfiguracao.BOOLEAN, "Scheduler", "Se a thread principal do scheduler deve ser daemon");
-        add(configs, QuartzPropertiesConstants.SCHEDULER_THREADS_INHERIT_CONTEXT, scheduler.isThreadsInheritContextClassLoaderOfInitializer(), TipoConfiguracao.BOOLEAN, "Scheduler", "Se as threads herdam o ClassLoader do inicializador");
-        add(configs, QuartzPropertiesConstants.SCHEDULER_IDLE_WAIT_TIME, scheduler.getIdleWaitTime(), TipoConfiguracao.STRING, "Scheduler", "Tempo de espera idle em ms");
-        add(configs, QuartzPropertiesConstants.SCHEDULER_DB_FAILURE_RETRY_INTERVAL, scheduler.getDbFailureRetryInterval(), TipoConfiguracao.STRING, "Scheduler", "Intervalo de retry para falhas de conexão em ms");
-        add(configs, QuartzPropertiesConstants.SCHEDULER_CLASS_LOAD_HELPER_CLASS, scheduler.getClassLoadHelperClass(), TipoConfiguracao.STRING, "Scheduler", "Classe do ClassLoadHelper");
-        add(configs, QuartzPropertiesConstants.SCHEDULER_JOB_FACTORY_CLASS, scheduler.getJobFactoryClass(), TipoConfiguracao.STRING, "Scheduler", "Classe do JobFactory");
-        add(configs, QuartzPropertiesConstants.SCHEDULER_USER_TRANSACTION_URL, scheduler.getUserTransactionUrl(), TipoConfiguracao.STRING, "Scheduler", "URL da transação do usuário JTA");
-        add(configs, QuartzPropertiesConstants.SCHEDULER_WRAP_JOB_IN_TRANSACTION, scheduler.isWrapJobExecutionInUserTransaction(), TipoConfiguracao.BOOLEAN, "Scheduler", "Se deve envolver execução de jobs em transação do usuário");
-        add(configs, QuartzPropertiesConstants.SCHEDULER_SKIP_UPDATE_CHECK, scheduler.isSkipUpdateCheck(), TipoConfiguracao.BOOLEAN, "Scheduler", "Se deve pular a verificação de atualização do Quartz");
-        add(configs, QuartzPropertiesConstants.SCHEDULER_BATCH_TRIGGER_MAX_COUNT, scheduler.getBatchTriggerAcquisitionMaxCount(), TipoConfiguracao.INTEGER, "Scheduler", "Máximo de triggers em batch");
-        add(configs, QuartzPropertiesConstants.SCHEDULER_BATCH_TRIGGER_FIRE_AHEAD_TIME_WINDOW, scheduler.getBatchTriggerAcquisitionFireAheadTimeWindow(), TipoConfiguracao.INTEGER, "Scheduler", "Janela de disparo antecipado em batch em ms");
+        add(configs, QuartzPropertiesConstants.SCHEDULER_INSTANCE_NAME, scheduler.getInstanceName(), TipoConfiguracao.STRING, "Scheduler", "Nome da instância do scheduler", true);
+        add(configs, QuartzPropertiesConstants.SCHEDULER_INSTANCE_ID, scheduler.getInstanceId(), TipoConfiguracao.STRING, "Scheduler", "ID da instância do scheduler", true);
+        add(configs, QuartzPropertiesConstants.SCHEDULER_INSTANCE_ID_GENERATOR_CLASS, scheduler.getInstanceIdGeneratorClass(), TipoConfiguracao.STRING, "Scheduler", "Classe do gerador de ID de instância", true);
+        add(configs, QuartzPropertiesConstants.SCHEDULER_THREAD_NAME, scheduler.getThreadName(), TipoConfiguracao.STRING, "Scheduler", "Nome da thread do scheduler", true);
+        add(configs, QuartzPropertiesConstants.SCHEDULER_MAKE_THREAD_DAEMON, scheduler.isMakeSchedulerThreadDaemon(), TipoConfiguracao.BOOLEAN, "Scheduler", "Se a thread principal do scheduler deve ser daemon", false);
+        add(configs, QuartzPropertiesConstants.SCHEDULER_THREADS_INHERIT_CONTEXT, scheduler.isThreadsInheritContextClassLoaderOfInitializer(), TipoConfiguracao.BOOLEAN, "Scheduler", "Se as threads herdam o ClassLoader do inicializador", false);
+        add(configs, QuartzPropertiesConstants.SCHEDULER_IDLE_WAIT_TIME, scheduler.getIdleWaitTime(), TipoConfiguracao.STRING, "Scheduler", "Tempo de espera idle em ms", false);
+        add(configs, QuartzPropertiesConstants.SCHEDULER_DB_FAILURE_RETRY_INTERVAL, scheduler.getDbFailureRetryInterval(), TipoConfiguracao.STRING, "Scheduler", "Intervalo de retry para falhas de conexão em ms", false);
+        add(configs, QuartzPropertiesConstants.SCHEDULER_CLASS_LOAD_HELPER_CLASS, scheduler.getClassLoadHelperClass(), TipoConfiguracao.STRING, "Scheduler", "Classe do ClassLoadHelper", true);
+        add(configs, QuartzPropertiesConstants.SCHEDULER_JOB_FACTORY_CLASS, scheduler.getJobFactoryClass(), TipoConfiguracao.STRING, "Scheduler", "Classe do JobFactory", true);
+        add(configs, QuartzPropertiesConstants.SCHEDULER_USER_TRANSACTION_URL, scheduler.getUserTransactionUrl(), TipoConfiguracao.STRING, "Scheduler", "URL da transação do usuário JTA", true);
+        add(configs, QuartzPropertiesConstants.SCHEDULER_WRAP_JOB_IN_TRANSACTION, scheduler.isWrapJobExecutionInUserTransaction(), TipoConfiguracao.BOOLEAN, "Scheduler", "Se deve envolver execução de jobs em transação do usuário", false);
+        add(configs, QuartzPropertiesConstants.SCHEDULER_SKIP_UPDATE_CHECK, scheduler.isSkipUpdateCheck(), TipoConfiguracao.BOOLEAN, "Scheduler", "Se deve pular a verificação de atualização do Quartz", false);
+        add(configs, QuartzPropertiesConstants.SCHEDULER_BATCH_TRIGGER_MAX_COUNT, scheduler.getBatchTriggerAcquisitionMaxCount(), TipoConfiguracao.INTEGER, "Scheduler", "Máximo de triggers em batch", false);
+        add(configs, QuartzPropertiesConstants.SCHEDULER_BATCH_TRIGGER_FIRE_AHEAD_TIME_WINDOW, scheduler.getBatchTriggerAcquisitionFireAheadTimeWindow(), TipoConfiguracao.INTEGER, "Scheduler", "Janela de disparo antecipado em batch em ms", false);
 
         // Thread Pool
-        add(configs, QuartzPropertiesConstants.THREAD_POOL_CLASS, threadPool.getThreadPoolClass(), TipoConfiguracao.STRING, "Thread Pool", "Classe do thread pool");
-        add(configs, QuartzPropertiesConstants.THREAD_POOL_THREAD_COUNT, threadPool.getThreadCount(), TipoConfiguracao.INTEGER, "Thread Pool", "Número de threads no pool");
-        add(configs, QuartzPropertiesConstants.THREAD_POOL_THREAD_PRIORITY, threadPool.getThreadPriority(), TipoConfiguracao.INTEGER, "Thread Pool", "Prioridade das threads");
-        add(configs, QuartzPropertiesConstants.THREAD_POOL_MAKE_THREADS_DAEMONS, threadPool.isMakeThreadsDaemons(), TipoConfiguracao.BOOLEAN, "Thread Pool", "Se as threads devem ser daemons");
+        add(configs, QuartzPropertiesConstants.THREAD_POOL_CLASS, threadPool.getThreadPoolClass(), TipoConfiguracao.STRING, "Thread Pool", "Classe do thread pool", true);
+        add(configs, QuartzPropertiesConstants.THREAD_POOL_THREAD_COUNT, threadPool.getThreadCount(), TipoConfiguracao.INTEGER, "Thread Pool", "Número de threads no pool", false);
+        add(configs, QuartzPropertiesConstants.THREAD_POOL_THREAD_PRIORITY, threadPool.getThreadPriority(), TipoConfiguracao.INTEGER, "Thread Pool", "Prioridade das threads", false);
+        add(configs, QuartzPropertiesConstants.THREAD_POOL_MAKE_THREADS_DAEMONS, threadPool.isMakeThreadsDaemons(), TipoConfiguracao.BOOLEAN, "Thread Pool", "Se as threads devem ser daemons", false);
 
         // Job Store
-        add(configs, QuartzPropertiesConstants.JOB_STORE_CLASS, jobStore.getJobStoreClass(), TipoConfiguracao.STRING, "Job Store", "Classe do JobStore");
-        add(configs, QuartzPropertiesConstants.JOB_STORE_DRIVER_DELEGATE_CLASS, jobStore.getDriverDelegateClass(), TipoConfiguracao.STRING, "Job Store", "Classe do delegate do driver JDBC");
-        add(configs, QuartzPropertiesConstants.JOB_STORE_DATA_SOURCE, jobStore.getDataSourceName(), TipoConfiguracao.STRING, "Job Store", "Nome do datasource configurado");
-        add(configs, QuartzPropertiesConstants.JOB_STORE_TABLE_PREFIX, jobStore.getTablePrefix(), TipoConfiguracao.STRING, "Job Store", "Prefixo das tabelas do Quartz");
-        add(configs, QuartzPropertiesConstants.JOB_STORE_USE_PROPERTIES, jobStore.isUseProperties(), TipoConfiguracao.BOOLEAN, "Job Store", "Se deve usar properties no JobStore");
-        add(configs, QuartzPropertiesConstants.JOB_STORE_MISFIRE_THRESHOLD, jobStore.getMisfireThreshold(), TipoConfiguracao.STRING, "Job Store", "Threshold de misfire em ms");
-        add(configs, QuartzPropertiesConstants.JOB_STORE_IS_CLUSTERED, jobStore.isClustered(), TipoConfiguracao.BOOLEAN, "Job Store", "Se o JobStore está em modo cluster");
-        add(configs, QuartzPropertiesConstants.JOB_STORE_CLUSTER_CHECKIN_INTERVAL, jobStore.getClusterCheckinInterval(), TipoConfiguracao.STRING, "Job Store", "Intervalo de check-in do cluster em ms");
-        add(configs, QuartzPropertiesConstants.JOB_STORE_MAX_MISFIRES, jobStore.getMaxMisfiresToHandleAtATime(), TipoConfiguracao.INTEGER, "Job Store", "Máximo de misfires por processamento");
-        add(configs, QuartzPropertiesConstants.JOB_STORE_DONT_SET_AUTO_COMMIT_FALSE, jobStore.isDontSetAutoCommitFalse(), TipoConfiguracao.BOOLEAN, "Job Store", "Se não deve setar auto-commit como false");
-        add(configs, QuartzPropertiesConstants.JOB_STORE_SELECT_WITH_LOCK_SQL, jobStore.getSelectWithLockSql(), TipoConfiguracao.STRING, "Job Store", "SQL para seleção com lock");
-        add(configs, QuartzPropertiesConstants.JOB_STORE_TX_ISOLATION_SERIALIZABLE, jobStore.isTxIsolationLevelSerializable(), TipoConfiguracao.BOOLEAN, "Job Store", "Se deve usar isolamento serializável");
-        add(configs, QuartzPropertiesConstants.JOB_STORE_ACQUIRE_TRIGGERS_WITHIN_LOCK, jobStore.isAcquireTriggersWithinLock(), TipoConfiguracao.BOOLEAN, "Job Store", "Se deve adquirir triggers dentro do lock");
-        add(configs, QuartzPropertiesConstants.JOB_STORE_LOCK_HANDLER_CLASS, jobStore.getLockHandlerClass(), TipoConfiguracao.STRING, "Job Store", "Classe do lock handler customizado");
-        add(configs, QuartzPropertiesConstants.JOB_STORE_DRIVER_DELEGATE_INIT_STRING, jobStore.getDriverDelegateInitString(), TipoConfiguracao.STRING, "Job Store", "String de inicialização do driver delegate");
-        add(configs, QuartzPropertiesConstants.JOB_STORE_USE_ENHANCED_STATEMENTS, jobStore.isUseEnhancedStatements(), TipoConfiguracao.BOOLEAN, "Job Store", "Se deve usar statements enhanced");
+        add(configs, QuartzPropertiesConstants.JOB_STORE_CLASS, jobStore.getJobStoreClass(), TipoConfiguracao.STRING, "Job Store", "Classe do JobStore", true);
+        add(configs, QuartzPropertiesConstants.JOB_STORE_DRIVER_DELEGATE_CLASS, jobStore.getDriverDelegateClass(), TipoConfiguracao.STRING, "Job Store", "Classe do delegate do driver JDBC", true);
+        add(configs, QuartzPropertiesConstants.JOB_STORE_DATA_SOURCE, jobStore.getDataSourceName(), TipoConfiguracao.STRING, "Job Store", "Nome do datasource configurado", true);
+        add(configs, QuartzPropertiesConstants.JOB_STORE_TABLE_PREFIX, jobStore.getTablePrefix(), TipoConfiguracao.STRING, "Job Store", "Prefixo das tabelas do Quartz", true);
+        add(configs, QuartzPropertiesConstants.JOB_STORE_USE_PROPERTIES, jobStore.isUseProperties(), TipoConfiguracao.BOOLEAN, "Job Store", "Se deve usar properties no JobStore", false);
+        add(configs, QuartzPropertiesConstants.JOB_STORE_MISFIRE_THRESHOLD, jobStore.getMisfireThreshold(), TipoConfiguracao.STRING, "Job Store", "Threshold de misfire em ms", false);
+        add(configs, QuartzPropertiesConstants.JOB_STORE_IS_CLUSTERED, jobStore.isClustered(), TipoConfiguracao.BOOLEAN, "Job Store", "Se o JobStore está em modo cluster", false);
+        add(configs, QuartzPropertiesConstants.JOB_STORE_CLUSTER_CHECKIN_INTERVAL, jobStore.getClusterCheckinInterval(), TipoConfiguracao.STRING, "Job Store", "Intervalo de check-in do cluster em ms", false);
+        add(configs, QuartzPropertiesConstants.JOB_STORE_MAX_MISFIRES, jobStore.getMaxMisfiresToHandleAtATime(), TipoConfiguracao.INTEGER, "Job Store", "Máximo de misfires por processamento", false);
+        add(configs, QuartzPropertiesConstants.JOB_STORE_DONT_SET_AUTO_COMMIT_FALSE, jobStore.isDontSetAutoCommitFalse(), TipoConfiguracao.BOOLEAN, "Job Store", "Se não deve setar auto-commit como false", false);
+        add(configs, QuartzPropertiesConstants.JOB_STORE_SELECT_WITH_LOCK_SQL, jobStore.getSelectWithLockSql(), TipoConfiguracao.STRING, "Job Store", "SQL para seleção com lock", true);
+        add(configs, QuartzPropertiesConstants.JOB_STORE_TX_ISOLATION_SERIALIZABLE, jobStore.isTxIsolationLevelSerializable(), TipoConfiguracao.BOOLEAN, "Job Store", "Se deve usar isolamento serializável", false);
+        add(configs, QuartzPropertiesConstants.JOB_STORE_ACQUIRE_TRIGGERS_WITHIN_LOCK, jobStore.isAcquireTriggersWithinLock(), TipoConfiguracao.BOOLEAN, "Job Store", "Se deve adquirir triggers dentro do lock", false);
+        add(configs, QuartzPropertiesConstants.JOB_STORE_LOCK_HANDLER_CLASS, jobStore.getLockHandlerClass(), TipoConfiguracao.STRING, "Job Store", "Classe do lock handler customizado", true);
+        add(configs, QuartzPropertiesConstants.JOB_STORE_DRIVER_DELEGATE_INIT_STRING, jobStore.getDriverDelegateInitString(), TipoConfiguracao.STRING, "Job Store", "String de inicialização do driver delegate", true);
+        add(configs, QuartzPropertiesConstants.JOB_STORE_USE_ENHANCED_STATEMENTS, jobStore.isUseEnhancedStatements(), TipoConfiguracao.BOOLEAN, "Job Store", "Se deve usar statements enhanced", false);
 
         return configs;
     }
 
-    private void add(List<ConfiguracaoSistemaDTO<?>> configs, String chave, Object valor, TipoConfiguracao tipo, String categoria, String descricao) {
+    private void add(List<ConfiguracaoSistemaDTO<?>> configs, String chave, Object valor, TipoConfiguracao tipo, String categoria, String descricao, boolean somenteLeitura) {
         configs.add(ConfiguracaoSistemaDTO.builder()
             .modulo(getModulo())
             .chave(chave)
@@ -285,6 +285,7 @@ public class QuartzConfigurationProvider implements ConfigurationProvider {
             .tipo(tipo)
             .categoria(categoria)
             .descricao(descricao)
+            .somenteLeitura(somenteLeitura)
             .build());
     }
 

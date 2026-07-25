@@ -4,7 +4,8 @@ import com.ia.core.service.configuracao.dto.ConfiguracaoSistemaDTO;
 import com.vaadin.flow.component.Component;
 import com.vaadin.flow.component.checkbox.Checkbox;
 import com.vaadin.flow.component.formlayout.FormLayout;
-import com.vaadin.flow.component.html.Span;
+import com.vaadin.flow.component.html.H4;
+import com.vaadin.flow.component.html.Paragraph;
 import com.vaadin.flow.component.textfield.TextArea;
 import com.vaadin.flow.component.textfield.TextField;
 
@@ -46,13 +47,13 @@ public class ConfigurationTabView<T extends ConfiguracaoSistemaDTO<?>>
         return ((ConfigurationTabViewModel<T>) getViewModel()).getModulo();
     }
 
-    /**
+/**
      * Cria um FormLayout para cada categoria (usado como Accordion Panel).
      */
     @Override
     protected FormLayout createFormLayoutForKey(String categoria) {
         FormLayout formLayout = createFormLayout();
-        formLayout.add(new Span($(categoria)));
+        formLayout.add(new Paragraph(new H4($(categoria))));
         formLayout.setWidthFull();
         return formLayout;
     }
@@ -68,11 +69,13 @@ public class ConfigurationTabView<T extends ConfiguracaoSistemaDTO<?>>
     protected Component createFieldForItem(String categoria, T config) {
         String label = $(config.getChave());
         String help = config.getDescricao() != null ? config.getDescricao() : label;
+        boolean isReadOnly = getViewModel().isReadOnly() || config.isSomenteLeitura();
 
         return switch (config.getTipo()) {
             case BOOLEAN -> {
                 Checkbox checkbox = new Checkbox(label);
                 checkbox.setValue(Boolean.parseBoolean(config.getValor()));
+                checkbox.setReadOnly(isReadOnly);
                 checkbox.addValueChangeListener(event -> {
                     config.setValor(String.valueOf(event.getValue()));
                 });
@@ -83,6 +86,7 @@ public class ConfigurationTabView<T extends ConfiguracaoSistemaDTO<?>>
             case INTEGER -> {
                 TextField textField = createInteiroTextField(label, help);
                 textField.setValue(config.getValor());
+                textField.setReadOnly(isReadOnly);
                 textField.addValueChangeListener(event -> {
                     config.setValor(String.valueOf(event.getValue()));
                 });
@@ -91,6 +95,7 @@ public class ConfigurationTabView<T extends ConfiguracaoSistemaDTO<?>>
             case JSON, ENCRYPTED_STRING -> {
                 TextArea textArea = new TextArea(label);
                 textArea.setValue(config.getValor());
+                textArea.setReadOnly(isReadOnly);
                 textArea.addValueChangeListener(event -> {
                     config.setValor(String.valueOf(event.getValue()));
                 });
@@ -102,6 +107,7 @@ public class ConfigurationTabView<T extends ConfiguracaoSistemaDTO<?>>
             case STRING -> {
                 TextField textField = createTextField(label, help);
                 textField.setValue(config.getValor());
+                textField.setReadOnly(isReadOnly);
                 textField.addValueChangeListener(event -> {
                     config.setValor(String.valueOf(event.getValue()));
                 });

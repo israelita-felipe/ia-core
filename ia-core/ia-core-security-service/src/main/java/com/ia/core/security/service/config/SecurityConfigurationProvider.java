@@ -197,46 +197,46 @@ public class SecurityConfigurationProvider implements ConfigurationProvider {
         List<ConfiguracaoSistemaDTO<?>> configs = new ArrayList<>();
 
         // JWT
-        add(configs, SecurityPropertiesConstants.JWT_SECRET, securityProperties.getJwt().getSecret(), TipoConfiguracao.STRING, "JWT", "Secret JWT");
-        add(configs, SecurityPropertiesConstants.JWT_EXPIRATION, securityProperties.getJwt().getExpiration(), TipoConfiguracao.INTEGER, "JWT", "Expiração JWT em ms");
-        add(configs, SecurityPropertiesConstants.JWT_ISSUER, securityProperties.getJwt().getIssuer(), TipoConfiguracao.STRING, "JWT", "Emissor JWT");
+        add(configs, SecurityPropertiesConstants.JWT_SECRET, securityProperties.getJwt().getSecret(), TipoConfiguracao.STRING, "JWT", "Secret JWT", false);
+        add(configs, SecurityPropertiesConstants.JWT_EXPIRATION, securityProperties.getJwt().getExpiration(), TipoConfiguracao.INTEGER, "JWT", "Expiração JWT em ms", true);
+        add(configs, SecurityPropertiesConstants.JWT_ISSUER, securityProperties.getJwt().getIssuer(), TipoConfiguracao.STRING, "JWT", "Emissor JWT", true);
 
         // Password
-        add(configs, SecurityPropertiesConstants.PASSWORD_MIN_LENGTH, securityProperties.getPassword().getMinLength(), TipoConfiguracao.INTEGER, "Senha", "Tamanho mínimo da senha");
-        add(configs, SecurityPropertiesConstants.PASSWORD_REQUIRE_UPPERCASE, securityProperties.getPassword().isRequireUppercase(), TipoConfiguracao.BOOLEAN, "Senha", "Requer maiúscula");
-        add(configs, SecurityPropertiesConstants.PASSWORD_REQUIRE_LOWERCASE, securityProperties.getPassword().isRequireLowercase(), TipoConfiguracao.BOOLEAN, "Senha", "Requer minúscula");
-        add(configs, SecurityPropertiesConstants.PASSWORD_REQUIRE_DIGITS, securityProperties.getPassword().isRequireDigits(), TipoConfiguracao.BOOLEAN, "Senha", "Requer dígitos");
-        add(configs, SecurityPropertiesConstants.PASSWORD_REQUIRE_SPECIAL, securityProperties.getPassword().isRequireSpecial(), TipoConfiguracao.BOOLEAN, "Senha", "Requer caracteres especiais");
+        add(configs, SecurityPropertiesConstants.PASSWORD_MIN_LENGTH, securityProperties.getPassword().getMinLength(), TipoConfiguracao.INTEGER, "Senha", "Tamanho mínimo da senha", false);
+        add(configs, SecurityPropertiesConstants.PASSWORD_REQUIRE_UPPERCASE, securityProperties.getPassword().isRequireUppercase(), TipoConfiguracao.BOOLEAN, "Senha", "Requer maiúscula", false);
+        add(configs, SecurityPropertiesConstants.PASSWORD_REQUIRE_LOWERCASE, securityProperties.getPassword().isRequireLowercase(), TipoConfiguracao.BOOLEAN, "Senha", "Requer minúscula", false);
+        add(configs, SecurityPropertiesConstants.PASSWORD_REQUIRE_DIGITS, securityProperties.getPassword().isRequireDigits(), TipoConfiguracao.BOOLEAN, "Senha", "Requer dígitos", false);
+        add(configs, SecurityPropertiesConstants.PASSWORD_REQUIRE_SPECIAL, securityProperties.getPassword().isRequireSpecial(), TipoConfiguracao.BOOLEAN, "Senha", "Requer caracteres especiais", false);
 
         // HTTP
-        add(configs, SecurityPropertiesConstants.HTTP_CORS_ENABLED, securityProperties.getHttp().isCorsEnabled(), TipoConfiguracao.BOOLEAN, "HTTP", "Habilitar CORS");
-        add(configs, SecurityPropertiesConstants.HTTP_CORS_ALLOWED_ORIGINS, securityProperties.getHttp().getCorsAllowedOrigins(), TipoConfiguracao.STRING, "HTTP", "Origens permitidas");
-        add(configs, SecurityPropertiesConstants.HTTP_CORS_ALLOWED_METHODS, securityProperties.getHttp().getCorsAllowedMethods(), TipoConfiguracao.STRING, "HTTP", "Métodos permitidos");
-        add(configs, SecurityPropertiesConstants.HTTP_CORS_ALLOWED_HEADERS, securityProperties.getHttp().getCorsAllowedHeaders(), TipoConfiguracao.STRING, "HTTP", "Headers permitidos");
-        add(configs, SecurityPropertiesConstants.HTTP_CSRF_ENABLED, securityProperties.getHttp().isCsrfEnabled(), TipoConfiguracao.BOOLEAN, "HTTP", "Habilitar CSRF");
-        add(configs, SecurityPropertiesConstants.HTTP_SESSION_ENABLED, securityProperties.getHttp().isSessionEnabled(), TipoConfiguracao.BOOLEAN, "HTTP", "Habilitar session");
+        add(configs, SecurityPropertiesConstants.HTTP_CORS_ENABLED, securityProperties.getHttp().isCorsEnabled(), TipoConfiguracao.BOOLEAN, "HTTP", "Habilitar CORS", false);
+        add(configs, SecurityPropertiesConstants.HTTP_CORS_ALLOWED_ORIGINS, securityProperties.getHttp().getCorsAllowedOrigins(), TipoConfiguracao.STRING, "HTTP", "Origens permitidas", false);
+        add(configs, SecurityPropertiesConstants.HTTP_CORS_ALLOWED_METHODS, securityProperties.getHttp().getCorsAllowedMethods(), TipoConfiguracao.STRING, "HTTP", "Métodos permitidos", false);
+        add(configs, SecurityPropertiesConstants.HTTP_CORS_ALLOWED_HEADERS, securityProperties.getHttp().getCorsAllowedHeaders(), TipoConfiguracao.STRING, "HTTP", "Headers permitidos", false);
+        add(configs, SecurityPropertiesConstants.HTTP_CSRF_ENABLED, securityProperties.getHttp().isCsrfEnabled(), TipoConfiguracao.BOOLEAN, "HTTP", "Habilitar CSRF", false);
+        add(configs, SecurityPropertiesConstants.HTTP_SESSION_ENABLED, securityProperties.getHttp().isSessionEnabled(), TipoConfiguracao.BOOLEAN, "HTTP", "Habilitar session", false);
 
         // Core
-        add(configs, SecurityPropertiesConstants.ENABLED, securityProperties.isEnabled(), TipoConfiguracao.BOOLEAN, "Security", "Habilitar módulo de segurança");
-        add(configs, SecurityPropertiesConstants.AGENT_TOOL_SCAN_PACKAGES, String.join(",", securityProperties.getAgent().getToolScanPackages()), TipoConfiguracao.STRING, "Security", "Pacotes para escaneamento de ferramentas");
+        add(configs, SecurityPropertiesConstants.ENABLED, securityProperties.isEnabled(), TipoConfiguracao.BOOLEAN, "Security", "Habilitar módulo de segurança", false);
+        add(configs, SecurityPropertiesConstants.AGENT_TOOL_SCAN_PACKAGES, String.join(",", securityProperties.getAgent().getToolScanPackages()), TipoConfiguracao.STRING, "Security", "Pacotes para escaneamento de ferramentas", true);
 
         // Swagger
-        add(configs, SecurityPropertiesConstants.SWAGGER_UI_PATH, securityProperties.getSwagger().getUiPath(), TipoConfiguracao.STRING, "Swagger", "Caminho da UI do Swagger");
-        add(configs, SecurityPropertiesConstants.SWAGGER_API_DOCS_PATH, securityProperties.getSwagger().getApiDocsPath(), TipoConfiguracao.STRING, "Swagger", "Caminho dos documentos da API");
-        add(configs, SecurityPropertiesConstants.SWAGGER_API_DOCS_YAML, securityProperties.getSwagger().getApiDocsYaml(), TipoConfiguracao.STRING, "Swagger", "Caminho do YAML dos documentos da API");
+        add(configs, SecurityPropertiesConstants.SWAGGER_UI_PATH, securityProperties.getSwagger().getUiPath(), TipoConfiguracao.STRING, "Swagger", "Caminho da UI do Swagger", true);
+        add(configs, SecurityPropertiesConstants.SWAGGER_API_DOCS_PATH, securityProperties.getSwagger().getApiDocsPath(), TipoConfiguracao.STRING, "Swagger", "Caminho dos documentos da API", true);
+        add(configs, SecurityPropertiesConstants.SWAGGER_API_DOCS_YAML, securityProperties.getSwagger().getApiDocsYaml(), TipoConfiguracao.STRING, "Swagger", "Caminho do YAML dos documentos da API", true);
 
         // OpenAPI
-        add(configs, SecurityPropertiesConstants.SWAGGER_OPENAPI_TITLE, securityProperties.getSwagger().getOpenapiTitle(), TipoConfiguracao.STRING, "Swagger", "Título da API na documentação");
-        add(configs, SecurityPropertiesConstants.SWAGGER_OPENAPI_DESCRIPTION, securityProperties.getSwagger().getOpenapiDescription(), TipoConfiguracao.STRING, "Swagger", "Descrição da API na documentação");
-        add(configs, SecurityPropertiesConstants.SWAGGER_OPENAPI_VERSION, securityProperties.getSwagger().getOpenapiVersion(), TipoConfiguracao.STRING, "Swagger", "Versão da API na documentação");
-        add(configs, SecurityPropertiesConstants.SWAGGER_SECURITY_SCHEME_NAME, securityProperties.getSwagger().getSecuritySchemeName(), TipoConfiguracao.STRING, "Swagger", "Nome do esquema de segurança");
-        add(configs, SecurityPropertiesConstants.SWAGGER_SECURITY_SCHEME, securityProperties.getSwagger().getSecurityScheme(), TipoConfiguracao.STRING, "Swagger", "Tipo de esquema de segurança");
-        add(configs, SecurityPropertiesConstants.SWAGGER_SECURITY_BEARER_FORMAT, securityProperties.getSwagger().getSecurityBearerFormat(), TipoConfiguracao.STRING, "Swagger", "Formato do bearer token");
+        add(configs, SecurityPropertiesConstants.SWAGGER_OPENAPI_TITLE, securityProperties.getSwagger().getOpenapiTitle(), TipoConfiguracao.STRING, "Swagger", "Título da API na documentação", true);
+        add(configs, SecurityPropertiesConstants.SWAGGER_OPENAPI_DESCRIPTION, securityProperties.getSwagger().getOpenapiDescription(), TipoConfiguracao.STRING, "Swagger", "Descrição da API na documentação", true);
+        add(configs, SecurityPropertiesConstants.SWAGGER_OPENAPI_VERSION, securityProperties.getSwagger().getOpenapiVersion(), TipoConfiguracao.STRING, "Swagger", "Versão da API na documentação", true);
+        add(configs, SecurityPropertiesConstants.SWAGGER_SECURITY_SCHEME_NAME, securityProperties.getSwagger().getSecuritySchemeName(), TipoConfiguracao.STRING, "Swagger", "Nome do esquema de segurança", true);
+        add(configs, SecurityPropertiesConstants.SWAGGER_SECURITY_SCHEME, securityProperties.getSwagger().getSecurityScheme(), TipoConfiguracao.STRING, "Swagger", "Tipo de esquema de segurança", true);
+        add(configs, SecurityPropertiesConstants.SWAGGER_SECURITY_BEARER_FORMAT, securityProperties.getSwagger().getSecurityBearerFormat(), TipoConfiguracao.STRING, "Swagger", "Formato do bearer token", true);
 
         return configs;
     }
 
-    private void add(List<ConfiguracaoSistemaDTO<?>> configs, String chave, Object valor, TipoConfiguracao tipo, String categoria, String descricao) {
+    private void add(List<ConfiguracaoSistemaDTO<?>> configs, String chave, Object valor, TipoConfiguracao tipo, String categoria, String descricao, boolean somenteLeitura) {
         configs.add(ConfiguracaoSistemaDTO.builder()
             .modulo(getModulo())
             .chave(chave)
@@ -244,6 +244,7 @@ public class SecurityConfigurationProvider implements ConfigurationProvider {
             .tipo(tipo)
             .categoria(categoria)
             .descricao(descricao)
+            .somenteLeitura(somenteLeitura)
             .build());
     }
 

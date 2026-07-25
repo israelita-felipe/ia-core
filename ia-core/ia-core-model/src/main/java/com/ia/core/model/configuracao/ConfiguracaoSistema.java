@@ -59,7 +59,7 @@ public abstract class ConfiguracaoSistema extends BaseEntity {
     @Column(nullable = false)
     private String categoria;
 
-    /**
+/**
      * Descrição da configuração.
      */
     @Column
@@ -73,4 +73,13 @@ public abstract class ConfiguracaoSistema extends BaseEntity {
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     private TipoConfiguracao tipo;
+
+    /**
+     * Indicativo de que a configuração é somente leitura.
+     * <p>
+     * Configurações somente leitura não podem ser modificadas pelo usuário,
+     * mas são exibidas para visualização. Por padrão é true.
+     */
+    @Column(nullable = false)
+    private boolean somenteLeitura = true;
 }
