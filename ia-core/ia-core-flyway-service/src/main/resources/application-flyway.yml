@@ -7,3 +7,14 @@ spring:
     create-schemas: true
     outOfOrder: true
     validateMigrationNaming: false
+    quote-identifiers: true
+    installed-rank-column: installed_rank
+    version-column: version
+    description-column: description
+    type-column: type
+    script-column: script
+    checksum-column: checksum
+    installed-on-column: installed_on
+    installed-by-column: installed_by
+    execution-time-column: execution_time
+    success-column: success

@@ -37,35 +37,35 @@ public abstract class FlywayExecution
      * Flyway, não é gerado automaticamente.
      */
     @Id
-    @Column(name = "installed_rank")
+    @Column(name = "\"installed_rank\"")
     private Long id;
 
-    @Column(name = "version", length = 50, insertable = false,
+    @Column(name = "\"version\"", length = 50, insertable = false,
         updatable = false)
     private String migrationVersion;
 
-    @Column(name = "description", length = 200)
+    @Column(name = "\"description\"", length = 200)
     private String description;
 
-    @Column(name = "type", length = 20)
+    @Column(name = "\"type\"", length = 20)
     private String type;
 
-    @Column(name = "script", length = 1000)
+    @Column(name = "\"script\"", length = 1000)
     private String script;
 
-    @Column(name = "checksum")
+    @Column(name = "\"checksum\"")
     private Integer checksum;
 
-    @Column(name = "installed_by", length = 100)
+    @Column(name = "\"installed_by\"", length = 100)
     private String installedBy;
 
-    @Column(name = "installed_on")
+    @Column(name = "\"installed_on\"")
     private LocalDateTime installedOn;
 
-    @Column(name = "execution_time")
+    @Column(name = "\"execution_time\"")
     private Integer executionTime;
 
-    @Column(name = "success")
+    @Column(name = "\"success\"")
     private Boolean success;
 
 }

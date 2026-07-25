@@ -4,6 +4,7 @@ import com.ia.core.flyway.model.FlywayExecution;
 import com.ia.core.flyway.service.model.flywayexecution.FlywayExecutionUseCase;
 import com.ia.core.flyway.service.model.flywayexecution.dto.FlywayExecutionDTO;
 import com.ia.core.flyway.service.model.flywayexecution.dto.FlywayExecutionTranslator;
+import com.ia.core.flyway.service.model.flywayexecution.dto.FlywayMigrationResultDTO;
 import com.ia.core.security.service.model.authorization.CoreSecurityAuthorizationManager;
 import com.ia.core.security.view.manager.CountSecuredViewBaseManager;
 import com.ia.core.security.view.manager.FindSecuredViewBaseManager;
@@ -35,6 +36,7 @@ public class FlywayExecutionManager<TModel extends FlywayExecution, T extends Fl
         super(config);
     }
 
+
     @Override
     public FlywayExecutionManagerConfig<TModel, T> getConfig() {
         return (FlywayExecutionManagerConfig<TModel, T>) super.getConfig();
@@ -65,9 +67,43 @@ public class FlywayExecutionManager<TModel extends FlywayExecution, T extends Fl
         return getClient().findAllSuccessful(request);
     }
 
+    // =========================================================================
+    // Operacoes de execucao do Flyway
+    // =========================================================================
+
     @Override
     public Page<T> listFailed(SearchRequestDTO request) {
         return getClient().findAllFailed(request);
+    }
+
+    @Override
+    public FlywayMigrationResultDTO migrate() {
+        return getClient().migrate();
+    }
+
+    @Override
+    public FlywayMigrationResultDTO migrateToVersion(String targetVersion) {
+        return getClient().migrateToVersion(targetVersion);
+    }
+
+    @Override
+    public FlywayMigrationResultDTO repair() {
+        return getClient().repair();
+    }
+
+    @Override
+    public FlywayMigrationResultDTO baseline(String version, String description) {
+        return getClient().baseline(version, description);
+    }
+
+    @Override
+    public FlywayMigrationResultDTO validate() {
+        return getClient().validate();
+    }
+
+    @Override
+    public FlywayMigrationResultDTO clean() {
+        return getClient().clean();
     }
 
 }

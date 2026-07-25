@@ -54,6 +54,11 @@ public final class FlywayExecutionTranslator {
     public static final class MESSAGE {
         public static final String MIGRATION_APPLIED = "flyway.execution.message.migration.applied";
         public static final String MIGRATION_FAILED = "flyway.execution.message.migration.failed";
+        public static final String REPAIR_SUCCESS = "flyway.execution.message.repair.success";
+        public static final String CLEAN_SUCCESS = "flyway.execution.message.clean.success";
+        public static final String BASELINE_SUCCESS = "flyway.execution.message.baseline.success";
+        public static final String VALIDATE_SUCCESS = "flyway.execution.message.validate.success";
+        public static final String VALIDATE_FAILED = "flyway.execution.message.validate.failed";
     }
 
     /**
@@ -85,9 +90,33 @@ public final class FlywayExecutionTranslator {
     public static final String TYPE = "flyway.execution.type";
     public static final String SCRIPT = "flyway.execution.script";
     public static final String CHECKSUM = "flyway.execution.checksum";
-    public static final String INSTALLED_BY = "flyway.execution.installed_by";
-    public static final String INSTALLED_ON = "flyway.execution.installed_on";
+    public static final String INSTALLED_BY = "flyway.execution.installed.by";
+    public static final String INSTALLED_ON = "flyway.execution.installed.on";
     public static final String EXECUTION_TIME = "flyway.execution.execution_time";
     public static final String SUCCESS = "flyway.execution.success";
     public static final String RANK = "flyway.execution.installed_rank";
+
+    /**
+     * Action labels para botoes da pagina.
+     */
+    public static final class ACTION {
+        public static final String MIGRATE = "flyway.execution.action.migrate";
+        public static final String MIGRATE_TO_VERSION = "flyway.execution.action.migrate.to.version";
+        public static final String REPAIR = "flyway.execution.action.repair";
+        public static final String BASELINE = "flyway.execution.action.baseline";
+        public static final String CLEAN = "flyway.execution.action.clean";
+        public static final String VALIDATE = "flyway.execution.action.validate";
+    }
+
+    /**
+     * Help texts para actions.
+     */
+    public static final class HELP_ACTION {
+        public static final String MIGRATE = "flyway.execution.help.action.migrate";
+        public static final String MIGRATE_TO_VERSION = "flyway.execution.help.action.migrate.to.version";
+        public static final String REPAIR = "flyway.execution.help.action.repair";
+        public static final String BASELINE = "flyway.execution.help.action.baseline";
+        public static final String CLEAN = "flyway.execution.help.action.clean";
+        public static final String VALIDATE = "flyway.execution.help.action.validate";
+    }
 }

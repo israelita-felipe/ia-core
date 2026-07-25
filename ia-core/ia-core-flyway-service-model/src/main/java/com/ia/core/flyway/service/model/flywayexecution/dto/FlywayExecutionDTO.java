@@ -1,6 +1,7 @@
 package com.ia.core.flyway.service.model.flywayexecution.dto;
 
 import com.ia.core.flyway.model.FlywayExecution;
+import com.ia.core.service.dto.AbstractDTO;
 import com.ia.core.service.dto.entity.AbstractBaseEntityDTO;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -31,11 +32,16 @@ import java.util.Set;
 @NoArgsConstructor
 @AllArgsConstructor
 @EqualsAndHashCode(callSuper = true)
-public class FlywayExecutionDTO<T extends FlywayExecution> extends AbstractBaseEntityDTO<T> {
+public class FlywayExecutionDTO<T extends FlywayExecution> extends AbstractDTO<T> {
 
-    /** Serial UID */
+    /**
+     * Serial UID
+     */
     private static final long serialVersionUID = 1L;
-
+    /**
+     * Identificador da execução
+     */
+    private Long id;
     /**
      * Versão da migração (mapeia para coluna version do Flyway).
      */

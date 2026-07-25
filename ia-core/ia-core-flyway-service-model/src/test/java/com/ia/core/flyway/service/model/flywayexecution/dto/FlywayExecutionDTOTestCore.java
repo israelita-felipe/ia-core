@@ -25,7 +25,6 @@ class FlywayExecutionDTOTestCore extends CoreDTOUnitTest<FlywayExecutionDTO<Flyw
     void deveCriarDTOComBuilder() {
         FlywayExecutionDTO<FlywayExecution> dto = FlywayExecutionDTO.<FlywayExecution>builder()
             .id(1L)
-            .version(1L)
             .migrationVersion("1.0.0")
             .description("Create users table")
             .type("SQL")

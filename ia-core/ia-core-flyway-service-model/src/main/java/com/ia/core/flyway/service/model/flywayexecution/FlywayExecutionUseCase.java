@@ -2,6 +2,7 @@ package com.ia.core.flyway.service.model.flywayexecution;
 
 import com.ia.core.flyway.model.FlywayExecution;
 import com.ia.core.flyway.service.model.flywayexecution.dto.FlywayExecutionDTO;
+import com.ia.core.flyway.service.model.flywayexecution.dto.FlywayMigrationResultDTO;
 import com.ia.core.service.dto.request.SearchRequestDTO;
 import com.ia.core.service.usecase.ReadOnlyUseCase;
 import org.springframework.data.domain.Page;
@@ -31,5 +32,75 @@ public interface FlywayExecutionUseCase<T extends FlywayExecution, D extends Fly
    * @return lista de execuções falhadas
    */
   Page<D> listFailed(SearchRequestDTO request);
+
+  // =========================================================================
+  // Operacoes de execucao do Flyway
+  // =========================================================================
+
+  /**
+   * Executa todas as migracoes pendentes do Flyway.
+   *
+   * <p>Aplica todas as migrations pendentes que ainda nao foram executadas
+   * no banco de dados.
+   *
+   * @return resultado da operacao com sucesso/erro e quantidade de migrations
+   *         aplicadas
+   */
+  FlywayMigrationResultDTO migrate();
+
+  /**
+   * Executa migracoes ate uma versao especifica.
+   *
+   * <p>Aplica todas as migrations pendentes ate a versao alvo informada.
+   * Utl para migracoes direcionadas ou reexecucao parcial.
+   *
+   * @param targetVersion versao alvo das migracoes (ex: "1.5.0")
+   * @return resultado da operacao com sucesso/erro e quantidade de migrations
+   *         aplicadas
+   */
+  FlywayMigrationResultDTO migrateToVersion(String targetVersion);
+
+  /**
+   * Repara o schema history do Flyway.
+   *
+   * <p>Remove entradas com falha, ajusta checksums e corrige o estado do
+   * flyway_schema_history. le em conta migracoes com problema.
+   *
+   * @return resultado da operacao com sucesso/erro
+   */
+  FlywayMigrationResultDTO repair();
+
+  /**
+   * Marca o estado atual do banco como baseline.
+   *
+   * <p>Util para inicializar o Flyway em bancos ja existentes, marcando a
+   * situacao atual como baseline e permitindo que migrations futuras sejam
+   * aplicadas.
+   *
+   * @param version     versao do baseline
+   * @param description descricao do baseline
+   * @return resultado da operacao com sucesso/erro
+   */
+  FlywayMigrationResultDTO baseline(String version, String description);
+
+  /**
+   * Valida o state do Flyway.
+   *
+   * <p>Verifica se todas as migrations aplicadas tem checksums validos e se
+   * não ha conflitos. .
+   *
+   * @return resultado da operacao com sucesso/erro
+   */
+  FlywayMigrationResultDTO validate();
+
+  /**
+   * Limpa todos os objetos gerenciados pelo Flyway do schema.
+   *
+   * <p>Remove todas as tabelas, views, procedimentos e outros objetos do
+   * schema gerenciado pelo Flyway. <strong>Operacao perigosa e nao reversivel!</strong>
+   *
+   * @return resultado da operacao com sucesso/erro
+   */
+  FlywayMigrationResultDTO clean();
 
 }
