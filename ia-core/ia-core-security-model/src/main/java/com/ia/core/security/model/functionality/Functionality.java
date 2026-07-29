@@ -9,7 +9,6 @@ import java.util.Set;
  * Responsável por gerenciar as funcionalidades relacionadas a Functionality
  * dentro do sistema.
  *
- * @author IA
  * @since 1.0
  */
 public interface Functionality

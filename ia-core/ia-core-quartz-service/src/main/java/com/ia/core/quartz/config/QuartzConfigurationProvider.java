@@ -3,6 +3,7 @@ package com.ia.core.quartz.config;
 import com.ia.core.model.configuracao.TipoConfiguracao;
 import com.ia.core.quartz.model.QuartzModel;
 import com.ia.core.service.configuracao.ConfigurationProvider;
+import com.ia.core.service.configuracao.ConfigPropertyUtils;
 import com.ia.core.service.configuracao.dto.ConfiguracaoSistemaDTO;
 import lombok.Getter;
 import lombok.extern.slf4j.Slf4j;
@@ -98,12 +99,7 @@ public class QuartzConfigurationProvider implements ConfigurationProvider {
         String chave = config.getChave();
         String valor = config.getValor();
 
-        int index = configurations.indexOf(config);
-        if (index != -1) {
-            configurations.set(index, config);
-        } else {
-            configurations.add(config);
-        }
+        ConfigPropertyUtils.aplicarConfiguracao(configurations, config);
 
         QuartzProperties.SchedulerConfig scheduler = quartzProperties.getScheduler();
         QuartzProperties.ThreadPoolConfig threadPool = quartzProperties.getThreadPool();
@@ -278,15 +274,8 @@ public class QuartzConfigurationProvider implements ConfigurationProvider {
     }
 
     private void add(List<ConfiguracaoSistemaDTO<?>> configs, String chave, Object valor, TipoConfiguracao tipo, String categoria, String descricao, boolean somenteLeitura) {
-        configs.add(ConfiguracaoSistemaDTO.builder()
-            .modulo(getModulo())
-            .chave(chave)
-            .valor(convertValue(valor))
-            .tipo(tipo)
-            .categoria(categoria)
-            .descricao(descricao)
-            .somenteLeitura(somenteLeitura)
-            .build());
+        configs.add(ConfigPropertyUtils.criarConfiguracao(
+                getModulo(), chave, valor, tipo, categoria, descricao, somenteLeitura));
     }
 
     private String convertValue(Object valor) {
@@ -331,22 +320,12 @@ public class QuartzConfigurationProvider implements ConfigurationProvider {
 
         // Configurações do Scheduler
         QuartzProperties.SchedulerConfig scheduler = quartzProperties.getScheduler();
-        if (scheduler.getInstanceName() != null) {
-            properties.setProperty(QuartzPropertiesConstants.SCHEDULER_INSTANCE_NAME, scheduler.getInstanceName());
-        }
-        if (scheduler.getInstanceId() != null) {
-            properties.setProperty(QuartzPropertiesConstants.SCHEDULER_INSTANCE_ID, scheduler.getInstanceId());
-        }
-        if (scheduler.getInstanceIdGeneratorClass() != null) {
-            properties.setProperty(QuartzPropertiesConstants.SCHEDULER_INSTANCE_ID_GENERATOR_CLASS, scheduler.getInstanceIdGeneratorClass());
-        }
-        if (scheduler.getThreadName() != null) {
-            properties.setProperty(QuartzPropertiesConstants.SCHEDULER_THREAD_NAME, scheduler.getThreadName());
-        }
-        properties.setProperty(QuartzPropertiesConstants.SCHEDULER_MAKE_THREAD_DAEMON,
-            String.valueOf(scheduler.isMakeSchedulerThreadDaemon()));
-        properties.setProperty(QuartzPropertiesConstants.SCHEDULER_THREADS_INHERIT_CONTEXT,
-            String.valueOf(scheduler.isThreadsInheritContextClassLoaderOfInitializer()));
+        ConfigPropertyUtils.setProperty(properties, QuartzPropertiesConstants.SCHEDULER_INSTANCE_NAME, scheduler.getInstanceName());
+        ConfigPropertyUtils.setProperty(properties, QuartzPropertiesConstants.SCHEDULER_INSTANCE_ID, scheduler.getInstanceId());
+        ConfigPropertyUtils.setProperty(properties, QuartzPropertiesConstants.SCHEDULER_INSTANCE_ID_GENERATOR_CLASS, scheduler.getInstanceIdGeneratorClass());
+        ConfigPropertyUtils.setProperty(properties, QuartzPropertiesConstants.SCHEDULER_THREAD_NAME, scheduler.getThreadName());
+        ConfigPropertyUtils.setBooleanProperty(properties, QuartzPropertiesConstants.SCHEDULER_MAKE_THREAD_DAEMON, scheduler.isMakeSchedulerThreadDaemon());
+        ConfigPropertyUtils.setBooleanProperty(properties, QuartzPropertiesConstants.SCHEDULER_THREADS_INHERIT_CONTEXT, scheduler.isThreadsInheritContextClassLoaderOfInitializer());
 
         if (scheduler.getIdleWaitTime() != null) {
             properties.setProperty(QuartzPropertiesConstants.SCHEDULER_IDLE_WAIT_TIME,
@@ -356,19 +335,11 @@ public class QuartzConfigurationProvider implements ConfigurationProvider {
             properties.setProperty(QuartzPropertiesConstants.SCHEDULER_DB_FAILURE_RETRY_INTERVAL,
                 String.valueOf(scheduler.getDbFailureRetryInterval().toMillis()));
         }
-        if (scheduler.getClassLoadHelperClass() != null) {
-            properties.setProperty(QuartzPropertiesConstants.SCHEDULER_CLASS_LOAD_HELPER_CLASS, scheduler.getClassLoadHelperClass());
-        }
-        if (scheduler.getJobFactoryClass() != null) {
-            properties.setProperty(QuartzPropertiesConstants.SCHEDULER_JOB_FACTORY_CLASS, scheduler.getJobFactoryClass());
-        }
-        if (scheduler.getUserTransactionUrl() != null) {
-            properties.setProperty(QuartzPropertiesConstants.SCHEDULER_USER_TRANSACTION_URL, scheduler.getUserTransactionUrl());
-        }
-        properties.setProperty(QuartzPropertiesConstants.SCHEDULER_WRAP_JOB_IN_TRANSACTION,
-            String.valueOf(scheduler.isWrapJobExecutionInUserTransaction()));
-        properties.setProperty(QuartzPropertiesConstants.SCHEDULER_SKIP_UPDATE_CHECK,
-            String.valueOf(scheduler.isSkipUpdateCheck()));
+        ConfigPropertyUtils.setProperty(properties, QuartzPropertiesConstants.SCHEDULER_CLASS_LOAD_HELPER_CLASS, scheduler.getClassLoadHelperClass());
+        ConfigPropertyUtils.setProperty(properties, QuartzPropertiesConstants.SCHEDULER_JOB_FACTORY_CLASS, scheduler.getJobFactoryClass());
+        ConfigPropertyUtils.setProperty(properties, QuartzPropertiesConstants.SCHEDULER_USER_TRANSACTION_URL, scheduler.getUserTransactionUrl());
+        ConfigPropertyUtils.setBooleanProperty(properties, QuartzPropertiesConstants.SCHEDULER_WRAP_JOB_IN_TRANSACTION, scheduler.isWrapJobExecutionInUserTransaction());
+        ConfigPropertyUtils.setBooleanProperty(properties, QuartzPropertiesConstants.SCHEDULER_SKIP_UPDATE_CHECK, scheduler.isSkipUpdateCheck());
         properties.setProperty(QuartzPropertiesConstants.SCHEDULER_BATCH_TRIGGER_MAX_COUNT,
             String.valueOf(scheduler.getBatchTriggerAcquisitionMaxCount()));
         properties.setProperty(QuartzPropertiesConstants.SCHEDULER_BATCH_TRIGGER_FIRE_AHEAD_TIME_WINDOW,
@@ -376,55 +347,38 @@ public class QuartzConfigurationProvider implements ConfigurationProvider {
 
         // Configurações do ThreadPool
         QuartzProperties.ThreadPoolConfig threadPool = quartzProperties.getThreadPool();
-        properties.setProperty(QuartzPropertiesConstants.THREAD_POOL_CLASS, threadPool.getThreadPoolClass());
-        properties.setProperty(QuartzPropertiesConstants.THREAD_POOL_THREAD_COUNT, String.valueOf(threadPool.getThreadCount()));
-        properties.setProperty(QuartzPropertiesConstants.THREAD_POOL_THREAD_PRIORITY, String.valueOf(threadPool.getThreadPriority()));
-        properties.setProperty(QuartzPropertiesConstants.THREAD_POOL_MAKE_THREADS_DAEMONS,
-            String.valueOf(threadPool.isMakeThreadsDaemons()));
+        ConfigPropertyUtils.setProperty(properties, QuartzPropertiesConstants.THREAD_POOL_CLASS, threadPool.getThreadPoolClass());
+        ConfigPropertyUtils.setProperty(properties, QuartzPropertiesConstants.THREAD_POOL_THREAD_COUNT, String.valueOf(threadPool.getThreadCount()));
+        ConfigPropertyUtils.setProperty(properties, QuartzPropertiesConstants.THREAD_POOL_THREAD_PRIORITY, String.valueOf(threadPool.getThreadPriority()));
+        ConfigPropertyUtils.setBooleanProperty(properties, QuartzPropertiesConstants.THREAD_POOL_MAKE_THREADS_DAEMONS, threadPool.isMakeThreadsDaemons());
 
         // Configurações do JobStore
         QuartzProperties.JobStoreConfig jobStore = quartzProperties.getJobStore();
-        if (jobStore.getJobStoreClass() != null) {
-            properties.setProperty(QuartzPropertiesConstants.JOB_STORE_CLASS, jobStore.getJobStoreClass());
-        }
-        if (jobStore.getDriverDelegateClass() != null) {
-            properties.setProperty(QuartzPropertiesConstants.JOB_STORE_DRIVER_DELEGATE_CLASS, jobStore.getDriverDelegateClass());
-        }
-        if (jobStore.getDataSourceName() != null) {
-            properties.setProperty(QuartzPropertiesConstants.JOB_STORE_DATA_SOURCE, jobStore.getDataSourceName());
-        }
-        if (jobStore.getTablePrefix() != null) {
-            properties.setProperty(QuartzPropertiesConstants.JOB_STORE_TABLE_PREFIX, jobStore.getTablePrefix());
-        }
-        properties.setProperty(QuartzPropertiesConstants.JOB_STORE_USE_PROPERTIES, String.valueOf(jobStore.isUseProperties()));
+        ConfigPropertyUtils.setProperty(properties, QuartzPropertiesConstants.JOB_STORE_CLASS, jobStore.getJobStoreClass());
+        ConfigPropertyUtils.setProperty(properties, QuartzPropertiesConstants.JOB_STORE_DRIVER_DELEGATE_CLASS, jobStore.getDriverDelegateClass());
+        ConfigPropertyUtils.setProperty(properties, QuartzPropertiesConstants.JOB_STORE_DATA_SOURCE, jobStore.getDataSourceName());
+        ConfigPropertyUtils.setProperty(properties, QuartzPropertiesConstants.JOB_STORE_TABLE_PREFIX, jobStore.getTablePrefix());
+        ConfigPropertyUtils.setBooleanProperty(properties, QuartzPropertiesConstants.JOB_STORE_USE_PROPERTIES, jobStore.isUseProperties());
+
         if (jobStore.getMisfireThreshold() != null) {
             properties.setProperty(QuartzPropertiesConstants.JOB_STORE_MISFIRE_THRESHOLD,
                 String.valueOf(jobStore.getMisfireThreshold().toMillis()));
         }
-        properties.setProperty(QuartzPropertiesConstants.JOB_STORE_IS_CLUSTERED, String.valueOf(jobStore.isClustered()));
+        ConfigPropertyUtils.setBooleanProperty(properties, QuartzPropertiesConstants.JOB_STORE_IS_CLUSTERED, jobStore.isClustered());
+
         if (jobStore.getClusterCheckinInterval() != null) {
             properties.setProperty(QuartzPropertiesConstants.JOB_STORE_CLUSTER_CHECKIN_INTERVAL,
                 String.valueOf(jobStore.getClusterCheckinInterval().toMillis()));
         }
         properties.setProperty(QuartzPropertiesConstants.JOB_STORE_MAX_MISFIRES,
             String.valueOf(jobStore.getMaxMisfiresToHandleAtATime()));
-        properties.setProperty(QuartzPropertiesConstants.JOB_STORE_DONT_SET_AUTO_COMMIT_FALSE,
-            String.valueOf(jobStore.isDontSetAutoCommitFalse()));
-        if (jobStore.getSelectWithLockSql() != null) {
-            properties.setProperty(QuartzPropertiesConstants.JOB_STORE_SELECT_WITH_LOCK_SQL, jobStore.getSelectWithLockSql());
-        }
-        properties.setProperty(QuartzPropertiesConstants.JOB_STORE_TX_ISOLATION_SERIALIZABLE,
-            String.valueOf(jobStore.isTxIsolationLevelSerializable()));
-        properties.setProperty(QuartzPropertiesConstants.JOB_STORE_ACQUIRE_TRIGGERS_WITHIN_LOCK,
-            String.valueOf(jobStore.isAcquireTriggersWithinLock()));
-        if (jobStore.getLockHandlerClass() != null) {
-            properties.setProperty(QuartzPropertiesConstants.JOB_STORE_LOCK_HANDLER_CLASS, jobStore.getLockHandlerClass());
-        }
-        if (jobStore.getDriverDelegateInitString() != null) {
-            properties.setProperty(QuartzPropertiesConstants.JOB_STORE_DRIVER_DELEGATE_INIT_STRING, jobStore.getDriverDelegateInitString());
-        }
-        properties.setProperty(QuartzPropertiesConstants.JOB_STORE_USE_ENHANCED_STATEMENTS,
-            String.valueOf(jobStore.isUseEnhancedStatements()));
+        ConfigPropertyUtils.setBooleanProperty(properties, QuartzPropertiesConstants.JOB_STORE_DONT_SET_AUTO_COMMIT_FALSE, jobStore.isDontSetAutoCommitFalse());
+        ConfigPropertyUtils.setProperty(properties, QuartzPropertiesConstants.JOB_STORE_SELECT_WITH_LOCK_SQL, jobStore.getSelectWithLockSql());
+        ConfigPropertyUtils.setBooleanProperty(properties, QuartzPropertiesConstants.JOB_STORE_TX_ISOLATION_SERIALIZABLE, jobStore.isTxIsolationLevelSerializable());
+        ConfigPropertyUtils.setBooleanProperty(properties, QuartzPropertiesConstants.JOB_STORE_ACQUIRE_TRIGGERS_WITHIN_LOCK, jobStore.isAcquireTriggersWithinLock());
+        ConfigPropertyUtils.setProperty(properties, QuartzPropertiesConstants.JOB_STORE_LOCK_HANDLER_CLASS, jobStore.getLockHandlerClass());
+        ConfigPropertyUtils.setProperty(properties, QuartzPropertiesConstants.JOB_STORE_DRIVER_DELEGATE_INIT_STRING, jobStore.getDriverDelegateInitString());
+        ConfigPropertyUtils.setBooleanProperty(properties, QuartzPropertiesConstants.JOB_STORE_USE_ENHANCED_STATEMENTS, jobStore.isUseEnhancedStatements());
 
         return properties;
     }

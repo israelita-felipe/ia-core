@@ -13,7 +13,6 @@ import com.vaadin.flow.component.textfield.TextField;
  * Responsável por gerenciar as funcionalidades relacionadas a TemplateFormView
  * dentro do sistema.
  *
- * @author IA
  * @since 1.0
  */
 public class TemplateFormView

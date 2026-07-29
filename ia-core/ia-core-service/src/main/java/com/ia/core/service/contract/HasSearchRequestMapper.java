@@ -4,7 +4,7 @@ import com.ia.core.service.mapper.SearchRequestMapper;
 
 /**
  * Interface segregada para acesso ao mapper de requisição de busca.
- * 
+ *
  * Princípio: ISP (Interface Segregation Principle)
  * Responsabilidade Única: Fornecer acesso ao search request mapper.
  *

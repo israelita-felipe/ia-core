@@ -19,7 +19,7 @@ package com.ia.core.model.projection;
  * @author Israel Araújo
  */
 public interface EntityProjection {
-    
+
     /**
      * Marker method para identificar que é uma projection.
      * Não possui implementação - serve apenas para type checking.

@@ -14,7 +14,6 @@ import org.springframework.data.repository.NoRepositoryBean;
  * Responsável por gerenciar as funcionalidades relacionadas a AttachmentRepository
  * dentro do sistema.
  *
- * @author IA
  * @since 1.0
  */
 @NoRepositoryBean

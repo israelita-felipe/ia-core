@@ -8,9 +8,9 @@ package com.ia.core.service.translator;
 @SuppressWarnings("javadoc")
 public class CoreApplicationTranslator {
 
-    /**
-     * Chaves de tradução para labels.
-     */
+/**
+       * Chaves de tradução para labels.
+       */
     public static final class LABEL {
         public static final String APPLICATION_NAME = "application.name";
         public static final String DETALHAR = "detalhar";
@@ -20,6 +20,8 @@ public class CoreApplicationTranslator {
         public static final String HOJE = "hoje";
         public static final String FILTER = "filter";
         public static final String REPORTS = "reports";
+        public static final String ERROR_CODE = "error.code";
+        public static final String CORRELATION_ID = "error.correlation.id";
     }
 
     /**

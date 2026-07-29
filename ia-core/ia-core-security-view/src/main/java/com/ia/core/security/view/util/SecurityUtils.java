@@ -9,7 +9,6 @@ import org.springframework.security.web.authentication.logout.SecurityContextLog
  * Responsável por gerenciar as funcionalidades relacionadas a SecurityUtils
  * dentro do sistema.
  *
- * @author IA
  * @since 1.0
  */
 public class SecurityUtils {

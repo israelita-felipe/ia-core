@@ -8,9 +8,6 @@ import com.ia.core.view.components.page.viewModel.CollectionPageViewModelConfig;
 import com.ia.core.view.manager.collection.DefaultCollectionBaseManager;
 import lombok.Getter;
 
-/**
- *
- */
 
 /**
  * Classe de configuração para attachment collection page view model.
@@ -18,7 +15,6 @@ import lombok.Getter;
  * Responsável por gerenciar as funcionalidades relacionadas a AttachmentCollectionPageViewModelConfig
  * dentro do sistema.
  *
- * @author IA
  * @since 1.0
  */
 
@@ -30,9 +26,7 @@ public class AttachmentCollectionPageViewModelConfig<T extends AttachmentDTO<?>>
     @Getter
     private final AttachmentManager<T> attachmentService;
 
-    /**
-     *
-     */
+
     public AttachmentCollectionPageViewModelConfig(DefaultCollectionBaseManager<T> service,
                                                    AttachmentManager<T> attachmentService) {
         super(service);

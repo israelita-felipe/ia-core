@@ -31,7 +31,6 @@ import java.util.stream.Stream;
  * Responsável por gerenciar as funcionalidades relacionadas a CoreUserDetailsService
  * dentro do sistema.
  *
- * @author IA
  * @since 1.0
  */
 @RequiredArgsConstructor

@@ -38,7 +38,7 @@ class AbstractResilienceStrategyHandlerTest {
         }
 
         @Override
-        public Object execute(com.ia.core.resilience4j.dto.ResilienceContext context, 
+        public Object execute(com.ia.core.resilience4j.dto.ResilienceContext context,
                               java.util.function.Supplier<Object> next) {
             return null;
         }

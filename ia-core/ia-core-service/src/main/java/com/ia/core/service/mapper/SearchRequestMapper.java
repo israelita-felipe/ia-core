@@ -8,7 +8,6 @@ import com.ia.core.service.dto.request.SearchRequestDTO;
  * Responsável por gerenciar as funcionalidades relacionadas a SearchRequestMapper
  * dentro do sistema.
  *
- * @author IA
  * @since 1.0
  */
 public interface SearchRequestMapper

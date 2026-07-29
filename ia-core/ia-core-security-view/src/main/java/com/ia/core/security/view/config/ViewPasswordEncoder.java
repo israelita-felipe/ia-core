@@ -8,7 +8,6 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
  * Responsável por gerenciar as funcionalidades relacionadas a ViewPasswordEncoder
  * dentro do sistema.
  *
- * @author IA
  * @since 1.0
  */
 public class ViewPasswordEncoder

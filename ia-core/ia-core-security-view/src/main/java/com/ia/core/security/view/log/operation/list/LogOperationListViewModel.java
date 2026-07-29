@@ -20,7 +20,6 @@ import java.util.List;
  * Responsável por gerenciar as funcionalidades relacionadas a LogOperationListViewModel
  * dentro do sistema.
  *
- * @author IA
  * @since 1.0
  */
 public class LogOperationListViewModel
@@ -32,9 +31,7 @@ public class LogOperationListViewModel
   private FilterRequestDTO typeFilter;
   private FilterRequestDTO idFilter;
 
-  /**
-   *
-   */
+
   public LogOperationListViewModel(LogOperationListViewModelConfig config) {
     super(config);
     this.logOperationFormViewModel = createLogOperationFormViewModel();

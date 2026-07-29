@@ -5,12 +5,12 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * Códigos de erro padronizados para a API REST.
- * 
+ *
  * Cada código contém:
  * - code: identificador técnico do erro
  * - httpStatus: status HTTP correspondente
  * - translationKey: chave para internacionalização
- * 
+ *
  * @author Israel Araújo
  */
 @Getter
@@ -62,7 +62,7 @@ public enum RestErrorCode {
 
   /**
    * Obtém o HTTP status correspondente ao código.
-   * 
+   *
    * @return int HTTP status
    */
   public int getHttpStatusValue() {

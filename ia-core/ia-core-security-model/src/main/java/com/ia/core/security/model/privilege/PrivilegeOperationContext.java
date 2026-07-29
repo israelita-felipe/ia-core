@@ -19,7 +19,6 @@ import java.util.Set;
  * Responsável por gerenciar as funcionalidades relacionadas a PrivilegeOperationContext
  * dentro do sistema.
  *
- * @author IA
  * @since 1.0
  */
 @Getter

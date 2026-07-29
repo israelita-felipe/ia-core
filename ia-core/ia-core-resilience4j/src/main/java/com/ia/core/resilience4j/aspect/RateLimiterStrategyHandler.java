@@ -91,7 +91,7 @@ public class RateLimiterStrategyHandler extends AbstractResilienceStrategyHandle
         try {
             return rateLimiter.executeSupplier(next::get);
         } catch (RequestNotPermitted e) {
-            throw new RuntimeException("RateLimiter '" + rateLimiter.getName() + 
+            throw new RuntimeException("RateLimiter '" + rateLimiter.getName() +
                     "' wait timeout exceeded. Too many requests.", e);
         }
     }

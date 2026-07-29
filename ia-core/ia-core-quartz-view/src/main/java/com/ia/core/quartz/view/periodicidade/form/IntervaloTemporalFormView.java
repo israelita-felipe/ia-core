@@ -12,7 +12,6 @@ import com.vaadin.flow.component.timepicker.TimePicker;
  * Responsável por gerenciar as funcionalidades relacionadas a IntervaloTemporalFormView
  * dentro do sistema.
  *
- * @author IA
  * @since 1.0
  */
 public class IntervaloTemporalFormView

@@ -206,7 +206,3 @@ public class ResilienceExecutionChainBuilder {
         log.info("Handlers reordered: {}", getHandlerOrder());
     }
 }
-
-
-
-

@@ -10,7 +10,6 @@ import lombok.Getter;
  * Responsável por gerenciar as funcionalidades relacionadas a SecuredLayoutViewModel
  * dentro do sistema.
  *
- * @author IA
  * @since 1.0
  */
 

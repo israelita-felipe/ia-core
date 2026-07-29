@@ -11,7 +11,6 @@ import org.springframework.stereotype.Component;
  * Responsável por gerenciar as funcionalidades relacionadas a RoleManagerConfig
  * dentro do sistema.
  *
- * @author IA
  * @since 1.0
  */
 

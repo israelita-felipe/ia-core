@@ -133,7 +133,7 @@ public class SecurityProperties {
         private String uiPath = "/swagger-ui.html";
 
         /**
-         * Caminho dos documentos da API. Padrão: /v3/api-docs/**
+         * Caminho dos documentos da API. Padrão: /v3/api-docs
          */
         private String apiDocsPath = "/v3/api-docs/**";
 

@@ -10,16 +10,13 @@ import com.ia.core.view.components.list.viewModel.IListViewModel;
 import com.ia.core.view.components.page.CollectionPageView;
 import com.ia.core.view.components.page.viewModel.ICollectionPageViewModel;
 
-/**
- *
- */
+
 /**
  * View para exibição e manipulação de scheduler config trigger collection page.
  * <p>
  * Responsável por gerenciar as funcionalidades relacionadas a SchedulerConfigTriggerCollectionPageView
  * dentro do sistema.
  *
- * @author IA
  * @since 1.0
  */
 

@@ -17,7 +17,6 @@ import java.io.ByteArrayInputStream;
  * getReportPath() herdado da classe pai.
  * </p>
  *
- * @author IA
  * @since 1.0
  */
 public abstract class AbstractJasperXMLReport

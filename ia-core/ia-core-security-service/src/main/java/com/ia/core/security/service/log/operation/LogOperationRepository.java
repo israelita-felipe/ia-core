@@ -8,7 +8,6 @@ import com.ia.core.service.repository.BaseEntityRepository;
  * Responsável por gerenciar as funcionalidades relacionadas a LogOperationRepository
  * dentro do sistema.
  *
- * @author IA
  * @since 1.0
  */
 

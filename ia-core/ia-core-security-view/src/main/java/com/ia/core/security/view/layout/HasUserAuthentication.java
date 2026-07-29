@@ -11,7 +11,6 @@ import java.util.function.Consumer;
  * Responsável por gerenciar as funcionalidades relacionadas a HasUserAuthentication
  * dentro do sistema.
  *
- * @author IA
  * @since 1.0
  */
 public interface HasUserAuthentication {

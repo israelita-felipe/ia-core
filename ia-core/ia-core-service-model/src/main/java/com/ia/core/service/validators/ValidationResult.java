@@ -34,7 +34,6 @@ import java.util.stream.Collectors;
  * }
  * </pre>
  *
- * @author IA
  * @since 1.0
  */
 

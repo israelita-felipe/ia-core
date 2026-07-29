@@ -15,7 +15,6 @@ import com.ia.core.view.components.page.viewModel.IPageViewModel;
  * Responsável por gerenciar as funcionalidades relacionadas a TemplatePageView
  * dentro do sistema.
  *
- * @author IA
  * @since 1.0
  */
 public class TemplatePageView

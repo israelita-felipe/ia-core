@@ -24,7 +24,6 @@ import java.util.stream.Stream;
  * Suporta exportação para PDF e XLS através da classe pai.
  * </p>
  *
- * @author IA
  * @since 1.0
  */
 public class DynamicJasperObjectArrayStreamReport

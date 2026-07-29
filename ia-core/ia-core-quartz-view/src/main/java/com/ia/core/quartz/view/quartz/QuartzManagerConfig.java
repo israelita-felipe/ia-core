@@ -12,7 +12,6 @@ import org.springframework.stereotype.Component;
  * Responsável por gerenciar as funcionalidades relacionadas a QuartzManagerConfig
  * dentro do sistema.
  *
- * @author IA
  * @since 1.0
  */
 

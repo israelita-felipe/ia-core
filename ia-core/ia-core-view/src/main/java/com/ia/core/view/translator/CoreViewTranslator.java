@@ -15,7 +15,6 @@ import java.util.Locale;
  * Responsável por gerenciar as funcionalidades relacionadas a CoreViewTranslator
  * dentro do sistema.
  *
- * @author IA
  * @since 1.0
  */
 public class CoreViewTranslator

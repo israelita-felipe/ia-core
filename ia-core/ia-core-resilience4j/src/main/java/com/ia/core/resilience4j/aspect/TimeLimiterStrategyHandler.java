@@ -93,7 +93,7 @@ public class TimeLimiterStrategyHandler extends AbstractResilienceStrategyHandle
             );
         } catch (TimeoutException e) {
             // Only wrap TimeoutException - these are truly caused by TimeLimiter
-            throw new RuntimeException("TimeLimiter timed out after " + 
+            throw new RuntimeException("TimeLimiter timed out after " +
                     timeLimiter.getTimeLimiterConfig().getTimeoutDuration().toMillis() + "ms", e);
         } catch (Exception e) {
             // Unwrap CompletionException to check the actual cause
@@ -101,7 +101,7 @@ public class TimeLimiterStrategyHandler extends AbstractResilienceStrategyHandle
             // For other exceptions, check if they're caused by TimeLimiter
             // If not, rethrow as-is to prevent message accumulation
             if (isCausedBy(e, TimeoutException.class)) {
-                throw new RuntimeException("TimeLimiter timed out after " + 
+                throw new RuntimeException("TimeLimiter timed out after " +
                         timeLimiter.getTimeLimiterConfig().getTimeoutDuration().toMillis() + "ms", e);
             }
             // Rethrow without wrapping to prevent nested message accumulation
@@ -110,21 +110,5 @@ public class TimeLimiterStrategyHandler extends AbstractResilienceStrategyHandle
             }
             throw new RuntimeException(e);
         }
-    }
-
-    /**
-      * Unwraps CompletionException to get the actual cause.
-      *
-      * <p>This method safely unwraps CompletionException without causing issues
-      * if the cause is null.</p>
-      */
-    private Throwable unwrapCompletionException(Throwable t) {
-        if (t instanceof java.util.concurrent.CompletionException) {
-            Throwable cause = t.getCause();
-            if (cause != null) {
-                return cause;
-            }
-        }
-        return t;
     }
 }

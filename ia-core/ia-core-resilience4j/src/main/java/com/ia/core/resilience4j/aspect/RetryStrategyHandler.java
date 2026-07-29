@@ -112,24 +112,4 @@ public class RetryStrategyHandler extends AbstractResilienceStrategyHandler<Retr
             throw new RuntimeException(cause);
         }
     }
-
-    /**
-      * Unwraps CompletionException to get the actual cause.
-      *
-      * <p>CompletableFuture.join() wraps checked exceptions in CompletionException.
-      * We need to extract the actual cause to prevent message duplication
-      * in error dialogs and logs.</p>
-      *
-      * @param throwable the exception to unwrap
-      * @return the unwrapped cause, or the original if not a CompletionException
-      */
-    private Throwable unwrapCompletionException(Throwable throwable) {
-        if (throwable instanceof java.util.concurrent.CompletionException) {
-            Throwable cause = throwable.getCause();
-            if (cause != null) {
-                return cause;
-            }
-        }
-        return throwable;
-    }
 }

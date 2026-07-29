@@ -16,7 +16,6 @@ import org.mapstruct.Mapper;
  * Responsável por gerenciar as funcionalidades relacionadas a SchedulerConfigMapper
  * dentro do sistema.
  *
- * @author IA
  * @since 1.0
  */
 @Mapper(componentModel = "spring", uses = { PeriodicidadeMapper.class, SchedulerConfigTriggerMapper.class })

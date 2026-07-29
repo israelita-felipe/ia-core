@@ -19,7 +19,6 @@ import com.vaadin.flow.data.provider.DataProvider;
  * Responsável por gerenciar as funcionalidades relacionadas a PromptFormView
  * dentro do sistema.
  *
- * @author IA
  * @since 1.0
  */
 public class PromptFormView

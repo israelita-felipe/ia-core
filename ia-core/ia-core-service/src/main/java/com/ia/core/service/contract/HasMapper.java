@@ -6,7 +6,7 @@ import com.ia.core.service.mapper.Mapper;
 
 /**
  * Interface segregada para acesso ao mapper.
- * 
+ *
  * Princípio: ISP (Interface Segregation Principle)
  * Responsabilidade Única: Fornecer acesso ao mapper.
  *

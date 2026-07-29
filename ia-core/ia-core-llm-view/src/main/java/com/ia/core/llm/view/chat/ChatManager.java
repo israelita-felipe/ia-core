@@ -15,7 +15,6 @@ import lombok.extern.slf4j.Slf4j;
  * Responsável por gerenciar as funcionalidades relacionadas a ChatManager
  * dentro do sistema.
  *
- * @author IA
  * @since 1.0
  */
 @RequiredArgsConstructor

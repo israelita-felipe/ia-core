@@ -46,4 +46,3 @@ public class ModeloMensagemFormViewModel extends FormViewModel<ModeloMensagemDTO
     return Collections.emptyList();
   }
 }
-

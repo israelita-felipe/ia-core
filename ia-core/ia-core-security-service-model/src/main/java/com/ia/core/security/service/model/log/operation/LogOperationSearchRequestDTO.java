@@ -16,7 +16,6 @@ import java.util.Map;
  * Define os filtros disponíveis para pesquisa de operações de log,
  * incluindo filtros por tipo, ID do valor e código do usuário.
  *
- * @author IA
  * @since 1.0.0
  */
 class LogOperationSearchRequestDTO

@@ -18,7 +18,6 @@ import java.util.Set;
  * Responsável por gerenciar as funcionalidades relacionadas a ServiceValidator
  * dentro do sistema.
  *
- * @author IA
  * @since 1.0
  */
 @Slf4j
@@ -40,8 +39,7 @@ public abstract class ServiceValidator<T extends Serializable>
    * @param translator {@link Translator}
    */
   public ServiceValidator(Translator translator) {
-    super();
-    this.translator = java.util.Objects.requireNonNull(translator, "Translator cannot be null");
+    this(translator, null);
   }
 
   /**
@@ -85,8 +83,6 @@ public abstract class ServiceValidator<T extends Serializable>
       chain.validate(object, result);
       log.info("DTO [{}] validado com {} regras", object, businessRules.size());
     }
-
-
   }
 
   /**

@@ -8,7 +8,6 @@ import com.ia.core.view.components.list.viewModel.ListViewModel;
  * Responsável por gerenciar as funcionalidades relacionadas a OperationItemDetailsListViewModel
  * dentro do sistema.
  *
- * @author IA
  * @since 1.0
  */
 public class OperationItemDetailsListViewModel

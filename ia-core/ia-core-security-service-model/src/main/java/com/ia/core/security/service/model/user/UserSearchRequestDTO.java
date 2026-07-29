@@ -16,7 +16,6 @@ import java.util.Map;
  * Define os filtros disponíveis para pesquisa de usuários,
  * incluindo filtros por nome e código do usuário.
  *
- * @author IA
  * @since 1.0.0
  */
 class UserSearchRequestDTO extends SearchRequestDTO {

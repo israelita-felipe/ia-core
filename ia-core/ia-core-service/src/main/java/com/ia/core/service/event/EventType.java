@@ -6,7 +6,7 @@ package com.ia.core.service.event;
  * Esta interface permite que serviços específicos definam seus próprios
  * tipos de eventos mantendo compatibilidade com o sistema genérico.
  * </p>
- * 
+ *
  * @author Israel Araújo
  */
 public interface EventType {
@@ -28,7 +28,7 @@ public interface EventType {
 
   /**
    * Retorna o nome do tipo de evento.
-   * 
+   *
    * @return Nome do tipo
    */
   String name();

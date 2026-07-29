@@ -8,7 +8,6 @@ import com.ia.core.view.components.form.viewModel.FormViewModelConfig;
  * Responsável por gerenciar as funcionalidades relacionadas a IntervaloTemporalFormViewModelConfig
  * dentro do sistema.
  *
- * @author IA
  * @since 1.0
  */
 public class IntervaloTemporalFormViewModelConfig

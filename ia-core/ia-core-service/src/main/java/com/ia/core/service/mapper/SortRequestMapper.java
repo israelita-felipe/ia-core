@@ -8,7 +8,6 @@ import com.ia.core.service.dto.sort.SortRequestDTO;
  * Responsável por gerenciar as funcionalidades relacionadas a SortRequestMapper
  * dentro do sistema.
  *
- * @author IA
  * @since 1.0
  */
 public interface SortRequestMapper

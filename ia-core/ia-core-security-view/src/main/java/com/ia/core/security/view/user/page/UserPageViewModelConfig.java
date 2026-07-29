@@ -22,7 +22,6 @@ import java.util.List;
  * Responsável por gerenciar as funcionalidades relacionadas a UserPageViewModelConfig
  * dentro do sistema.
  *
- * @author IA
  * @since 1.0
  */
 @UIScope

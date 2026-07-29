@@ -17,7 +17,6 @@ import java.util.Collection;
  * </p>
  *
  * @param <T> Tipo dos elementos na coleção de dados
- * @author IA
  * @since 1.0
  */
 public abstract class AbstractJasperCollectionReport<T>

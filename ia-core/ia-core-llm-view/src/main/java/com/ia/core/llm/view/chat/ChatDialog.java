@@ -32,7 +32,6 @@ import java.util.Objects;
  * Responsável por gerenciar as funcionalidades relacionadas a ChatDialog
  * dentro do sistema.
  *
- * @author IA
  * @since 1.0
  */
 public class ChatDialog
@@ -48,9 +47,7 @@ public class ChatDialog
   @Getter
   private Binder<ChatDialogViewModel> binder;
 
-  /**
-   *
-   */
+
   public ChatDialog(ChatDialogViewModel viewModel, Size width,
                     Size height) {
     super();
@@ -111,9 +108,7 @@ public class ChatDialog
     return askField;
   }
 
-  /**
-   *
-   */
+
   protected void createAskLayout() {
     askLayout = new FlexLayout();
     askLayout.getStyle().set("gap", "8px");
@@ -202,9 +197,7 @@ public class ChatDialog
     return responseField;
   }
 
-  /**
-   *
-   */
+
   protected Checkbox createUseTemplateAsk() {
     var field = createCheckBoxField($(ChatTranslator.TEMPLATE_CHAT),
                                     $(ChatTranslator.TEMPLATE_CHAT));

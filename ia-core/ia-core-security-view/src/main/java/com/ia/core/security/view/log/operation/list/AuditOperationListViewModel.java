@@ -20,7 +20,6 @@ import java.util.List;
  * Responsável por gerenciar as funcionalidades relacionadas a AuditOperationListViewModel
  * dentro do sistema.
  *
- * @author IA
  * @since 1.0
  */
 public class AuditOperationListViewModel
@@ -32,9 +31,7 @@ public class AuditOperationListViewModel
   private SearchRequestDTO auditSearchRequest;
   private FilterRequestDTO userFilter;
 
-  /**
-   *
-   */
+
   public AuditOperationListViewModel(AuditOperationListViewModelConfig config) {
     super(config);
     this.logOperationFormViewModel = createLogOperationFormViewModel();

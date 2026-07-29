@@ -12,7 +12,6 @@ import com.ia.core.view.components.form.viewModel.IFormViewModel;
  * Responsável por gerenciar as funcionalidades relacionadas a PromptPageViewModel
  * dentro do sistema.
  *
- * @author IA
  * @since 1.0
  */
 public class PromptPageViewModel

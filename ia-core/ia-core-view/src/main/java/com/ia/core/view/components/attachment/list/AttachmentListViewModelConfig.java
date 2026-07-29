@@ -6,9 +6,6 @@ import com.ia.core.view.components.list.viewModel.ListViewModelConfig;
 import lombok.Getter;
 import org.springframework.beans.factory.annotation.Value;
 
-/**
- *
- */
 
 /**
  * Classe de configuração para attachment list view model.
@@ -16,7 +13,6 @@ import org.springframework.beans.factory.annotation.Value;
  * Responsável por gerenciar as funcionalidades relacionadas a AttachmentListViewModelConfig
  * dentro do sistema.
  *
- * @author IA
  * @since 1.0
  */
 

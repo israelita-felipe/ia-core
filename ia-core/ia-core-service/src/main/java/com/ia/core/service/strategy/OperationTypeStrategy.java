@@ -24,7 +24,6 @@ import com.ia.core.service.event.CrudOperationType;
  * Responsável por gerenciar as funcionalidades relacionadas a OperationTypeStrategy
  * dentro do sistema.
  *
- * @author IA
  * @since 1.0
  */
 @FunctionalInterface

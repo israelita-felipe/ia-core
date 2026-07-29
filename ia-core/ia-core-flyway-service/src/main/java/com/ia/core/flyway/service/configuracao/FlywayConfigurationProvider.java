@@ -3,6 +3,7 @@ package com.ia.core.flyway.service.configuracao;
 import com.ia.core.flyway.model.FlywayModel;
 import com.ia.core.model.configuracao.TipoConfiguracao;
 import com.ia.core.service.configuracao.ConfigurationProvider;
+import com.ia.core.service.configuracao.ConfigPropertyUtils;
 import com.ia.core.service.configuracao.dto.ConfiguracaoSistemaDTO;
 import lombok.Getter;
 import lombok.extern.slf4j.Slf4j;
@@ -10,6 +11,7 @@ import org.springframework.boot.context.properties.EnableConfigurationProperties
 import org.springframework.stereotype.Component;
 
 import java.util.*;
+
 
 /**
  * Provider de configuração para o módulo Flyway.
@@ -154,12 +156,7 @@ public class FlywayConfigurationProvider implements ConfigurationProvider {
         String chave = config.getChave();
         String valor = config.getValor();
 
-        int index = configurations.indexOf(config);
-        if (index != -1) {
-            configurations.set(index, config);
-        } else {
-            configurations.add(config);
-        }
+        ConfigPropertyUtils.aplicarConfiguracao(configurations, config);
 
         switch (chave) {
             case FlywayPropertiesConstants.ENABLED -> flywayProperties.setEnabled(Boolean.parseBoolean(valor));
@@ -341,96 +338,70 @@ public class FlywayConfigurationProvider implements ConfigurationProvider {
     }
 
     private void add(List<ConfiguracaoSistemaDTO<?>> configs, String chave, Object valor, TipoConfiguracao tipo, String categoria, String descricao, boolean somenteLeitura) {
-        configs.add(ConfiguracaoSistemaDTO.builder()
-            .modulo(getModulo())
-            .chave(chave)
-            .valor(convertValue(valor))
-            .tipo(tipo)
-            .categoria(categoria)
-            .descricao(descricao)
-            .somenteLeitura(somenteLeitura)
-            .build());
+        configs.add(ConfigPropertyUtils.criarConfiguracao(
+                getModulo(), chave, valor, tipo, categoria, descricao, somenteLeitura));
     }
 
     private String convertValue(Object valor) {
-        if (valor == null) {
-            return "";
-        }
-        return String.valueOf(valor);
+        return ConfigPropertyUtils.convertValue(valor);
     }
 
     private Properties createProperties() {
         Properties properties = new Properties();
 
-        if (flywayProperties.getUrl() != null) {
-            properties.setProperty(FlywayPropertiesConstants.URL, flywayProperties.getUrl());
-        }
-        if (flywayProperties.getUser() != null) {
-            properties.setProperty(FlywayPropertiesConstants.USER, flywayProperties.getUser());
-        }
-        if (flywayProperties.getPassword() != null) {
-            properties.setProperty(FlywayPropertiesConstants.PASSWORD, flywayProperties.getPassword());
-        }
-        if (flywayProperties.getDriver() != null) {
-            properties.setProperty(FlywayPropertiesConstants.DRIVER, flywayProperties.getDriver());
-        }
+        // Connection
+        ConfigPropertyUtils.setProperty(properties, FlywayPropertiesConstants.URL, flywayProperties.getUrl());
+        ConfigPropertyUtils.setProperty(properties, FlywayPropertiesConstants.USER, flywayProperties.getUser());
+        ConfigPropertyUtils.setProperty(properties, FlywayPropertiesConstants.PASSWORD, flywayProperties.getPassword());
+        ConfigPropertyUtils.setProperty(properties, FlywayPropertiesConstants.DRIVER, flywayProperties.getDriver());
         properties.setProperty(FlywayPropertiesConstants.LOCATIONS, flywayProperties.getLocations());
-        properties.setProperty(FlywayPropertiesConstants.FAIL_ON_MISSING_LOCATIONS, String.valueOf(flywayProperties.isFailOnMissingLocations()));
+        ConfigPropertyUtils.setBooleanProperty(properties, FlywayPropertiesConstants.FAIL_ON_MISSING_LOCATIONS, flywayProperties.isFailOnMissingLocations());
         if (!flywayProperties.getJarDirs().isEmpty()) {
             properties.setProperty(FlywayPropertiesConstants.JAR_DIRS, String.join(",", flywayProperties.getJarDirs()));
         }
 
         properties.setProperty(FlywayPropertiesConstants.TABLE, flywayProperties.getTable());
         properties.setProperty(FlywayPropertiesConstants.SCHEMAS, String.join(",", flywayProperties.getSchemas()));
-        if (flywayProperties.getDefaultSchema() != null) {
-            properties.setProperty(FlywayPropertiesConstants.DEFAULT_SCHEMA, flywayProperties.getDefaultSchema());
-        }
-        properties.setProperty(FlywayPropertiesConstants.CREATE_SCHEMAS, String.valueOf(flywayProperties.isCreateSchemas()));
-        if (flywayProperties.getTablespace() != null) {
-            properties.setProperty(FlywayPropertiesConstants.TABLESPACE, flywayProperties.getTablespace());
-        }
+        ConfigPropertyUtils.setProperty(properties, FlywayPropertiesConstants.DEFAULT_SCHEMA, flywayProperties.getDefaultSchema());
+        ConfigPropertyUtils.setBooleanProperty(properties, FlywayPropertiesConstants.CREATE_SCHEMAS, flywayProperties.isCreateSchemas());
+        ConfigPropertyUtils.setProperty(properties, FlywayPropertiesConstants.TABLESPACE, flywayProperties.getTablespace());
         properties.setProperty(FlywayPropertiesConstants.SQL_MIGRATION_PREFIX, flywayProperties.getSqlMigrationPrefix());
         properties.setProperty(FlywayPropertiesConstants.REPEATABLE_SQL_MIGRATION_PREFIX, flywayProperties.getRepeatableSqlMigrationPrefix());
         properties.setProperty(FlywayPropertiesConstants.SQL_MIGRATION_SEPARATOR, flywayProperties.getSqlMigrationSeparator());
-        properties.setProperty(FlywayPropertiesConstants.SQL_MIGRATION_SUFFIXES, flywayProperties.getSqlMigrationSuffix());
+        properties.setProperty(FlywayPropertiesConstants.SQL_MIGRATION_SUFFIX, flywayProperties.getSqlMigrationSuffix());
         properties.setProperty(FlywayPropertiesConstants.BASELINE_VERSION, flywayProperties.getBaselineVersion());
         properties.setProperty(FlywayPropertiesConstants.BASELINE_DESCRIPTION, flywayProperties.getBaselineDescription());
-        properties.setProperty(FlywayPropertiesConstants.BASELINE_ON_MIGRATE, String.valueOf(flywayProperties.isBaselineOnMigrate()));
-        if (flywayProperties.getEncoding() != null) {
-            properties.setProperty(FlywayPropertiesConstants.ENCODING, flywayProperties.getEncoding());
-        }
-        properties.setProperty(FlywayPropertiesConstants.PLACEHOLDER_REPLACEMENT, String.valueOf(flywayProperties.isPlaceholderReplacement()));
+        ConfigPropertyUtils.setBooleanProperty(properties, FlywayPropertiesConstants.BASELINE_ON_MIGRATE, flywayProperties.isBaselineOnMigrate());
+        ConfigPropertyUtils.setBooleanProperty(properties, FlywayPropertiesConstants.BASELINE_ON_EMPTY, flywayProperties.isBaselineOnEmpty());
+        ConfigPropertyUtils.setProperty(properties, FlywayPropertiesConstants.ENCODING, flywayProperties.getEncoding());
+        ConfigPropertyUtils.setBooleanProperty(properties, FlywayPropertiesConstants.PLACEHOLDER_REPLACEMENT, flywayProperties.isPlaceholderReplacement());
         properties.setProperty(FlywayPropertiesConstants.PLACEHOLDER_PREFIX, flywayProperties.getPlaceholderPrefix());
         properties.setProperty(FlywayPropertiesConstants.PLACEHOLDER_SUFFIX, flywayProperties.getPlaceholderSuffix());
         properties.setProperty(FlywayPropertiesConstants.PLACEHOLDER_SEPARATOR, flywayProperties.getPlaceholderSeparator());
         for (Map.Entry<String, String> entry : flywayProperties.getPlaceholders().entrySet()) {
             properties.setProperty(FlywayPropertiesConstants.PLACEHOLDERS_PREFIX + entry.getKey(), entry.getValue());
         }
-        properties.setProperty(FlywayPropertiesConstants.VALIDATE_ON_MIGRATE, String.valueOf(flywayProperties.isValidateOnMigrate()));
-        properties.setProperty(FlywayPropertiesConstants.VALIDATE_MIGRATION_NAMING, String.valueOf(flywayProperties.isValidateMigrationNaming()));
-        properties.setProperty(FlywayPropertiesConstants.CLEAN_DISABLED, String.valueOf(flywayProperties.isCleanDisabled()));
-        properties.setProperty(FlywayPropertiesConstants.CLEAN_ON_VALIDATION_ERROR, String.valueOf(flywayProperties.isCleanOnValidationError()));
-        properties.setProperty(FlywayPropertiesConstants.BATCH, String.valueOf(flywayProperties.isBatch()));
-        properties.setProperty(FlywayPropertiesConstants.GROUP, String.valueOf(flywayProperties.isGroup()));
-        properties.setProperty(FlywayPropertiesConstants.MIXED, String.valueOf(flywayProperties.isMixed()));
-        properties.setProperty(FlywayPropertiesConstants.OUT_OF_ORDER, String.valueOf(flywayProperties.isOutOfOrder()));
-        properties.setProperty(FlywayPropertiesConstants.EXECUTE_IN_TRANSACTION, String.valueOf(flywayProperties.isExecuteInTransaction()));
-        if (flywayProperties.getTarget() != null) {
-            properties.setProperty(FlywayPropertiesConstants.TARGET, flywayProperties.getTarget());
-        }
-        if (flywayProperties.getInstalledBy() != null) {
-            properties.setProperty(FlywayPropertiesConstants.INSTALLED_BY, flywayProperties.getInstalledBy());
-        }
+        ConfigPropertyUtils.setBooleanProperty(properties, FlywayPropertiesConstants.VALIDATE_ON_MIGRATE, flywayProperties.isValidateOnMigrate());
+        ConfigPropertyUtils.setBooleanProperty(properties, FlywayPropertiesConstants.VALIDATE_MIGRATION_NAMING, flywayProperties.isValidateMigrationNaming());
+        ConfigPropertyUtils.setBooleanProperty(properties, FlywayPropertiesConstants.CLEAN_DISABLED, flywayProperties.isCleanDisabled());
+        ConfigPropertyUtils.setBooleanProperty(properties, FlywayPropertiesConstants.CLEAN_ON_VALIDATION_ERROR, flywayProperties.isCleanOnValidationError());
+        ConfigPropertyUtils.setBooleanProperty(properties, FlywayPropertiesConstants.BATCH, flywayProperties.isBatch());
+        ConfigPropertyUtils.setBooleanProperty(properties, FlywayPropertiesConstants.GROUP, flywayProperties.isGroup());
+        ConfigPropertyUtils.setBooleanProperty(properties, FlywayPropertiesConstants.MIXED, flywayProperties.isMixed());
+        ConfigPropertyUtils.setBooleanProperty(properties, FlywayPropertiesConstants.OUT_OF_ORDER, flywayProperties.isOutOfOrder());
+        ConfigPropertyUtils.setBooleanProperty(properties, FlywayPropertiesConstants.EXECUTE_IN_TRANSACTION, flywayProperties.isExecuteInTransaction());
+        ConfigPropertyUtils.setProperty(properties, FlywayPropertiesConstants.TARGET, flywayProperties.getTarget());
+        ConfigPropertyUtils.setProperty(properties, FlywayPropertiesConstants.INSTALLED_BY, flywayProperties.getInstalledBy());
         if (!flywayProperties.getCallbacks().isEmpty()) {
             properties.setProperty(FlywayPropertiesConstants.CALLBACKS, String.join(",", flywayProperties.getCallbacks()));
         }
-        properties.setProperty(FlywayPropertiesConstants.SKIP_DEFAULT_CALLBACKS, String.valueOf(flywayProperties.isSkipDefaultCallbacks()));
+        ConfigPropertyUtils.setBooleanProperty(properties, FlywayPropertiesConstants.SKIP_DEFAULT_CALLBACKS, flywayProperties.isSkipDefaultCallbacks());
         if (!flywayProperties.getResolvers().isEmpty()) {
             properties.setProperty(FlywayPropertiesConstants.RESOLVERS, String.join(",", flywayProperties.getResolvers()));
         }
-        properties.setProperty(FlywayPropertiesConstants.SKIP_DEFAULT_RESOLVERS, String.valueOf(flywayProperties.isSkipDefaultResolvers()));
-        properties.setProperty(FlywayPropertiesConstants.LOCK_RETRY_COUNT, String.valueOf(flywayProperties.getLockRetryCount()));
-        properties.setProperty(FlywayPropertiesConstants.CONNECT_RETRIES, String.valueOf(flywayProperties.getConnectRetries()));
+        ConfigPropertyUtils.setBooleanProperty(properties, FlywayPropertiesConstants.SKIP_DEFAULT_RESOLVERS, flywayProperties.isSkipDefaultResolvers());
+        ConfigPropertyUtils.setProperty(properties, FlywayPropertiesConstants.LOCK_RETRY_COUNT, String.valueOf(flywayProperties.getLockRetryCount()));
+        ConfigPropertyUtils.setProperty(properties, FlywayPropertiesConstants.CONNECT_RETRIES, String.valueOf(flywayProperties.getConnectRetries()));
 
         return properties;
     }

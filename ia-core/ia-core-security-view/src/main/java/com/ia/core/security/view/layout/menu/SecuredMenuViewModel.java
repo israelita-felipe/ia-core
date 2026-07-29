@@ -16,7 +16,6 @@ import com.ia.core.view.components.layout.menu.AbstractMenuLayoutViewModel;
  * Responsável por gerenciar as funcionalidades relacionadas a SecuredMenuViewModel
  * dentro do sistema.
  *
- * @author IA
  * @since 1.0
  */
 

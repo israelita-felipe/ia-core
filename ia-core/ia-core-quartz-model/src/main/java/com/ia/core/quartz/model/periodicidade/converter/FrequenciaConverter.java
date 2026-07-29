@@ -29,7 +29,6 @@ import jakarta.persistence.Converter;
  * <p>
  * Define os valores possíveis para FrequenciaConverter no sistema.
  *
- * @author IA
  * @since 1.0
  */
 @Converter(autoApply = true)

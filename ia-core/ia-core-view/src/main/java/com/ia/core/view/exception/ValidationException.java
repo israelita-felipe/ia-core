@@ -30,4 +30,14 @@ public class ValidationException
     super(message);
   }
 
+  /**
+   * Construtor de cópia que recebe um ServiceException e copia todos os seus atributos.
+   *
+   * @param serviceException a exceção de serviço a ser copiada
+   */
+  public ValidationException(ServiceException serviceException) {
+    super(serviceException.getErrorCode(), serviceException.getMessage(), serviceException.getCause());
+    serviceException.getErrors().forEach(error -> add(error));
+  }
+
 }

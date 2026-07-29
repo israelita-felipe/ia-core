@@ -21,7 +21,6 @@ import java.util.Optional;
  * Responsável por gerenciar as funcionalidades relacionadas a PeriodicidadeTrigger
  * dentro do sistema.
  *
- * @author IA
  * @since 1.0
  */
 

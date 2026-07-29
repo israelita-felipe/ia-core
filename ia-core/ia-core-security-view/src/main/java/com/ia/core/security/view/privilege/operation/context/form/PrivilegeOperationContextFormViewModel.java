@@ -42,9 +42,7 @@ public class PrivilegeOperationContextFormViewModel
     return privilege.getValues();
   }
 
-  /**
-   *
-   */
+
   public String getPrivilegeName() {
     PrivilegeDTO privilege = getConfig().getPrivilege().get();
     if (privilege == null) {

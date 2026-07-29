@@ -11,7 +11,7 @@ package com.ia.core.security.service.model.user;
  * @since 1.0.0
  */
 public final class UserRoleTranslator {
- 
+
     /**
      * DTO class canonical name
      */

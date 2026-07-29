@@ -9,7 +9,6 @@ import com.vaadin.flow.component.textfield.TextArea;
  * Responsável por gerenciar as funcionalidades relacionadas a RichTextArea
  * dentro do sistema.
  *
- * @author IA
  * @since 1.0
  */
 @SuppressWarnings("javadoc")

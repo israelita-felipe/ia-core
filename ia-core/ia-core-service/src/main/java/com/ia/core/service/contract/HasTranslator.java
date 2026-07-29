@@ -4,7 +4,7 @@ import com.ia.core.service.translator.Translator;
 
 /**
  * Interface segregada para acesso ao tradutor.
- * 
+ *
  * Princípio: ISP (Interface Segregation Principle)
  * Responsabilidade Única: Fornecer acesso ao tradutor.
  *

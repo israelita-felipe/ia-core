@@ -57,7 +57,7 @@ public class TokenizerService
    * @return modelo de tokenização OpenNLP
    * @throws RuntimeException se não for possível carregar o modelo
    */
-  private Tokenizer getTokenizer() {
+  protected Tokenizer getTokenizer() {
     try {
       if (this.model == null) {
         log.debug("Carregando modelo de tokenização: {}", modelResource);

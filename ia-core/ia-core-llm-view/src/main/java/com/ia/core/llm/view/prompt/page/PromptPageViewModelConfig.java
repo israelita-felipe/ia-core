@@ -15,7 +15,6 @@ import org.springframework.stereotype.Component;
  * Responsável por gerenciar as funcionalidades relacionadas a PromptPageViewModelConfig
  * dentro do sistema.
  *
- * @author IA
  * @since 1.0
  */
 @UIScope

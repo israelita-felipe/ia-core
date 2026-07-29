@@ -23,9 +23,7 @@ import java.io.ByteArrayInputStream;
 @RequiredArgsConstructor
 @Service
 public class VectorStoreService {
-  /**
-   *
-   */
+
   private static final double DEFAULT_THREASHOLD = .85;
 
   private final VectorStore vectorStore;

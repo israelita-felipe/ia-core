@@ -78,7 +78,7 @@ public class NavigationTester {
             "//button[contains(text(),'" + menuItemText + "')] | " +
             "//span[contains(text(),'" + menuItemText + "')]"
         ));
-        
+
         for (WebElement item : menuItems) {
             if (item.isDisplayed()) {
                 item.click();
@@ -171,7 +171,7 @@ public class NavigationTester {
             "//a[contains(text(),'Sair')] | " +
             "//a[contains(text(),'Logout')]"
         ));
-        
+
         for (WebElement btn : logoutButtons) {
             if (btn.isDisplayed()) {
                 btn.click();

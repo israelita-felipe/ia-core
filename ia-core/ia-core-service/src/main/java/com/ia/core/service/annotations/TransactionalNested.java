@@ -68,7 +68,6 @@ import static java.lang.annotation.RetentionPolicy.RUNTIME;
  * Responsável por gerenciar as funcionalidades relacionadas a TransactionalNested
  * dentro do sistema.
  *
- * @author IA
  * @since 1.0
  */
 public @interface TransactionalNested {

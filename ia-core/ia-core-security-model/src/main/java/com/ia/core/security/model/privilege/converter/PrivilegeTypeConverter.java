@@ -13,7 +13,6 @@ import jakarta.persistence.Converter;
  * Responsável por gerenciar as funcionalidades relacionadas a PrivilegeTypeConverter
  * dentro do sistema.
  *
- * @author IA
  * @since 1.0
  */
 @Converter(autoApply = true)

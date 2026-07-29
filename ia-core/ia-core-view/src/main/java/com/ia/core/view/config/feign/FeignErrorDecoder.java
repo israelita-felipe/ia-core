@@ -6,8 +6,10 @@ import feign.codec.ErrorDecoder;
 import io.jsonwebtoken.ExpiredJwtException;
 import lombok.extern.slf4j.Slf4j;
 
+import java.util.ArrayList;
 import java.util.Collection;
-import java.util.Objects;
+import java.util.Collections;
+import java.util.Optional;
 
 /**
  * Decodificador de erros do feign.
@@ -16,41 +18,53 @@ import java.util.Objects;
  */
 @Slf4j
 public class FeignErrorDecoder
-  implements ErrorDecoder {
-  /***/
-  private static final String HEADER_INVALID_TOKEN_SERVICE_ERROR = "x-service-error-invalid-token";
-  /***/
-  private static final String HEADER_ERROR = "x-error";
-  /***/
-  private static final String HEADER_SERVICE_ERROR = "x-service-error";
+    implements ErrorDecoder {
+    private static final String HEADER_INVALID_TOKEN_SERVICE_ERROR = "x-service-error-invalid-token";
+    private static final String HEADER_ERROR = "x-error";
+    private static final String HEADER_SERVICE_ERROR = "x-service-error";
+    private static final String HEADER_CORRELATION_ID = "x-correlation-id";
 
-  @Override
-  public Exception decode(String methodKey, Response response) {
-    log.info(methodKey);
-    log.info(response.headers().toString());
-    // erro de serviço (conhecido)
-    Collection<String> erros = response.headers().get(HEADER_SERVICE_ERROR);
-    ServiceException serviceException = new ServiceException();
-    if (!Objects.isNull(erros)) {
-      ServiceException ex = serviceException;
-      erros.forEach(ex::add);
-      return ex;
+    @Override
+    public Exception decode(String methodKey, Response response) {
+        log.info(methodKey);
+        log.info(response.headers().toString());
+
+        Collection<String> serviceErrors = new ArrayList<>();
+        serviceErrors.addAll(Optional.ofNullable(response.headers().get(HEADER_SERVICE_ERROR)).orElse(Collections.emptyList()));
+        serviceErrors.addAll(Optional.ofNullable(response.headers().get(HEADER_ERROR)).orElse(Collections.emptyList()));
+        Collection<String> correlationId = Optional.ofNullable(response.headers().get(HEADER_CORRELATION_ID)).orElse(Collections.emptyList());
+
+        if (!serviceErrors.isEmpty()) {
+            ServiceException serviceException = new ServiceException(correlationId != null ? extractFirst(correlationId) : ServiceException.DEFAULT_ERROR_CODE, "");
+            serviceErrors.forEach(serviceException::add);
+            attachCorrelationId(serviceException, correlationId);
+            return serviceException;
+        }
+
+        Collection<String> invalidTokenErrors = Optional.ofNullable(response.headers().get(HEADER_INVALID_TOKEN_SERVICE_ERROR)).orElse(Collections.emptyList());
+        if (!invalidTokenErrors.isEmpty()) {
+            ExpiredJwtException expiredJwtException = new ExpiredJwtException(null, null, invalidTokenErrors.toString());
+            attachCorrelationId(expiredJwtException, correlationId);
+            return expiredJwtException;
+        }
+
+        ServiceException serviceException = new ServiceException(ServiceException.DEFAULT_ERROR_CODE,
+            response.body() != null ? response.body().toString() : "Erro não identificado"
+        );
+        attachCorrelationId(serviceException, correlationId);
+        return serviceException;
     }
 
-    // erro identificado
-    erros = response.headers().get(HEADER_ERROR);
-    if (!Objects.isNull(erros)) {
-      serviceException.add(erros.toString());
-      return serviceException;
+    private String extractFirst(Collection<String> values) {
+        if (values != null && !values.isEmpty()) {
+            return values.iterator().next();
+        }
+        return null;
     }
-    // erro identificado
-    erros = response.headers().get(HEADER_INVALID_TOKEN_SERVICE_ERROR);
-    if (!Objects.isNull(erros)) {
-      return new ExpiredJwtException(null, null, erros.toString());
-    }
-    // erro não identificado
-    serviceException.add(response.body().toString());
-    return serviceException;
-  }
 
+    private void attachCorrelationId(Exception ex, Collection<String> correlationId) {
+        for (String id : correlationId) {
+            ex.addSuppressed(new Exception("correlationId:" + id));
+        }
+    }
 }

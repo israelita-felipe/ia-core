@@ -54,23 +54,23 @@ public class MensagemService
         super(config);
     }
 
-    private GrupoContatoRepository getGrupoContatoRepository() {
+    protected GrupoContatoRepository getGrupoContatoRepository() {
         return getConfig().getGrupoContatoRepository();
     }
 
-    private ContatoMensagemRepository getContatoMensagemRepository() {
+    protected ContatoMensagemRepository getContatoMensagemRepository() {
         return getConfig().getContatoMensagemRepository();
     }
 
-    private ModeloMensagemRepository getModeloMensagemRepository() {
+    protected ModeloMensagemRepository getModeloMensagemRepository() {
         return getConfig().getModeloMensagemRepository();
     }
 
-    private ProcessadorVariaveis getProcessadorVariaveis() {
+    protected ProcessadorVariaveis getProcessadorVariaveis() {
         return getConfig().getProcessadorVariaveis();
     }
 
-    private ContatoMensagemMapper getContatoMensagemMapper() {
+    protected ContatoMensagemMapper getContatoMensagemMapper() {
         return getConfig().getContatoMensagemMapper();
     }
 
@@ -84,8 +84,7 @@ public class MensagemService
     return super.getRepository();
   }
 
-@Override
-  @Tool(description = "Envia uma mensagem através do canal especificado (Email, SMS, WhatsApp, Telegram). " +
+@Tool(description = "Envia uma mensagem através do canal especificado (Email, SMS, WhatsApp, Telegram). " +
              "Processa a mensagem através da estratégia de envio apropriada para o tipo de canal. " +
              "Salva a mensagem no banco de dados antes do envio e atualiza o status após o envio. " +
              "Útil para envio de mensagens individuais com rastreamento de status. " +

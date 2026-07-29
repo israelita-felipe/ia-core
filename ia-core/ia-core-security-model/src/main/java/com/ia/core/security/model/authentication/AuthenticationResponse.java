@@ -5,7 +5,6 @@ package com.ia.core.security.model.authentication;
  * Responsável por gerenciar as funcionalidades relacionadas a AuthenticationResponse
  * dentro do sistema.
  *
- * @author IA
  * @since 1.0
  */
 public interface AuthenticationResponse {

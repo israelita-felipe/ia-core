@@ -23,7 +23,6 @@ import java.util.stream.Stream;
  * Fornece métodos estáticos para criptografia/descriptografia AES
  * usando PBKDF2 para derivação de chave.
  *
- * @author IA
  */
 public class CryptUtils {
 

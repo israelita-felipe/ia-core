@@ -29,131 +29,131 @@ import java.util.stream.Stream;
  */
 @Slf4j
 public class ReportUtils {
-  /**
-   * Realiza a abertura de um relatório utilizando vaadin
-   *
-   * @param report {@link AbstractJasperReport} a ser exibido
-   * @param type   tipo de exportação
-   */
-  public static void viewReport(AbstractJasperReport<?> report,
-                                ExportType type) {
-    try {
-      FrameDialogViewFactory.show(report.getTitle(), "data:"
-          + type.getContentType() + ";base64,"
-          + Base64.getEncoder().encodeToString(type.export(report)));
-    } catch (Exception e) {
-      ExceptionViewFactory.showError(e);
+    /**
+     * Realiza a abertura de um relatório utilizando vaadin
+     *
+     * @param report {@link AbstractJasperReport} a ser exibido
+     * @param type   tipo de exportação
+     */
+    public static void viewReport(AbstractJasperReport<?> report,
+                                  ExportType type) {
+        try {
+            FrameDialogViewFactory.show(report.getTitle(), "data:"
+                + type.getContentType() + ";base64,"
+                + Base64.getEncoder().encodeToString(type.export(report)));
+        } catch (Exception e) {
+            ExceptionViewFactory.handle(e);
+        }
     }
-  }
 
-  public static void downloadReport(AbstractJasperReport<?> report,
-                                ExportType type) {
+    public static void downloadReport(AbstractJasperReport<?> report,
+                                      ExportType type) {
 
-    DownloadHandler resource = new InputStreamDownloadHandler(event -> {
-      try {
-        byte[] data = type.export(report);
-        return new DownloadResponse(new ByteArrayInputStream(data),
-                                    UUID.randomUUID().toString(),
-                                    type.getContentType(), data.length);
-      } catch (Exception e) {
-        log.error(e.getLocalizedMessage(), e);
-        return DownloadResponse.error(HttpStatusCode.INTERNAL_SERVER_ERROR,
-                                      e.getLocalizedMessage());
-      }
-    });
-    StreamRegistration registration = VaadinSession.getCurrent()
-        .getResourceRegistry().registerResource(resource);
-
-    UI.getCurrent().getPage()
-        .open(registration.getResourceUri().toString());
-
-  }
-
-  public static void openObjectArrayReport(Translator translator,
-                                           Class<?> dataType, String title,
-                                           ListView<?> grid,
-                                           ExportType type) {
-    String[] columnKeys = extractKeys(grid);
-    String[] columnLabels = extractLabels(dataType, columnKeys, translator);
-    Supplier<Stream<Object[]>> dataSupplier = () -> grid
-        .getGenericDataView().getItems().map(item -> {
-          String json = JsonUtil.toJson(item);
-          Map<String, Object> values = JsonUtil
-              .getProperties(json, 0, true, AbstractBaseEntityDTO.CAMPOS.ID,
-                             AbstractBaseEntityDTO.CAMPOS.VERSION);
-          Object[] object = new Object[columnKeys.length];
-          for (int i = 0; i < object.length; i++) {
-            if (values.containsKey(columnKeys[i])) {
-              object[i] = values.get(columnKeys[i]);
+        DownloadHandler resource = new InputStreamDownloadHandler(event -> {
+            try {
+                byte[] data = type.export(report);
+                return new DownloadResponse(new ByteArrayInputStream(data),
+                    UUID.randomUUID().toString(),
+                    type.getContentType(), data.length);
+            } catch (Exception e) {
+                log.error(e.getLocalizedMessage(), e);
+                return DownloadResponse.error(HttpStatusCode.INTERNAL_SERVER_ERROR,
+                    e.getLocalizedMessage());
             }
-          }
-          return object;
         });
-    viewReport(new DynamicJasperObjectArrayStreamReport(title, columnLabels,
-                                                        dataSupplier),
-               type);
-  }
+        StreamRegistration registration = VaadinSession.getCurrent()
+            .getResourceRegistry().registerResource(resource);
 
-  public static void openJsonReport(Translator translator,
-                                    Class<?> dataType, String title,
-                                    ListView<?> grid, ExportType type) {
-    String[] columnKeys = extractKeys(grid);
-    String[] columnLabels = extractLabels(dataType, columnKeys, translator);
-    Stream<String> dataSupplier = grid.getGenericDataView().getItems()
-        .map(item -> {
-          return JsonUtil.toJson(item);
-        });
-    viewReport(new DynamicJasperJsonObjectStreamReport(title, columnKeys,
-                                                       dataSupplier),
-               type);
-  }
+        UI.getCurrent().getPage()
+            .open(registration.getResourceUri().toString());
 
-  /**
-   * @param dataType
-   * @param columnKeys
-   * @param translator
-   * @return
-   */
-  private static String[] extractLabels(Class<?> dataType,
-                                        String[] columnKeys,
-                                        Translator translator) {
-    String[] labels = new String[columnKeys.length];
-    String objectName = camelToDot(dataType.getSimpleName()) + ".";
-    for (int i = 0; i < labels.length; i++) {
-      labels[i] = translator
-          .getTranslation(camelToDot(objectName + columnKeys[i]));
     }
-    return labels;
-  }
 
-  /**
-   * Extrai os cabeçalhos das colunas do Grid
-   */
-  private static String[] extractKeys(ListView<?> grid) {
-    List<String> headers = new ArrayList<>();
+    public static void openObjectArrayReport(Translator translator,
+                                             Class<?> dataType, String title,
+                                             ListView<?> grid,
+                                             ExportType type) {
+        String[] columnKeys = extractKeys(grid);
+        String[] columnLabels = extractLabels(dataType, columnKeys, translator);
+        Supplier<Stream<Object[]>> dataSupplier = () -> grid
+            .getGenericDataView().getItems().map(item -> {
+                String json = JsonUtil.toJson(item);
+                Map<String, Object> values = JsonUtil
+                    .getProperties(json, 0, true, AbstractBaseEntityDTO.CAMPOS.ID,
+                        AbstractBaseEntityDTO.CAMPOS.VERSION);
+                Object[] object = new Object[columnKeys.length];
+                for (int i = 0; i < object.length; i++) {
+                    if (values.containsKey(columnKeys[i])) {
+                        object[i] = values.get(columnKeys[i]);
+                    }
+                }
+                return object;
+            });
+        viewReport(new DynamicJasperObjectArrayStreamReport(title, columnLabels,
+                dataSupplier),
+            type);
+    }
 
-    // Percorre todas as colunas do grid
-    grid.getColumns().forEach(column -> {
-      String header = getColumnHeader(column);
-      if (header != null) {
-        headers.add(header);
-      }
-    });
+    public static void openJsonReport(Translator translator,
+                                      Class<?> dataType, String title,
+                                      ListView<?> grid, ExportType type) {
+        String[] columnKeys = extractKeys(grid);
+        String[] columnLabels = extractLabels(dataType, columnKeys, translator);
+        Stream<String> dataSupplier = grid.getGenericDataView().getItems()
+            .map(item -> {
+                return JsonUtil.toJson(item);
+            });
+        viewReport(new DynamicJasperJsonObjectStreamReport(title, columnKeys,
+                dataSupplier),
+            type);
+    }
 
-    return headers.toArray(new String[0]);
-  }
+    /**
+     * @param dataType
+     * @param columnKeys
+     * @param translator
+     * @return
+     */
+    private static String[] extractLabels(Class<?> dataType,
+                                          String[] columnKeys,
+                                          Translator translator) {
+        String[] labels = new String[columnKeys.length];
+        String objectName = camelToDot(dataType.getSimpleName()) + ".";
+        for (int i = 0; i < labels.length; i++) {
+            labels[i] = translator
+                .getTranslation(camelToDot(objectName + columnKeys[i]));
+        }
+        return labels;
+    }
 
-  /**
-   * Obtém o cabeçalho de uma coluna, tratando diferentes cenários
-   */
-  private static String getColumnHeader(ListView.Column<?> column) {
-    return column.getKey();
-  }
+    /**
+     * Extrai os cabeçalhos das colunas do Grid
+     */
+    private static String[] extractKeys(ListView<?> grid) {
+        List<String> headers = new ArrayList<>();
 
-  public static String camelToDot(String camelCase) {
-    // Adiciona um ponto antes de letras maiúsculas (exceto a primeira) e
-    // converte para minúsculas
-    return camelCase.replace("DTO", "").replaceAll("(?<=.)(?=[A-Z])", ".")
-        .toLowerCase();
-  }
+        // Percorre todas as colunas do grid
+        grid.getColumns().forEach(column -> {
+            String header = getColumnHeader(column);
+            if (header != null) {
+                headers.add(header);
+            }
+        });
+
+        return headers.toArray(new String[0]);
+    }
+
+    /**
+     * Obtém o cabeçalho de uma coluna, tratando diferentes cenários
+     */
+    private static String getColumnHeader(ListView.Column<?> column) {
+        return column.getKey();
+    }
+
+    public static String camelToDot(String camelCase) {
+        // Adiciona um ponto antes de letras maiúsculas (exceto a primeira) e
+        // converte para minúsculas
+        return camelCase.replace("DTO", "").replaceAll("(?<=.)(?=[A-Z])", ".")
+            .toLowerCase();
+    }
 }

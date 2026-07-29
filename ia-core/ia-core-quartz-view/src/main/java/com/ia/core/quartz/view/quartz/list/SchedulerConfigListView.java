@@ -6,16 +6,13 @@ import com.ia.core.quartz.service.model.scheduler.dto.SchedulerConfigTranslator;
 import com.ia.core.view.components.list.ListView;
 import com.ia.core.view.components.list.viewModel.IListViewModel;
 
-/**
- *
- */
+
 /**
  * View para exibição e manipulação de scheduler config list.
  * <p>
  * Responsável por gerenciar as funcionalidades relacionadas a SchedulerConfigListView
  * dentro do sistema.
  *
- * @author IA
  * @since 1.0
  */
 

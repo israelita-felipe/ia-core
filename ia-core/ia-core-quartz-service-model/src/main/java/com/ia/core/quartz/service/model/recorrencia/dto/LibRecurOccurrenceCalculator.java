@@ -80,10 +80,10 @@ public class LibRecurOccurrenceCalculator
      List<IntervaloTemporalDTO> results = new ArrayList<>();
      Duration duration = periodicidade.duration();
      ZoneId zone = periodicidade.getZoneIdValue();
-     
+
      Comparator<? super DateTime> comparator = createDateTimeComparator(periodicidade);
      ZonedDateTime afterForComparison = after;
-     
+
      for (DateTime dt : allInstances) {
        ZonedDateTime dtTime = DateTimeAdapter.fromUtcDateTime(dt, zone);
        if (dtTime.isBefore(afterForComparison)) {

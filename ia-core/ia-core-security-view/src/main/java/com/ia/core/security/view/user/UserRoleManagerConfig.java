@@ -7,16 +7,13 @@ import com.ia.core.view.client.collection.DefaultCollectionBaseClient;
 import com.ia.core.view.manager.collection.DefaultCollectionManagerConfig;
 import com.ia.core.view.utils.ManagerFactory;
 
-/**
- *
- */
+
 /**
  * Classe de configuração para user role manager.
  * <p>
  * Responsável por gerenciar as funcionalidades relacionadas a UserRoleManagerConfig
  * dentro do sistema.
  *
- * @author IA
  * @since 1.0
  */
 

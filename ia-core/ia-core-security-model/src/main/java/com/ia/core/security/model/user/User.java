@@ -17,7 +17,6 @@ import java.util.HashSet;
  * Responsável por gerenciar as funcionalidades relacionadas a User
  * dentro do sistema.
  *
- * @author IA
  * @since 1.0
  */
 

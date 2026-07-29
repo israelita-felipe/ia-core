@@ -4,16 +4,13 @@ import com.ia.core.view.client.BaseClient;
 
 import java.io.Serializable;
 
-/**
- *
- */
+
 /**
  * Classe de configuração para default base manager.
  * <p>
  * Responsável por gerenciar as funcionalidades relacionadas a DefaultBaseManagerConfig
  * dentro do sistema.
  *
- * @author IA
  * @since 1.0
  */
 

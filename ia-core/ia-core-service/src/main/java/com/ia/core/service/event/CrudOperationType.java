@@ -6,7 +6,7 @@ package com.ia.core.service.event;
  * Este enum é usado como {@link EventType} para publicação de eventos
  * nas operações de Create, Update e Delete.
  * </p>
- * 
+ *
  * @author Israel Araújo
  */
 public enum CrudOperationType implements EventType {

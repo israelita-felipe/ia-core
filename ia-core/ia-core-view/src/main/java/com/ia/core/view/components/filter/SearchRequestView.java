@@ -260,9 +260,7 @@ public class SearchRequestView
     setLabel(label);
   }
 
-  /**
-   *
-   */
+
   protected void createMainLayout() {
     add(createFilterToolBar());
     add(createFiltersBar());

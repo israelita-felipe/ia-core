@@ -9,16 +9,13 @@ import lombok.Getter;
 import java.util.List;
 import java.util.function.Supplier;
 
-/**
- *
- */
+
 /**
  * Classe de configuração para privilege operation context form view model.
  * <p>
  * Responsável por gerenciar as funcionalidades relacionadas a PrivilegeOperationContextFormViewModelConfig
  * dentro do sistema.
  *
- * @author IA
  * @since 1.0
  */
 

@@ -1,0 +1,322 @@
+package com.ia.core.view.components.dialog.exception;
+
+import com.ia.core.model.exception.DomainException;
+import com.ia.core.service.exception.ServiceException;
+import com.ia.core.service.translator.CoreApplicationTranslator;
+import com.ia.core.view.components.dialog.DialogHeaderBar;
+import com.ia.core.view.components.properties.HasTranslator;
+import com.vaadin.flow.component.button.Button;
+import com.vaadin.flow.component.button.ButtonVariant;
+import com.vaadin.flow.component.details.Details;
+import com.vaadin.flow.component.dialog.Dialog;
+import com.vaadin.flow.component.html.Div;
+import com.vaadin.flow.component.html.Span;
+import com.vaadin.flow.component.orderedlayout.VerticalLayout;
+
+/**
+ * Fábrica para diálogos de exceção com detalhes expansíveis.
+ *
+ * <p>Este diálogo exibe:
+ * <ul>
+ *   <li>Título "Erro" no cabeçalho nativo do diálogo</li>
+ *   <li>Código do erro (quando disponível via {@link DomainException#getErrorCode()}) - exibido acima do conteúdo</li>
+ *   <li>Mensagem curta no corpo do diálogo</li>
+ *   <li>Lista de erros quando a exceção contém múltiplas mensagens</li>
+ *   <li>Seção colapsável de detalhes técnicos (correlation ID, stack trace) - sem repetir o corpo</li>
+ *   <li>Botão OK com estilo de erro (vermelho)</li>
+ * </ul>
+ *
+ * @author Israel Araújo
+ */
+public class ExceptionDialogViewFactory
+    implements HasTranslator {
+
+    /**
+     * Instância singleton
+     */
+    private static ExceptionDialogViewFactory instance = null;
+
+    /**
+     * Captura o singleton desta classe.
+     *
+     * @return {@link #instance}
+     */
+    private static ExceptionDialogViewFactory get() {
+        if (instance == null) {
+            instance = new ExceptionDialogViewFactory();
+        }
+        return instance;
+    }
+
+    /**
+     * Exibe o diálogo de exceção.
+     *
+     * <p>Extrai código de erro e mensagem da exceção, exibindo-os
+     * em um diálogo com detalhes colapsíveis se disponíveis.
+     *
+     * @param throwable exceção a ser exibida
+     */
+    public static void show(Throwable throwable) {
+        get().showDialog(throwable);
+    }
+
+    /**
+     * Exibe o diálogo de exceção com mensagem personalizada.
+     *
+     * @param throwable exceção original
+     * @param message   mensagem personalizada a ser exibida
+     */
+    public static void show(Throwable throwable, String message) {
+        get().showDialog(throwable, message);
+    }
+
+    /**
+     * Exibe o diálogo de exceção com mensagem e detalhes personalizados.
+     *
+     * @param throwable exceção original
+     * @param message   mensagem curta a ser exibida
+     * @param details   detalhes completos a serem exibidos no accordion
+     */
+    public static void show(Throwable throwable, String message, String details) {
+        get().showDialog(throwable, message, details);
+    }
+
+    /**
+     * Cria e exibe o diálogo de exceção.
+     *
+     * @param throwable exceção a ser exibida
+     */
+    private void showDialog(Throwable throwable) {
+        String errorCode = extractErrorCode(throwable);
+        String message = extractMessage(throwable);
+        String details = extractDetails(throwable);
+
+        showDialogInternal(errorCode, message, details);
+    }
+
+    /**
+     * Cria e exibe o diálogo de exceção com mensagem personalizada.
+     *
+     * @param throwable exceção original
+     * @param message   mensagem personalizada
+     */
+    private void showDialog(Throwable throwable, String message) {
+        String errorCode = extractErrorCode(throwable);
+        String details = extractDetails(throwable);
+
+        showDialogInternal(errorCode, message, details.isEmpty() ? message : details);
+    }
+
+    /**
+     * Cria e exibe o diálogo de exceção com mensagem e detalhes.
+     *
+     * @param throwable exceção original
+     * @param message   mensagem curta
+     * @param details   detalhes completos
+     */
+    private void showDialog(Throwable throwable, String message, String details) {
+        String errorCode = extractErrorCode(throwable);
+        showDialogInternal(errorCode, message, details);
+    }
+
+    /**
+     * Exibe o diálogo com os parâmetros informados.
+     *
+     * @param errorCode código de erro a ser exibido
+     * @param message   mensagem curta a ser exibida
+     * @param details   detalhes a serem exibidos no accordion
+     */
+    private void showDialogInternal(String errorCode, String message, String details) {
+        Dialog dialog = new Dialog();
+        dialog.setCloseOnEsc(true);
+
+        VerticalLayout layout = new VerticalLayout();
+        layout.setPadding(false);
+        layout.setSpacing(false);
+        layout.setWidthFull();
+
+        dialog.setHeaderTitle($(CoreApplicationTranslator.TITLE.ERROR));
+        DialogHeaderBar.addTo(dialog);
+
+        Div contentDiv = new Div();
+        contentDiv.addClassName("error-dialog-content");
+
+        if (message != null && !message.isEmpty()) {
+            Div messageDiv = new Div();
+            messageDiv.getElement().setProperty("innerHTML", message);
+            messageDiv.getStyle().set("color", "var(--lumo-error-text-color)");
+            messageDiv.getStyle().set("margin-top", "var(--lumo-space-s)");
+            messageDiv.getStyle().set("margin-bottom", "0");
+            contentDiv.add(messageDiv);
+        }
+
+        if (details != null && !details.isEmpty()) {
+            Div detailsContent = new Div();
+            detailsContent.addClassName("error-details-content");
+            detailsContent.getStyle().set("padding", "var(--lumo-space-s)");
+            detailsContent.getStyle().set("background-color", "var(--lumo-base-color)");
+            detailsContent.getStyle().set("font-size", "var(--lumo-font-size-xs)");
+            detailsContent.getStyle().set("white-space", "pre-wrap");
+            detailsContent.getStyle().set("word-break", "break-word");
+            detailsContent.getStyle().set("max-height", "200px");
+            detailsContent.getStyle().set("overflow", "auto");
+
+            detailsContent.add(new Span(details));
+
+            Details detailsComponent = new Details($(CoreApplicationTranslator.LABEL.DETALHAR), detailsContent);
+            detailsComponent.setOpened(false);
+
+            contentDiv.add(detailsComponent);
+        }
+
+        Button closeButton = new Button($(CoreApplicationTranslator.ACTION.OK),
+            click -> dialog.close());
+        closeButton.addThemeVariants(ButtonVariant.LUMO_ERROR);
+
+        dialog.getFooter().add(closeButton);
+        dialog.add(contentDiv);
+        dialog.open();
+    }
+
+    /**
+     * Extrai o código de erro da exceção.
+     *
+     * @param throwable exceção
+     * @return código de erro ou string vazia
+     */
+    private String extractErrorCode(Throwable throwable) {
+        if (throwable instanceof DomainException domainException) {
+            String errorCode = domainException.getErrorCode();
+            if (errorCode != null && !errorCode.isEmpty()) {
+                return errorCode;
+            }
+        }
+        return "";
+    }
+
+    /**
+     * Extrai o correlation ID da exceção.
+     *
+     * <p>O FeignErrorDecoder anexa o correlation ID como exceção suprimida
+     * com a mensagem "correlationId:VALUE".
+     *
+     * @param throwable exceção
+     * @return correlation ID ou string vazia
+     */
+    private String extractCorrelationId(Throwable throwable) {
+        if (throwable == null) {
+            return "";
+        }
+
+        for (Throwable suppressed : throwable.getSuppressed()) {
+            if (suppressed != null && suppressed.getMessage() != null) {
+                String message = suppressed.getMessage();
+                if (message.startsWith("correlationId:")) {
+                    return message.substring("correlationId:".length());
+                }
+            }
+        }
+
+        return "";
+    }
+
+    /**
+     * Extrai a mensagem curta da exceção.
+     *
+     * <p>Para {@link ServiceException}, converte as múltiplas mensagens
+     * em uma lista numerada para facilitar a leitura.
+     *
+     * @param throwable exceção
+     * @return mensagem formatada da exceção
+     */
+    private String extractMessage(Throwable throwable) {
+        if (throwable == null) {
+            return "";
+        }
+
+        Throwable current = unwrapCompletionException(throwable);
+        if (current instanceof ServiceException serviceException) {
+            return formatServiceExceptionMessage(serviceException);
+        }
+
+        if (current.getMessage() != null && !current.getMessage().isEmpty()) {
+            return current.getMessage();
+        }
+        if (current.getLocalizedMessage() != null && !current.getLocalizedMessage().isEmpty()) {
+            return current.getLocalizedMessage();
+        }
+        return throwable.getClass().getSimpleName();
+    }
+
+    /**
+     * Formata a mensagem de {@link ServiceException} como lista HTML ordenada.
+     *
+     * @param serviceException exceção de serviço
+     * @return mensagem formatada como lista HTML
+     */
+    private String formatServiceExceptionMessage(ServiceException serviceException) {
+        StringBuilder sb = new StringBuilder("<ol>");
+
+        for (String error : serviceException.getErrors().toArray(String[]::new)) {
+            if (error != null && !error.isBlank()) {
+                sb.append("<li>").append(error.trim()).append("</li>");
+            }
+        }
+
+        sb.append("</ol>");
+        return sb.toString();
+    }
+
+    /**
+     * Extrai os detalhes completos da exceção.
+     *
+     * <p>Não repete a mensagem do corpo. Inclui apenas informações técnicas:
+     * <ul>
+     *   <li>Correlation ID para suporte (se disponível)</li>
+     *   <li>Tipo/classificação do erro para suporte</li>
+     *   <li>Stack trace resumida</li>
+     *   <li>Causas encadeadas</li>
+     * </ul>
+     *
+     * @param throwable exceção
+     * @return detalhes formatados
+     */
+    private String extractDetails(Throwable throwable) {
+        if (throwable == null) {
+            return "";
+        }
+
+        StringBuilder sb = new StringBuilder();
+        Throwable current = unwrapCompletionException(throwable);
+
+        // Correlation ID para suporte
+        String correlationId = extractCorrelationId(throwable);
+        if (!correlationId.isEmpty()) {
+            sb.append("Correlation ID: ").append(correlationId).append("\n\n");
+        }
+
+        // Tipo do erro para suporte
+        sb.append("Tipo: ").append(current.getClass().getName()).append("\n\n");
+
+        return sb.toString();
+    }
+
+    /**
+     * Unwraps CompletionException to get the actual cause.
+     *
+     * <p>CompletionException.getLocalizedMessage() already includes the cause's message,
+     * so we need to skip it to prevent duplicate messages in error dialogs.
+     *
+     * @param throwable exceção a ser desembrulhada
+     * @return exceção desembrulhada
+     */
+    private Throwable unwrapCompletionException(Throwable throwable) {
+        if (throwable instanceof java.util.concurrent.CompletionException) {
+            Throwable cause = throwable.getCause();
+            if (cause != null) {
+                return cause;
+            }
+        }
+        return throwable;
+    }
+}

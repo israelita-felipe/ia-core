@@ -12,7 +12,6 @@ import org.springframework.data.repository.query.Param;
  * Responsável por gerenciar as funcionalidades relacionadas a PrivilegeRepository
  * dentro do sistema.
  *
- * @author IA
  * @since 1.0
  */
 public interface PrivilegeRepository

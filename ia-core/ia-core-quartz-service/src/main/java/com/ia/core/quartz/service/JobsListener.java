@@ -29,7 +29,6 @@ import org.quartz.JobListener;
  * Responsável por gerenciar as funcionalidades relacionadas a JobsListener
  * dentro do sistema.
  *
- * @author IA
  * @since 1.0
  */
 @Slf4j

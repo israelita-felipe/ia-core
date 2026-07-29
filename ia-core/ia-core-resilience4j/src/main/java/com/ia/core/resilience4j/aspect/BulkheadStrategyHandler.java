@@ -93,7 +93,7 @@ public class BulkheadStrategyHandler extends AbstractResilienceStrategyHandler<B
             ).join();
         } catch (BulkheadFullException e) {
             // Only wrap BulkheadFullException - these are truly caused by Bulkhead
-            throw new RuntimeException("Bulkhead full: " + bulkhead.getName() + 
+            throw new RuntimeException("Bulkhead full: " + bulkhead.getName() +
                     ". Max concurrent calls: " + bulkhead.getBulkheadConfig().getMaxConcurrentCalls(), e);
         } catch (Exception e) {
             // Unwrap CompletionException to check the actual cause
@@ -101,7 +101,7 @@ public class BulkheadStrategyHandler extends AbstractResilienceStrategyHandler<B
             // For other exceptions, check if they're caused by Bulkhead
             // If not, rethrow as-is to prevent message accumulation
             if (isCausedBy(e, BulkheadFullException.class)) {
-                throw new RuntimeException("Bulkhead full: " + bulkhead.getName() + 
+                throw new RuntimeException("Bulkhead full: " + bulkhead.getName() +
                         ". Max concurrent calls: " + bulkhead.getBulkheadConfig().getMaxConcurrentCalls(), e);
             }
             // Rethrow without wrapping to prevent nested message accumulation
@@ -110,21 +110,5 @@ public class BulkheadStrategyHandler extends AbstractResilienceStrategyHandler<B
             }
             throw new RuntimeException(e);
         }
-    }
-
-    /**
-      * Unwraps CompletionException to get the actual cause.
-      *
-      * <p>This method safely unwraps CompletionException without causing issues
-      * if the cause is null.</p>
-      */
-    private Throwable unwrapCompletionException(Throwable t) {
-        if (t instanceof java.util.concurrent.CompletionException) {
-            Throwable cause = t.getCause();
-            if (cause != null) {
-                return cause;
-            }
-        }
-        return t;
     }
 }

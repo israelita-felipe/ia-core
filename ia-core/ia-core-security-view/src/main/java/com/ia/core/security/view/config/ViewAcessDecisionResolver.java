@@ -13,7 +13,6 @@ import java.util.List;
  * Responsável por gerenciar as funcionalidades relacionadas a ViewAcessDecisionResolver
  * dentro do sistema.
  *
- * @author IA
  * @since 1.0
  */
 

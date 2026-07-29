@@ -58,7 +58,6 @@ public interface CrudSecuredService<T extends BaseEntity, D extends DTO<?>> exte
     }
 
 
-
     @TransactionalWrite
     @Override
     default void delete(Long id)

@@ -5,7 +5,6 @@ package com.ia.core.security.model.functionality;
  * <p>
  * Define os valores possíveis para OperationEnum no sistema.
  *
- * @author IA
  * @since 1.0
  */
 

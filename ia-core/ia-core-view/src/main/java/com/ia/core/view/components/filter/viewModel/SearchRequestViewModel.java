@@ -19,7 +19,6 @@ import java.util.Collection;
  * Responsável por gerenciar as funcionalidades relacionadas a SearchRequestViewModel
  * dentro do sistema.
  *
- * @author IA
  * @since 1.0
  */
 @RequiredArgsConstructor

@@ -5,16 +5,13 @@ import com.ia.core.quartz.view.quartz.QuartzManager;
 import com.ia.core.view.components.form.viewModel.FormViewModelConfig;
 import lombok.Getter;
 
-/**
- *
- */
+
 /**
  * Classe de configuração para scheduler config form view model.
  * <p>
  * Responsável por gerenciar as funcionalidades relacionadas a SchedulerConfigFormViewModelConfig
  * dentro do sistema.
  *
- * @author IA
  * @since 1.0
  */
 

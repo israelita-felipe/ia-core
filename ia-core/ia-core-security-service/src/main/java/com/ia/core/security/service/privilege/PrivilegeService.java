@@ -19,7 +19,6 @@ import java.util.Objects;
  * Responsável por gerenciar as funcionalidades relacionadas a PrivilegeService
  * dentro do sistema.
  *
- * @author IA
  * @since 1.0
  */
 

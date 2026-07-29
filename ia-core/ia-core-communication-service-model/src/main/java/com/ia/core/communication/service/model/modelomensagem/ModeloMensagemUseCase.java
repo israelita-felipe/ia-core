@@ -40,5 +40,3 @@ public interface ModeloMensagemUseCase
    */
   void enviarParaContato(Long modeloId, Long contatoId);
 }
-
-

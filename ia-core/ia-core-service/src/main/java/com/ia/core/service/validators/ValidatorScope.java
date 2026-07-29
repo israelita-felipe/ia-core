@@ -20,7 +20,6 @@ import static java.lang.annotation.RetentionPolicy.RUNTIME;
  * Responsável por gerenciar as funcionalidades relacionadas a ValidatorScope
  * dentro do sistema.
  *
- * @author IA
  * @since 1.0
  */
 @Retention(RUNTIME)

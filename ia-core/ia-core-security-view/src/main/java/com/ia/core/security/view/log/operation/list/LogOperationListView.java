@@ -20,7 +20,6 @@ import com.vaadin.flow.data.renderer.Renderer;
  * Responsável por gerenciar as funcionalidades relacionadas a LogOperationListView
  * dentro do sistema.
  *
- * @author IA
  * @since 1.0
  */
 public class LogOperationListView
@@ -51,9 +50,7 @@ public class LogOperationListView
         .setHeader($(LogOperationTranslator.OPERATION));
   }
 
-  /**
-   *
-   */
+
   private void createDataProvider() {
     DataProvider<LogOperationDTO, SearchRequestDTO> dataProvider = DataProviderFactory
         .createDataProviderFromManager(getViewModel().getConfig()

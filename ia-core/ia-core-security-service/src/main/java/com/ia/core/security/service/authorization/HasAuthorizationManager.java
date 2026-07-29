@@ -4,7 +4,7 @@ import com.ia.core.security.service.model.authorization.CoreSecurityAuthorizatio
 
 /**
  * Interface segregada para fornecer gerenciamento de autorização.
- * 
+ *
  * Princípio: ISP (Interface Segregation Principle)
  * Responsabilidade Única: Fornecer acesso ao gerenciador de autorização.
  *

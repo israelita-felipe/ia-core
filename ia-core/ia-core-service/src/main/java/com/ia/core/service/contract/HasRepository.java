@@ -5,7 +5,7 @@ import com.ia.core.service.repository.BaseEntityRepository;
 
 /**
  * Interface segregada para acesso ao repositório.
- * 
+ *
  * Princípio: ISP (Interface Segregation Principle)
  * Responsabilidade Única: Fornecer acesso ao repositório.
  *

@@ -5,16 +5,13 @@ import com.ia.core.llm.view.template.TemplateManager;
 import com.ia.core.view.components.form.viewModel.FormViewModelConfig;
 import lombok.Getter;
 
-/**
- *
- */
+
 /**
  * Classe de configuração para comando sistema form view model.
  * <p>
  * Responsável por gerenciar as funcionalidades relacionadas a PromptFormViewModelConfig
  * dentro do sistema.
  *
- * @author IA
  * @since 1.0
  */
 

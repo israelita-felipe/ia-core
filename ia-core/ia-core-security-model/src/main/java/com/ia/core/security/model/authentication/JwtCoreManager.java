@@ -18,7 +18,6 @@ import java.util.Objects;
  * Responsável por gerenciar as funcionalidades relacionadas a JwtCoreManager
  * dentro do sistema.
  *
- * @author IA
  * @since 1.0
  */
 public class JwtCoreManager
@@ -61,9 +60,7 @@ public class JwtCoreManager
     return INSTANCE;
   }
 
-  /**
-   *
-   */
+
   /**
    * Construtor privado para singleton.
    * <p>

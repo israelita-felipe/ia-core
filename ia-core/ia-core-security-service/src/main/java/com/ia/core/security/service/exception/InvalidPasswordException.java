@@ -8,7 +8,6 @@ import com.ia.core.service.exception.ServiceException;
  * Responsável por gerenciar as funcionalidades relacionadas a InvalidPasswordException
  * dentro do sistema.
  *
- * @author IA
  * @since 1.0
  */
 public class InvalidPasswordException

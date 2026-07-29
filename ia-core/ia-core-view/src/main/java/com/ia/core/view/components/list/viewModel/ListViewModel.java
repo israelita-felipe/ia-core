@@ -22,9 +22,7 @@ public abstract class ListViewModel<T extends Serializable>
   @Getter
   private ListViewModelConfig<T> config;
 
-  /**
-   *
-   */
+
   public ListViewModel(ListViewModelConfig<T> config) {
     this.config = config;
   }

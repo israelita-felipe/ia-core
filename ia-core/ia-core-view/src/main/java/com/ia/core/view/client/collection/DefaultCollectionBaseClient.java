@@ -40,7 +40,7 @@ public interface DefaultCollectionBaseClient<D extends Serializable>
   @Override
   @Resilient(ResilienceProfile.INTERNAL_SERVICE)
   default int count(SearchRequestDTO searchRequest) {
-    if (Objects.isNull(searchRequest)) {
+    if (searchRequest == null) {
       searchRequest = SearchRequestDTO.builder().build();
     }
     CollectionSearchSpecification<D> specification = new CollectionSearchSpecification<>(searchRequest);
@@ -79,7 +79,7 @@ public interface DefaultCollectionBaseClient<D extends Serializable>
 
   @Override
   default Page<D> findAll(SearchRequestDTO request) {
-    if (Objects.isNull(request)) {
+    if (request == null) {
       request = SearchRequestDTO.builder().build();
     }
     int inicio = request.getPage() * request.getSize();

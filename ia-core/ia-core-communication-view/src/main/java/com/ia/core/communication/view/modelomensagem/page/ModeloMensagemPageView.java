@@ -216,4 +216,3 @@ public class ModeloMensagemPageView extends PageView<ModeloMensagemDTO> {
     return getViewModel().getConfig().getContatoMensagemManager();
   }
 }
-

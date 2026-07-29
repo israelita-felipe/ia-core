@@ -8,7 +8,6 @@ import com.ia.core.security.service.model.authentication.JwtAuthenticationRespon
  * Responsável por gerenciar as funcionalidades relacionadas a AuthenticationManager
  * dentro do sistema.
  *
- * @author IA
  * @since 1.0
  */
 public interface AuthenticationManager {

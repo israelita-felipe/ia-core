@@ -19,7 +19,6 @@ import java.util.Collection;
  * Responsável por gerenciar as funcionalidades relacionadas a IEditorView
  * dentro do sistema.
  *
- * @author IA
  * @since 1.0
  */
 public interface IEditorView<T extends Serializable, V extends IView<T>>

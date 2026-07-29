@@ -9,7 +9,6 @@ import org.springframework.data.domain.PageImpl;
 
 import java.io.Serializable;
 import java.util.Collections;
-import java.util.Objects;
 
 /**
  * Interface base para serviços do tipo list.
@@ -40,7 +39,7 @@ public interface ListBaseManager<D extends Serializable>
 
   default Page<D> findAll(SearchRequestDTO request) {
     if (canList(request)) {
-      if (Objects.isNull(request)) {
+      if (request == null) {
         request = SearchRequestDTO.builder().build();
       }
       return ((ListBaseClient<D>) getClient()).findAll(request);

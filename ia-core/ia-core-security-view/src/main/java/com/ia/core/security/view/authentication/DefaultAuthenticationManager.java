@@ -12,7 +12,6 @@ import lombok.RequiredArgsConstructor;
  * Responsável por gerenciar as funcionalidades relacionadas a DefaultAuthenticationManager
  * dentro do sistema.
  *
- * @author IA
  * @since 1.0
  */
 @RequiredArgsConstructor

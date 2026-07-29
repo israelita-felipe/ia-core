@@ -16,7 +16,6 @@ import java.util.Map;
  * Define os filtros disponíveis para pesquisa de privilégios,
  * incluindo filtros por nome e tipo do privilégio.
  *
- * @author IA
  * @since 1.0.0
  */
 class PrivilegeSearchRequestDTO extends SearchRequestDTO {

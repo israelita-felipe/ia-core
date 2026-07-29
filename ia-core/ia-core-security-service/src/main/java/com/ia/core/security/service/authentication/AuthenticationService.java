@@ -13,7 +13,6 @@ import java.util.function.BiFunction;
  * Responsável por gerenciar as funcionalidades relacionadas a AuthenticationService
  * dentro do sistema.
  *
- * @author IA
  * @since 1.0
  */
 public interface AuthenticationService<R> {

@@ -26,7 +26,6 @@ import org.springframework.web.bind.annotation.RequestBody;
  * Responsável por gerenciar as funcionalidades relacionadas a AuthenticationBaseController
  * dentro do sistema.
  *
- * @author IA
  * @since 1.0
  */
 public interface AuthenticationBaseController {

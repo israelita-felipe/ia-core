@@ -259,12 +259,3 @@ class ResilienceExecutionChainBuilderTest {
         assertEquals("BULKHEAD", executionOrder.get(1));
     }
 }
-
-
-
-
-
-
-
-
-

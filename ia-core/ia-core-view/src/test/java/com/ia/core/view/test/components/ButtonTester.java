@@ -38,7 +38,7 @@ public class ButtonTester {
             "//span[contains(@class, 'v-button') and contains(text(),'" + buttonText + "')] | " +
             "//div[contains(@class, 'v-button') and contains(text(),'" + buttonText + "')]"
         ));
-        
+
         if (buttons.isEmpty()) {
             throw new IllegalArgumentException("Botão não encontrado: " + buttonText);
         }
@@ -66,11 +66,11 @@ public class ButtonTester {
             "//button[contains(text(),'" + buttonText + "')] | " +
             "//span[contains(@class, 'v-button') and contains(text(),'" + buttonText + "')]"
         ));
-        
+
         if (buttons.isEmpty()) {
             return false;
         }
-        
+
         String disabled = buttons.get(0).getAttribute("disabled");
         return disabled == null;
     }
@@ -86,11 +86,11 @@ public class ButtonTester {
             "//button[contains(text(),'" + buttonText + "')] | " +
             "//span[contains(@class, 'v-button') and contains(text(),'" + buttonText + "')]"
         ));
-        
+
         if (buttons.isEmpty()) {
             return false;
         }
-        
+
         return buttons.get(0).isDisplayed();
     }
 

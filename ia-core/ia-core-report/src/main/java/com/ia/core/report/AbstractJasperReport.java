@@ -25,7 +25,6 @@ import java.util.Objects;
  * </p>
  *
  * @param <T> Tipo de dados do relatório
- * @author IA
  * @since 1.0
  */
 public abstract class AbstractJasperReport<T> {

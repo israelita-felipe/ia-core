@@ -5,16 +5,13 @@ import com.ia.core.security.view.log.operation.LogOperationManager;
 import com.ia.core.view.components.list.viewModel.ListViewModelConfig;
 import lombok.Getter;
 
-/**
- *
- */
+
 /**
  * Classe de configuração para audit operation list view model.
  * <p>
  * Responsável por gerenciar as funcionalidades relacionadas a AuditOperationListViewModelConfig
  * dentro do sistema.
  *
- * @author IA
  * @since 1.0
  */
 

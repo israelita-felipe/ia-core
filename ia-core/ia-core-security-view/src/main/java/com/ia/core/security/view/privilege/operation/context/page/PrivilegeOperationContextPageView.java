@@ -15,7 +15,6 @@ import com.ia.core.view.components.page.viewModel.ICollectionPageViewModel;
  * Responsável por gerenciar as funcionalidades relacionadas a PrivilegeOperationContextPageView
  * dentro do sistema.
  *
- * @author IA
  * @since 1.0
  */
 public class PrivilegeOperationContextPageView

@@ -12,7 +12,6 @@ import java.io.Serializable;
  * Responsável por gerenciar as funcionalidades relacionadas a IFormViewModel
  * dentro do sistema.
  *
- * @author IA
  * @since 1.0
  */
 public interface IFormViewModel<T extends Serializable>

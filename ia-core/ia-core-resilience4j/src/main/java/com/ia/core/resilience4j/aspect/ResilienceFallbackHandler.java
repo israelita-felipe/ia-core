@@ -33,12 +33,12 @@ public class ResilienceFallbackHandler {
     private final FallbackStrategyRegistry fallbackRegistry;
 
     /**
-      * Handles fallback logic for a given context and throwable.
-      *
-      * @param context   the resilience context
-      * @param throwable the exception that triggered the fallback
-      * @return the fallback result or throws an exception
-      */
+     * Handles fallback logic for a given context and throwable.
+     *
+     * @param context   the resilience context
+     * @param throwable the exception that triggered the fallback
+     * @return the fallback result or throws an exception
+     */
     public Object handleFallback(ResilienceContext context, Throwable throwable) {
         Method method = context.getMethod();
         ResilienceProfile profileName = context.getProfile();
@@ -82,11 +82,27 @@ public class ResilienceFallbackHandler {
     }
 
     /**
-      * Checks if the exception is caused by a CircuitBreaker being open.
-      *
-      * <p>Usa verificação de tipo em vez de análise de mensagem para maior robustez
-      * e evitar falsos positivos após as mudanças no tratamento de mensagens.</p>
-      */
+     * Unwraps CompletionException to get the actual cause.
+     *
+     * <p>This method safely unwraps CompletionException without causing issues
+     * if the cause is null.</p>
+     */
+    private Throwable unwrapCompletionException(Throwable t) {
+        if (t instanceof java.util.concurrent.CompletionException) {
+            Throwable cause = t.getCause();
+            if (cause != null) {
+                return cause;
+            }
+        }
+        return t;
+    }
+
+    /**
+     * Checks if the exception is caused by a CircuitBreaker being open.
+     *
+     * <p>Usa verificação de tipo em vez de análise de mensagem para maior robustez
+     * e evitar falsos positivos após as mudanças no tratamento de mensagens.</p>
+     */
     private boolean isCircuitBreakerOpen(Throwable t) {
         if (t == null) {
             return false;
@@ -109,11 +125,11 @@ public class ResilienceFallbackHandler {
     }
 
     /**
-      * Checks if the exception is caused by a Bulkhead being full.
-      *
-      * <p>Usa verificação de tipo em vez de análise de mensagem para maior robustez.</p>
-      * <p>Note: Uses fully qualified class name to avoid conflict with custom BulkheadFullException.</p>
-      */
+     * Checks if the exception is caused by a Bulkhead being full.
+     *
+     * <p>Usa verificação de tipo em vez de análise de mensagem para maior robustez.</p>
+     * <p>Note: Uses fully qualified class name to avoid conflict with custom BulkheadFullException.</p>
+     */
     private boolean isBulkheadFull(Throwable t) {
         if (t == null) {
             return false;
@@ -136,10 +152,10 @@ public class ResilienceFallbackHandler {
     }
 
     /**
-      * Checks if the exception is caused by RateLimiter rejecting the call.
-      *
-      * <p>Usa verificação de tipo em vez de análise de mensagem para maior robustez.</p>
-      */
+     * Checks if the exception is caused by RateLimiter rejecting the call.
+     *
+     * <p>Usa verificação de tipo em vez de análise de mensagem para maior robustez.</p>
+     */
     private boolean isRateLimitExceeded(Throwable t) {
         if (t == null) {
             return false;
@@ -159,21 +175,5 @@ public class ResilienceFallbackHandler {
             cause = cause.getCause();
         }
         return false;
-    }
-
-    /**
-      * Unwraps CompletionException to get the actual cause.
-      *
-      * <p>This method safely unwraps CompletionException without causing issues
-      * if the cause is null.</p>
-      */
-    private Throwable unwrapCompletionException(Throwable t) {
-        if (t instanceof java.util.concurrent.CompletionException) {
-            Throwable cause = t.getCause();
-            if (cause != null) {
-                return cause;
-            }
-        }
-        return t;
     }
 }

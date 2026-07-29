@@ -22,7 +22,6 @@ import java.util.stream.Collectors;
  * Responsável por gerenciar as funcionalidades relacionadas a PrivilegeOperationDTO
  * dentro do sistema.
  *
- * @author IA
  * @since 1.0
  */
 

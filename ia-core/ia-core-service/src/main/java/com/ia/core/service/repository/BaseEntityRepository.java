@@ -29,7 +29,6 @@ import java.io.Serializable;
  * Responsável por gerenciar as funcionalidades relacionadas a BaseEntityRepository
  * dentro do sistema.
  *
- * @author IA
  * @since 1.0
  */
 @NoRepositoryBean

@@ -3,6 +3,7 @@ package com.ia.core.security.service.config;
 import com.ia.core.model.configuracao.TipoConfiguracao;
 import com.ia.core.security.model.SecurityModel;
 import com.ia.core.service.configuracao.ConfigurationProvider;
+import com.ia.core.service.configuracao.ConfigPropertyUtils;
 import com.ia.core.service.configuracao.dto.ConfiguracaoSistemaDTO;
 import lombok.Getter;
 import lombok.extern.slf4j.Slf4j;
@@ -142,12 +143,7 @@ public class SecurityConfigurationProvider implements ConfigurationProvider {
         String chave = config.getChave();
         String valor = config.getValor();
 
-        int index = configurations.indexOf(config);
-        if (index != -1) {
-            configurations.set(index, config);
-        } else {
-            configurations.add(config);
-        }
+        ConfigPropertyUtils.aplicarConfiguracao(configurations, config);
 
         switch (chave) {
             case SecurityPropertiesConstants.JWT_SECRET -> securityProperties.getJwt().setSecret(valor);
@@ -237,58 +233,48 @@ public class SecurityConfigurationProvider implements ConfigurationProvider {
     }
 
     private void add(List<ConfiguracaoSistemaDTO<?>> configs, String chave, Object valor, TipoConfiguracao tipo, String categoria, String descricao, boolean somenteLeitura) {
-        configs.add(ConfiguracaoSistemaDTO.builder()
-            .modulo(getModulo())
-            .chave(chave)
-            .valor(convertValue(valor))
-            .tipo(tipo)
-            .categoria(categoria)
-            .descricao(descricao)
-            .somenteLeitura(somenteLeitura)
-            .build());
+        configs.add(ConfigPropertyUtils.criarConfiguracao(
+                getModulo(), chave, valor, tipo, categoria, descricao, somenteLeitura));
     }
 
     private String convertValue(Object valor) {
-        if (valor == null) {
-            return "";
-        }
-        return String.valueOf(valor);
+        return ConfigPropertyUtils.convertValue(valor);
     }
 
     private Properties createProperties() {
         Properties properties = new Properties();
 
-        properties.setProperty(SecurityPropertiesConstants.JWT_SECRET, securityProperties.getJwt().getSecret());
-        properties.setProperty(SecurityPropertiesConstants.JWT_EXPIRATION, String.valueOf(securityProperties.getJwt().getExpiration()));
-        properties.setProperty(SecurityPropertiesConstants.JWT_ISSUER, securityProperties.getJwt().getIssuer());
-        properties.setProperty(SecurityPropertiesConstants.PASSWORD_MIN_LENGTH, String.valueOf(securityProperties.getPassword().getMinLength()));
-        properties.setProperty(SecurityPropertiesConstants.PASSWORD_REQUIRE_UPPERCASE, String.valueOf(securityProperties.getPassword().isRequireUppercase()));
-        properties.setProperty(SecurityPropertiesConstants.PASSWORD_REQUIRE_LOWERCASE, String.valueOf(securityProperties.getPassword().isRequireLowercase()));
-        properties.setProperty(SecurityPropertiesConstants.PASSWORD_REQUIRE_DIGITS, String.valueOf(securityProperties.getPassword().isRequireDigits()));
-        properties.setProperty(SecurityPropertiesConstants.PASSWORD_REQUIRE_SPECIAL, String.valueOf(securityProperties.getPassword().isRequireSpecial()));
-        properties.setProperty(SecurityPropertiesConstants.HTTP_CORS_ENABLED, String.valueOf(securityProperties.getHttp().isCorsEnabled()));
-        properties.setProperty(SecurityPropertiesConstants.HTTP_CORS_ALLOWED_ORIGINS, securityProperties.getHttp().getCorsAllowedOrigins());
-        properties.setProperty(SecurityPropertiesConstants.HTTP_CORS_ALLOWED_METHODS, securityProperties.getHttp().getCorsAllowedMethods());
-        properties.setProperty(SecurityPropertiesConstants.HTTP_CORS_ALLOWED_HEADERS, securityProperties.getHttp().getCorsAllowedHeaders());
-        properties.setProperty(SecurityPropertiesConstants.HTTP_CSRF_ENABLED, String.valueOf(securityProperties.getHttp().isCsrfEnabled()));
-        properties.setProperty(SecurityPropertiesConstants.HTTP_SESSION_ENABLED, String.valueOf(securityProperties.getHttp().isSessionEnabled()));
+        ConfigPropertyUtils.setProperty(properties, SecurityPropertiesConstants.JWT_SECRET, securityProperties.getJwt().getSecret());
+        ConfigPropertyUtils.setProperty(properties, SecurityPropertiesConstants.JWT_EXPIRATION, String.valueOf(securityProperties.getJwt().getExpiration()));
+        ConfigPropertyUtils.setProperty(properties, SecurityPropertiesConstants.JWT_ISSUER, securityProperties.getJwt().getIssuer());
+        ConfigPropertyUtils.setProperty(properties, SecurityPropertiesConstants.PASSWORD_MIN_LENGTH, String.valueOf(securityProperties.getPassword().getMinLength()));
+        ConfigPropertyUtils.setBooleanProperty(properties, SecurityPropertiesConstants.PASSWORD_REQUIRE_UPPERCASE, securityProperties.getPassword().isRequireUppercase());
+        ConfigPropertyUtils.setBooleanProperty(properties, SecurityPropertiesConstants.PASSWORD_REQUIRE_LOWERCASE, securityProperties.getPassword().isRequireLowercase());
+        ConfigPropertyUtils.setBooleanProperty(properties, SecurityPropertiesConstants.PASSWORD_REQUIRE_DIGITS, securityProperties.getPassword().isRequireDigits());
+        ConfigPropertyUtils.setBooleanProperty(properties, SecurityPropertiesConstants.PASSWORD_REQUIRE_SPECIAL, securityProperties.getPassword().isRequireSpecial());
+        ConfigPropertyUtils.setBooleanProperty(properties, SecurityPropertiesConstants.HTTP_CORS_ENABLED, securityProperties.getHttp().isCorsEnabled());
+        ConfigPropertyUtils.setProperty(properties, SecurityPropertiesConstants.HTTP_CORS_ALLOWED_ORIGINS, securityProperties.getHttp().getCorsAllowedOrigins());
+        ConfigPropertyUtils.setProperty(properties, SecurityPropertiesConstants.HTTP_CORS_ALLOWED_METHODS, securityProperties.getHttp().getCorsAllowedMethods());
+        ConfigPropertyUtils.setProperty(properties, SecurityPropertiesConstants.HTTP_CORS_ALLOWED_HEADERS, securityProperties.getHttp().getCorsAllowedHeaders());
+        ConfigPropertyUtils.setBooleanProperty(properties, SecurityPropertiesConstants.HTTP_CSRF_ENABLED, securityProperties.getHttp().isCsrfEnabled());
+        ConfigPropertyUtils.setBooleanProperty(properties, SecurityPropertiesConstants.HTTP_SESSION_ENABLED, securityProperties.getHttp().isSessionEnabled());
 
         // Core
-        properties.setProperty(SecurityPropertiesConstants.ENABLED, String.valueOf(securityProperties.isEnabled()));
+        ConfigPropertyUtils.setBooleanProperty(properties, SecurityPropertiesConstants.ENABLED, securityProperties.isEnabled());
         properties.setProperty(SecurityPropertiesConstants.AGENT_TOOL_SCAN_PACKAGES, String.join(",", securityProperties.getAgent().getToolScanPackages()));
 
         // Swagger
-        properties.setProperty(SecurityPropertiesConstants.SWAGGER_UI_PATH, securityProperties.getSwagger().getUiPath());
-        properties.setProperty(SecurityPropertiesConstants.SWAGGER_API_DOCS_PATH, securityProperties.getSwagger().getApiDocsPath());
-        properties.setProperty(SecurityPropertiesConstants.SWAGGER_API_DOCS_YAML, securityProperties.getSwagger().getApiDocsYaml());
+        ConfigPropertyUtils.setProperty(properties, SecurityPropertiesConstants.SWAGGER_UI_PATH, securityProperties.getSwagger().getUiPath());
+        ConfigPropertyUtils.setProperty(properties, SecurityPropertiesConstants.SWAGGER_API_DOCS_PATH, securityProperties.getSwagger().getApiDocsPath());
+        ConfigPropertyUtils.setProperty(properties, SecurityPropertiesConstants.SWAGGER_API_DOCS_YAML, securityProperties.getSwagger().getApiDocsYaml());
 
         // OpenAPI
-        properties.setProperty(SecurityPropertiesConstants.SWAGGER_OPENAPI_TITLE, securityProperties.getSwagger().getOpenapiTitle());
-        properties.setProperty(SecurityPropertiesConstants.SWAGGER_OPENAPI_DESCRIPTION, securityProperties.getSwagger().getOpenapiDescription());
-        properties.setProperty(SecurityPropertiesConstants.SWAGGER_OPENAPI_VERSION, securityProperties.getSwagger().getOpenapiVersion());
-        properties.setProperty(SecurityPropertiesConstants.SWAGGER_SECURITY_SCHEME_NAME, securityProperties.getSwagger().getSecuritySchemeName());
-        properties.setProperty(SecurityPropertiesConstants.SWAGGER_SECURITY_SCHEME, securityProperties.getSwagger().getSecurityScheme());
-        properties.setProperty(SecurityPropertiesConstants.SWAGGER_SECURITY_BEARER_FORMAT, securityProperties.getSwagger().getSecurityBearerFormat());
+        ConfigPropertyUtils.setProperty(properties, SecurityPropertiesConstants.SWAGGER_OPENAPI_TITLE, securityProperties.getSwagger().getOpenapiTitle());
+        ConfigPropertyUtils.setProperty(properties, SecurityPropertiesConstants.SWAGGER_OPENAPI_DESCRIPTION, securityProperties.getSwagger().getOpenapiDescription());
+        ConfigPropertyUtils.setProperty(properties, SecurityPropertiesConstants.SWAGGER_OPENAPI_VERSION, securityProperties.getSwagger().getOpenapiVersion());
+        ConfigPropertyUtils.setProperty(properties, SecurityPropertiesConstants.SWAGGER_SECURITY_SCHEME_NAME, securityProperties.getSwagger().getSecuritySchemeName());
+        ConfigPropertyUtils.setProperty(properties, SecurityPropertiesConstants.SWAGGER_SECURITY_SCHEME, securityProperties.getSwagger().getSecurityScheme());
+        ConfigPropertyUtils.setProperty(properties, SecurityPropertiesConstants.SWAGGER_SECURITY_BEARER_FORMAT, securityProperties.getSwagger().getSecurityBearerFormat());
 
         return properties;
     }

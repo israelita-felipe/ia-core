@@ -13,7 +13,6 @@ import java.util.concurrent.ConcurrentHashMap;
  * Responsável por gerenciar as funcionalidades relacionadas a CoreViewAuthorizationManager
  * dentro do sistema.
  *
- * @author IA
  * @since 1.0
  */
 

@@ -147,4 +147,24 @@ public abstract class AbstractResilienceStrategyHandler<T> implements Resilience
         }
         return false;
     }
+
+    /**
+     * Unwraps CompletionException to get the actual cause.
+     *
+     * <p>CompletableFuture.join() wraps checked exceptions in CompletionException.
+     * This method extracts the actual cause to prevent message duplication
+     * in error dialogs and logs.</p>
+     *
+     * @param throwable the exception to unwrap
+     * @return the unwrapped cause, or the original if not a CompletionException
+     */
+    protected Throwable unwrapCompletionException(Throwable throwable) {
+        if (throwable instanceof java.util.concurrent.CompletionException) {
+            Throwable cause = throwable.getCause();
+            if (cause != null) {
+                return cause;
+            }
+        }
+        return throwable;
+    }
 }

@@ -33,7 +33,6 @@ import java.time.DayOfWeek;
  * <p>
  * Define os valores possíveis para DayOfWeekConverter no sistema.
  *
- * @author IA
  * @since 1.0
  */
 @Converter(autoApply = true)

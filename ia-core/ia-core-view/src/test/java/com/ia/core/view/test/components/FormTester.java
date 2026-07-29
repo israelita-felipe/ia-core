@@ -38,7 +38,7 @@ public class FormTester {
             "//div[contains(@class, 'v-textfield') and .//label[contains(text(),'" + label + "')]] | " +
             "//input[../label[contains(text(),'" + label + "')]]"
         ));
-        
+
         if (fields.isEmpty()) {
             // Tenta buscar pelo caption do Vaadin
             fields = driver.findElements(By.xpath(
@@ -46,11 +46,11 @@ public class FormTester {
                 "//input[@id and contains(@id, '" + label.toLowerCase() + "')]"
             ));
         }
-        
+
         if (fields.isEmpty()) {
             throw new IllegalArgumentException("Campo não encontrado: " + label);
         }
-        
+
         fields.get(0).clear();
         fields.get(0).sendKeys(value);
     }
@@ -78,11 +78,11 @@ public class FormTester {
             "//div[contains(@class, 'v-textfield') and .//label[contains(text(),'" + label + "')]] | " +
             "//input[../label[contains(text(),'" + label + "')]]"
         ));
-        
+
         if (fields.isEmpty()) {
             return null;
         }
-        
+
         return fields.get(0).getAttribute("value");
     }
 
@@ -96,19 +96,19 @@ public class FormTester {
         List<WebElement> comboBoxes = driver.findElements(By.xpath(
             "//div[contains(@class, 'v-combobox') and .//label[contains(text(),'" + label + "')]]"
         ));
-        
+
         if (comboBoxes.isEmpty()) {
             throw new IllegalArgumentException("ComboBox não encontrado: " + label);
         }
-        
+
         WebElement comboBox = comboBoxes.get(0);
         comboBox.click();
-        
+
         // Digita o valor no campo de busca do ComboBox
         WebElement input = comboBox.findElement(By.tagName("input"));
         input.clear();
         input.sendKeys(value);
-        
+
         // Seleciona a opção
         try {
             WebElement option = driver.findElement(By.xpath(
@@ -131,11 +131,11 @@ public class FormTester {
         List<WebElement> dateFields = driver.findElements(By.xpath(
             "//div[contains(@class, 'v-datefield') and .//label[contains(text(),'" + label + "')]]"
         ));
-        
+
         if (dateFields.isEmpty()) {
             throw new IllegalArgumentException("DateField não encontrado: " + label);
         }
-        
+
         WebElement input = dateFields.get(0).findElement(By.tagName("input"));
         input.clear();
         input.sendKeys(date);
@@ -151,11 +151,11 @@ public class FormTester {
         List<WebElement> fields = driver.findElements(By.xpath(
             "//div[contains(@class, 'v-textfield') and .//label[contains(text(),'" + label + "')]]"
         ));
-        
+
         if (fields.isEmpty()) {
             return false;
         }
-        
+
         String disabled = fields.get(0).getAttribute("disabled");
         return disabled == null;
     }
@@ -170,11 +170,11 @@ public class FormTester {
         List<WebElement> fields = driver.findElements(By.xpath(
             "//div[contains(@class, 'v-textfield') and .//label[contains(text(),'" + label + "')]]"
         ));
-        
+
         if (fields.isEmpty()) {
             return false;
         }
-        
+
         WebElement parent = fields.get(0).findElement(By.xpath("./.."));
         return parent.getAttribute("class").contains("error");
     }
@@ -188,11 +188,11 @@ public class FormTester {
         List<WebElement> fields = driver.findElements(By.xpath(
             "//div[contains(@class, 'v-textfield') and .//label[contains(text(),'" + label + "')]]"
         ));
-        
+
         if (fields.isEmpty()) {
             return;
         }
-        
+
         fields.get(0).clear();
     }
 
@@ -205,7 +205,7 @@ public class FormTester {
         List<WebElement> forms = driver.findElements(By.xpath(
             "//div[contains(@class, 'v-formlayout')]"
         ));
-        
+
         return !forms.isEmpty();
     }
 
@@ -220,7 +220,7 @@ public class FormTester {
             "//div[contains(@class, 'v-combobox')] | " +
             "//div[contains(@class, 'v-datefield')]"
         ));
-        
+
         return fields.size();
     }
 }

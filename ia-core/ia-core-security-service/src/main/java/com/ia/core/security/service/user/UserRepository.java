@@ -13,7 +13,6 @@ import java.util.Optional;
  * Responsável por gerenciar as funcionalidades relacionadas a UserRepository
  * dentro do sistema.
  *
- * @author IA
  * @since 1.0
  */
 

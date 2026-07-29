@@ -12,16 +12,13 @@ import java.util.Map.Entry;
 import java.util.Set;
 import java.util.stream.Collectors;
 
-/**
- *
- */
+
 /**
  * Conversor de dados para context definition.
  * <p>
  * Responsável por gerenciar as funcionalidades relacionadas a ContextDefinitionConverter
  * dentro do sistema.
  *
- * @author IA
  * @since 1.0
  */
 

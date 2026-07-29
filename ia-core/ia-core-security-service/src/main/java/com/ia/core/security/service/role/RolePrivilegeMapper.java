@@ -21,7 +21,6 @@ import org.mapstruct.Mapper;
  * Responsável por gerenciar as funcionalidades relacionadas a RolePrivilegeMapper
  * dentro do sistema.
  *
- * @author IA
  * @since 1.0
  */
 public interface RolePrivilegeMapper

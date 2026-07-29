@@ -10,16 +10,13 @@ import java.util.Collection;
  * Responsável por gerenciar as funcionalidades relacionadas a JWTPrivilegeContext
  * dentro do sistema.
  *
- * @author IA
  * @since 1.0
  */
 
 public class JWTPrivilegeContext
   extends Context<PrivilegeContext> {
 
-  /**
-   *
-   */
+
   public JWTPrivilegeContext() {
     super();
   }

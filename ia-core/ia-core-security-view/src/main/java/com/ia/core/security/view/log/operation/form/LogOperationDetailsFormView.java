@@ -11,7 +11,6 @@ import com.ia.core.view.utils.DataProviderFactory;
  * Responsável por gerenciar as funcionalidades relacionadas a LogOperationDetailsFormView
  * dentro do sistema.
  *
- * @author IA
  * @since 1.0
  */
 public class LogOperationDetailsFormView

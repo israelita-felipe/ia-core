@@ -9,7 +9,6 @@ import com.ia.core.view.manager.DefaultBaseManager;
  * Responsável por gerenciar as funcionalidades relacionadas a PromptManager
  * dentro do sistema.
  *
- * @author IA
  * @since 1.0
  */
 public class PromptManager

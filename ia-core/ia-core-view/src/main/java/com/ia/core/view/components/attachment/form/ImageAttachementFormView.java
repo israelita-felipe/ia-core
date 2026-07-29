@@ -43,9 +43,7 @@ public abstract class ImageAttachementFormView<T extends AttachmentDTO<?>>
     createImageField();
   }
 
-  /**
-   *
-   */
+
   public void createImageField() {
     if (image == null) {
       image = new Image();

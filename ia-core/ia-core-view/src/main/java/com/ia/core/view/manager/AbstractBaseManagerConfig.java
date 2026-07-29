@@ -8,9 +8,6 @@ import lombok.extern.slf4j.Slf4j;
 
 import java.io.Serializable;
 
-/**
- *
- */
 
 /**
  * Classe que representa as configurações para abstract base manager.
@@ -18,7 +15,6 @@ import java.io.Serializable;
  * Responsável por gerenciar as funcionalidades relacionadas a AbstractBaseManagerConfig
  * dentro do sistema.
  *
- * @author IA
  * @since 1.0
  */
 @RequiredArgsConstructor

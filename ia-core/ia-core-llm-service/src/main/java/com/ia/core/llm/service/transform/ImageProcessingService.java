@@ -25,14 +25,10 @@ import java.util.Iterator;
 
 @Service
 public class ImageProcessingService {
-  /**
-   *
-   */
+
   public static final int BRANCO = 0xFFFFFF;
 
-  /**
-   *
-   */
+
   public static final int PRETO = 0x000000;
 
   /**

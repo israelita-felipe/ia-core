@@ -13,7 +13,6 @@ import com.vaadin.flow.component.UI;
  * Responsável por gerenciar as funcionalidades relacionadas a SecuredLayoutView
  * dentro do sistema.
  *
- * @author IA
  * @since 1.0
  */
 public abstract class SecuredLayoutView

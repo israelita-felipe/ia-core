@@ -3,6 +3,7 @@ package com.ia.core.communication.service.config;
 import com.ia.core.communication.model.CommunicationModel;
 import com.ia.core.model.configuracao.TipoConfiguracao;
 import com.ia.core.service.configuracao.ConfigurationProvider;
+import com.ia.core.service.configuracao.ConfigPropertyUtils;
 import com.ia.core.service.configuracao.dto.ConfiguracaoSistemaDTO;
 import lombok.Getter;
 import lombok.extern.slf4j.Slf4j;
@@ -158,12 +159,7 @@ public class CommunicationConfigurationProvider implements ConfigurationProvider
         String chave = config.getChave();
         String valor = config.getValor();
 
-        int index = configurations.indexOf(config);
-        if (index != -1) {
-            configurations.set(index, config);
-        } else {
-            configurations.add(config);
-        }
+        ConfigPropertyUtils.aplicarConfiguracao(configurations, config);
 
         CommunicationProperties.SmsConfig sms = communicationProperties.getSms();
         CommunicationProperties.EmailConfig email = communicationProperties.getEmail();
@@ -283,22 +279,12 @@ public class CommunicationConfigurationProvider implements ConfigurationProvider
     }
 
     private void add(List<ConfiguracaoSistemaDTO<?>> configs, String chave, Object valor, TipoConfiguracao tipo, String categoria, String descricao, boolean somenteLeitura) {
-        configs.add(ConfiguracaoSistemaDTO.builder()
-            .modulo(getModulo())
-            .chave(chave)
-            .valor(convertValue(valor))
-            .tipo(tipo)
-            .categoria(categoria)
-            .descricao(descricao)
-            .somenteLeitura(somenteLeitura)
-            .build());
+        configs.add(ConfigPropertyUtils.criarConfiguracao(
+                getModulo(), chave, valor, tipo, categoria, descricao, somenteLeitura));
     }
 
     private String convertValue(Object valor) {
-        if (valor == null) {
-            return "";
-        }
-        return String.valueOf(valor);
+        return ConfigPropertyUtils.convertValue(valor);
     }
 
     private Properties createProperties() {
@@ -311,52 +297,52 @@ public class CommunicationConfigurationProvider implements ConfigurationProvider
         CommunicationProperties.NotificationConfig notification = communicationProperties.getNotification();
 
         // SMS
-        properties.setProperty(CommunicationPropertiesConstants.SMS_ENABLED, String.valueOf(sms.isEnabled()));
-        properties.setProperty(CommunicationPropertiesConstants.SMS_PROVIDER, sms.getProvider());
-        properties.setProperty(CommunicationPropertiesConstants.SMS_ACCOUNT_SID, sms.getAccountSid());
-        properties.setProperty(CommunicationPropertiesConstants.SMS_AUTH_TOKEN, sms.getAuthToken());
-        properties.setProperty(CommunicationPropertiesConstants.SMS_FROM_NUMBER, sms.getFromNumber());
-        properties.setProperty(CommunicationPropertiesConstants.SMS_TIMEOUT, String.valueOf(sms.getTimeout()));
-        properties.setProperty(CommunicationPropertiesConstants.SMS_API_VERSION, sms.getApiVersion());
-        properties.setProperty(CommunicationPropertiesConstants.SMS_MESSAGING_SERVICE_SID, sms.getMessagingServiceSid());
+        ConfigPropertyUtils.setBooleanProperty(properties, CommunicationPropertiesConstants.SMS_ENABLED, sms.isEnabled());
+        ConfigPropertyUtils.setProperty(properties, CommunicationPropertiesConstants.SMS_PROVIDER, sms.getProvider());
+        ConfigPropertyUtils.setProperty(properties, CommunicationPropertiesConstants.SMS_ACCOUNT_SID, sms.getAccountSid());
+        ConfigPropertyUtils.setProperty(properties, CommunicationPropertiesConstants.SMS_AUTH_TOKEN, sms.getAuthToken());
+        ConfigPropertyUtils.setProperty(properties, CommunicationPropertiesConstants.SMS_FROM_NUMBER, sms.getFromNumber());
+        ConfigPropertyUtils.setProperty(properties, CommunicationPropertiesConstants.SMS_TIMEOUT, String.valueOf(sms.getTimeout()));
+        ConfigPropertyUtils.setProperty(properties, CommunicationPropertiesConstants.SMS_API_VERSION, sms.getApiVersion());
+        ConfigPropertyUtils.setProperty(properties, CommunicationPropertiesConstants.SMS_MESSAGING_SERVICE_SID, sms.getMessagingServiceSid());
 
         // Email
-        properties.setProperty(CommunicationPropertiesConstants.EMAIL_ENABLED, String.valueOf(email.isEnabled()));
-        properties.setProperty(CommunicationPropertiesConstants.EMAIL_HOST, email.getHost());
-        properties.setProperty(CommunicationPropertiesConstants.EMAIL_PORT, String.valueOf(email.getPort()));
-        properties.setProperty(CommunicationPropertiesConstants.EMAIL_USERNAME, email.getUsername());
-        properties.setProperty(CommunicationPropertiesConstants.EMAIL_PASSWORD, email.getPassword());
-        properties.setProperty(CommunicationPropertiesConstants.EMAIL_FROM_ADDRESS, email.getFromAddress());
-        properties.setProperty(CommunicationPropertiesConstants.EMAIL_USE_TLS, String.valueOf(email.isUseTls()));
-        properties.setProperty(CommunicationPropertiesConstants.EMAIL_PROTOCOL, email.getProtocol());
-        properties.setProperty(CommunicationPropertiesConstants.EMAIL_CONNECTION_TIMEOUT, String.valueOf(email.getConnectionTimeout()));
-        properties.setProperty(CommunicationPropertiesConstants.EMAIL_WRITE_TIMEOUT, String.valueOf(email.getWriteTimeout()));
-        properties.setProperty(CommunicationPropertiesConstants.EMAIL_READ_TIMEOUT, String.valueOf(email.getReadTimeout()));
-        properties.setProperty(CommunicationPropertiesConstants.EMAIL_DEBUG, String.valueOf(email.isDebug()));
+        ConfigPropertyUtils.setBooleanProperty(properties, CommunicationPropertiesConstants.EMAIL_ENABLED, email.isEnabled());
+        ConfigPropertyUtils.setProperty(properties, CommunicationPropertiesConstants.EMAIL_HOST, email.getHost());
+        ConfigPropertyUtils.setProperty(properties, CommunicationPropertiesConstants.EMAIL_PORT, String.valueOf(email.getPort()));
+        ConfigPropertyUtils.setProperty(properties, CommunicationPropertiesConstants.EMAIL_USERNAME, email.getUsername());
+        ConfigPropertyUtils.setProperty(properties, CommunicationPropertiesConstants.EMAIL_PASSWORD, email.getPassword());
+        ConfigPropertyUtils.setProperty(properties, CommunicationPropertiesConstants.EMAIL_FROM_ADDRESS, email.getFromAddress());
+        ConfigPropertyUtils.setBooleanProperty(properties, CommunicationPropertiesConstants.EMAIL_USE_TLS, email.isUseTls());
+        ConfigPropertyUtils.setProperty(properties, CommunicationPropertiesConstants.EMAIL_PROTOCOL, email.getProtocol());
+        ConfigPropertyUtils.setProperty(properties, CommunicationPropertiesConstants.EMAIL_CONNECTION_TIMEOUT, String.valueOf(email.getConnectionTimeout()));
+        ConfigPropertyUtils.setProperty(properties, CommunicationPropertiesConstants.EMAIL_WRITE_TIMEOUT, String.valueOf(email.getWriteTimeout()));
+        ConfigPropertyUtils.setProperty(properties, CommunicationPropertiesConstants.EMAIL_READ_TIMEOUT, String.valueOf(email.getReadTimeout()));
+        ConfigPropertyUtils.setBooleanProperty(properties, CommunicationPropertiesConstants.EMAIL_DEBUG, email.isDebug());
 
         // WhatsApp
-        properties.setProperty(CommunicationPropertiesConstants.WHATSAPP_ENABLED, String.valueOf(whatsapp.isEnabled()));
-        properties.setProperty(CommunicationPropertiesConstants.WHATSAPP_API_URL, whatsapp.getApiUrl());
-        properties.setProperty(CommunicationPropertiesConstants.WHATSAPP_API_KEY, whatsapp.getApiKey());
-        properties.setProperty(CommunicationPropertiesConstants.WHATSAPP_PHONE_NUMBER_ID, whatsapp.getPhoneNumberId());
-        properties.setProperty(CommunicationPropertiesConstants.WHATSAPP_BUSINESS_ACCOUNT_ID, whatsapp.getBusinessAccountId());
+        ConfigPropertyUtils.setBooleanProperty(properties, CommunicationPropertiesConstants.WHATSAPP_ENABLED, whatsapp.isEnabled());
+        ConfigPropertyUtils.setProperty(properties, CommunicationPropertiesConstants.WHATSAPP_API_URL, whatsapp.getApiUrl());
+        ConfigPropertyUtils.setProperty(properties, CommunicationPropertiesConstants.WHATSAPP_API_KEY, whatsapp.getApiKey());
+        ConfigPropertyUtils.setProperty(properties, CommunicationPropertiesConstants.WHATSAPP_PHONE_NUMBER_ID, whatsapp.getPhoneNumberId());
+        ConfigPropertyUtils.setProperty(properties, CommunicationPropertiesConstants.WHATSAPP_BUSINESS_ACCOUNT_ID, whatsapp.getBusinessAccountId());
 
         // Telegram
-        properties.setProperty(CommunicationPropertiesConstants.TELEGRAM_ENABLED, String.valueOf(telegram.isEnabled()));
-        properties.setProperty(CommunicationPropertiesConstants.TELEGRAM_BOT_TOKEN, telegram.getBotToken());
-        properties.setProperty(CommunicationPropertiesConstants.TELEGRAM_API_URL, telegram.getApiUrl());
-        properties.setProperty(CommunicationPropertiesConstants.TELEGRAM_PARSE_MODE, telegram.getParseMode());
-        properties.setProperty(CommunicationPropertiesConstants.TELEGRAM_WEBHOOK_URL, telegram.getWebhookUrl());
-        properties.setProperty(CommunicationPropertiesConstants.TELEGRAM_CHAT_ID, telegram.getChatId());
-        properties.setProperty(CommunicationPropertiesConstants.TELEGRAM_ENABLE_HTML, String.valueOf(telegram.isEnableHtml()));
-        properties.setProperty(CommunicationPropertiesConstants.TELEGRAM_TIMEOUT, String.valueOf(telegram.getTimeout()));
+        ConfigPropertyUtils.setBooleanProperty(properties, CommunicationPropertiesConstants.TELEGRAM_ENABLED, telegram.isEnabled());
+        ConfigPropertyUtils.setProperty(properties, CommunicationPropertiesConstants.TELEGRAM_BOT_TOKEN, telegram.getBotToken());
+        ConfigPropertyUtils.setProperty(properties, CommunicationPropertiesConstants.TELEGRAM_API_URL, telegram.getApiUrl());
+        ConfigPropertyUtils.setProperty(properties, CommunicationPropertiesConstants.TELEGRAM_PARSE_MODE, telegram.getParseMode());
+        ConfigPropertyUtils.setProperty(properties, CommunicationPropertiesConstants.TELEGRAM_WEBHOOK_URL, telegram.getWebhookUrl());
+        ConfigPropertyUtils.setProperty(properties, CommunicationPropertiesConstants.TELEGRAM_CHAT_ID, telegram.getChatId());
+        ConfigPropertyUtils.setBooleanProperty(properties, CommunicationPropertiesConstants.TELEGRAM_ENABLE_HTML, telegram.isEnableHtml());
+        ConfigPropertyUtils.setProperty(properties, CommunicationPropertiesConstants.TELEGRAM_TIMEOUT, String.valueOf(telegram.getTimeout()));
 
         // Notificações gerais
-        properties.setProperty(CommunicationPropertiesConstants.NOTIFICATION_DEFAULT_CHANNEL, notification.getDefaultChannel());
-        properties.setProperty(CommunicationPropertiesConstants.NOTIFICATION_ASYNC_ENABLED, String.valueOf(notification.isAsyncEnabled()));
-        properties.setProperty(CommunicationPropertiesConstants.NOTIFICATION_RETRY_ATTEMPTS, String.valueOf(notification.getRetryAttempts()));
-        properties.setProperty(CommunicationPropertiesConstants.NOTIFICATION_RETRY_DELAY, String.valueOf(notification.getRetryDelay()));
-        properties.setProperty(CommunicationPropertiesConstants.NOTIFICATION_TEMPLATES_ENABLED, String.valueOf(notification.isTemplatesEnabled()));
+        ConfigPropertyUtils.setProperty(properties, CommunicationPropertiesConstants.NOTIFICATION_DEFAULT_CHANNEL, notification.getDefaultChannel());
+        ConfigPropertyUtils.setBooleanProperty(properties, CommunicationPropertiesConstants.NOTIFICATION_ASYNC_ENABLED, notification.isAsyncEnabled());
+        ConfigPropertyUtils.setProperty(properties, CommunicationPropertiesConstants.NOTIFICATION_RETRY_ATTEMPTS, String.valueOf(notification.getRetryAttempts()));
+        ConfigPropertyUtils.setProperty(properties, CommunicationPropertiesConstants.NOTIFICATION_RETRY_DELAY, String.valueOf(notification.getRetryDelay()));
+        ConfigPropertyUtils.setBooleanProperty(properties, CommunicationPropertiesConstants.NOTIFICATION_TEMPLATES_ENABLED, notification.isTemplatesEnabled());
 
         return properties;
     }

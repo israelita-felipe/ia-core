@@ -25,9 +25,7 @@ public abstract class OncePerRequestAuthenticationFilter
   /** Token inválido */
   private static final String HEADER_INVALID_TOKEN = "x-service-error-invalid-token";
 
-  /**
-   *
-   */
+
   public OncePerRequestAuthenticationFilter() {
     super();
   }

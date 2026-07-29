@@ -13,7 +13,6 @@ import java.util.ArrayList;
  * Responsável por gerenciar as funcionalidades relacionadas a ConfigurationPageViewModel
  * dentro do sistema.
  *
- * @author IA
  * @since 1.0
  */
 

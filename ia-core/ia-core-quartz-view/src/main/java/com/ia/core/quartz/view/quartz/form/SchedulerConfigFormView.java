@@ -13,16 +13,13 @@ import com.vaadin.flow.component.formlayout.FormLayout;
 import com.vaadin.flow.component.icon.VaadinIcon;
 import com.vaadin.flow.component.tabs.TabSheet;
 
-/**
- *
- */
+
 /**
  * View para exibição e manipulação de scheduler config form.
  * <p>
  * Responsável por gerenciar as funcionalidades relacionadas a SchedulerConfigFormView
  * dentro do sistema.
  *
- * @author IA
  * @since 1.0
  */
 
@@ -53,9 +50,7 @@ public class SchedulerConfigFormView
     createTriggersPageView();
   }
 
-  /**
-   *
-   */
+
   public void createMainTabSheet() {
     mainTabSheet = createTabSheet();
     createTab(mainTabSheet, VaadinIcon.PENCIL.create(),
@@ -70,9 +65,7 @@ public class SchedulerConfigFormView
     add(mainTabSheet, 6);
   }
 
-  /**
-   *
-   */
+
   public void createTriggersPageView() {
     tarefasTabLayout
         .add(new SchedulerConfigTriggerCollectionPageView(getViewModel()

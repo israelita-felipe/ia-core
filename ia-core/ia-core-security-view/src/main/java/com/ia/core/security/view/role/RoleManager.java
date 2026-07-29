@@ -12,7 +12,6 @@ import com.ia.core.view.manager.ListBaseManager;
 import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Service;
 
-import java.util.Objects;
 
 /**
  * Serviço para {@link RoleDTO}
@@ -42,7 +41,7 @@ public class RoleManager
    */
 
   public Page<UserRoleDTO> findAllUserRoles(SearchRequestDTO request) {
-    if (Objects.isNull(request)) {
+    if (request == null) {
       request = SearchRequestDTO.builder().build();
     }
     return getClient().findAllUserRoles(request);

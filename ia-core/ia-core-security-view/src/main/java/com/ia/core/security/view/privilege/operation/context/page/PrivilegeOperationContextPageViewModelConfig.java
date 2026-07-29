@@ -12,16 +12,13 @@ import lombok.Getter;
 import java.util.List;
 import java.util.function.Supplier;
 
-/**
- *
- */
+
 /**
  * Classe de configuração para privilege operation context page view model.
  * <p>
  * Responsável por gerenciar as funcionalidades relacionadas a PrivilegeOperationContextPageViewModelConfig
  * dentro do sistema.
  *
- * @author IA
  * @since 1.0
  */
 

@@ -3,6 +3,7 @@ package com.ia.core.llm.service.config;
 import com.ia.core.llm.model.LLMModel;
 import com.ia.core.model.configuracao.TipoConfiguracao;
 import com.ia.core.service.configuracao.ConfigurationProvider;
+import com.ia.core.service.configuracao.ConfigPropertyUtils;
 import com.ia.core.service.configuracao.dto.ConfiguracaoSistemaDTO;
 import lombok.Getter;
 import lombok.extern.slf4j.Slf4j;
@@ -161,12 +162,7 @@ public class LlmConfigurationProvider implements ConfigurationProvider {
         String chave = config.getChave();
         String valor = config.getValor();
 
-        int index = configurations.indexOf(config);
-        if (index != -1) {
-            configurations.set(index, config);
-        } else {
-            configurations.add(config);
-        }
+        ConfigPropertyUtils.aplicarConfiguracao(configurations, config);
 
         switch (chave) {
             case LlmModulePropertiesConstants.ENABLED -> llmProperties.setEnabled(Boolean.parseBoolean(valor));
@@ -308,67 +304,57 @@ public class LlmConfigurationProvider implements ConfigurationProvider {
     }
 
     private void add(List<ConfiguracaoSistemaDTO<?>> configs, String chave, Object valor, TipoConfiguracao tipo, String categoria, String descricao, boolean somenteLeitura) {
-        configs.add(ConfiguracaoSistemaDTO.builder()
-            .modulo(getModulo())
-            .chave(chave)
-            .valor(convertValue(valor))
-            .tipo(tipo)
-            .categoria(categoria)
-            .descricao(descricao)
-            .somenteLeitura(somenteLeitura)
-            .build());
+        configs.add(ConfigPropertyUtils.criarConfiguracao(
+                getModulo(), chave, valor, tipo, categoria, descricao, somenteLeitura));
     }
 
     private String convertValue(Object valor) {
-        if (valor == null) {
-            return "";
-        }
-        return String.valueOf(valor);
+        return ConfigPropertyUtils.convertValue(valor);
     }
 
     private Properties createProperties() {
         Properties properties = new Properties();
 
-        properties.setProperty(LlmModulePropertiesConstants.ENABLED, String.valueOf(llmProperties.isEnabled()));
+        ConfigPropertyUtils.setBooleanProperty(properties, LlmModulePropertiesConstants.ENABLED, llmProperties.isEnabled());
         properties.setProperty(LlmModulePropertiesConstants.SECURITY_PROTECTED_PATHS, String.join(",", llmProperties.getSecurity().getProtectedPaths()));
-        properties.setProperty(LlmModulePropertiesConstants.AGENT_ENABLED, String.valueOf(llmProperties.getAgent().isEnabled()));
-        properties.setProperty(LlmModulePropertiesConstants.AGENT_ORCHESTRATOR_ID, llmProperties.getAgent().getOrchestratorId());
+        ConfigPropertyUtils.setBooleanProperty(properties, LlmModulePropertiesConstants.AGENT_ENABLED, llmProperties.getAgent().isEnabled());
+        ConfigPropertyUtils.setProperty(properties, LlmModulePropertiesConstants.AGENT_ORCHESTRATOR_ID, llmProperties.getAgent().getOrchestratorId());
         properties.setProperty(LlmModulePropertiesConstants.AGENT_TOOL_SCAN_PACKAGES, String.join(",", llmProperties.getAgent().getToolScanPackages()));
         properties.setProperty(LlmModulePropertiesConstants.AGENT_MAX_SUB_AGENT_TURNS, String.valueOf(llmProperties.getAgent().getMaxSubAgentTurns()));
-        properties.setProperty(LlmModulePropertiesConstants.AGENT_SUBAGENT_RESOLVER_ENABLED, String.valueOf(llmProperties.getAgent().getSubagentResolver().isEnabled()));
-        properties.setProperty(LlmModulePropertiesConstants.AGENT_SUBAGENT_RESOLVER_TYPE, llmProperties.getAgent().getSubagentResolver().getType());
-        properties.setProperty(LlmModulePropertiesConstants.AGENT_BUILT_IN_TOOLS_WEB_SEARCH_ENABLED, String.valueOf(llmProperties.getAgent().getBuiltInTools().getWebSearch().isEnabled()));
-        properties.setProperty(LlmModulePropertiesConstants.AGENT_A2A_ENABLED, String.valueOf(llmProperties.getAgent().getA2a().isEnabled()));
-        properties.setProperty(LlmModulePropertiesConstants.AGENT_A2A_SERVER_URL, llmProperties.getAgent().getA2a().getServerUrl());
-        properties.setProperty(LlmModulePropertiesConstants.AGENT_A2A_AGENT_ID, llmProperties.getAgent().getA2a().getAgentId());
-        properties.setProperty(LlmModulePropertiesConstants.AGENT_MULTI_MODEL_ENABLED, String.valueOf(llmProperties.getAgent().getMultiModel().isEnabled()));
-        properties.setProperty(LlmModulePropertiesConstants.AGENT_MULTI_MODEL_DEFAULT_MODEL, llmProperties.getAgent().getMultiModel().getDefaultModel());
-        properties.setProperty(LlmModulePropertiesConstants.SKILL_PROGRESSIVE_DISCLOSURE, String.valueOf(llmProperties.getFerramenta().isProgressiveDisclosure()));
-        properties.setProperty(LlmModulePropertiesConstants.FERRAMENTA_DISCOVERY_ENABLED, String.valueOf(llmProperties.getFerramenta().getDiscovery().isEnabled()));
+        ConfigPropertyUtils.setBooleanProperty(properties, LlmModulePropertiesConstants.AGENT_SUBAGENT_RESOLVER_ENABLED, llmProperties.getAgent().getSubagentResolver().isEnabled());
+        ConfigPropertyUtils.setProperty(properties, LlmModulePropertiesConstants.AGENT_SUBAGENT_RESOLVER_TYPE, llmProperties.getAgent().getSubagentResolver().getType());
+        ConfigPropertyUtils.setBooleanProperty(properties, LlmModulePropertiesConstants.AGENT_BUILT_IN_TOOLS_WEB_SEARCH_ENABLED, llmProperties.getAgent().getBuiltInTools().getWebSearch().isEnabled());
+        ConfigPropertyUtils.setBooleanProperty(properties, LlmModulePropertiesConstants.AGENT_A2A_ENABLED, llmProperties.getAgent().getA2a().isEnabled());
+        ConfigPropertyUtils.setProperty(properties, LlmModulePropertiesConstants.AGENT_A2A_SERVER_URL, llmProperties.getAgent().getA2a().getServerUrl());
+        ConfigPropertyUtils.setProperty(properties, LlmModulePropertiesConstants.AGENT_A2A_AGENT_ID, llmProperties.getAgent().getA2a().getAgentId());
+        ConfigPropertyUtils.setBooleanProperty(properties, LlmModulePropertiesConstants.AGENT_MULTI_MODEL_ENABLED, llmProperties.getAgent().getMultiModel().isEnabled());
+        ConfigPropertyUtils.setProperty(properties, LlmModulePropertiesConstants.AGENT_MULTI_MODEL_DEFAULT_MODEL, llmProperties.getAgent().getMultiModel().getDefaultModel());
+        ConfigPropertyUtils.setBooleanProperty(properties, LlmModulePropertiesConstants.SKILL_PROGRESSIVE_DISCLOSURE, llmProperties.getFerramenta().isProgressiveDisclosure());
+        ConfigPropertyUtils.setBooleanProperty(properties, LlmModulePropertiesConstants.FERRAMENTA_DISCOVERY_ENABLED, llmProperties.getFerramenta().getDiscovery().isEnabled());
         properties.setProperty(LlmModulePropertiesConstants.FERRAMENTA_DISCOVERY_SCAN_PACKAGES, String.join(",", llmProperties.getFerramenta().getDiscovery().getScanPackages()));
-        properties.setProperty(LlmModulePropertiesConstants.FERRAMENTA_DISCOVERY_REFRESH_ON_STARTUP, String.valueOf(llmProperties.getFerramenta().getDiscovery().isRefreshOnStartup()));
-        properties.setProperty(LlmModulePropertiesConstants.AUDIT_ENABLED, String.valueOf(llmProperties.getAudit().isEnabled()));
-        properties.setProperty(LlmModulePropertiesConstants.AUDIT_TABLE, llmProperties.getAudit().getTable());
-        properties.setProperty(LlmModulePropertiesConstants.SPRING_AI_MODEL_CHAT, springAiProperties.getModel().getChat());
-        properties.setProperty(LlmModulePropertiesConstants.SPRING_AI_MODEL_EMBEDDING, springAiProperties.getModel().getEmbedding());
-        properties.setProperty(LlmModulePropertiesConstants.SPRING_AI_OLLAMA_BASE_URL, springAiProperties.getOllama().getBaseUrl());
-        properties.setProperty(LlmModulePropertiesConstants.SPRING_AI_OLLAMA_CHAT_OPTIONS_MODEL, springAiProperties.getOllama().getChat().getModel());
-        properties.setProperty(LlmModulePropertiesConstants.SPRING_AI_OLLAMA_CHAT_OPTIONS_TEMPERATURE, String.valueOf(springAiProperties.getOllama().getChat().getTemperature()));
-        properties.setProperty(LlmModulePropertiesConstants.SPRING_AI_OLLAMA_EMBEDDING_OPTIONS_MODEL, springAiProperties.getOllama().getEmbedding().getModel());
-        properties.setProperty(LlmModulePropertiesConstants.SPRING_AI_MCP_SERVER_ENABLED, String.valueOf(springAiProperties.getMcp().isEnabled()));
-        properties.setProperty(LlmModulePropertiesConstants.SPRING_AI_MCP_SERVER_NAME, springAiProperties.getMcp().getName());
-        properties.setProperty(LlmModulePropertiesConstants.SPRING_AI_MCP_SERVER_VERSION, springAiProperties.getMcp().getVersion());
-        properties.setProperty(LlmModulePropertiesConstants.SPRING_AI_MCP_SERVER_SSE_ENDPOINT, springAiProperties.getMcp().getSseEndpoint());
-        properties.setProperty(LlmModulePropertiesConstants.SPRING_AI_MCP_SERVER_PATH, springAiProperties.getMcp().getPath());
-        properties.setProperty(LlmModulePropertiesConstants.SPRING_AI_MCP_SERVER_AGENT_CARD_ENABLED, String.valueOf(springAiProperties.getMcp().getAgentCard().isEnabled()));
-        properties.setProperty(LlmModulePropertiesConstants.SPRING_AI_MCP_SERVER_AGENT_CARD_PATH, springAiProperties.getMcp().getAgentCard().getPath());
-        properties.setProperty(LlmModulePropertiesConstants.SPRING_AI_MCP_TOOLS_USECASE_SCAN_ENABLED, String.valueOf(springAiProperties.getMcp().getTools().getUsecaseScan().isEnabled()));
-        properties.setProperty(LlmModulePropertiesConstants.SPRING_AI_MCP_TOOLS_USECASE_SCAN_BASE_PACKAGE, springAiProperties.getMcp().getTools().getUsecaseScan().getBasePackage());
-        properties.setProperty(LlmModulePropertiesConstants.SPRING_HTTP_CLIENT_READ_TIMEOUT, String.valueOf(llmProperties.getHttp().getReadTimeout()));
-        properties.setProperty(LlmModulePropertiesConstants.SPRING_HTTP_CLIENT_CONNECT_TIMEOUT, String.valueOf(llmProperties.getHttp().getConnectTimeout()));
+        ConfigPropertyUtils.setBooleanProperty(properties, LlmModulePropertiesConstants.FERRAMENTA_DISCOVERY_REFRESH_ON_STARTUP, llmProperties.getFerramenta().getDiscovery().isRefreshOnStartup());
+        ConfigPropertyUtils.setBooleanProperty(properties, LlmModulePropertiesConstants.AUDIT_ENABLED, llmProperties.getAudit().isEnabled());
+        ConfigPropertyUtils.setProperty(properties, LlmModulePropertiesConstants.AUDIT_TABLE, llmProperties.getAudit().getTable());
+        ConfigPropertyUtils.setProperty(properties, LlmModulePropertiesConstants.SPRING_AI_MODEL_CHAT, springAiProperties.getModel().getChat());
+        ConfigPropertyUtils.setProperty(properties, LlmModulePropertiesConstants.SPRING_AI_MODEL_EMBEDDING, springAiProperties.getModel().getEmbedding());
+        ConfigPropertyUtils.setProperty(properties, LlmModulePropertiesConstants.SPRING_AI_OLLAMA_BASE_URL, springAiProperties.getOllama().getBaseUrl());
+        ConfigPropertyUtils.setProperty(properties, LlmModulePropertiesConstants.SPRING_AI_OLLAMA_CHAT_OPTIONS_MODEL, springAiProperties.getOllama().getChat().getModel());
+        ConfigPropertyUtils.setProperty(properties, LlmModulePropertiesConstants.SPRING_AI_OLLAMA_CHAT_OPTIONS_TEMPERATURE, String.valueOf(springAiProperties.getOllama().getChat().getTemperature()));
+        ConfigPropertyUtils.setProperty(properties, LlmModulePropertiesConstants.SPRING_AI_OLLAMA_EMBEDDING_OPTIONS_MODEL, springAiProperties.getOllama().getEmbedding().getModel());
+        ConfigPropertyUtils.setBooleanProperty(properties, LlmModulePropertiesConstants.SPRING_AI_MCP_SERVER_ENABLED, springAiProperties.getMcp().isEnabled());
+        ConfigPropertyUtils.setProperty(properties, LlmModulePropertiesConstants.SPRING_AI_MCP_SERVER_NAME, springAiProperties.getMcp().getName());
+        ConfigPropertyUtils.setProperty(properties, LlmModulePropertiesConstants.SPRING_AI_MCP_SERVER_VERSION, springAiProperties.getMcp().getVersion());
+        ConfigPropertyUtils.setProperty(properties, LlmModulePropertiesConstants.SPRING_AI_MCP_SERVER_SSE_ENDPOINT, springAiProperties.getMcp().getSseEndpoint());
+        ConfigPropertyUtils.setProperty(properties, LlmModulePropertiesConstants.SPRING_AI_MCP_SERVER_PATH, springAiProperties.getMcp().getPath());
+        ConfigPropertyUtils.setBooleanProperty(properties, LlmModulePropertiesConstants.SPRING_AI_MCP_SERVER_AGENT_CARD_ENABLED, springAiProperties.getMcp().getAgentCard().isEnabled());
+        ConfigPropertyUtils.setProperty(properties, LlmModulePropertiesConstants.SPRING_AI_MCP_SERVER_AGENT_CARD_PATH, springAiProperties.getMcp().getAgentCard().getPath());
+        ConfigPropertyUtils.setBooleanProperty(properties, LlmModulePropertiesConstants.SPRING_AI_MCP_TOOLS_USECASE_SCAN_ENABLED, springAiProperties.getMcp().getTools().getUsecaseScan().isEnabled());
+        ConfigPropertyUtils.setProperty(properties, LlmModulePropertiesConstants.SPRING_AI_MCP_TOOLS_USECASE_SCAN_BASE_PACKAGE, springAiProperties.getMcp().getTools().getUsecaseScan().getBasePackage());
+        ConfigPropertyUtils.setProperty(properties, LlmModulePropertiesConstants.SPRING_HTTP_CLIENT_READ_TIMEOUT, String.valueOf(llmProperties.getHttp().getReadTimeout()));
+        ConfigPropertyUtils.setProperty(properties, LlmModulePropertiesConstants.SPRING_HTTP_CLIENT_CONNECT_TIMEOUT, String.valueOf(llmProperties.getHttp().getConnectTimeout()));
 
         // Spring AI Agent
-        properties.setProperty(LlmModulePropertiesConstants.SPRING_AI_AGENT_ENABLED, String.valueOf(springAiProperties.getAgent().isEnabled()));
+        ConfigPropertyUtils.setBooleanProperty(properties, LlmModulePropertiesConstants.SPRING_AI_AGENT_ENABLED, springAiProperties.getAgent().isEnabled());
         properties.setProperty(LlmModulePropertiesConstants.SPRING_AI_AGENT_MAX_SUB_AGENT_TURNS, String.valueOf(springAiProperties.getAgent().getMaxSubAgentTurns()));
 
         return properties;

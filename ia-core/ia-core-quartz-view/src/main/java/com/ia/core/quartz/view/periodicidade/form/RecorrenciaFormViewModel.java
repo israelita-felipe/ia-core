@@ -8,7 +8,6 @@ import com.ia.core.view.components.form.viewModel.FormViewModel;
  * Responsável por gerenciar as funcionalidades relacionadas a RecorrenciaFormViewModel
  * dentro do sistema.
  *
- * @author IA
  * @since 1.0
  */
 public class RecorrenciaFormViewModel

@@ -4,16 +4,13 @@ import com.vaadin.flow.data.binder.Result;
 import com.vaadin.flow.data.binder.ValueContext;
 import com.vaadin.flow.data.converter.Converter;
 
-/**
- *
- */
+
 /**
  * Conversor de dados para string to long.
  * <p>
  * Responsável por gerenciar as funcionalidades relacionadas a StringToLongConverter
  * dentro do sistema.
  *
- * @author IA
  * @since 1.0
  */
 

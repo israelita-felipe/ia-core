@@ -63,12 +63,12 @@ public class GridTester {
         if (rowIndex >= rows.size()) {
             throw new IllegalArgumentException("Linha não encontrada: " + rowIndex);
         }
-        
+
         List<WebElement> cells = rows.get(rowIndex).findElements(By.xpath(".//td"));
         if (columnIndex >= cells.size()) {
             throw new IllegalArgumentException("Coluna não encontrada: " + columnIndex);
         }
-        
+
         cells.get(columnIndex).click();
     }
 
@@ -98,12 +98,12 @@ public class GridTester {
         if (rowIndex >= rows.size()) {
             return false;
         }
-        
+
         List<WebElement> cells = rows.get(rowIndex).findElements(By.xpath(".//td"));
         if (columnIndex >= cells.size()) {
             return false;
         }
-        
+
         String cellText = cells.get(columnIndex).getText();
         return cellText != null && cellText.contains(text);
     }
@@ -120,12 +120,12 @@ public class GridTester {
         if (rowIndex >= rows.size()) {
             return null;
         }
-        
+
         List<WebElement> cells = rows.get(rowIndex).findElements(By.xpath(".//td"));
         if (columnIndex >= cells.size()) {
             return null;
         }
-        
+
         return cells.get(columnIndex).getText();
     }
 

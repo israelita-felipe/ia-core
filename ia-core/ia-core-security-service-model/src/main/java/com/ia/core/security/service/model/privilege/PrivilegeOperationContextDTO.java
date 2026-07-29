@@ -20,7 +20,6 @@ import java.util.Set;
  * Responsável por gerenciar as funcionalidades relacionadas a PrivilegeOperationContextDTO
  * dentro do sistema.
  *
- * @author IA
  * @since 1.0
  */
 

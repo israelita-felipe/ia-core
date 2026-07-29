@@ -101,7 +101,7 @@ public class CircuitBreakerStrategyHandler extends AbstractResilienceStrategyHan
         try {
             return circuitBreaker.executeSupplier(next::get);
         } catch (CallNotPermittedException e) {
-            throw new RuntimeException("CircuitBreaker '" + circuitBreaker.getName() + 
+            throw new RuntimeException("CircuitBreaker '" + circuitBreaker.getName() +
                     "' is OPEN. Call not permitted.", e);
         }
     }

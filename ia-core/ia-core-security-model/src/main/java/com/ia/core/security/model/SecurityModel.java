@@ -1,8 +1,5 @@
 package com.ia.core.security.model;
 
-/**
- *
- */
 
 /**
  * Model de dados para a view de security model.
@@ -10,7 +7,6 @@ package com.ia.core.security.model;
  * Responsável por gerenciar as funcionalidades relacionadas a SecurityModel
  * dentro do sistema.
  *
- * @author IA
  * @since 1.0
  */
 

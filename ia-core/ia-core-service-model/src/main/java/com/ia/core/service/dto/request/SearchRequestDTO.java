@@ -88,7 +88,7 @@ public class SearchRequestDTO
    * @return Os filtros da requisição: {@link #filters}.
    */
   public List<FilterRequestDTO> getFilters() {
-    if (Objects.isNull(this.filters))
+    if (this.filters == null)
       return new ArrayList<>();
     return this.filters;
   }
@@ -97,7 +97,7 @@ public class SearchRequestDTO
    * @return Os filtros do contexto: {@link #context}.
    */
   public List<FilterRequestDTO> getContext() {
-    if (Objects.isNull(this.context))
+    if (this.context == null)
       return new ArrayList<>();
     return this.context;
   }
@@ -106,7 +106,7 @@ public class SearchRequestDTO
    * @return As ordens da requisição: {@link #sorts}.
    */
   public List<SortRequestDTO> getSorts() {
-    if (Objects.isNull(this.sorts))
+    if (this.sorts == null)
       return new ArrayList<>();
     return this.sorts;
   }

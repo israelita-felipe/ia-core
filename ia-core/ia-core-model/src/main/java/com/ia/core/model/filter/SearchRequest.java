@@ -112,11 +112,11 @@ public class SearchRequest
    *
    * @return lista de filtros, nunca {@code null}
    */
-  public List<FilterRequest> getFilters() {
-    if (Objects.isNull(this.filters))
-      return new ArrayList<>();
-    return this.filters;
-  }
+public List<FilterRequest> getFilters() {
+     if (this.filters == null)
+       return new ArrayList<>();
+     return this.filters;
+   }
 
   /**
    * Obtém a lista de ordenações da requisição.
@@ -126,11 +126,11 @@ public class SearchRequest
    *
    * @return lista de ordenações, nunca {@code null}
    */
-  public List<SortRequest> getSorts() {
-    if (Objects.isNull(this.sorts))
-      return new ArrayList<>();
-    return this.sorts;
-  }
+public List<SortRequest> getSorts() {
+     if (this.sorts == null)
+       return new ArrayList<>();
+     return this.sorts;
+   }
 
   /**
    * Obtém o contexto da requisição.
@@ -140,9 +140,9 @@ public class SearchRequest
    *
    * @return lista de contexto, nunca {@code null}
    */
-  public List<FilterRequest> getContext() {
-    if (Objects.isNull(this.context))
-      return new ArrayList<>();
-    return this.context;
-  }
+public List<FilterRequest> getContext() {
+     if (this.context == null)
+       return new ArrayList<>();
+     return this.context;
+   }
 }
