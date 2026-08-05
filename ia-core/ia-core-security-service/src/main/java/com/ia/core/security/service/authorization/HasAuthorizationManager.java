@@ -1,7 +1,5 @@
 package com.ia.core.security.service.authorization;
 
-import com.ia.core.security.service.model.authorization.CoreSecurityAuthorizationManager;
-
 /**
  * Interface segregada para fornecer gerenciamento de autorização.
  *
@@ -15,7 +13,7 @@ public interface HasAuthorizationManager {
   /**
    * Obtém o gerenciador de autorização baseado em funcionalidades.
    *
-   * @return {@link CoreSecurityAuthorizationManager}
+   * @return {@link CoreAuthorizationManager}
    */
-  CoreSecurityAuthorizationManager getAuthorizationManager();
+  CoreAuthorizationManager getAuthorizationManager();
 }

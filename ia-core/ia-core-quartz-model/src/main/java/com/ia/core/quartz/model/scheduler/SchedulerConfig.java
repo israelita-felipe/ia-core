@@ -26,7 +26,7 @@ import lombok.experimental.SuperBuilder;
     attributeNodes = @NamedAttributeNode("periodicidade"))
 @Getter
 @Setter
-@SuperBuilder
+@SuperBuilder(toBuilder = true)
 @EqualsAndHashCode(callSuper = true)
 @NoArgsConstructor
 @AllArgsConstructor

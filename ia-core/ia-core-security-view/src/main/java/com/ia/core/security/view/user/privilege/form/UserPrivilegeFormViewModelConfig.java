@@ -1,12 +1,9 @@
 package com.ia.core.security.view.user.privilege.form;
 
-import com.ia.core.security.service.model.authorization.HasContext;
 import com.ia.core.security.service.model.user.UserPrivilegeDTO;
 import com.ia.core.security.view.privilege.PrivilegeManager;
 import com.ia.core.view.components.form.viewModel.FormViewModelConfig;
 import lombok.Getter;
-
-import java.util.List;
 
 
 /**
@@ -19,23 +16,25 @@ import java.util.List;
  */
 
 public class UserPrivilegeFormViewModelConfig
-  extends FormViewModelConfig<UserPrivilegeDTO> {
-  /** {@link PrivilegeManager} */
-  @Getter
-  private final PrivilegeManager privileManager;
-  @Getter
-  private final List<HasContext> hasContext;
+    extends FormViewModelConfig<UserPrivilegeDTO> {
+    /**
+     * {@link PrivilegeManager}
+     */
+    @Getter
+    private final PrivilegeManager privileManager;
 
-  /**
-   * @param readOnly
-   * @param privileManager
-   * @param roleService
-   */
-  public UserPrivilegeFormViewModelConfig(boolean readOnly,
-                                          PrivilegeManager privileManager,
-                                          List<HasContext> hasContext) {
-    super(readOnly);
-    this.privileManager = privileManager;
-    this.hasContext = hasContext;
-  }
+
+    /**
+     * @param readOnly
+     * @param privileManager
+     */
+    public UserPrivilegeFormViewModelConfig(boolean readOnly,
+                                            PrivilegeManager privileManager) {
+        super(readOnly);
+        this.privileManager = privileManager;
+    }
+
+    public PrivilegeManager getPrivilegeManager() {
+        return privileManager;
+    }
 }

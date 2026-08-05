@@ -1,18 +1,25 @@
 package com.ia.core.security.service;
 
 import com.ia.core.model.BaseEntity;
+import com.ia.core.model.filter.FieldType;
+import com.ia.core.model.filter.SearchRequest;
+import com.ia.core.model.specification.SearchSpecification;
 import com.ia.core.security.model.functionality.Functionality;
 import com.ia.core.security.service.model.functionality.FunctionalityManager;
 import com.ia.core.service.FindBaseService;
 import com.ia.core.service.annotations.TransactionalReadOnly;
 import com.ia.core.service.dto.DTO;
 import com.ia.core.service.dto.entity.AbstractBaseEntityDTO;
+import com.ia.core.service.dto.filter.FilterRequestDTO;
+import com.ia.core.service.dto.filter.OperatorDTO;
+import com.ia.core.service.dto.request.SearchRequestDTO;
 import com.ia.core.service.repository.BaseEntityRepository;
+import org.springframework.data.domain.Pageable;
 
 import java.io.Serializable;
-import java.util.Map;
-import java.util.Objects;
+import java.util.Collections;
 import java.util.Set;
+import java.util.stream.Collectors;
 
 /**
  * Interface base para serviços seguros de busca de entidades com controle de autorização.
@@ -43,7 +50,31 @@ public interface FindSecuredBaseService<T extends Serializable, D extends DTO<?>
     @TransactionalReadOnly
     @Override
     default D find(Long id) {
-        return FindBaseService.super.find(id);
+        SearchRequestDTO findSearchRequest = createFindSearchRequest(id);
+        return find(findSearchRequest);
+    }
+
+    private D find(SearchRequestDTO findSearchRequest) {
+        if (canFind(findSearchRequest)) {
+            SearchRequest request = getSearchRequestMapper().toModel(findSearchRequest);
+            request.setFilters(
+                    request.getFilters() != null
+                            ? request.getFilters().stream()
+                            .filter(filter -> filter.getKey() != null
+                                    && filter.getOperator() != null)
+                            .collect(Collectors.toList())
+                            : null
+            );
+            // cria a especificação
+            SearchSpecification<T> specification = new SearchSpecification<>(request);
+            // cria a paginação
+            Pageable pageable = SearchSpecification
+                    .getPageable(request.getPage(), request.getSize());
+            // realiza a busca convertendo para o dto.
+            return getRepository().findAll(specification, pageable)
+                    .map(this::toDTO).stream().findFirst().orElse(null);
+        }
+        return null;
     }
 
     /**
@@ -58,32 +89,20 @@ public interface FindSecuredBaseService<T extends Serializable, D extends DTO<?>
      */
     @Override
     default boolean canFind(Long id) {
-        return getAuthorizationManager().canRead(this, id);
+        return canFind(createFindSearchRequest(id));
     }
 
-    /**
-     * Obtém o mapa de valores de contexto para o objeto fornecido, enriquecido com
-     * informações da entidade quando aplicável.
-     * <p>
-     * Este método estende a implementação base adicionando o identificador da entidade
-     * ao mapa de contexto quando o objeto fornecido é um {@link Long}. O identificador
-     * é armazenado sob a chave {@link AbstractBaseEntityDTO.CAMPOS#ID}, permitindo que
-     * o sistema de autorização correlacione o contexto com a entidade específica.
-     *
-     * @param object o objeto para o qual os valores de contexto devem ser obtidos
-     *               (pode ser um {@link Long} representando o ID da entidade)
-     * @return mapa contendo os pares chave-valor dos contextos, nunca null. Inclui
-     * o identificador da entidade quando object é um {@link Long}
-     */
-    @Override
-    default Map<String, String> getContextValue(Object object) {
-        Map<String, String> contextMap = BaseSecuredService.super.getContextValue(object);
-        if (Long.class.isInstance(object)) {
-            contextMap.put(AbstractBaseEntityDTO.CAMPOS.ID,
-                Objects.toString(object));
-        }
-        return contextMap;
+    default boolean canFind(SearchRequestDTO findSearchRequest) {
+        return getAuthorizationManager().canRead(this, findSearchRequest);
     }
+
+    default SearchRequestDTO createFindSearchRequest(Long id) {
+        FilterRequestDTO filter = FilterRequestDTO.builder().key(AbstractBaseEntityDTO.CAMPOS.ID).fieldType(FieldType.LONG).operator(OperatorDTO.EQUAL).value(id).build();
+        SearchRequestDTO request = SearchRequestDTO.builder().filters(Collections.singletonList(filter)).page(0).size(1).build();
+        getAuthorizationManager().createContext(getFunctionalityTypeName(), request);
+        return request;
+    }
+
 
     /**
      * Registra as funcionalidades do serviço no gerenciador de funcionalidades.

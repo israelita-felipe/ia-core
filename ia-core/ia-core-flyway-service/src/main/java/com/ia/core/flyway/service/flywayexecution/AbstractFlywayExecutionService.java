@@ -13,7 +13,7 @@ import com.ia.core.security.service.CountSecuredBaseService;
 import com.ia.core.security.service.FindSecuredBaseService;
 import com.ia.core.security.service.ListSecuredBaseService;
 import com.ia.core.security.service.log.operation.LogOperationService;
-import com.ia.core.security.service.model.authorization.CoreSecurityAuthorizationManager;
+import com.ia.core.security.service.authorization.CoreAuthorizationManager;
 import com.ia.core.security.service.model.functionality.FunctionalityManager;
 import com.ia.core.service.dto.filter.FilterRequestDTO;
 import com.ia.core.service.dto.filter.OperatorDTO;
@@ -30,9 +30,7 @@ import org.springframework.ai.tool.annotation.Tool;
 import org.springframework.ai.tool.annotation.ToolParam;
 import org.springframework.data.domain.Page;
 
-import java.util.HashMap;
 import java.util.HashSet;
-import java.util.Map;
 import java.util.Set;
 
 /**
@@ -100,10 +98,6 @@ public abstract class AbstractFlywayExecutionService<T extends FlywayExecution, 
         return getConfig().getTranslator();
     }
 
-    @Override
-    public void createContext() {
-
-    }
 
     @Override
     @Tool(description = "Conta o total de execuções de migrações do Flyway baseado em critérios de busca. " +
@@ -141,14 +135,6 @@ public abstract class AbstractFlywayExecutionService<T extends FlywayExecution, 
         return ListSecuredBaseService.super.findAll(requestDTO);
     }
 
-    @Override
-    public Map<String, String> getContextValue(Object object) {
-        Map<String, String> context = new HashMap<>();
-        context.putAll(FindSecuredBaseService.super.getContextValue(object));
-        context.putAll(CountSecuredBaseService.super.getContextValue(object));
-        context.putAll(ListSecuredBaseService.super.getContextValue(object));
-        return context;
-    }
 
     @Override
     public Set<Functionality> registryFunctionalities(FunctionalityManager functionalityManager) {
@@ -165,7 +151,7 @@ public abstract class AbstractFlywayExecutionService<T extends FlywayExecution, 
     }
 
     @Override
-    public CoreSecurityAuthorizationManager getAuthorizationManager() {
+    public CoreAuthorizationManager getAuthorizationManager() {
         return getConfig().getAuthorizationManager();
     }
 

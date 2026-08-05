@@ -2,6 +2,7 @@ package com.ia.core.service.context;
 
 import com.ia.core.model.BaseEntity;
 import com.ia.core.service.dto.DTO;
+import java.io.Serializable;
 
 /**
  * Contexto de execução para operações de serviço.
@@ -23,7 +24,7 @@ import com.ia.core.service.dto.DTO;
  * @param <D> Tipo do {@link DTO}
  * @since 1.0.0
  */
-public class ServiceExecutionContext<T extends BaseEntity, D extends DTO<?>> {
+public class ServiceExecutionContext<T extends BaseEntity, D extends DTO<?>> implements Serializable {
 
   /**
    * DTO original recebido para operação.
@@ -56,6 +57,16 @@ public class ServiceExecutionContext<T extends BaseEntity, D extends DTO<?>> {
   private String cancelReason;
 
   /**
+   * Indicador de operação de atualização.
+   * <p>
+   * Define se a operação atual é uma atualização (update) ou uma
+   * inserção (insert). Este flag pode ser configurado explicitamente
+   * via {@link #setIsUpdate(boolean)} ou definido automaticamente
+   * ao chamar {@link #setModel(BaseEntity)}.
+   */
+  private boolean isUpdate;
+
+  /**
    * Construtor padrão que inicializa o contexto com o DTO a ser salvo.
    *
    * @param toSave DTO a ser processado
@@ -81,6 +92,7 @@ public class ServiceExecutionContext<T extends BaseEntity, D extends DTO<?>> {
    */
   public ServiceExecutionContext<T, D> setModel(T model) {
     this.model = model;
+    this.isUpdate = model != null && model.getId() != null;
     return this;
   }
 
@@ -163,10 +175,28 @@ public class ServiceExecutionContext<T extends BaseEntity, D extends DTO<?>> {
 
   /**
    * Verifica se é uma operação de atualização.
+   * <p>
+   * Retorna o valor da flag {@code isUpdate} que pode ser configurada
+   * explicitamente via {@link #setIsUpdate(boolean)} ou definida
+   * automaticamente ao chamar {@link #setModel(BaseEntity)}.
    *
-   * @return true se o modelo tem ID
+   * @return true se a operação é uma atualização
    */
   public boolean isUpdate() {
-    return model != null && model.getId() != null;
+    return this.isUpdate;
+  }
+
+  /**
+   * Define explicitamente se a operação é uma atualização.
+   * <p>
+   * Útil para testar inconsistências entre a intenção de operação e o
+   * estado do modelo.
+   *
+   * @param isUpdate true para atualização, false para inserção
+   * @return Esta instância para fluência
+   */
+  public ServiceExecutionContext<T, D> setIsUpdate(boolean isUpdate) {
+    this.isUpdate = isUpdate;
+    return this;
   }
 }

@@ -8,7 +8,10 @@ import com.ia.core.security.view.manager.DefaultSecuredViewBaseManager;
 import com.ia.core.service.dto.filter.FilterRequestDTO;
 import com.ia.core.service.dto.filter.OperatorDTO;
 import com.ia.core.service.dto.request.SearchRequestDTO;
+import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Service;
+
+import java.util.Collection;
 
 /**
  * Serviço para {@link PrivilegeDTO}
@@ -41,9 +44,21 @@ public class PrivilegeManager
     return count(searchRequest) > 0;
   }
 
+  public Collection<FilterRequestDTO> getContextFilters(String contextName) {
+    return getClient().getContextFilters(contextName);
+  }
+
+  public Page<?> getContextValues(String contextName, SearchRequestDTO request) {
+    return getClient().getContextValues(contextName, request);
+  }
+
   @Override
   public String getFunctionalityTypeName() {
     return PrivilegeTranslator.PRIVILEGE;
+  }
+
+  public PrivilegeClient getClient() {
+    return (PrivilegeClient) super.getClient();
   }
 
 }

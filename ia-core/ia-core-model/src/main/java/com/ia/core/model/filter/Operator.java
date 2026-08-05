@@ -1,7 +1,6 @@
 package com.ia.core.model.filter;
 
 import jakarta.persistence.criteria.*;
-
 import java.util.Objects;
 
 /**
@@ -42,11 +41,7 @@ public enum Operator {
       if (request.isNegate()) {
         newPredicate = newPredicate.not();
       }
-
-      if (disjunction) {
-        return cb.and(newPredicate, predicate);
-      }
-      return cb.or(cb.equal(key, value), predicate);
+      return combinePredicate(newPredicate, predicate, disjunction, cb);
     }
 
   },
@@ -66,10 +61,7 @@ public enum Operator {
       if (request.isNegate()) {
         newPredicate = newPredicate.not();
       }
-      if (disjunction) {
-        return cb.and(newPredicate, predicate);
-      }
-      return cb.or(cb.notEqual(key, value), predicate);
+      return combinePredicate(newPredicate, predicate, disjunction, cb);
     }
 
   },
@@ -97,10 +89,7 @@ public enum Operator {
       if (request.isNegate()) {
         newPredicate = newPredicate.not();
       }
-      if (disjunction) {
-        return cb.and(newPredicate, predicate);
-      }
-      return cb.or(newPredicate, predicate);
+      return combinePredicate(newPredicate, predicate, disjunction, cb);
 
     }
 
@@ -123,10 +112,7 @@ public enum Operator {
       if (request.isNegate()) {
         newPredicate = newPredicate.not();
       }
-      if (disjunction) {
-        return cb.and(newPredicate, predicate);
-      }
-      return cb.or(newPredicate, predicate);
+      return combinePredicate(newPredicate, predicate, disjunction, cb);
     }
 
   },
@@ -152,10 +138,7 @@ public enum Operator {
       if (request.isNegate()) {
         newPredicate = newPredicate.not();
       }
-      if (disjunction) {
-        return cb.and(newPredicate, predicate);
-      }
-      return cb.or(newPredicate, predicate);
+      return combinePredicate(newPredicate, predicate, disjunction, cb);
 
     }
 
@@ -206,10 +189,7 @@ public enum Operator {
       if (request.isNegate()) {
         newPredicate = newPredicate.not();
       }
-      if (disjunction) {
-        return cb.and(newPredicate, predicate);
-      }
-      return cb.or(newPredicate, predicate);
+      return combinePredicate(newPredicate, predicate, disjunction, cb);
     }
   },
   /**

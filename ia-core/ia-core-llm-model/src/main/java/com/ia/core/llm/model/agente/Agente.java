@@ -27,7 +27,7 @@ import java.util.Set;
 @Table(name = Agente.TABLE_NAME, schema = Agente.SCHEMA_NAME)
 @Getter
 @Setter
-@SuperBuilder
+@SuperBuilder(toBuilder = true)
 @EqualsAndHashCode(callSuper = true)
 @NoArgsConstructor
 @AllArgsConstructor

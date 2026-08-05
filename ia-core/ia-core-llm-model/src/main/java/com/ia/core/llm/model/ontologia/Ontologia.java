@@ -23,7 +23,7 @@ import java.time.LocalDateTime;
 @Table(name = "ONTOLOGIA", schema = LLMModel.SCHEMA)
 @Getter
 @Setter
-@SuperBuilder
+@SuperBuilder(toBuilder = true)
 @EqualsAndHashCode(callSuper = true)
 @NoArgsConstructor
 @AllArgsConstructor

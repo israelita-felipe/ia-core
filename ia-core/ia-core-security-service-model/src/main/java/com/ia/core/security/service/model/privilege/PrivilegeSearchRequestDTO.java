@@ -33,8 +33,8 @@ class PrivilegeSearchRequestDTO extends SearchRequestDTO {
                   FieldType.ENUM, OperatorDTO.EQUAL, OperatorDTO.NOT_EQUAL);
   }
 
-  @Override
-  public Map<FilterProperty, Collection<FilterRequestDTO>> getAvaliableFilters() {
-    return filterMap;
-  }
+   @Override
+   public Map<FilterProperty, Collection<FilterRequestDTO>> getAvaliableFilters() {
+     return filterMap;
+   }
 }

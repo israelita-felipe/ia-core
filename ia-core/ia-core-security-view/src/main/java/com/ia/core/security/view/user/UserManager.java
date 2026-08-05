@@ -1,6 +1,5 @@
 package com.ia.core.security.view.user;
 
-import com.ia.core.security.service.model.authorization.CoreSecurityAuthorizationManager;
 import com.ia.core.security.service.model.user.*;
 import com.ia.core.security.service.utils.CryptUtils;
 import com.ia.core.security.view.manager.DefaultSecuredViewBaseManager;
@@ -31,9 +30,6 @@ public class UserManager
     /**
      * Construtor padrão
      *
-     * @param client               cliente para o usuário
-     * @param authorizationManager {@link CoreSecurityAuthorizationManager}
-     * @param passwordEncoder      {@link UserPasswordEncoder}
      */
     public UserManager(UserManagerConfig config) {
         super(config);

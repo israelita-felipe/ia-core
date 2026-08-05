@@ -3,15 +3,15 @@ package com.ia.core.communication.service.grupocontato;
 import com.ia.core.communication.model.contato.GrupoContato;
 import com.ia.core.communication.service.model.grupocontato.dto.GrupoContatoDTO;
 import com.ia.core.security.service.DefaultCrudSecuredBaseServiceConfig;
-import com.ia.core.security.service.SecurityContextService;
 import com.ia.core.security.service.log.operation.LogOperationService;
-import com.ia.core.security.service.model.authorization.CoreSecurityAuthorizationManager;
-import com.ia.core.service.mapper.BaseEntityMapper;
+import com.ia.core.security.service.authorization.CoreAuthorizationManager;
+import com.ia.core.service.mapper.Mapper;
 import com.ia.core.service.mapper.SearchRequestMapper;
 import com.ia.core.service.repository.BaseEntityRepository;
 import com.ia.core.service.translator.Translator;
 import com.ia.core.service.validators.IServiceValidator;
 import lombok.Getter;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
@@ -25,18 +25,21 @@ import java.util.List;
 @Getter
 @Component
 public class GrupoContatoServiceConfig
-  extends DefaultCrudSecuredBaseServiceConfig<GrupoContato, GrupoContatoDTO> {
+    extends DefaultCrudSecuredBaseServiceConfig<GrupoContato, GrupoContatoDTO> {
 
-  public GrupoContatoServiceConfig(BaseEntityRepository<GrupoContato> repository,
-                                   BaseEntityMapper<GrupoContato, GrupoContatoDTO> mapper,
-                                   SearchRequestMapper searchRequestMapper,
-                                   Translator translator,
-                                   CoreSecurityAuthorizationManager authorizationManager,
-                                   SecurityContextService securityContextService,
-                                   LogOperationService logOperationService,
-                                   List<IServiceValidator<GrupoContatoDTO>> validators) {
-    super(repository, mapper, searchRequestMapper, translator,
-          authorizationManager, securityContextService, logOperationService,
-          validators);
-  }
+    /**
+     * Construtor completo para configuração do serviço seguro.
+     *
+     * @param repository           repositório da entidade
+     * @param mapper               mapeador entre entidade e DTO
+     * @param searchRequestMapper  mapeador de requisição de busca
+     * @param translator           tradutor para internacionalização
+     * @param authorizationManager gerenciador de autorização
+     * @param logOperationService  serviço de operação de log
+     * @param iServiceValidators   lista de validadores
+     * @param eventPublisher       publicador de eventos de aplicação
+     */
+    public GrupoContatoServiceConfig(BaseEntityRepository<GrupoContato> repository, Mapper<GrupoContato, GrupoContatoDTO> mapper, SearchRequestMapper searchRequestMapper, Translator translator, CoreAuthorizationManager authorizationManager, LogOperationService logOperationService, List<IServiceValidator<GrupoContatoDTO>> iServiceValidators, ApplicationEventPublisher eventPublisher) {
+        super(repository, mapper, searchRequestMapper, translator, authorizationManager, logOperationService, iServiceValidators, eventPublisher);
+    }
 }

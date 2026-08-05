@@ -24,7 +24,7 @@ import java.util.HashSet;
 @Table(name = Role.TABLE_NAME, schema = Role.SCHEMA_NAME)
 @Getter
 @Setter
-@SuperBuilder
+@SuperBuilder(toBuilder = true)
 @EqualsAndHashCode(callSuper = true)
 @NoArgsConstructor
 @AllArgsConstructor

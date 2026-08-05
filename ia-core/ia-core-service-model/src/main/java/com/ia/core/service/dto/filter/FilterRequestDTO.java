@@ -6,6 +6,7 @@ import com.ia.core.service.dto.DTO;
 import lombok.AllArgsConstructor;
 import lombok.Builder.Default;
 import lombok.Data;
+import lombok.EqualsAndHashCode;
 import lombok.NoArgsConstructor;
 import lombok.experimental.SuperBuilder;
 
@@ -22,6 +23,7 @@ import lombok.experimental.SuperBuilder;
 @SuperBuilder(toBuilder = true)
 @NoArgsConstructor
 @AllArgsConstructor
+@EqualsAndHashCode
 public class FilterRequestDTO
   implements DTO<FilterRequest> {
   /**
@@ -38,6 +40,7 @@ public class FilterRequestDTO
     public static final String OPERACAO = "operator";
     public static final String TIPO = "fieldType";
     public static final String VALOR = "value";
+    public static final String NEGAR = "negate";
   }
 
   /**

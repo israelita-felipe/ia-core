@@ -25,7 +25,7 @@ import java.util.List;
 @Table(name = Ferramenta.TABLE_NAME, schema = Ferramenta.SCHEMA_NAME)
 @Getter
 @Setter
-@SuperBuilder
+@SuperBuilder(toBuilder = true)
 @EqualsAndHashCode(callSuper = true)
 @NoArgsConstructor
 @AllArgsConstructor

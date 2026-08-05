@@ -31,7 +31,7 @@ import lombok.experimental.SuperBuilder;
 @Entity
 @Table(name = ModeloMensagem.TABLE_NAME, schema = ModeloMensagem.SCHEMA_NAME)
 @Data
-@SuperBuilder
+@SuperBuilder(toBuilder = true)
 @EqualsAndHashCode(callSuper = true)
 @NoArgsConstructor
 @AllArgsConstructor

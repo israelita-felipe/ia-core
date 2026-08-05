@@ -1,12 +1,11 @@
 package com.ia.core.security.view.privilege.operation.form;
 
-import com.ia.core.security.service.model.authorization.HasContext;
 import com.ia.core.security.service.model.privilege.PrivilegeDTO;
 import com.ia.core.security.service.model.privilege.PrivilegeOperationDTO;
+import com.ia.core.security.view.privilege.PrivilegeManager;
 import com.ia.core.view.components.form.viewModel.FormViewModelConfig;
 import lombok.Getter;
 
-import java.util.List;
 import java.util.function.Supplier;
 
 
@@ -20,23 +19,25 @@ import java.util.function.Supplier;
  */
 
 public class PrivilegeOperationFormViewModelConfig
-  extends FormViewModelConfig<PrivilegeOperationDTO> {
-  @Getter
-  private final List<HasContext> hasContext;
-  @Getter
-  private final Supplier<PrivilegeDTO> privilege;
+    extends FormViewModelConfig<PrivilegeOperationDTO> {
 
-  /**
-   * @param readOnly
-   * @param privileService
-   * @param roleService
-   */
-  public PrivilegeOperationFormViewModelConfig(boolean readOnly,
-                                               Supplier<PrivilegeDTO> privilege,
-                                               List<HasContext> hasContext) {
-    super(readOnly);
-    this.hasContext = hasContext;
-    this.privilege = privilege;
-  }
+    @Getter
+    private final Supplier<PrivilegeDTO> privilege;
+
+    @Getter
+    private final PrivilegeManager privilegeManager;
+
+    /**
+     * @param readOnly
+     * @param privilege
+     * @param privilegeManager
+     */
+    public PrivilegeOperationFormViewModelConfig(boolean readOnly,
+                                                 Supplier<PrivilegeDTO> privilege,
+                                                 PrivilegeManager privilegeManager) {
+        super(readOnly);
+        this.privilege = privilege;
+        this.privilegeManager = privilegeManager;
+    }
 
 }

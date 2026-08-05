@@ -39,7 +39,7 @@ import java.time.LocalDateTime;
 @Table(name = Mensagem.TABLE_NAME, schema = Mensagem.SCHEMA_NAME)
 @Getter
 @Setter
-@SuperBuilder
+@SuperBuilder(toBuilder = true)
 @ToString(callSuper = true)
 @EqualsAndHashCode(callSuper = true)
 @NoArgsConstructor

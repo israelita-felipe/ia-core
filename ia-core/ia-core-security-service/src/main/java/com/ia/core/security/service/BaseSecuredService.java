@@ -2,7 +2,6 @@ package com.ia.core.security.service;
 
 import com.ia.core.model.BaseEntity;
 import com.ia.core.security.service.authorization.HasAuthorizationManager;
-import com.ia.core.security.service.model.authorization.HasContext;
 import com.ia.core.security.service.model.functionality.HasFunctionality;
 import com.ia.core.service.BaseService;
 import com.ia.core.service.dto.DTO;
@@ -30,17 +29,11 @@ import java.io.Serializable;
  * @author Israel Araújo
  * @see BaseService
  * @see HasFunctionality
- * @see HasContext
  * @see HasLogOperation
  * @see HasAuthorizationManager
  * @since 1.0.0
  */
 public interface BaseSecuredService<T extends Serializable, D extends DTO<?>>
-    extends BaseService<T, D>, HasFunctionality, HasContext, HasLogOperation,
+    extends BaseService<T, D>, HasFunctionality, HasLogOperation,
     HasAuthorizationManager {
-
-    @Override
-    default String getContextName() {
-        return getFunctionalityTypeName();
-    }
 }

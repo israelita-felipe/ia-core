@@ -188,11 +188,11 @@ public class LogOperationDetailsDTO
     return hashSet;
   }
 
-/**
-    * Retorna uma representação em string deste objeto.
-    *
-    * @return string contendo os detalhes da operação
-    */
+  /**
+   * Retorna uma representação em string deste objeto.
+   *
+   * @return string contendo os detalhes da operação
+   */
   @Override
   public String toString() {
     StringBuilder builder = new StringBuilder();
@@ -207,4 +207,16 @@ public class LogOperationDetailsDTO
     return builder.toString();
   }
 
+  /**
+   * Constantes para nomes dos campos deste DTO, conforme ADR-040.
+   */
+  @SuppressWarnings("javadoc")
+  public static class CAMPOS {
+    public static final String LOG_OPERATION = "logOperation";
+    public static final String OLD_VALUE = "oldValue";
+    public static final String NEW_VALUE = "newValue";
+    public static final String DIFF_OLD_VALUE = "diffOldValue";
+    public static final String DIFF_NEW_VALUE = "diffNewValue";
+    public static final String ITENS = "itens";
+  }
 }

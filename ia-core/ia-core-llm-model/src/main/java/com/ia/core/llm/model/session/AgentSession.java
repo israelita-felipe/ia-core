@@ -23,7 +23,7 @@ import java.time.LocalDateTime;
 @Table(name = AgentSession.TABLE_NAME, schema = AgentSession.SCHEMA_NAME)
 @Getter
 @Setter
-@SuperBuilder
+@SuperBuilder(toBuilder = true)
 @EqualsAndHashCode(callSuper = true)
 @NoArgsConstructor
 @AllArgsConstructor

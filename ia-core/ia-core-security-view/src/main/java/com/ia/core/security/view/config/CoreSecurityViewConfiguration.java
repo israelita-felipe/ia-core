@@ -11,7 +11,6 @@ import com.ia.core.security.view.authentication.AuthenticationManager;
 import com.ia.core.security.view.authentication.DefaultAuthenticationManager;
 import com.ia.core.security.view.authorization.CoreSecurityViewAuthorizationManager;
 import com.ia.core.security.view.authorization.CoreViewAuthorizationManager;
-import com.ia.core.security.view.authorization.ViewPrivilegeContext;
 import com.ia.core.security.view.components.login.LoginView;
 import com.ia.core.security.view.functionality.DefaultViewFunctionalityManager;
 import com.ia.core.security.view.login.CustomAccessDeniedError;
@@ -42,192 +41,188 @@ import java.util.List;
 @Slf4j
 @Import(SpringSecurityAutoConfiguration.class)
 public abstract class CoreSecurityViewConfiguration {
-  /**
-   * Path de login
-   */
-  public static final String LOGIN_PATH = "/login";
+    /**
+     * Path de login
+     */
+    public static final String LOGIN_PATH = "/login";
 
-  /** {@link CoreSecurityViewAuthorizationManager} */
-  private final CoreSecurityViewAuthorizationManager authorizationManager;
-  /** {@link NavigationAccessControlConfigurer} */
-  private final NavigationAccessControlConfigurer navigationAccessControlConfigurer;
-  /** {@link FunctionalityManager} */
-  private final FunctionalityManager functionalityManager;
-  /** {@link AuthenticationManager} */
-  private final AuthenticationManager authenticationService;
-  /** {@link RouteAccessDeniedError} */
-  private final RouteAccessDeniedError accessDeniedError;
-  /** {@link PasswordEncoder} */
-  private final PasswordEncoder passwordEncoder;
+    /**
+     * {@link CoreSecurityViewAuthorizationManager}
+     */
+    private final CoreSecurityViewAuthorizationManager authorizationManager;
+    /**
+     * {@link NavigationAccessControlConfigurer}
+     */
+    private final NavigationAccessControlConfigurer navigationAccessControlConfigurer;
+    /**
+     * {@link FunctionalityManager}
+     */
+    private final FunctionalityManager functionalityManager;
+    /**
+     * {@link AuthenticationManager}
+     */
+    private final AuthenticationManager authenticationService;
+    /**
+     * {@link RouteAccessDeniedError}
+     */
+    private final RouteAccessDeniedError accessDeniedError;
+    /**
+     * {@link PasswordEncoder}
+     */
+    private final PasswordEncoder passwordEncoder;
 
-  /**
-   * * Configura a página de acesso negado
-   *
-   * @return {@link RouteAccessDeniedError}
-   */
-  @Bean
-  static RouteAccessDeniedError accessDeniedError() {
-    return new CustomAccessDeniedError();
-  }
+    /**
+     * * Configura a página de acesso negado
+     *
+     * @return {@link RouteAccessDeniedError}
+     */
+    @Bean
+    static RouteAccessDeniedError accessDeniedError() {
+        return new CustomAccessDeniedError();
+    }
 
-  /**
-   * * Configura o serviço de autenticação
-   *
-   * @param client {@link AuthenticationBaseClient}
-   * @return {@link AuthenticationManager}
-   */
-  @Bean
-  static AuthenticationManager authenticationService(AuthenticationBaseClient client) {
-    return new DefaultAuthenticationManager(client);
-  }
+    /**
+     * * Configura o serviço de autenticação
+     *
+     * @param client {@link AuthenticationBaseClient}
+     * @return {@link AuthenticationManager}
+     */
+    @Bean
+    static AuthenticationManager authenticationService(AuthenticationBaseClient client) {
+        return new DefaultAuthenticationManager(client);
+    }
 
-  /**
-   * * Configura o gerenciador de funcionalidades
-   *
-   * @param service            {@link PrivilegeManager}
-   * @param hasFunctionalities Lista de funcionalidades {@link HasFunctionality}
-   * @param functionalityMapper {@link FunctionalityMapper}
-   * @return {@link FunctionalityManager}
-   */
-  @Bean
-  static FunctionalityManager functionalityManager(PrivilegeManager service,
-                                                   List<HasFunctionality> hasFunctionalities,
-                                                   FunctionalityMapper functionalityMapper) {
-    return new DefaultViewFunctionalityManager(service, hasFunctionalities, functionalityMapper);
-  }
+    /**
+     * * Configura o gerenciador de funcionalidades
+     *
+     * @param service             {@link PrivilegeManager}
+     * @param hasFunctionalities  Lista de funcionalidades {@link HasFunctionality}
+     * @param functionalityMapper {@link FunctionalityMapper}
+     * @return {@link FunctionalityManager}
+     */
+    @Bean
+    static FunctionalityManager functionalityManager(PrivilegeManager service,
+                                                     List<HasFunctionality> hasFunctionalities,
+                                                     FunctionalityMapper functionalityMapper) {
+        return new DefaultViewFunctionalityManager(service, hasFunctionalities, functionalityMapper);
+    }
 
-  /**
-   * Configura o codificador de senhas
-   *
-   * @return {@link UserPasswordEncoder}
-   */
-  @Bean
-  static UserPasswordEncoder passwordEncoder() {
-    log.info("CONFIGURA passwordEncoder");
-    return new ViewPasswordEncoder();
-  }
+    /**
+     * Configura o codificador de senhas
+     *
+     * @return {@link UserPasswordEncoder}
+     */
+    @Bean
+    static UserPasswordEncoder passwordEncoder() {
+        log.info("CONFIGURA passwordEncoder");
+        return new ViewPasswordEncoder();
+    }
 
 
-  /**
-   * @return {@link CoreSecurityViewAuthorizationManager}
-   */
-  @Bean
-  static CoreSecurityViewAuthorizationManager viewAuthorizationManager() {
-    return new CoreViewAuthorizationManager() {
-      @Override
-      public HasRoles getCurrentRoles() {
-        return () -> {
-          Authentication authentication = SecurityContextHolder.getContext()
-              .getAuthentication();
-          if (authentication == null) {
-            return Collections.emptyList();
-          }
-          Object principal = authentication.getPrincipal();
-          if (!(principal instanceof UserDTO user)) {
-            return Collections.emptyList();
-          }
-            return user.getAllPrivileges().stream().map(PrivilegeDTO::getName)
-              .toList();
+    /**
+     * @return {@link CoreSecurityViewAuthorizationManager}
+     */
+    @Bean
+    static CoreSecurityViewAuthorizationManager viewAuthorizationManager() {
+        return new CoreViewAuthorizationManager() {
+            @Override
+            public HasRoles getCurrentRoles() {
+                return () -> {
+                    Authentication authentication = SecurityContextHolder.getContext()
+                        .getAuthentication();
+                    if (authentication == null) {
+                        return Collections.emptyList();
+                    }
+                    Object principal = authentication.getPrincipal();
+                    if (!(principal instanceof UserDTO user)) {
+                        return Collections.emptyList();
+                    }
+                    return user.getAllPrivileges().stream().map(PrivilegeDTO::getName)
+                        .toList();
+                };
+            }
         };
-      }
+    }
 
-      @Override
-      public HasContextDefinitions getCurrentContextDefinitions() {
-        return () -> {
-          Authentication authentication = SecurityContextHolder.getContext()
-              .getAuthentication();
-          if (authentication == null) {
-            return new ViewPrivilegeContext(Collections.emptySet());
-          }
-          Object principal = authentication.getPrincipal();
-          if (!(principal instanceof UserDTO user)) {
-            return new ViewPrivilegeContext(Collections.emptySet());
-          }
-            return new ViewPrivilegeContext(user.getAllContexts());
-        };
-      }
-    };
-  }
+    /**
+     * @param customAuthenticationService {@link AuthenticationManager}
+     */
+    public void configure(AuthenticationManager customAuthenticationService) {
 
-  /**
-   * @param customAuthenticationService {@link AuthenticationManager}
-   */
-  public void configure(AuthenticationManager customAuthenticationService) {
+    }
 
-  }
+    /**
+     * @param customAuthorizationManager {@link CoreSecurityViewAuthorizationManager}
+     */
+    public void configure(CoreSecurityViewAuthorizationManager customAuthorizationManager) {
 
-  /**
-   * @param customAuthorizationManager {@link CoreSecurityViewAuthorizationManager}
-   */
-  public void configure(CoreSecurityViewAuthorizationManager customAuthorizationManager) {
+    }
 
-  }
+    /**
+     * @param customFunctionalityManager {@link FunctionalityManager}
+     */
+    public void configure(FunctionalityManager customFunctionalityManager) {
 
-  /**
-   * @param customFunctionalityManager {@link FunctionalityManager}
-   */
-  public void configure(FunctionalityManager customFunctionalityManager) {
+    }
 
-  }
+    /**
+     * @param customNavigationAccessControlConfigurer {@link NavigationAccessControlConfigurer}
+     */
+    public void configure(NavigationAccessControlConfigurer customNavigationAccessControlConfigurer) {
+        customNavigationAccessControlConfigurer.withAnnotatedViewAccessChecker().withDecisionResolver(new ViewAcessDecisionResolver(authorizationManager))
+            .withLoginView(getLoginClass());
+    }
 
-  /**
-   * @param customNavigationAccessControlConfigurer {@link NavigationAccessControlConfigurer}
-   */
-  public void configure(NavigationAccessControlConfigurer customNavigationAccessControlConfigurer) {
-    customNavigationAccessControlConfigurer.withAnnotatedViewAccessChecker().withDecisionResolver(new ViewAcessDecisionResolver(authorizationManager))
-        .withLoginView(getLoginClass());
-  }
+    /**
+     * @param customPasswordEncoder {@link PasswordEncoder}
+     */
+    public void configure(PasswordEncoder customPasswordEncoder) {
 
-  /**
-   * @param customPasswordEncoder {@link PasswordEncoder}
-   */
-  public void configure(PasswordEncoder customPasswordEncoder) {
+    }
 
-  }
+    /**
+     * @param customAccessDeniedError {@link RouteAccessDeniedError}
+     */
+    public void configure(RouteAccessDeniedError customAccessDeniedError) {
 
-  /**
-   * @param customAccessDeniedError {@link RouteAccessDeniedError}
-   */
-  public void configure(RouteAccessDeniedError customAccessDeniedError) {
+    }
 
-  }
+    /**
+     * @return Classe de login {@link LoginView}
+     */
+    protected Class<? extends com.vaadin.flow.component.Component> getLoginClass() {
+        log.info("GET LOGIN CLASS");
+        return LoginView.class;
+    }
 
-  /**
-   * @return Classe de login {@link LoginView}
-   */
-  protected Class<? extends com.vaadin.flow.component.Component> getLoginClass() {
-    log.info("GET LOGIN CLASS");
-    return LoginView.class;
-  }
+    /**
+     * @return Path de login {@link #LOGIN_PATH}
+     */
+    protected String loginPath() {
+        log.info("GET LOGIN PATH");
+        return String.format("%s**", LOGIN_PATH);
+    }
 
-  /**
-   * @return Path de login {@link #LOGIN_PATH}
-   */
-  protected String loginPath() {
-    log.info("GET LOGIN PATH");
-    return String.format("%s**", LOGIN_PATH);
-  }
+    /**
+     * Configura o filtro de segurança
+     *
+     * @param http {@link HttpSecurity} a ser configurado
+     * @return {@link SecurityFilterChain} configurado
+     * @throws Exception caso ocorra algum erro na configuração
+     */
+    @Bean
+    SecurityFilterChain securityFilterChain(HttpSecurity http)
+        throws Exception {
 
-  /**
-   * Configura o filtro de segurança
-   *
-   * @param http {@link HttpSecurity} a ser configurado
-   * @return {@link SecurityFilterChain} configurado
-   * @throws Exception caso ocorra algum erro na configuração
-   */
-  @Bean
-  SecurityFilterChain securityFilterChain(HttpSecurity http)
-    throws Exception {
-
-    return http.with(VaadinSecurityConfigurer.vaadin(), configurer -> {
-      configurer.loginView(getLoginClass(), loginPath());
-      configure(authorizationManager);
-      configure(navigationAccessControlConfigurer);
-      configure(functionalityManager);
-      configure(authenticationService);
-      configure(accessDeniedError);
-      configure(passwordEncoder);
-    }).build();
-  }
+        return http.with(VaadinSecurityConfigurer.vaadin(), configurer -> {
+            configurer.loginView(getLoginClass(), loginPath());
+            configure(authorizationManager);
+            configure(navigationAccessControlConfigurer);
+            configure(functionalityManager);
+            configure(authenticationService);
+            configure(accessDeniedError);
+            configure(passwordEncoder);
+        }).build();
+    }
 
 }

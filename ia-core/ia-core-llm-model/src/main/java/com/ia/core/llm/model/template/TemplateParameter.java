@@ -21,7 +21,7 @@ import lombok.experimental.SuperBuilder;
        schema = TemplateParameter.SCHEMA_NAME)
 @Getter
 @Setter
-@SuperBuilder
+@SuperBuilder(toBuilder = true)
 @EqualsAndHashCode(callSuper = true)
 @NoArgsConstructor
 @AllArgsConstructor

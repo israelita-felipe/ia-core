@@ -70,9 +70,19 @@ public class FlywayMigrationResultDTO implements DTO<String> {
             .message(message)
             .build();
     }
-
     @Override
     public FlywayMigrationResultDTO cloneObject() {
         return toBuilder().build();
+    }
+
+    /**
+     * Constantes para nomes dos campos deste DTO, conforme ADR-040.
+     */
+    @SuppressWarnings("javadoc")
+    public static class CAMPOS {
+        public static final String SUCCESS = "success";
+        public static final String MESSAGE = "message";
+        public static final String MIGRATIONS_APPLIED = "migrationsApplied";
+        public static final String TARGET_VERSION = "targetVersion";
     }
 }

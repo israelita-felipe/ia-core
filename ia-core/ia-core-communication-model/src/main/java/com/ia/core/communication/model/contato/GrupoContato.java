@@ -34,7 +34,7 @@ import java.util.List;
 @Entity
 @Table(name = GrupoContato.TABLE_NAME, schema = GrupoContato.SCHEMA_NAME)
 @Data
-@SuperBuilder
+@SuperBuilder(toBuilder = true)
 @EqualsAndHashCode(callSuper = true)
 @NoArgsConstructor
 @AllArgsConstructor

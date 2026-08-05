@@ -22,7 +22,7 @@ import lombok.experimental.SuperBuilder;
 @Table(name = Axioma.TABLE_NAME, schema = Axioma.SCHEMA_NAME)
 @Getter
 @Setter
-@SuperBuilder
+@SuperBuilder(toBuilder = true)
 @EqualsAndHashCode(callSuper = true)
 @NoArgsConstructor
 @AllArgsConstructor

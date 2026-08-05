@@ -28,7 +28,7 @@ import java.util.Set;
 @Table(name = Periodicidade.TABLE_NAME, schema = Periodicidade.SCHEMA_NAME)
 @Getter
 @Setter
-@SuperBuilder
+@SuperBuilder(toBuilder = true)
 @EqualsAndHashCode(callSuper = true)
 @NoArgsConstructor
 @AllArgsConstructor

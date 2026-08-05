@@ -3,7 +3,6 @@ package com.ia.core.security.service.authentication;
 import com.ia.core.security.model.authentication.AuthenticationRequest;
 import com.ia.core.security.model.authentication.AuthenticationResponse;
 import com.ia.core.security.model.authentication.JwtManager;
-import com.ia.core.security.service.authorization.JWTPrivilegeContext;
 import com.ia.core.security.service.exception.InvalidPasswordException;
 import com.ia.core.security.service.exception.UserNotFountException;
 import com.ia.core.security.service.model.authentication.JwtAuthenticationResponseDTO;
@@ -13,6 +12,7 @@ import com.ia.core.service.annotations.TransactionalReadOnly;
 
 import java.util.function.BiFunction;
 import java.util.stream.Collectors;
+
 /**
  * Serviço de negócio para gerenciamento de jwt authentication.
  * <p>
@@ -22,29 +22,28 @@ import java.util.stream.Collectors;
  * @since 1.0
  */
 public interface JwtAuthenticationService
-  extends AuthenticationService<AuthenticationRequest> {
+    extends AuthenticationService<AuthenticationRequest> {
 
-  default JwtAuthenticationResponseDTO generateToken(UserDTO user) {
-    String accessToken = JwtManager.get()
+    default JwtAuthenticationResponseDTO generateToken(UserDTO user) {
+        String accessToken = JwtManager.get()
             .generateToken(user.getUserCode(), user.getUserName(),
-                           getExpirationTime(),
-                           user.getAllPrivileges().stream()
-                               .map(PrivilegeDTO::getName)
-                               .collect(Collectors.toUnmodifiableSet()),
-                           new JWTPrivilegeContext(user.getAllContexts()));
+                getExpirationTime(),
+                user.getAllPrivileges().stream()
+                    .map(PrivilegeDTO::getName)
+                    .collect(Collectors.toUnmodifiableSet()));
 
-    String refreshToken = JwtManager.get()
+        String refreshToken = JwtManager.get()
             .generateRefreshToken(user.getUserCode(), user.getUserName(),
-                                  getRefreshExpirationTime());
+                getRefreshExpirationTime());
 
-    return JwtAuthenticationResponseDTO.builder()
-        .token(accessToken)
-        .refreshToken(refreshToken)
-        .build();
-  }
+        return JwtAuthenticationResponseDTO.builder()
+            .token(accessToken)
+            .refreshToken(refreshToken)
+            .build();
+    }
 
     default AuthenticationResponse refreshToken(AuthenticationRequest request)
-        throws InvalidPasswordException, UserNotFountException{
+        throws InvalidPasswordException, UserNotFountException {
         String token = request.getRefreshToken();
         if (token == null || token.isEmpty()) {
             throw new InvalidPasswordException("Refresh token não informado");
@@ -70,39 +69,39 @@ public interface JwtAuthenticationService
         // Generate new access token (keep the same refresh token)
         String accessToken = JwtManager.get()
             .generateToken(user.getUserCode(), user.getUserName(),
-                           getExpirationTime(),
-                           user.getAllPrivileges().stream()
-                               .map(PrivilegeDTO::getName)
-                               .collect(Collectors.toUnmodifiableSet()),
-                           new JWTPrivilegeContext(user.getAllContexts()));
+                getExpirationTime(),
+                user.getAllPrivileges().stream()
+                    .map(PrivilegeDTO::getName)
+                    .collect(Collectors.toUnmodifiableSet()));
 
-    return JwtAuthenticationResponseDTO.builder()
-        .token(accessToken)
-        .refreshToken(token)
-        .build();
-  }
-  /**
-   * @return
-   */
-  long getExpirationTime();
-
-  /**
-   * @return
-   */
-  long getRefreshExpirationTime();
-
-  UserDTO getUser(AuthenticationRequest request)
-    throws UserNotFountException;
-
-  @TransactionalReadOnly
-  @Override
-  default AuthenticationResponse login(AuthenticationRequest request,
-                                       BiFunction<String, String, Boolean> passwordChecker)
-    throws InvalidPasswordException, UserNotFountException {
-    UserDTO user = getUser(request);
-    if (passwordChecker.apply(user.getPassword(), request.getSenha())) {
-      return generateToken(user);
+        return JwtAuthenticationResponseDTO.builder()
+            .token(accessToken)
+            .refreshToken(token)
+            .build();
     }
-    throw new InvalidPasswordException(request.getCodUsuario());
-  }
+
+    /**
+     * @return
+     */
+    long getExpirationTime();
+
+    /**
+     * @return
+     */
+    long getRefreshExpirationTime();
+
+    UserDTO getUser(AuthenticationRequest request)
+        throws UserNotFountException;
+
+    @TransactionalReadOnly
+    @Override
+    default AuthenticationResponse login(AuthenticationRequest request,
+                                         BiFunction<String, String, Boolean> passwordChecker)
+        throws InvalidPasswordException, UserNotFountException {
+        UserDTO user = getUser(request);
+        if (passwordChecker.apply(user.getPassword(), request.getSenha())) {
+            return generateToken(user);
+        }
+        throw new InvalidPasswordException(request.getCodUsuario());
+    }
 }

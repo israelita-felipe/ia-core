@@ -20,64 +20,63 @@ import java.util.Collection;
  * @author Israel Araújo
  */
 public class UserPrivilegeFormViewModel
-  extends FormViewModel<UserPrivilegeDTO> {
+    extends FormViewModel<UserPrivilegeDTO> {
 
-  @Getter
-  private PrivilegeOperationPageViewModel privilegeOperationPageViewModel;
+    @Getter
+    private PrivilegeOperationPageViewModel privilegeOperationPageViewModel;
 
-  /**
-   * @param readOnly         indicativo de somente leitura
-   * @param privilegeService {@link PrivilegeManager}
-   * @param roleService      {@link RoleManager}
-   */
-  public UserPrivilegeFormViewModel(UserPrivilegeFormViewModelConfig config) {
-    super(config);
-    this.privilegeOperationPageViewModel = createPrivilegeOperationPageViewModel(config);
-  }
-
-  /**
-   * @param config
-   * @return
-   */
-  private PrivilegeOperationPageViewModel createPrivilegeOperationPageViewModel(UserPrivilegeFormViewModelConfig config) {
-    return new PrivilegeOperationPageViewModel(new PrivilegeOperationPageViewModelConfig(createPrivilegeOperationManager(config),
-                                                                                         this::getPrivilege,
-                                                                                         config
-                                                                                             .getHasContext()));
-  }
-
-  public PrivilegeDTO getPrivilege() {
-    UserPrivilegeDTO model = getModel();
-    if (model == null) {
-      return null;
+    /**
+     * @param readOnly         indicativo de somente leitura
+     * @param privilegeService {@link PrivilegeManager}
+     * @param roleService      {@link RoleManager}
+     */
+    public UserPrivilegeFormViewModel(UserPrivilegeFormViewModelConfig config) {
+        super(config);
+        this.privilegeOperationPageViewModel = createPrivilegeOperationPageViewModel(config);
     }
-    return model.getPrivilege();
-  }
 
-  /**
-   * @param config
-   * @return
-   */
-  private DefaultCollectionBaseManager<PrivilegeOperationDTO> createPrivilegeOperationManager(UserPrivilegeFormViewModelConfig config) {
-    return ManagerFactory
-        .createManagerFromCollection(this::getPrivilegeOperations,
-                                     PrivilegeOperationDTO::getId);
-  }
-
-  public Collection<PrivilegeOperationDTO> getPrivilegeOperations() {
-    return getModel().getOperations();
-  }
-
-  @Override
-  public void setReadOnly(boolean readOnly) {
-    super.setReadOnly(readOnly);
-    if (this.privilegeOperationPageViewModel != null) {
-      this.privilegeOperationPageViewModel.setReadOnly(readOnly);
+    /**
+     * @param config
+     * @return
+     */
+    private PrivilegeOperationPageViewModel createPrivilegeOperationPageViewModel(UserPrivilegeFormViewModelConfig config) {
+        return new PrivilegeOperationPageViewModel(new PrivilegeOperationPageViewModelConfig(createPrivilegeOperationManager(config),
+            this::getPrivilege,
+            config.getPrivilegeManager()));
     }
-  }
 
-  @Override
-  public UserPrivilegeFormViewModelConfig getConfig() {
-    return (UserPrivilegeFormViewModelConfig) super.getConfig();
-  }
+    public PrivilegeDTO getPrivilege() {
+        UserPrivilegeDTO model = getModel();
+        if (model == null) {
+            return null;
+        }
+        return model.getPrivilege();
+    }
+
+    /**
+     * @param config
+     * @return
+     */
+    private DefaultCollectionBaseManager<PrivilegeOperationDTO> createPrivilegeOperationManager(UserPrivilegeFormViewModelConfig config) {
+        return ManagerFactory
+            .createManagerFromCollection(this::getPrivilegeOperations,
+                PrivilegeOperationDTO::getId);
+    }
+
+    public Collection<PrivilegeOperationDTO> getPrivilegeOperations() {
+        return getModel().getOperations();
+    }
+
+    @Override
+    public void setReadOnly(boolean readOnly) {
+        super.setReadOnly(readOnly);
+        if (this.privilegeOperationPageViewModel != null) {
+            this.privilegeOperationPageViewModel.setReadOnly(readOnly);
+        }
+    }
+
+    @Override
+    public UserPrivilegeFormViewModelConfig getConfig() {
+        return (UserPrivilegeFormViewModelConfig) super.getConfig();
+    }
 }

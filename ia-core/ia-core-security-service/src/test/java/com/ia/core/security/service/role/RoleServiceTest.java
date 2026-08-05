@@ -2,9 +2,8 @@ package com.ia.core.security.service.role;
 
 import com.ia.core.model.filter.SearchRequest;
 import com.ia.core.security.model.role.Role;
-import com.ia.core.security.service.SecurityContextService;
 import com.ia.core.security.service.log.operation.LogOperationService;
-import com.ia.core.security.service.model.authorization.CoreSecurityAuthorizationManager;
+import com.ia.core.security.service.authorization.CoreAuthorizationManager;
 import com.ia.core.security.service.model.role.RoleTranslator;
 import com.ia.core.security.service.model.user.UserRoleDTO;
 import com.ia.core.service.dto.request.SearchRequestDTO;
@@ -54,10 +53,8 @@ class RoleServiceTest {
     private Translator translator;
 
     @Mock
-    private CoreSecurityAuthorizationManager authorizationManager;
+    private CoreAuthorizationManager authorizationManager;
 
-    @Mock
-    private SecurityContextService securityContextService;
 
     @Mock
     private LogOperationService logOperationService;
@@ -74,11 +71,21 @@ class RoleServiceTest {
         lenient().when(config.getSearchRequestMapper()).thenReturn(searchRequestMapper);
         lenient().when(config.getTranslator()).thenReturn(translator);
         lenient().when(config.getAuthorizationManager()).thenReturn(authorizationManager);
-        lenient().when(config.getSecurityContextService()).thenReturn(securityContextService);
         lenient().when(config.getLogOperationService()).thenReturn(logOperationService);
         lenient().when(config.getValidators()).thenReturn(List.of());
         lenient().when(config.getUserRoleMapper()).thenReturn(userRoleMapper);
         service = new TestableRoleService(config);
+    }
+
+    private static class TestableRoleService extends RoleService {
+        TestableRoleService(RoleServiceConfig config) {
+            super(config);
+        }
+
+        @Override
+        public boolean canList(SearchRequestDTO requestDTO) {
+            return true;
+        }
     }
 
     @Nested
@@ -181,17 +188,6 @@ class RoleServiceTest {
 
             // Then
             assertThat(result).isEqualTo(RoleTranslator.ROLE);
-        }
-    }
-
-    private static class TestableRoleService extends RoleService {
-        TestableRoleService(RoleServiceConfig config) {
-            super(config);
-        }
-
-        @Override
-        public boolean canList(SearchRequestDTO requestDTO) {
-            return true;
         }
     }
 }

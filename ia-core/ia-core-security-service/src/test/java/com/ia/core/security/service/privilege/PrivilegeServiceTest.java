@@ -1,14 +1,12 @@
 package com.ia.core.security.service.privilege;
 
 import com.ia.core.security.model.privilege.Privilege;
-import com.ia.core.security.service.SecurityContextService;
 import com.ia.core.security.service.log.operation.LogOperationService;
-import com.ia.core.security.service.model.authorization.CoreSecurityAuthorizationManager;
+import com.ia.core.security.service.authorization.CoreAuthorizationManager;
 import com.ia.core.security.service.model.privilege.PrivilegeDTO;
 import com.ia.core.security.service.model.privilege.PrivilegeTranslator;
 import com.ia.core.service.mapper.SearchRequestMapper;
 import com.ia.core.service.translator.Translator;
-import com.ia.core.service.validators.IServiceValidator;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
@@ -48,10 +46,8 @@ class PrivilegeServiceTest {
     private Translator translator;
 
     @Mock
-    private CoreSecurityAuthorizationManager authorizationManager;
+    private CoreAuthorizationManager authorizationManager;
 
-    @Mock
-    private SecurityContextService securityContextService;
 
     @Mock
     private LogOperationService logOperationService;
@@ -65,10 +61,15 @@ class PrivilegeServiceTest {
         lenient().when(config.getSearchRequestMapper()).thenReturn(searchRequestMapper);
         lenient().when(config.getTranslator()).thenReturn(translator);
         lenient().when(config.getAuthorizationManager()).thenReturn(authorizationManager);
-        lenient().when(config.getSecurityContextService()).thenReturn(securityContextService);
         lenient().when(config.getLogOperationService()).thenReturn(logOperationService);
         lenient().when(config.getValidators()).thenReturn(List.of());
         service = new TestablePrivilegeService(config);
+    }
+
+    private static class TestablePrivilegeService extends PrivilegeService {
+        TestablePrivilegeService(PrivilegeServiceConfig config) {
+            super(config);
+        }
     }
 
     @Nested
@@ -196,12 +197,6 @@ class PrivilegeServiceTest {
 
             // Then
             assertThat(result).isEqualTo(repository);
-        }
-    }
-
-    private static class TestablePrivilegeService extends PrivilegeService {
-        TestablePrivilegeService(PrivilegeServiceConfig config) {
-            super(config);
         }
     }
 }

@@ -6,7 +6,6 @@ import com.ia.core.service.dto.filter.FilterRequestDTO;
 import com.ia.core.service.dto.filter.OperatorDTO;
 import com.ia.core.service.dto.request.SearchRequestDTO;
 
-import java.util.Arrays;
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.Map;
@@ -29,38 +28,14 @@ public class AttachmentSearchRequestDTO
    * Construtor padrão
    */
   public AttachmentSearchRequestDTO() {
-    filterMap
-        .put(FilterProperty.builder().label(AttachmentTranslator.NOME)
-            .property(AttachmentDTO.CAMPOS.FILE_NAME).build(),
-             Arrays.asList(
-                           FilterRequestDTO.builder()
-                               .key(AttachmentDTO.CAMPOS.FILE_NAME)
-                               .fieldType(FieldType.STRING)
-                               .operator(OperatorDTO.LIKE).build(),
-                           FilterRequestDTO.builder()
-                               .key(AttachmentDTO.CAMPOS.FILE_NAME)
-                               .fieldType(FieldType.STRING)
-                               .operator(OperatorDTO.EQUAL).build(),
-                           FilterRequestDTO.builder()
-                               .key(AttachmentDTO.CAMPOS.FILE_NAME)
-                               .fieldType(FieldType.STRING)
-                               .operator(OperatorDTO.NOT_EQUAL).build()));
-    filterMap
-        .put(FilterProperty.builder().label(AttachmentTranslator.DESCRICAO)
-            .property(AttachmentDTO.CAMPOS.DESCRIPTION).build(),
-             Arrays.asList(
-                           FilterRequestDTO.builder()
-                               .key(AttachmentDTO.CAMPOS.DESCRIPTION)
-                               .fieldType(FieldType.STRING)
-                               .operator(OperatorDTO.LIKE).build(),
-                           FilterRequestDTO.builder()
-                               .key(AttachmentDTO.CAMPOS.DESCRIPTION)
-                               .fieldType(FieldType.STRING)
-                               .operator(OperatorDTO.EQUAL).build(),
-                           FilterRequestDTO.builder()
-                               .key(AttachmentDTO.CAMPOS.DESCRIPTION)
-                               .fieldType(FieldType.STRING)
-                               .operator(OperatorDTO.NOT_EQUAL).build()));
+    createFilters(filterMap, AttachmentTranslator.NOME,
+        AttachmentDTO.CAMPOS.FILE_NAME,
+        FieldType.STRING,
+        OperatorDTO.LIKE, OperatorDTO.EQUAL, OperatorDTO.NOT_EQUAL);
+    createFilters(filterMap, AttachmentTranslator.DESCRICAO,
+        AttachmentDTO.CAMPOS.DESCRIPTION,
+        FieldType.STRING,
+        OperatorDTO.LIKE, OperatorDTO.EQUAL, OperatorDTO.NOT_EQUAL);
   }
 
   @Override

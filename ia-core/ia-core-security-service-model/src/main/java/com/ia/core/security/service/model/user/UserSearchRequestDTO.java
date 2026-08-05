@@ -34,8 +34,8 @@ class UserSearchRequestDTO extends SearchRequestDTO {
                   OperatorDTO.NOT_EQUAL);
   }
 
-  @Override
-  public Map<FilterProperty, Collection<FilterRequestDTO>> getAvaliableFilters() {
-    return filterMap;
-  }
+   @Override
+   public Map<FilterProperty, Collection<FilterRequestDTO>> getAvaliableFilters() {
+     return filterMap;
+   }
 }

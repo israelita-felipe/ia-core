@@ -22,7 +22,7 @@ import java.time.LocalDateTime;
 @Table(name = "CONTEXTO_CONVERSACAO", schema = LLMModel.SCHEMA)
 @Getter
 @Setter
-@SuperBuilder
+@SuperBuilder(toBuilder = true)
 @EqualsAndHashCode(callSuper = true)
 @NoArgsConstructor
 @AllArgsConstructor

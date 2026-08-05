@@ -29,7 +29,7 @@ import java.util.UUID;
     schema = SchedulerConfigTrigger.SCHEMA_NAME)
 @Getter
 @Setter
-@SuperBuilder
+@SuperBuilder(toBuilder = true)
 @NoArgsConstructor
 @AllArgsConstructor
 public class SchedulerConfigTrigger

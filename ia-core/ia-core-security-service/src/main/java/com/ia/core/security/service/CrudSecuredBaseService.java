@@ -1,8 +1,8 @@
 package com.ia.core.security.service;
 
 import com.ia.core.model.BaseEntity;
+import com.ia.core.security.service.authorization.CoreAuthorizationManager;
 import com.ia.core.security.service.log.operation.LogOperationService;
-import com.ia.core.security.service.model.authorization.CoreSecurityAuthorizationManager;
 import com.ia.core.service.dto.DTO;
 import com.ia.core.service.event.CrudOperationType;
 import com.ia.core.service.exception.ServiceException;
@@ -44,18 +44,14 @@ public abstract class CrudSecuredBaseService<T extends BaseEntity, D extends DTO
     private final CrudSecuredBaseServiceConfig<T, D> config;
 
     /**
-     * @param repository
-     * @param mapper
-     * @param searchRequestMapper
-     * @param translator
-     * @param authorizationManager
-     * @param logOperationService
+     *
      */
     public CrudSecuredBaseService(CrudSecuredBaseServiceConfig<T, D> config) {
         super(config);
         this.config = config;
         registryValidators(config.getValidators());
     }
+
 
     // ========== IMPLEMENTAÇÃO DE PUBLICAÇÃO AUTOMÁTICA DE EVENTOS ==========
     @Override
@@ -104,45 +100,28 @@ public abstract class CrudSecuredBaseService<T extends BaseEntity, D extends DTO
         /**
          * Construtor completo para configuração do serviço seguro.
          *
-         * @param repository             repositório da entidade
-         * @param mapper                 mapeador entre entidade e DTO
-         * @param searchRequestMapper    mapeador de requisição de busca
-         * @param translator             tradutor para internacionalização
-         * @param authorizationManager   gerenciador de autorização
-         * @param securityContextService serviço de contexto de segurança
-         * @param logOperationService    serviço de operação de log
-         * @param validators             lista de validadores
-         * @param eventPublisher         publicador de eventos de aplicação
+         * @param repository           repositório da entidade
+         * @param mapper               mapeador entre entidade e DTO
+         * @param searchRequestMapper  mapeador de requisição de busca
+         * @param translator           tradutor para internacionalização
+         * @param authorizationManager gerenciador de autorização
+         * @param logOperationService  serviço de operação de log
+         * @param validators           lista de validadores
+         * @param eventPublisher       publicador de eventos de aplicação
          */
         public CrudSecuredBaseServiceConfig(BaseEntityRepository<T> repository,
                                             Mapper<T, D> mapper,
                                             SearchRequestMapper searchRequestMapper,
                                             Translator translator,
-                                            CoreSecurityAuthorizationManager authorizationManager,
-                                            SecurityContextService securityContextService,
+                                            CoreAuthorizationManager authorizationManager,
                                             LogOperationService logOperationService,
                                             List<IServiceValidator<D>> validators,
                                             ApplicationEventPublisher eventPublisher) {
             super(repository, mapper, searchRequestMapper, translator,
-                authorizationManager, securityContextService,
+                authorizationManager,
                 logOperationService, eventPublisher);
             this.validators = validators;
         }
 
-        /**
-         * Construtor simplificado sem eventPublisher.
-         */
-        public CrudSecuredBaseServiceConfig(BaseEntityRepository<T> repository,
-                                            Mapper<T, D> mapper,
-                                            SearchRequestMapper searchRequestMapper,
-                                            Translator translator,
-                                            CoreSecurityAuthorizationManager authorizationManager,
-                                            SecurityContextService securityContextService,
-                                            LogOperationService logOperationService,
-                                            List<IServiceValidator<D>> validators) {
-            this(repository, mapper, searchRequestMapper, translator,
-                authorizationManager, securityContextService,
-                logOperationService, validators, null);
-        }
     }
 }

@@ -21,7 +21,7 @@ import lombok.experimental.SuperBuilder;
 @Table(name = Prompt.TABLE_NAME, schema = Prompt.SCHEMA_NAME)
 @Getter
 @Setter
-@SuperBuilder
+@SuperBuilder(toBuilder = true)
 @EqualsAndHashCode(callSuper = true)
 @NoArgsConstructor
 @AllArgsConstructor

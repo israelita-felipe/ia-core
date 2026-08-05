@@ -83,6 +83,8 @@ public abstract class ServiceValidator<T extends Serializable>
       chain.validate(object, result);
       log.info("DTO [{}] validado com {} regras", object, businessRules.size());
     }
+    // Nota: Não lançamos ValidationException aqui para permitir acumulação de erros
+    // O chamador deve verificar result.hasErrors() se necessário
   }
 
   /**

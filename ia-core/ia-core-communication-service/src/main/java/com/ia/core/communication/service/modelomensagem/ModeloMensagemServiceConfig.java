@@ -7,15 +7,15 @@ import com.ia.core.communication.service.mensagem.MensagemService;
 import com.ia.core.communication.service.model.modelomensagem.dto.ModeloMensagemDTO;
 import com.ia.core.communication.service.model.modelomensagem.dto.ProcessadorVariaveis;
 import com.ia.core.security.service.CrudSecuredBaseService.CrudSecuredBaseServiceConfig;
-import com.ia.core.security.service.SecurityContextService;
 import com.ia.core.security.service.log.operation.LogOperationService;
-import com.ia.core.security.service.model.authorization.CoreSecurityAuthorizationManager;
-import com.ia.core.service.mapper.BaseEntityMapper;
+import com.ia.core.security.service.authorization.CoreAuthorizationManager;
+import com.ia.core.service.mapper.Mapper;
 import com.ia.core.service.mapper.SearchRequestMapper;
 import com.ia.core.service.repository.BaseEntityRepository;
 import com.ia.core.service.translator.Translator;
 import com.ia.core.service.validators.IServiceValidator;
 import lombok.Getter;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
@@ -33,32 +33,19 @@ import java.util.List;
 @Getter
 @Component
 public class ModeloMensagemServiceConfig
-  extends
+    extends
     CrudSecuredBaseServiceConfig<ModeloMensagem, ModeloMensagemDTO> {
 
-  private final MensagemService mensagemService;
-  private final ContatoMensagemRepository contatoMensagemRepository;
-  private final ProcessadorVariaveis processadorVariaveis;
-  private final ContatoMensagemMapper contatoMensagemMapper;
+    private final MensagemService mensagemService;
+    private final ContatoMensagemRepository contatoMensagemRepository;
+    private final ProcessadorVariaveis processadorVariaveis;
+    private final ContatoMensagemMapper contatoMensagemMapper;
 
-  public ModeloMensagemServiceConfig(BaseEntityRepository<ModeloMensagem> repository,
-                                     BaseEntityMapper<ModeloMensagem, ModeloMensagemDTO> mapper,
-                                     SearchRequestMapper searchRequestMapper,
-                                     Translator translator,
-                                     CoreSecurityAuthorizationManager authorizationManager,
-                                     SecurityContextService securityContextService,
-                                     LogOperationService logOperationService,
-                                     List<IServiceValidator<ModeloMensagemDTO>> validators,
-                                     MensagemService mensagemService,
-                                     ContatoMensagemRepository contatoMensagemRepository,
-                                     ProcessadorVariaveis processadorVariaveis,
-                                     ContatoMensagemMapper contatoMensagemMapper) {
-    super(repository, mapper, searchRequestMapper, translator,
-          authorizationManager, securityContextService, logOperationService,
-          validators);
-    this.mensagemService = mensagemService;
-    this.contatoMensagemRepository = contatoMensagemRepository;
-    this.processadorVariaveis = processadorVariaveis;
-    this.contatoMensagemMapper = contatoMensagemMapper;
-  }
+    public ModeloMensagemServiceConfig(BaseEntityRepository<ModeloMensagem> repository, Mapper<ModeloMensagem, ModeloMensagemDTO> mapper, SearchRequestMapper searchRequestMapper, Translator translator, CoreAuthorizationManager authorizationManager, LogOperationService logOperationService, List<IServiceValidator<ModeloMensagemDTO>> iServiceValidators, ApplicationEventPublisher eventPublisher, MensagemService mensagemService, ContatoMensagemRepository contatoMensagemRepository, ProcessadorVariaveis processadorVariaveis, ContatoMensagemMapper contatoMensagemMapper) {
+        super(repository, mapper, searchRequestMapper, translator, authorizationManager, logOperationService, iServiceValidators, eventPublisher);
+        this.mensagemService = mensagemService;
+        this.contatoMensagemRepository = contatoMensagemRepository;
+        this.processadorVariaveis = processadorVariaveis;
+        this.contatoMensagemMapper = contatoMensagemMapper;
+    }
 }

@@ -15,7 +15,7 @@ public class Patterns {
    *
    * <p>Aceita formatos: (XX) 9XXXX-XXXX, (XX)9XXXXXXXX, XX 9XXXX-XXXX, etc.
    */
-  public static String TELEFONE_CELULAR = "^\\(?\\d{2}\\)?[\\s-]?[\\s9]?\\d{4}-?\\d{4}$";
+  public static String TELEFONE_CELULAR = "^\\(?\\d{2}\\)?[\\s-]?9\\d{4}-?\\d{4}$";
 
   /**
    * Padrão regex para telefone fixo brasileiro.

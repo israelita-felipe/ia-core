@@ -1,9 +1,8 @@
 package com.ia.core.security.service.user;
 
 import com.ia.core.security.model.user.User;
-import com.ia.core.security.service.SecurityContextService;
 import com.ia.core.security.service.log.operation.LogOperationService;
-import com.ia.core.security.service.model.authorization.CoreSecurityAuthorizationManager;
+import com.ia.core.security.service.authorization.CoreAuthorizationManager;
 import com.ia.core.security.service.model.user.UserPasswordChangeDTO;
 import com.ia.core.security.service.model.user.UserPasswordEncoder;
 import com.ia.core.security.service.model.user.UserPasswordResetDTO;
@@ -54,10 +53,8 @@ class UserServiceTest {
     private Translator translator;
 
     @Mock
-    private CoreSecurityAuthorizationManager authorizationManager;
+    private CoreAuthorizationManager authorizationManager;
 
-    @Mock
-    private SecurityContextService securityContextService;
 
     @Mock
     private LogOperationService logOperationService;
@@ -72,10 +69,15 @@ class UserServiceTest {
         lenient().when(config.getSearchRequestMapper()).thenReturn(searchRequestMapper);
         lenient().when(config.getTranslator()).thenReturn(translator);
         lenient().when(config.getAuthorizationManager()).thenReturn(authorizationManager);
-        lenient().when(config.getSecurityContextService()).thenReturn(securityContextService);
         lenient().when(config.getLogOperationService()).thenReturn(logOperationService);
         lenient().when(config.getValidators()).thenReturn(List.of());
         service = new TestableUserService(config);
+    }
+
+    private static class TestableUserService extends UserService {
+        TestableUserService(UserServiceConfig config) {
+            super(config);
+        }
     }
 
     @Nested
@@ -175,12 +177,6 @@ class UserServiceTest {
 
             // Then
             assertThat(result).isEqualTo(UserTranslator.USER);
-        }
-    }
-
-    private static class TestableUserService extends UserService {
-        TestableUserService(UserServiceConfig config) {
-            super(config);
         }
     }
 }

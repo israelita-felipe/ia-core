@@ -46,7 +46,7 @@ import java.util.Objects;
 @NoArgsConstructor
 @AllArgsConstructor
 public abstract class BaseEntity
-  implements Serializable, HasVersion<Long>, Comparable<BaseEntity> {
+    implements Serializable, HasVersion<Long>, Comparable<BaseEntity> {
 
   /**
    * Identificador único da entidade no banco de dados.
@@ -72,7 +72,7 @@ public abstract class BaseEntity
   @Default
   @Version
   @Column(name = "version", columnDefinition = "bigint default 1",
-          nullable = false)
+      nullable = false)
   private Long version = HasVersion.DEFAULT_VERSION;
 
   /**
@@ -118,6 +118,9 @@ public abstract class BaseEntity
    */
   @Override
   public int compareTo(BaseEntity o) {
+      if (o == null) {
+          return 1;
+      }
     if (this.id == null) {
       if (o.id == null) {
         return 0;
@@ -154,12 +157,12 @@ public abstract class BaseEntity
     if (this == obj) {
       return true;
     }
-    if (id == null) {
-      return this == obj;
-    }
     if (!(obj instanceof BaseEntity other)) {
       return false;
     }
+      if (id == null && other.getId() == null) {
+          return Objects.equals(hashCode(), other.hashCode());
+      }
     return Objects.equals(id, other.id);
   }
 

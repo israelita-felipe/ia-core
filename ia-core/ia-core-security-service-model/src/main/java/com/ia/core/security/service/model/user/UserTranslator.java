@@ -106,6 +106,7 @@ public final class UserTranslator {
      * Field name constants
      */
     public static final String USER = "user";
+    public static final String ID = "user.id";
     public static final String NOME = "user.userName";
     public static final String CODIGO = "user.userCode";
     public static final String SENHA = "user.password";

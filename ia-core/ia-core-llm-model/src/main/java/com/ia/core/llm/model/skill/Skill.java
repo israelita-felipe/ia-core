@@ -22,7 +22,7 @@ import lombok.extern.slf4j.Slf4j;
 @Table(name = Skill.TABLE_NAME, schema = Skill.SCHEMA_NAME)
 @Getter
 @Setter
-@SuperBuilder
+@SuperBuilder(toBuilder = true)
 @EqualsAndHashCode(callSuper = true)
 @NoArgsConstructor
 @AllArgsConstructor

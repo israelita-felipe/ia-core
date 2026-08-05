@@ -318,4 +318,19 @@ public enum OperatorDTO implements DTO<Operator> {
   public DTO<Operator> cloneObject() {
     return this;
   }
+
+  /**
+   * Constantes para nomes dos campos deste DTO, conforme ADR-040.
+   */
+  @SuppressWarnings("javadoc")
+  public static class CAMPOS {
+    public static final String EQUAL = "EQUAL";
+    public static final String NOT_EQUAL = "NOT_EQUAL";
+    public static final String LIKE = "LIKE";
+    public static final String IN = "IN";
+    public static final String GREATER_THAN = "GREATER_THAN";
+    public static final String GREATER_THAN_OR_EQUAL_TO = "GREATER_THAN_OR_EQUAL_TO";
+    public static final String LESS_THAN = "LESS_THAN";
+    public static final String LESS_THAN_OR_EQUAL_TO = "LESS_THAN_OR_EQUAL_TO";
+  }
 }

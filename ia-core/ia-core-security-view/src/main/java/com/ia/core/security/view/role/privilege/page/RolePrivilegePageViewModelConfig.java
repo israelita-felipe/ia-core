@@ -1,6 +1,5 @@
 package com.ia.core.security.view.role.privilege.page;
 
-import com.ia.core.security.service.model.authorization.HasContext;
 import com.ia.core.security.service.model.role.RolePrivilegeDTO;
 import com.ia.core.security.view.privilege.PrivilegeManager;
 import com.ia.core.security.view.role.privilege.form.RolePrivilegeFormViewModelConfig;
@@ -8,8 +7,6 @@ import com.ia.core.view.components.form.viewModel.FormViewModelConfig;
 import com.ia.core.view.components.page.viewModel.CollectionPageViewModelConfig;
 import com.ia.core.view.manager.collection.DefaultCollectionBaseManager;
 import lombok.Getter;
-
-import java.util.List;
 
 
 /**
@@ -22,26 +19,22 @@ import java.util.List;
  */
 
 public class RolePrivilegePageViewModelConfig
-  extends CollectionPageViewModelConfig<RolePrivilegeDTO> {
-  @Getter
-  private final List<HasContext> hasContext;
-  @Getter
-  private final PrivilegeManager privilegeManager;
+    extends CollectionPageViewModelConfig<RolePrivilegeDTO> {
 
-  /**
-   * @param service
-   */
-  public RolePrivilegePageViewModelConfig(DefaultCollectionBaseManager<RolePrivilegeDTO> service,
-                                          PrivilegeManager privilegeManager,
-                                          List<HasContext> hasContext) {
-    super(service);
-    this.hasContext = hasContext;
-    this.privilegeManager = privilegeManager;
-  }
+    @Getter
+    private final PrivilegeManager privilegeManager;
 
-  @Override
-  protected FormViewModelConfig<RolePrivilegeDTO> createFormViewModelConfig(boolean readOnly) {
-    return new RolePrivilegeFormViewModelConfig(readOnly, privilegeManager,
-                                                hasContext);
-  }
+    /**
+     * @param service
+     */
+    public RolePrivilegePageViewModelConfig(DefaultCollectionBaseManager<RolePrivilegeDTO> service,
+                                            PrivilegeManager privilegeManager) {
+        super(service);
+        this.privilegeManager = privilegeManager;
+    }
+
+    @Override
+    protected FormViewModelConfig<RolePrivilegeDTO> createFormViewModelConfig(boolean readOnly) {
+        return new RolePrivilegeFormViewModelConfig(readOnly, privilegeManager);
+    }
 }

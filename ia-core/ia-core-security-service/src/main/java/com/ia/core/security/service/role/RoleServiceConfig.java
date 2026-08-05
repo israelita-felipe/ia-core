@@ -2,17 +2,17 @@ package com.ia.core.security.service.role;
 
 import com.ia.core.security.model.role.Role;
 import com.ia.core.security.service.CrudSecuredBaseService.CrudSecuredBaseServiceConfig;
-import com.ia.core.security.service.SecurityContextService;
 import com.ia.core.security.service.log.operation.LogOperationService;
-import com.ia.core.security.service.model.authorization.CoreSecurityAuthorizationManager;
+import com.ia.core.security.service.authorization.CoreAuthorizationManager;
 import com.ia.core.security.service.model.role.RoleDTO;
 import com.ia.core.security.service.user.UserRoleMapper;
-import com.ia.core.service.mapper.BaseEntityMapper;
+import com.ia.core.service.mapper.Mapper;
 import com.ia.core.service.mapper.SearchRequestMapper;
 import com.ia.core.service.repository.BaseEntityRepository;
 import com.ia.core.service.translator.Translator;
 import com.ia.core.service.validators.IServiceValidator;
 import lombok.Getter;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
@@ -28,31 +28,25 @@ import java.util.List;
 
 @Component
 public class RoleServiceConfig
-  extends CrudSecuredBaseServiceConfig<Role, RoleDTO> {
-  @Getter
-  private final UserRoleMapper userRoleMapper;
+    extends CrudSecuredBaseServiceConfig<Role, RoleDTO> {
+    @Getter
+    private final UserRoleMapper userRoleMapper;
 
-  /**
-   * @param repository
-   * @param mapper
-   * @param searchRequestMapper
-   * @param translator
-   * @param authorizationManager
-   * @param logOperationService
-   */
-  public RoleServiceConfig(BaseEntityRepository<Role> repository,
-                           BaseEntityMapper<Role, RoleDTO> mapper,
-                           SearchRequestMapper searchRequestMapper,
-                           Translator translator,
-                           CoreSecurityAuthorizationManager authorizationManager,
-                           SecurityContextService securityContextService,
-                           LogOperationService logOperationService,
-                           List<IServiceValidator<RoleDTO>> validators,
-                           UserRoleMapper userRoleMapper) {
-    super(repository, mapper, searchRequestMapper, translator,
-          authorizationManager, securityContextService, logOperationService,
-          validators);
-    this.userRoleMapper = userRoleMapper;
-  }
 
+    /**
+     * Construtor completo para configuração do serviço seguro.
+     *
+     * @param repository           repositório da entidade
+     * @param mapper               mapeador entre entidade e DTO
+     * @param searchRequestMapper  mapeador de requisição de busca
+     * @param translator           tradutor para internacionalização
+     * @param authorizationManager gerenciador de autorização
+     * @param logOperationService  serviço de operação de log
+     * @param iServiceValidators   lista de validadores
+     * @param eventPublisher       publicador de eventos de aplicação
+     */
+    public RoleServiceConfig(BaseEntityRepository<Role> repository, Mapper<Role, RoleDTO> mapper, SearchRequestMapper searchRequestMapper, Translator translator, CoreAuthorizationManager authorizationManager, LogOperationService logOperationService, List<IServiceValidator<RoleDTO>> iServiceValidators, ApplicationEventPublisher eventPublisher, UserRoleMapper userRoleMapper) {
+        super(repository, mapper, searchRequestMapper, translator, authorizationManager, logOperationService, iServiceValidators, eventPublisher);
+        this.userRoleMapper = userRoleMapper;
+    }
 }

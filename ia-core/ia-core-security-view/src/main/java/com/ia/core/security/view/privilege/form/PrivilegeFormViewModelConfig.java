@@ -1,11 +1,7 @@
 package com.ia.core.security.view.privilege.form;
 
-import com.ia.core.security.service.model.authorization.HasContext;
 import com.ia.core.security.service.model.privilege.PrivilegeDTO;
 import com.ia.core.view.components.form.viewModel.FormViewModelConfig;
-import lombok.Getter;
-
-import java.util.List;
 
 
 /**
@@ -18,19 +14,10 @@ import java.util.List;
  */
 
 public class PrivilegeFormViewModelConfig
-  extends FormViewModelConfig<PrivilegeDTO> {
-  @Getter
-  private final List<HasContext> hasContext;
+    extends FormViewModelConfig<PrivilegeDTO> {
 
-  /**
-   * @param readOnly
-   * @param privileService
-   * @param roleService
-   */
-  public PrivilegeFormViewModelConfig(boolean readOnly,
-                                      List<HasContext> hasContext) {
-    super(readOnly);
-    this.hasContext = hasContext;
-  }
 
+    public PrivilegeFormViewModelConfig(boolean readOnly) {
+        super(readOnly);
+    }
 }

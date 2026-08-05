@@ -11,9 +11,7 @@ import com.ia.core.service.dto.request.SearchRequestDTO;
 import com.ia.core.service.exception.ServiceException;
 import org.springframework.data.domain.Page;
 
-import java.util.HashMap;
 import java.util.HashSet;
-import java.util.Map;
 import java.util.Set;
 
 /**
@@ -32,19 +30,8 @@ import java.util.Set;
  * @see com.ia.core.security.service.ListSecuredBaseService
  * @see com.ia.core.security.service.SaveSecuredBaseService
  */
-public interface CrudSecuredService<T extends BaseEntity, D extends DTO<?>> extends CountSecuredBaseService<T, D>, DeleteSecuredBaseService<T, D>, FindSecuredBaseService<T, D>, ListSecuredBaseService<T, D>, SaveSecuredBaseService<T, D>, CrudService<T,D> {
+public interface CrudSecuredService<T extends BaseEntity, D extends DTO<?>> extends CountSecuredBaseService<T, D>, DeleteSecuredBaseService<T, D>, FindSecuredBaseService<T, D>, ListSecuredBaseService<T, D>, SaveSecuredBaseService<T, D>, CrudService<T, D> {
 
-    @Override
-    default Map<String, String> getContextValue(Object object) {
-        Map<String, String> contextValue = new HashMap<>();
-        java.util.stream.Stream.<java.util.function.Supplier<Map<String, String>>>of(
-            () -> CountSecuredBaseService.super.getContextValue(object),
-            () -> DeleteSecuredBaseService.super.getContextValue(object),
-            () -> FindSecuredBaseService.super.getContextValue(object),
-            () -> ListSecuredBaseService.super.getContextValue(object)
-        ).forEach(supplier -> contextValue.putAll(supplier.get()));
-        return contextValue;
-    }
 
     @Override
     default Set<Functionality> registryFunctionalities(FunctionalityManager functionalityManager) {

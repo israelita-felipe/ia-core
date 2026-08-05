@@ -4,9 +4,8 @@ import com.ia.core.flyway.model.FlywayExecution;
 import com.ia.core.flyway.service.configuracao.FlywayConfiguration;
 import com.ia.core.flyway.service.model.flywayexecution.dto.FlywayExecutionDTO;
 import com.ia.core.security.service.CrudSecuredBaseService.CrudSecuredBaseServiceConfig;
-import com.ia.core.security.service.SecurityContextService;
 import com.ia.core.security.service.log.operation.LogOperationService;
-import com.ia.core.security.service.model.authorization.CoreSecurityAuthorizationManager;
+import com.ia.core.security.service.authorization.CoreAuthorizationManager;
 import com.ia.core.service.mapper.SearchRequestMapper;
 import com.ia.core.service.repository.BaseEntityRepository;
 import com.ia.core.service.translator.Translator;
@@ -50,13 +49,13 @@ public class FlywayExecutionServiceConfig<T extends FlywayExecution, D extends F
                                         FlywayExecutionMapper<T, D> mapper,
                                         SearchRequestMapper searchRequestMapper,
                                         Translator translator,
-                                        CoreSecurityAuthorizationManager authorizationManager,
-                                        SecurityContextService securityContextService,
+                                        CoreAuthorizationManager authorizationManager,
+
                                         LogOperationService logOperationService,
                                         List<IServiceValidator<D>> validators,
                                         ApplicationEventPublisher eventPublisher, FlywayConfiguration flywayConfiguration) {
         super(repository, mapper, searchRequestMapper, translator,
-            authorizationManager, securityContextService, logOperationService,
+            authorizationManager, logOperationService,
             validators, eventPublisher);
         this.flywayConfiguration = flywayConfiguration;
     }

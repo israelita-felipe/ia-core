@@ -23,7 +23,7 @@ import java.util.Set;
 @Table(name = Privilege.TABLE_NAME, schema = Privilege.SCHEMA_NAME)
 @Getter
 @Setter
-@SuperBuilder
+@SuperBuilder(toBuilder = true)
 @EqualsAndHashCode(callSuper = true)
 @NoArgsConstructor
 @AllArgsConstructor

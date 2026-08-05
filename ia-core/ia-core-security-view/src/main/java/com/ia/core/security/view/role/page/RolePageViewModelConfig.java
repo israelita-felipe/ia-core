@@ -1,6 +1,5 @@
 package com.ia.core.security.view.role.page;
 
-import com.ia.core.security.service.model.authorization.HasContext;
 import com.ia.core.security.service.model.role.RoleDTO;
 import com.ia.core.security.view.log.operation.LogOperationManager;
 import com.ia.core.security.view.log.operation.page.EntityPageViewModelConfig;
@@ -13,8 +12,6 @@ import com.vaadin.flow.spring.annotation.UIScope;
 import lombok.Getter;
 import org.springframework.stereotype.Component;
 
-import java.util.List;
-
 /**
  * Classe que representa as configurações para role page view model.
  * <p>
@@ -26,39 +23,35 @@ import java.util.List;
 @UIScope
 @Component
 public class RolePageViewModelConfig
-  extends EntityPageViewModelConfig<RoleDTO> {
-  /**
-   * serviço de privilege
-   */
-  @Getter
-  private final PrivilegeManager privilegeService;
-  /**
-   * serviço de usuário
-   */
-  @Getter
-  private final UserManager userService;
-  @Getter
-  private final List<HasContext> hasContext;
+    extends EntityPageViewModelConfig<RoleDTO> {
+    /**
+     * serviço de privilege
+     */
+    @Getter
+    private final PrivilegeManager privilegeService;
+    /**
+     * serviço de usuário
+     */
+    @Getter
+    private final UserManager userService;
 
-  /**
-   * @param service
-   * @param logOperationService
-   */
 
-public RolePageViewModelConfig(RoleManager roleService,
-                                 UserManager userService,
-                                 PrivilegeManager privilegeService,
-                                 List<HasContext> hasContext,
-                                 LogOperationManager logOperationService) {
-    super(roleService, logOperationService);
-    this.privilegeService = privilegeService;
-    this.userService = userService;
-    this.hasContext = hasContext;
-  }
+    /**
+     * @param service
+     * @param logOperationService
+     */
 
-  @Override
-  protected FormViewModelConfig<RoleDTO> createFormViewModelConfig(boolean readOnly) {
-    return new RoleFormViewModelConfig(readOnly, userService,
-                                       privilegeService, hasContext);
-  }
+    public RolePageViewModelConfig(RoleManager roleService,
+                                   UserManager userService,
+                                   PrivilegeManager privilegeService,
+                                   LogOperationManager logOperationService) {
+        super(roleService, logOperationService);
+        this.privilegeService = privilegeService;
+        this.userService = userService;
+    }
+
+    @Override
+    protected FormViewModelConfig<RoleDTO> createFormViewModelConfig(boolean readOnly) {
+        return new RoleFormViewModelConfig(readOnly, userService, privilegeService);
+    }
 }

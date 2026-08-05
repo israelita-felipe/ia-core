@@ -5,13 +5,13 @@ import com.ia.core.rest.filter.OncePerRequestAuthenticationFilter;
 import com.ia.core.security.model.authentication.JwtCoreManager;
 import com.ia.core.security.service.authentication.JwtAuthenticationService;
 import com.ia.core.security.service.authorization.CoreAuthorizationManager;
-import com.ia.core.security.service.authorization.JWTPrivilegeContext;
 import com.ia.core.security.service.config.CoreSecurityServiceConfiguration;
 import com.ia.core.security.service.config.SecurityConfigurationProvider;
 import com.ia.core.security.service.config.SecurityProperties;
+import com.ia.core.security.service.context.ContextRegistry;
 import com.ia.core.security.service.log.operation.LogOperationService;
-import com.ia.core.security.service.model.authorization.CoreSecurityAuthorizationManager;
 import com.ia.core.security.service.model.user.UserPasswordEncoder;
+import com.ia.core.security.service.privilege.PrivilegeRepository;
 import com.ia.core.security.service.user.UserRepository;
 import io.swagger.v3.oas.models.OpenAPI;
 import io.swagger.v3.oas.models.info.Info;
@@ -56,7 +56,7 @@ import java.util.Map;
  * @version 1.0
  * @see SecurityFilterChain
  * @see AuthenticationManager
- * @see CoreSecurityAuthorizationManager
+ * @see CoreAuthorizationManager
  */
 @Slf4j
 public abstract class CoreRestSecurityConfig
@@ -184,18 +184,17 @@ public abstract class CoreRestSecurityConfig
     /**
      * Bean para fornecer o gerenciador de autorização com suporte a roles.
      *
-     * @return CoreSecurityAuthorizationManager gerenciador de autorização
+     * @return CoreAuthorizationManager gerenciador de autorização
      * configurado
      */
     @Bean
-    CoreSecurityAuthorizationManager authorizationManager() {
+    CoreAuthorizationManager authorizationManager(ContextRegistry contextRegistry, PrivilegeRepository privilegeRepository) {
         log.info(LOG_INICIALIZANDO_AUTH_MANAGER);
-        CoreAuthorizationManager authorizationManager = new CoreAuthorizationManager() {
+        CoreAuthorizationManager authorizationManager = new CoreAuthorizationManager(contextRegistry) {
             @Override
             public HasRoles getCurrentRoles() {
                 return () -> {
-                    Authentication authentication = SecurityContextHolder.getContext()
-                        .getAuthentication();
+                    Authentication authentication = getAuthentication();
                     if (authentication == null) {
                         return Collections.emptyList();
                     }
@@ -209,22 +208,20 @@ public abstract class CoreRestSecurityConfig
             }
 
             @Override
-            public HasContextDefinitions getCurrentContextDefinitions() {
-                return () -> {
-                    Authentication authentication = SecurityContextHolder.getContext()
-                        .getAuthentication();
+            public HasContext getCurrentContexts() {
+                return contextName -> {
+                    Authentication authentication = getAuthentication();
                     if (authentication == null) {
-                        return new JWTPrivilegeContext(Collections.emptySet());
+                        return Collections.emptyList();
                     }
                     Object principal = authentication.getPrincipal();
                     if (principal == null) {
-                        return new JWTPrivilegeContext(Collections.emptySet());
+                        return Collections.emptyList();
                     }
-                    return JwtCoreManager.get()
-                        .getFunctionalitiesContextFromJWT((String) principal,
-                            JWTPrivilegeContext.class);
+                    return privilegeRepository.loadAllContextValueByUserName((String) principal, contextName);
                 };
             }
+
         };
         configure(authorizationManager);
         return authorizationManager;
@@ -423,7 +420,7 @@ public abstract class CoreRestSecurityConfig
      *
      * @param authorizationManager gerenciador de autorização a ser configurado
      */
-    public void configure(CoreSecurityAuthorizationManager authorizationManager) {
+    public void configure(CoreAuthorizationManager authorizationManager) {
         // Implementação pode ser fornecida por classes filhas
     }
 

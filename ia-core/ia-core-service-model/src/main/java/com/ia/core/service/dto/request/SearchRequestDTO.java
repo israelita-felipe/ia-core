@@ -170,8 +170,10 @@ public class SearchRequestDTO
   @SuppressWarnings("javadoc")
   public static final class CAMPOS {
     public static final String FILTROS = "filters";
+    public static final String CONTEXTO = "context";
     public static final String ORDENACAO = "sorts";
     public static final String PAGINA = "page";
     public static final String TAMANHO = "size";
+    public static final String DISJUNCAO = "disjunction";
   }
 }

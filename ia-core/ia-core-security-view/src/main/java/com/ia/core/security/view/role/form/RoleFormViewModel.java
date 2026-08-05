@@ -17,56 +17,54 @@ import java.util.Collection;
  * @author Israel Araújo
  */
 public class RoleFormViewModel
-  extends FormViewModel<RoleDTO> {
-  @Getter
-  private RolePrivilegePageViewModel rolePrivilegePageViewModel;
+    extends FormViewModel<RoleDTO> {
+    @Getter
+    private RolePrivilegePageViewModel rolePrivilegePageViewModel;
 
-  /**
-   * @param readOnly         indicativo de somente leitura
-   * @param userService      serviço de usuário
-   * @param privilegeService serviço de privilégio
-   */
-  public RoleFormViewModel(RoleFormViewModelConfig config) {
-    super(config);
-    this.rolePrivilegePageViewModel = createRolePrivilegePageViewModel(config);
-  }
-
-  /**
-   * @param config
-   * @return
-   */
-  private RolePrivilegePageViewModel createRolePrivilegePageViewModel(RoleFormViewModelConfig config) {
-    return new RolePrivilegePageViewModel(new RolePrivilegePageViewModelConfig(createRolePrivilegeManager(config),
-                                                                               config
-                                                                                   .getPrivilegeService(),
-                                                                               config
-                                                                                   .getHasContext()));
-  }
-
-  /**
-   * @param config
-   * @return
-   */
-  private DefaultCollectionBaseManager<RolePrivilegeDTO> createRolePrivilegeManager(RoleFormViewModelConfig config) {
-    return ManagerFactory
-        .createManagerFromCollection(this::getRolePrivileges,
-                                     RolePrivilegeDTO::getId);
-  }
-
-  public Collection<RolePrivilegeDTO> getRolePrivileges() {
-    return getModel().getPrivileges();
-  }
-
-  @Override
-  public void setReadOnly(boolean readOnly) {
-    super.setReadOnly(readOnly);
-    if (this.rolePrivilegePageViewModel != null) {
-      this.rolePrivilegePageViewModel.setReadOnly(readOnly);
+    /**
+     * @param readOnly         indicativo de somente leitura
+     * @param userService      serviço de usuário
+     * @param privilegeService serviço de privilégio
+     */
+    public RoleFormViewModel(RoleFormViewModelConfig config) {
+        super(config);
+        this.rolePrivilegePageViewModel = createRolePrivilegePageViewModel(config);
     }
-  }
 
-  @Override
-  public RoleFormViewModelConfig getConfig() {
-    return (RoleFormViewModelConfig) super.getConfig();
-  }
+    /**
+     * @param config
+     * @return
+     */
+    private RolePrivilegePageViewModel createRolePrivilegePageViewModel(RoleFormViewModelConfig config) {
+        return new RolePrivilegePageViewModel(new RolePrivilegePageViewModelConfig(createRolePrivilegeManager(config),
+            config
+                .getPrivilegeService()));
+    }
+
+    /**
+     * @param config
+     * @return
+     */
+    private DefaultCollectionBaseManager<RolePrivilegeDTO> createRolePrivilegeManager(RoleFormViewModelConfig config) {
+        return ManagerFactory
+            .createManagerFromCollection(this::getRolePrivileges,
+                RolePrivilegeDTO::getId);
+    }
+
+    public Collection<RolePrivilegeDTO> getRolePrivileges() {
+        return getModel().getPrivileges();
+    }
+
+    @Override
+    public void setReadOnly(boolean readOnly) {
+        super.setReadOnly(readOnly);
+        if (this.rolePrivilegePageViewModel != null) {
+            this.rolePrivilegePageViewModel.setReadOnly(readOnly);
+        }
+    }
+
+    @Override
+    public RoleFormViewModelConfig getConfig() {
+        return (RoleFormViewModelConfig) super.getConfig();
+    }
 }

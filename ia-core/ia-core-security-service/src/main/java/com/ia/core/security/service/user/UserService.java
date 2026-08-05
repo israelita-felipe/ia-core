@@ -29,12 +29,9 @@ public class UserService
     implements UserUseCase {
 
     /**
-     * @param repository
-     * @param mapper
-     * @param searchRequestMapper
-     * @param translator
-     * @param authorizationManager
-     * @param logOperationService
+     * Construtor da classe UserService.
+     *
+     * @param config
      */
     public UserService(UserServiceConfig config) {
         super(Objects.requireNonNull(config, "config não pode ser null"));
@@ -44,6 +41,7 @@ public class UserService
     public UserServiceConfig getConfig() {
         return (UserServiceConfig) super.getConfig();
     }
+
 
     @Override
     public User synchronize(User model)
@@ -114,6 +112,7 @@ public class UserService
     public String getFunctionalityTypeName() {
         return UserTranslator.USER;
     }
+
 
     /**
      * Reseta a senha do usuário

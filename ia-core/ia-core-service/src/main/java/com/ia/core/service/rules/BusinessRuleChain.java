@@ -35,12 +35,16 @@ public class BusinessRuleChain<T extends Serializable> {
 
   /**
    * Adiciona uma regra ao final da cadeia.
+   * <p>
+   * Regras nulas são ignoradas para evitar falhas em tempo de execução.
    *
    * @param rule Regra a ser adicionada
    * @return Esta cadeia para encadeamento
    */
   public BusinessRuleChain<T> addRule(BusinessRule<? super T> rule) {
-    rules.add(rule);
+    if (rule != null) {
+      rules.add(rule);
+    }
     return this;
   }
 
@@ -70,7 +74,9 @@ public class BusinessRuleChain<T extends Serializable> {
   /**
    * Define uma condição de parada para a cadeia.
    * <p>
-   * Se a condição retornar {@code true}, a execução será interrompida.
+   * A condição é verificada após a execução de cada regra. Se a condição
+   * retornar {@code true}, a execução será interrompida e nenhuma exceção
+   * será lançada, mesmo que haja erros acumulados até aquele ponto.
    * </p>
    *
    * @param stopCondition Função que determina quando parar
@@ -83,21 +89,35 @@ public class BusinessRuleChain<T extends Serializable> {
 
   /**
    * Executa todas as regras da corrente.
+   * <p>
+   * Cada regra é executada sequencialmente. Após a execução de cada regra,
+   * a condição de parada (se definida) é verificada. Se a condição for
+   * atendida, a execução para imediatamente. Os erros são acumulados no
+   * {@link ValidationResult} fornecido.
+   * </p>
    *
    * @param object O objeto a ser avaliado
-   * @throws ValidationException se alguma regra falhar
+   * @param result Resultado da validação para acumular erros
    */
-  public void validate(T object)
-    throws ValidationException {
-    ValidationResult result = ValidationResult.create();
-    validate(object, result);
-    if (result.hasErrors()) {
-      throw new ValidationException(result);
+  public void validate(T object, ValidationResult result) {
+    for (BusinessRule<? super T> rule : rules) {
+      // Verifica se a regra é aplicável
+      if (!rule.isApplicable(object)) {
+        continue;
+      }
+
+      // Executa a validação
+      rule.validate(object, result);
+
+      // Verifica condição de parada após a execução da regra
+      if (stopCondition != null && stopCondition.apply(object)) {
+        return;
+      }
     }
   }
 
   /**
-   * Executa todas as regras da cadeia sem lançar exceção.
+   * Executa todas as regras da corrente sem lançar exceção.
    * <p>
    * Este método executa cada regra sequencialmente e acumula os erros. Ao
    * final, retorna uma exceção contendo todos os erros encontrados, ou
@@ -109,30 +129,25 @@ public class BusinessRuleChain<T extends Serializable> {
    */
   public ValidationException validateAndCollect(T object) {
     ValidationResult result = ValidationResult.create();
-    validate(object, result);
+    try {
+      validate(object, result);
+    } catch (ValidationException e) {
+      return e;
+    }
     return result.hasErrors() ? new ValidationException(result) : null;
   }
 
   /**
-   * Executa todas as regras da cadeia acumulando erros.
+   * Executa todas as regras da corrente.
    *
    * @param object O objeto a ser avaliado
-   * @param result Resultado da validação para acumular erros
+   * @throws ValidationException se alguma regra falhar
    */
-  public void validate(T object, ValidationResult result) {
-    for (BusinessRule<? super T> rule : rules) {
-      // Verifica condição de parada
-      if (stopCondition != null && stopCondition.apply(object)) {
-        break;
-      }
-
-      // Verifica se a regra é aplicável
-      if (!rule.isApplicable(object)) {
-        continue;
-      }
-
-      // Executa a validação
-      rule.validate(object, result);
+  public void validate(T object) throws ValidationException {
+    ValidationResult result = ValidationResult.create();
+    validate(object, result);
+    if (result.hasErrors()) {
+      throw new ValidationException(result);
     }
   }
 

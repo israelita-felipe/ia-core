@@ -2,9 +2,7 @@ package com.ia.core.security.service.model.user;
 
 import com.ia.core.model.HasVersion;
 import com.ia.core.security.model.user.User;
-import com.ia.core.security.service.model.authorization.CoreSecurityAuthorizationManager.HasContextDefinitions.PrivilegeContext;
 import com.ia.core.security.service.model.privilege.PrivilegeDTO;
-import com.ia.core.security.service.model.privilege.PrivilegeOperationDTO;
 import com.ia.core.security.service.model.role.RolePrivilegeDTO;
 import com.ia.core.service.dto.entity.AbstractBaseEntityDTO;
 import com.ia.core.service.dto.request.SearchRequestDTO;
@@ -23,6 +21,11 @@ import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 /**
+ * DTO para entidade User.
+ * <p>
+ * Os contextos são definidos através da classe interna estática {@code CONTEXT},
+ * seguindo o padrão ADR-040 (CAMPOS).
+ *
  * @author Israel Araújo
  */
 @Data
@@ -125,49 +128,6 @@ public class UserDTO
         return builder.build().collect(Collectors.toSet());
     }
 
-    @Transient
-    public Collection<PrivilegeContext> getAllContexts() {
-
-        Map<PrivilegeDTO, Collection<PrivilegeOperationDTO>> map = new HashMap<>();
-        if (privileges != null) {
-            privileges.stream()
-                .filter(Objects::nonNull)
-                .forEach(userPrivilege -> {
-                    PrivilegeDTO privilege = userPrivilege.getPrivilege();
-                    if (privilege != null) {
-                        Collection<PrivilegeOperationDTO> values = map
-                            .getOrDefault(privilege, new HashSet<>());
-                        if (userPrivilege.getOperations() != null) {
-                            values.addAll(userPrivilege.getOperations());
-                        }
-                        map.put(privilege, values);
-                    }
-                });
-        }
-        if (roles != null) {
-            roles.stream()
-                .filter(Objects::nonNull)
-                .flatMap(role -> role.getPrivileges() != null
-                    ? role.getPrivileges().stream()
-                    : Stream.empty())
-                .filter(Objects::nonNull)
-                .forEach(rolePrivilege -> {
-                    PrivilegeDTO privilege = rolePrivilege.getPrivilege();
-                    if (privilege != null) {
-                        Collection<PrivilegeOperationDTO> values = map
-                            .getOrDefault(privilege, new HashSet<>());
-                        if (rolePrivilege.getOperations() != null) {
-                            values.addAll(rolePrivilege.getOperations());
-                        }
-                        map.put(privilege, values);
-                    }
-                });
-        }
-        return map.entrySet().stream()
-            .map(entry -> new PrivilegeContext(entry.getKey(),
-                entry.getValue()))
-            .toList();
-    }
 
     @Override
     public String toString() {

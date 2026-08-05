@@ -57,10 +57,6 @@ public class FlywayExecutionManager<TModel extends FlywayExecution, T extends Fl
         return getConfig().getAuthorizationManager();
     }
 
-    @Override
-    public void createContext() {
-
-    }
 
     @Override
     public Page<T> listSuccessful(SearchRequestDTO request) {

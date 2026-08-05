@@ -6,8 +6,6 @@ import com.ia.core.security.model.privilege.PrivilegeType;
 import com.ia.core.security.service.model.privilege.PrivilegeDTO;
 import org.mapstruct.Mapper;
 
-import java.util.Set;
-
 /**
  * Mapper para conversão entre entidades de privilégio e funcionalidades.
  * <p>
@@ -23,59 +21,50 @@ import java.util.Set;
 @Mapper(componentModel = "spring")
 public interface FunctionalityMapper {
 
-  /**
-   * Converte uma entidade Privilege para Functionality.
-   *
-   * @param privilege a entidade Privilege a ser convertida
-   * @return a funcionalidade correspondente
-   */
-  default Functionality toFunctionality(Privilege privilege) {
-    if (privilege == null) {
-      return null;
+    /**
+     * Converte uma entidade Privilege para Functionality.
+     *
+     * @param privilege a entidade Privilege a ser convertida
+     * @return a funcionalidade correspondente
+     */
+    default Functionality toFunctionality(Privilege privilege) {
+        if (privilege == null) {
+            return null;
+        }
+        return new Functionality() {
+            @Override
+            public PrivilegeType getType() {
+                return privilege.getType();
+            }
+
+            @Override
+            public String getName() {
+                return privilege.getName();
+            }
+        };
     }
-    return new Functionality() {
-      @Override
-      public Set<String> getValues() {
-        return privilege.getValues();
-      }
 
-      @Override
-      public PrivilegeType getType() {
-        return privilege.getType();
-      }
+    /**
+     * Converte um DTO Privilege para Functionality.
+     *
+     * @param privilegeDTO o DTO Privilege a ser convertido
+     * @return a funcionalidade correspondente
+     */
+    default Functionality toFunctionality(PrivilegeDTO privilegeDTO) {
+        if (privilegeDTO == null) {
+            return null;
+        }
+        return new Functionality() {
 
-      @Override
-      public String getName() {
-        return privilege.getName();
-      }
-    };
-  }
+            @Override
+            public PrivilegeType getType() {
+                return privilegeDTO.getType();
+            }
 
-  /**
-   * Converte um DTO Privilege para Functionality.
-   *
-   * @param privilegeDTO o DTO Privilege a ser convertido
-   * @return a funcionalidade correspondente
-   */
-  default Functionality toFunctionality(PrivilegeDTO privilegeDTO) {
-    if (privilegeDTO == null) {
-      return null;
+            @Override
+            public String getName() {
+                return privilegeDTO.getName();
+            }
+        };
     }
-    return new Functionality() {
-      @Override
-      public Set<String> getValues() {
-        return privilegeDTO.getValues();
-      }
-
-      @Override
-      public PrivilegeType getType() {
-        return privilegeDTO.getType();
-      }
-
-      @Override
-      public String getName() {
-        return privilegeDTO.getName();
-      }
-    };
-  }
 }

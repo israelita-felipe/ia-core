@@ -24,7 +24,7 @@ import java.util.List;
 @Table(name = Template.TABLE_NAME, schema = Template.SCHEMA_NAME)
 @Getter
 @Setter
-@SuperBuilder
+@SuperBuilder(toBuilder = true)
 @EqualsAndHashCode(callSuper = true)
 @NoArgsConstructor
 @AllArgsConstructor

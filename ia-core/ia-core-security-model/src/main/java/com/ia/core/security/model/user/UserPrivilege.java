@@ -25,7 +25,7 @@ import java.util.Set;
 @Table(name = UserPrivilege.TABLE_NAME, schema = UserPrivilege.SCHEMA_NAME)
 @Getter
 @Setter
-@SuperBuilder
+@SuperBuilder(toBuilder = true)
 @EqualsAndHashCode(callSuper = true)
 @NoArgsConstructor
 @AllArgsConstructor

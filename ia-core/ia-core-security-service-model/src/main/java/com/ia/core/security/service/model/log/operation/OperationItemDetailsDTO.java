@@ -59,6 +59,16 @@ public class OperationItemDetailsDTO
   }
 
   /**
+   * Constantes para nomes dos campos deste DTO, conforme ADR-040.
+   */
+  @SuppressWarnings("javadoc")
+  public static class CAMPOS {
+    public static final String PROPERTY = "property";
+    public static final String OLD_VALUE = "oldValue";
+    public static final String NEW_VALUE = "newValue";
+  }
+
+  /**
    * Retorna uma representação em string deste objeto.
    *
    * @return string contendo informações do item
