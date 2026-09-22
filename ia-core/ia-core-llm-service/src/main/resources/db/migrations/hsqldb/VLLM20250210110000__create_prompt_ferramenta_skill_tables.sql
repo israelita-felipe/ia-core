@@ -1,5 +1,7 @@
 -- VLLM20250210110000__create_prompt_ferramenta_skill_tables.sql (ia-core-llm-service)
--- Creates LLM_PROMPT, LLM_FERRAMENTA, and LLM_SKILL tables
+-- Creates LLM_PROMPT and LLM_FERRAMENTA tables
+-- LLM_SKILL is created in VLLM20250210150000__create_skill_table.sql
+-- FK from LLM_SKILL_FERRAMENTA to LLM_SKILL added in VLLM20250210150000
 -- Author: IA
 -- Dependencies: VLLM20250210103000__create_schema.sql
 
@@ -13,8 +15,8 @@ CREATE TABLE IF NOT EXISTS LARGE_LANGUAGE_MODEL.LLM_PROMPT (
     finalidade VARCHAR(50),
     titulo VARCHAR(200) NOT NULL,
     entrada VARCHAR(500),
-    template_id BIGINT NOT NULL,
-    CONSTRAINT fk_llm_prompt_template FOREIGN KEY (template_id) REFERENCES LARGE_LANGUAGE_MODEL.LLM_TEMPLATE(id)
+    template_id BIGINT NOT NULL
+    -- FK to LLM_TEMPLATE added in later migration
 );
 
 CREATE TABLE IF NOT EXISTS LARGE_LANGUAGE_MODEL.LLM_FERRAMENTA (
@@ -35,27 +37,13 @@ CREATE TABLE IF NOT EXISTS LARGE_LANGUAGE_MODEL.LLM_FERRAMENTA (
     CONSTRAINT uq_llm_ferramenta_identificador UNIQUE (identificador)
 );
 
-CREATE TABLE IF NOT EXISTS LARGE_LANGUAGE_MODEL.LLM_SKILL (
-    id BIGINT NOT NULL PRIMARY KEY,
-    version BIGINT,
-    created_at TIMESTAMP,
-    updated_at TIMESTAMP,
-    created_by VARCHAR(255),
-    updated_by VARCHAR(255),
-    titulo VARCHAR(200) NOT NULL,
-    descricao VARCHAR(1000),
-    instrucoes CLOB,
-    template_id BIGINT,
-    ativo BOOLEAN DEFAULT TRUE,
-    CONSTRAINT uq_llm_skill_titulo UNIQUE (titulo),
-    CONSTRAINT fk_llm_skill_template FOREIGN KEY (template_id) REFERENCES LARGE_LANGUAGE_MODEL.LLM_TEMPLATE(id)
-);
+ALTER TABLE LARGE_LANGUAGE_MODEL.LLM_FERRAMENTA ALTER COLUMN ativo SET NOT NULL;
+ALTER TABLE LARGE_LANGUAGE_MODEL.LLM_FERRAMENTA ALTER COLUMN descoberta_automatica SET NOT NULL;
 
 CREATE TABLE IF NOT EXISTS LARGE_LANGUAGE_MODEL.LLM_SKILL_FERRAMENTA (
     skill_id BIGINT NOT NULL,
     ferramenta_id BIGINT NOT NULL,
     PRIMARY KEY (skill_id, ferramenta_id),
-    CONSTRAINT fk_skill_ferramenta_skill FOREIGN KEY (skill_id) REFERENCES LARGE_LANGUAGE_MODEL.LLM_SKILL(id),
     CONSTRAINT fk_skill_ferramenta_ferramenta FOREIGN KEY (ferramenta_id) REFERENCES LARGE_LANGUAGE_MODEL.LLM_FERRAMENTA(id)
 );
 

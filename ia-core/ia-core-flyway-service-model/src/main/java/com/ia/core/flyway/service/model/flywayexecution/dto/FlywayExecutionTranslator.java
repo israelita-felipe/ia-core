@@ -95,6 +95,9 @@ public final class FlywayExecutionTranslator {
     public static final String EXECUTION_TIME = "flyway.execution.execution_time";
     public static final String SUCCESS = "flyway.execution.success";
     public static final String RANK = "flyway.execution.installed_rank";
+    public static final String STATUS = "flyway.execution.status";
+    public static final String STATUS_SUCCESS = "flyway.execution.status.success";
+    public static final String STATUS_FAILURE = "flyway.execution.status.failure";
 
     /**
      * Action labels para botoes da pagina.

@@ -13,6 +13,9 @@ class TipoCanalTest {
             TipoCanal.SMS,
             TipoCanal.WHATSAPP,
             TipoCanal.TELEGRAM,
+            TipoCanal.FACEBOOK,
+            TipoCanal.TWITTER_X,
+            TipoCanal.INSTAGRAM,
             TipoCanal.WEBHOOK
         );
     }
@@ -23,5 +26,8 @@ class TipoCanalTest {
         assertThat(TipoCanal.valueOf("EMAIL")).isEqualTo(TipoCanal.EMAIL);
         assertThat(TipoCanal.valueOf("SMS")).isEqualTo(TipoCanal.SMS);
         assertThat(TipoCanal.valueOf("WHATSAPP")).isEqualTo(TipoCanal.WHATSAPP);
+        assertThat(TipoCanal.valueOf("FACEBOOK")).isEqualTo(TipoCanal.FACEBOOK);
+        assertThat(TipoCanal.valueOf("TWITTER_X")).isEqualTo(TipoCanal.TWITTER_X);
+        assertThat(TipoCanal.valueOf("INSTAGRAM")).isEqualTo(TipoCanal.INSTAGRAM);
     }
 }

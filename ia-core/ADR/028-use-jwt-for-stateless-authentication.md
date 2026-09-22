@@ -218,7 +218,7 @@ Este ADR adere aos seguintes padrões técnicos:
 - **RFC 7519** — JSON Web Token (JWT): estrutura de claims, serialização e validação básica.
 - **RFC 6750** — The OAuth 2.0 Authorization Framework: Bearer Token Usage: envio de access tokens no cabeçalho `Authorization: Bearer <token>`.
 - **RFC 6749** — OAuth 2.0 Authorization Framework: fluxo de refresh token para renovação de credenciais.
-- **RFC 9068** — JWT Profile for OAuth 2.0 Access Tokens: usar como referência quando o access token JWT for consumido por APIs OAuth 2.0.
+- **RFC 8725** — JSON Web Token Best Current Practices: melhores práticas de segurança para implementação de JWT, incluindo algoritmos permitidos, validação de claims e prevenção de vulnerabilidades.
 
 ### Compatibilidade com ADRs Relacionados
 
@@ -248,7 +248,11 @@ Este ADR adere aos seguintes padrões técnicos:
    - URL: https://datatracker.ietf.org/doc/html/rfc9068
    - Perfil recomendado para access tokens JWT em APIs OAuth 2.0
 
-6. **Baeldung - JWT Tutorial**
+6. **RFC 8725 - JSON Web Token Best Current Practices**
+   - URL: https://datatracker.ietf.org/doc/html/rfc8725
+   - Melhores práticas de segurança para implementação de JWT
+
+7. **Baeldung - JWT Tutorial**
    - URL: https://www.baeldung.com/spring-security-jwt
    - Tutorial completo
 

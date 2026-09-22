@@ -118,7 +118,7 @@ public class FlywayProperties {
     /**
      * Locais de scripts de migração.
      */
-    private String locations = "classpath:db/migrations/{vendor}";
+    private List<String> locations = new ArrayList<>(List.of("classpath:db/migrations/{vendor}"));
 
     /**
      * Falhar se locais de migração não encontrados.
@@ -428,4 +428,22 @@ public class FlywayProperties {
      * Reparar em falha.
      */
     private boolean repairOnFailure = false;
+
+    /**
+     * Mapeamento de módulos para prefixos Flyway.
+     * <p>
+     * Cada entrada define um módulo com seu prefixo específico,
+     * permitindo suporte a múltiplos prefixos em uma única aplicação.
+     * </p>
+     *
+     * <p>Exemplo:</p>
+     * <pre>
+     * modules:
+     *   biblia:
+     *     prefix: VBBL
+     *     schemas: BIBLIA
+     *     locations: classpath:db/migrations/hsqldb
+     * </pre>
+     */
+    private Map<String, ModuleFlywayProperties> modules = new HashMap<>();
 }

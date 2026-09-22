@@ -45,6 +45,7 @@ public final class MensagemTranslator {
         public static final String STATUS_MENSAGEM_NOT_NULL = "mensagem.validation.status.mensagem.not.null";
         public static final String ID_EXTERNO_SIZE = "mensagem.validation.id.externo.size";
         public static final String MOTIVO_FALHA_SIZE = "mensagem.validation.motivo.falha.size";
+        public static final String CREDENCIAIS_SIZE = "mensagem.validation.credenciais.size";
     }
 
     /**

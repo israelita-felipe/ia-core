@@ -2,9 +2,15 @@ package com.ia.core.view.config.feign;
 
 import com.ia.core.service.util.EnumModule;
 import com.ia.core.service.util.LocalDateTimeModule;
+import com.ia.core.view.feign.ExpiredTokenFeignInvocationHandlerFactory;
+import com.ia.core.view.feign.RefreshTokenFeignInvocationHandlerFactory;
+import com.ia.core.view.feign.RefreshTokenHandler;
+import com.ia.core.view.feign.TokenExpiredHandler;
 import com.ia.core.view.utils.FeignHierarchicalContract;
 import feign.Contract;
 import feign.Feign;
+import feign.Feign.Builder;
+import feign.InvocationHandlerFactory;
 import feign.Retryer;
 import feign.codec.Decoder;
 import feign.codec.Encoder;
@@ -71,6 +77,20 @@ public class FeignConfig {
     }
 
     /**
+     * @return {@link ObjectProvider} para {@link RefreshTokenHandler}.
+     */
+    protected ObjectProvider<RefreshTokenHandler> refreshTokenHandlerProvider() {
+        return null;
+    }
+
+    /**
+     * @return {@link ObjectProvider} para {@link TokenExpiredHandler}.
+     */
+    protected ObjectProvider<TokenExpiredHandler> tokenExpiredHandlerProvider() {
+        return null;
+    }
+
+    /**
      * @return {@link Feign.Builder} com Resilience4j configurado via Spring Cloud.
      * <p>
      * Para habilitar CircuitBreaker nos clientes Feign, use a anotação:
@@ -82,11 +102,44 @@ public class FeignConfig {
      * A configuração é feita via application.yml com resilience4j.circuitbreaker.instances.
      * </p>
      *
+     * <p>Se {@link #refreshTokenHandlerProvider()} e {@link #tokenExpiredHandlerProvider()}
+     * estiverem disponíveis, configura automaticamente os handlers de refresh e logout
+     * de token expirado.
+     *
      * @see <a href="https://docs.spring.io/spring-cloud-commons/reference/html#circuit-breaker">Spring Cloud Circuit Breaker</a>
      */
     public Feign.Builder feignBuilder() {
-        return Feign.builder().retryer(new Retryer.Default())
+        Builder builder = Feign.builder().retryer(new Retryer.Default())
                 .client(new ApacheHttpClient());
+
+        ObjectProvider<RefreshTokenHandler> refreshProvider = refreshTokenHandlerProvider();
+        ObjectProvider<TokenExpiredHandler> expiredProvider = tokenExpiredHandlerProvider();
+
+        if (refreshProvider != null || expiredProvider != null) {
+            InvocationHandlerFactory defaultFactory = new InvocationHandlerFactory.Default();
+
+            if (refreshProvider != null) {
+                RefreshTokenFeignInvocationHandlerFactory refreshFactory =
+                    new RefreshTokenFeignInvocationHandlerFactory(
+                        defaultFactory,
+                        refreshProvider
+                    );
+                defaultFactory = refreshFactory;
+            }
+
+            if (expiredProvider != null) {
+                ExpiredTokenFeignInvocationHandlerFactory expiredFactory =
+                    new ExpiredTokenFeignInvocationHandlerFactory(
+                        defaultFactory,
+                        expiredProvider
+                    );
+                defaultFactory = expiredFactory;
+            }
+
+            builder.invocationHandlerFactory(defaultFactory);
+        }
+
+        return builder;
     }
 
     /**

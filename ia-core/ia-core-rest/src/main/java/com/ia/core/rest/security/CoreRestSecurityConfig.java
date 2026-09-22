@@ -134,9 +134,13 @@ public abstract class CoreRestSecurityConfig
     /**
      * Construtor principal para injeção de dependências.
      *
+     * @param configurationProvider provedor de configuração de segurança
+     * @param logOperationService serviço de operações de log a ser configurado
      */
-    public CoreRestSecurityConfig(SecurityConfigurationProvider configurationProvider) {
+    public CoreRestSecurityConfig(SecurityConfigurationProvider configurationProvider,
+                                  LogOperationService logOperationService) {
         super(configurationProvider);
+        configure(logOperationService);
     }
 
     /**
@@ -323,7 +327,9 @@ public abstract class CoreRestSecurityConfig
             .csrf(csrf -> csrf.disable())
             .authorizeHttpRequests((requests) -> requests.anyRequest()
                 .permitAll());
-        return http.build();
+        DefaultSecurityFilterChain filterChain = http.build();
+        configure(filterChain);
+        return filterChain;
     }
 
     /**

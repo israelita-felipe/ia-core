@@ -7,6 +7,7 @@ spring:
     create-schemas: true
     outOfOrder: true
     validateMigrationNaming: false
+    validation-pattern: "^V[A-Z0-9]{3,4}[0-9]+__.*\\.sql$"
     quote-identifiers: true
     installed-rank-column: installed_rank
     version-column: version

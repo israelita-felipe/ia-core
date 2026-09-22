@@ -79,7 +79,8 @@ public class FlywayConfigurationProvider implements ConfigurationProvider {
         FlywayPropertiesConstants.INIT_SQLS,
         FlywayPropertiesConstants.ORACLE_SQLPLUS,
         FlywayPropertiesConstants.ORACLE_SQLPLUS_WARN,
-        FlywayPropertiesConstants.REPAIR_ON_FAILURE
+        FlywayPropertiesConstants.REPAIR_ON_FAILURE,
+        FlywayPropertiesConstants.MODULES
     );
 
     @Getter
@@ -166,7 +167,11 @@ public class FlywayConfigurationProvider implements ConfigurationProvider {
             case FlywayPropertiesConstants.USER -> flywayProperties.setUser(valor);
             case FlywayPropertiesConstants.PASSWORD -> flywayProperties.setPassword(valor);
             case FlywayPropertiesConstants.DRIVER -> flywayProperties.setDriver(valor);
-            case FlywayPropertiesConstants.LOCATIONS -> flywayProperties.setLocations(valor);
+            case FlywayPropertiesConstants.LOCATIONS -> {
+                if (valor != null && !valor.isBlank()) {
+                    flywayProperties.setLocations(new ArrayList<>(Arrays.asList(valor.split(","))));
+                }
+            }
             case FlywayPropertiesConstants.FAIL_ON_MISSING_LOCATIONS ->
                 flywayProperties.setFailOnMissingLocations(Boolean.parseBoolean(valor));
             case FlywayPropertiesConstants.JAR_DIRS ->
@@ -354,7 +359,7 @@ public class FlywayConfigurationProvider implements ConfigurationProvider {
         ConfigPropertyUtils.setProperty(properties, FlywayPropertiesConstants.USER, flywayProperties.getUser());
         ConfigPropertyUtils.setProperty(properties, FlywayPropertiesConstants.PASSWORD, flywayProperties.getPassword());
         ConfigPropertyUtils.setProperty(properties, FlywayPropertiesConstants.DRIVER, flywayProperties.getDriver());
-        properties.setProperty(FlywayPropertiesConstants.LOCATIONS, flywayProperties.getLocations());
+        properties.setProperty(FlywayPropertiesConstants.LOCATIONS, String.join(",", flywayProperties.getLocations()));
         ConfigPropertyUtils.setBooleanProperty(properties, FlywayPropertiesConstants.FAIL_ON_MISSING_LOCATIONS, flywayProperties.isFailOnMissingLocations());
         if (!flywayProperties.getJarDirs().isEmpty()) {
             properties.setProperty(FlywayPropertiesConstants.JAR_DIRS, String.join(",", flywayProperties.getJarDirs()));

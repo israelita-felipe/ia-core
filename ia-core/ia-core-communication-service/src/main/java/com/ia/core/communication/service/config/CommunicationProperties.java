@@ -71,6 +71,21 @@ public class CommunicationProperties {
     private TelegramConfig telegram = new TelegramConfig();
 
     /**
+     * Configurações de Facebook.
+     */
+    private FacebookConfig facebook = new FacebookConfig();
+
+    /**
+     * Configurações de Twitter/X.
+     */
+    private TwitterXConfig twitterX = new TwitterXConfig();
+
+    /**
+     * Configurações de Instagram.
+     */
+    private InstagramConfig instagram = new InstagramConfig();
+
+    /**
      * Configurações de notificações gerais.
      */
     private NotificationConfig notification = new NotificationConfig();
@@ -254,6 +269,83 @@ public class CommunicationProperties {
          * Timeout em milissegundos para requisições.
          */
         private int timeout = 30000;
+    }
+
+    @Getter
+    @Setter
+    public static class FacebookConfig {
+        /**
+         * Habilitar Facebook.
+         */
+        private boolean enabled = false;
+
+        /**
+         * URL base da Graph API.
+         */
+        private String apiUrl = "https://graph.facebook.com/v26.0";
+
+        /**
+         * Token da página.
+         */
+        private String pageAccessToken = "";
+
+        /**
+         * ID da página.
+         */
+        private String pageId = "";
+    }
+
+    @Getter
+    @Setter
+    public static class TwitterXConfig {
+        /**
+         * Habilitar Twitter/X.
+         */
+        private boolean enabled = false;
+
+        /**
+         * URL base da API.
+         */
+        private String apiUrl = "https://api.twitter.com";
+
+        /**
+         * Token de acesso.
+         */
+        private String accessToken = "";
+
+        /**
+         * Versão da API.
+         */
+        private String apiVersion = "2";
+    }
+
+    @Getter
+    @Setter
+    public static class InstagramConfig {
+        /**
+         * Habilitar Instagram.
+         */
+        private boolean enabled = false;
+
+        /**
+         * URL base da Graph API.
+         */
+        private String apiUrl = "https://graph.facebook.com/v26.0";
+
+        /**
+         * Token de acesso.
+         */
+        private String accessToken = "";
+
+        /**
+         * ID do usuário do Instagram.
+         */
+        private String igUserId = "";
+
+        /**
+         * ID da página associada.
+         */
+        private String pageId = "";
     }
 
     @Getter

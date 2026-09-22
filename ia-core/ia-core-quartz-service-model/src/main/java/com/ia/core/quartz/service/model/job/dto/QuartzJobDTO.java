@@ -107,7 +107,7 @@ public class QuartzJobDTO
    * @return request de pesquisa
    */
   public static SearchRequestDTO getSearchRequest() {
-    return new QuartzJobSearchRequestDTO();
+     return new QuartzJobSearchRequest();
   }
 
   /**

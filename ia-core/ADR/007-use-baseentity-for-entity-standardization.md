@@ -93,6 +93,20 @@ public class Receita extends BaseEntity { ... }
 public class Transferencia extends BaseEntity { ... }
 ```
 
+### Exceções Permitidas
+
+Entidades que mapeiam tabelas nativas ou gerenciadas por ferramentas externas **não devem** estender `BaseEntity`. Essas tabelas possuem estrutura e ciclo de vida definidos pela ferramenta, e a adição de campos de auditoria/versionamento do `BaseEntity` pode conflitar com a schema da tabela.
+
+Exemplos:
+- **FlywayExecution**: mapeia `flyway_schema_history`, tabela criada e mantida pelo Flyway. O ID é `installed_rank` (fornecido pelo banco), não TSID. Não há sentido em versionamento otimista ou soft delete.
+- **Outras tabelas nativas**: tabelas criadas por migrações SQL manuais, views materializadas, tabelas de sistema, etc., quando sua estrutura for fixa e readonly do ponto de vista da aplicação.
+
+Nesses casos, a entidade pode:
+- Estender uma `@MappedSuperclass` própria da ferramenta/domínio;
+- Ser anotada diretamente com `@Entity` e definir seu próprio `@Id`.
+
+Essa exceção deve ser documentada no ADR da entidade ou no ADR-007 quando aplicável.
+
 ### Implementação de Auditoria
 
 ```java

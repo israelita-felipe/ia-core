@@ -141,3 +141,4 @@ public class SearchSpecification<T> implements Specification<T> {
 ## Relacionado
 
 - **ADR-040**: SearchRequestDTOs devem seguir o padrão de nomenclatura `DTO` para classes que implementam a interface `DTO<T>` direta ou indiretamente.
+- **ADR-063**: ContextProvider Pattern usa SearchSpecification para executar filtros dinâmicos em componentes UI.

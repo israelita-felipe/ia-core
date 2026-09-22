@@ -3,7 +3,7 @@ package com.ia.core.service.exception;
 import com.ia.core.model.exception.DomainException;
 
 import java.util.Collection;
-import java.util.HashSet;
+import java.util.LinkedHashSet;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
@@ -21,7 +21,7 @@ public class ServiceException
     /**
      * Exceções
      */
-    private Collection<Exception> erros = new HashSet<>();
+    private Collection<Exception> erros = new LinkedHashSet<>();
 
     /**
      * Construtor padrão.

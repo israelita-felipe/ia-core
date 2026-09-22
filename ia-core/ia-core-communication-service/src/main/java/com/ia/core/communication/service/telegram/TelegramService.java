@@ -6,6 +6,7 @@ import com.ia.core.communication.service.mensagem.ResultadoEnvio;
 import com.ia.core.communication.service.model.mensagem.dto.MensagemDTO;
 import com.ia.core.resilience4j.annotation.Resilient;
 import com.ia.core.resilience4j.profile.ResilienceProfile;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.ai.tool.annotation.Tool;
@@ -13,6 +14,7 @@ import org.springframework.ai.tool.annotation.ToolParam;
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.stereotype.Component;
 
+import java.util.HashMap;
 import java.util.Map;
 
 /**
@@ -28,6 +30,7 @@ import java.util.Map;
  *   <li>Envio de mensagens em formato HTML</li>
  *   <li>Validação de webhooks</li>
  *   <li>Tratamento de erros de envio</li>
+ *   <li>Suporte a credenciais dinâmicas via {@link MensagemDTO#credenciais}</li>
  * </ul>
  *
  * @author Israel Araújo
@@ -41,10 +44,42 @@ public class TelegramService implements MensagemProvider {
 
   private final TelegramClient telegramClient;
   private final CommunicationConfigurationProvider communicationConfigurationProvider;
+  private final ObjectMapper objectMapper = new ObjectMapper();
 
   @Override
   public ResultadoEnvio enviar(MensagemDTO mensagem) {
     return enviarTelegram(mensagem);
+  }
+
+  /**
+   * Extrai credenciais do Telegram a partir do JSON de credenciais dinâmicas
+   * ou das properties globais.
+   *
+   * @param mensagem mensagem com possíveis credenciais dinâmicas
+   * @return mapa com botToken, chatId, apiUrl e parseMode resolvidos
+   */
+  private Map<String, String> extrairCredenciaisTelegram(MensagemDTO mensagem) {
+    Map<String, String> credenciais = new HashMap<>();
+
+    try {
+      if (mensagem.getCredenciais() != null && !mensagem.getCredenciais().isBlank()) {
+        Map<String, Object> json = objectMapper.readValue(mensagem.getCredenciais(), Map.class);
+        credenciais.put("botToken", (String) json.getOrDefault("botToken", ""));
+        credenciais.put("chatId", (String) json.getOrDefault("chatId", ""));
+        credenciais.put("apiUrl", (String) json.getOrDefault("apiUrl", ""));
+        credenciais.put("parseMode", (String) json.getOrDefault("parseMode", ""));
+      }
+    } catch (Exception e) {
+      log.debug("Falha ao parsear credenciais Telegram, usando properties: {}", e.getMessage());
+    }
+
+    var properties = communicationConfigurationProvider.getCommunicationProperties().getTelegram();
+    credenciais.putIfAbsent("botToken", properties.getBotToken());
+    credenciais.putIfAbsent("chatId", properties.getChatId());
+    credenciais.putIfAbsent("apiUrl", properties.getApiUrl());
+    credenciais.putIfAbsent("parseMode", properties.isEnableHtml() ? "HTML" : "");
+
+    return credenciais;
   }
 
   @Tool(description = "Envia uma mensagem de texto via Telegram Bot API para um destinatário específico. " +
@@ -57,14 +92,13 @@ public class TelegramService implements MensagemProvider {
           @ToolParam(description = "Dados da mensagem Telegram a ser enviada (MensagemDTO, obrigatório). " +
                           "Inclui telefoneDestinatario (chat_id) e corpoMensagem (conteúdo da mensagem).", required = true) MensagemDTO mensagem) {
     try {
-      // Determina o chat_id - usa o campo telefoneDestinatario como chat_id do
-      // Telegram
+      Map<String, String> credenciais = extrairCredenciaisTelegram(mensagem);
+
       String chatId = mensagem.getTelefoneDestinatario() != null
           ? mensagem.getTelefoneDestinatario()
-          : communicationConfigurationProvider.getCommunicationProperties().getTelegram().getChatId();
+          : credenciais.getOrDefault("chatId", "");
 
-      // Determina o parse_mode
-      String parseMode = communicationConfigurationProvider.getCommunicationProperties().getTelegram().isEnableHtml() ? "HTML" : null;
+      String parseMode = credenciais.getOrDefault("parseMode", "");
 
       // Cria o request
       TelegramMessageRequest request = new TelegramMessageRequest(
@@ -109,12 +143,16 @@ public class TelegramService implements MensagemProvider {
           @ToolParam(description = "Dados da mensagem HTML Telegram a ser enviada (MensagemDTO, obrigatório). " +
                           "Inclui telefoneDestinatario (chat_id) e corpoMensagem (conteúdo HTML).", required = true) MensagemDTO mensagem) {
     try {
+      Map<String, String> credenciais = extrairCredenciaisTelegram(mensagem);
+
       String chatId = mensagem.getTelefoneDestinatario() != null
           ? mensagem.getTelefoneDestinatario()
-          : communicationConfigurationProvider.getCommunicationProperties().getTelegram().getChatId();
+          : credenciais.getOrDefault("chatId", "");
+
+      String parseMode = credenciais.getOrDefault("parseMode", "HTML");
 
       TelegramMessageRequest request = new TelegramMessageRequest(
-          chatId, mensagem.getCorpoMensagem() != null ? mensagem.getCorpoMensagem() : "", "HTML");
+          chatId, mensagem.getCorpoMensagem() != null ? mensagem.getCorpoMensagem() : "", parseMode);
 
       Map<String, Object> response = telegramClient.sendMessage(request);
 

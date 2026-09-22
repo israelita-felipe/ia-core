@@ -466,6 +466,14 @@ public final class FlywayPropertiesConstants {
      */
     public static final String ORACLE_SQLPLUS_WARN = "flyway.oracle.sqlplusWarn";
 
+    // =========================================================================
+    // Multi-Module Properties (custom)
+    // =========================================================================
+    /**
+     * Property key: flyway.modules (multi-module configuration)
+     */
+    public static final String MODULES = "flyway.modules";
+
     private FlywayPropertiesConstants() {
         // Utility class
     }

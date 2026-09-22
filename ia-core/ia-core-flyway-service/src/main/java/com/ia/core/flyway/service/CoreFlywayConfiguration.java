@@ -24,37 +24,7 @@ public abstract class CoreFlywayConfiguration {
     }
 
     @Bean
-    FlywayMigrationStrategy flywayMigrationStrategy() {
-        FlywayProperties flywayProperties = flywayConfigurationProvider.getFlywayProperties();
-
-        return flyway -> {
-            if (!flywayProperties.isEnabled()) {
-                log.info("Flyway desabilitado via configuração; pulando migração.");
-                return;
-            }
-
-            log.info("Realizando migração com flyway");
-            if (flywayProperties.isValidateOnMigrate()) {
-                var validateWithResult = flyway.validateWithResult();
-                if (!validateWithResult.validationSuccessful) {
-                    if (flywayProperties.isRepairOnFailure()) {
-                        log.info("Realizando reparo de migração");
-                        flyway.repair();
-                        log.info("Reparo de migração finalizado");
-                    } else {
-                        log.warn("Validação do Flyway falhou e repair-on-failure está desativado.");
-                    }
-                }
-            }
-            var info = flyway.info();
-            var infoResult = info.getInfoResult();
-            if (infoResult != null && infoResult.allSchemasEmpty && flywayProperties.isBaselineOnEmpty()) {
-                log.info("Inicializando flyway pela primeira vez");
-                flyway.baseline();
-                log.info("Flyway inicializado");
-            }
-            flyway.migrate();
-            log.info("Migração com flyway executada com sucesso");
-        };
+    FlywayMigrationStrategy flywayMigrationStrategy(DataSource dataSource) {
+        return new MultiFlywayMigrationStrategy(flywayConfigurationProvider, dataSource);
     }
 }

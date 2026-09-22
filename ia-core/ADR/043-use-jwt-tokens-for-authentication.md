@@ -46,6 +46,7 @@ Vamos utilizar JWT (JSON Web Tokens) conforme especificado no RFC 7519 para todo
 - RFC 7517: JSON Web Key (JWK)
 - RFC 7518: JSON Web Algorithms (JWA)
 - RFC 7519: JSON Web Token (JWT)
+- RFC 8725: JSON Web Token Best Current Practices
 - RFC 6750: OAuth 2.0 Bearer Token Usage
 - RFC 9068: JWT Profile for OAuth 2.0 Access Tokens
 - ADR 042: Use OAuth 2.0 for Refresh Token Flow

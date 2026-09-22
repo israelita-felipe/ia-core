@@ -1,5 +1,6 @@
 -- VLLM20250210130000__create_agente_table.sql (ia-core-llm-service)
 -- Creates LLM_AGENTE, LLM_AGENTE_FERRAMENTA, and LLM_AGENTE_SKILL tables
+-- FK from LLM_AGENTE_SKILL to LLM_SKILL added in VLLM20250210150000
 -- Author: IA
 -- Dependencies: VLLM20250210110000__create_prompt_ferramenta_skill_tables.sql, VLLM20250210120000__create_template_table.sql
 
@@ -23,6 +24,8 @@ CREATE TABLE IF NOT EXISTS LARGE_LANGUAGE_MODEL.LLM_AGENTE (
     CONSTRAINT uq_llm_agente_identificador UNIQUE (identificador)
 );
 
+ALTER TABLE LARGE_LANGUAGE_MODEL.LLM_AGENTE ALTER COLUMN ativo SET NOT NULL;
+
 CREATE TABLE IF NOT EXISTS LARGE_LANGUAGE_MODEL.LLM_AGENTE_FERRAMENTA (
     agente_id BIGINT NOT NULL,
     ferramenta_id BIGINT NOT NULL,
@@ -35,6 +38,5 @@ CREATE TABLE IF NOT EXISTS LARGE_LANGUAGE_MODEL.LLM_AGENTE_SKILL (
     agente_id BIGINT NOT NULL,
     skill_id BIGINT NOT NULL,
     PRIMARY KEY (agente_id, skill_id),
-    CONSTRAINT fk_agente_skill_agente FOREIGN KEY (agente_id) REFERENCES LARGE_LANGUAGE_MODEL.LLM_AGENTE(id),
-    CONSTRAINT fk_agente_skill_skill FOREIGN KEY (skill_id) REFERENCES LARGE_LANGUAGE_MODEL.LLM_SKILL(id)
+    CONSTRAINT fk_agente_skill_agente FOREIGN KEY (agente_id) REFERENCES LARGE_LANGUAGE_MODEL.LLM_AGENTE(id)
 );

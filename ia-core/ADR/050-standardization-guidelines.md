@@ -107,6 +107,7 @@ Estabelecer diretrizes gerais de padronização para todos os módulos do projet
 - **ADR-047**: Padrões NLP, UTF-8, tags de idioma e Web Linking
 - **ADR-048**: Integração AI
 - **ADR-051**: Semântica HTTP para APIs REST
+- **ADR-064**: Uso de POST com SearchRequestDTO no body para busca e filtros dinâmicos
 - **ADR-052**: MADR e linguagem normativa RFC 2119/8174
 
 ## Referências

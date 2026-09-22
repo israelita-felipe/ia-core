@@ -161,6 +161,19 @@ POST /api/eventos/search
   - Receita
   - Transferencia
 
+## Exceções Documentadas
+
+### Serviços sem Repositório JPA
+
+Alguns serviços não utilizam `BaseEntityRepository` e, portanto, não aplicam `SearchSpecification` via JPA. Nesses casos, a filtragem e paginação são implementadas em memória no próprio service, mantendo o contrato `SearchRequestDTO` no controller.
+
+Exemplo: `SchedulerJobControlService` implementa `findAll(SearchRequestDTO)` e `count(SearchRequestDTO)` com filtragem em memória via `OperatorDTO`, pois os dados provêm do scheduler Quartz e não de entidades JPA.
+
+Essa exceção é aceita porque:
+- O controller continua recebendo `SearchRequestDTO` via `POST /all` e `POST /count`.
+- O service retorna `Page<QuartzJobDTO>` preservando o contrato de paginação.
+- Não há quebra de conformidade com ADR-064 (POST com body para busca).
+
 ## Data
 
 2024-03-30
@@ -191,3 +204,7 @@ POST /api/eventos/search
 5. **Baeldung - Search Specifications**
    - URL: https://www.baeldung.com/spring-data-jpa-specification
    - Combining Specifications com paginação
+
+6. **ADR-064 — Usar POST com SearchRequestDTO no Body para Busca e Filtros Dinâmicos**
+   - Arquivo: [`064-use-post-searchrequest-body-for-search.md`](064-use-post-searchrequest-body-for-search.md)
+   - Justificativa para o uso de POST ao invés de GET em endpoints de busca com body estruturado.

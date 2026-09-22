@@ -124,6 +124,24 @@ chain.validate(pessoaDTO);
 | **BusinessRuleChain** | Composável, rastreável, i18n | Mais boilerplate |
 | Specification Pattern | Flexível | Focado em queries, não validação |
 
+### Critérios de Uso
+
+- **Usar BusinessRuleChain** quando:
+  - Houver 2 ou mais regras de negócio interdependentes para o mesmo DTO;
+  - For necessário acumular erros de múltiplas regras antes de retornar;
+  - As regras precisarem ser reutilizadas em diferentes serviços ou fluxos;
+  - For exigida rastreabilidade com código único de regra (ex: `EVENTO_001`).
+
+- **Não usar BusinessRuleChain** quando:
+  - A validação for simples e puder ser expressa com Jakarta Validation (`@NotNull`, `@Size`, etc.);
+  - Houver apenas uma regra pontual e sem reuso;
+  - A lógica de validação for específica de um serviço e não precisar de composição.
+
+- **ServiceValidator x BusinessRuleChain**:
+  - `BusinessRule<T>` define uma regra individual;
+  - `BusinessRuleChain<T>` combina múltiplas regras;
+  - `ServiceValidator<T>` é o executor que recebe a lista de regras e aplica o fluxo de validação.
+
 ## Consequências
 
 ### Positivas
