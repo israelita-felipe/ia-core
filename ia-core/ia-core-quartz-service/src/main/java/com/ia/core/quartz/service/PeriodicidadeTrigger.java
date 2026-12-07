@@ -5,7 +5,6 @@ import com.ia.core.quartz.service.model.periodicidade.dto.PeriodicidadeDTO;
 import com.ia.core.quartz.service.model.recorrencia.dto.OccurrenceCalculator;
 import lombok.Getter;
 import lombok.Setter;
-import lombok.extern.slf4j.Slf4j;
 import org.quartz.ScheduleBuilder;
 import org.quartz.impl.triggers.AbstractTrigger;
 
@@ -24,10 +23,11 @@ import java.util.Optional;
  * @since 1.0
  */
 
-@Slf4j
 public class PeriodicidadeTrigger
     extends AbstractTrigger<PeriodicidadeTrigger>
     implements Serializable {
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(PeriodicidadeTrigger.class);
+
     private static final int MISFIRE_INSTRUCTION_DO_NOTHING = 2;
     private transient OccurrenceCalculator calculator;
 

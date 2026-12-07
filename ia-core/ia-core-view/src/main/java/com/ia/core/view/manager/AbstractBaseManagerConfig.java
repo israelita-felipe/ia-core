@@ -4,8 +4,6 @@ import com.ia.core.view.client.BaseClient;
 import com.ia.core.view.properties.AutoCastable;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
-
 import java.io.Serializable;
 
 
@@ -18,8 +16,9 @@ import java.io.Serializable;
  * @since 1.0
  */
 @RequiredArgsConstructor
-@Slf4j
 @Getter
 public class AbstractBaseManagerConfig<D extends Serializable> implements AutoCastable {
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(AbstractBaseManagerConfig.class);
+
     protected final BaseClient<D> client;
 }

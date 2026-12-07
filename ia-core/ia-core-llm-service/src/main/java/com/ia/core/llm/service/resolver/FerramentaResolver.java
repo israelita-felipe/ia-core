@@ -3,7 +3,6 @@ package com.ia.core.llm.service.resolver;
 import com.ia.core.llm.model.ferramenta.Ferramenta;
 import com.ia.core.llm.service.ferramenta.FerramentaRepository;
 import com.ia.core.llm.service.model.ferramenta.FerramentaDTO;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 
 import java.util.ArrayList;
@@ -19,9 +18,10 @@ import java.util.List;
  * @author Israel Araújo
  * @since 1.0.0
  */
-@Slf4j
 @Component
 public class FerramentaResolver {
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(FerramentaResolver.class);
+
 
   private final FerramentaRepository ferramentaRepository;
 

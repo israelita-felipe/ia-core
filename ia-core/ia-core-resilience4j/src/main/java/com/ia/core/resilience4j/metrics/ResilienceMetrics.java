@@ -1,7 +1,6 @@
 package com.ia.core.resilience4j.metrics;
 
 import io.micrometer.core.instrument.*;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 
 import java.util.Map;
@@ -16,9 +15,10 @@ import java.util.concurrent.ConcurrentHashMap;
  * @author Israel Araújo
  * @since 1.0.0
  */
-@Slf4j
 @Component
 public class ResilienceMetrics {
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(ResilienceMetrics.class);
+
 
     private static final String METRIC_PREFIX = "resilience4j";
     private final MeterRegistry meterRegistry;

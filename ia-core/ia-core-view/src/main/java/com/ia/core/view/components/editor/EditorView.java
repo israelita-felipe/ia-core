@@ -4,6 +4,7 @@ import com.ia.core.service.translator.CoreApplicationTranslator;
 import com.ia.core.view.components.IView;
 import com.ia.core.view.components.dialog.DialogHeaderBar;
 import com.ia.core.view.components.dialog.exception.ExceptionViewFactory;
+import com.ia.core.view.components.dialog.factory.ViewFactory;
 import com.ia.core.view.components.editor.viewModel.IEditorViewModel;
 import com.ia.core.view.components.editor.viewModel.IEditorViewModel.EditorAction;
 import com.ia.core.view.properties.HasCancelAction;
@@ -41,14 +42,19 @@ public abstract class EditorView<T extends Serializable, V extends IView<T>>
      */
     private Map<EditorAction<T>, Button> editorButtons = new HashMap<>();
 
+    @Getter
+    private final ViewFactory viewFactory;
     /**
      * Contrutor padrão
      *
      * @param viewModel {@link IEditorViewModel}
+     * @param viewFactory fábrica de vistas
      */
-    public EditorView(IEditorViewModel<T> viewModel) {
+    public EditorView(IEditorViewModel<T> viewModel,
+                      ViewFactory viewFactory) {
         setId(createId());
         this.viewModel = viewModel;
+        this.viewFactory = viewFactory;
         createLayout();
         refreshButtons();
     }

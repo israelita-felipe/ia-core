@@ -4,8 +4,16 @@ import com.ia.core.security.service.model.privilege.PrivilegeOperationContextDTO
 import com.ia.core.security.service.model.privilege.PrivilegeOperationContextTranslator;
 import com.ia.core.security.view.privilege.operation.context.filter.page.FilterRequestCollectionPageView;
 import com.ia.core.service.dto.filter.FilterRequestDTO;
+import com.ia.core.view.components.dialog.confirm.ConfirmDialogViewFactory;
+import com.ia.core.view.components.dialog.exception.ExceptionDialogViewFactory;
+import com.ia.core.view.components.dialog.exception.ExceptionViewFactory;
+import com.ia.core.view.components.dialog.factory.ViewFactory;
+import com.ia.core.view.components.dialog.frame.FrameDialogViewFactory;
+import com.ia.core.view.components.dialog.information.InformationDialogViewFactory;
 import com.ia.core.view.components.form.FormView;
 import com.ia.core.view.components.form.viewModel.IFormViewModel;
+import com.ia.core.view.help.dialog.HelpDialogViewFactory;
+import com.ia.core.view.utils.ReportUtils;
 import com.vaadin.flow.component.ItemLabelGenerator;
 import com.vaadin.flow.component.combobox.ComboBox;
 
@@ -42,8 +50,8 @@ public class PrivilegeOperationContextFormView
      *
      * @param viewModel o view model do formulário (não pode ser null)
      */
-    public PrivilegeOperationContextFormView(IFormViewModel<PrivilegeOperationContextDTO> viewModel) {
-        super(viewModel);
+    public PrivilegeOperationContextFormView(IFormViewModel<PrivilegeOperationContextDTO> viewModel, ViewFactory viewFactory) {
+        super(viewModel, viewFactory);
     }
 
     @Override
@@ -66,7 +74,14 @@ public class PrivilegeOperationContextFormView
      */
     private void createFilterCollectionPageView(ComboBox<FilterRequestDTO> contextKeyField) {
         var pageViewModel = getViewModel().getFilterRequestCollectionPageViewModel();
-        filterCollectionPageView = new FilterRequestCollectionPageView(pageViewModel);
+        filterCollectionPageView = new FilterRequestCollectionPageView(pageViewModel,
+                new ViewFactory(
+                    new InformationDialogViewFactory(),
+                    new FrameDialogViewFactory(),
+                    new ExceptionDialogViewFactory(),
+                    new ConfirmDialogViewFactory(),
+                    new HelpDialogViewFactory(),
+                    new ReportUtils(new FrameDialogViewFactory())));
         contextKeyField.addValueChangeListener(event -> {
             var filter = event.getValue();
             if (filter != null) {

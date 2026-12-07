@@ -4,7 +4,6 @@ import com.ia.core.quartz.service.model.periodicidade.dto.PeriodicidadeDTO;
 import com.ia.core.quartz.service.model.scheduler.dto.SchedulerConfigDTO;
 import com.ia.core.quartz.service.model.scheduler.dto.triggers.SchedulerConfigTriggerDTO;
 import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
 import org.quartz.*;
 import org.springframework.stereotype.Service;
 
@@ -22,10 +21,11 @@ import java.util.Objects;
  * @author Israel Araújo
  * @since 1.0.0
  */
-@Slf4j
 @Service
 @RequiredArgsConstructor
 public class SchedulerJobSchedulingService {
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(SchedulerJobSchedulingService.class);
+
 
     private final SchedulerConfigServiceConfig config;
 

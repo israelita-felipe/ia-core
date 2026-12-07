@@ -1,0 +1,47 @@
+name: fluxo-desenvolvimento-multiagente-alethe
+title: Fluxo de Desenvolvimento Multiagente via Alethe
+description: >
+  Fluxo integrado de desenvolvimento que vai da exploração de código legado
+  (Reversa) à geração de casos de uso e testes (AI Unified Process), seguida
+  da geração de tasks OpenSpec para implementação via Alethe e revisão de código,
+  com estado persistido em JSON.
+status: proposed
+version: 1.1.0
+data: 2026-12-05
+author: DevAssist
+tags:
+  - fluxo-desenvolvimento
+  - multiagente
+  - alethe
+  - openspec
+  - aup
+  - code-review
+personas:
+  - orquestrador
+  - explorador
+  - extrator-conhecimento
+  - validador-confianca
+  - analista
+  - gerador-openspec
+  - codificador
+  - code-review
+  - arquiteto
+  - sincronizador-rastreabilidade
+fases:
+  - descricao
+  - extracao_conhecimento
+  - validacao_confianca
+  - especificar_aup
+  - gerar_openspec
+  - implementar
+  - code_review
+  - sincronizar_rastreabilidade
+  - aprovado
+estado_json: state.json
+regras_negocio:
+  - rn-eng-001-nao_modificar_codigo_alvo
+  - rn-eng-002_nivel_confianca
+  - rn-eng-003_rastreabilidade
+  - rn-eng-006_controle_sessao
+  - rn-eng-007_dry_run_obrigatorio
+  - rn-eng-008_workers_nao_commitam

@@ -4,9 +4,15 @@ import com.ia.core.model.BaseEntity;
 import com.ia.core.quartz.model.QuartzModel;
 import com.ia.core.quartz.model.periodicidade.Periodicidade;
 import jakarta.persistence.*;
+import jakarta.persistence.PrePersist;
+import jakarta.persistence.PreUpdate;
 import lombok.*;
 import lombok.Builder.Default;
 import lombok.experimental.SuperBuilder;
+
+import java.util.HashMap;
+import java.util.Map;
+import jakarta.validation.ConstraintViolationException;
 
 /**
  * Entidade que armazena a configuração de agendamento de jobs.
@@ -45,25 +51,12 @@ public class SchedulerConfig
 
     /**
      * Nome completo da classe do job a ser executado.
-     * <p>
-     * Este valor deve ser o nome completamente qualificado da classe que
-     * implementa a lógica do job. A classe deve implementar a interface
-     * {@code org.quartz.Job} do framework Quartz.
-     *
-     * @since 1.0.0
      */
     @Column(name = "JOB_CLASS_NAME", nullable = false, unique = false)
     private String jobClassName;
 
     /**
      * Periodicidade associada ao job.
-     * <p>
-     * Define a frequência e padrão de recorrência para execução do job.
-     * A periodicidade segue a especificação RFC 5545 (iCalendar) e controla
-     * quando o job será disparado pelo scheduler.
-     *
-     * @see Periodicidade
-     * @since 1.0.0
      */
     @Default
     @OneToOne(cascade = CascadeType.ALL, fetch = FetchType.LAZY,
@@ -72,4 +65,46 @@ public class SchedulerConfig
     @JoinColumn(name = "periodicidade", referencedColumnName = "id")
     private Periodicidade periodicidade = new Periodicidade();
 
+    /**
+     * Parâmetros customizados do job (chave-valor).
+     */
+    @ElementCollection(fetch = FetchType.EAGER)
+    @CollectionTable(
+        name = QuartzModel.TABLE_PREFIX + "SCHEDULER_CONFIG_PARAMS",
+        joinColumns = @JoinColumn(name = "scheduler_config_id"))
+    @MapKeyColumn(name = "param_key")
+    @Column(name = "param_value", length = 4000)
+    @Default
+    private Map<String, String> parameters = new HashMap<>();
+
+    public SchedulerConfig(String jobClassName, Periodicidade periodicidade) {
+        this.jobClassName = jobClassName;
+        this.periodicidade = periodicidade;
+        if (this.periodicidade == null) {
+            this.periodicidade = new Periodicidade();
+        }
+        if (this.parameters == null) {
+            this.parameters = new HashMap<>();
+        }
+    }
+
+    /**
+     * Valida campos obrigatórios antes de persistir ou atualizar.
+     * <p>
+     * Campos anotados com {@code @Column(nullable = false)} são verificados.
+     * Lança {@link ConstraintViolationException} se algum campo obrigatório
+     * estiver nulo.
+     *
+     * @throws ConstraintViolationException se algum campo obrigatório for nulo
+     */
+    @PrePersist
+    @PreUpdate
+    public void validateRequiredFields() {
+        if (this.jobClassName == null || this.jobClassName.isBlank()) {
+            throw new ConstraintViolationException("O campo jobClassName é obrigatório", null);
+        }
+        if (this.periodicidade == null) {
+            throw new ConstraintViolationException("O campo periodicidade é obrigatório", null);
+        }
+    }
 }

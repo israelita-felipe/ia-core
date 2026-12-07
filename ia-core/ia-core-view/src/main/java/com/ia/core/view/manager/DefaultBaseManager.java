@@ -5,7 +5,6 @@ import com.ia.core.service.dto.request.SearchRequestDTO;
 import com.ia.core.service.usecase.CrudUseCase;
 import com.ia.core.view.client.BaseClient;
 import com.ia.core.view.exception.ValidationException;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
 
 import java.io.Serializable;
@@ -16,11 +15,12 @@ import java.io.Serializable;
  * @author Israel Araújo
  * @param <D> Tipo de dado {@link DTO}
  */
-@Slf4j
 public abstract class DefaultBaseManager<D extends Serializable>
   extends AbstractBaseManager<D>
   implements CountBaseManager<D>, FindBaseManager<D>, DeleteBaseManager<D>,
   ListBaseManager<D>, SaveBaseManager<D>, CrudUseCase<D> {
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(DefaultBaseManager.class);
+
 
   /**
    * @param client {@link BaseClient} de comunicação

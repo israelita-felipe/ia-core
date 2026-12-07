@@ -5,6 +5,7 @@ import com.ia.core.security.view.user.UserManager.UserPasswordChangeSuportDTO;
 import com.ia.core.view.components.form.FormView;
 import com.ia.core.view.components.form.viewModel.IFormViewModel;
 import com.vaadin.flow.component.textfield.PasswordField;
+import com.ia.core.view.components.dialog.factory.ViewFactory;
 
 /**
  * Formulário para troca de senha
@@ -19,8 +20,8 @@ public class UserPasswordChangeFormView
   /**
    * @param viewModel view model do formulário
    */
-  public UserPasswordChangeFormView(IFormViewModel<UserPasswordChangeSuportDTO> viewModel) {
-    super(viewModel);
+  public UserPasswordChangeFormView(IFormViewModel<UserPasswordChangeSuportDTO> viewModel, ViewFactory viewFactory) {
+    super(viewModel, viewFactory);
   }
 
   /**

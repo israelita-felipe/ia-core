@@ -17,8 +17,10 @@ import lombok.experimental.SuperBuilder;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 
@@ -67,6 +69,16 @@ public class SchedulerConfigDTO
     private List<SchedulerConfigTriggerDTO> triggers = new ArrayList<>();
 
     /**
+     * Parâmetros customizados do job (chave-valor).
+     * <p>
+     * Parâmetros customizados que serão passados para o job via JobDataMap.
+     * Chaves reservadas do sistema não são permitidas.
+     * Tamanho máximo de cada valor: 4000 caracteres.
+     */
+    @Default
+    private Map<String, String> parameters = new HashMap<>();
+
+    /**
      * Retorna o request de pesquisa para este DTO.
      *
      * @return request de pesquisa
@@ -98,6 +110,7 @@ public class SchedulerConfigDTO
                 .filter(Objects::nonNull)
                 .map(SchedulerConfigTriggerDTO::cloneObject).toList())
                 : new ArrayList<>())
+            .parameters(parameters != null ? new HashMap<>(parameters) : new HashMap<>())
             .build();
     }
 
@@ -195,13 +208,18 @@ public class SchedulerConfigDTO
         public static final String TRIGGERS = "triggers";
 
         /**
+         * Parâmetros customizados
+         */
+        public static final String PARAMETERS = "parameters";
+
+        /**
          * Retorna todos os nomes de campos deste DTO incluindo os da superclasse.
          *
          * @return conjunto de strings com os nomes dos campos
          */
         public static Set<String> values() {
             var baseValues = AbstractBaseEntityDTO.CAMPOS.values();
-            var currentValues = Set.of(JOB_CLASS_NAME, PERIODICIDADE, TRIGGERS);
+            var currentValues = Set.of(JOB_CLASS_NAME, PERIODICIDADE, TRIGGERS, PARAMETERS);
             var allValues = new HashSet<String>();
             allValues.addAll(baseValues);
             allValues.addAll(currentValues);

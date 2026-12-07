@@ -12,6 +12,7 @@ import com.vaadin.flow.component.dialog.Dialog;
 import com.vaadin.flow.component.html.Div;
 import com.vaadin.flow.component.html.Span;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
+import org.springframework.stereotype.Component;
 
 /**
  * Fábrica para diálogos de exceção com detalhes expansíveis.
@@ -28,24 +29,10 @@ import com.vaadin.flow.component.orderedlayout.VerticalLayout;
  *
  * @author Israel Araújo
  */
+@Component
 public class ExceptionDialogViewFactory
     implements HasTranslator {
-
-    /**
-     * Instância singleton
-     */
-    private static ExceptionDialogViewFactory instance = null;
-
-    /**
-     * Captura o singleton desta classe.
-     *
-     * @return {@link #instance}
-     */
-    private static ExceptionDialogViewFactory get() {
-        if (instance == null) {
-            instance = new ExceptionDialogViewFactory();
-        }
-        return instance;
+    public ExceptionDialogViewFactory() {
     }
 
     /**
@@ -56,8 +43,8 @@ public class ExceptionDialogViewFactory
      *
      * @param throwable exceção a ser exibida
      */
-    public static void show(Throwable throwable) {
-        get().showDialog(throwable);
+    public void show(Throwable throwable) {
+        showDialog(throwable);
     }
 
     /**
@@ -66,8 +53,8 @@ public class ExceptionDialogViewFactory
      * @param throwable exceção original
      * @param message   mensagem personalizada a ser exibida
      */
-    public static void show(Throwable throwable, String message) {
-        get().showDialog(throwable, message);
+    public void show(Throwable throwable, String message) {
+        showDialog(throwable, message);
     }
 
     /**
@@ -77,8 +64,8 @@ public class ExceptionDialogViewFactory
      * @param message   mensagem curta a ser exibida
      * @param details   detalhes completos a serem exibidos no accordion
      */
-    public static void show(Throwable throwable, String message, String details) {
-        get().showDialog(throwable, message, details);
+    public void show(Throwable throwable, String message, String details) {
+        showDialog(throwable, message, details);
     }
 
     /**
@@ -143,7 +130,7 @@ public class ExceptionDialogViewFactory
 
         if (message != null && !message.isEmpty()) {
             Div messageDiv = new Div();
-            messageDiv.getElement().setProperty("innerHTML", message);
+            messageDiv.add(new Span(message));
             messageDiv.getStyle().set("color", "var(--lumo-error-text-color)");
             messageDiv.getStyle().set("margin-top", "var(--lumo-space-s)");
             messageDiv.getStyle().set("margin-bottom", "0");

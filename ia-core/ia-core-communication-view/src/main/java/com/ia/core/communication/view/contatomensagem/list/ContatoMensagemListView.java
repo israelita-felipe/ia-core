@@ -3,6 +3,7 @@ package com.ia.core.communication.view.contatomensagem.list;
 import com.ia.core.communication.service.model.contatomensagem.dto.ContatoMensagemDTO;
 import com.ia.core.view.components.list.ListView;
 import com.ia.core.view.components.list.viewModel.IListViewModel;
+import com.ia.core.view.components.dialog.factory.ViewFactory;
 /**
  * Interface visual para lista de contatos de mensagens.
  * <p>

@@ -5,6 +5,7 @@ import com.ia.core.llm.model.prompt.Prompt;
 import com.ia.core.llm.service.model.template.TemplateDTO;
 import com.ia.core.service.dto.entity.AbstractBaseEntityDTO;
 import com.ia.core.service.dto.request.SearchRequestDTO;
+import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 import lombok.*;
@@ -45,10 +46,11 @@ public class PromptDTO
   @Default
   private FinalidadePromptEnum finalidade = FinalidadePromptEnum.RESPOSTA_TEXTUAL;
 
-  @NotNull(message = PromptTranslator.VALIDATION.TITULO_REQUIRED)
+  @NotBlank(message = PromptTranslator.VALIDATION.TITULO_REQUIRED)
   @Size(min = 3, max = 200, message = PromptTranslator.VALIDATION.TITULO_SIZE)
   private String titulo;
 
+  @NotBlank(message = PromptTranslator.VALIDATION.ENTRADA_NOT_BLANK)
   @Size(max = 500, message = PromptTranslator.VALIDATION.ENTRADA_SIZE)
   private String entrada;
 

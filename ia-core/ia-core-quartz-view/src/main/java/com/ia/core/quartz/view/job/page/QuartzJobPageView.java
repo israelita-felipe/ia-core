@@ -4,16 +4,20 @@ import com.ia.core.quartz.service.model.job.dto.QuartzJobDTO;
 import com.ia.core.quartz.view.job.QuartzJobManager;
 import com.ia.core.quartz.view.job.form.QuartzJobFormView;
 import com.ia.core.quartz.view.job.list.QuartzJobListView;
+import com.ia.core.view.components.dialog.confirm.ConfirmDialogViewFactory;
 import com.ia.core.view.components.form.IFormView;
 import com.ia.core.view.components.form.viewModel.IFormViewModel;
 import com.ia.core.view.components.list.IListView;
 import com.ia.core.view.components.list.viewModel.IListViewModel;
 import com.ia.core.view.components.page.PageView;
 import com.ia.core.view.components.page.viewModel.IPageViewModel.PageAction;
+import com.ia.core.view.help.dialog.HelpDialogViewFactory;
+import com.ia.core.view.utils.ReportUtils;
 import com.vaadin.flow.component.icon.VaadinIcon;
 
 import java.util.Collection;
 import java.util.List;
+import com.ia.core.view.components.dialog.factory.ViewFactory;
 
 /**
  * Página principal para visualização de Jobs do Quartz.
@@ -30,13 +34,14 @@ public class QuartzJobPageView
   /**
    * @param viewModel ViewModel da página
    */
-  public QuartzJobPageView(QuartzJobPageViewModel viewModel) {
-    super(viewModel);
+  public QuartzJobPageView(QuartzJobPageViewModel viewModel,
+                                    ViewFactory viewFactory) {
+    super(viewModel, viewFactory);
   }
 
   @Override
   public IFormView<QuartzJobDTO> createFormView(IFormViewModel<QuartzJobDTO> formViewModel) {
-    return new QuartzJobFormView(formViewModel);
+    return new QuartzJobFormView(formViewModel, viewFactory);
   }
 
   @Override

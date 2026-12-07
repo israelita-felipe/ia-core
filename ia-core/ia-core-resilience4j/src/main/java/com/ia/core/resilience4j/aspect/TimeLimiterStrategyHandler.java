@@ -5,7 +5,6 @@ import com.ia.core.resilience4j.dto.ResilienceContext;
 import com.ia.core.resilience4j.profile.ResilienceProfile;
 import io.github.resilience4j.timelimiter.TimeLimiter;
 import io.github.resilience4j.timelimiter.TimeLimiterConfig;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 
 import java.time.Duration;
@@ -31,9 +30,10 @@ import java.util.function.Supplier;
  * @author Israel Araújo
  * @since 1.0.0
  */
-@Slf4j
 @Component
 public class TimeLimiterStrategyHandler extends AbstractResilienceStrategyHandler<TimeLimiter> {
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(TimeLimiterStrategyHandler.class);
+
 
     /**
       * Creates or resolves a TimeLimiter instance for the given context.

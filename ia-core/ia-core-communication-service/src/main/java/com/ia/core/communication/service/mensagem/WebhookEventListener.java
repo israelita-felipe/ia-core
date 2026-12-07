@@ -1,7 +1,6 @@
 package com.ia.core.communication.service.mensagem;
 
 import com.ia.core.communication.model.mensagem.StatusMensagem;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 
 import java.time.LocalDateTime;
@@ -23,9 +22,10 @@ import java.time.LocalDateTime;
  * @author Israel Araújo
  * @since 1.0.0
  */
-@Slf4j
 @Component
 public class WebhookEventListener {
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(WebhookEventListener.class);
+
 
   private final MensagemRepository mensagemRepository;
 

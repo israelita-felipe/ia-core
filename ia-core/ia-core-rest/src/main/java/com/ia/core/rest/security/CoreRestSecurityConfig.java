@@ -17,7 +17,6 @@ import io.swagger.v3.oas.models.OpenAPI;
 import io.swagger.v3.oas.models.info.Info;
 import io.swagger.v3.oas.models.security.SecurityRequirement;
 import io.swagger.v3.oas.models.security.SecurityScheme;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.core.annotation.Order;
@@ -58,9 +57,12 @@ import java.util.Map;
  * @see AuthenticationManager
  * @see CoreAuthorizationManager
  */
-@Slf4j
 public abstract class CoreRestSecurityConfig
     extends CoreSecurityServiceConfiguration {
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(CoreRestSecurityConfig.class);
+
+    private final JwtCoreManager jwtCoreManager;
+
 
     /**
      * Padrão de URL para endpoints de autorização e autenticação. Utiliza
@@ -136,10 +138,13 @@ public abstract class CoreRestSecurityConfig
      *
      * @param configurationProvider provedor de configuração de segurança
      * @param logOperationService serviço de operações de log a ser configurado
+     * @param jwtCoreManager gerenciador JWT core
      */
     public CoreRestSecurityConfig(SecurityConfigurationProvider configurationProvider,
-                                  LogOperationService logOperationService) {
+                                  LogOperationService logOperationService,
+                                  JwtCoreManager jwtCoreManager) {
         super(configurationProvider);
+        this.jwtCoreManager = jwtCoreManager;
         configure(logOperationService);
     }
 
@@ -163,9 +168,10 @@ public abstract class CoreRestSecurityConfig
      * @param userDetailsService serviço para carregar detalhes do usuário
      * @return OncePerRequestAuthenticationFilter configurado para validação JWT
      */
-    protected OncePerRequestAuthenticationFilter authenticationFilter(UserDetailsService userDetailsService) {
+    protected OncePerRequestAuthenticationFilter authenticationFilter(UserDetailsService userDetailsService,
+                                                                      JwtCoreManager jwtCoreManager) {
         log.info(LOG_INICIALIZANDO_AUTH_FILTER);
-        CoreJwtAuthenticationFilter authenticationFilter = new CoreJwtAuthenticationFilter(userDetailsService);
+        CoreJwtAuthenticationFilter authenticationFilter = new CoreJwtAuthenticationFilter(userDetailsService, jwtCoreManager);
         configure(authenticationFilter);
         return authenticationFilter;
     }
@@ -206,8 +212,7 @@ public abstract class CoreRestSecurityConfig
                     if (principal == null) {
                         return Collections.emptyList();
                     }
-                    return JwtCoreManager.get()
-                        .getFunctionalitiesFromJWT((String) principal);
+                    return jwtCoreManager.getFunctionalitiesFromJWT((String) principal);
                 };
             }
 
@@ -277,7 +282,7 @@ public abstract class CoreRestSecurityConfig
             .sessionManagement(session -> session
                 .sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .httpBasic(Customizer.withDefaults())
-            .addFilterBefore(authenticationFilter(userDetailsService),
+            .addFilterBefore(authenticationFilter(userDetailsService, jwtCoreManager),
                 UsernamePasswordAuthenticationFilter.class);
         DefaultSecurityFilterChain filterChain = http.build();
         configure(filterChain);
@@ -356,7 +361,7 @@ public abstract class CoreRestSecurityConfig
             .sessionManagement(session -> session
                 .sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .httpBasic(Customizer.withDefaults())
-            .addFilterBefore(authenticationFilter(userDetailsService),
+            .addFilterBefore(authenticationFilter(userDetailsService, jwtCoreManager),
                 UsernamePasswordAuthenticationFilter.class);
         DefaultSecurityFilterChain filterChain = http.build();
         configureMcp(filterChain);
@@ -455,8 +460,8 @@ public abstract class CoreRestSecurityConfig
         Authentication authentication = getAuthentication();
         if (authentication != null) {
             String token = authentication.getName();
-            String userName = JwtCoreManager.get().getUserNameFromJWT(token);
-            String userCode = JwtCoreManager.get().getUserCodeFromJWT(token);
+            String userName = jwtCoreManager.getUserNameFromJWT(token);
+            String userCode = jwtCoreManager.getUserCodeFromJWT(token);
             map.put(userCodeLabel, userCode);
             map.put(userNameLabel, userName);
         } else {

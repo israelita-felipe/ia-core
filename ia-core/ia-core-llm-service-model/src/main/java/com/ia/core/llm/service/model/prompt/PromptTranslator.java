@@ -18,6 +18,7 @@ public final class PromptTranslator {
   public static final class VALIDATION {
     public static final String TITULO_REQUIRED = "prompt.validation.titulo.required";
     public static final String TITULO_SIZE = "prompt.validation.titulo.size";
+    public static final String ENTRADA_NOT_BLANK = "prompt.validation.entrada.not.blank";
     public static final String ENTRADA_SIZE = "prompt.validation.entrada.size";
     public static final String TEMPLATE_REQUIRED = "prompt.validation.template.required";
   }

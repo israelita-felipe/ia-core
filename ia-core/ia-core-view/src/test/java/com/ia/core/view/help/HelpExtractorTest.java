@@ -1,10 +1,12 @@
 package com.ia.core.view.help;
 
+import com.ia.core.view.components.dialog.factory.ViewFactory;
 import com.ia.core.view.components.form.FormView;
 import com.ia.core.view.components.form.viewModel.FormViewModel;
 import com.ia.core.view.components.form.viewModel.FormViewModelConfig;
 import com.ia.core.view.components.form.viewModel.IFormViewModel;
 import com.ia.core.view.components.properties.HasHelp;
+import com.ia.core.view.help.dialog.HelpDialogViewFactory;
 import com.vaadin.flow.component.Component;
 import com.vaadin.flow.component.html.Span;
 import org.junit.jupiter.api.Test;
@@ -12,6 +14,7 @@ import org.junit.jupiter.api.Test;
 import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.*;
 
 /**
  * Testes para {@link HasHelp#getHelpFields()}.
@@ -106,7 +109,7 @@ class HelpExtractorTest {
                 public boolean isReadOnly() {
                     return super.isReadOnly();
                 }
-            });
+            }, createViewFactory());
         }
 
         @Override
@@ -118,5 +121,12 @@ class HelpExtractorTest {
         public String getHelpDescription() {
             return "Descrição do teste";
         }
+    }
+
+    private static ViewFactory createViewFactory() {
+        ViewFactory factory = mock(ViewFactory.class);
+        HelpDialogViewFactory helpFactory = mock(HelpDialogViewFactory.class);
+        when(factory.help()).thenReturn(helpFactory);
+        return factory;
     }
 }

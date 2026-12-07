@@ -1,5 +1,6 @@
 package com.ia.core.view.help;
 
+import com.ia.core.view.components.dialog.factory.ViewFactory;
 import com.ia.core.view.components.properties.HasHelp;
 import com.ia.core.view.components.properties.HasTranslator;
 import com.ia.core.view.help.dialog.HelpDialogViewFactory;
@@ -39,9 +40,27 @@ public class HelpOnlineComponent extends Button implements HasTranslator {
   private final FlexmarkHelpRenderer renderer;
   private final HasHelp hasHelp;
   private final HelpDocumentationGenerator documentationGenerator;
+  private final HelpDialogViewFactory helpDialogViewFactory;
 
   /**
    * Cria um componente de ajuda online para o componente especificado.
+   *
+   * @param hasHelp                   componente que possui ajuda
+   * @param helpDialogViewFactory     fábrica de diálogo de ajuda
+   */
+  public HelpOnlineComponent(HasHelp hasHelp,
+                             HelpDialogViewFactory helpDialogViewFactory) {
+    super(new Icon(VaadinIcon.QUESTION_CIRCLE));
+    this.hasHelp = hasHelp;
+    this.renderer = new FlexmarkHelpRenderer();
+    this.documentationGenerator = new HelpDocumentationGenerator();
+    this.helpDialogViewFactory = helpDialogViewFactory;
+    initComponent();
+  }
+
+  /**
+   * Cria um componente de ajuda online para o componente especificado.
+   * Construtor de conveniência para uso em testes e cenários sem fábrica de diálogo.
    *
    * @param hasHelp componente que possui ajuda
    */
@@ -49,31 +68,19 @@ public class HelpOnlineComponent extends Button implements HasTranslator {
     this(hasHelp, null);
   }
 
-  /**
-   * Cria um componente de ajuda online para o componente especificado.
-   *
-   * @param hasHelp componente que possui ajuda
-   * @param customHelpText texto de ajuda customizado (sobrescreve o do componente)
-   */
-  public HelpOnlineComponent(HasHelp hasHelp, String customHelpText) {
-    super(new Icon(VaadinIcon.QUESTION_CIRCLE));
-    this.hasHelp = hasHelp;
-    this.renderer = new FlexmarkHelpRenderer();
-    this.documentationGenerator = new HelpDocumentationGenerator();
+  private void initComponent() {
     addThemeVariants(ButtonVariant.LUMO_SMALL, ButtonVariant.LUMO_TERTIARY);
     getElement().setAttribute("aria-label", "Ajuda");
     // WCAG 2.2: aria-expanded reflete o estado do diálogo
     getElement().setAttribute("aria-expanded", "false");
     setClassName("help-button");
 
-    addClickListener(event -> showHelpDialog(hasHelp, customHelpText));
+    addClickListener(event -> showHelpDialog(hasHelp, null));
 
     getElement().addEventListener("mouseover", event -> showHelpComponents());
     getElement().addEventListener("mouseout", event -> hideHelpComponents());
     setVisible(false);
-  }
-
-  /**
+  }  /**
    * Exibe o diálogo de ajuda com conteúdo Markdown renderizado de forma segura.
    *
    * <p>Fluxo:
@@ -91,7 +98,7 @@ public class HelpOnlineComponent extends Button implements HasTranslator {
     List<HasHelp> allHasHelps = new ArrayList<>();
     collectHasHelpsRecursive(hasHelp, allHasHelps);
 
-    // 2. Captura screenshots de todos os componentes
+    // 2. Captura screenshots de cada componente
     Map<HasHelp, String> screenshots = new HashMap<>();
     AtomicInteger pendingCaptures = new AtomicInteger(allHasHelps.size());
 
@@ -100,7 +107,7 @@ public class HelpOnlineComponent extends Button implements HasTranslator {
       String title = hasHelp.getHelpTitle() != null ? hasHelp.getHelpTitle() : "Ajuda";
       String markdown = customHelpText != null ? customHelpText : documentationGenerator.generate(hasHelp);
       String safeHtml = renderer.render(markdown);
-      HelpDialogViewFactory.show(title, safeHtml);
+      helpDialogViewFactory.show(title, safeHtml);
       return;
     }
 
@@ -120,7 +127,7 @@ public class HelpOnlineComponent extends Button implements HasTranslator {
 
           // 5. Abre diálogo
           String title = hasHelp.getHelpTitle() != null ? hasHelp.getHelpTitle() : "Ajuda";
-          UI.getCurrent().access(() -> HelpDialogViewFactory.show(title, safeHtml));
+          UI.getCurrent().access(() -> helpDialogViewFactory.show(title, safeHtml));
         }
       });
     }
@@ -189,7 +196,7 @@ public class HelpOnlineComponent extends Button implements HasTranslator {
    * Exibe todos os componentes de ajuda associados.
    */
   private void showHelpComponents() {
-    java.util.Map<Component, Component> helpFields = hasHelp.getHelpFields();
+    Map<Component, Component> helpFields = hasHelp.getHelpFields();
     for (Component helpComponent : helpFields.values()) {
       helpComponent.setVisible(true);
     }
@@ -199,7 +206,7 @@ public class HelpOnlineComponent extends Button implements HasTranslator {
    * Oculta todos os componentes de ajuda associados.
    */
   private void hideHelpComponents() {
-    java.util.Map<Component, Component> helpFields = hasHelp.getHelpFields();
+    Map<Component, Component> helpFields = hasHelp.getHelpFields();
     for (Component helpComponent : helpFields.values()) {
       helpComponent.setVisible(false);
     }
@@ -217,7 +224,6 @@ public class HelpOnlineComponent extends Button implements HasTranslator {
 
   /**
    * Gera o texto de ajuda como Markdown sem abrir o diálogo.
-   * Método útil para geração de documentação ou exportação.
    *
    * @param customHelpText texto de ajuda customizado (opcional)
    * @return Markdown com conteúdo de ajuda
@@ -241,7 +247,6 @@ public class HelpOnlineComponent extends Button implements HasTranslator {
 
   /**
    * Gera o texto de ajuda como Markdown com screenshots sem abrir o diálogo.
-   * Método útil para geração de documentação com imagens.
    *
    * @param consumer callback que recebe o markdown quando pronto
    */
@@ -251,10 +256,9 @@ public class HelpOnlineComponent extends Button implements HasTranslator {
 
   /**
    * Gera o texto de ajuda como Markdown com screenshots sem abrir o diálogo.
-   * Método útil para geração de documentação com imagens.
    *
    * @param customHelpText texto de ajuda customizado (opcional)
-   * @param consumer callback que recebe o markdown quando pronto
+   * @param consumer     callback que recebe o markdown quando pronto
    */
   public void generateHelpTextWithScreenshots(String customHelpText, java.util.function.Consumer<String> consumer) {
     // Coleta todos os HasHelp recursivamente
@@ -287,8 +291,8 @@ public class HelpOnlineComponent extends Button implements HasTranslator {
     }
   }
 
-    @Override
-    public Locale getLocale() {
-        return HasTranslator.super.getLocale();
-    }
+  @Override
+  public Locale getLocale() {
+    return HasTranslator.super.getLocale();
+  }
 }

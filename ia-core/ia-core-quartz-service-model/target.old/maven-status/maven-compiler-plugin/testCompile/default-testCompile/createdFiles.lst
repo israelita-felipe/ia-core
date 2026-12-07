@@ -1,0 +1,7 @@
+com/ia/core/quartz/service/model/job/dto/QuartzJobInstanceSearchRequestDTOTest.class
+com/ia/core/quartz/service/periodicidade/dto/OccurrenceCalculatorExamples.class
+com/ia/core/quartz/service/model/scheduler/dto/SchedulerConfigSearchRequestTest.class
+com/ia/core/quartz/service/model/job/dto/QuartzJobTriggerSearchRequestTest.class
+com/ia/core/quartz/service/model/scheduler/dto/triggers/SchedulerConfigTriggerSearchRequestTest.class
+com/ia/core/quartz/service/model/job/dto/QuartzJobSearchRequestTest.class
+com/ia/core/quartz/service/model/periodicidade/dto/PeriodicidadeSearchRequestTest.class

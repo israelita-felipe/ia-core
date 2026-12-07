@@ -4,6 +4,7 @@ import com.ia.core.quartz.service.model.job.dto.QuartzJobDTO;
 import com.ia.core.quartz.service.model.job.dto.QuartzJobTranslator;
 import com.ia.core.service.util.JsonUtil;
 import com.ia.core.view.components.form.FormView;
+import com.ia.core.view.components.dialog.factory.ViewFactory;
 import com.ia.core.view.components.form.viewModel.IFormViewModel;
 import com.vaadin.flow.component.checkbox.Checkbox;
 import com.vaadin.flow.component.formlayout.FormLayout;
@@ -32,8 +33,9 @@ public class QuartzJobFormView
    *
    * @param formViewModel ViewModel do formulário
    */
-  public QuartzJobFormView(IFormViewModel<QuartzJobDTO> formViewModel) {
-    super(formViewModel);
+  public QuartzJobFormView(IFormViewModel<QuartzJobDTO> formViewModel,
+                           ViewFactory viewFactory) {
+    super(formViewModel, viewFactory);
   }
 
   @Override

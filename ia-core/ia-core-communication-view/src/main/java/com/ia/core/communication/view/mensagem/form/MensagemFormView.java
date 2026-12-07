@@ -7,6 +7,7 @@ import com.ia.core.communication.service.model.mensagem.dto.MensagemDTO;
 import com.ia.core.communication.service.model.mensagem.dto.MensagemTranslator;
 import com.ia.core.communication.view.mensagem.component.VariableSidebarComponent;
 import com.ia.core.view.components.form.FormView;
+import com.ia.core.view.components.dialog.factory.ViewFactory;
 import com.ia.core.view.components.form.viewModel.IFormViewModel;
 import com.vaadin.flow.component.combobox.ComboBox;
 import com.vaadin.flow.component.textfield.TextArea;
@@ -35,8 +36,9 @@ public class MensagemFormView extends FormView<MensagemDTO> {
   /**
    * @param formViewModel ViewModel do formulário
    */
-  public MensagemFormView(IFormViewModel<MensagemDTO> formViewModel) {
-    super(formViewModel);
+  public MensagemFormView(IFormViewModel<MensagemDTO> formViewModel,
+                          ViewFactory viewFactory) {
+    super(formViewModel, viewFactory);
   }
 
   @Override

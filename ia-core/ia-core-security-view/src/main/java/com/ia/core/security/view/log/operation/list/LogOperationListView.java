@@ -14,6 +14,13 @@ import com.vaadin.flow.data.provider.ConfigurableFilterDataProvider;
 import com.vaadin.flow.data.provider.DataProvider;
 import com.vaadin.flow.data.renderer.ComponentRenderer;
 import com.vaadin.flow.data.renderer.Renderer;
+import com.ia.core.view.components.dialog.factory.ViewFactory;
+import com.ia.core.view.components.dialog.confirm.ConfirmDialogViewFactory;
+import com.ia.core.view.components.dialog.exception.ExceptionDialogViewFactory;
+import com.ia.core.view.components.dialog.frame.FrameDialogViewFactory;
+import com.ia.core.view.components.dialog.information.InformationDialogViewFactory;
+import com.ia.core.view.help.dialog.HelpDialogViewFactory;
+import com.ia.core.view.utils.ReportUtils;
 /**
  * View para exibição e manipulação de log operation list.
  * <p>
@@ -74,7 +81,14 @@ public class LogOperationListView
     LogOperationFormViewModel logOperationFormViewModel = getViewModel()
         .getLogOperationFormViewModel();
     logOperationFormViewModel.setModel(log);
-    return new LogOperationFormView(logOperationFormViewModel);
+    return new LogOperationFormView(logOperationFormViewModel,
+        new ViewFactory(
+            new InformationDialogViewFactory(),
+            new FrameDialogViewFactory(),
+            new ExceptionDialogViewFactory(),
+            new ConfirmDialogViewFactory(),
+            new HelpDialogViewFactory(),
+            new ReportUtils(new FrameDialogViewFactory())));
   }
 
   /**

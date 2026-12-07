@@ -7,7 +7,6 @@ import com.ia.core.service.dto.filter.FilterRequestDTO;
 import com.ia.core.service.dto.request.SearchRequestDTO;
 import com.ia.core.service.util.JsonUtil;
 import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
 
 import java.util.Collection;
@@ -23,25 +22,22 @@ import java.util.List;
  * @since 1.0
  */
 
-@Slf4j
 @RequiredArgsConstructor
 public abstract class CoreAuthorizationManager
     implements CoreSecurityAuthorizationManager {
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(CoreAuthorizationManager.class);
 
-    private static InheritableThreadLocal<Boolean> updateEnabled;
-    private static InheritableThreadLocal<Boolean> deleteEnabled;
-    private static InheritableThreadLocal<Boolean> createEnabled;
-    private static InheritableThreadLocal<Boolean> readEnabled;
 
-    static {
-        CoreAuthorizationManager.updateEnabled = new InheritableThreadLocal<Boolean>();
-        CoreAuthorizationManager.deleteEnabled = new InheritableThreadLocal<Boolean>();
-        CoreAuthorizationManager.createEnabled = new InheritableThreadLocal<Boolean>();
-        CoreAuthorizationManager.readEnabled = new InheritableThreadLocal<Boolean>();
-        CoreAuthorizationManager.updateEnabled.set(false);
-        CoreAuthorizationManager.deleteEnabled.set(false);
-        CoreAuthorizationManager.createEnabled.set(false);
-        CoreAuthorizationManager.readEnabled.set(false);
+    private InheritableThreadLocal<Boolean> updateEnabled = new InheritableThreadLocal<>();
+    private InheritableThreadLocal<Boolean> deleteEnabled = new InheritableThreadLocal<>();
+    private InheritableThreadLocal<Boolean> createEnabled = new InheritableThreadLocal<>();
+    private InheritableThreadLocal<Boolean> readEnabled = new InheritableThreadLocal<>();
+
+    {
+        updateEnabled.set(false);
+        deleteEnabled.set(false);
+        createEnabled.set(false);
+        readEnabled.set(false);
     }
 
     private final ContextRegistry contextRegistry;
@@ -81,7 +77,7 @@ public abstract class CoreAuthorizationManager
      */
     @Override
     public void setUpdateEnabled(boolean updateEnabled) {
-        CoreAuthorizationManager.updateEnabled.set(updateEnabled);
+        this.updateEnabled.set(updateEnabled);
     }
 
     /**
@@ -98,7 +94,7 @@ public abstract class CoreAuthorizationManager
      */
     @Override
     public void setDeleteEnabled(boolean deleteEnabled) {
-        CoreAuthorizationManager.deleteEnabled.set(deleteEnabled);
+        this.deleteEnabled.set(deleteEnabled);
     }
 
     /**
@@ -115,7 +111,7 @@ public abstract class CoreAuthorizationManager
      */
     @Override
     public void setCreateEnabled(boolean createEnabled) {
-        CoreAuthorizationManager.createEnabled.set(createEnabled);
+        this.createEnabled.set(createEnabled);
     }
 
     /**
@@ -132,7 +128,7 @@ public abstract class CoreAuthorizationManager
      */
     @Override
     public void setReadEnabled(boolean readEnabled) {
-        CoreAuthorizationManager.readEnabled.set(readEnabled);
+        this.readEnabled.set(readEnabled);
     }
 
     public HasContext getCurrentContexts() {

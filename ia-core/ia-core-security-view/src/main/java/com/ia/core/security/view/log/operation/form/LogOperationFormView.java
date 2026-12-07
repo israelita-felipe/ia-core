@@ -5,6 +5,7 @@ import com.ia.core.security.service.model.log.operation.LogOperationTranslator;
 import com.ia.core.view.components.form.FormView;
 import com.ia.core.view.components.form.viewModel.IFormViewModel;
 import com.vaadin.flow.component.textfield.TextField;
+import com.ia.core.view.components.dialog.factory.ViewFactory;
 /**
  * View para exibição e manipulação de log operation form.
  * <p>
@@ -19,8 +20,8 @@ public class LogOperationFormView
   /**
    * @param viewModel
    */
-  public LogOperationFormView(IFormViewModel<LogOperationDTO> viewModel) {
-    super(viewModel);
+  public LogOperationFormView(IFormViewModel<LogOperationDTO> viewModel, ViewFactory viewFactory) {
+    super(viewModel, viewFactory);
   }
 
   /**
@@ -28,7 +29,7 @@ public class LogOperationFormView
    */
   protected LogOperationDetailsFormView createDetailsFormField() {
     LogOperationDetailsFormView field = new LogOperationDetailsFormView(getViewModel()
-        .getLogOperationDetailsViewModel());
+        .getLogOperationDetailsViewModel(), viewFactory);
     add(field, 6);
     return field;
 

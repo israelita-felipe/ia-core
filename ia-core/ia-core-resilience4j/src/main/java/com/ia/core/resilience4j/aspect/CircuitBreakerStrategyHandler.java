@@ -6,7 +6,6 @@ import com.ia.core.resilience4j.profile.ResilienceProfile;
 import io.github.resilience4j.circuitbreaker.CallNotPermittedException;
 import io.github.resilience4j.circuitbreaker.CircuitBreaker;
 import io.github.resilience4j.circuitbreaker.CircuitBreakerConfig;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 
 import java.io.IOException;
@@ -32,9 +31,10 @@ import java.util.function.Supplier;
  * @author Israel Araújo
  * @since 1.0.0
  */
-@Slf4j
 @Component
 public class CircuitBreakerStrategyHandler extends AbstractResilienceStrategyHandler<CircuitBreaker> {
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(CircuitBreakerStrategyHandler.class);
+
 
     /**
      * Creates or resolves a CircuitBreaker instance for the given context.

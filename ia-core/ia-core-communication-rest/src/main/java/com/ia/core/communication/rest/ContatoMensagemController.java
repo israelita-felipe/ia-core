@@ -7,7 +7,6 @@ import com.ia.core.resilience4j.annotation.Resilient;
 import com.ia.core.resilience4j.profile.ResilienceProfile;
 import com.ia.core.rest.control.DefaultBaseController;
 import io.swagger.v3.oas.annotations.tags.Tag;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -27,13 +26,14 @@ import org.springframework.web.bind.annotation.RestController;
  * @author Israel Araújo
  * @since 1.0.0
  */
-@Slf4j
 @Tag(name = "ContatoMensagem",
      description = "Gerenciamento de contatos de mensagens")
 @RestController
 @RequestMapping("/api/${api.version}/contato/mensagem")
 public class ContatoMensagemController
   extends DefaultBaseController<ContatoMensagem, ContatoMensagemDTO> {
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(ContatoMensagemController.class);
+
 
   /**
    * Construtor com dependência do serviço de contatos de mensagem.

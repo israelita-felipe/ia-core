@@ -4,16 +4,20 @@ import com.ia.core.communication.service.model.mensagem.dto.MensagemDTO;
 import com.ia.core.communication.view.mensagem.MensagemManager;
 import com.ia.core.communication.view.mensagem.form.MensagemFormView;
 import com.ia.core.communication.view.mensagem.list.MensagemListView;
+import com.ia.core.view.components.dialog.confirm.ConfirmDialogViewFactory;
 import com.ia.core.view.components.form.IFormView;
 import com.ia.core.view.components.form.viewModel.IFormViewModel;
 import com.ia.core.view.components.list.IListView;
 import com.ia.core.view.components.list.viewModel.IListViewModel;
 import com.ia.core.view.components.page.PageView;
 import com.ia.core.view.components.page.viewModel.IPageViewModel.PageAction;
+import com.ia.core.view.help.dialog.HelpDialogViewFactory;
+import com.ia.core.view.utils.ReportUtils;
 import com.vaadin.flow.component.icon.VaadinIcon;
 
 import java.util.Collection;
 import java.util.List;
+import com.ia.core.view.components.dialog.factory.ViewFactory;
 
 /**
  * Página principal para visualização de Mensagens.
@@ -29,13 +33,14 @@ public class MensagemPageView
   /** Rota */
   public static final String ROUTE = "mensagem";
 
-  public MensagemPageView(MensagemPageViewModel viewModel) {
-    super(viewModel);
+  public MensagemPageView(MensagemPageViewModel viewModel,
+                                    ViewFactory viewFactory) {
+    super(viewModel, viewFactory);
   }
 
   @Override
   public IFormView<MensagemDTO> createFormView(IFormViewModel<MensagemDTO> formViewModel) {
-    return new MensagemFormView(formViewModel);
+    return new MensagemFormView(formViewModel, viewFactory);
   }
 
   @Override

@@ -1,5 +1,6 @@
 package com.ia.core.view.components.editor.formEditor;
 
+import com.ia.core.view.components.dialog.factory.ViewFactory;
 import com.ia.core.view.components.editor.EditorView;
 import com.ia.core.view.components.editor.formEditor.viewModel.IFormEditorViewModel;
 import com.ia.core.view.components.editor.viewModel.IEditorViewModel;
@@ -21,9 +22,11 @@ public abstract class FormEditorView<T extends Serializable>
 
   /**
    * @param viewModel {@link IEditorViewModel} do editor
+   * @param helpDialogViewFactory fábrica de diálogos de ajuda
    */
-  public FormEditorView(IEditorViewModel<T> viewModel) {
-    super(viewModel);
+  public FormEditorView(IEditorViewModel<T> viewModel,
+                        ViewFactory viewFactory) {
+      super(viewModel, viewFactory);
   }
 
   @Override

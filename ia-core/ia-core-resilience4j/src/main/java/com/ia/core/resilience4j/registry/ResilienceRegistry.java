@@ -16,7 +16,6 @@ import io.github.resilience4j.timelimiter.TimeLimiter;
 import io.github.resilience4j.timelimiter.TimeLimiterConfig;
 import jakarta.annotation.PostConstruct;
 import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 
 import java.time.Duration;
@@ -40,10 +39,11 @@ import java.util.concurrent.ConcurrentHashMap;
  * @author Israel Araújo
  * @since 1.0.0
  */
-@Slf4j
 @Component
 @RequiredArgsConstructor
 public class ResilienceRegistry {
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(ResilienceRegistry.class);
+
 
     private final ResilienceProperties properties;
 

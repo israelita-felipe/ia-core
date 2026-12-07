@@ -11,6 +11,7 @@ import com.vaadin.flow.component.icon.VaadinIcon;
 import com.vaadin.flow.component.tabs.TabSheet;
 
 import java.time.ZoneId;
+import com.ia.core.view.components.dialog.factory.ViewFactory;
 /**
  * View para exibição e manipulação de periodicidade form.
  * <p>
@@ -30,8 +31,8 @@ public class PeriodicidadeFormView
   /**
    * @param viewModel
    */
-  public PeriodicidadeFormView(IFormViewModel<PeriodicidadeDTO> viewModel) {
-    super(viewModel);
+  public PeriodicidadeFormView(IFormViewModel<PeriodicidadeDTO> viewModel, ViewFactory viewFactory) {
+    super(viewModel, viewFactory);
   }
 
   /**
@@ -73,7 +74,7 @@ public class PeriodicidadeFormView
                                                                 String help,
                                                                 IntervaloTemporalFormViewModel intervaloTemporalFormViewModel,
                                                                 FormLayout layout) {
-    IntervaloTemporalFormView field = new IntervaloTemporalFormView(intervaloTemporalFormViewModel);
+    IntervaloTemporalFormView field = new IntervaloTemporalFormView(intervaloTemporalFormViewModel, viewFactory);
     setHelp(field, help);
     layout.add(field, 6);
     bind("intervaloBase", field);
@@ -90,7 +91,7 @@ public class PeriodicidadeFormView
                                                     String help,
                                                     RecorrenciaFormViewModel recorrenciaFormViewModel,
                                                     FormLayout layout) {
-    RecorrenciaFormView field = new RecorrenciaFormView(recorrenciaFormViewModel);
+    RecorrenciaFormView field = new RecorrenciaFormView(recorrenciaFormViewModel, viewFactory);
     setHelp(field, help);
     layout.add(field, 6);
     bind("regra", field);

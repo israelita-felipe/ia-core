@@ -23,6 +23,7 @@ public final class SchedulerConfigTranslator {
         public static final String SCHEDULER_CONFIG = "scheduler.config.help";
         public static final String PERIODICIDADE = "periodicidade.help";
         public static final String JOB_CLASS_NAME = "job.class.name.help";
+        public static final String PARAMETERS = "parameters.help";
     }
 
     /**
@@ -36,6 +37,7 @@ public final class SchedulerConfigTranslator {
     public static final String SCHEDULER_CONFIG = "scheduler.config";
     public static final String PERIODICIDADE = "periodicidade";
     public static final String JOB_CLASS_NAME = "job.class.name";
+    public static final String PARAMETERS = "parameters";
 
     /**
      * Validation message keys
@@ -52,6 +54,9 @@ public final class SchedulerConfigTranslator {
     public static final class RULE {
         public static final String CLASSE_NAO_ENCONTRADA = "scheduler.rule.classe.nao.encontrada";
         public static final String PERIODICIDADE_INVALIDA = "scheduler.rule.periodicidade.invalida";
+        public static final String PARAM_KEY_PATTERN = "scheduler.rule.param.key.pattern";
+        public static final String PARAM_VALUE_LENGTH = "scheduler.rule.param.value.length";
+        public static final String PARAM_RESERVED_KEY = "scheduler.rule.param.reserved.key";
     }
 
     /**

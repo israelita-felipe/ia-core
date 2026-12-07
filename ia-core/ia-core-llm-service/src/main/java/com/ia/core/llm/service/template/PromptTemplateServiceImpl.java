@@ -4,7 +4,6 @@ import com.ia.core.llm.model.prompt.FinalidadePromptEnum;
 import com.ia.core.llm.model.template.Template;
 import com.ia.core.llm.model.template.TemplateParameterEnum;
 import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.ai.chat.messages.Message;
 import org.springframework.ai.chat.prompt.Prompt;
 import org.springframework.ai.chat.prompt.PromptTemplate;
@@ -23,10 +22,11 @@ import java.util.Optional;
  * @author Israel Araújo
  * @since 1.0.0
  */
-@Slf4j
 @Service
 @RequiredArgsConstructor
 public class PromptTemplateServiceImpl implements PromptTemplateService {
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(PromptTemplateServiceImpl.class);
+
 
   private final TemplateRepository templateRepository;
 

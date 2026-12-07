@@ -1,6 +1,7 @@
 package com.ia.core.llm.service.agente;
 
-import com.ia.core.llm.service.chat.ChatService;
+import com.ia.core.llm.service.session.LlmSessionService;
+import com.ia.core.llm.service.chat.LlmChatService;
 import com.ia.core.llm.service.model.agente.RequisicaoConstrucaoOntologiaDTO;
 import com.ia.core.llm.service.model.agente.ResultadoConstrucaoOntologiaDTO;
 import com.ia.core.llm.service.model.ontologia.EstatisticasOntologiaDTO;
@@ -9,7 +10,6 @@ import com.ia.core.llm.service.model.ontologia.ResultadoValidacaoDTO;
 import com.ia.core.owl.service.DefaultOwlService;
 import com.ia.core.owl.service.model.axioma.AxiomaDTO;
 import com.ia.core.owl.service.validation.LoopLLMRaciocinador;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.ai.tool.annotation.Tool;
 import org.springframework.ai.tool.annotation.ToolParam;
 import org.springframework.stereotype.Service;
@@ -29,17 +29,19 @@ import java.util.concurrent.ConcurrentHashMap;
  * @author Israel Araújo
  * @since 1.0.0
  */
-@Slf4j
 @Service
 public class AgenteConstrutorOntologiaService extends AgenteConversacionalOntologiaService {
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(AgenteConstrutorOntologiaService.class);
+
 
   private final Map<String, JobConstrucao> jobsAtivos = new ConcurrentHashMap<>();
 
   public AgenteConstrutorOntologiaService(
-                                          DefaultOwlService owlService,
-                                          LoopLLMRaciocinador reasonerLoop,
-                                          ChatService chatService) {
-    super(owlService, reasonerLoop, chatService);
+      DefaultOwlService owlService,
+      LoopLLMRaciocinador reasonerLoop,
+      LlmChatService llmChatService,
+      LlmSessionService llmSessionService) {
+    super(owlService, reasonerLoop, llmChatService, llmSessionService);
   }
 
   @Tool(description = "Inicia um job assíncrono de construção de ontologia OWL 2 DL a partir de um corpus de texto. " +

@@ -6,6 +6,8 @@ import com.ia.core.security.service.model.privilege.PrivilegeDTO;
 import com.ia.core.security.service.model.role.RolePrivilegeDTO;
 import com.ia.core.service.dto.entity.AbstractBaseEntityDTO;
 import com.ia.core.service.dto.request.SearchRequestDTO;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 import lombok.AllArgsConstructor;
@@ -48,13 +50,21 @@ public class UserDTO
     /**
      * Código do usuário
      */
-    @NotNull(message = UserTranslator.VALIDATION.USER_CODE_REQUIRED)
+    @NotBlank(message = UserTranslator.VALIDATION.USER_CODE_REQUIRED)
     @Size(min = 3, max = 50, message = UserTranslator.VALIDATION.USER_CODE_SIZE)
     private String userCode;
+
+    /**
+     * Email do usuário
+     */
+    @Email(message = UserTranslator.VALIDATION.EMAIL_INVALID)
+    @NotBlank(message = UserTranslator.VALIDATION.EMAIL_REQUIRED)
+    private String email;
+
     /**
      * Senha do usuário
      */
-    @Size(min = 6, max = 100, message = UserTranslator.VALIDATION.PASSWORD_SIZE)
+    @Size(min = 8, max = 100, message = UserTranslator.VALIDATION.PASSWORD_SIZE)
     private String password;
     @Default
     private boolean enabled = true;

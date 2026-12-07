@@ -9,6 +9,7 @@ import com.ia.core.view.components.form.viewModel.IFormViewModel;
 import com.ia.core.view.components.list.IListView;
 import com.ia.core.view.components.list.viewModel.IListViewModel;
 import com.ia.core.view.components.page.viewModel.IPageViewModel;
+import com.ia.core.view.components.dialog.factory.ViewFactory;
 
 /**
  * View para exibição e manipulação de agente page.
@@ -29,13 +30,13 @@ public class AgentePageView
   /**
    * @param viewModel
    */
-  public AgentePageView(IPageViewModel<AgenteDTO> viewModel) {
-    super(viewModel);
+  public AgentePageView(IPageViewModel<AgenteDTO> viewModel, ViewFactory viewFactory) {
+    super(viewModel, viewFactory);
   }
 
   @Override
   public IFormView<AgenteDTO> createFormView(IFormViewModel<AgenteDTO> formViewModel) {
-    return new AgenteFormView(formViewModel);
+    return new AgenteFormView(formViewModel, viewFactory);
   }
 
   @Override

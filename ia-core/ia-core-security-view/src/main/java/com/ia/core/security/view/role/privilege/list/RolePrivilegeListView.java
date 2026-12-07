@@ -3,6 +3,7 @@ package com.ia.core.security.view.role.privilege.list;
 import com.ia.core.security.service.model.role.RolePrivilegeDTO;
 import com.ia.core.view.components.list.ListView;
 import com.ia.core.view.components.list.viewModel.IListViewModel;
+import com.ia.core.view.components.dialog.factory.ViewFactory;
 /**
  * View para exibição e manipulação de role privilege list.
  * <p>

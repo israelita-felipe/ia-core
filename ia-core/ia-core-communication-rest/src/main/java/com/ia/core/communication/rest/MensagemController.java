@@ -14,7 +14,7 @@ import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.HttpServletRequest;
-import lombok.extern.slf4j.Slf4j;
+import jakarta.validation.Valid;
 import org.springframework.dao.DataAccessException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -39,13 +39,14 @@ import org.springframework.web.bind.annotation.*;
  * @author Israel Araújo
  * @since 1.0.0
  */
-@Slf4j
 @Tag(name = "Mensagem",
       description = "Gerenciamento de mensagens de comunicação")
 @RestController
 @RequestMapping("/api/${api.version}/mensagem")
 public class MensagemController
   extends DefaultBaseController<Mensagem, MensagemDTO> {
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(MensagemController.class);
+
 
   /**
    * Construtor com dependência do serviço de mensagens.
@@ -94,7 +95,7 @@ public class MensagemController
     @SecurityRequirement(name = "Token de Autenticação")
     @PostMapping("/enviar")
     public ResponseEntity<MensagemDTO> enviar(
-        @RequestBody MensagemDTO dto,
+        @Valid @RequestBody MensagemDTO dto,
         HttpServletRequest request) {
         log.info("Recebida requisição para enviar mensagem via {}",
                 dto.getTipoCanal());
@@ -129,7 +130,7 @@ public class MensagemController
     @SecurityRequirement(name = "Token de Autenticação")
     @PostMapping("/enviar-massa")
     public ResponseEntity<?> enviarEmMassa(
-        @RequestBody EnvioMensagemRequestDTO dto,
+        @Valid @RequestBody EnvioMensagemRequestDTO dto,
         HttpServletRequest request) {
         log.info("Recebida requisição para enviar mensagens em massa");
         return ResponseEntity.ok(getService().enviarEmMassa(dto));

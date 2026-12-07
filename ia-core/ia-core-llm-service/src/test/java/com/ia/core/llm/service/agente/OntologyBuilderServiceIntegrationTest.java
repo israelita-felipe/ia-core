@@ -1,9 +1,11 @@
 package com.ia.core.llm.service.agente;
 
-import com.ia.core.llm.service.chat.ChatService;
+import com.ia.core.llm.service.chat.LlmChatService;
+import com.ia.core.llm.service.model.chat.LlmChatRequestDTO;
+import com.ia.core.llm.service.model.chat.LlmChatResponseDTO;
 import com.ia.core.llm.service.template.TemplateService;
+import com.ia.core.llm.service.tool.owl.OwlTool;
 import com.ia.core.owl.service.DefaultOwlService;
-import com.ia.core.owl.service.tool.base.OwlConstructorTool;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
@@ -13,13 +15,15 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.test.context.TestPropertySource;
 
-import java.util.List;
-
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.when;
 
+/**
+ * Integration tests for {@link OntologyBuilderService}.
+ *
+ * @author Israel Araújo
+ */
 @ExtendWith(MockitoExtension.class)
 @TestPropertySource(properties = {
     "spring.datasource.url=jdbc:hsqldb:mem:testdb;DB_CLOSE_DELAY=-1",
@@ -33,7 +37,7 @@ class OntologyBuilderServiceIntegrationTest {
   private OntologyBuilderService ontologyBuilderService;
 
   @Mock
-  private ChatService chatService;
+  private LlmChatService llmChatService;
 
   @Mock
   private DefaultOwlService owlService;
@@ -42,15 +46,15 @@ class OntologyBuilderServiceIntegrationTest {
   private TemplateService templateService;
 
   @Mock
-  private List<OwlConstructorTool> owlTools;
+  private OwlTool owlTool;
 
   @BeforeEach
   void setUp() {
     ontologyBuilderService = new OntologyBuilderService(
-        chatService,
+        llmChatService,
         owlService,
         templateService,
-        owlTools
+        owlTool
     );
   }
 
@@ -65,8 +69,12 @@ class OntologyBuilderServiceIntegrationTest {
       String corpus = "Animais são seres vivos. Cães são animais.";
       String domain = "biologia";
 
-      when(chatService.ask(anyString(), any(), anyString(), anyString(), any()))
-          .thenReturn("Ontologia construída com classes: Animal, Cachorro");
+      LlmChatResponseDTO responseDto = LlmChatResponseDTO.builder()
+          .resposta("Ontologia construída com classes: Animal, Cachorro")
+          .sessionId(sessionId)
+          .build();
+      when(llmChatService.ask(any(LlmChatRequestDTO.class)))
+          .thenReturn(responseDto);
 
       String result = ontologyBuilderService.buildOntology(sessionId, corpus, domain);
 
@@ -81,8 +89,12 @@ class OntologyBuilderServiceIntegrationTest {
       String corpus = "Livros têm autores.";
       String domain = "biblioteca";
 
-      when(chatService.ask(anyString(), any(), anyString(), anyString(), any()))
-          .thenReturn("SubClassOf(Livro ObjectSomeValuesFrom(temAutor Autor))");
+      LlmChatResponseDTO responseDto = LlmChatResponseDTO.builder()
+          .resposta("SubClassOf(Livro ObjectSomeValuesFrom(temAutor Autor))")
+          .sessionId(sessionId)
+          .build();
+      when(llmChatService.ask(any(LlmChatRequestDTO.class)))
+          .thenReturn(responseDto);
 
       String result = ontologyBuilderService.buildOntology(sessionId, corpus, domain);
 
@@ -95,8 +107,12 @@ class OntologyBuilderServiceIntegrationTest {
       String sessionId = "session-ont-789";
       String feedback = "Adicionar classe Mamífero";
 
-      when(chatService.ask(anyString(), any(), anyString(), anyString(), any()))
-          .thenReturn("SubClassOf(Mamifero Animal)");
+      LlmChatResponseDTO responseDto = LlmChatResponseDTO.builder()
+          .resposta("SubClassOf(Mamifero Animal)")
+          .sessionId(sessionId)
+          .build();
+      when(llmChatService.ask(any(LlmChatRequestDTO.class)))
+          .thenReturn(responseDto);
 
       String result = ontologyBuilderService.refineOntology(sessionId, feedback);
 

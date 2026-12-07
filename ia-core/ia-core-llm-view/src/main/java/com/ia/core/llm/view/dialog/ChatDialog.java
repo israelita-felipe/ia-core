@@ -9,16 +9,16 @@ import com.vaadin.flow.component.orderedlayout.FlexComponent;
 import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.component.textfield.TextArea;
-import lombok.extern.slf4j.Slf4j;
-
+import com.vaadin.flow.server.VaadinService;
 /**
  * Dialog de chat para interação com agentes guiados por ontologia.
  *
  * @author Israel Araújo
  * @since 1.0.0
  */
-@Slf4j
 public class ChatDialog extends Dialog {
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(ChatDialog.class);
+
 
   private final TextArea chatArea;
   private final TextArea mensagemField;
@@ -34,28 +34,27 @@ public class ChatDialog extends Dialog {
     setHeight("600px");
 
     // Header
-    titulo = new H3("Chat com Agente");
+    titulo = new H3(t("llm.chat.dialog.title"));
 
     // Área de chat (somente leitura)
-    chatArea = new TextArea("Conversação");
+    chatArea = new TextArea(t("llm.chat.dialog.conversation"));
     chatArea.setReadOnly(true);
     chatArea.setWidthFull();
     chatArea.setHeight("400px");
-    chatArea.setValue("Bem-vindo ao chat com o agente guiado por ontologia.\n" +
-                     "Digite sua mensagem abaixo para começar.\n\n");
+    chatArea.setValue(t("llm.chat.dialog.welcome"));
 
     // Campo de entrada de mensagem
-    mensagemField = new TextArea("Mensagem");
-    mensagemField.setPlaceholder("Digite sua mensagem aqui...");
+    mensagemField = new TextArea(t("llm.chat.dialog.message"));
+    mensagemField.setPlaceholder(t("llm.chat.dialog.placeholder.message"));
     mensagemField.setWidthFull();
     mensagemField.setHeight("80px");
 
     // Botões
-    enviarButton = new Button("Enviar", VaadinIcon.PAPERPLANE.create());
+    enviarButton = new Button(t("llm.chat.dialog.button.send"), VaadinIcon.PAPERPLANE.create());
     enviarButton.addThemeVariants(ButtonVariant.LUMO_PRIMARY);
     enviarButton.addClickListener(e -> enviarMensagem());
 
-    fecharButton = new Button("Fechar", VaadinIcon.CLOSE.create());
+    fecharButton = new Button(t("llm.chat.dialog.button.close"), VaadinIcon.CLOSE.create());
     fecharButton.addThemeVariants(ButtonVariant.LUMO_TERTIARY);
     fecharButton.addClickListener(e -> close());
 
@@ -147,5 +146,30 @@ public class ChatDialog extends Dialog {
     } else {
       adicionarRespostaAgente(mensagem);
     }
+  }
+
+  /**
+   * Obtém tradução via VaadinService I18NProvider, com fallback para a chave.
+   *
+   * @param chave Chave de tradução
+   * @param params Parâmetros opcionais
+   * @return Texto traduzido ou a própria chave se não houver tradução
+   */
+  private String t(String chave, Object... params) {
+    try {
+      var service = VaadinService.getCurrent();
+      if (service != null) {
+        var instantiator = service.getInstantiator();
+        if (instantiator != null) {
+          var i18nProvider = instantiator.getI18NProvider();
+          if (i18nProvider != null) {
+            return i18nProvider.getTranslation(chave, java.util.Locale.getDefault(), params);
+          }
+        }
+      }
+    } catch (Exception e) {
+      // Ignorar e usar fallback
+    }
+    return chave;
   }
 }

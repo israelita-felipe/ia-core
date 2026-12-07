@@ -9,7 +9,6 @@ import com.ia.core.resilience4j.annotation.Resilient;
 import com.ia.core.resilience4j.profile.ResilienceProfile;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.ai.tool.annotation.Tool;
 import org.springframework.ai.tool.annotation.ToolParam;
 import org.springframework.stereotype.Component;
@@ -36,10 +35,11 @@ import java.util.Map;
  * @author Israel Araújo
  * @since 1.0.0
  */
-@Slf4j
 @Component
 @RequiredArgsConstructor
 public class WhatsAppService implements MensagemProvider {
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(WhatsAppService.class);
+
 
   private final WhatsAppClient whatsAppClient;
   private final CommunicationConfigurationProvider communicationConfigurationProvider;

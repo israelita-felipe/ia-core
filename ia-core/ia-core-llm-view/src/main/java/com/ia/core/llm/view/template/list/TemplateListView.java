@@ -4,6 +4,7 @@ import com.ia.core.llm.service.model.template.TemplateDTO;
 import com.ia.core.llm.service.model.template.TemplateTranslator;
 import com.ia.core.view.components.list.ListView;
 import com.ia.core.view.components.list.viewModel.IListViewModel;
+import com.ia.core.view.components.dialog.factory.ViewFactory;
 /**
  * View para exibição e manipulação de template list.
  * <p>

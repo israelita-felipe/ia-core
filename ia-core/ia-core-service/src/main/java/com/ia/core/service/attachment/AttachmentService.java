@@ -2,18 +2,17 @@ package com.ia.core.service.attachment;
 
 import com.ia.core.model.attachment.Attachment;
 import com.ia.core.service.CrudBaseService;
-import com.ia.core.service.annotations.TransactionalWrite;
 import com.ia.core.service.attachment.dto.AttachmentDTO;
 import com.ia.core.service.dto.DTO;
 import com.ia.core.service.exception.ServiceException;
 import com.ia.core.service.util.ZipUtil;
-import lombok.extern.slf4j.Slf4j;
-
 import java.util.Objects;
 
 import java.io.File;
-import java.io.FileWriter;
+import java.io.IOException;
 import java.nio.file.Files;
+
+import org.springframework.transaction.annotation.Transactional;
 
 /**
  * Serviço para manipulação de anexos/arquivos.
@@ -42,9 +41,10 @@ import java.nio.file.Files;
  * @see AttachmentDTO
  * @since 1.0.0
  */
-@Slf4j
 public class AttachmentService<T extends Attachment, D extends AttachmentDTO<T>>
   extends CrudBaseService<T, D> {
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(AttachmentService.class);
+
 
   /** Diretório padrão para armazenamento de anexos. */
   public static final String ATTACHMENT_DIR = System.getProperty("user.dir")
@@ -62,7 +62,7 @@ public class AttachmentService<T extends Attachment, D extends AttachmentDTO<T>>
     super(Objects.requireNonNull(config, "config não pode ser null"));
   }
 
-  @TransactionalWrite
+  @Transactional
   @Override
   public void delete(Long id)
     throws ServiceException {
@@ -151,62 +151,40 @@ public class AttachmentService<T extends Attachment, D extends AttachmentDTO<T>>
     return dto;
   }
 
-  @TransactionalWrite
+  @Transactional(rollbackFor = Exception.class)
   @Override
   public D save(D toSave)
     throws ServiceException {
-    log.debug("Salvando anexo: {}", toSave.getFilename());
-    ServiceException ex = new ServiceException();
-    D saved = null;
-    try {
-      saved = super.save(toSave);
-      if (toSave.hasContent()) {
-        Long id = saved.getId();
-        if (id == null) {
-          throw new ServiceException("ID do anexo salvo não pode ser null");
-        }
-        log.debug("Escrevendo conteúdo do anexo no disco, id: {}", id);
-        try (FileWriter fw = new FileWriter(getFile(id))) {
-          fw.write(toSave.getContent());
-        }
-        log.info("Anexo salvo com sucesso no disco, id: {}", id);
-      }
-    } catch (ServiceException e) {
-      if (saved != null) {
-        Long id = saved.getId();
-        // Se for um novo registro (toSave.getId() == null) e o arquivo foi criado, deleta o arquivo.
-        // Evita deletar quando ocorre erro em atualização de registro existente.
-        if (id != null && toSave.getId() == null && exists(id)) {
-          try {
-            log.debug("Rollback: deletando arquivo criado com erro, id: {}", id);
-            delete(saved.getId());
-          } catch (ServiceException e2) {
-            log.error("Erro ao fazer rollback do arquivo, id: {}", id, e2);
-            ex.add(e2);
-          }
-        }
-      }
-      log.error("Erro ao salvar anexo: {}", toSave.getFilename(), e);
-      ex.add(e);
-    } catch (java.io.IOException e) {
-      if (saved != null) {
-        Long id = saved.getId();
-        // Se for um novo registro (toSave.getId() == null) e o arquivo foi criado, deleta o arquivo.
-        // Evita deletar quando ocorre erro em atualização de registro existente.
-        if (id != null && toSave.getId() == null && exists(id)) {
-          try {
-            log.debug("Rollback: deletando arquivo criado com erro, id: {}", id);
-            delete(saved.getId());
-          } catch (ServiceException e2) {
-            log.error("Erro ao fazer rollback do arquivo, id: {}", id, e2);
-            ex.add(e2);
-          }
-        }
-      }
-      log.error("Erro ao salvar anexo: {}", toSave.getFilename(), e);
-      ex.add(e);
+    Objects.requireNonNull(toSave, "DTO não pode ser null");
+    Objects.requireNonNull(toSave.getFilename(), "Nome do arquivo não pode ser null");
+    if (toSave.getFilename().isBlank()) {
+      throw new ServiceException("Nome do anexo não pode ser em branco");
     }
-    throwIfHasErrors(ex);
+    if (toSave.hasContent() && (toSave.getContent() == null || toSave.getContent().isBlank())) {
+      throw new ServiceException("Conteúdo do anexo não pode ser null ou vazio");
+    }
+
+    log.debug("Salvando anexo: {}", toSave.getFilename());
+    D saved = super.save(toSave);
+    if (saved == null || saved.getId() == null) {
+      throw new ServiceException("ID do anexo salvo não pode ser null");
+    }
+    if (toSave.hasContent()) {
+      Long id = saved.getId();
+      log.debug("Escrevendo conteúdo do anexo no disco, id: {}", id);
+      try {
+        Files.writeString(getFile(id).toPath(), toSave.getContent());
+      } catch (IOException e) {
+        try {
+          getFile(id).delete();
+        } catch (Exception ex) {
+          log.debug("Não foi possível deletar arquivo parcial, id: {}", id, ex);
+        }
+        log.error("Erro ao salvar anexo: {}", toSave.getFilename(), e);
+        throw new ServiceException("SERVICE_EXCEPTION", "Erro ao escrever anexo no disco", e);
+      }
+      log.info("Anexo salvo com sucesso no disco, id: {}", id);
+    }
     return saved;
   }
 

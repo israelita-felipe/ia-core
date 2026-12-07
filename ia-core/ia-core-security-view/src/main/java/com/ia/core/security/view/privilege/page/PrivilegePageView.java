@@ -9,6 +9,7 @@ import com.ia.core.view.components.form.viewModel.IFormViewModel;
 import com.ia.core.view.components.list.IListView;
 import com.ia.core.view.components.list.viewModel.IListViewModel;
 import com.ia.core.view.components.page.viewModel.IPageViewModel;
+import com.ia.core.view.components.dialog.factory.ViewFactory;
 
 /**
  * View de Página de {@link PrivilegeDTO}
@@ -27,13 +28,13 @@ public class PrivilegePageView
   /**
    * @param viewModel View Model da página
    */
-  public PrivilegePageView(IPageViewModel<PrivilegeDTO> viewModel) {
-    super(viewModel);
+  public PrivilegePageView(IPageViewModel<PrivilegeDTO> viewModel, ViewFactory viewFactory) {
+    super(viewModel, viewFactory);
   }
 
   @Override
   public IFormView<PrivilegeDTO> createFormView(IFormViewModel<PrivilegeDTO> formViewModel) {
-    return new PrivilegeFormView(formViewModel);
+    return new PrivilegeFormView(formViewModel, viewFactory);
   }
 
   @Override

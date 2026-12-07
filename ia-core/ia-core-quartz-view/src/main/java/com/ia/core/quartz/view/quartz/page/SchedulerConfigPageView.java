@@ -9,6 +9,7 @@ import com.ia.core.view.components.form.viewModel.IFormViewModel;
 import com.ia.core.view.components.list.IListView;
 import com.ia.core.view.components.list.viewModel.IListViewModel;
 import com.ia.core.view.components.page.viewModel.IPageViewModel;
+import com.ia.core.view.components.dialog.factory.ViewFactory;
 /**
  * View para exibição e manipulação de scheduler config page.
  * <p>
@@ -27,13 +28,13 @@ public class SchedulerConfigPageView
   /**
    * @param viewModel
    */
-  public SchedulerConfigPageView(IPageViewModel<SchedulerConfigDTO> viewModel) {
-    super(viewModel);
+  public SchedulerConfigPageView(IPageViewModel<SchedulerConfigDTO> viewModel, ViewFactory viewFactory) {
+    super(viewModel, viewFactory);
   }
 
   @Override
   public IFormView<SchedulerConfigDTO> createFormView(IFormViewModel<SchedulerConfigDTO> formViewModel) {
-    return new SchedulerConfigFormView(formViewModel);
+    return new SchedulerConfigFormView(formViewModel, viewFactory);
   }
 
   @Override

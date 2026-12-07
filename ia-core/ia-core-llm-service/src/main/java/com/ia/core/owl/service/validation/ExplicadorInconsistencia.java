@@ -1,7 +1,6 @@
 package com.ia.core.owl.service.validation;
 
 import com.ia.core.llm.service.model.ontologia.ExplicacaoInconsistenciaDTO;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
@@ -15,9 +14,10 @@ import java.util.List;
  * @author Israel Araújo
  * @since 1.0.0
  */
-@Slf4j
 @Service
 public class ExplicadorInconsistencia {
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(ExplicadorInconsistencia.class);
+
 
   public ExplicadorInconsistencia() {
   }

@@ -13,7 +13,6 @@ import io.github.resilience4j.ratelimiter.RateLimiterRegistry;
 import io.github.resilience4j.retry.RetryRegistry;
 import io.github.resilience4j.timelimiter.TimeLimiterRegistry;
 import io.micrometer.core.instrument.MeterRegistry;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
@@ -29,11 +28,12 @@ import org.springframework.context.annotation.EnableAspectJAutoProxy;
  * @author Israel Araújo
  * @since 1.0.0
  */
-@Slf4j
 @Configuration
 @EnableAspectJAutoProxy
 @EnableConfigurationProperties(ResilienceProperties.class)
 public class ResilienceAutoConfiguration {
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(ResilienceAutoConfiguration.class);
+
 
     @Bean
     @ConditionalOnMissingBean

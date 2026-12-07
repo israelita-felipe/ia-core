@@ -3,7 +3,6 @@ package com.ia.core.flyway.service.flywayexecution;
 import com.ia.core.flyway.model.FlywayExecution;
 import com.ia.core.flyway.service.model.flywayexecution.dto.FlywayExecutionDTO;
 import com.ia.core.flyway.service.model.flywayexecution.dto.FlywayExecutionTranslator;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
 /**
@@ -16,10 +15,11 @@ import org.springframework.stereotype.Service;
  * @author Israel Araújo
  * @since 1.0.0
  */
-@Slf4j
 @Service
 public class FlywayExecutionService
     extends AbstractFlywayExecutionService<FlywayExecution, FlywayExecutionDTO<FlywayExecution>> {
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(FlywayExecutionService.class);
+
 
     /**
      * @param config configuracao do servico (nao pode ser nula)

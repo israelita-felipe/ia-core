@@ -5,14 +5,14 @@ import com.ia.core.communication.model.mensagem.TipoCanal;
 import com.ia.core.communication.service.estrategia.EstrategiaEnvio;
 import com.ia.core.communication.service.mensagem.ResultadoEnvio;
 import com.ia.core.communication.service.model.mensagem.dto.MensagemDTO;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 
 import java.time.LocalDateTime;
 
-@Slf4j
 @Component
 public class EstrategiaTwitterX extends EstrategiaEnvio {
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(EstrategiaTwitterX.class);
+
 
     public EstrategiaTwitterX(TwitterXService provider) {
         super(provider);

@@ -6,7 +6,6 @@ import com.ia.core.resilience4j.profile.ResilienceProfile;
 import io.github.resilience4j.retry.Retry;
 import io.github.resilience4j.retry.RetryConfig;
 import io.github.resilience4j.core.IntervalFunction;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 
 import java.io.IOException;
@@ -33,9 +32,10 @@ import java.util.function.Supplier;
  * @author Israel Araújo
  * @since 1.0.0
  */
-@Slf4j
 @Component
 public class RetryStrategyHandler extends AbstractResilienceStrategyHandler<Retry> {
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(RetryStrategyHandler.class);
+
 
     /**
       * Creates or resolves a Retry instance for the given context.

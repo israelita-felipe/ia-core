@@ -4,7 +4,6 @@ import com.ia.core.llm.model.prompt.Prompt;
 import com.ia.core.llm.service.model.prompt.PromptDTO;
 import com.ia.core.llm.service.model.prompt.PromptUseCase;
 import com.ia.core.service.CrudBaseService;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
 import java.util.Objects;
@@ -18,11 +17,12 @@ import java.util.Objects;
  * @author Israel Araújo
  * @since 1.0.0
  */
-@Slf4j
 @Service
 public class PromptService
   extends CrudBaseService<Prompt, PromptDTO>
   implements PromptUseCase {
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(PromptService.class);
+
 
   public PromptService(PromptServiceConfig config) {
     super(Objects.requireNonNull(config, "config não pode ser null"));

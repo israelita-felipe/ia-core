@@ -9,19 +9,23 @@ import com.ia.core.communication.view.grupocontato.GrupoContatoManager;
 import com.ia.core.communication.view.modelomensagem.ModeloMensagemManager;
 import com.ia.core.communication.view.modelomensagem.form.ModeloMensagemFormView;
 import com.ia.core.communication.view.modelomensagem.list.ModeloMensagemListView;
+import com.ia.core.view.components.dialog.confirm.ConfirmDialogViewFactory;
 import com.ia.core.view.components.form.IFormView;
 import com.ia.core.view.components.form.viewModel.IFormViewModel;
 import com.ia.core.view.components.list.IListView;
 import com.ia.core.view.components.list.viewModel.IListViewModel;
 import com.ia.core.view.components.page.PageView;
 import com.ia.core.view.components.page.viewModel.IPageViewModel.PageAction;
+import com.ia.core.view.help.dialog.HelpDialogViewFactory;
 import com.ia.core.view.utils.DataProviderFactory;
+import com.ia.core.view.utils.ReportUtils;
 import com.vaadin.flow.component.combobox.ComboBox;
 import com.vaadin.flow.component.confirmdialog.ConfirmDialog;
 import com.vaadin.flow.component.icon.VaadinIcon;
 
 import java.util.Collection;
 import java.util.List;
+import com.ia.core.view.components.dialog.factory.ViewFactory;
 /**
  * Página principal para visualização de ModeloMensagem.
  * <p>
@@ -35,13 +39,14 @@ import java.util.List;
 public class ModeloMensagemPageView extends PageView<ModeloMensagemDTO> {
   public static final String ROUTE = "modelo-mensagem";
 
-  public ModeloMensagemPageView(ModeloMensagemPageViewModel viewModel) {
-    super(viewModel);
+  public ModeloMensagemPageView(ModeloMensagemPageViewModel viewModel,
+                                    ViewFactory viewFactory) {
+    super(viewModel, viewFactory);
   }
 
   @Override
   public IFormView<ModeloMensagemDTO> createFormView(IFormViewModel<ModeloMensagemDTO> formViewModel) {
-    return new ModeloMensagemFormView(formViewModel);
+    return new ModeloMensagemFormView(formViewModel, viewFactory);
   }
 
   @Override

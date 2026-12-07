@@ -3,6 +3,7 @@ package com.ia.core.flyway.service.model.flywayexecution.dto;
 import com.ia.core.flyway.model.FlywayExecution;
 import com.ia.core.service.dto.AbstractDTO;
 import com.ia.core.service.dto.entity.AbstractBaseEntityDTO;
+import jakarta.validation.constraints.NotBlank;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -45,11 +46,13 @@ public class FlywayExecutionDTO<T extends FlywayExecution> extends AbstractDTO<T
     /**
      * Versão da migração (mapeia para coluna version do Flyway).
      */
+    @NotBlank(message = "version é obrigatório")
     private String migrationVersion;
 
     /**
      * Descrição da migração.
      */
+    @NotBlank(message = "description é obrigatório")
     private String description;
 
     /**

@@ -2,7 +2,6 @@ package com.ia.core.view.feign;
 
 import feign.InvocationHandlerFactory;
 import io.jsonwebtoken.ExpiredJwtException;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.ObjectProvider;
 
 import java.lang.reflect.InvocationHandler;
@@ -26,8 +25,9 @@ import java.util.Map;
  * @see InvocationHandlerFactory
  * @see TokenExpiredHandler
  */
-@Slf4j
 public class ExpiredTokenFeignInvocationHandler implements InvocationHandler {
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(ExpiredTokenFeignInvocationHandler.class);
+
 
     private static final String INVALID_TOKEN_INDICATOR = "invalid token";
 

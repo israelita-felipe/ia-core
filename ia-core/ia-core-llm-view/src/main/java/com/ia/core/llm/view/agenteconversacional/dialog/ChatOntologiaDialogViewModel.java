@@ -1,11 +1,9 @@
 package com.ia.core.llm.view.agenteconversacional.dialog;
 
-import com.ia.core.llm.service.model.agente.ContextConversacaoDTO;
 import com.ia.core.llm.service.model.agente.RespostaAgenteDTO;
+import com.ia.core.llm.service.model.session.LlmSessionDTO;
 import com.ia.core.llm.view.agenteconversacional.AgenteConversacionalManager;
 import com.ia.core.view.components.IViewModel;
-import lombok.extern.slf4j.Slf4j;
-
 /**
  * ViewModel para ChatOntologiaDialog.
  * <p>
@@ -14,11 +12,12 @@ import lombok.extern.slf4j.Slf4j;
  * @author Israel Araújo
  * @since 1.0.0
  */
-@Slf4j
 public class ChatOntologiaDialogViewModel implements IViewModel {
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(ChatOntologiaDialogViewModel.class);
+
 
   private final AgenteConversacionalManager manager;
-  private ContextConversacaoDTO contextoAtual;
+  private LlmSessionDTO contextoAtual;
   private RespostaAgenteDTO ultimaResposta;
 
   public ChatOntologiaDialogViewModel(AgenteConversacionalManager manager) {
@@ -33,7 +32,7 @@ public class ChatOntologiaDialogViewModel implements IViewModel {
     // Na implementação completa, chamaria o serviço REST
   }
 
-  public ContextConversacaoDTO getContextoAtual() {
+  public LlmSessionDTO getContextoAtual() {
     return contextoAtual;
   }
 

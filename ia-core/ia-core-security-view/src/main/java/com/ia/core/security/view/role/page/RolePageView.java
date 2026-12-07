@@ -9,6 +9,7 @@ import com.ia.core.view.components.form.viewModel.IFormViewModel;
 import com.ia.core.view.components.list.IListView;
 import com.ia.core.view.components.list.viewModel.IListViewModel;
 import com.ia.core.view.components.page.viewModel.IPageViewModel;
+import com.ia.core.view.components.dialog.factory.ViewFactory;
 
 /**
  * View para {@link RoleDTO}
@@ -25,13 +26,13 @@ public class RolePageView
   /**
    * @param viewModel View Model
    */
-  public RolePageView(IPageViewModel<RoleDTO> viewModel) {
-    super(viewModel);
+  public RolePageView(IPageViewModel<RoleDTO> viewModel, ViewFactory viewFactory) {
+    super(viewModel, viewFactory);
   }
 
   @Override
   public IFormView<RoleDTO> createFormView(IFormViewModel<RoleDTO> formViewModel) {
-    return new RoleFormView(formViewModel);
+    return new RoleFormView(formViewModel, viewFactory);
   }
 
   @Override

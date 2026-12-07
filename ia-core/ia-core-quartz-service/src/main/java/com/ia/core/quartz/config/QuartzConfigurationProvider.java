@@ -6,7 +6,6 @@ import com.ia.core.service.configuracao.ConfigurationProvider;
 import com.ia.core.service.configuracao.ConfigPropertyUtils;
 import com.ia.core.service.configuracao.dto.ConfiguracaoSistemaDTO;
 import lombok.Getter;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.stereotype.Component;
 
@@ -24,10 +23,11 @@ import java.util.Properties;
  * @author Israel Araújo
  * @since 1.0.0
  */
-@Slf4j
 @Component
 @EnableConfigurationProperties(QuartzProperties.class)
 public class QuartzConfigurationProvider implements ConfigurationProvider {
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(QuartzConfigurationProvider.class);
+
 
 
     @Getter

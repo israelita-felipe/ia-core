@@ -5,7 +5,6 @@ import com.ia.core.flyway.service.configuracao.FlywayProperties;
 import com.ia.core.flyway.service.configuracao.ModuleFlywayProperties;
 import com.ia.core.flyway.service.configuracao.PrefixedMigrationResolver;
 import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
 import org.flywaydb.core.Flyway;
 import org.flywaydb.core.api.Location;
 import org.flywaydb.core.api.MigrationInfo;
@@ -43,9 +42,10 @@ import java.util.concurrent.ConcurrentHashMap;
  * @author Israel Araújo
  * @since 1.0.0
  */
-@Slf4j
 @RequiredArgsConstructor
 public class MultiFlywayMigrationStrategy implements FlywayMigrationStrategy {
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(MultiFlywayMigrationStrategy.class);
+
 
 
     private final FlywayConfigurationProvider flywayConfigurationProvider;
@@ -342,7 +342,6 @@ public class MultiFlywayMigrationStrategy implements FlywayMigrationStrategy {
         configuration.lockRetryCount(globalProperties.getLockRetryCount());
         configuration.connectRetries(globalProperties.getConnectRetries());
         configuration.cleanDisabled(globalProperties.isCleanDisabled());
-        configuration.cleanOnValidationError(globalProperties.isCleanOnValidationError());
 
         // Set the shared history table for all modules (global across all schemas)
         configuration.table(globalProperties.getTable());

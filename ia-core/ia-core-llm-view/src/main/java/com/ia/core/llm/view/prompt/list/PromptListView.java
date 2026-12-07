@@ -4,6 +4,7 @@ import com.ia.core.llm.service.model.prompt.PromptDTO;
 import com.ia.core.llm.service.model.prompt.PromptTranslator;
 import com.ia.core.view.components.list.ListView;
 import com.ia.core.view.components.list.viewModel.IListViewModel;
+import com.ia.core.view.components.dialog.factory.ViewFactory;
 /**
  * View para exibição e manipulação de comando sistema list.
  * <p>

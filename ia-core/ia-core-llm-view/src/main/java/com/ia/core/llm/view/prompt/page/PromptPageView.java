@@ -9,6 +9,7 @@ import com.ia.core.view.components.form.viewModel.IFormViewModel;
 import com.ia.core.view.components.list.IListView;
 import com.ia.core.view.components.list.viewModel.IListViewModel;
 import com.ia.core.view.components.page.viewModel.IPageViewModel;
+import com.ia.core.view.components.dialog.factory.ViewFactory;
 /**
  * View para exibição e manipulação de comando sistema page.
  * <p>
@@ -27,13 +28,13 @@ public class PromptPageView
   /**
    * @param viewModel
    */
-  public PromptPageView(IPageViewModel<PromptDTO> viewModel) {
-    super(viewModel);
+  public PromptPageView(IPageViewModel<PromptDTO> viewModel, ViewFactory viewFactory) {
+    super(viewModel, viewFactory);
   }
 
   @Override
   public IFormView<PromptDTO> createFormView(IFormViewModel<PromptDTO> formViewModel) {
-    return new PromptFormView(formViewModel);
+    return new PromptFormView(formViewModel, viewFactory);
   }
 
   @Override

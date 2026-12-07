@@ -14,6 +14,7 @@ import com.vaadin.flow.component.datepicker.DatePicker;
 import com.vaadin.flow.component.datetimepicker.DateTimePicker;
 import com.vaadin.flow.component.textfield.TextField;
 import com.vaadin.flow.component.timepicker.TimePicker;
+import com.ia.core.view.components.dialog.factory.ViewFactory;
 
 /**
  * View de formulário para filtros de requisição de contexto de operação de privilégio.
@@ -40,8 +41,8 @@ public class FilterRequestCollectionFormView
      *
      * @param viewModel o view model do formulário (não pode ser null)
      */
-    public FilterRequestCollectionFormView(IFormViewModel<FilterRequestDTO> viewModel) {
-        super(viewModel);
+    public FilterRequestCollectionFormView(IFormViewModel<FilterRequestDTO> viewModel, ViewFactory viewFactory) {
+        super(viewModel, viewFactory);
     }
 
     @Override

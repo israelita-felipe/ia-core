@@ -39,7 +39,7 @@ public class SchedulerConfigTrigger
      * NOME DA TABELA
      */
     public static final String TABLE_NAME = QuartzModel.TABLE_PREFIX
-        + "TRIGGERS";
+        + "SCHEDULER_TRIGGER";
     /**
      * NOME DO SCHEMA
      */

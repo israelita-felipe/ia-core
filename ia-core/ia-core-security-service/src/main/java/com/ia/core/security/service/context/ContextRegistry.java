@@ -14,6 +14,7 @@ import java.util.stream.Collectors;
 
 @Component
 public class ContextRegistry {
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(ContextRegistry.class);
     private final Map<String, ContextProvider<?>> providers;
 
     public ContextRegistry(List<ContextProvider<?>> providers) {
@@ -22,11 +23,21 @@ public class ContextRegistry {
     }
 
     public Page<?> getContextValues(String contextName, SearchRequestDTO request) {
-        return providers.get(contextName).getContextValues(request);
+        ContextProvider<?> provider = providers.get(contextName);
+        if (provider == null) {
+            log.warn("ContextProvider not found for contextName: {}", contextName);
+            return org.springframework.data.domain.Page.empty();
+        }
+        return provider.getContextValues(request);
     }
 
     public Collection<FilterRequestDTO> getContextFilters(String contextName) {
-        return providers.get(contextName).getContextFilters().stream().map(ContextDefinition::getFilter).toList();
+        ContextProvider<?> provider = providers.get(contextName);
+        if (provider == null) {
+            log.warn("ContextProvider not found for contextName: {}", contextName);
+            return java.util.Collections.emptyList();
+        }
+        return provider.getContextFilters().stream().map(ContextDefinition::getFilter).toList();
     }
 
     public ContextProvider<?> getContextProvider(String contextName) {

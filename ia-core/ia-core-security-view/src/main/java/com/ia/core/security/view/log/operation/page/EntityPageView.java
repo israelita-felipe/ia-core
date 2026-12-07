@@ -5,6 +5,7 @@ import com.ia.core.security.view.log.operation.list.LogOperationListView;
 import com.ia.core.security.view.log.operation.list.LogOperationListViewModel;
 import com.ia.core.service.dto.entity.AbstractBaseEntityDTO;
 import com.ia.core.view.components.dialog.DialogHeaderBar;
+import com.ia.core.view.components.dialog.factory.ViewFactory;
 import com.ia.core.view.components.page.PageView;
 import com.ia.core.view.components.page.viewModel.IPageViewModel;
 import com.ia.core.view.components.page.viewModel.IPageViewModel.PageAction;
@@ -28,10 +29,12 @@ public abstract class EntityPageView<T extends AbstractBaseEntityDTO<? extends S
   private static final long serialVersionUID = -2144402990363908880L;
 
   /**
-   * @param viewModel View Model da página
+   * @param viewModel  View Model da página
+   * @param viewFactory fábrica genérica de diálogos
    */
-  public EntityPageView(IPageViewModel<T> viewModel) {
-    super(viewModel);
+  public EntityPageView(IPageViewModel<T> viewModel,
+                        ViewFactory viewFactory) {
+    super(viewModel, viewFactory);
   }
 
   /**
@@ -98,7 +101,8 @@ public abstract class EntityPageView<T extends AbstractBaseEntityDTO<? extends S
 
   @Override
   public EntityPageViewModel<T> getViewModel() {
-    return super.getViewModel().cast();
+    var vm = super.getViewModel();
+    return vm != null ? vm.cast() : null;
   }
 
   /**

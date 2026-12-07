@@ -48,6 +48,7 @@ public class ConfiguracaoSistemaDTO<T extends ConfiguracaoSistema> extends Abstr
     /**
      * Valor da configuração.
      */
+    @NotBlank(message = ConfiguracaoSistemaTranslator.VALIDATION.VALOR_NOT_BLANK)
     private String valor;
 
     /**

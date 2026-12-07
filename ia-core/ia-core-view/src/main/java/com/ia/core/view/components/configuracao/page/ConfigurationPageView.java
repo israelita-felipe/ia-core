@@ -1,12 +1,11 @@
 package com.ia.core.view.components.configuracao.page;
 
 import com.ia.core.service.configuracao.dto.ConfiguracaoSistemaDTO;
+import com.ia.core.view.components.dialog.factory.ViewFactory;
 import com.ia.core.view.components.form.FormView;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.formlayout.FormLayout;
 import com.vaadin.flow.component.tabs.TabSheet;
-import lombok.extern.slf4j.Slf4j;
-
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -20,8 +19,9 @@ import java.util.List;
  * @author Israel Araújo
  * @since 1.0.0
  */
-@Slf4j
 public abstract class ConfigurationPageView<T extends ConfiguracaoSistemaDTO<?>> extends FormView<ArrayList<T>> {
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(ConfigurationPageView.class);
+
     /**
      * Rota padrão
      */
@@ -30,10 +30,12 @@ public abstract class ConfigurationPageView<T extends ConfiguracaoSistemaDTO<?>>
     /**
      * Construtor padrão.
      *
-     * @param viewModel configuração do view model
+     * @param viewModel   configuração do view model
+     * @param viewFactory fábrica genérica de diálogos
      */
-    public ConfigurationPageView(ConfigurationPageViewModel<T> viewModel) {
-        super(viewModel);
+    public ConfigurationPageView(ConfigurationPageViewModel<T> viewModel,
+                                 ViewFactory viewFactory) {
+        super(viewModel, viewFactory);
     }
 
     @Override
@@ -51,7 +53,7 @@ public abstract class ConfigurationPageView<T extends ConfiguracaoSistemaDTO<?>>
         List<String> modulos = getViewModel().getModulosConfiguracao();
 
         for (String modulo : modulos) {
-            ConfigurationTabView<T> aba = new ConfigurationTabView<>(getViewModel().createConfigurationTabViewModel(modulo));
+            ConfigurationTabView<T> aba = new ConfigurationTabView<>(getViewModel().createConfigurationTabViewModel(modulo), getViewFactory());
             createTab(tabSheet, $(modulo), aba);
         }
         add(tabSheet);

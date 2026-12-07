@@ -11,7 +11,6 @@ import com.ia.core.resilience4j.profile.ResilienceProfile;
 import com.ia.core.service.CrudBaseService;
 import com.ia.core.service.annotations.TransactionalReadOnly;
 import com.ia.core.service.exception.ServiceException;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.ai.tool.annotation.Tool;
 import org.springframework.stereotype.Service;
 
@@ -31,11 +30,12 @@ import java.util.stream.Collectors;
  * @author Israel Araújo
  * @since 1.0.0
  */
-@Slf4j
 @Service
 public class FerramentaService
   extends CrudBaseService<Ferramenta, FerramentaDTO>
   implements FerramentaUseCase {
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(FerramentaService.class);
+
 
   public FerramentaService(FerramentaServiceConfig config) {
     super(Objects.requireNonNull(config, "config não pode ser null"));

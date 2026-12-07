@@ -6,6 +6,9 @@ import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
 import jakarta.persistence.Lob;
 import jakarta.persistence.MappedSuperclass;
+import jakarta.persistence.PrePersist;
+import jakarta.persistence.PreUpdate;
+import jakarta.validation.ConstraintViolationException;
 import lombok.*;
 import lombok.experimental.SuperBuilder;
 
@@ -82,4 +85,33 @@ public abstract class ConfiguracaoSistema extends BaseEntity {
      */
     @Column(nullable = false)
     private boolean somenteLeitura = true;
+
+  /**
+   * Valida campos obrigatórios antes de persistir ou atualizar.
+   * <p>
+   * Campos anotados com {@code @Column(nullable = false)} são verificados.
+   * Lança {@link ConstraintViolationException} se algum campo obrigatório
+   * estiver nulo.
+   *
+   * @throws ConstraintViolationException se algum campo obrigatório for nulo
+   */
+  @PrePersist
+  @PreUpdate
+  public void validateRequiredFields() {
+    if (this.chave == null || this.chave.isBlank()) {
+      throw new ConstraintViolationException("O campo chave é obrigatório", null);
+    }
+    if (this.valor == null || this.valor.isBlank()) {
+      throw new ConstraintViolationException("O campo valor é obrigatório", null);
+    }
+    if (this.modulo == null || this.modulo.isBlank()) {
+      throw new ConstraintViolationException("O campo modulo é obrigatório", null);
+    }
+    if (this.categoria == null || this.categoria.isBlank()) {
+      throw new ConstraintViolationException("O campo categoria é obrigatório", null);
+    }
+    if (this.tipo == null) {
+      throw new ConstraintViolationException("O campo tipo é obrigatório", null);
+    }
+  }
 }

@@ -6,8 +6,6 @@ import com.ia.core.view.client.BaseClient;
 import com.ia.core.view.manager.DefaultBaseManager;
 import com.ia.core.view.manager.DefaultBaseManagerConfig;
 import feign.Response;
-import lombok.extern.slf4j.Slf4j;
-
 import java.io.InputStream;
 import java.util.Base64;
 import java.util.UUID;
@@ -18,9 +16,10 @@ import java.util.UUID;
  * @param <T> Tipo do anexo
  * @author Israel Araújo
  */
-@Slf4j
 public class AttachmentManager<T extends AttachmentDTO<?>>
     extends DefaultBaseManager<T> {
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(AttachmentManager.class);
+
 
     /**
      * @param client {@link BaseClient}

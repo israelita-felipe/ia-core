@@ -1,0 +1,243 @@
+{
+  "skills": {
+    "acceptance-protocol": {
+      "commit": "a382904a57f58e0710db5f62fcd6954141a18d39",
+      "computedHash": "bd6fae544ab9615b0d97d4b0a558836544b04acee9d582698728204b68a6e11b",
+      "skillPath": "aiup-core/skills/acceptance-protocol/SKILL.md",
+      "source": "AI-Unified-Process/marketplace",
+      "sourceType": "github"
+    },
+    "architecture-decision": {
+      "commit": "a382904a57f58e0710db5f62fcd6954141a18d39",
+      "computedHash": "34617806f35265592271ce1836be27879d5a4a0c9e769af79147bcf135f10453",
+      "skillPath": "aiup-core/skills/architecture-decision/SKILL.md",
+      "source": "AI-Unified-Process/marketplace",
+      "sourceType": "github"
+    },
+    "business-process": {
+      "commit": "a382904a57f58e0710db5f62fcd6954141a18d39",
+      "computedHash": "4ec8e3748c5a66520b830102a041be189b01e607fce62fcf643994bc856b1cb4",
+      "skillPath": "aiup-core/skills/business-process/SKILL.md",
+      "source": "AI-Unified-Process/marketplace",
+      "sourceType": "github"
+    },
+    "entity-model": {
+      "commit": "a382904a57f58e0710db5f62fcd6954141a18d39",
+      "computedHash": "0142b0f2957e310da67d1898a3e35ce15ed3f8cab7aa3f705dae7379a2d61c0c",
+      "skillPath": "aiup-core/skills/entity-model/SKILL.md",
+      "source": "AI-Unified-Process/marketplace",
+      "sourceType": "github"
+    },
+    "flyway-schema": {
+      "commit": "a382904a57f58e0710db5f62fcd6954141a18d39",
+      "computedHash": "3a2559a21b9b723f255f422efb47f1e3448be8165754871ff8b550832bc8a95b",
+      "skillPath": "aiup-flyway/skills/flyway-schema/SKILL.md",
+      "source": "AI-Unified-Process/marketplace",
+      "sourceType": "github"
+    },
+    "hilla-ui": {
+      "commit": "a382904a57f58e0710db5f62fcd6954141a18d39",
+      "computedHash": "234594e4ce061bd159d6209e5bf82496953674b5b1c9eccefded1d5d1b6cf249",
+      "skillPath": "aiup-vaadin/skills/hilla-ui/SKILL.md",
+      "source": "AI-Unified-Process/marketplace",
+      "sourceType": "github"
+    },
+    "hilla-ui-test": {
+      "commit": "a382904a57f58e0710db5f62fcd6954141a18d39",
+      "computedHash": "b245313a26eb064808a91e38017282fae65570c349280ed4e531d7ba3830618f",
+      "skillPath": "aiup-vaadin/skills/hilla-ui-test/SKILL.md",
+      "source": "AI-Unified-Process/marketplace",
+      "sourceType": "github"
+    },
+    "jooq-persistence": {
+      "commit": "a382904a57f58e0710db5f62fcd6954141a18d39",
+      "computedHash": "fc6b495a359644ff83cffdba849b460434fd3192532496b10d69f31270bf39fd",
+      "skillPath": "aiup-jooq/skills/jooq-persistence/SKILL.md",
+      "source": "AI-Unified-Process/marketplace",
+      "sourceType": "github"
+    },
+    "jooq-persistence-test": {
+      "commit": "a382904a57f58e0710db5f62fcd6954141a18d39",
+      "computedHash": "62a732bc7585adb5b848354c07a40d7fce3f030a091fbc924a41acdd5975ce93",
+      "skillPath": "aiup-jooq/skills/jooq-persistence-test/SKILL.md",
+      "source": "AI-Unified-Process/marketplace",
+      "sourceType": "github"
+    },
+    "next": {
+      "commit": "a382904a57f58e0710db5f62fcd6954141a18d39",
+      "computedHash": "67cb4b6657b223e64e88a024c37803395b3d4da541cc91d2212be2056cfcbe4e",
+      "skillPath": "aiup-core/skills/next/SKILL.md",
+      "source": "AI-Unified-Process/marketplace",
+      "sourceType": "github"
+    },
+    "open-questions": {
+      "commit": "a382904a57f58e0710db5f62fcd6954141a18d39",
+      "computedHash": "42dbaa2bac9b939da6f574fbf1d97b06e2af6e3bd5930bdadd44c9446f720237",
+      "skillPath": "aiup-core/skills/open-questions/SKILL.md",
+      "source": "AI-Unified-Process/marketplace",
+      "sourceType": "github"
+    },
+    "release-notes": {
+      "commit": "a382904a57f58e0710db5f62fcd6954141a18d39",
+      "computedHash": "ad138ed2103289bfb0c87f712249a95094e965c329bb11322816b2bd67d3fee3",
+      "skillPath": "aiup-core/skills/release-notes/SKILL.md",
+      "source": "AI-Unified-Process/marketplace",
+      "sourceType": "github"
+    },
+    "requirements": {
+      "commit": "a382904a57f58e0710db5f62fcd6954141a18d39",
+      "computedHash": "e55020c193fa60c8c903c7d22a517e3af54a4cd977e087ab3c8808f5706c38ff",
+      "skillPath": "aiup-core/skills/requirements/SKILL.md",
+      "source": "AI-Unified-Process/marketplace",
+      "sourceType": "github"
+    },
+    "reverse-engineer": {
+      "commit": "a382904a57f58e0710db5f62fcd6954141a18d39",
+      "computedHash": "624028191cc18cebb53be2d49e71028ce1fb41c15cce0c0742a522c7de7bc15d",
+      "skillPath": "aiup-core/skills/reverse-engineer/SKILL.md",
+      "source": "AI-Unified-Process/marketplace",
+      "sourceType": "github"
+    },
+    "spec-review": {
+      "commit": "a382904a57f58e0710db5f62fcd6954141a18d39",
+      "computedHash": "bd2e3f1c544058b6df9304c91ef7e49687b77b26287c071faf656e6e277f037e",
+      "skillPath": "aiup-core/skills/spec-review/SKILL.md",
+      "source": "AI-Unified-Process/marketplace",
+      "sourceType": "github"
+    },
+    "spring-client": {
+      "commit": "a382904a57f58e0710db5f62fcd6954141a18d39",
+      "computedHash": "92657fe87a666a55529c8c83a1d67d33a95544f8f13a62b332071b6d9f1ddc8d",
+      "skillPath": "aiup-spring-boot/skills/spring-client/SKILL.md",
+      "source": "AI-Unified-Process/marketplace",
+      "sourceType": "github"
+    },
+    "spring-client-test": {
+      "commit": "a382904a57f58e0710db5f62fcd6954141a18d39",
+      "computedHash": "6588b3780d334d2040b533afdaf0695e395b0e16b7340330e1c4b7e361d9b977",
+      "skillPath": "aiup-spring-boot/skills/spring-client-test/SKILL.md",
+      "source": "AI-Unified-Process/marketplace",
+      "sourceType": "github"
+    },
+    "spring-rest": {
+      "commit": "a382904a57f58e0710db5f62fcd6954141a18d39",
+      "computedHash": "5416bb71d30324cc877a36b3ecefb0ee543a35de46b20f628d0c4d26690864a4",
+      "skillPath": "aiup-spring-boot/skills/spring-rest/SKILL.md",
+      "source": "AI-Unified-Process/marketplace",
+      "sourceType": "github"
+    },
+    "spring-rest-test": {
+      "commit": "a382904a57f58e0710db5f62fcd6954141a18d39",
+      "computedHash": "546bcb4d0baaa7726fcfd1f639305ef50f859d0ae3933dc5ffdd95ae55d5b11b",
+      "skillPath": "aiup-spring-boot/skills/spring-rest-test/SKILL.md",
+      "source": "AI-Unified-Process/marketplace",
+      "sourceType": "github"
+    },
+    "spring-service": {
+      "commit": "a382904a57f58e0710db5f62fcd6954141a18d39",
+      "computedHash": "a36001077f51d3676fb5c41f49c0f09d383bd7f9e9b06e90eea03bdcc93e1a79",
+      "skillPath": "aiup-spring-boot/skills/spring-service/SKILL.md",
+      "source": "AI-Unified-Process/marketplace",
+      "sourceType": "github"
+    },
+    "spring-service-test": {
+      "commit": "a382904a57f58e0710db5f62fcd6954141a18d39",
+      "computedHash": "6c5dea8aba59d0aca354300d9523956bc93585cb58899584bb9372697f888f3e",
+      "skillPath": "aiup-spring-boot/skills/spring-service-test/SKILL.md",
+      "source": "AI-Unified-Process/marketplace",
+      "sourceType": "github"
+    },
+    "stack": {
+      "commit": "a382904a57f58e0710db5f62fcd6954141a18d39",
+      "computedHash": "cab5081a7a3a912dce3626cafe67cc7c3c8a3d6d2bfcc00ebd07d9d04b225bc5",
+      "skillPath": "aiup-core/skills/stack/SKILL.md",
+      "source": "AI-Unified-Process/marketplace",
+      "sourceType": "github"
+    },
+    "test-case": {
+      "commit": "a382904a57f58e0710db5f62fcd6954141a18d39",
+      "computedHash": "651e767d341ae91a8122b6e0bb3b9bc1e663b68fb1757123203a1103573c0502",
+      "skillPath": "aiup-core/skills/test-case/SKILL.md",
+      "source": "AI-Unified-Process/marketplace",
+      "sourceType": "github"
+    },
+    "test-case-coverage": {
+      "commit": "a382904a57f58e0710db5f62fcd6954141a18d39",
+      "computedHash": "e5bc684babc12ca480572b2d48bda0abec5caec6c505dbec97001060192db892",
+      "skillPath": "aiup-core/skills/test-case-coverage/SKILL.md",
+      "source": "AI-Unified-Process/marketplace",
+      "sourceType": "github"
+    },
+    "test-case-implement": {
+      "commit": "a382904a57f58e0710db5f62fcd6954141a18d39",
+      "computedHash": "16e417d3cc72d2bdcd90903a0df732934b4b9e8cb26f2f5585910564ed3172a0",
+      "skillPath": "aiup-core/skills/test-case-implement/SKILL.md",
+      "source": "AI-Unified-Process/marketplace",
+      "sourceType": "github"
+    },
+    "use-case-coverage": {
+      "commit": "a382904a57f58e0710db5f62fcd6954141a18d39",
+      "computedHash": "0f652990f07e66000d7240db3f812dd00b354f0b9c99260663950711b80f2ffc",
+      "skillPath": "aiup-core/skills/use-case-coverage/SKILL.md",
+      "source": "AI-Unified-Process/marketplace",
+      "sourceType": "github"
+    },
+    "use-case-diagram": {
+      "commit": "a382904a57f58e0710db5f62fcd6954141a18d39",
+      "computedHash": "55c26590d4820f53507083e32822303ab3e2373a3df64a51d31a0f3d46642187",
+      "skillPath": "aiup-core/skills/use-case-diagram/SKILL.md",
+      "source": "AI-Unified-Process/marketplace",
+      "sourceType": "github"
+    },
+    "use-case-implement": {
+      "commit": "a382904a57f58e0710db5f62fcd6954141a18d39",
+      "computedHash": "f028b5054720d779e2d34b920662d940cb7c1d41cfe4fd0c56d533b259b98243",
+      "skillPath": "aiup-core/skills/use-case-implement/SKILL.md",
+      "source": "AI-Unified-Process/marketplace",
+      "sourceType": "github"
+    },
+    "use-case-spec": {
+      "commit": "a382904a57f58e0710db5f62fcd6954141a18d39",
+      "computedHash": "73461a1acf542223b23802a2d01dfe4c4c3cb0ba5e91eb516f149af3d54374ad",
+      "skillPath": "aiup-core/skills/use-case-spec/SKILL.md",
+      "source": "AI-Unified-Process/marketplace",
+      "sourceType": "github"
+    },
+    "use-case-test": {
+      "commit": "a382904a57f58e0710db5f62fcd6954141a18d39",
+      "computedHash": "b20a761ecb88bfd0019886b4381843c7874e9b7a45a047b839558bbcc0bbd310",
+      "skillPath": "aiup-core/skills/use-case-test/SKILL.md",
+      "source": "AI-Unified-Process/marketplace",
+      "sourceType": "github"
+    },
+    "user-guide": {
+      "commit": "a382904a57f58e0710db5f62fcd6954141a18d39",
+      "computedHash": "d1b7f37687229be7322703ef2af772fe7e86a6d8bc68b77f7d10baad4b0f1c28",
+      "skillPath": "aiup-core/skills/user-guide/SKILL.md",
+      "source": "AI-Unified-Process/marketplace",
+      "sourceType": "github"
+    },
+    "vaadin-e2e-test": {
+      "commit": "a382904a57f58e0710db5f62fcd6954141a18d39",
+      "computedHash": "e40863588744837117f6a2891607f6f233d7f2efcd75881e0f57a725ca18d891",
+      "skillPath": "aiup-vaadin/skills/vaadin-e2e-test/SKILL.md",
+      "source": "AI-Unified-Process/marketplace",
+      "sourceType": "github"
+    },
+    "vaadin-flow-ui": {
+      "commit": "a382904a57f58e0710db5f62fcd6954141a18d39",
+      "computedHash": "a08351e0c8ff9038f29a1c8ab46eeaa2e4c465b8fc2c10654658ac5d5a19ccce",
+      "skillPath": "aiup-vaadin/skills/vaadin-flow-ui/SKILL.md",
+      "source": "AI-Unified-Process/marketplace",
+      "sourceType": "github"
+    },
+    "vaadin-flow-ui-test": {
+      "commit": "a382904a57f58e0710db5f62fcd6954141a18d39",
+      "computedHash": "2d4cd04c551d91f7ffb2dd6c4eee35122167df705cb021f18dd70d094bbb3688",
+      "skillPath": "aiup-vaadin/skills/vaadin-flow-ui-test/SKILL.md",
+      "source": "AI-Unified-Process/marketplace",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

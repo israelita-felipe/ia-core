@@ -3,7 +3,6 @@ package com.ia.core.resilience4j.template;
 import com.ia.core.resilience4j.aspect.ResilienceFallbackHandler;
 import com.ia.core.resilience4j.dto.ResilienceContext;
 import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 
 import java.util.Objects;
@@ -27,10 +26,11 @@ import java.util.function.Supplier;
  * @author Israel Araújo
  * @since 1.0.0
  */
-@Slf4j
 @Component
 @RequiredArgsConstructor
 public class ResilienceTemplate {
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(ResilienceTemplate.class);
+
 
     private final ResilienceFallbackHandler fallbackHandler;
 

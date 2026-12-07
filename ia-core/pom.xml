@@ -6,7 +6,7 @@
 	<parent>
 		<groupId>org.springframework.boot</groupId>
 		<artifactId>spring-boot-starter-parent</artifactId>
-		<version>4.0.6</version>
+    <version>4.1.2</version>
 		<relativePath /> <!-- lookup parent from repository -->
 	</parent>
 	<packaging>pom</packaging>
@@ -16,13 +16,12 @@
 	<name>ia-core</name>
 	<description>Core para aplicações com vaadin e jpa</description>
 	<properties>
-		<java.version>21</java.version>
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 		<project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
-		<lombok.version>1.18.30</lombok.version>
+    <lombok.version>1.18.38</lombok.version>
 		<mapstruct.version>1.6.3</mapstruct.version>
 		<mapstruct-lombok.version>0.2.0</mapstruct-lombok.version>
-		<vaadin.version>25.1.5</vaadin.version>
+    <vaadin.version>25.3.4</vaadin.version>
 		<spring-cloud.version>2025.1.1</spring-cloud.version>
 		<antlr.version>4.13.2</antlr.version>
 		<jjwt.version>0.13.0</jjwt.version>
@@ -39,6 +38,8 @@
 		<springdoc.version>2.7.0</springdoc.version>
 		<testcontainers.version>1.19.3</testcontainers.version>
 		<mockito.version>5.11.0</mockito.version>
+    <java.version>25</java.version>
+    <jacoco.version>0.8.15</jacoco.version>
 	</properties>
 	<dependencyManagement>
 		<dependencies>
@@ -220,7 +221,7 @@
 				<plugin>
 					<groupId>org.jacoco</groupId>
 					<artifactId>jacoco-maven-plugin</artifactId>
-					<version>0.8.11</version>
+          <version>${jacoco.version}</version>
 					<executions>
 						<execution>
 							<goals>
@@ -284,7 +285,6 @@
         <module>ia-core-service-model</module>
         <module>ia-core-service-test</module>
         <module>ia-core-service</module>
-        <module>ia-core-rest-test</module>
         <module>ia-core-rest</module>
         <module>ia-core-view-test</module>
         <module>ia-core-view</module>
@@ -314,5 +314,6 @@
         <module>ia-core-flyway-service</module>
         <module>ia-core-flyway-view</module>
         <module>ia-core-resilience4j</module>
+        <module>ia-core-harness</module>
     </modules>
 </project>

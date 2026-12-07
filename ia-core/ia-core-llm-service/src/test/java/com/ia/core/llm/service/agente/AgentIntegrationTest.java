@@ -1,6 +1,5 @@
 package com.ia.core.llm.service.agente;
 
-import com.ia.core.llm.service.chat.ChatService;
 import com.ia.core.llm.service.model.template.TemplateDTO;
 import com.ia.core.llm.service.template.TemplateService;
 import org.junit.jupiter.api.BeforeEach;
@@ -15,14 +14,13 @@ import java.util.Map;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 /**
  * Testes de integração para fluxos de agentes LLM.
- * Valida a interação entre ContextoConversacaoService, OntologyBuilderService e ConversationalAgentService.
+ * Valida a interação entre serviços de agente e template.
  *
  * @author Israel Araújo
  */
@@ -31,38 +29,11 @@ import static org.mockito.Mockito.when;
 class AgentIntegrationTest {
 
   @Mock
-  private ChatService chatService;
-
-  @Mock
   private TemplateService templateService;
 
   @BeforeEach
   void setUp() {
     // Setup for simpler tests that don't require complex mocking
-  }
-
-  @Nested
-  @DisplayName("Fluxo: Chat Service Integration")
-  class ChatServiceIntegrationFlow {
-
-    @Test
-    @DisplayName("Deve validar integração com ChatService")
-    void shouldValidateChatServiceIntegration() {
-      // Dado
-      String document = "Test document";
-      String text = "Test question";
-      String chatSessionId = "session-123";
-      String expectedResponse = "Test response";
-
-      when(chatService.ask(anyString(), anyString(), anyString())).thenReturn(expectedResponse);
-
-      // Quando
-      String result = chatService.ask(document, text, chatSessionId);
-
-      // Então
-      assertThat(result).isNotNull();
-      assertThat(result).isEqualTo(expectedResponse);
-    }
   }
 
   @Nested

@@ -5,43 +5,30 @@ import com.ia.core.view.components.properties.HasTranslator;
 import com.vaadin.flow.component.dialog.Dialog;
 import com.vaadin.flow.component.dialog.DialogVariant;
 import com.vaadin.flow.component.html.IFrame;
+import org.springframework.stereotype.Component;
 
 /**
  * Fábrica para diálogos de confirmação
  *
  * @author Israel Araújo
  */
+@Component
 public class FrameDialogViewFactory
   implements HasTranslator {
-  /** Instância singleton */
-  private static FrameDialogViewFactory instance = null;
-
-  /**
-   * Captura o singleton desta classe
-   *
-   * @return {@link #instance}
-   */
-  private static FrameDialogViewFactory get() {
-    if (instance == null) {
-      instance = new FrameDialogViewFactory();
-    }
-    return instance;
-  }
-
   /**
    * Exibe o diálogo de confirmação
    *
    * @param title Título da ação
    * @param src   Conteúdo
    */
-  public static void show(String title, String src) {
-    get().showFrame(title, src);
+  public void show(String title, String src) {
+    showFrame(title, src);
   }
 
   /**
-   * Construtor privado
+   * Construtor público
    */
-  private FrameDialogViewFactory() {
+  public FrameDialogViewFactory() {
   }
 
   /**

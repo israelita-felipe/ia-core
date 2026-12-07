@@ -1,5 +1,6 @@
 package com.ia.core.security.service.config;
 
+import com.ia.core.security.model.authentication.JwtCoreManager;
 import com.ia.core.security.model.user.User;
 import com.ia.core.security.service.authentication.AuthenticationService;
 import com.ia.core.security.service.authentication.CoreJwtAuthenticationService;
@@ -13,7 +14,6 @@ import com.ia.core.security.service.user.UserRepository;
 import com.ia.core.service.mapper.BaseEntityMapper;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.context.annotation.Bean;
 
 import java.util.Collection;
@@ -30,9 +30,10 @@ import java.util.Collection;
  *
  * @since 1.0
  */
-@Slf4j
 @RequiredArgsConstructor
 public abstract class CoreSecurityServiceConfiguration {
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(CoreSecurityServiceConfiguration.class);
+
 
     @Getter
     private final SecurityConfigurationProvider securityConfigurationProvider;
@@ -41,10 +42,11 @@ public abstract class CoreSecurityServiceConfiguration {
     @Bean
     AuthenticationService<?> authenticationService(UserRepository userRepository,
                                                    PrivilegeRepository privilegeRepository,
-                                                   BaseEntityMapper<User, UserDTO> mapper) {
+                                                   BaseEntityMapper<User, UserDTO> mapper,
+                                                   JwtCoreManager jwtCoreManager) {
         log.info("INICIALIZANDO AUTHENTICATION SERVICE");
         return new CoreJwtAuthenticationService(userRepository,
-            privilegeRepository, mapper);
+            privilegeRepository, mapper, jwtCoreManager);
     }
 
     @Bean

@@ -1,5 +1,6 @@
 package com.ia.core.view.components.page;
 
+import com.ia.core.view.components.dialog.factory.ViewFactory;
 import com.ia.core.view.components.page.viewModel.ICollectionPageViewModel;
 import com.ia.core.view.components.page.viewModel.IPageViewModel.PageAction;
 import com.vaadin.flow.component.icon.VaadinIcon;
@@ -23,10 +24,12 @@ public abstract class CollectionPageView<T extends Serializable>
   /**
    * Construtor padrão
    *
-   * @param viewModel View model desta página
+   * @param viewModel  View model desta página
+   * @param viewFactory fábrica genérica de diálogos
    */
-  public CollectionPageView(ICollectionPageViewModel<T> viewModel) {
-    super(viewModel);
+  public CollectionPageView(ICollectionPageViewModel<T> viewModel,
+                            ViewFactory viewFactory) {
+    super(viewModel, viewFactory);
   }
 
   @Override

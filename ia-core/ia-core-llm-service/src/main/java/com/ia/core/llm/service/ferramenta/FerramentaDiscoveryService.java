@@ -2,7 +2,7 @@ package com.ia.core.llm.service.ferramenta;
 
 import com.ia.core.llm.model.ferramenta.Ferramenta;
 import com.ia.core.llm.model.ferramenta.TipoFerramentaEnum;
-import com.ia.core.llm.service.config.LlmModuleProperties;
+import com.ia.core.llm.service.config.LlmConfigurationProvider;
 import com.ia.core.llm.service.model.ferramenta.FerramentaDiscoverable;
 import com.ia.core.model.filter.SearchRequest;
 import com.ia.core.model.specification.SearchSpecification;
@@ -11,7 +11,6 @@ import com.ia.core.service.dto.request.SearchRequestDTO;
 import com.ia.core.service.mapper.SearchRequestMapper;
 import jakarta.annotation.PostConstruct;
 import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.ai.tool.annotation.Tool;
 import org.springframework.context.ApplicationContext;
 import org.springframework.data.domain.Page;
@@ -34,13 +33,14 @@ import java.util.List;
  * @author Israel Araújo
  * @since 1.0.0
  */
-@Slf4j
 @Service
 @RequiredArgsConstructor
 public class FerramentaDiscoveryService {
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(FerramentaDiscoveryService.class);
+
 
   private final FerramentaRepository ferramentaRepository;
-  private final LlmModuleProperties llmModuleProperties;
+  private final LlmConfigurationProvider llmConfigurationProvider;
   private final ApplicationContext applicationContext;
   private final SearchRequestMapper searchRequestMapper;
   private final FerramentaMapper ferramentaMapper;
@@ -48,9 +48,9 @@ public class FerramentaDiscoveryService {
   @PostConstruct
   public void onStartup() {
     log.info("FerramentaDiscoveryService iniciado. refreshOnStartup: {}, enabled: {}",
-        llmModuleProperties.getFerramenta().getDiscovery().isRefreshOnStartup(),
-        llmModuleProperties.getFerramenta().getDiscovery().isEnabled());
-    if (llmModuleProperties.getFerramenta().getDiscovery().isRefreshOnStartup()) {
+        llmConfigurationProvider.getLlmModuleProperties().getFerramenta().getDiscovery().isRefreshOnStartup(),
+        llmConfigurationProvider.getLlmModuleProperties().getFerramenta().getDiscovery().isEnabled());
+    if (llmConfigurationProvider.getLlmModuleProperties().getFerramenta().getDiscovery().isRefreshOnStartup()) {
       syncFromDiscovery();
     }
   }
@@ -58,14 +58,14 @@ public class FerramentaDiscoveryService {
   @TransactionalWrite
   public void syncFromDiscovery() {
     log.info("Iniciando sincronização de ferramentas. enabled: {}",
-        llmModuleProperties.getFerramenta().getDiscovery().isEnabled());
+        llmConfigurationProvider.getLlmModuleProperties().getFerramenta().getDiscovery().isEnabled());
 
-    if (!llmModuleProperties.getFerramenta().getDiscovery().isEnabled()) {
+    if (!llmConfigurationProvider.getLlmModuleProperties().getFerramenta().getDiscovery().isEnabled()) {
       log.warn("Descoberta de ferramentas está desabilitada");
       return;
     }
 
-    List<String> scanPackages = llmModuleProperties.getFerramenta().getDiscovery().getScanPackages();
+    List<String> scanPackages = llmConfigurationProvider.getLlmModuleProperties().getFerramenta().getDiscovery().getScanPackages();
     log.info("Pacotes de scan: {}", scanPackages);
 
     DiscoveryResult result = discoverSpringTools(scanPackages);

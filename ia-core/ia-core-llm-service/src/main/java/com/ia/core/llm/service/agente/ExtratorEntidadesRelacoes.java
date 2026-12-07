@@ -1,7 +1,8 @@
 package com.ia.core.llm.service.agente;
 
-import com.ia.core.llm.service.chat.ChatService;
-import lombok.extern.slf4j.Slf4j;
+import com.ia.core.llm.service.chat.LlmChatService;
+import com.ia.core.llm.service.model.chat.LlmChatRequestDTO;
+import com.ia.core.llm.service.model.chat.LlmChatResponseDTO;
 import org.springframework.ai.tool.annotation.Tool;
 import org.springframework.ai.tool.annotation.ToolParam;
 import org.springframework.stereotype.Service;
@@ -18,14 +19,15 @@ import java.util.List;
  * @author Israel Araújo
  * @since 1.0.0
  */
-@Slf4j
 @Service
 public class ExtratorEntidadesRelacoes {
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(ExtratorEntidadesRelacoes.class);
 
-  private final ChatService chatService;
 
-  public ExtratorEntidadesRelacoes(ChatService chatService) {
-    this.chatService = chatService;
+  private final LlmChatService llmChatService;
+
+  public ExtratorEntidadesRelacoes(LlmChatService llmChatService) {
+    this.llmChatService = llmChatService;
   }
 
   /**
@@ -114,7 +116,12 @@ public class ExtratorEntidadesRelacoes {
         """, texto);
 
     try {
-      String resposta = chatService.ask("", prompt, sessionId);
+      LlmChatRequestDTO request = LlmChatRequestDTO.builder()
+          .texto(prompt)
+          .sessionId(sessionId)
+          .build();
+      LlmChatResponseDTO response = llmChatService.ask(request);
+      String resposta = response.getResposta();
       String[] linhas = resposta.split("\n");
 
       for (String linha : linhas) {
@@ -148,7 +155,12 @@ public class ExtratorEntidadesRelacoes {
         """, texto);
 
     try {
-      String resposta = chatService.ask("", prompt, sessionId);
+      LlmChatRequestDTO request = LlmChatRequestDTO.builder()
+          .texto(prompt)
+          .sessionId(sessionId)
+          .build();
+      LlmChatResponseDTO response = llmChatService.ask(request);
+      String resposta = response.getResposta();
       String[] linhas = resposta.split("\n");
 
       for (String linha : linhas) {
@@ -181,7 +193,12 @@ public class ExtratorEntidadesRelacoes {
         """, texto);
 
     try {
-      String resposta = chatService.ask("", prompt, sessionId);
+      LlmChatRequestDTO request = LlmChatRequestDTO.builder()
+          .texto(prompt)
+          .sessionId(sessionId)
+          .build();
+      LlmChatResponseDTO response = llmChatService.ask(request);
+      String resposta = response.getResposta();
       String[] linhas = resposta.split("\n");
 
       for (String linha : linhas) {
@@ -214,7 +231,12 @@ public class ExtratorEntidadesRelacoes {
         """, texto);
 
     try {
-      String resposta = chatService.ask("", prompt, sessionId);
+      LlmChatRequestDTO request = LlmChatRequestDTO.builder()
+          .texto(prompt)
+          .sessionId(sessionId)
+          .build();
+      LlmChatResponseDTO response = llmChatService.ask(request);
+      String resposta = response.getResposta();
       String[] linhas = resposta.split("\n");
 
       for (String linha : linhas) {

@@ -1,6 +1,6 @@
 package com.ia.core.rest.filter;
 
-import com.ia.core.security.model.authentication.JwtManager;
+import com.ia.core.security.model.authentication.JwtCoreManager;
 import com.ia.core.security.service.exception.UserNotFountException;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
@@ -33,6 +33,7 @@ public class CoreJwtAuthenticationFilter
   private static final String REFRESH_TOKEN_HEADER = "X-Refresh-Token";
 
   private final UserDetailsService userDetailService;
+  private final JwtCoreManager jwtCoreManager;
 
   @Override
   public Authentication getAuthentication(HttpServletRequest request)
@@ -86,7 +87,7 @@ public class CoreJwtAuthenticationFilter
     if (token == null) {
       throw new IllegalArgumentException("Token jwt não informado");
     }
-    String userCode = JwtManager.get().getUserCodeFromJWT(token);
+    String userCode = jwtCoreManager.getUserCodeFromJWT(token);
     UserDetails user = getUserByUserCode(userCode);
     if (user == null) {
       throw new UserNotFountException(userCode);

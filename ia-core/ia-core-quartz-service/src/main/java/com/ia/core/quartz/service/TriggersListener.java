@@ -1,6 +1,5 @@
 package com.ia.core.quartz.service;
 
-import lombok.extern.slf4j.Slf4j;
 import org.quartz.JobExecutionContext;
 import org.quartz.JobKey;
 import org.quartz.Trigger;
@@ -31,9 +30,10 @@ import org.quartz.TriggerListener;
  *
  * @since 1.0
  */
-@Slf4j
 public class TriggersListener
   implements TriggerListener {
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(TriggersListener.class);
+
 
   /**
    * Obtém o nome deste listener.

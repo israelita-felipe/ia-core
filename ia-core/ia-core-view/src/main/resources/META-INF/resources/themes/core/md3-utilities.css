@@ -1,0 +1,916 @@
+/* ============================================
+   MD3 Utilities
+   Typography, spacing, colors derived from MD3 tokens
+   ============================================ */
+
+/* ============================================
+   Typography Utilities
+   ============================================ */
+
+/* Display Typography */
+.md3-text-display-large {
+    font-family: var(--md-sys-typescale-display-large-font-family);
+    font-size: var(--md-sys-typescale-display-large-font-size);
+    font-weight: var(--md-sys-typescale-display-large-font-weight);
+    line-height: var(--md-sys-typescale-display-large-line-height);
+    letter-spacing: var(--md-sys-typescale-display-large-letter-spacing);
+    color: var(--md-sys-color-on-background);
+}
+
+.md3-text-display-medium {
+    font-family: var(--md-sys-typescale-display-medium-font-family);
+    font-size: var(--md-sys-typescale-display-medium-font-size);
+    font-weight: var(--md-sys-typescale-display-medium-font-weight);
+    line-height: var(--md-sys-typescale-display-medium-line-height);
+    letter-spacing: var(--md-sys-typescale-display-medium-letter-spacing);
+    color: var(--md-sys-color-on-background);
+}
+
+.md3-text-display-small {
+    font-family: var(--md-sys-typescale-display-small-font-family);
+    font-size: var(--md-sys-typescale-display-small-font-size);
+    font-weight: var(--md-sys-typescale-display-small-font-weight);
+    line-height: var(--md-sys-typescale-display-small-line-height);
+    letter-spacing: var(--md-sys-typescale-display-small-letter-spacing);
+    color: var(--md-sys-color-on-background);
+}
+
+/* Headline Typography */
+.md3-text-headline-large {
+    font-family: var(--md-sys-typescale-headline-large-font-family);
+    font-size: var(--md-sys-typescale-headline-large-font-size);
+    font-weight: var(--md-sys-typescale-headline-large-font-weight);
+    line-height: var(--md-sys-typescale-headline-large-line-height);
+    letter-spacing: var(--md-sys-typescale-headline-large-letter-spacing);
+    color: var(--md-sys-color-on-surface);
+}
+
+.md3-text-headline-medium {
+    font-family: var(--md-sys-typescale-headline-medium-font-family);
+    font-size: var(--md-sys-typescale-headline-medium-font-size);
+    font-weight: var(--md-sys-typescale-headline-medium-font-weight);
+    line-height: var(--md-sys-typescale-headline-medium-line-height);
+    letter-spacing: var(--md-sys-typescale-headline-medium-letter-spacing);
+    color: var(--md-sys-color-on-surface);
+}
+
+.md3-text-headline-small {
+    font-family: var(--md-sys-typescale-headline-small-font-family);
+    font-size: var(--md-sys-typescale-headline-small-font-size);
+    font-weight: var(--md-sys-typescale-headline-small-font-weight);
+    line-height: var(--md-sys-typescale-headline-small-line-height);
+    letter-spacing: var(--md-sys-typescale-headline-small-letter-spacing);
+    color: var(--md-sys-color-on-surface);
+}
+
+/* Title Typography */
+.md3-text-title-large {
+    font-family: var(--md-sys-typescale-title-large-font-family);
+    font-size: var(--md-sys-typescale-title-large-font-size);
+    font-weight: var(--md-sys-typescale-title-large-font-weight);
+    line-height: var(--md-sys-typescale-title-large-line-height);
+    letter-spacing: var(--md-sys-typescale-title-large-letter-spacing);
+    color: var(--md-sys-color-on-surface);
+}
+
+.md3-text-title-medium {
+    font-family: var(--md-sys-typescale-title-medium-font-family);
+    font-size: var(--md-sys-typescale-title-medium-font-size);
+    font-weight: var(--md-sys-typescale-title-medium-font-weight);
+    line-height: var(--md-sys-typescale-title-medium-line-height);
+    letter-spacing: var(--md-sys-typescale-title-medium-letter-spacing);
+    color: var(--md-sys-color-on-surface);
+}
+
+.md3-text-title-small {
+    font-family: var(--md-sys-typescale-title-small-font-family);
+    font-size: var(--md-sys-typescale-title-small-font-size);
+    font-weight: var(--md-sys-typescale-title-small-font-weight);
+    line-height: var(--md-sys-typescale-title-small-line-height);
+    letter-spacing: var(--md-sys-typescale-title-small-letter-spacing);
+    color: var(--md-sys-color-on-surface);
+}
+
+/* Body Typography */
+.md3-text-body-large {
+    font-family: var(--md-sys-typescale-body-large-font-family);
+    font-size: var(--md-sys-typescale-body-large-font-size);
+    font-weight: var(--md-sys-typescale-body-large-font-weight);
+    line-height: var(--md-sys-typescale-body-large-line-height);
+    letter-spacing: var(--md-sys-typescale-body-large-letter-spacing);
+    color: var(--md-sys-color-on-surface);
+}
+
+.md3-text-body-medium {
+    font-family: var(--md-sys-typescale-body-medium-font-family);
+    font-size: var(--md-sys-typescale-body-medium-font-size);
+    font-weight: var(--md-sys-typescale-body-medium-font-weight);
+    line-height: var(--md-sys-typescale-body-medium-line-height);
+    letter-spacing: var(--md-sys-typescale-body-medium-letter-spacing);
+    color: var(--md-sys-color-on-surface);
+}
+
+.md3-text-body-small {
+    font-family: var(--md-sys-typescale-body-small-font-family);
+    font-size: var(--md-sys-typescale-body-small-font-size);
+    font-weight: var(--md-sys-typescale-body-small-font-weight);
+    line-height: var(--md-sys-typescale-body-small-line-height);
+    letter-spacing: var(--md-sys-typescale-body-small-letter-spacing);
+    color: var(--md-sys-color-on-surface);
+}
+
+/* Label Typography */
+.md3-text-label-large {
+    font-family: var(--md-sys-typescale-label-large-font-family);
+    font-size: var(--md-sys-typescale-label-large-font-size);
+    font-weight: var(--md-sys-typescale-label-large-font-weight);
+    line-height: var(--md-sys-typescale-label-large-line-height);
+    letter-spacing: var(--md-sys-typescale-label-large-letter-spacing);
+    color: var(--md-sys-color-on-surface-variant);
+}
+
+.md3-text-label-medium {
+    font-family: var(--md-sys-typescale-label-medium-font-family);
+    font-size: var(--md-sys-typescale-label-medium-font-size);
+    font-weight: var(--md-sys-typescale-label-medium-font-weight);
+    line-height: var(--md-sys-typescale-label-medium-line-height);
+    letter-spacing: var(--md-sys-typescale-label-medium-letter-spacing);
+    color: var(--md-sys-color-on-surface-variant);
+}
+
+.md3-text-label-small {
+    font-family: var(--md-sys-typescale-label-small-font-family);
+    font-size: var(--md-sys-typescale-label-small-font-size);
+    font-weight: var(--md-sys-typescale-label-small-font-weight);
+    line-height: var(--md-sys-typescale-label-small-line-height);
+    letter-spacing: var(--md-sys-typescale-label-small-letter-spacing);
+    color: var(--md-sys-color-on-surface-variant);
+}
+
+/* ============================================
+   Color Utilities
+   ============================================ */
+
+/* Primary color utilities */
+.md3-bg-primary {
+    background-color: var(--md-sys-color-primary);
+}
+
+.md3-on-primary {
+    color: var(--md-sys-color-on-primary);
+}
+
+.md3-bg-primary-container {
+    background-color: var(--md-sys-color-primary-container);
+}
+
+.md3-on-primary-container {
+    color: var(--md-sys-color-on-primary-container);
+}
+
+/* Secondary color utilities */
+.md3-bg-secondary {
+    background-color: var(--md-sys-color-secondary);
+}
+
+.md3-on-secondary {
+    color: var(--md-sys-color-on-secondary);
+}
+
+.md3-bg-secondary-container {
+    background-color: var(--md-sys-color-secondary-container);
+}
+
+.md3-on-secondary-container {
+    color: var(--md-sys-color-on-secondary-container);
+}
+
+/* Tertiary color utilities */
+.md3-bg-tertiary {
+    background-color: var(--md-sys-color-tertiary);
+}
+
+.md3-on-tertiary {
+    color: var(--md-sys-color-on-tertiary);
+}
+
+.md3-bg-tertiary-container {
+    background-color: var(--md-sys-color-tertiary-container);
+}
+
+.md3-on-tertiary-container {
+    color: var(--md-sys-color-on-tertiary-container);
+}
+
+/* Error color utilities */
+.md3-bg-error {
+    background-color: var(--md-sys-color-error);
+}
+
+.md3-on-error {
+    color: var(--md-sys-color-on-error);
+}
+
+.md3-bg-error-container {
+    background-color: var(--md-sys-color-error-container);
+}
+
+.md3-on-error-container {
+    color: var(--md-sys-color-on-error-container);
+}
+
+/* Surface color utilities */
+.md3-bg-surface {
+    background-color: var(--md-sys-color-surface);
+}
+
+.md3-on-surface {
+    color: var(--md-sys-color-on-surface);
+}
+
+.md3-bg-surface-variant {
+    background-color: var(--md-sys-color-surface-variant);
+}
+
+.md3-on-surface-variant {
+    color: var(--md-sys-color-on-surface-variant);
+}
+
+/* Outline color utilities */
+.md3-outline {
+    outline-color: var(--md-sys-color-outline);
+}
+
+.md3-border-outline {
+    border-color: var(--md-sys-color-outline);
+}
+
+.md3-border-outline-variant {
+    border-color: var(--md-sys-color-outline-variant);
+}
+
+/* Background and content colors */
+.md3-bg-background {
+    background-color: var(--md-sys-color-background);
+}
+
+.md3-on-background {
+    color: var(--md-sys-color-on-background);
+}
+
+.md3-bg-scrim {
+    background-color: var(--md-sys-color-scrim);
+}
+
+/* ============================================
+   Shape Utilities
+   ============================================ */
+
+.md3-rounded-extra-small {
+    border-radius: var(--md-sys-shape-corner-extra-small);
+}
+
+.md3-rounded-small {
+    border-radius: var(--md-sys-shape-corner-small);
+}
+
+.md3-rounded-medium {
+    border-radius: var(--md-sys-shape-corner-medium);
+}
+
+.md3-rounded-large {
+    border-radius: var(--md-sys-shape-corner-large);
+}
+
+.md3-rounded-extra-large {
+    border-radius: var(--md-sys-shape-corner-extra-large);
+}
+
+.md3-rounded-full {
+    border-radius: 9999px;
+}
+
+.md3-rounded-circle {
+    border-radius: 50%;
+}
+
+/* ============================================
+   Shadow/Elevation Utilities
+   ============================================ */
+
+.md3-elevation-1 {
+    box-shadow: var(--md-sys-elevation-level-1);
+}
+
+.md3-elevation-2 {
+    box-shadow: var(--md-sys-elevation-level-2);
+}
+
+.md3-elevation-3 {
+    box-shadow: var(--md-sys-elevation-level-3);
+}
+
+.md3-elevation-4 {
+    box-shadow: var(--md-sys-elevation-level-4);
+}
+
+.md3-elevation-5 {
+    box-shadow: var(--md-sys-elevation-level-5);
+}
+
+/* ============================================
+   Spacing Utilities
+   ============================================ */
+
+/* Margin */
+.md3-m-0 {
+    margin: 0;
+}
+
+.md3-m-xxs {
+    margin: var(--md3-spacing-xxs);
+}
+
+.md3-m-xs {
+    margin: var(--md3-spacing-xs);
+}
+
+.md3-m-s {
+    margin: var(--md3-spacing-s);
+}
+
+.md3-m-m {
+    margin: var(--md3-spacing-m);
+}
+
+.md3-m-l {
+    margin: var(--md3-spacing-l);
+}
+
+.md3-m-xl {
+    margin: var(--md3-spacing-xl);
+}
+
+.md3-m-xxl {
+    margin: var(--md3-spacing-xxl);
+}
+
+/* Margin top */
+.md3-mt-0 {
+    margin-top: 0;
+}
+
+.md3-mt-xxs {
+    margin-top: var(--md3-spacing-xxs);
+}
+
+.md3-mt-xs {
+    margin-top: var(--md3-spacing-xs);
+}
+
+.md3-mt-s {
+    margin-top: var(--md3-spacing-s);
+}
+
+.md3-mt-m {
+    margin-top: var(--md3-spacing-m);
+}
+
+.md3-mt-l {
+    margin-top: var(--md3-spacing-l);
+}
+
+.md3-mt-xl {
+    margin-top: var(--md3-spacing-xl);
+}
+
+/* Margin bottom */
+.md3-mb-0 {
+    margin-bottom: 0;
+}
+
+.md3-mb-xxs {
+    margin-bottom: var(--md3-spacing-xxs);
+}
+
+.md3-mb-xs {
+    margin-bottom: var(--md3-spacing-xs);
+}
+
+.md3-mb-s {
+    margin-bottom: var(--md3-spacing-s);
+}
+
+.md3-mb-m {
+    margin-bottom: var(--md3-spacing-m);
+}
+
+.md3-mb-l {
+    margin-bottom: var(--md3-spacing-l);
+}
+
+.md3-mb-xl {
+    margin-bottom: var(--md3-spacing-xl);
+}
+
+/* Margin left/right */
+.md3-ml-s {
+    margin-left: var(--md3-spacing-s);
+}
+
+.md3-mr-s {
+    margin-right: var(--md3-spacing-s);
+}
+
+/* Padding */
+.md3-p-0 {
+    padding: 0;
+}
+
+.md3-p-xxs {
+    padding: var(--md3-spacing-xxs);
+}
+
+.md3-p-xs {
+    padding: var(--md3-spacing-xs);
+}
+
+.md3-p-s {
+    padding: var(--md3-spacing-s);
+}
+
+.md3-p-m {
+    padding: var(--md3-spacing-m);
+}
+
+.md3-p-l {
+    padding: var(--md3-spacing-l);
+}
+
+.md3-p-xl {
+    padding: var(--md3-spacing-xl);
+}
+
+/* Padding top */
+.md3-pt-s {
+    padding-top: var(--md3-spacing-s);
+}
+
+.md3-pb-s {
+    padding-bottom: var(--md3-spacing-s);
+}
+
+/* ============================================
+   Text Utilities
+   ============================================ */
+
+.md3-text-left {
+    text-align: left;
+}
+
+.md3-text-center {
+    text-align: center;
+}
+
+.md3-text-right {
+    text-align: right;
+}
+
+.md3-text-justify {
+    text-align: justify;
+}
+
+.md3-text-nowrap {
+    white-space: nowrap;
+}
+
+.md3-text-wrap {
+    white-space: normal;
+}
+
+.md3-font-bold {
+    font-weight: bold;
+}
+
+.md3-font-normal {
+    font-weight: normal;
+}
+
+.md3-font-light {
+    font-weight: 300;
+}
+
+/* ============================================
+   Display Utilities
+   ============================================ */
+
+.md3-hidden {
+    display: none;
+}
+
+.md3-block {
+    display: block;
+}
+
+.md3-inline {
+    display: inline;
+}
+
+.md3-inline-block {
+    display: inline-block;
+}
+
+.md3-flex {
+    display: flex;
+}
+
+.md3-inline-flex {
+    display: inline-flex;
+}
+
+.md3-grid {
+    display: grid;
+}
+
+/* ============================================
+   Position Utilities
+   ============================================ */
+
+.md3-relative {
+    position: relative;
+}
+
+.md3-absolute {
+    position: absolute;
+}
+
+.md3-fixed {
+    position: fixed;
+}
+
+.md3-sticky {
+    position: sticky;
+}
+
+/* ============================================
+   Overflow Utilities
+   ============================================ */
+
+.md3-overflow-hidden {
+    overflow: hidden;
+}
+
+.md3-overflow-auto {
+    overflow: auto;
+}
+
+.md3-overflow-x-auto {
+    overflow-x: auto;
+}
+
+.md3-overflow-y-auto {
+    overflow-y: auto;
+}
+
+/* ============================================
+   Width and Height Utilities
+   ============================================ */
+
+.md3-w-full {
+    width: 100%;
+}
+
+.md3-w-auto {
+    width: auto;
+}
+
+.md3-h-full {
+    height: 100%;
+}
+
+.md3-h-auto {
+    height: auto;
+}
+
+.md3-min-h-screen {
+    min-height: 100vh;
+}
+
+/* ============================================
+   Cursor Utilities
+   ============================================ */
+
+.md3-cursor-pointer {
+    cursor: pointer;
+}
+
+.md3-cursor-not-allowed {
+    cursor: not-allowed;
+}
+
+.md3-cursor-default {
+    cursor: default;
+}
+
+/* ============================================
+   Transition Utilities
+   ============================================ */
+
+.md3-transition-all {
+    transition: all 0.2s var(--md-sys-motion-easing-standard);
+}
+
+.md3-transition-colors {
+    transition: color 0.2s var(--md-sys-motion-easing-standard),
+                background-color 0.2s var(--md-sys-motion-easing-standard);
+}
+
+.md3-transition-transform {
+    transition: transform 0.2s var(--md-sys-motion-easing-standard);
+}
+
+/* ============================================
+   Opacity Utilities
+   ============================================ */
+
+.md3-opacity-0 {
+    opacity: 0;
+}
+
+.md3-opacity-50 {
+    opacity: 0.5;
+}
+
+.md3-opacity-100 {
+    opacity: 1;
+}
+
+/* ============================================
+   Z-index Utilities
+   ============================================ */
+
+.md3-z-0 {
+    z-index: 0;
+}
+
+.md3-z-10 {
+    z-index: 10;
+}
+
+.md3-z-20 {
+    z-index: 20;
+}
+
+.md3-z-30 {
+    z-index: 30;
+}
+
+.md3-z-40 {
+    z-index: 40;
+}
+
+.md3-z-50 {
+    z-index: 50;
+}
+
+/* ============================================
+   Border Utilities
+   ============================================ */
+
+.md3-border {
+    border: 1px solid var(--md-sys-color-outline);
+}
+
+.md3-border-none {
+    border: none;
+}
+
+.md3-border-t {
+    border-top: 1px solid var(--md-sys-color-outline);
+}
+
+.md3-border-b {
+    border-bottom: 1px solid var(--md-sys-color-outline);
+}
+
+.md3-border-l {
+    border-left: 1px solid var(--md-sys-color-outline);
+}
+
+.md3-border-r {
+    border-right: 1px solid var(--md-sys-color-outline);
+}
+
+/* ============================================
+   List Utilities
+   ============================================ */
+
+.md3-list-none {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+/* ============================================
+   Background Utilities
+   ============================================ */
+
+.md3-bg-transparent {
+    background-color: transparent;
+}
+
+/* ============================================
+   Align Utilities
+   ============================================ */
+
+.md3-items-center {
+    align-items: center;
+}
+
+.md3-justify-center {
+    justify-content: center;
+}
+
+.md3-justify-between {
+    justify-content: space-between;
+}
+
+.md3-justify-around {
+    justify-content: space-around;
+}
+
+.md3-justify-evenly {
+    justify-content: space-evenly;
+}
+
+/* ============================================
+   Flex Utilities
+   ============================================ */
+
+.md3-flex-row {
+    flex-direction: row;
+}
+
+.md3-flex-column {
+    flex-direction: column;
+}
+
+.md3-flex-wrap {
+    flex-wrap: wrap;
+}
+
+.md3-flex-nowrap {
+    flex-wrap: nowrap;
+}
+
+.md3-items-start {
+    align-items: flex-start;
+}
+
+.md3-items-end {
+    align-items: flex-end;
+}
+
+.md3-items-stretch {
+    align-items: stretch;
+}
+
+.md3-self-center {
+    align-self: center;
+}
+
+/* ============================================
+   Gap Utilities
+   ============================================ */
+
+.md3-gap-xxs {
+    gap: var(--md3-spacing-xxs);
+}
+
+.md3-gap-xs {
+    gap: var(--md3-spacing-xs);
+}
+
+.md3-gap-s {
+    gap: var(--md3-spacing-s);
+}
+
+.md3-gap-m {
+    gap: var(--md3-spacing-m);
+}
+
+.md3-gap-l {
+    gap: var(--md3-spacing-l);
+}
+
+.md3-gap-xl {
+    gap: var(--md3-spacing-xl);
+}
+
+/* ============================================
+   Font Size Utilities
+   ============================================ */
+
+.md3-text-xxs {
+    font-size: 0.625rem;
+}
+
+.md3-text-xs {
+    font-size: var(--md3-spacing-xs);
+}
+
+.md3-text-s {
+    font-size: var(--md3-spacing-s);
+}
+
+.md3-text-m {
+    font-size: var(--md3-spacing-m);
+}
+
+.md3-text-l {
+    font-size: var(--md3-spacing-l);
+}
+
+.md3-text-xl {
+    font-size: var(--md3-spacing-xl);
+}
+
+/* ============================================
+   Theme Utility Classes
+   ============================================ */
+
+/* Apply MD3 theme to parent element */
+[data-md3-theme] {
+    /* All components within inherit MD3 theming */
+}
+
+/* Utility classes for theme switching */
+.md3-theme-active {
+    --md-sys-color-primary: var(--md3-primary);
+    --md-sys-color-on-primary: var(--md3-on-primary);
+    --md-sys-color-secondary: var(--md3-secondary);
+    --md-sys-color-on-secondary: var(--md3-on-secondary);
+}
+
+/* Screen reader only content */
+.md3-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* Focus visible utility */
+.md3-focus-visible:focus-visible {
+    outline: 2px solid var(--md-sys-color-primary);
+    outline-offset: 2px;
+}
+
+/* ============================================
+   High Contrast Mode Support
+   ============================================ */
+
+@media (prefers-contrast: high) {
+    .md3-bg-surface,
+    .md3-bg-surface-variant,
+    .md3-bg-primary-container,
+    .md3-bg-secondary-container,
+    .md3-bg-tertiary-container {
+        border: 2px solid var(--md-sys-color-outline);
+    }
+}
+
+/* ============================================
+   Reduced Motion Support
+   ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+    .md3-transition-all,
+    .md3-transition-colors,
+    .md3-transition-transform {
+        transition: none;
+    }
+}
+
+/* ============================================
+   Print Styles
+   ============================================ */
+
+@media print {
+    .md3-elevation-1,
+    .md3-elevation-2,
+    .md3-elevation-3,
+    .md3-elevation-4,
+    .md3-elevation-5 {
+        box-shadow: none;
+    }
+
+    .md3-hidden-print {
+        display: none;
+    }
+}

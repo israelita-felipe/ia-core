@@ -1,0 +1,148 @@
+/* ============================================
+   Material Design 3 - Lumo Bridge
+   Maps Lumo tokens to MD3 system tokens (Decorator Pattern)
+   ============================================ */
+
+/* ============================================
+   LUMO -> MD3 (Default Direction)
+   Existing Lumo customizations automatically apply to MD3 tokens
+   ============================================ */
+:root {
+  /* Primary Color Bridge */
+  --md-sys-color-primary: var(--lumo-primary-color, #6750A4);
+  --md-sys-color-on-primary: var(--lumo-primary-contrast-color, #FFFFFF);
+  --md-sys-color-primary-container: color-mix(in srgb, var(--lumo-primary-color, #6750A4) 12%, #FFFFFF);
+  --md-sys-color-on-primary-container: color-mix(in srgb, var(--lumo-primary-color, #6750A4) 90%, #000000);
+
+  /* Secondary Color Bridge */
+  --md-sys-color-secondary: var(--lumo-tertiary-color, #625B71);
+  --md-sys-color-on-secondary: var(--lumo-tertiary-contrast-color, #FFFFFF);
+  --md-sys-color-secondary-container: color-mix(in srgb, var(--lumo-tertiary-color, #625B71) 12%, #FFFFFF);
+  --md-sys-color-on-secondary-container: color-mix(in srgb, var(--lumo-tertiary-color, #625B71) 90%, #000000);
+
+  /* Error Color Bridge */
+  --md-sys-color-error: var(--lumo-error-color, #B3261E);
+  --md-sys-color-on-error: var(--lumo-error-contrast-color, #FFFFFF);
+  --md-sys-color-error-container: var(--lumo-error-10pct, #F9DEDC);
+  --md-sys-color-on-error-container: var(--lumo-error-90pct, #410E0B);
+
+  /* Surface & Background Bridge */
+  --md-sys-color-background: var(--lumo-base-color, #FFFBFE);
+  --md-sys-color-surface: var(--lumo-base-color, #FFFBFE);
+  --md-sys-color-surface-variant: var(--lumo-contrast-5pct, #E7E0EC);
+  --md-sys-color-surface-container-lowest: var(--lumo-base-color, #FFFFFF);
+  --md-sys-color-surface-container-low: var(--lumo-contrast-5pct, #F7F2FA);
+  --md-sys-color-surface-container: var(--lumo-contrast-10pct, #F3EDF7);
+  --md-sys-color-surface-container-high: var(--lumo-contrast-20pct, #ECE6F0);
+  --md-sys-color-surface-container-highest: var(--lumo-contrast-30pct, #E6E0E9);
+
+  /* Text Color Bridge */
+  --md-sys-color-on-surface: var(--lumo-body-text-color, #1C1B1F);
+  --md-sys-color-on-surface-variant: var(--lumo-secondary-text-color, #49454F);
+  --md-sys-color-inverse-on-surface: var(--lumo-header-text-color, #F4EFF4);
+
+  /* Outline Bridge */
+  --md-sys-color-outline: var(--lumo-tertiary-text-color, #79747E);
+  --md-sys-color-outline-variant: var(--lumo-border-color, #CAC4D0);
+
+  /* Inverse Bridge */
+  --md-sys-color-inverse-surface: var(--lumo-contrast-90pct, #313033);
+  --md-sys-color-inverse-primary: color-mix(in srgb, var(--lumo-primary-color, #6750A4) 80%, #FFFFFF);
+
+  /* Shape Bridge (Lumo -> MD3) */
+  --md3-shape-extra-small: var(--lumo-border-radius-s, 4px);
+  --md3-shape-small: var(--lumo-border-radius-m, 8px);
+  --md3-shape-medium: var(--lumo-border-radius-l, 12px);
+  --md3-shape-large: calc(var(--lumo-border-radius-l, 12px) + 4px);
+  --md3-shape-extra-large: calc(var(--lumo-border-radius-l, 12px) * 2 + 4px);
+  --md3-shape-full: 9999px;
+
+  /* Spacing Bridge */
+  --md3-space-base: var(--lumo-space-xs, 0.25rem);
+  --md3-space-xs: var(--lumo-space-xs, 0.25rem);
+  --md3-space-s: var(--lumo-space-s, 0.5rem);
+  --md3-space-m: var(--lumo-space-m, 1rem);
+  --md3-space-l: var(--lumo-space-l, 1.5rem);
+  --md3-space-xl: var(--lumo-space-xl, 2rem);
+}
+
+/* ============================================
+   DARK MODE BRIDGE
+   Lumo dark mode values propagate to MD3 dark tokens
+   ============================================ */
+[data-theme="dark"] {
+  --md-sys-color-primary: var(--lumo-primary-color, #D0BCFF);
+  --md-sys-color-on-primary: var(--lumo-primary-contrast-color, #381E72);
+  --md-sys-color-primary-container: var(--lumo-primary-10pct, #4F378B);
+  --md-sys-color-on-primary-container: var(--lumo-primary-contrast-color, #EADDFF);
+
+  --md-sys-color-secondary: var(--lumo-tertiary-color, #CCC2DC);
+  --md-sys-color-on-secondary: var(--lumo-tertiary-contrast-color, #332D41);
+  --md-sys-color-secondary-container: var(--lumo-tertiary-10pct, #4A4458);
+  --md-sys-color-on-secondary-container: var(--lumo-tertiary-contrast-color, #E8DEF8);
+
+  --md-sys-color-error: var(--lumo-error-color, #F2B8B5);
+  --md-sys-color-on-error: var(--lumo-error-contrast-color, #601410);
+  --md-sys-color-error-container: var(--lumo-error-10pct, #8C1D18);
+  --md-sys-color-on-error-container: var(--lumo-error-contrast-color, #F9DEDC);
+
+  --md-sys-color-background: var(--lumo-base-color, #1C1B1F);
+  --md-sys-color-surface: var(--lumo-base-color, #1C1B1F);
+  --md-sys-color-surface-variant: var(--lumo-contrast-10pct, #49454F);
+
+  --md-sys-color-on-surface: var(--lumo-body-text-color, #E6E1E5);
+  --md-sys-color-on-surface-variant: var(--lumo-secondary-text-color, #CAC4D0);
+  --md-sys-color-inverse-on-surface: var(--lumo-header-text-color, #313033);
+
+  --md-sys-color-outline: var(--lumo-tertiary-text-color, #938F99);
+  --md-sys-color-outline-variant: var(--lumo-border-color, #49454F);
+
+  --md-sys-color-inverse-surface: var(--lumo-base-color, #E6E1E5);
+  --md-sys-color-inverse-primary: var(--lumo-primary-color, #6750A4);
+}
+
+/* ============================================
+   REVERSE BRIDGE (MD3 -> Lumo)
+   Opt-in: Add .md3-theme-source class to <html> or root element
+   Use when MD3 is the source of truth for colors
+   ============================================ */
+.md3-theme-source {
+  --lumo-primary-color: var(--md-sys-color-primary);
+  --lumo-primary-contrast-color: var(--md-sys-color-on-primary);
+  --lumo-primary-10pct: var(--md-sys-color-primary-container);
+  --lumo-tertiary-color: var(--md-sys-color-secondary);
+  --lumo-tertiary-contrast-color: var(--md-sys-color-on-secondary);
+  --lumo-tertiary-10pct: var(--md-sys-color-secondary-container);
+  --lumo-error-color: var(--md-sys-color-error);
+  --lumo-error-contrast-color: var(--md-sys-color-on-error);
+  --lumo-error-10pct: var(--md-sys-color-error-container);
+  --lumo-base-color: var(--md-sys-color-surface);
+  --lumo-contrast-5pct: var(--md-sys-color-surface-variant);
+  --lumo-contrast-10pct: var(--md-sys-color-surface-container);
+  --lumo-contrast-20pct: var(--md-sys-color-surface-container-high);
+  --lumo-contrast-30pct: var(--md-sys-color-surface-container-highest);
+  --lumo-contrast-90pct: var(--md-sys-color-inverse-surface);
+  --lumo-body-text-color: var(--md-sys-color-on-surface);
+  --lumo-secondary-text-color: var(--md-sys-color-on-surface-variant);
+  --lumo-tertiary-text-color: var(--md-sys-color-outline);
+  --lumo-border-color: var(--md-sys-color-outline-variant);
+  --lumo-header-text-color: var(--md-sys-color-inverse-on-surface);
+
+  --lumo-border-radius-s: var(--md3-shape-extra-small);
+  --lumo-border-radius-m: var(--md3-shape-small);
+  --lumo-border-radius-l: var(--md3-shape-medium);
+
+  --lumo-space-xs: var(--md3-space-base);
+  --lumo-space-s: var(--md3-space-xs);
+  --lumo-space-m: var(--md3-space-s);
+  --lumo-space-l: var(--md3-space-m);
+  --lumo-space-xl: var(--md3-space-l);
+}
+
+/* ============================================
+   FONT FAMILY BRIDGE
+   ============================================ */
+:root {
+  --md-ref-typeface-brand: var(--lumo-font-family, 'Roboto', sans-serif);
+  --md-ref-typeface-plain: var(--lumo-font-family, system-ui, sans-serif);
+}

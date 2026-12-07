@@ -3,6 +3,7 @@ package com.ia.core.quartz.service.model.scheduler.dto.triggers;
 import com.ia.core.quartz.model.scheduler.SchedulerConfigTrigger;
 import com.ia.core.service.dto.AbstractDTO;
 import com.ia.core.service.dto.request.SearchRequestDTO;
+import jakarta.validation.constraints.NotBlank;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -38,16 +39,19 @@ public class SchedulerConfigTriggerDTO
     /**
      * Nome do trigger.
      */
+    @NotBlank(message = "triggerName é obrigatório")
     private String triggerName;
 
     /**
      * Nome do scheduler.
      */
+    @NotBlank(message = "schedulerName é obrigatório")
     private String schedulerName;
 
     /**
      * Grupo do trigger.
      */
+    @NotBlank(message = "triggerGroup é obrigatório")
     private String triggerGroup;
 
     /**
@@ -164,15 +168,13 @@ public class SchedulerConfigTriggerDTO
         if (this == obj) {
             return true;
         }
-        if (schedulerName == null && triggerName == null
-            && triggerGroup == null) {
-            return this == obj;
-        }
-        if (!(getClass().isInstance(obj))) {
+        if (obj == null || getClass() != obj.getClass()) {
             return false;
         }
         SchedulerConfigTriggerDTO other = (SchedulerConfigTriggerDTO) obj;
-        return Objects.equals(schedulerName, other.schedulerName)
+        return schedulerName != null && triggerName != null
+            && triggerGroup != null
+            && Objects.equals(schedulerName, other.schedulerName)
             && Objects.equals(triggerName, other.triggerName)
             && Objects.equals(triggerGroup, other.triggerGroup);
     }
@@ -184,11 +186,10 @@ public class SchedulerConfigTriggerDTO
    */
     @Override
     public int hashCode() {
-        if (schedulerName != null && triggerName != null
-            && triggerGroup != null) {
-            return Objects.hash(schedulerName, triggerName, triggerGroup);
-        }
-        return super.hashCode();
+        return schedulerName != null && triggerName != null
+            && triggerGroup != null
+            ? Objects.hash(schedulerName, triggerName, triggerGroup)
+            : getClass().hashCode();
     }
 
     /**

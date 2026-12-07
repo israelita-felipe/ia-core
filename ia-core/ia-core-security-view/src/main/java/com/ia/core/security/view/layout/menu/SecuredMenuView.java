@@ -11,8 +11,9 @@ import com.ia.core.security.view.user.form.UserPasswordChangeFormView;
 import com.ia.core.security.view.user.page.UserPageView;
 import com.ia.core.security.view.util.SecurityUtils;
 import com.ia.core.view.components.IViewModel;
+import com.ia.core.view.components.dialog.factory.ViewFactory;
 import com.ia.core.view.components.editor.formEditor.FormEditorView;
-import com.ia.core.view.components.editor.viewModel.IEditorViewModel.EditorAction;
+import com.ia.core.view.components.editor.viewModel.IEditorViewModel;
 import com.ia.core.view.components.form.IFormView;
 import com.ia.core.view.components.layout.menu.AbstractMenuLayoutView;
 import com.ia.core.view.components.layout.menu.AbstractMenuLayoutViewModel;
@@ -24,11 +25,10 @@ import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.html.Span;
 import com.vaadin.flow.component.icon.VaadinIcon;
 import com.vaadin.flow.component.orderedlayout.FlexLayout;
-import com.vaadin.flow.component.orderedlayout.FlexLayout.FlexDirection;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.component.sidenav.SideNav;
 import com.vaadin.flow.component.sidenav.SideNavItem;
-import com.vaadin.flow.dom.Style.TextAlign;
+import com.vaadin.flow.dom.Style;
 import lombok.Getter;
 import lombok.extern.slf4j.Slf4j;
 
@@ -52,8 +52,8 @@ public abstract class SecuredMenuView
   /**
    * @param viewModel
    */
-  public SecuredMenuView(AbstractMenuLayoutViewModel viewModel) {
-    super(viewModel);
+  public SecuredMenuView(AbstractMenuLayoutViewModel viewModel, ViewFactory viewFactory) {
+      super(viewModel, viewFactory);
   }
 
   @Override
@@ -124,7 +124,7 @@ public abstract class SecuredMenuView
   /**
    * @return
    */
-  private Collection<EditorAction<UserPasswordChangeSuportDTO>> createChangePasswordActions(UserDTO authenticatedUser) {
+  protected Collection<IEditorViewModel.EditorAction<UserPasswordChangeSuportDTO>> createChangePasswordActions(UserDTO authenticatedUser) {
     return Arrays
         .asList(createConfirmChangePasswordAction(authenticatedUser));
   }
@@ -144,8 +144,8 @@ public abstract class SecuredMenuView
   /**
    * @return
    */
-  private EditorAction<UserPasswordChangeSuportDTO> createConfirmChangePasswordAction(UserDTO authenticatedUser) {
-    return EditorAction.<UserPasswordChangeSuportDTO> builder()
+  private IEditorViewModel.EditorAction<UserPasswordChangeSuportDTO> createConfirmChangePasswordAction(UserDTO authenticatedUser) {
+      return IEditorViewModel.EditorAction.<UserPasswordChangeSuportDTO>builder()
         .label($(UserTranslator.ACTION.CONFIRM)).icon(VaadinIcon.PASSWORD)
         .action(userPasswordChange -> {
           confirm(() -> {
@@ -184,7 +184,7 @@ public abstract class SecuredMenuView
    */
   protected void createUserActionsLayout(VerticalLayout layout) {
     userActionsLayout = new FlexLayout();
-    userActionsLayout.setFlexDirection(FlexDirection.COLUMN);
+      userActionsLayout.setFlexDirection(FlexLayout.FlexDirection.COLUMN);
     userActionsLayout.setWidthFull();
     layout.add(userActionsLayout);
   }
@@ -215,7 +215,7 @@ public abstract class SecuredMenuView
    */
   protected Component createUsernameField(String userName) {
     Span span = new Span(userName);
-    span.getStyle().setTextAlign(TextAlign.CENTER);
+      span.getStyle().setTextAlign(Style.TextAlign.CENTER);
     span.setWidthFull();
     this.userDetailsLayout.add(span);
     return span;
@@ -259,16 +259,16 @@ public abstract class SecuredMenuView
 
   public void showChangePasswordDialog(UserDTO user) {
     FormEditorView<UserPasswordChangeSuportDTO> editorView = new FormEditorView<>(getViewModel()
-        .createChangePasswordViewModel(user)) {
+        .createChangePasswordViewModel(user), getViewFactory()) {
 
       @Override
       public IFormView<UserPasswordChangeSuportDTO> createContentView(IViewModel<UserPasswordChangeSuportDTO> viewModel) {
-        return new UserPasswordChangeFormView(viewModel.cast());
+          return new UserPasswordChangeFormView(viewModel.cast(), getViewFactory());
       }
 
       @Override
-      public Collection<EditorAction<UserPasswordChangeSuportDTO>> createDefaultEditorActions() {
-        Collection<EditorAction<UserPasswordChangeSuportDTO>> actions = new ArrayList<>(SecuredMenuView.this
+      public Collection<IEditorViewModel.EditorAction<UserPasswordChangeSuportDTO>> createDefaultEditorActions() {
+          Collection<IEditorViewModel.EditorAction<UserPasswordChangeSuportDTO>> actions = new ArrayList<>(SecuredMenuView.this
             .createChangePasswordActions(user));
         actions.addAll(super.createDefaultEditorActions());
         return actions;

@@ -3,8 +3,12 @@ package com.ia.core.model.attachment;
 import com.ia.core.model.BaseEntity;
 import jakarta.persistence.Column;
 import jakarta.persistence.MappedSuperclass;
+import jakarta.persistence.PrePersist;
+import jakarta.persistence.PreUpdate;
 import lombok.*;
 import lombok.experimental.SuperBuilder;
+
+import jakarta.validation.ConstraintViolationException;
 
 /**
  * Classe base abstrata para entidades de anexos/arquivos.
@@ -74,5 +78,28 @@ public abstract class Attachment
    */
   @Column(name = "media_type", nullable = false)
   private String mediaType;
+
+  /**
+   * Valida campos obrigatórios antes de persistir ou atualizar.
+   * <p>
+   * Campos anotados com {@code @Column(nullable = false)} são verificados.
+   * Lança {@link ConstraintViolationException} se algum campo obrigatório
+   * estiver nulo.
+   *
+   * @throws ConstraintViolationException se algum campo obrigatório for nulo
+   */
+  @PrePersist
+  @PreUpdate
+  public void validateRequiredFields() {
+    if (this.filename == null) {
+      throw new ConstraintViolationException("O campo filename é obrigatório", null);
+    }
+    if (this.size == null) {
+      throw new ConstraintViolationException("O campo size é obrigatório", null);
+    }
+    if (this.mediaType == null) {
+      throw new ConstraintViolationException("O campo mediaType é obrigatório", null);
+    }
+  }
 
 }

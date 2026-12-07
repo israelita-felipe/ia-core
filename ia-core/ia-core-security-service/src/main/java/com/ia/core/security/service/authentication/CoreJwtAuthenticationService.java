@@ -1,6 +1,8 @@
 package com.ia.core.security.service.authentication;
 
 import com.ia.core.security.model.authentication.AuthenticationRequest;
+import com.ia.core.security.model.authentication.JwtCoreManager;
+import com.ia.core.security.model.authentication.JwtManager;
 import com.ia.core.security.model.functionality.OperationEnum;
 import com.ia.core.security.model.privilege.PrivilegeOperation;
 import com.ia.core.security.model.user.User;
@@ -64,6 +66,12 @@ public class CoreJwtAuthenticationService
   private final UserRepository userRepository;
   private final PrivilegeRepository privilegeRepository;
   private final BaseEntityMapper<User, UserDTO> mapper;
+  private final JwtCoreManager jwtCoreManager;
+
+  @Override
+  public JwtManager getJwtManager() {
+    return jwtCoreManager;
+  }
 
   /**
    * Obtém o tempo de expiração do token de acesso em milissegundos.

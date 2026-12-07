@@ -4,8 +4,6 @@ import com.ia.core.service.configuracao.dto.ConfiguracaoSistemaDTO;
 import com.ia.core.view.client.BaseClient;
 import com.ia.core.view.manager.DefaultBaseManager;
 import com.ia.core.view.manager.DefaultBaseManagerConfig;
-import lombok.extern.slf4j.Slf4j;
-
 import java.util.List;
 
 /**
@@ -14,9 +12,10 @@ import java.util.List;
  * @param <T> Tipo da configuração
  * @author Israel Araújo
  */
-@Slf4j
 public class ConfigurationManager<T extends ConfiguracaoSistemaDTO<?>>
     extends DefaultBaseManager<T> {
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(ConfigurationManager.class);
+
 
     /**
      * @param client {@link BaseClient}

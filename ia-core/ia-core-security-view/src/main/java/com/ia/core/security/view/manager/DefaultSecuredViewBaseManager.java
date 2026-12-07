@@ -4,8 +4,6 @@ import com.ia.core.security.service.model.authorization.CoreSecurityAuthorizatio
 import com.ia.core.service.dto.DTO;
 import com.ia.core.view.client.DefaultBaseClient;
 import com.ia.core.view.manager.DefaultBaseManager;
-import lombok.extern.slf4j.Slf4j;
-
 import java.io.Serializable;
 
 /**
@@ -14,12 +12,13 @@ import java.io.Serializable;
  * @param <D> Tipo de dado {@link DTO}
  * @author Israel Araújo
  */
-@Slf4j
 public abstract class DefaultSecuredViewBaseManager<D extends DTO<? extends Serializable>>
     extends DefaultBaseManager<D>
     implements CountSecuredViewBaseManager<D>, FindSecuredViewBaseManager<D>,
     DeleteSecuredViewBaseManager<D>, ListSecuredViewBaseManager<D>,
     SaveSecuredViewBaseManager<D> {
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(DefaultSecuredViewBaseManager.class);
+
 
 
     public DefaultSecuredViewBaseManager(DefaultSecuredViewBaseMangerConfig<D> config) {

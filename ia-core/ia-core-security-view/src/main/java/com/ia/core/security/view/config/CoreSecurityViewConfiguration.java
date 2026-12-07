@@ -20,7 +20,6 @@ import com.vaadin.flow.spring.SpringSecurityAutoConfiguration;
 import com.vaadin.flow.spring.security.NavigationAccessControlConfigurer;
 import com.vaadin.flow.spring.security.VaadinSecurityConfigurer;
 import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Import;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
@@ -38,9 +37,10 @@ import java.util.List;
  * @author Israel Araújo
  */
 @RequiredArgsConstructor
-@Slf4j
 @Import(SpringSecurityAutoConfiguration.class)
 public abstract class CoreSecurityViewConfiguration {
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(CoreSecurityViewConfiguration.class);
+
     /**
      * Path de login
      */

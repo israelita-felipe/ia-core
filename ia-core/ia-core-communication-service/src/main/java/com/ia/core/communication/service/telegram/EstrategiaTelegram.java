@@ -6,7 +6,6 @@ import com.ia.core.communication.model.mensagem.TipoCanal;
 import com.ia.core.communication.service.estrategia.EstrategiaEnvio;
 import com.ia.core.communication.service.mensagem.ResultadoEnvio;
 import com.ia.core.communication.service.model.mensagem.dto.MensagemDTO;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 
 import java.time.LocalDateTime;
@@ -21,10 +20,11 @@ import java.time.LocalDateTime;
  * @author Israel Araújo
  * @since 1.0.0
  */
-@Slf4j
 @Component
 public class EstrategiaTelegram
   extends EstrategiaEnvio {
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(EstrategiaTelegram.class);
+
 
   public EstrategiaTelegram(TelegramService provider) {
     super(provider);

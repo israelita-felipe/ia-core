@@ -1,6 +1,7 @@
 package com.ia.core.view.components.layout;
 
 import com.ia.core.view.components.dialog.exception.ExceptionViewFactory;
+import com.ia.core.view.components.dialog.factory.ViewFactory;
 import com.ia.core.view.components.layout.menu.AbstractMenuLayoutView;
 import com.ia.core.view.components.layout.menu.AbstractMenuLayoutViewModel;
 import com.ia.core.view.components.properties.HasConfirmDialog;
@@ -31,14 +32,21 @@ public abstract class MainLayoutView
      */
     @Getter
     private MainLayoutViewModel viewModel;
+    /**
+     * Fábrica genérica de views e diálogos
+     */
+    protected final ViewFactory viewFactory;
 
     /**
      * Construtor padrão.
      *
-     * @param viewModel View Model do layout
+     * @param viewModel  View Model do layout
+     * @param viewFactory fábrica genérica de views e diálogos
      */
-    public MainLayoutView(MainLayoutViewModel viewModel) {
+    public MainLayoutView(MainLayoutViewModel viewModel,
+                          ViewFactory viewFactory) {
         this.viewModel = viewModel;
+        this.viewFactory = viewFactory;
         init();
         createLayout();
         setPrimarySection(Section.DRAWER);
@@ -75,7 +83,7 @@ public abstract class MainLayoutView
      * @return {@link AbstractMenuLayoutView}
      */
     protected AbstractMenuLayoutView createMenuView(AbstractMenuLayoutViewModel menuViewModel) {
-        return new AbstractMenuLayoutView(menuViewModel);
+        return new AbstractMenuLayoutView(menuViewModel, viewFactory);
     }
 
     /**
@@ -109,6 +117,11 @@ public abstract class MainLayoutView
     @Override
     public Locale getLocale() {
         return super.getLocale();
+    }
+
+    @Override
+    public void confirm(Runnable action, String title, String message) {
+        viewFactory.confirm().show(action, title, message);
     }
 
     @Override

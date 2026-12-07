@@ -1,8 +1,10 @@
 package com.ia.core.nlp.model;
 
-import lombok.extern.slf4j.Slf4j;
-
 import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.Locale;
 
 /**
  * Factory para criação de nós NLP a partir de texto e caracteres.
@@ -16,6 +18,7 @@ import java.math.BigDecimal;
  *   <li>Conversão de caractere para nós binários ({@link #fromChar(Character)})</li>
  *   <li>Conversão de texto para nós ({@link #fromText(String)})</li>
  *   <li>Conversão de palavra para nós ({@link #fromWord(String)})</li>
+ *   <li>Conversão de palavra por implicação ({@link #fromWordImplication(String)})</li>
  * </ul>
  *
  * <p><b>Por quê usar NodeCreator?</b></p>
@@ -31,7 +34,6 @@ import java.math.BigDecimal;
  * @see EIIPEnum
  * @since 1.0.0
  */
-@Slf4j
 public final class NodeCreator {
 
   /**
@@ -118,6 +120,55 @@ public final class NodeCreator {
     return nodes;
   }
 
+    /**
+     * Converte um texto em nós usando {@link #fromWordImplication(String)} para
+     * cada palavra, concatenando os resultados em ordem.
+     *
+     * @param text texto separado por espaços em branco
+     * @return nós de implicação concatenados; texto vazio ou só com espaços retorna vazio
+     * @throws IllegalArgumentException se o texto for nulo
+     */
+    public static Node[] fromTextImplication(String text) {
+        if (text == null) {
+            throw new IllegalArgumentException("O texto não pode ser nulo");
+        }
+        return fromTextImplication(text.split("\\s+"));
+    }
+
+    /**
+     * Converte cada palavra em nós por implicação e concatena os resultados na
+     * ordem recebida.
+     *
+     * @param text palavras a serem convertidas
+     * @return nós de implicação concatenados
+     * @throws IllegalArgumentException se o array for nulo
+     */
+    public static Node[] fromTextImplication(String[] text) {
+        if (text == null) {
+            throw new IllegalArgumentException("O array de palavras não pode ser nulo");
+        }
+        List<Node> nodes = new ArrayList<>();
+        for (String word : text) {
+            Node[] fromWord = fromWordImplication(word);
+            Collections.addAll(nodes, fromWord);
+        }
+        return nodes.toArray(Node[]::new);
+    }
+
+    public static Node[] fromTextImplication(String[] text, long dimension) {
+        return reduce(fromTextImplication(text), dimension, dimension);
+    }
+
+    public static Node[] reduce(Node[] nodes, long limit, long dimension) {
+        if (limit == 0) {
+            return nodes;
+        }
+        if (nodes.length > dimension) {
+            return reduce(NodeOperator.operateImplication(nodes), limit--, dimension);
+        }
+        return nodes;
+    }
+
   /**
    * Converte uma palavra em array de nós.
    *
@@ -135,8 +186,29 @@ public final class NodeCreator {
       vetor[index] = NodeOperator.operate(fromChar(caractere));
       index++;
     }
-    return vetor;
+      return vetor;
   }
+
+    /**
+     * Converte uma palavra em nós usando a expansão de implicação para cada
+     * caractere. Os nós produzidos por caractere são concatenados na ordem
+     * original da palavra.
+     *
+     * @param value palavra a ser convertida (não pode conter espaços)
+     * @return nós DNF de cada caractere, concatenados em ordem
+     * @throws IllegalArgumentException se a palavra contiver espaços ou for nula
+     */
+    public static Node[] fromWordImplication(String value) {
+        if (value == null || value.matches("(.*)? +(.*)?")) {
+            throw new IllegalArgumentException("A palavra não pode ser nula ou conter espaços");
+        }
+        List<Node> nodes = new ArrayList<>();
+        for (char caractere : value.toCharArray()) {
+            Node[] implication = NodeOperator.operateImplication(fromChar(caractere));
+            Collections.addAll(nodes, implication);
+        }
+        return nodes.toArray(Node[]::new);
+    }
 
   /**
    * Método principal para teste de conversão de texto.
@@ -144,12 +216,65 @@ public final class NodeCreator {
    * @param args argumentos de linha de comando (não usados)
    */
   public static void main(String[] args) {
-    log.info("Teste de estouro de ponto flutuante (PT):");
-    log.info("{}", NodeOperator.operate(NodeCreator
-        .fromText("teste de estouro de ponto flutuante")));
-    log.info("Floating point overflow test (EN):");
-    log.info("{}", NodeOperator
-        .operate(NodeCreator.fromText("floating point overflow test")));
+      String[] sentences = {
+          "dog SubClassOf animal",
+          "pig SubClassOf animal",
+          "animal DisjointOf plant",
+          "animal eats some plant or meal",
+          "plant DisjointOf meal"
+      };
+      List<Node[]> legacyVectors = new ArrayList<>();
+      List<Node[]> implicationVectors = new ArrayList<>();
+
+      System.out.println("=== Vetores por frase ===");
+      for (int i = 0; i < sentences.length; i++) {
+          Node[] legacyNodes = fromText(sentences[i]);
+          legacyVectors.add(legacyNodes);
+          Node[] implicationNodes = fromTextImplication(sentences[i]);
+          // As duas APIs retornam arrays de comprimentos diferentes; resumimos
+          // ambos com o mesmo centróide normalizado para comparar as frases.
+          implicationVectors.add(implicationNodes);
+
+          System.out.printf(Locale.ROOT, "%n%s%n", sentences[i]);
+          System.out.printf(Locale.ROOT, "  fromText (%d nós): %s%n",
+              legacyNodes.length, formatNodes(legacyNodes));
+          System.out.printf(Locale.ROOT, "  fromTextImplication (%d nós): %s%n",
+              implicationNodes.length, formatNodes(implicationNodes));
+          System.out.printf(Locale.ROOT, "  Resumo fromText: %s%n",
+              formatNodes(legacyVectors.get(i)));
+          System.out.printf(Locale.ROOT, "  Resumo fromTextImplication: %s%n",
+              formatNodes(implicationVectors.get(i)));
+      }
+
+      System.out.println("\n=== Cosseno entre pares (1 = próximo; -1 = oposto) ===");
+      for (int i = 0; i < sentences.length; i++) {
+          for (int j = i + 1; j < sentences.length; j++) {
+              System.out.printf(Locale.ROOT, "%n%s <> %s%n", sentences[i], sentences[j]);
+              System.out.printf(Locale.ROOT, "  fromText (cosseno escalar): %.8f%n",
+                  NodeOperator.cossEscalar(legacyVectors.get(i), legacyVectors.get(j)));
+              System.out.printf(Locale.ROOT, "  fromTextImplication (cosseno escalar): %.8f%n",
+                  NodeOperator.cossEscalar(implicationVectors.get(i), implicationVectors.get(j)));
+              System.out.printf(Locale.ROOT, "  fromTextImplication (cosseno matricial): %s%n",
+                  NodeOperator.coss(implicationVectors.get(i), implicationVectors.get(j)));
+          }
+      }
+  }
+
+    private static String formatVector(Node node) {
+        return String.format(Locale.ROOT, "[G=%.6f, A=%.6f, T=%.6f, C=%.6f]",
+            node.getG().doubleValue(), node.getA().doubleValue(),
+            node.getT().doubleValue(), node.getC().doubleValue());
+    }
+
+    private static String formatNodes(Node[] nodes) {
+        StringBuilder result = new StringBuilder("[");
+        for (int i = 0; i < nodes.length; i++) {
+            if (i > 0) {
+                result.append(", ");
+            }
+            result.append(formatVector(nodes[i]));
+        }
+        return result.append("]").toString();
   }
 
   /**

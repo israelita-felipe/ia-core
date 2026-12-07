@@ -17,7 +17,7 @@ import com.vaadin.flow.server.VaadinSession;
 import com.vaadin.flow.server.streams.DownloadHandler;
 import com.vaadin.flow.server.streams.DownloadResponse;
 import com.vaadin.flow.server.streams.InputStreamDownloadHandler;
-import lombok.extern.slf4j.Slf4j;
+import org.springframework.stereotype.Component;
 
 import java.io.ByteArrayInputStream;
 import java.util.*;
@@ -27,18 +27,30 @@ import java.util.stream.Stream;
 /**
  * @author Israel Araújo
  */
-@Slf4j
+@Component
 public class ReportUtils {
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(ReportUtils.class);
+    private final FrameDialogViewFactory frameDialogViewFactory;
+
+    /**
+     * Construtor com injeção de fábrica de diálogo de frame.
+     *
+     * @param frameDialogViewFactory fábrica de diálogo de frame
+     */
+    public ReportUtils(FrameDialogViewFactory frameDialogViewFactory) {
+        this.frameDialogViewFactory = frameDialogViewFactory;
+    }
+
     /**
      * Realiza a abertura de um relatório utilizando vaadin
      *
      * @param report {@link AbstractJasperReport} a ser exibido
      * @param type   tipo de exportação
      */
-    public static void viewReport(AbstractJasperReport<?> report,
-                                  ExportType type) {
+    public void viewReport(AbstractJasperReport<?> report,
+                           ExportType type) {
         try {
-            FrameDialogViewFactory.show(report.getTitle(), "data:"
+            frameDialogViewFactory.show(report.getTitle(), "data:"
                 + type.getContentType() + ";base64,"
                 + Base64.getEncoder().encodeToString(type.export(report)));
         } catch (Exception e) {
@@ -46,7 +58,7 @@ public class ReportUtils {
         }
     }
 
-    public static void downloadReport(AbstractJasperReport<?> report,
+    public void downloadReport(AbstractJasperReport<?> report,
                                       ExportType type) {
 
         DownloadHandler resource = new InputStreamDownloadHandler(event -> {
@@ -69,7 +81,7 @@ public class ReportUtils {
 
     }
 
-    public static void openObjectArrayReport(Translator translator,
+    public void openObjectArrayReport(Translator translator,
                                              Class<?> dataType, String title,
                                              ListView<?> grid,
                                              ExportType type) {
@@ -94,7 +106,7 @@ public class ReportUtils {
             type);
     }
 
-    public static void openJsonReport(Translator translator,
+    public void openJsonReport(Translator translator,
                                       Class<?> dataType, String title,
                                       ListView<?> grid, ExportType type) {
         String[] columnKeys = extractKeys(grid);

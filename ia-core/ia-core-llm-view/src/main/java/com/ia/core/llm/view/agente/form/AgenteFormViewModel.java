@@ -2,8 +2,6 @@ package com.ia.core.llm.view.agente.form;
 
 import com.ia.core.llm.service.model.agente.AgenteDTO;
 import com.ia.core.view.components.form.viewModel.FormViewModel;
-import lombok.extern.slf4j.Slf4j;
-
 /**
  * Model de dados para a view de agente form.
  * <p>
@@ -13,9 +11,10 @@ import lombok.extern.slf4j.Slf4j;
  * @author Israel Araújo
  * @since 1.0.0
  */
-@Slf4j
 public class AgenteFormViewModel
   extends FormViewModel<AgenteDTO> {
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(AgenteFormViewModel.class);
+
 
   /**
    * @param config configuração do form view model

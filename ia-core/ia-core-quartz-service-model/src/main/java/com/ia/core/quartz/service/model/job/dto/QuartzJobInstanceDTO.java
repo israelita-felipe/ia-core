@@ -2,6 +2,7 @@ package com.ia.core.quartz.service.model.job.dto;
 
 import com.ia.core.service.dto.AbstractDTO;
 import com.ia.core.service.dto.request.SearchRequestDTO;
+import jakarta.validation.constraints.NotBlank;
 import lombok.AllArgsConstructor;
 import lombok.Builder.Default;
 import lombok.Data;
@@ -39,11 +40,13 @@ public class QuartzJobInstanceDTO
     /**
      * ID da instância de execução.
      */
+    @NotBlank(message = "instanceId é obrigatório")
     private String instanceId;
 
     /**
      * Nome do job associado.
      */
+    @NotBlank(message = "jobName é obrigatório")
     private String jobName;
 
     /**
@@ -54,6 +57,7 @@ public class QuartzJobInstanceDTO
     /**
      * Nome do trigger que disparou a execução.
      */
+    @NotBlank(message = "triggerName é obrigatório")
     private String triggerName;
 
     /**
@@ -142,15 +146,11 @@ public class QuartzJobInstanceDTO
         if (this == obj) {
             return true;
         }
-        if (instanceId == null && fireTime == null) {
-            return this == obj;
-        }
-        if (!(getClass().isInstance(obj))) {
+        if (obj == null || getClass() != obj.getClass()) {
             return false;
         }
         QuartzJobInstanceDTO other = (QuartzJobInstanceDTO) obj;
-        return Objects.equals(instanceId, other.instanceId)
-            && Objects.equals(fireTime, other.fireTime);
+        return instanceId != null && Objects.equals(instanceId, other.instanceId);
     }
 
     /**
@@ -160,10 +160,7 @@ public class QuartzJobInstanceDTO
      */
     @Override
     public int hashCode() {
-        if (instanceId != null && fireTime != null) {
-            return Objects.hash(instanceId, fireTime);
-        }
-        return super.hashCode();
+        return instanceId != null ? Objects.hash(instanceId) : getClass().hashCode();
     }
 
     /**

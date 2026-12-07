@@ -1,11 +1,13 @@
 package com.ia.core.llm.service.agente;
 
-import com.ia.core.llm.service.chat.ChatService;
-import com.ia.core.llm.service.model.agente.ContextConversacaoDTO;
+import com.ia.core.llm.service.chat.LlmChatService;
 import com.ia.core.llm.service.model.agente.RespostaAgenteDTO;
+import com.ia.core.llm.service.model.chat.LlmChatRequestDTO;
+import com.ia.core.llm.service.model.chat.LlmChatResponseDTO;
+import com.ia.core.llm.service.model.session.LlmSessionDTO;
+import com.ia.core.llm.service.session.LlmSessionService;
 import com.ia.core.llm.service.template.TemplateService;
-import com.ia.core.owl.service.DefaultOwlService;
-import com.ia.core.owl.service.tool.base.OwlConstructorTool;
+import com.ia.core.llm.service.tool.owl.OwlTool;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
@@ -15,11 +17,14 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.test.context.TestPropertySource;
 
-import java.util.List;
+import java.util.Optional;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 /**
@@ -48,209 +53,128 @@ import static org.mockito.Mockito.when;
 @DisplayName("ConversationalAgentService Integration Tests")
 class ConversationalAgentServiceIntegrationTest {
 
-  private ConversationalAgentService conversationalAgentService;
+    private ConversationalAgentService conversationalAgentService;
 
-  @Mock
-  private ChatService chatService;
+    @Mock
+    private LlmChatService llmChatService;
 
-  @Mock
-  private DefaultOwlService owlService;
+    @Mock
+    private LlmSessionService llmSessionService;
 
-  @Mock
-  private TemplateService templateService;
+    @Mock
+    private TemplateService templateService;
 
-  @Mock
-  private List<OwlConstructorTool> owlTools;
+    @Mock
+    private OwlTool owlTool;
 
-  @Mock
-  private ContextoConversacaoService contextoConversacaoService;
+    @BeforeEach
+    void setUp() {
+        conversationalAgentService = new ConversationalAgentService(
+            llmChatService,
+            llmSessionService,
+            templateService,
+            owlTool
+        );
+    }
 
-  @BeforeEach
-  void setUp() {
-    conversationalAgentService = new ConversationalAgentService(
-        chatService,
-        contextoConversacaoService,
-        owlService,
-        templateService,
-        owlTools
-    );
-  }
+    @Nested
+    @DisplayName("Section 7.3 Flow: Conversational Agent with Context Ontology")
+    class Section73FlowTests {
 
-  @Nested
-  @DisplayName("Section 7.3 Flow: Conversational Agent with Context Ontology")
-  class Section73FlowTests {
+        @Test
+        @DisplayName("Complete conversational flow with context ontology")
+        void completeConversationalFlow() {
+            // Dado - Section 7.3 step 1-2: User starts conversation, agent creates ContextOntology
+            String userId = "user-integration-1";
+            String dominio = "teologia";
 
-    @Test
-    @DisplayName("Should complete full conversational flow from session creation to message processing")
-    void shouldCompleteFullConversationalFlow() {
-      // Given: User starts conversation
-      String userId = "user-123";
-      String dominio = "biologia";
-      String sessionId = "session-abc";
+      LlmSessionDTO contexto = LlmSessionDTO.builder()
+          .sessionId("session-integration-1")
+          .usuarioId(userId)
+          .dominio(dominio)
+          .tipoSessao("CONVERSA_ONTOLOGIA")
+          .status("ATIVA")
+          .ontologiaConsistente(true)
+          .totalAxiomasExtraidos(0)
+          .build();
 
-      ContextConversacaoDTO contextoCriado = ContextConversacaoDTO.builder()
+            when(llmSessionService.createOntologySession(anyString(), eq(userId), eq(dominio)))
+                .thenReturn(contexto);
+
+            // Quando - Section 7.3 step 1-2
+            LlmSessionDTO created = conversationalAgentService.createSession(userId, dominio);
+
+            // Então
+            assertThat(created).isNotNull();
+            assertThat(created.getUsuarioId()).isEqualTo(userId);
+            assertThat(created.getDominio()).isEqualTo(dominio);
+            verify(llmSessionService).createOntologySession(anyString(), eq(userId), eq(dominio));
+        }
+
+        @Test
+        @DisplayName("Process message through full pipeline (Section 7.3 step 3-9)")
+        void processMessageThroughFullPipeline() {
+            // Dado - Section 7.3 step 3: User sends message
+            String sessionId = "session-integration-1";
+            String mensagem = "Qual é a origem do universo?";
+            String llmResponse = "O universo teve origem no Big Bang.";
+
+      LlmSessionDTO contexto = LlmSessionDTO.builder()
           .sessionId(sessionId)
-          .userId(userId)
-          .dominio(dominio)
+          .dominio("teologia")
+          .ontologiaConsistente(true)
+          .totalAxiomasExtraidos(0)
           .build();
 
-      when(chatService.ask(anyString(), any(), anyString(), anyString(), any()))
-          .thenReturn("Resposta do agente baseada no contexto da ontologia.");
+            when(llmSessionService.findOntologySession(sessionId)).thenReturn(Optional.of(contexto));
 
-      when(contextoConversacaoService.createContextOntology(anyString(), anyString(), anyString()))
-          .thenReturn(contextoCriado);
-      when(contextoConversacaoService.getContextOntology(anyString()))
-          .thenReturn(java.util.Optional.of(contextoCriado));
+            LlmChatResponseDTO responseDto = LlmChatResponseDTO.builder()
+                .resposta(llmResponse)
+                .sessionId(sessionId)
+                .build();
+            when(llmChatService.ask(any(LlmChatRequestDTO.class))).thenReturn(responseDto);
 
-      // When: Agent creates ContextOntology for session (Step 2)
-      ContextConversacaoDTO contexto = conversationalAgentService.createSession(userId, dominio);
-      assertThat(contexto).isNotNull();
-      assertThat(contexto.getSessionId()).isNotNull();
-      assertThat(contexto.getUserId()).isEqualTo(userId);
-      assertThat(contexto.getDominio()).isEqualTo(dominio);
+            // Quando - Section 7.3 step 4-9: Agent processes message end-to-end
+            RespostaAgenteDTO result = conversationalAgentService.processMessage(sessionId, mensagem);
 
-      // And: User sends message (Step 3)
-      String mensagem = "O que é um cachorro?";
+            // Então
+            assertThat(result).isNotNull();
+            assertThat(result.getAgentResponse()).isEqualTo(llmResponse);
+            verify(llmSessionService).findOntologySession(sessionId);
+            verify(llmChatService).ask(any(LlmChatRequestDTO.class));
+        }
 
-// When: Agent processes message (Steps 4-9)
-       RespostaAgenteDTO resposta = conversationalAgentService.processMessage(contexto.getSessionId(), mensagem);
+        @Test
+        @DisplayName("Session not found throws exception (Section 7.3 error handling)")
+        void sessionNotFoundThrowsException() {
+            // Dado
+            String sessionId = "session-inexistente";
+            String mensagem = "Qualquer mensagem";
 
-       // Then: Agent returns response to user (Step 9)
-      assertThat(resposta).isNotNull();
-      assertThat(resposta.getAgentResponse()).isNotEmpty();
-      assertThat(resposta.getOntologyStatus()).isNotNull();
+            when(llmSessionService.findOntologySession(sessionId)).thenReturn(Optional.empty());
+
+            // Quando/Então - Section 7.3 error handling
+            assertThatThrownBy(() -> conversationalAgentService.processMessage(sessionId, mensagem))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining("Sessão não encontrada");
+        }
     }
 
-    @Test
-    @DisplayName("Should handle multiple messages in the same session")
-    void shouldHandleMultipleMessagesInSameSession() {
-      // Given: Existing session
-      String userId = "user-456";
-      String dominio = "medicina";
+    @Nested
+    @DisplayName("End session flow")
+    class EndSessionFlowTests {
 
-      ContextConversacaoDTO contextoCriado = ContextConversacaoDTO.builder()
-          .sessionId("session-456")
-          .userId(userId)
-          .dominio(dominio)
-          .build();
+        @Test
+        @DisplayName("End session deletes context ontology")
+        void endSessionDeletesContextOntology() {
+            // Dado
+            String sessionId = "session-integration-1";
 
-      when(contextoConversacaoService.createContextOntology(anyString(), anyString(), anyString()))
-          .thenReturn(contextoCriado);
-      when(contextoConversacaoService.getContextOntology(anyString()))
-          .thenReturn(java.util.Optional.of(contextoCriado));
+            // Quando
+            conversationalAgentService.endSession(sessionId);
 
-      ContextConversacaoDTO contexto = conversationalAgentService.createSession(userId, dominio);
-
-      when(chatService.ask(anyString(), any(), anyString(), anyString(), any()))
-          .thenReturn("Primeira resposta")
-          .thenReturn("Segunda resposta");
-
-// When: User sends first message
-       RespostaAgenteDTO resposta1 = conversationalAgentService.processMessage(contexto.getSessionId(),
-           "O que é diabetes?");
-
-       // Then: Agent processes and responds
-       assertThat(resposta1.getAgentResponse()).isEqualTo("Primeira resposta");
-
-       // When: User sends second message in same session
-       RespostaAgenteDTO resposta2 = conversationalAgentService.processMessage(contexto.getSessionId(),
-           "Quais são os sintomas?");
-
-       // Then: Agent processes with accumulated context
-       assertThat(resposta2.getAgentResponse()).isEqualTo("Segunda resposta");
+            // Então
+            verify(llmSessionService).endSession(sessionId);
+        }
     }
-
-    @Test
-    @DisplayName("Should end session and clean up resources")
-    void shouldEndSessionAndCleanUpResources() {
-      // Given: Active session
-      String userId = "user-789";
-      String dominio = "biblioteca";
-
-      ContextConversacaoDTO contextoCriado = ContextConversacaoDTO.builder()
-          .sessionId("session-789")
-          .userId(userId)
-          .dominio(dominio)
-          .build();
-
-      when(contextoConversacaoService.createContextOntology(anyString(), anyString(), anyString()))
-          .thenReturn(contextoCriado);
-
-      ContextConversacaoDTO contexto = conversationalAgentService.createSession(userId, dominio);
-
-      // When: User ends session
-      conversationalAgentService.endSession(contexto.getSessionId());
-
-      // Then: Session should be cleaned up (verified by service behavior)
-      // The endSession method calls deleteContextOntology which should clean up resources
-    }
-  }
-
-  @Nested
-  @DisplayName("Flow Validation: Context Ontology Updates")
-  class ContextOntologyUpdateTests {
-
-    @Test
-    @DisplayName("Should update context ontology with extracted concepts")
-    void shouldUpdateContextOntologyWithExtractedConcepts() {
-      // Given: Session with context
-      String userId = "user-999";
-      String dominio = "biologia";
-
-      ContextConversacaoDTO contextoCriado = ContextConversacaoDTO.builder()
-          .sessionId("session-999")
-          .userId(userId)
-          .dominio(dominio)
-          .build();
-
-      when(contextoConversacaoService.createContextOntology(anyString(), anyString(), anyString()))
-          .thenReturn(contextoCriado);
-      when(contextoConversacaoService.getContextOntology(anyString()))
-          .thenReturn(java.util.Optional.of(contextoCriado));
-
-      ContextConversacaoDTO contexto = conversationalAgentService.createSession(userId, dominio);
-
-      when(chatService.ask(anyString(), any(), anyString(), anyString(), any()))
-          .thenReturn("Cachorro é um mamífero. Mamíferos têm pelos.");
-
-// When: User sends message with new concepts
-       String mensagem = "Cães são animais que têm pelos.";
-       RespostaAgenteDTO resposta = conversationalAgentService.processMessage(contexto.getSessionId(), mensagem);
-
-       // Then: Ontology status should reflect updates
-       assertThat(resposta.getOntologyStatus()).isNotNull();
-      // The LLM would have used OWL tools to add concepts like "Cachorro", "Animal", "temPelos"
-    }
-
-    @Test
-    @DisplayName("Should build enriched prompt with ontology context")
-    void shouldBuildEnrichedPromptWithOntologyContext() {
-      // Given: Session with existing ontology context
-      String userId = "user-888";
-      String dominio = "biologia";
-
-      ContextConversacaoDTO contextoCriado = ContextConversacaoDTO.builder()
-          .sessionId("session-888")
-          .userId(userId)
-          .dominio(dominio)
-          .build();
-
-      when(contextoConversacaoService.createContextOntology(anyString(), anyString(), anyString()))
-          .thenReturn(contextoCriado);
-      when(contextoConversacaoService.getContextOntology(anyString()))
-          .thenReturn(java.util.Optional.of(contextoCriado));
-
-      ContextConversacaoDTO contexto = conversationalAgentService.createSession(userId, dominio);
-
-      when(chatService.ask(anyString(), any(), anyString(), anyString(), any()))
-          .thenReturn("Resposta com contexto enriquecido");
-
-// When: User sends message
-       String mensagem = "Explique a relação entre mamíferos e animais.";
-       RespostaAgenteDTO resposta = conversationalAgentService.processMessage(contexto.getSessionId(), mensagem);
-
-       // Then: Response should be based on enriched context
-       assertThat(resposta.getAgentResponse()).isNotEmpty();
-    }
-  }
 }

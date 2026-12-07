@@ -2,7 +2,6 @@ package com.ia.core.quartz.service;
 
 import com.ia.core.service.translator.Translator;
 import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
 import org.reflections.Reflections;
 import org.reflections.scanners.Scanners;
 import org.springframework.stereotype.Service;
@@ -19,10 +18,11 @@ import java.util.Map;
  * @author Israel Araújo
  * @since 1.0.0
  */
-@Slf4j
 @Service
 @RequiredArgsConstructor
 public class SchedulerJobDiscoveryService {
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(SchedulerJobDiscoveryService.class);
+
 
   private final Translator translator;
 

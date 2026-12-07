@@ -8,7 +8,6 @@ import com.ia.core.resilience4j.annotation.Resilient;
 import com.ia.core.resilience4j.profile.ResilienceProfile;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.ai.tool.annotation.Tool;
 import org.springframework.ai.tool.annotation.ToolParam;
 import org.springframework.cloud.openfeign.FeignClient;
@@ -36,10 +35,11 @@ import java.util.Map;
  * @author Israel Araújo
  * @since 1.0.0
  */
-@Slf4j
 @Component
 @RequiredArgsConstructor
 public class TelegramService implements MensagemProvider {
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(TelegramService.class);
+
 
 
   private final TelegramClient telegramClient;

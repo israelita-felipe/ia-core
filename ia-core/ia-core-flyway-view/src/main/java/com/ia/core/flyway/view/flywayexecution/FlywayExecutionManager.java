@@ -11,7 +11,6 @@ import com.ia.core.security.view.manager.FindSecuredViewBaseManager;
 import com.ia.core.security.view.manager.ListSecuredViewBaseManager;
 import com.ia.core.service.dto.request.SearchRequestDTO;
 import com.ia.core.view.manager.DefaultBaseManager;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
 
 /**
@@ -25,12 +24,13 @@ import org.springframework.data.domain.Page;
  * @see FlywayExecutionUseCase
  * @since 1.0.0
  */
-@Slf4j
 public class FlywayExecutionManager<TModel extends FlywayExecution, T extends FlywayExecutionDTO<TModel>>
     extends DefaultBaseManager<T>
     implements CountSecuredViewBaseManager<T>,
     FindSecuredViewBaseManager<T>,
     ListSecuredViewBaseManager<T>, FlywayExecutionUseCase<TModel, T> {
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(FlywayExecutionManager.class);
+
 
     public FlywayExecutionManager(FlywayExecutionManagerConfig<TModel, T> config) {
         super(config);

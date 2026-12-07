@@ -10,7 +10,6 @@ import com.ia.core.service.dto.filter.OperatorDTO;
 import com.ia.core.service.dto.sort.SortDirectionDTO;
 import com.ia.core.service.dto.sort.SortRequestDTO;
 import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
 import org.quartz.*;
 import org.quartz.impl.matchers.GroupMatcher;
 import org.springframework.ai.tool.annotation.Tool;
@@ -42,10 +41,11 @@ import java.util.stream.Collectors;
  * @author Israel Araújo
  * @since 1.0.0
  */
-@Slf4j
 @Service
 @RequiredArgsConstructor
 public class SchedulerJobControlService implements QuartzJobUseCase {
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(SchedulerJobControlService.class);
+
 
   private final SchedulerConfigServiceConfig config;
 

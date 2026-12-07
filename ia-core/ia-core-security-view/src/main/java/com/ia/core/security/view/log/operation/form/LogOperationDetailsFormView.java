@@ -5,6 +5,7 @@ import com.ia.core.security.view.log.operation.list.OperationItemDetailsListView
 import com.ia.core.view.components.form.FormView;
 import com.ia.core.view.components.form.viewModel.IFormViewModel;
 import com.ia.core.view.utils.DataProviderFactory;
+import com.ia.core.view.components.dialog.factory.ViewFactory;
 /**
  * View para exibição e manipulação de log operation details form.
  * <p>
@@ -19,8 +20,8 @@ public class LogOperationDetailsFormView
   /**
    * @param viewModel
    */
-  public LogOperationDetailsFormView(IFormViewModel<LogOperationDetailsDTO> viewModel) {
-    super(viewModel);
+  public LogOperationDetailsFormView(IFormViewModel<LogOperationDetailsDTO> viewModel, ViewFactory viewFactory) {
+    super(viewModel, viewFactory);
   }
 
   @Override

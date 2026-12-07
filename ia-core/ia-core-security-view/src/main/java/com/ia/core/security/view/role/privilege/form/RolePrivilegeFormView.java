@@ -13,6 +13,7 @@ import com.ia.core.view.utils.DataProviderFactory;
 import com.vaadin.flow.component.ItemLabelGenerator;
 import com.vaadin.flow.component.checkbox.CheckboxGroup;
 import com.vaadin.flow.component.combobox.ComboBox;
+import com.ia.core.view.components.dialog.factory.ViewFactory;
 
 /**
  * View de formulário de usuário
@@ -27,8 +28,8 @@ public class RolePrivilegeFormView
   /**
    * @param viewModel View Model
    */
-  public RolePrivilegeFormView(IFormViewModel<RolePrivilegeDTO> viewModel) {
-    super(viewModel);
+  public RolePrivilegeFormView(IFormViewModel<RolePrivilegeDTO> viewModel, ViewFactory viewFactory) {
+    super(viewModel, viewFactory);
   }
 
   @Override
@@ -54,7 +55,7 @@ public class RolePrivilegeFormView
   public PrivilegeOperationPageView createPrivilegeOperationField(String label,
                                                                   String help,
                                                                   PrivilegeOperationPageViewModel privilegeOperationPageViewModel) {
-    PrivilegeOperationPageView field = new PrivilegeOperationPageView(privilegeOperationPageViewModel);
+    PrivilegeOperationPageView field = new PrivilegeOperationPageView(privilegeOperationPageViewModel, viewFactory);
     field.setLabel(label);
     setHelp(field, help);
     add(field, 6);

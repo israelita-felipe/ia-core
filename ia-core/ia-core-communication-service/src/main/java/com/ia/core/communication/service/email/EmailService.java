@@ -11,7 +11,6 @@ import com.ia.core.resilience4j.profile.ResilienceProfile;
 import jakarta.mail.MessagingException;
 import jakarta.mail.internet.MimeMessage;
 import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.ai.tool.annotation.Tool;
 import org.springframework.ai.tool.annotation.ToolParam;
 import org.springframework.mail.SimpleMailMessage;
@@ -38,11 +37,12 @@ import java.util.Objects;
  * @author Israel Araújo
  * @since 1.0.0
  */
-@Slf4j
 @RequiredArgsConstructor
 @Component
 public class EmailService
   implements MensagemProvider {
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(EmailService.class);
+
 
   private final JavaMailSender mailSender;
   private final CommunicationConfigurationProvider communicationConfigurationProvider;

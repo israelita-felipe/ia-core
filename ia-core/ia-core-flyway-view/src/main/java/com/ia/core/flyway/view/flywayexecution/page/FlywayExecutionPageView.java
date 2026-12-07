@@ -6,16 +6,20 @@ import com.ia.core.flyway.service.model.flywayexecution.dto.FlywayMigrationResul
 import com.ia.core.flyway.view.flywayexecution.FlywayExecutionManager;
 import com.ia.core.flyway.view.flywayexecution.list.FlywayExecutionListView;
 import com.ia.core.service.translator.CoreApplicationTranslator;
+import com.ia.core.view.components.dialog.confirm.ConfirmDialogViewFactory;
 import com.ia.core.view.components.form.IFormView;
 import com.ia.core.view.components.form.viewModel.IFormViewModel;
 import com.ia.core.view.components.list.IListView;
 import com.ia.core.view.components.list.viewModel.IListViewModel;
 import com.ia.core.view.components.page.PageView;
 import com.ia.core.view.components.page.viewModel.IPageViewModel.PageAction;
+import com.ia.core.view.help.dialog.HelpDialogViewFactory;
+import com.ia.core.view.utils.ReportUtils;
 import com.vaadin.flow.component.icon.VaadinIcon;
 
 import java.util.ArrayList;
 import java.util.Collection;
+import com.ia.core.view.components.dialog.factory.ViewFactory;
 
 /**
  * PageView para exibir o histórico de execucoes do Flyway.
@@ -32,8 +36,9 @@ public class FlywayExecutionPageView<T extends FlywayExecutionDTO<?>>
 
     public static final String ROUTE = "flyway-execution";
 
-    public FlywayExecutionPageView(FlywayExecutionPageViewModel<T> viewModel) {
-        super(viewModel);
+    public FlywayExecutionPageView(FlywayExecutionPageViewModel<T> viewModel,
+                                    ViewFactory viewFactory) {
+        super(viewModel, viewFactory);
         viewModel.setReadOnly(true);
         refreshButtons();
     }

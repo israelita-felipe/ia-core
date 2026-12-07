@@ -5,15 +5,15 @@ import com.ia.core.flyway.service.configuracao.FlywayConfigurationProvider;
 import com.ia.core.flyway.service.configuracao.FlywayProperties;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.flyway.autoconfigure.FlywayMigrationStrategy;
 import org.springframework.context.annotation.Bean;
 
 import javax.sql.DataSource;
 
-@Slf4j
 @RequiredArgsConstructor
 public abstract class CoreFlywayConfiguration {
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(CoreFlywayConfiguration.class);
+
 
     @Getter
     private final FlywayConfigurationProvider flywayConfigurationProvider;

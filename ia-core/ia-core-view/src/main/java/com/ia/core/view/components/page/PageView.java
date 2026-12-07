@@ -6,7 +6,7 @@ import com.ia.core.service.dto.filter.FilterProperty;
 import com.ia.core.service.dto.request.SearchRequestDTO;
 import com.ia.core.service.translator.CoreApplicationTranslator;
 import com.ia.core.view.components.IViewModel;
-import com.ia.core.view.components.dialog.exception.ExceptionViewFactory;
+import com.ia.core.view.components.dialog.factory.ViewFactory;
 import com.ia.core.view.components.editor.formEditor.FormEditorView;
 import com.ia.core.view.components.editor.formEditor.IFormEditorView;
 import com.ia.core.view.components.editor.formEditor.viewModel.IFormEditorViewModel;
@@ -24,7 +24,6 @@ import com.ia.core.view.components.properties.HasHelp;
 import com.ia.core.view.help.HelpOnlineComponent;
 import com.ia.core.view.properties.HasTabSheetCreator;
 import com.ia.core.view.utils.DataProviderFactory;
-import com.ia.core.view.utils.ReportUtils;
 import com.ia.core.view.utils.Size;
 import com.vaadin.flow.component.Component;
 import com.vaadin.flow.component.HasComponents;
@@ -65,9 +64,15 @@ public abstract class PageView<T extends Serializable>
     private IPageViewModel<T> viewModel;
 
     /**
+     * Fábrica genérica de visualização que encapsula as dialog factories
+     */
+    protected final ViewFactory viewFactory;
+
+    /**
      * Mapa de botão x ação
      */
     private Map<PageAction<T>, Button> actionButtonsMap = new LinkedHashMap<>();
+
     /**
      * Mapa de grupos da barra de tarefas
      */
@@ -77,16 +82,19 @@ public abstract class PageView<T extends Serializable>
      * Barra de tarefas
      */
     private TabSheet tabBar;
+
     /**
      * Barra de pesquisa
      */
     @Getter
     private ISearchRequestView search;
+
     /**
      * Lista de dados
      */
     @Getter
     private IListView<T> listView;
+
     /**
      * Editor da página
      */
@@ -96,11 +104,14 @@ public abstract class PageView<T extends Serializable>
     /**
      * Construtor padrão
      *
-     * @param viewModel {@link IPageViewModel}
+     * @param viewModel  {@link IPageViewModel}
+     * @param viewFactory fábrica genérica de diálogos
      */
-    public PageView(IPageViewModel<T> viewModel) {
+    public PageView(IPageViewModel<T> viewModel,
+                    ViewFactory viewFactory) {
         setId(createId());
         this.viewModel = viewModel;
+        this.viewFactory = viewFactory;
         this.createLayout();
         this.refreshButtons();
     }
@@ -121,7 +132,8 @@ public abstract class PageView<T extends Serializable>
      * @return se o objeto pode ser excluído
      */
     protected boolean canDelete(T object) {
-        return getViewModel().canDelete(object);
+        var vm = getViewModel();
+        return vm != null && vm.canDelete(object);
     }
 
     /**
@@ -129,7 +141,8 @@ public abstract class PageView<T extends Serializable>
      * @return se o objeto pode ser copiado
      */
     protected boolean canCopy(T object) {
-        return getViewModel().canCopy(object);
+        var vm = getViewModel();
+        return vm != null && vm.canCopy(object);
     }
 
     @Override
@@ -142,14 +155,16 @@ public abstract class PageView<T extends Serializable>
      * @return se o objeto pode ser editado
      */
     protected boolean canEdit(T object) {
-        return getViewModel().canEdit(object);
+        var vm = getViewModel();
+        return vm != null && vm.canEdit(object);
     }
 
     /**
      * @return se é possível inserir
      */
     protected boolean canInsert() {
-        return getViewModel().canInsert();
+        var vm = getViewModel();
+        return vm != null && vm.canInsert();
     }
 
     /**
@@ -157,7 +172,8 @@ public abstract class PageView<T extends Serializable>
      * @return se é possível salvar o objeto
      */
     protected boolean canSave(T object) {
-        return getViewModel().canSave(object);
+        var vm = getViewModel();
+        return vm != null && vm.canSave(object);
     }
 
     /**
@@ -165,18 +181,24 @@ public abstract class PageView<T extends Serializable>
      * @return se o objeto pode ser visualizado
      */
     protected boolean canView(T object) {
-        return getViewModel().canView(object);
+        var vm = getViewModel();
+        return vm != null && vm.canView(object);
     }
 
     /**
      * @return se o objeto pode ser visualizado
      */
     protected boolean canPrint() {
-        return getViewModel().canPrint();
+        var vm = getViewModel();
+        return vm != null && vm.canPrint();
     }
 
     @Override
     public T createAction() {
+        if (getViewModel() == null) {
+            handleError(new IllegalStateException("View model não disponível"));
+            return null;
+        }
         try {
             var editorViewModel = getViewModel().create();
             var newObject = editorViewModel.getModel();
@@ -192,6 +214,10 @@ public abstract class PageView<T extends Serializable>
 
     @Override
     public void copyAction(T object) {
+        if (getViewModel() == null) {
+            handleError(new IllegalStateException("View model não disponível"));
+            return;
+        }
         try {
             var editorViewModel = getViewModel().copy(object);
             var newObject = editorViewModel.getModel();
@@ -274,12 +300,15 @@ public abstract class PageView<T extends Serializable>
 
     @Override
     public DataProvider<T, ?> createDataProvider() {
+        if (viewModel == null) {
+            throw new IllegalStateException("View model não disponível");
+        }
         DataProvider<T, SearchRequestDTO> dataProvider = DataProviderFactory
-            .createDataProviderFromManager(getViewModel().getService());
+            .createDataProviderFromManager(viewModel.getService());
         ConfigurableFilterDataProvider<T, Void, SearchRequestDTO> configurableFilter = dataProvider
             .withConfigurableFilter();
         configurableFilter
-            .setFilter(getViewModel().getSearchRequestViewModel().getModel());
+            .setFilter(viewModel.getSearchRequestViewModel().getModel());
         return configurableFilter;
     }
 
@@ -347,7 +376,7 @@ public abstract class PageView<T extends Serializable>
     public PageAction<T> createDeleteAction() {
         return PageAction.<T>builder().icon(VaadinIcon.TRASH)
             .enableFunction(this::canDelete).action(this::delete)
-            .helpDescription($(CoreApplicationTranslator.HELP.PAGE_DELETE, $(getViewModel().getType())))
+            .helpDescription($(CoreApplicationTranslator.HELP.PAGE_DELETE, $(getViewModelType())))
             .build();
     }
 
@@ -357,7 +386,7 @@ public abstract class PageView<T extends Serializable>
     public PageAction<T> createEditAction() {
         return PageAction.<T>builder().icon(VaadinIcon.PENCIL)
             .enableFunction(this::canEdit).action(this::edit)
-            .helpDescription($(CoreApplicationTranslator.HELP.PAGE_EDIT, $(getViewModel().getType())))
+            .helpDescription($(CoreApplicationTranslator.HELP.PAGE_EDIT, $(getViewModelType())))
             .build();
     }
 
@@ -367,13 +396,13 @@ public abstract class PageView<T extends Serializable>
     public PageAction<T> createCopyAction() {
         return PageAction.<T>builder().icon(VaadinIcon.COPY)
             .enableFunction(this::canCopy).action(this::copy)
-            .helpDescription($(CoreApplicationTranslator.HELP.PAGE_COPY, $(getViewModel().getType())))
+            .helpDescription($(CoreApplicationTranslator.HELP.PAGE_COPY, $(getViewModelType())))
             .build();
     }
 
     @Override
     public IFormEditorView<T> createEditorView(IFormEditorViewModel<T> editorViewModel) {
-        FormEditorView<T> editorView = new FormEditorView<>(editorViewModel) {
+        FormEditorView<T> editorView = new FormEditorView<>(editorViewModel, viewFactory) {
 
             @Override
             public IFormView<T> createContentView(IViewModel<T> viewModel) {
@@ -401,7 +430,12 @@ public abstract class PageView<T extends Serializable>
      * @param wrapper {@link HorizontalLayout}
      */
     protected void createFilter(HorizontalLayout wrapper) {
-        search = createFilter(this.viewModel.getSearchRequestViewModel());
+        var vm = getViewModel();
+        if (vm == null) {
+            handleError(new IllegalStateException("View model não disponível"));
+            return;
+        }
+        search = createFilter(vm.getSearchRequestViewModel());
         search.setVisible(false);
         wrapper.add((Component) search);
     }
@@ -497,7 +531,7 @@ public abstract class PageView<T extends Serializable>
         wrapper.setPadding(false);
         wrapper.setMargin(false);
         wrapper.setSizeFull();
-        add(new HelpOnlineComponent(this));
+        add(new HelpOnlineComponent(this, viewFactory.help()));
         add(wrapper);
     }
 
@@ -507,10 +541,15 @@ public abstract class PageView<T extends Serializable>
      * @param dataWrapper {@link VerticalLayout} wrapper da aplicação
      */
     public void createListView(VerticalLayout dataWrapper) {
-        listView = createListView(this.viewModel.getListViewModel());
+        var vm = getViewModel();
+        if (vm == null) {
+            handleError(new IllegalStateException("View model não disponível"));
+            return;
+        }
+        listView = createListView(vm.getListViewModel());
         listView.addItemClickListener(click -> {
             refreshButtons();
-            getViewModel().setSelected(click.getItem());
+            vm.setSelected(click.getItem());
         });
         listView.setDataProvider(createDataProvider());
         dataWrapper.add(listView.cast(Component.class));
@@ -522,7 +561,7 @@ public abstract class PageView<T extends Serializable>
     public PageAction<T> createNewAction() {
         return PageAction.<T>builder().icon(VaadinIcon.PLUS_CIRCLE)
             .enableFunction(object -> canInsert()).action(this::create)
-            .helpDescription($(CoreApplicationTranslator.HELP.PAGE_NEW, $(getViewModel().getType())))
+            .helpDescription($(CoreApplicationTranslator.HELP.PAGE_NEW, $(getViewModelType())))
             .build();
     }
 
@@ -541,7 +580,7 @@ public abstract class PageView<T extends Serializable>
     public PageAction<T> createViewAction() {
         return PageAction.<T>builder().icon(VaadinIcon.EYE)
             .enableFunction(this::canView).action(this::view)
-            .helpDescription($(CoreApplicationTranslator.HELP.PAGE_VIEW, $(getViewModel().getType())))
+            .helpDescription($(CoreApplicationTranslator.HELP.PAGE_VIEW, $(getViewModelType())))
             .build();
     }
 
@@ -552,7 +591,7 @@ public abstract class PageView<T extends Serializable>
         return PageAction.<T>builder().icon(VaadinIcon.PRINT)
             .group(CoreApplicationTranslator.REPORTS)
             .enableFunction(object -> canPrint()).action(this::print)
-            .helpDescription($(CoreApplicationTranslator.HELP.PAGE_PRINT, $(getViewModel().getType())))
+            .helpDescription($(CoreApplicationTranslator.HELP.PAGE_PRINT, $(getViewModelType())))
             .build();
     }
 
@@ -560,16 +599,26 @@ public abstract class PageView<T extends Serializable>
      * Deleta o item selecionado
      */
     protected void delete() {
-        var item = getViewModel().getSelected();
+        var vm = getViewModel();
+        if (vm == null) {
+            handleError(new IllegalStateException("View model não disponível"));
+            return;
+        }
+        var item = vm.getSelected();
         delete(item);
     }
 
     @Override
     public void deleteAction(T item) {
+        var vm = getViewModel();
+        if (vm == null) {
+            handleError(new IllegalStateException("View model não disponível"));
+            return;
+        }
         confirm(() -> {
             try {
-                getViewModel().delete(item);
-                getViewModel().setSelected(null);
+                vm.delete(item);
+                vm.setSelected(null);
                 showSucessMessage($(CoreApplicationTranslator.MESSAGE.DELETE_SUCCESS));
             } catch (Exception e) {
                 handleError(e);
@@ -583,7 +632,12 @@ public abstract class PageView<T extends Serializable>
      * Edita o item selecionado
      */
     protected void edit() {
-        T object = getViewModel().getSelected();
+        var vm = getViewModel();
+        if (vm == null) {
+            handleError(new IllegalStateException("View model não disponível"));
+            return;
+        }
+        T object = vm.getSelected();
         edit(object);
     }
 
@@ -591,7 +645,12 @@ public abstract class PageView<T extends Serializable>
      * Copia o item selecionado
      */
     protected void copy() {
-        T object = getViewModel().getSelected();
+        var vm = getViewModel();
+        if (vm == null) {
+            handleError(new IllegalStateException("View model não disponível"));
+            return;
+        }
+        T object = vm.getSelected();
         copy(object);
     }
 
@@ -602,8 +661,13 @@ public abstract class PageView<T extends Serializable>
      */
     @Override
     public void editAction(T object) {
+        var vm = getViewModel();
+        if (vm == null) {
+            handleError(new IllegalStateException("View model não disponível"));
+            return;
+        }
         try {
-            IFormEditorViewModel<T> editorViewModel = getViewModel().edit(object);
+            IFormEditorViewModel<T> editorViewModel = vm.edit(object);
             this.editorView = createEditorView(editorViewModel);
             this.editorView.setHeaderTitle($(object.getClass()));
             this.editorView.setSize(getEditorWidth(), getEditorHeight());
@@ -630,6 +694,19 @@ public abstract class PageView<T extends Serializable>
         return Size.builder().size(800).unit(Unit.PIXELS).build();
     }
 
+    /**
+     * Retorna o tipo do dado do view model, ou {@link Object} se o view model for null.
+     *
+     * @return tipo do dado ou {@link Object}
+     */
+    protected Class<T> getViewModelType() {
+        var vm = getViewModel();
+        if (vm == null) {
+            throw new IllegalStateException("View model não disponível");
+        }
+        return vm.getType();
+    }
+
     @Override
     public Locale getLocale() {
         return super.getLocale();
@@ -637,7 +714,12 @@ public abstract class PageView<T extends Serializable>
 
     @Override
     public void handleError(Exception ex) {
-        ExceptionViewFactory.handle(ex);
+        viewFactory.exception().show(ex);
+    }
+
+    @Override
+    public void confirm(Runnable action, String title, String message) {
+        viewFactory.confirm().show(action, title, message);
     }
 
     /**
@@ -645,7 +727,8 @@ public abstract class PageView<T extends Serializable>
      */
     @Override
     public boolean isDeleteButtonVisible() {
-        return !viewModel.isReadOnly();
+        var vm = getViewModel();
+        return vm != null && !vm.isReadOnly();
     }
 
     /**
@@ -653,12 +736,14 @@ public abstract class PageView<T extends Serializable>
      */
     @Override
     public boolean isEditButtonVisible() {
-        return !viewModel.isReadOnly();
+        var vm = getViewModel();
+        return vm != null && !vm.isReadOnly();
     }
 
     @Override
     public boolean isCopyButtonVisible() {
-        return !viewModel.isReadOnly();
+        var vm = getViewModel();
+        return vm != null && !vm.isReadOnly();
     }
 
     /**
@@ -682,7 +767,8 @@ public abstract class PageView<T extends Serializable>
      */
     @Override
     public boolean isNewButtonVisible() {
-        return !viewModel.isReadOnly();
+        var vm = getViewModel();
+        return vm != null && !vm.isReadOnly();
     }
 
     /**
@@ -695,6 +781,9 @@ public abstract class PageView<T extends Serializable>
 
     @Override
     public boolean refreshAction(PageAction<T> action) {
+        if (this.listView == null) {
+            return false;
+        }
         return action.getEnableFunction()
             .apply(this.listView.getSelectedItem());
     }
@@ -719,13 +808,18 @@ public abstract class PageView<T extends Serializable>
 
     @Override
     public void saveAction(T object) {
+        var vm = getViewModel();
+        if (vm == null) {
+            handleError(new IllegalStateException("View model não disponível"));
+            return;
+        }
         try {
             T salvo = null;
-            T selected = getViewModel().getSelected();
+            T selected = vm.getSelected();
             if (selected == null) {
-                salvo = getViewModel().save(object);
+                salvo = vm.save(object);
             } else {
-                salvo = getViewModel().update(selected, object);
+                salvo = vm.update(selected, object);
             }
             editorView.close();
             showSucessMessage($(CoreApplicationTranslator.MESSAGE.SAVE_SUCCESS));
@@ -740,14 +834,18 @@ public abstract class PageView<T extends Serializable>
      * realiza um refresh nos itens da página e nos botões
      */
     public void refreshAll() {
-        this.listView.deselectAll();
-        this.listView.refreshAll();
+        if (this.listView != null) {
+            this.listView.deselectAll();
+            this.listView.refreshAll();
+        }
         refreshButtons();
     }
 
     @Override
     public void showFilter() {
-        this.search.setVisible(!this.search.isVisible());
+        if (this.search != null) {
+            this.search.setVisible(!this.search.isVisible());
+        }
     }
 
     /**
@@ -767,16 +865,26 @@ public abstract class PageView<T extends Serializable>
 
     @Override
     public void printAction(IListView<T> item) {
-        Class<T> type = getViewModel().getType();
-        ReportUtils.openObjectArrayReport(getTranslator(), type,
+        var vm = getViewModel();
+        if (vm == null) {
+            handleError(new IllegalStateException("View model não disponível"));
+            return;
+        }
+        Class<T> type = vm.getType();
+        viewFactory.reportUtils().openObjectArrayReport(getTranslator(), type,
             $(type.getName()), (ListView<?>) item,
             ExportType.PDF);
     }
 
     @Override
     public void viewAction(T object) {
+        var vm = getViewModel();
+        if (vm == null) {
+            handleError(new IllegalStateException("View model não disponível"));
+            return;
+        }
         try {
-            IFormEditorViewModel<T> editorViewModel = getViewModel().view(object);
+            IFormEditorViewModel<T> editorViewModel = vm.view(object);
             this.editorView = createEditorView(editorViewModel);
             this.editorView.setHeaderTitle($(object.getClass()));
             this.editorView.setSize(getEditorWidth(), getEditorHeight());
@@ -787,12 +895,20 @@ public abstract class PageView<T extends Serializable>
 
     @Override
     public String getHelpTitle() {
-        return $(CoreApplicationTranslator.VIEW.PAGE_LISTING, $(getViewModel().getType()));
+        var vm = getViewModel();
+        if (vm == null) {
+            return "Página de listagem";
+        }
+        return $(CoreApplicationTranslator.VIEW.PAGE_LISTING, $(vm.getType()));
     }
 
     @Override
     public String getHelpDescription() {
-        Class<T> type = getViewModel().getType();
+        var vm = getViewModel();
+        if (vm == null) {
+            return "Página de listagem.";
+        }
+        Class<T> type = vm.getType();
         String typeName = $(type);
         String actionsDescription = buildActionsDescription();
         return String.format(

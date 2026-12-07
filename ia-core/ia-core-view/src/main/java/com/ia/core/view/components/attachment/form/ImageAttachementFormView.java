@@ -1,6 +1,7 @@
 package com.ia.core.view.components.attachment.form;
 
 import com.ia.core.service.attachment.dto.AttachmentDTO;
+import com.ia.core.view.components.dialog.factory.ViewFactory;
 import com.vaadin.flow.component.html.Image;
 import com.vaadin.flow.component.textfield.TextField;
 import com.vaadin.flow.component.upload.Upload;
@@ -23,10 +24,12 @@ public abstract class ImageAttachementFormView<T extends AttachmentDTO<?>>
   private Image image;
 
   /**
-   * @param viewModel {@link AttachmentFormViewModel}
+   * @param viewModel   {@link AttachmentFormViewModel}
+   * @param viewFactory fábrica genérica de diálogos
    */
-  public ImageAttachementFormView(AttachmentFormViewModel<T> viewModel) {
-    super(viewModel);
+  public ImageAttachementFormView(AttachmentFormViewModel<T> viewModel,
+                                  ViewFactory viewFactory) {
+    super(viewModel, viewFactory);
   }
 
   @Override

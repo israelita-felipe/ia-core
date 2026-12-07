@@ -14,6 +14,8 @@ import com.vaadin.flow.server.streams.DownloadHandler;
 import com.vaadin.flow.server.streams.DownloadResponse;
 import com.vaadin.flow.server.streams.InputStreamDownloadHandler;
 
+import java.io.Serializable;
+
 /**
  * Implementação padrão de um {@link ListView} para {@link AttachmentDTO}
  *

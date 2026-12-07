@@ -1,5 +1,6 @@
 package com.ia.core.view.components.configuracao.page;
 
+import com.ia.core.view.components.dialog.factory.ViewFactory;
 import com.vaadin.flow.component.Component;
 import com.vaadin.flow.component.formlayout.FormLayout;
 
@@ -28,10 +29,12 @@ public abstract class MapListFormView<K, V> extends MapFormView<K, List<V>>
     /**
      * Cria uma nova MapListFormView.
      *
-     * @param viewModel view model para mapas de lista
+     * @param viewModel   view model para mapas de lista
+     * @param viewFactory fábrica genérica de diálogos
      */
-    protected MapListFormView(MapListFormViewModel<K, V> viewModel) {
-        super(viewModel);
+    protected MapListFormView(MapListFormViewModel<K, V> viewModel,
+                              ViewFactory viewFactory) {
+        super(viewModel, viewFactory);
     }
 
     /**

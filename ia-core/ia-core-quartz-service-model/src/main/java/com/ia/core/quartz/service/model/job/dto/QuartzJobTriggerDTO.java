@@ -2,6 +2,7 @@ package com.ia.core.quartz.service.model.job.dto;
 
 import com.ia.core.service.dto.AbstractDTO;
 import com.ia.core.service.dto.request.SearchRequestDTO;
+import jakarta.validation.constraints.NotBlank;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -37,11 +38,13 @@ public class QuartzJobTriggerDTO
   /**
    * Nome do trigger.
    */
+  @NotBlank(message = "triggerName é obrigatório")
   private String triggerName;
 
   /**
    * Grupo do trigger.
    */
+  @NotBlank(message = "triggerGroup é obrigatório")
   private String triggerGroup;
 
   /**
@@ -181,14 +184,12 @@ public class QuartzJobTriggerDTO
     if (this == obj) {
       return true;
     }
-    if (triggerName == null && triggerGroup == null) {
-      return this == obj;
-    }
-    if (!(getClass().isInstance(obj))) {
+    if (obj == null || getClass() != obj.getClass()) {
       return false;
     }
     QuartzJobTriggerDTO other = (QuartzJobTriggerDTO) obj;
-    return Objects.equals(triggerName, other.triggerName)
+    return triggerName != null && triggerGroup != null
+        && Objects.equals(triggerName, other.triggerName)
         && Objects.equals(triggerGroup, other.triggerGroup);
   }
 
@@ -201,10 +202,9 @@ public class QuartzJobTriggerDTO
    */
   @Override
   public int hashCode() {
-    if (triggerName != null && triggerGroup != null) {
-      return Objects.hash(triggerName, triggerGroup);
-    }
-    return super.hashCode();
+    return triggerName != null && triggerGroup != null
+        ? Objects.hash(triggerName, triggerGroup)
+        : getClass().hashCode();
   }
 
   /**

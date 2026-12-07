@@ -2,8 +2,6 @@ package com.ia.core.view.components.dialog.exception;
 
 import com.vaadin.flow.server.ErrorEvent;
 import com.vaadin.flow.server.VaadinSession;
-import lombok.extern.slf4j.Slf4j;
-
 /**
  * Fábrica para visualização de exceções.
  * <p>
@@ -12,8 +10,18 @@ import lombok.extern.slf4j.Slf4j;
  *
  * @author Israel Araújo
  */
-@Slf4j
 public class ExceptionViewFactory {
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(ExceptionViewFactory.class);
+    private final ExceptionDialogViewFactory exceptionDialogViewFactory;
+
+    /**
+     * Construtor com injeção de fábrica de diálogo de exceção.
+     *
+     * @param exceptionDialogViewFactory fábrica de diálogo de exceção
+     */
+    public ExceptionViewFactory(ExceptionDialogViewFactory exceptionDialogViewFactory) {
+        this.exceptionDialogViewFactory = exceptionDialogViewFactory;
+    }
 
     /**
      * Manipula a exceção delegando para o error handler do Vaadin.
@@ -31,7 +39,7 @@ public class ExceptionViewFactory {
      *
      * @param erro exceção a ser exibida no diálogo
      */
-    public static void show(Throwable erro) {
-        ExceptionDialogViewFactory.show(erro);
+    public void show(Throwable erro) {
+        exceptionDialogViewFactory.show(erro);
     }
 }

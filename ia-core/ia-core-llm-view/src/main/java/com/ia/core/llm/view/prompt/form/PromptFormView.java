@@ -13,6 +13,7 @@ import com.vaadin.flow.component.combobox.ComboBox;
 import com.vaadin.flow.component.textfield.TextArea;
 import com.vaadin.flow.component.textfield.TextField;
 import com.vaadin.flow.data.provider.DataProvider;
+import com.ia.core.view.components.dialog.factory.ViewFactory;
 /**
  * View para exibição e manipulação de comando sistema form.
  * <p>
@@ -28,8 +29,8 @@ public class PromptFormView
    * @param type
    * @param viewModel
    */
-  public PromptFormView(IFormViewModel<PromptDTO> viewModel) {
-    super(viewModel);
+  public PromptFormView(IFormViewModel<PromptDTO> viewModel, ViewFactory viewFactory) {
+    super(viewModel, viewFactory);
   }
 
   public TextArea createEntrada(String label, String help) {

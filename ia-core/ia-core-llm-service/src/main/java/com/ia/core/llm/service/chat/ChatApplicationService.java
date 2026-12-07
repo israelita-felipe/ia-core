@@ -1,7 +1,7 @@
 package com.ia.core.llm.service.chat;
 
-import com.ia.core.llm.model.prompt.FinalidadePromptEnum;
 import com.ia.core.llm.service.model.chat.ChatRequestDTO;
+import com.ia.core.llm.service.model.chat.LlmChatResponseDTO;
 import com.ia.core.llm.service.prompt.PromptRepository;
 import com.ia.core.resilience4j.annotation.Resilient;
 import com.ia.core.resilience4j.profile.ResilienceProfile;
@@ -12,26 +12,39 @@ import java.util.Collections;
 import java.util.Map;
 
 /**
- * Serviço de aplicação para operações de chat.
+ * Serviço de aplicação de chat que delega para {@link LlmChatService}.
  * <p>
- * Orquestra chamadas ao serviço de chat com suporte a templates e
- * resiliência configurada.
+ * Atua como fachada de alto nível, preservando a assinatura pública dos
+ * métodos {@code ask} para compatibilidade com consumidores existentes.
  *
  * @author Israel Araújo
  * @since 1.0.0
+ * @see LlmChatService
  */
 @Service
 @RequiredArgsConstructor
 public class ChatApplicationService {
-
-  private final ChatService chatService;
+  private final LlmChatService llmChatService;
   private final PromptRepository promptRepository;
 
+  /**
+   * Realiza uma pergunta ao modelo LLM.
+   *
+   * @param dto requisição de chat
+   * @return resposta textual do modelo
+   */
   @Resilient(ResilienceProfile.LLM_SERVICE)
   public String ask(ChatRequestDTO dto) {
     return ask(dto, null);
   }
 
+  /**
+   * Realiza uma pergunta ao modelo LLM, permitindo sobrescrita do prompt do sistema.
+   *
+   * @param dto                 requisição de chat
+   * @param systemPromptOverride sobrescrita do prompt do sistema (opcional)
+   * @return resposta textual do modelo
+   */
   @Resilient(ResilienceProfile.LLM_SERVICE)
   public String ask(ChatRequestDTO dto, String systemPromptOverride) {
     String text = dto.getRequest() != null ? dto.getRequest() : dto.getText();
@@ -44,15 +57,13 @@ public class ChatApplicationService {
       promptRepository.findById(promptId).ifPresent(prompt -> {
         if (prompt.getTemplate() != null) {
           String system = systemPromptOverride != null ? systemPromptOverride : prompt.getTemplate().getConteudo();
-          chatService.ask("", text, system, prompt.getFinalidade(), prompt.getTemplate().isExigeContexto(),
-              Collections.emptyMap(), sessionId);
+          llmChatService.askWithSystemPrompt(text, system, sessionId);
         }
       });
     }
     if (systemPromptOverride != null) {
-      return chatService.ask("", text, systemPromptOverride, FinalidadePromptEnum.RESPOSTA_TEXTUAL, false,
-          Map.of(), sessionId);
+      return llmChatService.askWithSystemPrompt(text, systemPromptOverride, sessionId).getResposta();
     }
-    return chatService.ask("", text, sessionId);
+    return llmChatService.ask(text, sessionId, null).getResposta();
   }
 }

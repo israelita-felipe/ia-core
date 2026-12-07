@@ -206,7 +206,7 @@ public final class FlywayPropertiesConstants {
     /**
      * Property key: flyway.cleanOnValidationError
      */
-    public static final String CLEAN_ON_VALIDATION_ERROR = ConfigUtils.CLEAN_ON_VALIDATION_ERROR;
+    public static final String CLEAN_ON_VALIDATION_ERROR = "flyway.cleanOnValidationError";
 
     // =========================================================================
     // Execution Properties

@@ -305,6 +305,6 @@ class SchedulerConfigTest {
         SchedulerConfig config = new SchedulerConfig(null, null);
 
         assertNull(config.getJobClassName());
-        assertNull(config.getPeriodicidade());
+        assertNotNull(config.getPeriodicidade());
     }
 }

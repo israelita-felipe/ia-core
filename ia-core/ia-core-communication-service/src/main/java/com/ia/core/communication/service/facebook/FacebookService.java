@@ -7,7 +7,6 @@ import com.ia.core.communication.service.mensagem.ResultadoEnvio;
 import com.ia.core.communication.service.model.mensagem.dto.MensagemDTO;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.ai.tool.annotation.Tool;
 import org.springframework.ai.tool.annotation.ToolParam;
 import org.springframework.stereotype.Component;
@@ -16,10 +15,11 @@ import java.time.LocalDateTime;
 import java.util.HashMap;
 import java.util.Map;
 
-@Slf4j
 @Component
 @RequiredArgsConstructor
 public class FacebookService implements MensagemProvider {
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(FacebookService.class);
+
 
     private final FacebookClient facebookClient;
     private final CommunicationConfigurationProvider communicationConfigurationProvider;

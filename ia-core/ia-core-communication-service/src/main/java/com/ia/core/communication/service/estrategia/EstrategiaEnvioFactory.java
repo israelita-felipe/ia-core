@@ -9,13 +9,13 @@ import com.ia.core.communication.service.telegram.EstrategiaTelegram;
 import com.ia.core.communication.service.twitter.EstrategiaTwitterX;
 import com.ia.core.communication.service.whatsapp.EstrategiaWhatsApp;
 import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 
-@Slf4j
 @RequiredArgsConstructor
 @Component
 public class EstrategiaEnvioFactory {
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(EstrategiaEnvioFactory.class);
+
 
   /** Estratégia de envio para WhatsApp */
   private final EstrategiaWhatsApp estrategiaWhatsApp;

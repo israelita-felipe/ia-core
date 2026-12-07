@@ -41,6 +41,7 @@ public final class MensagemTranslator {
         public static final String TELEFONE_DESTINATARIO_SIZE = "mensagem.validation.telefone.destinatario.size";
         public static final String NOME_DESTINATARIO_SIZE = "mensagem.validation.nome.destinatario.size";
         public static final String CORPO_MENSAGEM_NOT_BLANK = "mensagem.validation.corpo.mensagem.not.blank";
+        public static final String ASSUNTO_NOT_BLANK = "mensagem.validation.assunto.not.blank";
         public static final String TIPO_CANAL_NOT_NULL = "mensagem.validation.tipo.canal.not.null";
         public static final String STATUS_MENSAGEM_NOT_NULL = "mensagem.validation.status.mensagem.not.null";
         public static final String ID_EXTERNO_SIZE = "mensagem.validation.id.externo.size";

@@ -1,5 +1,6 @@
 package com.ia.core.quartz.view.periodicidade.form;
 
+import com.ia.core.view.components.properties.HasTranslator;
 import com.vaadin.flow.component.Component;
 import com.vaadin.flow.component.HasComponents;
 import com.vaadin.flow.component.Tag;
@@ -66,7 +67,7 @@ public class IntegerSetView
 
   private void configureNumberField() {
     numberField.setWidthFull();
-    numberField.setPlaceholder("Digite um número e pressione Enter");
+    numberField.setPlaceholder($(quartz.integerset.placeholder.enter));
     numberField.setPattern("\\d*");
     numberField.setValueChangeMode(ValueChangeMode.LAZY);
     numberField.setValueChangeTimeout(300);
@@ -81,14 +82,14 @@ public class IntegerSetView
 
             // Valida mínimo
             if (minValue != null && number < minValue) {
-              numberField.setErrorMessage("Valor mínimo: " + minValue);
+              numberField.setErrorMessage($(quartz.integerset.error.min, minValue));
               numberField.setInvalid(true);
               return;
             }
 
             // Valida máximo
             if (maxValue != null && number > maxValue) {
-              numberField.setErrorMessage("Valor máximo: " + maxValue);
+              numberField.setErrorMessage($(quartz.integerset.error.max, maxValue));
               numberField.setInvalid(true);
               return;
             }

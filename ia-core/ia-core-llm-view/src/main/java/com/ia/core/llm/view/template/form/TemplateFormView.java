@@ -7,6 +7,7 @@ import com.ia.core.view.components.form.viewModel.IFormViewModel;
 import com.vaadin.flow.component.checkbox.Checkbox;
 import com.vaadin.flow.component.textfield.TextArea;
 import com.vaadin.flow.component.textfield.TextField;
+import com.ia.core.view.components.dialog.factory.ViewFactory;
 /**
  * View para exibição e manipulação de template form.
  * <p>
@@ -22,8 +23,8 @@ public class TemplateFormView
    * @param type
    * @param viewModel
    */
-  public TemplateFormView(IFormViewModel<TemplateDTO> viewModel) {
-    super(viewModel);
+  public TemplateFormView(IFormViewModel<TemplateDTO> viewModel, ViewFactory viewFactory) {
+    super(viewModel, viewFactory);
   }
 
   public TextArea createConteudo(String label, String help) {

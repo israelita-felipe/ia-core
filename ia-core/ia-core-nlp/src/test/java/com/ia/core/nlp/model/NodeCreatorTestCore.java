@@ -75,4 +75,75 @@ class NodeCreatorTestCore extends CoreBaseUnitTest {
             .hasMessageContaining("espaços");
     }
 
+    @Test
+    void deveConverterPalavraComOperadorDeImplicacao() {
+        String palavra = "ola";
+        Node[] actual = NodeCreator.fromWordImplication(palavra);
+
+        assertThat(actual).hasSize(palavra.length() * 3);
+        int offset = 0;
+        for (char caractere : palavra.toCharArray()) {
+            Node[] expected = NodeOperator.operateImplication(
+                NodeCreator.fromChar(caractere));
+            for (int i = 0; i < expected.length; i++) {
+                assertNodeValues(actual[offset + i], expected[i]);
+            }
+            offset += expected.length;
+        }
+    }
+
+    @Test
+    void deveLancarExcecaoParaPalavraComEspacosNoModoImplicacao() {
+        assertThatThrownBy(() -> NodeCreator.fromWordImplication("ola mundo"))
+            .isInstanceOf(IllegalArgumentException.class)
+            .hasMessageContaining("espaços");
+        assertThatThrownBy(() -> NodeCreator.fromWordImplication(null))
+            .isInstanceOf(IllegalArgumentException.class);
+        assertThat(NodeCreator.fromWordImplication("")).isEmpty();
+    }
+
+    @Test
+    void deveConverterTextoEmNosPorImplicacaoPreservandoOrdemDasPalavras() {
+        String texto = "ola mundo";
+
+        Node[] actual = NodeCreator.fromTextImplication(texto);
+
+        Node[] primeiraPalavra = NodeCreator.fromWordImplication("ola");
+        Node[] segundaPalavra = NodeCreator.fromWordImplication("mundo");
+        assertThat(actual).hasSize(primeiraPalavra.length + segundaPalavra.length);
+        for (int i = 0; i < primeiraPalavra.length; i++) {
+            assertNodeValues(actual[i], primeiraPalavra[i]);
+        }
+        for (int i = 0; i < segundaPalavra.length; i++) {
+            assertNodeValues(actual[primeiraPalavra.length + i], segundaPalavra[i]);
+        }
+    }
+
+    @Test
+    void deveConverterArrayDePalavrasEmNosPorImplicacao() {
+        Node[] actual = NodeCreator.fromTextImplication(new String[] {"ola", "mundo"});
+
+        assertThat(actual).hasSize(NodeCreator.fromWordImplication("ola").length
+            + NodeCreator.fromWordImplication("mundo").length);
+    }
+
+    @Test
+    void textoVazioNoModoImplicacaoRetornaArrayVazio() {
+        assertThat(NodeCreator.fromTextImplication("")).isEmpty();
+        assertThat(NodeCreator.fromTextImplication("   ")).isEmpty();
+    }
+
+    private static void assertNodeValues(Node actual, Node expected) {
+        assertThat(actual.getG()).isEqualByComparingTo(expected.getG());
+        assertThat(actual.getA()).isEqualByComparingTo(expected.getA());
+        assertThat(actual.getT()).isEqualByComparingTo(expected.getT());
+        assertThat(actual.getC()).isEqualByComparingTo(expected.getC());
+        double magnitude = Math.sqrt(actual.getG().doubleValue() * actual.getG().doubleValue()
+            + actual.getA().doubleValue() * actual.getA().doubleValue()
+            + actual.getT().doubleValue() * actual.getT().doubleValue()
+            + actual.getC().doubleValue() * actual.getC().doubleValue());
+        assertThat(magnitude).isCloseTo(1.0,
+            org.assertj.core.data.Offset.offset(0.000000001));
+    }
+
 }

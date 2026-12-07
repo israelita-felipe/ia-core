@@ -1,5 +1,7 @@
 package com.ia.core.llm.service.model.agente;
 
+import com.ia.core.llm.service.model.session.LlmSessionDTO;
+
 /**
  * Translator para internacionalização de agentes conversacionais guiados por ontologia.
  * <p>
@@ -7,7 +9,7 @@ package com.ia.core.llm.service.model.agente;
  *
  * @author Israel Araújo
  * @since 1.0.0
- * @see ContextConversacaoDTO
+ * @see LlmSessionDTO
  */
 public final class AgenteConversacionalTranslator {
 
@@ -55,7 +57,7 @@ public final class AgenteConversacionalTranslator {
   /**
    * DTO class canonical name
    */
-  public static final String CONTEXT_CLASS = ContextConversacaoDTO.class.getCanonicalName();
+  public static final String CONTEXT_CLASS = LlmSessionDTO.class.getCanonicalName();
 
   /**
    * Field name constants

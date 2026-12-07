@@ -4,6 +4,7 @@ import com.ia.core.security.service.model.log.operation.LogOperationTranslator;
 import com.ia.core.security.service.model.log.operation.OperationItemDetailsDTO;
 import com.ia.core.view.components.list.ListView;
 import com.ia.core.view.components.list.viewModel.IListViewModel;
+import com.ia.core.view.components.dialog.factory.ViewFactory;
 /**
  * View para exibição e manipulação de operation item details list.
  * <p>

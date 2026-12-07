@@ -6,7 +6,6 @@ import com.ia.core.service.configuracao.ConfigurationProvider;
 import com.ia.core.service.configuracao.ConfigPropertyUtils;
 import com.ia.core.service.configuracao.dto.ConfiguracaoSistemaDTO;
 import lombok.Getter;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.stereotype.Component;
 
@@ -22,10 +21,11 @@ import java.util.*;
  * @author Israel Araújo
  * @since 1.0.0
  */
-@Slf4j
 @Component
 @EnableConfigurationProperties(FlywayProperties.class)
 public class FlywayConfigurationProvider implements ConfigurationProvider {
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(FlywayConfigurationProvider.class);
+
 
     private static final Set<String> ALLOWED_CHAVES = Set.of(
         FlywayPropertiesConstants.ENABLED,
@@ -58,9 +58,8 @@ public class FlywayConfigurationProvider implements ConfigurationProvider {
         FlywayPropertiesConstants.PLACEHOLDER_SEPARATOR,
         FlywayPropertiesConstants.VALIDATE_ON_MIGRATE,
         FlywayPropertiesConstants.VALIDATE_MIGRATION_NAMING,
-        FlywayPropertiesConstants.CLEAN_DISABLED,
-        FlywayPropertiesConstants.CLEAN_ON_VALIDATION_ERROR,
-        FlywayPropertiesConstants.BATCH,
+FlywayPropertiesConstants.CLEAN_DISABLED,
+                  FlywayPropertiesConstants.BATCH,
         FlywayPropertiesConstants.GROUP,
         FlywayPropertiesConstants.MIXED,
         FlywayPropertiesConstants.OUT_OF_ORDER,
@@ -199,8 +198,6 @@ public class FlywayConfigurationProvider implements ConfigurationProvider {
                 flywayProperties.setValidateMigrationNaming(Boolean.parseBoolean(valor));
             case FlywayPropertiesConstants.CLEAN_DISABLED ->
                 flywayProperties.setCleanDisabled(Boolean.parseBoolean(valor));
-            case FlywayPropertiesConstants.CLEAN_ON_VALIDATION_ERROR ->
-                flywayProperties.setCleanOnValidationError(Boolean.parseBoolean(valor));
             case FlywayPropertiesConstants.BATCH -> flywayProperties.setBatch(Boolean.parseBoolean(valor));
             case FlywayPropertiesConstants.GROUP -> flywayProperties.setGroup(Boolean.parseBoolean(valor));
             case FlywayPropertiesConstants.MIXED -> flywayProperties.setMixed(Boolean.parseBoolean(valor));
@@ -297,7 +294,6 @@ public class FlywayConfigurationProvider implements ConfigurationProvider {
 
         // Cleanup
         add(configs, FlywayPropertiesConstants.CLEAN_DISABLED, flywayProperties.isCleanDisabled(), TipoConfiguracao.BOOLEAN, "Cleanup", "Desabilitar comando clean", false);
-        add(configs, FlywayPropertiesConstants.CLEAN_ON_VALIDATION_ERROR, flywayProperties.isCleanOnValidationError(), TipoConfiguracao.BOOLEAN, "Cleanup", "Limpar em erro de validação", false);
         add(configs, FlywayPropertiesConstants.OUT_OF_ORDER, flywayProperties.isOutOfOrder(), TipoConfiguracao.BOOLEAN, "Migration", "Permitir migrações out-of-order", false);
         add(configs, FlywayPropertiesConstants.VALIDATE_MIGRATION_NAMING, flywayProperties.isValidateMigrationNaming(), TipoConfiguracao.BOOLEAN, "Validation", "Validar nomenclatura", false);
 
@@ -389,7 +385,6 @@ public class FlywayConfigurationProvider implements ConfigurationProvider {
         ConfigPropertyUtils.setBooleanProperty(properties, FlywayPropertiesConstants.VALIDATE_ON_MIGRATE, flywayProperties.isValidateOnMigrate());
         ConfigPropertyUtils.setBooleanProperty(properties, FlywayPropertiesConstants.VALIDATE_MIGRATION_NAMING, flywayProperties.isValidateMigrationNaming());
         ConfigPropertyUtils.setBooleanProperty(properties, FlywayPropertiesConstants.CLEAN_DISABLED, flywayProperties.isCleanDisabled());
-        ConfigPropertyUtils.setBooleanProperty(properties, FlywayPropertiesConstants.CLEAN_ON_VALIDATION_ERROR, flywayProperties.isCleanOnValidationError());
         ConfigPropertyUtils.setBooleanProperty(properties, FlywayPropertiesConstants.BATCH, flywayProperties.isBatch());
         ConfigPropertyUtils.setBooleanProperty(properties, FlywayPropertiesConstants.GROUP, flywayProperties.isGroup());
         ConfigPropertyUtils.setBooleanProperty(properties, FlywayPropertiesConstants.MIXED, flywayProperties.isMixed());

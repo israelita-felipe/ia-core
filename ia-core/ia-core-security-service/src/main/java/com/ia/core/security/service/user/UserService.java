@@ -12,21 +12,22 @@ import com.ia.core.service.dto.filter.FilterRequestDTO;
 import com.ia.core.service.dto.filter.OperatorDTO;
 import com.ia.core.service.dto.request.SearchRequestDTO;
 import com.ia.core.service.exception.ServiceException;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.ai.tool.annotation.Tool;
 import org.springframework.ai.tool.annotation.ToolParam;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.Objects;
 
 /**
  * @author Israel Araújo
  */
-@Slf4j
 @Service
 public class UserService
     extends CrudSecuredBaseService<User, UserDTO>
     implements UserUseCase {
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(UserService.class);
+
 
     /**
      * Construtor da classe UserService.
@@ -47,14 +48,16 @@ public class UserService
     public User synchronize(User model)
         throws ServiceException {
         User user = super.synchronize(model);
-        user.getPrivileges().forEach(privilege -> {
-            privilege.setUser(user);
-            privilege.getOperations().forEach(operation -> {
-                operation.getContext().forEach(context -> {
-                    context.setPrivilegeOperation(operation);
+        if (user.getPrivileges() != null) {
+            user.getPrivileges().forEach(privilege -> {
+                privilege.setUser(user);
+                privilege.getOperations().forEach(operation -> {
+                    operation.getContext().forEach(context -> {
+                        context.setPrivilegeOperation(operation);
+                    });
                 });
             });
-        });
+        }
         return user;
     }
 
@@ -87,6 +90,9 @@ public class UserService
         Objects.requireNonNull(change.getNewPassword(), "Nova senha não pode ser null");
 
         SearchRequestDTO searchRequest = UserDTO.getSearchRequest();
+        if (searchRequest.getFilters() == null) {
+            searchRequest.setFilters(new ArrayList<>());
+        }
         searchRequest.getFilters()
             .add(FilterRequestDTO.builder().key("userCode")
                 .operator(OperatorDTO.EQUAL).fieldType(FieldType.STRING)
@@ -144,6 +150,9 @@ public class UserService
         log.debug("Password reset executado com sucesso para userCode: {}", reset.getUserCode());
 
         SearchRequestDTO searchRequest = UserDTO.getSearchRequest();
+        if (searchRequest.getFilters() == null) {
+            searchRequest.setFilters(new ArrayList<>());
+        }
         searchRequest.getFilters()
             .add(FilterRequestDTO.builder().key("userCode")
                 .operator(OperatorDTO.EQUAL).fieldType(FieldType.STRING)

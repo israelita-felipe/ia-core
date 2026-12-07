@@ -5,8 +5,8 @@ import com.ia.core.security.model.SecurityModel;
 import com.ia.core.service.configuracao.ConfigurationProvider;
 import com.ia.core.service.configuracao.ConfigPropertyUtils;
 import com.ia.core.service.configuracao.dto.ConfiguracaoSistemaDTO;
+import com.ia.core.service.translator.Translator;
 import lombok.Getter;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.stereotype.Component;
 
@@ -24,10 +24,11 @@ import java.util.Set;
  * @author Israel Araújo
  * @since 1.0.0
  */
-@Slf4j
 @Component
 @EnableConfigurationProperties(SecurityProperties.class)
 public class SecurityConfigurationProvider implements ConfigurationProvider {
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(SecurityConfigurationProvider.class);
+
 
     private static final Set<String> ALLOWED_CHAVES = Set.of(
         SecurityPropertiesConstants.ENABLED,
@@ -64,10 +65,14 @@ public class SecurityConfigurationProvider implements ConfigurationProvider {
     private final Properties properties;
 
     @Getter
-    private List<ConfiguracaoSistemaDTO<?>> configurations;
+    private final List<ConfiguracaoSistemaDTO<?>> configurations;
 
-    public SecurityConfigurationProvider(SecurityProperties securityProperties) {
+    private final Translator translator;
+
+    public SecurityConfigurationProvider(SecurityProperties securityProperties,
+                                         Translator translator) {
         this.securityProperties = securityProperties;
+        this.translator = translator;
         this.properties = createProperties();
         this.configurations = buildConfigurations();
     }
@@ -92,7 +97,8 @@ public class SecurityConfigurationProvider implements ConfigurationProvider {
         switch (config.getChave()) {
             case SecurityPropertiesConstants.JWT_SECRET:
                 if (config.getValor() != null && config.getValor().length() < 32) {
-                    throw new IllegalArgumentException("JWT secret deve ter pelo menos 32 caracteres");
+                    throw new IllegalArgumentException(
+                        translator.getTranslation("security.config.jwt.secret.min.length", 32));
                 }
                 break;
             case SecurityPropertiesConstants.JWT_EXPIRATION:
@@ -100,10 +106,13 @@ public class SecurityConfigurationProvider implements ConfigurationProvider {
                     try {
                         long expiration = Long.parseLong(config.getValor());
                         if (expiration <= 0) {
-                            throw new IllegalArgumentException("Expiração JWT deve ser positiva");
+                            throw new IllegalArgumentException(
+                                translator.getTranslation("security.config.jwt.expiration.positive"));
                         }
                     } catch (NumberFormatException e) {
-                        throw new IllegalArgumentException("Expiração JWT inválida: " + config.getValor());
+                        throw new IllegalArgumentException(
+                            translator.getTranslation("security.config.jwt.expiration.invalid",
+                                config.getValor()));
                     }
                 }
                 break;
@@ -112,10 +121,14 @@ public class SecurityConfigurationProvider implements ConfigurationProvider {
                     try {
                         int minLength = Integer.parseInt(config.getValor());
                         if (minLength < 4 || minLength > 100) {
-                            throw new IllegalArgumentException("Tamanho mínimo de senha deve estar entre 4 e 100");
+                            throw new IllegalArgumentException(
+                                translator.getTranslation("security.config.password.min.length.range",
+                                4, 100));
                         }
                     } catch (NumberFormatException e) {
-                        throw new IllegalArgumentException("Tamanho mínimo inválido: " + config.getValor());
+                        throw new IllegalArgumentException(
+                            translator.getTranslation("security.config.password.min.length.invalid",
+                                config.getValor()));
                     }
                 }
                 break;

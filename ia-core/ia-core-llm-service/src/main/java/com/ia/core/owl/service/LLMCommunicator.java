@@ -3,15 +3,14 @@ package com.ia.core.owl.service;
 import com.ia.core.llm.model.ferramenta.Ferramenta;
 import com.ia.core.llm.service.vector.VectorStoreOperations;
 import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.chat.client.advisor.MessageChatMemoryAdvisor;
 import org.springframework.ai.chat.memory.ChatMemory;
 import org.springframework.ai.chat.messages.UserMessage;
 import org.springframework.ai.chat.model.ChatModel;
+import org.springframework.ai.chat.prompt.ChatOptions;
 import org.springframework.ai.chat.prompt.Prompt;
 import org.springframework.ai.content.Media;
-import org.springframework.ai.ollama.api.OllamaChatOptions;
 
 import java.util.List;
 
@@ -29,8 +28,9 @@ import java.util.List;
  * @since 1.0.0
  */
 
-@Slf4j
 public class LLMCommunicator {
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(LLMCommunicator.class);
+
 
   private final ChatModel chatModel;
   private final ChatMemory chatMemory;
@@ -52,7 +52,7 @@ public class LLMCommunicator {
 
   public ChatClient.CallResponseSpec sendPrompt(String prompt, String chatSessionId, Object...tools) {
     log.info("Enviando prompt para LLM");
-    return createClient(chatSessionId, null, tools).prompt(new Prompt(new UserMessage(prompt), OllamaChatOptions
+    return createClient(chatSessionId, null, tools).prompt(new Prompt(new UserMessage(prompt), ChatOptions
         .builder().model(modelName).temperature(0.1).build())).call();
   }
 
@@ -63,7 +63,7 @@ public class LLMCommunicator {
 
   public ChatClient.CallResponseSpec sendPrompt(String prompt, String chatSessionId, List<Ferramenta> skills, List<Object> tools) {
     log.info("Enviando prompt para LLM com skills e tools");
-    return createClient(chatSessionId, skills, tools.toArray(new Object[0])).prompt(new Prompt(new UserMessage(prompt), OllamaChatOptions
+    return createClient(chatSessionId, skills, tools.toArray(new Object[0])).prompt(new Prompt(new UserMessage(prompt), ChatOptions
         .builder().model(modelName).temperature(0.1).build())).call();
   }
 
@@ -76,7 +76,7 @@ public class LLMCommunicator {
     log.info("Enviando prompt com media para LLM");
     return createClient(chatSessionId, null, tools).prompt(new Prompt(UserMessage.builder().text(prompt)
         .media(media).build(),
-        OllamaChatOptions.builder().model(modelName).temperature(0.1).build())).call();
+        ChatOptions.builder().model(modelName).temperature(0.1).build())).call();
   }
 
   public ChatClient.CallResponseSpec sendPrompt(Prompt prompt, List<Media> media, String chatSessionId, Object...tools) {

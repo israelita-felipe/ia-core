@@ -5,6 +5,7 @@ import com.ia.core.security.view.privilege.operation.context.filter.page.FilterR
 import com.ia.core.service.dto.filter.FilterRequestDTO;
 import com.ia.core.view.components.list.ListView;
 import com.ia.core.view.components.list.viewModel.IListViewModel;
+import com.ia.core.view.components.dialog.factory.ViewFactory;
 
 /**
  * View de lista para filtros de requisição de contexto de operação de privilégio.

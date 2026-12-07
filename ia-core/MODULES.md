@@ -2,7 +2,7 @@
 
 ## 📋 Visão Geral
 
-**ia-core** é um framework modular construído sobre Spring Boot 3/4 que fornece uma base robusta para aplicações Java. Segue princípios de **Clean Architecture** com separação clara em camadas e suporta múltiplos padrões de integração.
+**ia-core** é um framework modular construído sobre Spring Boot 4/4 que fornece uma base robusta para aplicações Java. Segue princípios de **Clean Architecture** com separação clara em camadas e suporta múltiplos padrões de integração.
 
 ## 🏗️ Organização Modular
 

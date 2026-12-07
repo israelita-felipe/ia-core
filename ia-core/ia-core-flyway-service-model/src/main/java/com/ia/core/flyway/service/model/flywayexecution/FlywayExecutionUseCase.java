@@ -6,6 +6,7 @@ import com.ia.core.flyway.service.model.flywayexecution.dto.FlywayMigrationResul
 import com.ia.core.service.dto.request.SearchRequestDTO;
 import com.ia.core.service.usecase.ReadOnlyUseCase;
 import org.springframework.data.domain.Page;
+import org.springframework.transaction.annotation.Transactional;
 
 /**
  * Interface de Use Case para FlywayExecution.
@@ -41,11 +42,17 @@ public interface FlywayExecutionUseCase<T extends FlywayExecution, D extends Fly
    * Executa todas as migracoes pendentes do Flyway.
    *
    * <p>Aplica todas as migrations pendentes que ainda nao foram executadas
-   * no banco de dados.
+   * no banco de dados.</p>
+   *
+   * <p><strong>Idempotencia:</strong> Implementacoes devem verificar o estado
+   * antes de executar (via {@code Flyway.info().pending()}). Se nao houver
+   * migracoes pendentes, a operacao nao deve ser executada novamente e deve
+   * retornar um resultado indicando que o estado ja esta atualizado.</p>
    *
    * @return resultado da operacao com sucesso/erro e quantidade de migrations
    *         aplicadas
    */
+  @Transactional
   FlywayMigrationResultDTO migrate();
 
   /**
@@ -97,10 +104,19 @@ public interface FlywayExecutionUseCase<T extends FlywayExecution, D extends Fly
    * Limpa todos os objetos gerenciados pelo Flyway do schema.
    *
    * <p>Remove todas as tabelas, views, procedimentos e outros objetos do
-   * schema gerenciado pelo Flyway. <strong>Operacao perigosa e nao reversivel!</strong>
+   * schema gerenciado pelo Flyway.</p>
+   *
+   * <p><strong>Operacao perigosa e nao reversivel!</strong></p>
+   *
+   * <p><strong>Protecao contra execucao duplicada/acidental:</strong>
+   * Implementacoes devem verificar o estado do schema antes de executar
+   * (via {@code Flyway.info().all()} ou similar). Se o schema ja estiver
+   * vazio/limpo, a operacao nao deve ser executada novamente. Deve-se
+   * evitar execucoes duplicadas ou acidentais desta operacao destrutiva.</p>
    *
    * @return resultado da operacao com sucesso/erro
    */
+  @Transactional
   FlywayMigrationResultDTO clean();
 
 }

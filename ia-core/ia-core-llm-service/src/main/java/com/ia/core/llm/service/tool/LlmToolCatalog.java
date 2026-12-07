@@ -1,29 +1,106 @@
 package com.ia.core.llm.service.tool;
 
-import org.springframework.ai.tool.annotation.Tool;
-import org.springframework.ai.tool.annotation.ToolParam;
-import org.springframework.stereotype.Component;
+import com.ia.core.llm.service.model.tool.LlmToolDTO;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.stereotype.Service;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.concurrent.ConcurrentHashMap;
 
 /**
- * Catálogo de ferramentas Spring AI expostas ao orquestrador e MCP (piloto ADR-048).
+ * Catálogo unificado de ferramentas (tools) LLM.
  * <p>
- * Define ferramentas básicas que podem ser utilizadas por agentes de IA para validação
- * e testes de funcionalidade de tool calling.
+ * Mantém um registro em memória (thread-safe) de todas as ferramentas
+ * disponíveis, permitindo busca, registro e remoção dinâmica.
+ * <p>
+ * Implementa CDU007 (Listar ferramentas disponíveis) e TC008
+ * (Listar ferramentas registradas).
  *
  * @author Israel Araújo
  * @since 1.0.0
  */
-@Component
+@Service
 public class LlmToolCatalog {
 
-  @Tool(name = "llm_echo", description = "Ferramenta de eco para validação de funcionalidade de tool calling. " +
-                                         "Recebe um texto como entrada e retorna o mesmo texto como saída. " +
-                                         "Útil para testar se o orquestrador consegue invocar ferramentas corretamente " +
-                                         "e verificar se os parâmetros estão sendo passados adequadamente. " +
-                                         "Retorna string vazia se o texto de entrada for nulo.")
-  public String echo(@ToolParam(description = "Texto de entrada a ser ecoado. Pode ser qualquer string. " +
-                                   "Se for nulo, retorna string vazia. Útil para testar passagem de parâmetros.",
-                      required = true) String text) {
-    return text == null ? "" : text;
+  private static final Logger log = LoggerFactory.getLogger(LlmToolCatalog.class);
+
+  /** Mapa interno de ferramentas registradas, indexado por id. */
+  private final Map<String, LlmToolDTO> tools = new ConcurrentHashMap<>();
+
+  /**
+   * Retorna todas as ferramentas registradas.
+   *
+   * @return lista com todas as ferramentas (cópia defensiva)
+   */
+  public List<LlmToolDTO> getAllTools() {
+    return new ArrayList<>(tools.values());
+  }
+
+  /**
+   * Busca uma ferramenta pelo seu identificador.
+   *
+   * @param id identificador da ferramenta
+   * @return {@link Optional} com a ferramenta, se encontrada
+   */
+  public Optional<LlmToolDTO> findById(String id) {
+    if (id == null) {
+      return Optional.empty();
+    }
+    return Optional.ofNullable(tools.get(id));
+  }
+
+  /**
+   * Registra uma nova ferramenta no catálogo.
+   * <p>
+   * Se já existir uma ferramenta com o mesmo id, ela será substituída.
+   *
+   * @param tool ferramenta a registrar
+   */
+  public void registerTool(LlmToolDTO tool) {
+    if (tool == null || tool.getId() == null) {
+      log.warn("Tentativa de registrar ferramenta nula ou sem id");
+      return;
+    }
+    tools.put(tool.getId(), tool);
+    log.debug("Ferramenta registrada: {}", tool.getId());
+  }
+
+  /**
+   * Remove uma ferramenta do catálogo pelo seu identificador.
+   *
+   * @param id identificador da ferramenta a remover
+   */
+  public void unregisterTool(String id) {
+    if (id == null) {
+      return;
+    }
+    LlmToolDTO removed = tools.remove(id);
+    if (removed != null) {
+      log.debug("Ferramenta removida: {}", id);
+    }
+  }
+
+  /**
+   * Busca ferramentas pelo seu tipo.
+   *
+   * @param tipo tipo da ferramenta (ex: "function", "mcp", "builtin", "skill")
+   * @return lista de ferramentas do tipo informado
+   */
+  public List<LlmToolDTO> findByType(String tipo) {
+    if (tipo == null) {
+      return new ArrayList<>();
+    }
+    List<LlmToolDTO> result = new ArrayList<>();
+    for (LlmToolDTO tool : tools.values()) {
+      if (tipo.equals(tool.getTipo())) {
+        result.add(tool);
+      }
+    }
+    return result;
   }
 }

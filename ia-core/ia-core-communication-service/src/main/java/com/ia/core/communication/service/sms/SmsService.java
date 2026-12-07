@@ -7,7 +7,6 @@ import com.ia.core.communication.service.model.mensagem.dto.MensagemDTO;
 import com.ia.core.resilience4j.annotation.Resilient;
 import com.ia.core.resilience4j.profile.ResilienceProfile;
 import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.ai.tool.annotation.Tool;
 import org.springframework.ai.tool.annotation.ToolParam;
 import org.springframework.stereotype.Component;
@@ -28,11 +27,12 @@ import org.springframework.stereotype.Component;
  * @author Israel Araújo
  * @since 1.0.0
  */
-@Slf4j
 @RequiredArgsConstructor
 @Component
 public class SmsService
   implements MensagemProvider {
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(SmsService.class);
+
 
   private final CommunicationConfigurationProvider communicationConfigurationProvider;
 

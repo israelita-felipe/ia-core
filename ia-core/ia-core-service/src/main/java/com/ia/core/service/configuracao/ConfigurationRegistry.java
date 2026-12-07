@@ -4,8 +4,6 @@ import com.ia.core.model.configuracao.ConfiguracaoSistema;
 import com.ia.core.service.configuracao.dto.ConfiguracaoSistemaDTO;
 import jakarta.annotation.PostConstruct;
 import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
-
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -26,9 +24,10 @@ import java.util.stream.Collectors;
  * @author Israel Araújo
  * @since 1.0.0
  */
-@Slf4j
 @RequiredArgsConstructor
 public abstract class ConfigurationRegistry<T extends ConfiguracaoSistema, D extends ConfiguracaoSistemaDTO<T>> {
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(ConfigurationRegistry.class);
+
 
     private final List<ConfigurationProvider> providers;
     private final ConfiguracaoRepository<T> repository;

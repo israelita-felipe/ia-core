@@ -4,8 +4,6 @@ import com.ia.core.service.rules.BusinessRule;
 import com.ia.core.service.rules.BusinessRuleChain;
 import com.ia.core.service.translator.Translator;
 import lombok.Getter;
-import lombok.extern.slf4j.Slf4j;
-
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -20,9 +18,10 @@ import java.util.Set;
  *
  * @since 1.0
  */
-@Slf4j
 public abstract class ServiceValidator<T extends Serializable>
   implements IServiceValidator<T> {
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(ServiceValidator.class);
+
   /** Conjunto de serviços que possuem validação */
   @Getter
   private Set<HasValidation<T>> hasValidation = new HashSet<>();
