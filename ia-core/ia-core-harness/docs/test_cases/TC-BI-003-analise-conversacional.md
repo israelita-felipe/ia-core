@@ -57,15 +57,38 @@ Verificar se o sistema permite consultas analíticas em linguagem natural com ma
 2. Sistema deve retornar status 403 Forbidden
 3. Contexto da sessão do outro usuário não deve ser acessível
 
+### Cenário de Sucesso - Single View Selection
+1. Enviar POST para `/bi/conversacional/consultar` com pergunta sobre vendas em tabela com 100+ colunas
+2. Sistema deve aplicar Single View Selection antes do schema linking
+3. Sistema deve reduzir o número de colunas expostas ao LLM para apenas as relevantes
+4. Sistema deve retornar status 200 OK com resultado correto
+5. Custo de tokens deve ser reduzido em comparação com envio de schema completo
+
+### Cenário de Sucesso - Seleção Seletiva de Meta-informação
+1. Enviar POST para `/bi/conversacional/consultar` com pergunta específica sobre um pequeno subconjunto de dados
+2. Sistema deve usar loop interativo para solicitar apenas meta-informação necessária
+3. Sistema não deve enviar schema completo ao LLM de uma vez
+4. Sistema deve retornar status 200 OK com resultado correto
+5. Número de tokens usados deve ser significativamente menor que envio de schema completo
+
+### Cenário de Sucesso - Limite de Contexto de Sessão
+1. Executar 12 perguntas em sequência na mesma sessão (limite padrão: 10 interações)
+2. Sistema deve descartar as 2 interações mais antigas (estratégia FIFO)
+3. Sistema deve manter as 10 interações mais recentes no contexto
+4. Pergunta 12 deve ser respondida com base nas 10 interações mais recentes
+
 ## Validações Esperadas
 - [ ] Pergunta em linguagem natural é interpretada e convertida em consulta (RN-BI-003.1)
 - [ ] Contexto da sessão é mantido entre perguntas (RN-BI-003.1)
 - [ ] Referências contextuais são resolvidas (RN-BI-003.2)
 - [ ] Sessões de usuários diferentes são isoladas (RN-BI-003.4)
+- [ ] Single View Selection reduz colunas expostas ao LLM (RN-BI-003.5)
+- [ ] Seleção seletiva de meta-informação reduz custo de tokens (RN-BI-003.6)
+- [ ] Limite de contexto com FIFO é respeitado (RN-BI-003.3)
 - [ ] Perguntas ambíguas solicitam esclarecimento
 
 ## Resultado Esperado
-Todos os cenários de teste passam com status esperado e contexto de conversa mantido corretamente.
+Todos os cenários de teste passam com status esperado, contexto de conversa mantido corretamente, Single View Selection aplicado e custo de tokens otimizado.
 
 ---
 *Este documento segue o padrao AI Unified Process (AIUP).*

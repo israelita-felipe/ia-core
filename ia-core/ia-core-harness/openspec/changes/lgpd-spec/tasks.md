@@ -245,8 +245,17 @@ TASK-001..012 (model + annotations + processor)
     → TASK-017..025 (service)
     → TASK-026..031 (rest)
     → TASK-032..035 (view)
+    → TASK-036..041 (polish)
+
+TASK-042..043 (G-001: anonimização formal) → depende de TASK-003 (entidades)
+TASK-044..045 (G-002: consentimento ISO 27560) → depende de TASK-003 (entidades)
+TASK-046..047 (G-003: propagação de revogação) → depende de TASK-019 (serviços)
+TASK-048..049 (G-004: integração segurança) → depende de TASK-019 (serviços)
+TASK-050 (G-005: decision records) → depende de TASK-025 (testes)
+TASK-051 (G-006: RAG/LLM) → independente, avaliação de viabilidade
 
 TASK-036..041 (polish) after all implementation complete
+TASK-042..051 (literature review gaps) after core implementation, before polish
 ```
 
 ## Milestones
@@ -269,3 +278,77 @@ TASK-036..041 (polish) after all implementation complete
 | Performance regression | Low | High | JMH benchmarks in CI, async-by-default |
 | Adopter doesn't secure endpoints | High | Critical | Startup WARN, documentation, example security config |
 | Flyway migration conflicts | Medium | Medium | Model migrations as reference only, not auto-applied |
+
+## Phase 4: Melhorias Baseadas em Literatura Review (Gaps G-001 a G-006)
+
+### G-001: Técnicas formais de anonimização
+
+- [ ] **TASK-042**: Especificar técnicas formais para cada estratégia de anonimização
+  - ANONYMIZE: k-anonimato, generalização, perturbação (arXiv:2507.18360)
+  - CRYPTO_SHRED: destruição de chave de criptografia, irreversibilidade
+  - BLOCK: bloqueio reversível com metadata de retenção legal
+  - DELETE: exclusão física com verificação de obrigações legais
+  - Documentar em `docs/architecture/decisions/` como ADR específico de anonimização LGPD
+
+- [ ] **TASK-043**: Implementar `AnonymizationStrategy` interface com implementações
+  - `KAnonymityAnonymizationStrategy` (agregação, generalização)
+  - `PerturbationAnonymizationStrategy` (ruído estatístico controlado)
+  - `CryptoShreddingStrategy` (destruição de chave, irreversível)
+  - `LegalRetentionBlockStrategy` (bloqueio reversível)
+
+### G-002: Modelo de consentimento ISO/IEC TS 27560:2023
+
+- [ ] **TASK-044**: Expandir entidade `LgpdConsent` com campos do padrão ISO/IEC TS 27560:2023
+  - `legalBasis` (base legal conforme Art. 7º LGPD)
+  - `jurisdiction` (jurisdição aplicável)
+  - `storageCondition` (condições de armazenamento, duração)
+  - `consentStatus` (CONSENTIDO, REVOGADO, EXPIRADO)
+  - `indicationMethod` (método de manifestação)
+  - `indicationAtTime` (timestamp da manifestação)
+  - `dataProcessor` (processador de dados, se houver)
+  - `storageDuration` (duração de armazenamento)
+
+- [ ] **TASK-045**: Implementar `ConsentRecordDTO` seguindo estrutura ISO/IEC TS 27560:2023
+  - Campos obrigatórios: dataSubject, dataController, applicableLaw, legalBasis, process, purpose, personalData
+  - Campos opcionais: dataProcessor, jurisdiction, storageCondition, notice, impactAssessment
+
+### G-003: Propagação de revogação a terceiros (gap crítico)
+
+- [ ] **TASK-046**: Implementar `RevocationPropagationService`
+  - Notificar terceiros/processadores quando consentimento é revogado
+  - Registro imutável de revogação em `RevocationRecord`
+  - Endpoint REST para webhook de revogação (terceiros se inscrevem)
+  - Retry com backoff exponencial para notificações falhas
+
+- [ ] **TASK-047**: Integrar revogação no fluxo de consentimento (UC-LGPD-001)
+  - Ao revogar consentimento, disparar propagação automática a terceiros
+  - Log de auditoria da revogação com indicação de terceiros notificados
+  - Falha na propagação não impede a revogação local (é registrada para retry posterior)
+
+### G-004: Integração com módulo de segurança existente
+
+- [ ] **TASK-048**: Estender `LogOperationService` (ia-core-security-service) para auditoria LGPD
+  - `LgpdAuditAccess` herda ou envolve `LogOperation`
+  - Reutilizar infraestrutura de auditoria existente
+  - Não duplicar infraestrutura de log
+
+- [ ] **TASK-049**: Integrar `ContextRegistry` para contexto de consentimento
+  - `LgpdConsentContextProvider` implementa `ContextProvider`
+  - Disponibilizar dados de consentimento no contexto de segurança
+  - Disponível para filtros de auditoria e validação de acesso
+
+### G-005: Privacy Decision Records
+
+- [ ] **TASK-050**: Implementar `PrivacyDecisionRecord` para seleção de estratégias de privacidade
+  - Registro de decisão: estratégia escolhida, tipo de dado, base legal, trade-off utilidade/privacidade
+  - Armazenamento imutável para auditoria perante ANPD
+  - Endpoint para consulta de decision records por entidade/campo
+
+### G-006: RAG/LLM para derivação de requisitos LGPD
+
+- [ ] **TASK-051**: Avaliar viabilidade de RAG para derivação automática de CDU/RN/TC a partir da Lei 13.709/2018
+  - Prototipo: carregar texto da LGPD em vetor store
+  - Gerar CDUs, RNs, TCs a partir de artigos específicos da lei
+  - Validar com especialistas em LGPD (gap requer validação humana)
+  - Documentar como ferramenta de suporte, não substituição de especificação manual
+

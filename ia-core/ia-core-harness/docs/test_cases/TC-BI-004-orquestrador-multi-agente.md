@@ -59,15 +59,36 @@ Verificar se o sistema coordena múltiplos agentes de IA em tarefas de BI com is
 2. Sistema deve retornar status 400 Bad Request
 3. Mensagem de erro deve indicar protocolo não suportado
 
+### Cenário de Erro - Vazamento de Dados entre Tenants
+1. Executar orquestração com tenant_id "tenant_empresa_a"
+2. Tentar acessar dados de "tenant_empresa_b" na mesma orquestração
+3. Sistema deve bloquear a consulta e retornar status 403 Forbidden
+4. Evento de segurança deve ser registrado no log de auditoria
+5. DPO deve ser alertado sobre tentativa de vazamento
+
+### Cenário de Sucesso - Quatro Objetivos de Design
+1. Executar orquestração multi-agente com semantic-aware design
+2. Sistema deve usar knowledge base de domínio para interpretar consultas
+3. Executar pipeline autônomo sem intervenção manual
+4. Sistema deve decidir fluxo de execução dinamicamente
+5. Executar com tool-augmented workflows (agentes com acesso a ferramentas MCP)
+6. Sistema deve suportar open-world task (tarefa fora do escopo pré-definido)
+7. Sistema deve solicitar esclarecimento ou decompor em subtarefas conhecidas
+
 ## Validações Esperadas
 - [ ] Orquestração sequencial executa agentes na ordem definida (RN-BI-004)
 - [ ] Isolamento de tenant é mantido entre execuções (RN-BI-004.1)
-- [ ] Comunicação entre agentes é auditada (RN-BI-004.2)
+- [ ] Vazamento de dados entre tenants é bloqueado (RN-BI-004.1)
+- [ ] Comunicação entre agentes é auditada com tenant_id (RN-BI-004.2)
 - [ ] Protocolo de agente é validado (RN-BI-004.3)
 - [ ] Resultado consolidado é específico do tenant (RN-BI-004.4)
+- [ ] Semantic-aware design é atendido (RN-BI-004.5)
+- [ ] Autonomous pipelines é atendido (RN-BI-004.5)
+- [ ] Tool-augmented workflows é atendido (RN-BI-004.5)
+- [ ] Open-world tasks é atendido (RN-BI-004.5)
 
 ## Resultado Esperado
-Todos os cenários de teste passam com status esperado e isolamento de tenant garantido.
+Todos os cenários de teste passam com status esperado, isolamento de tenant garantido, vazamento de dados bloqueado, e quatro objetivos de design atendidos.
 
 ---
 *Este documento segue o padrao AI Unified Process (AIUP).*

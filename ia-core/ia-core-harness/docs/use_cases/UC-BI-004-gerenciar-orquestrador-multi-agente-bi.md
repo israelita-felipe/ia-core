@@ -25,24 +25,27 @@ Caso de uso para coordenação de múltiplos agentes de IA especializados em tar
 - Módulo ia-core-bi-service compilado e disponível
 - Agentes de BI configurados (agentes sequenciais, paralelos, hierárquicos)
 - Protocolos de agente definidos (CrewAI, LangGraph, custom)
-- Isolamento de tenant configurado
+- Isolamento de tenant configurado com tenant_id obrigatório em todas as consultas
+- Quatro objetivos de design definidos: semantic-aware design, autonomous pipelines, tool-augmented workflows, open-world tasks
 
 ## Pós-condições
 - Agentes são coordenados conforme o padrão de orquestração definido
-- Isolamento de tenant é mantido entre execuções
-- Comunicação entre agentes é registrada e auditável
-- Resultado consolidado é disponibilizado
+- Isolamento de tenant é mantido entre execuções (tenant_id em todas as consultas e mensagens)
+- Comunicação entre agentes é registrada e auditável (com tenant_id de origem e destino)
+- Resultado consolidado é disponibilizado específico do tenant (sem vazamento de dados entre tenants)
+- Quatro objetivos de design são atendidos: semantic-aware, autonomous pipelines, tool-augmented, open-world
 
 ## Objetivo
-Coordenar múltiplos agentes de IA especializados em tarefas de BI de forma orquestrada, com isolamento de tenant e rastreabilidade completa da comunicação entre agentes.
+Coordenar múltiplos agentes de IA especializados em tarefas de BI de forma orquestrada, com isolamento de tenant rigoroso, comunicação auditável entre agentes, e atendendo aos quatro objetivos de design para agentes de análise de dados: semantic-aware design, autonomous pipelines, tool-augmented workflows, e suporte para open-world tasks.
 
 ## Fluxo principal
 1. Arquiteto de Soluções BI define o padrão de orquestração (sequencial, paralelo, hierárquico)
-2. Sistema inicia os agentes participantes com seus papéis e responsabilidades
-3. Orquestrador coordena a execução dos agentes conforme o padrão definido
-4. Agentes comunicam resultados intermediários entre si
-5. Sistema consolida o resultado final de todos os agentes
-6. Sistema registra a execução completa com isolamento de tenant
+2. Sistema inicia os agentes participantes com seus papéis, responsabilidades e tenant_id
+3. Orquestrador coordena a execução dos agentes conforme o padrão definido, com isolamento de tenant
+4. Agentes comunicam resultados intermediários entre si (comunicação auditada com tenant_id)
+5. Sistema valida protocolo de cada agente (apenas protocolos aprovados: CrewAI, LangGraph, custom registrado)
+6. Sistema consolida o resultado final de todos os agentes, filtrado por tenant_id
+7. Sistema registra a execução completa com isolamento de tenant e auditoria de comunicação
 
 ## Fluxos alternativos
 - A1: Agente falha durante a execução
@@ -51,6 +54,17 @@ Coordenar múltiplos agentes de IA especializados em tarefas de BI de forma orqu
   3. Se a falha persistir, sistema marca o agente como indisponível
   4. Orquestrador continua com os agentes restantes ou cancela a execução
   5. Usuário é notificado sobre a falha parcial
+
+- A2: Tentativa de acesso a dados de outro tenant
+  1. Sistema detecta consulta sem filtro de tenant_id ou com tenant_id diferente
+  2. Sistema bloqueia a consulta e retorna erro 403 Forbidden
+  3. Evento de segurança é registrado no log de auditoria
+  4. DPO é alertado sobre tentativa de vazamento de dados entre tenants
+
+- A3: Protocolo de agente não aprovado
+  1. Sistema detecta agente com protocolo não na lista de aprovados
+  2. Sistema impede a execução do agente
+  3. Orquestrador é notificado e pode substituir o agente ou cancelar a execução
 
 ## Metadados
 | Campo | Valor |

@@ -7,6 +7,8 @@ Regra de negócio que define a obrigatoriedade de manutenção de contexto em se
 - CDU: UC-BI-003 (Gerenciar Análise Conversacional BI)
 - Módulo: ia-core-bi-service
 - Change: ia-core-bi-module
+- Artigo: arXiv:2405.00527 (ChatBI - Single View Selection)
+- Artigo: arXiv:2510.14808 (redução de custo de tokens via seleção seletiva de schema)
 
 ## Regras de Negócio
 
@@ -18,7 +20,7 @@ Cada sessão de análise conversacional deve manter um contexto que inclui: perg
 ### RN-BI-003.2 - Interpretação de Referências
 Pronomes e referências em perguntas subsequentes (ex: "e no mês anterior?", "e para a região sul?") devem ser resolvidos com base no contexto da sessão.
 
-**Critário:** O sistema deve resolver referências contextuais com precisão mínima de 90% em perguntas subsequentes.
+**Critério:** O sistema deve resolver referências contextuais com precisão mínima de 90% em perguntas subsequentes.
 
 ### RN-BI-003.3 - Limite de Contexto
 O contexto da sessão deve ter um tamanho máximo configurável. Quando excedido, as interações mais antigas devem ser descartadas (FIFO).
@@ -30,9 +32,21 @@ Sessões de diferentes usuários devem ter contextos isolados. Um usuário não 
 
 **Critério:** O contexto deve ser associado ao ID do usuário autenticado e validado a cada requisição.
 
+### RN-BI-003.5 - Single View Selection
+Antes do schema linking, o sistema deve aplicar Single View Selection para selecionar a view mais relevante para a pergunta, reduzindo o número de colunas expostas ao LLM e evitando limitação de tokens.
+
+**Critério:** O sistema deve selecionar uma única view por pergunta, reduzindo o escopo de schema antes da geração da consulta analítica. Isso reduz custo de tokens e melhora precisão do schema linking.
+
+### RN-BI-003.6 - Seleção Seletiva de Meta-informação
+O sistema deve utilizar loop interativo para solicitar seletivamente apenas a meta-informação necessária para resolver a consulta, reduzindo custo de tokens em até 87%.
+
+**Critério:** O sistema não deve enviar todo o schema ao LLM de uma vez. Deve usar loop interativo onde o LLM solicita apenas a informação necessária.
+
 ## Padrão de Implementação
-Implementar via Business Rule Chain (ADR-018) com regras: resolver referências contextuais → interpretar pergunta → executar consulta → atualizar contexto → retornar resultado. Usar Translator (ADR-003) para mensagens internacionalizadas.
+Implementar via Business Rule Chain (ADR-018) com regras: aplicar Single View Selection → resolver referências contextuais → interpretar pergunta → selecionar meta-informação seletiva → executar consulta → atualizar contexto → retornar resultado. Usar Translator (ADR-003) para mensagens internacionalizadas.
 
 ## Referências
 - Change OpenSpec: ia-core-bi-module
 - CDU vinculado: UC-BI-003
+- Artigo: arXiv:2405.00527 (ChatBI - Single View Selection para redução de colunas)
+- Artigo: arXiv:2510.14808 (loop interativo para redução de custo de tokens)

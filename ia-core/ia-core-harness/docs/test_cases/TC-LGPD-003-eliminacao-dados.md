@@ -48,16 +48,43 @@ Verificar se o sistema permite eliminar, anonimizar ou bloquear dados pessoais d
 3. Sistema deve bloquear os dados em vez de eliminá-los (strategy BLOCK)
 4. Sistema deve retornar status 200 OK com aviso sobre bloqueio legal
 
+### Cenário de Sucesso - Anonimização com K-Anonimato
+1. Enviar POST para `/lgpd/eliminacao` com estratégia ANONYMIZE e técnica k-anonimato
+2. Sistema deve aplicar generalização e supressão para atingir k-anonimato (k >= 5)
+3. Sistema deve verificar que não há reidentificação possível dos dados anonimizados
+4. Sistema deve retornar status 200 OK com confirmação de anonimização e técnica utilizada
+5. Privacy Decision Record deve ser gerado com trade-off privacidade vs utilidade
+
+### Cenário de Sucesso - Anonimização com Perturbação
+1. Enviar POST para `/lgpd/eliminacao` com estratégia ANONYMIZE e técnica de perturbação
+2. Sistema deve aplicar ruído estatístico controlado aos dados numéricos
+3. Sistema deve verificar que utilidade estatística é preservada dentro do limite aceitável
+4. Sistema deve retornar status 200 OK com confirmação de anonimização
+
 ### Cenário de Erro - Estratégia Inválida
 1. Enviar POST com estratégia "EXCLUIR_TUDO" (não é um valor válido)
 2. Sistema deve retornar status 400 Bad Request
 3. Mensagem de erro deve indicar estratégia inválida
 
+### Cenário de Erro - Anonimização Simples Insuficiente
+1. Enviar POST para `/lgpd/eliminacao` com estratégia ANONYMIZE sem técnica formal
+2. Sistema deve rejeitar a anonimização simplista (apenas remoção de campos)
+3. Sistema deve retornar status 400 Bad Request
+4. Mensagem de erro deve indicar que técnica formal de anonimização é obrigatória
+
+### Cenário de Sucesso - Privacy Decision Record
+1. Executar anonimização com qualquer técnica formal
+2. Sistema deve gerar Privacy Decision Record com: estratégia escolhida, tipo de dado, base legal, trade-off privacidade/utilidade
+3. Privacy Decision Record deve ser imutável e disponível para auditoria perante ANPD
+
 ## Validações Esperadas
 - [ ] Anonimização substitui dados por valores não identificáveis (RN-LGPD-003.2)
+- [ ] Anonimização usa técnicas formais (k-anonimato, generalização, perturbação) (RN-LGPD-003.2)
 - [ ] Cripto-shredding torna dados irrecuperáveis (RN-LGPD-003.3)
 - [ ] Obrigação legal de retenção impede eliminação (RN-LGPD-003.1)
-- [ ] Operação de eliminação é registrada em auditoria (RN-LGPD-003.4)
+- [ ] Anonimização simplista sem técnica formal é rejeitada (RN-LGPD-003.3)
+- [ ] Operação de eliminação é registrada em auditoria com técnica utilizada (RN-LGPD-003.5)
+- [ ] Privacy Decision Record é gerado para cada anonimização (RN-LGPD-003.3)
 - [ ] Estratégias inválidas são rejeitadas
 
 ## Resultado Esperado

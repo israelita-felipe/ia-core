@@ -24,32 +24,40 @@ Caso de uso para registro, consulta, atualização e revogação de consentiment
 ## Pré-condições
 - Módulo ia-core-lgpd-model compilado e disponível
 - Anotações LGPD (@LgpdConsent, @LgpdPersonalData, @LgpdLegalBasis) definidas
-- Entidade LgpdConsent persistível no banco de dados
+- Entidade LgpdConsent persistível no banco de dados com campos ISO/IEC TS 27560:2023 (legalBasis, jurisdiction, storageCondition, consentStatus, indicationMethod, indicationAtTime)
 
 ## Pós-condições
-- Consentimento registrado com versão e propósito
+- Consentimento registrado conforme ISO/IEC TS 27560:2023 (Consent Record estruturado)
 - Consentimento pode ser consultado pelo titular
 - Consentimento pode ser revogado a qualquer momento
+- Revogação é propagada a terceiros/processadores (RevocationPropagationService)
 - Log de auditoria da operação é gravado
 
 ## Objetivo
-Garantir que o tratamento de dados pessoais tenha base legal no consentimento do titular, com possibilidade de revogação a qualquer momento, conforme Art. 7º e Art. 18 da LGPD.
+Garantir que o tratamento de dados pessoais tenha base legal no consentimento do titular, com possibilidade de revogação a qualquer momento e comunicação consistente da revogação a terceiros, conforme Art. 7º e Art. 18 da LGPD e padrão ISO/IEC TS 27560:2023.
 
 ## Fluxo principal
 1. Titular acessa o canal de consentimento (view ou REST)
-2. Sistema apresenta os termos de consentimento com propósito, categoria de dados e base legal
+2. Sistema apresenta os termos de consentimento com propósito, categoria de dados, base legal e versão
 3. Titular manifesta consentimento livre, informado e inequívoco
-4. Sistema registra o consentimento com timestamp, versão e endereço IP
-5. Sistema gera comprovante de consentimento para o titular
+4. Sistema registra o consentimento conforme ISO/IEC TS 27560:2023 com timestamp, versão, endereço IP, método de indicação
+5. Sistema gera comprovante de consentimento (Consent Receipt) para o titular
 6. Sistema envia notificação de confirmação ao titular
 
 ## Fluxos alternativos
 - A1: Titular revoga consentimento previamente dado
   1. Titular solicita revogação do consentimento
   2. Sistema valida identidade do titular
-  3. Sistema marca o consentimento como revogado com timestamp
+  3. Sistema marca o consentimento como REVOGADO com timestamp (consentStatus)
   4. Sistema interrompe o tratamento de dados baseado nesse consentimento
-  5. Sistema notifica o titular da revogação efetivada
+  5. Sistema propaga a revogação a terceiros/processadores via RevocationPropagationService
+  6. Sistema notifica o titular da revogação efetivada
+  7. Sistema registra a revogação em log de auditoria com indicação de terceiros notificados
+
+- A2: Terceiro não confirma recebimento da revogação
+  1. RevocationPropagationService tenta notificar terceiro com retry e backoff exponencial
+  2. Falha persistente é registrada para retry posterior (não impede revogação local)
+  3. DPO é alertado sobre falha de propagação para ação manual
 
 ## Metadados
 | Campo | Valor |

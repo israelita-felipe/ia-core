@@ -25,22 +25,28 @@ Caso de uso para eliminação, anonimização ou bloqueio de dados pessoais do t
 - Módulo ia-core-lgpd-model compilado e disponível
 - Entidade LgpdForgettablePayload e LgpdSubjectKey definidas
 - Estratégia de eliminação configurada (DELETE, ANONYMIZE, BLOCK, CRYPTO_SHRED)
+- Técnicas formais de anonimização definidas (k-anonimato, generalização, perturbação) conforme arXiv:2507.18360
 
 ## Pós-condições
 - Dados pessoais são eliminados, anonimizados ou bloqueados conforme estratégia definida
+- Anonimização segue técnicas formais (k-anonimato, generalização, perturbação) conforme arXiv:2507.18360
 - Chaves de cripto-shredding são geradas e armazenadas de forma segura
 - Operação de eliminação é registrada no log de auditoria
 - Titular recebe confirmação da operação
 
 ## Objetivo
-Garantir o direito do titular à eliminação, anonimização ou bloqueio de dados desnecessários, excessivos ou tratados em desconformidade com a LGPD, conforme Artigos 15, 16 e 18.
+Garantir o direito do titular à eliminação, anonimização ou bloqueio de dados desnecessários, excessivos ou tratados em desconformidade com a LGPD, conforme Artigos 15, 16 e 18, com técnicas formais de anonimização que evitem reidentificação.
 
 ## Fluxo principal
 1. Titular solicita eliminação, anonimização ou bloqueio de seus dados
 2. Sistema valida a identidade do titular e a base legal da solicitação
 3. Sistema identifica todos os dados pessoais do titular em tratamento
-4. Sistema aplica a estratégia de eliminação configurada (DELETE/ANONYMIZE/BLOCK/CRYPTO_SHRED)
-5. Sistema grava a operação no log de auditoria
+4. Sistema aplica a estratégia de eliminação configurada:
+   - DELETE: exclusão física com verificação de obrigações legais de retenção
+   - ANONYMIZE: anonimização com k-anonimato, generalização ou perturbação (evita reidentificação)
+   - BLOCK: bloqueio reversível com metadata de retenção legal
+   - CRYPTO_SHRED: cripto-shredding com destruição irreversível de chave
+5. Sistema grava a operação no log de auditoria com técnica utilizada
 6. Sistema confirma a execução ao titular
 
 ## Fluxos alternativos
@@ -49,6 +55,13 @@ Garantir o direito do titular à eliminação, anonimização ou bloqueio de dad
   2. Sistema bloqueia os dados em vez de eliminá-los (strategy BLOCK)
   3. Sistema informa o titular sobre a impossibilidade de eliminação total
   4. Sistema registra o motivo legal do bloqueio no log de auditoria
+
+- A2: Reidentificação possível após anonimização simples
+  1. Sistema detecta que remoção simplista de campos não impede reidentificação
+  2. Sistema aplica técnica formal de anonimização (k-anonimato, generalização, perturbação)
+  3. Sistema avalia trade-off privacidade vs utilidade dos dados
+  4. Sistema registra decisão de anonimização em Privacy Decision Record
+
 
 ## Metadados
 | Campo | Valor |

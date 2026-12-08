@@ -2,10 +2,77 @@ schema: spec-driven
 name: lgpd-spec
 description: "LGPD Compliance Module for ia-core framework (5-layer: model, service-model, service, rest, view) with 10 annotations, APT processor, Maven plugin, 20+ REST endpoints, Vaadin DPO dashboard. Includes Biblia application implementation guide merging lgpd-protecao-dados-fieis."
 created: "2026-10-09"
-lastModified: "2026-10-13"
+lastModified: "2026-12-08"
 author: "israel"
 status: "active"
 merged:
   - "lgpd-protecao-dados-fieis (archived 2026-10-13)"
 skip_specs: true
 
+artifacts:
+  cdu:
+    - UC-LGPD-001-GerenciarConsentimentoTitular
+    - UC-LGPD-002-GerenciarAuditoriaAcesso
+    - UC-LGPD-003-EliminacaoAnonimizacaoDados
+    - UC-LGPD-004-TransferenciaInternacional
+  rn:
+    - RN-LGPD-001-ConsentimentoTitular
+    - RN-LGPD-002-AuditoriaAcesso
+    - RN-LGPD-003-EliminacaoDados
+    - RN-LGPD-004-TransferenciaInternacional
+  test-cases:
+    - TC-LGPD-001-ConsentimentoTitular
+    - TC-LGPD-002-AuditoriaAcesso
+    - TC-LGPD-003-EliminacaoDados
+    - TC-LGPD-004-TransferenciaInternacional
+
+models:
+  - LgpdConsent (com campos ISO/IEC TS 27560:2023: legalBasis, jurisdiction, storageCondition, consentStatus, indicationMethod, indicationAtTime)
+  - LgpdAuditAccess (integrado com LogOperationService existente)
+  - LgpdForgettablePayload (com estratégias formais de anonimização: k-anonimato, generalização, perturbação)
+  - LgpdSubjectKey (chaves de cripto-shredding)
+  - RevocationRecord (registro de propagação de revogação a terceiros)
+
+services:
+  - LgpdConsentService (registro, consulta, revogação de consentimento)
+  - LgpdErasureService (eliminação, anonimização, bloqueio, cripto-shredding)
+  - LgpdAccessService (consulta de dados do titular)
+  - LgpdAuditService (auditoria de operações de tratamento)
+  - LgpdTransferService (validação de transferência internacional Art. 33)
+  - RevocationPropagationService (notificação de revogação a terceiros)
+
+modified:
+  - LogOperationService (ia-core-security-service: estender para auditoria LGPD)
+  - ContextRegistry (ia-core-security-service: contexto de consentimento)
+
+adrs:
+  - ADR-003 (Translator para i18n)
+  - ADR-005 (Domain Events)
+  - ADR-015 (TSID para identidade)
+  - ADR-018 (Business Rule Chain Pattern)
+  - ADR-019 (Service Validator Pattern)
+  - ADR-020 (@SuperBuilder para JPA)
+  - ADR-026 (HasVersion para versionamento)
+  - ADR-040 (Classe CAMPOS aninhada para DTOs)
+
+dependencies:
+  - ia-core-security-service (LogOperationService, ContextRegistry)
+  - ia-core-model (BaseEntity, TSID, @SuperBuilder, @HasVersion)
+  - ia-core-rest (CoreRestControllerAdvice)
+  - ia-core-view (Vaadin DPO dashboard)
+
+references:
+  - arxiv-2025-anonimizacao-lgpd-2507.18360 (técnicas de anonimização para LGPD)
+  - arxiv-2026-lgpd-requirements-llm-2608.11454 (RE para LGPD com LLM + RAG)
+  - arxiv-2024-consent-records-27560-2405.04528 (ISO/IEC TS 27560:2023 Consent Records)
+  - arxiv-2026-privacy-engineering-slr-2606.23696 (Privacy Engineering SLR)
+  - arxiv-2025-consent-revocation-2411.15414 (consent revocation compliance)
+  - tech-spring-boot-4-java-25 (stack tecnológica)
+
+gaps:
+  - G-001: Estratégias de anonimização não especificadas tecnicamente (apenas nomes: DELETE, ANONYMIZE, BLOCK, CRYPTO_SHRED) — ver literatura-review.md seção "Técnicas de Anonimização"
+  - G-002: Modelo de consentimento não segue ISO/IEC TS 27560:2023 (campos obrigatórios ausentes) — ver literatura-review.md seção "Consent Records"
+  - G-003: Falta mecanismo de propagação de revogação a terceiros/processadores (gap crítico, 74% de violação) — ver literatura-review.md seção "Revogação de Consentimento"
+  - G-004: Não há integração com módulo de segurança existente (ContextRegistry, LogOperationService) — ver literatura-review.md seção "Validação contra Código Atual"
+  - G-005: Não há decision records para seleção de estratégias de privacidade — ver literatura-review.md seção "Privacy Engineering"
+  - G-006: Não há uso de RAG/LLM para derivação de requisitos a partir da Lei 13.709/2018 — ver literatura-review.md seção "RE para LGPD com LLM"

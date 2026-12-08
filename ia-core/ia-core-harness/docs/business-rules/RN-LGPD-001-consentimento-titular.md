@@ -7,6 +7,7 @@ Regra de negócio que define os requisitos para validação de consentimento do 
 - CDU: UC-LGPD-001 (Gerenciar Consentimento do Titular)
 - Módulo: ia-core-lgpd-service
 - Change: lgpd-spec
+- Padrão: ISO/IEC TS 27560:2023 (Consent Records and Receipts)
 
 ## Regras de Negócio
 
@@ -25,15 +26,22 @@ O consentimento deve ser manifestação clara e positiva da vontade do titular. 
 
 **Critério:** O campo `manifestacao_positiva` deve ser verdadeiro. Aceitações por omissão são rejeitadas.
 
-### RN-LGPD-001.4 - Revogação a Qualquer Momento
-O titular pode revogar o consentimento a qualquer momento, com facilidade equivalente à da manifestação inicial. A revogação não compromete a legalidade do tratamento realizado antes da revogação.
+### RN-LGPD-001.4 - Modelo de Consentimento ISO/IEC TS 27560:2023
+O registro de consentimento deve seguir o padrão ISO/IEC TS 27560:2023 para garantir rastreabilidade e interoperabilidade.
 
-**Critério:** O endpoint de revogação deve estar disponível e a operação deve ser registrada com timestamp.
+**Critério:** O registro deve conter: dataSubject, dataController, applicableLaw, legalBasis, process, purpose, personalData, consentStatus, indicationMethod, indicationAtTime, storageCondition.
+
+### RN-LGPD-001.5 - Revogação com Comunicação a Terceiros
+A revogação de consentimento deve ser comunicada a todos os terceiros/processadores que receberam os dados, de forma consistente e uniforme. A falha na comunicação não impede a revogação local, mas deve ser registrada para retry posterior.
+
+**Critério:** A revogação deve gerar registro em RevocationPropagationService com status de cada terceiro notificado. O endpoint de revogação deve estar disponível e a operação deve ser registrada com timestamp.
 
 ## Padrão de Implementação
-Implementar via Business Rule Chain (ADR-018) com regras sequenciais: validar livre → validar informado → validar inequívoco → permitir revogação. Usar Service Validator (ADR-019) para registro dinâmico de validadores. Todas as mensagens via Translator (ADR-003) com chaves `lgpd.consentimento.*`.
+Implementar via Business Rule Chain (ADR-018) com regras sequenciais: validar livre → validar informado → validar inequívoco → validar modelo ISO 27560 → permitir revogação → propagar revogação a terceiros. Usar Service Validator (ADR-019) para registro dinâmico de validadores. Todas as mensagens via Translator (ADR-003) com chaves `lgpd.consentimento.*`.
 
 ## Referências
 - Lei 13.709/2018 (LGPD), Art. 7º, inciso I e Art. 11
+- ISO/IEC TS 27560:2023 (Consent Records and Receipts)
 - Change OpenSpec: lgpd-spec
 - CDU vinculado: UC-LGPD-001
+- Artigo: arXiv:2411.15414 (consent revocation compliance - 74% de violação quando terceiros não são notificados)

@@ -49,21 +49,45 @@ Verificar se o sistema permite registrar consentimento do titular com todos os c
 2. Sistema deve retornar status 400 Bad Request
 3. Mensagem de erro deve indicar que consentimento condicionado não é válido
 
-### Cenário de Erro - Consentimento sem Informações
-1. Enviar POST sem campo `versao_termos`
-2. Sistema deve retornar status 400 Bad Request
-3. Mensagem de erro deve indicar que a versão dos termos é obrigatória
+### Cenário de Sucesso - Consentimento conforme ISO/IEC TS 27560:2023
+1. Enviar POST para `/lgpd/consentimentos` com todos os campos do padrão ISO/IEC TS 27560:2023 (dataSubject, dataController, applicableLaw, legalBasis, process, purpose, personalData, consentStatus, indicationMethod, indicationAtTime)
+2. Sistema deve retornar status 201 Created
+3. Resposta deve conter todos os campos obrigatórios do padrão
+4. Campo `consentStatus` deve ser "CONSENTIDO"
+5. Campo `indicationMethod` deve estar preenchido
+6. Campo `indicationAtTime` deve conter timestamp da manifestação
 
-## Validações Esperadas
-- [ ] Consentimento é registrado com todos os campos obrigatórios
-- [ ] Consentimento condicionado é rejeitado (RN-LGPD-001.1)
-- [ ] Consentimento sem versão de termos é rejeitado (RN-LGPD-001.2)
-- [ ] Consentimento sem manifestação positiva é rejeitado (RN-LGPD-001.3)
-- [ ] Revogação de consentimento é registrada com timestamp (RN-LGPD-001.4)
-- [ ] Log de auditoria captura todas as operações
+### Cenário de Sucesso - Revogação com Propagação a Terceiros
+1. Enviar POST para `/lgpd/consentimentos/{id}/revogar`
+2. Sistema deve retornar status 200 OK
+3. Sistema deve disparar RevocationPropagationService para notificar terceiros
+4. Cada terceiro notificado deve ter registro em RevocationPropagationService com status
+5. Consultar GET `/lgpd/consentimentos/{id}` deve mostrar status "REVogado"
+6. Log de auditoria deve conter registro da revogação com timestamp e indicação de terceiros notificados
+
+### Cenário de Sucesso - Falha na Propagação não Impede Revogação
+1. Enviar POST para `/lgpd/consentimentos/{id}/revogar` com terceiro inacessível
+2. Sistema deve retornar status 200 OK (revogação local efetivada)
+3. Falha na propagação deve ser registrada para retry posterior
+4. DPO deve ser alertado sobre falha de propagação
+5. Consentimento deve estar como REVOGADO mesmo com falha na propagação
+
+### Cenário de Erro - Consentimento sem Campos ISO 27560
+1. Enviar POST sem campo `legalBasis`
+2. Sistema deve retornar status 400 Bad Request
+3. Mensagem de erro deve indicar que a base legal é obrigatória conforme ISO/IEC TS 27560:2023
+
+### Cenário de Erro - Consentimento sem Indicação de Manifestação
+1. Enviar POST sem campo `indicationMethod`
+2. Sistema deve retornar status 400 Bad Request
+3. Mensagem de erro deve indicar que o método de indicação é obrigatório
 
 ## Resultado Esperado
-Todos os cenários de teste passam com status esperado e mensagens de erro adequadas.
+Todos os cenários de teste passam com status esperado, mensagens de erro adequadas e conformidade com ISO/IEC TS 27560:2023, incluindo:
+- Consentimento registrado com campos ISO/IEC TS 27560:2023
+- Revogação propagada a terceiros/processadores
+- Falha na propagação não impede revogação local
+- Log de auditoria captura todas as operações
 
 ---
 *Este documento segue o padrao AI Unified Process (AIUP).*

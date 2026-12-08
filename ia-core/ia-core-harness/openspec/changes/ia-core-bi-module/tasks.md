@@ -242,3 +242,52 @@
 - [ ] 8.6 Biblia compila e roda com dependências ia-core-bi-*
 - [ ] 8.7 Endpoints REST acessíveis, views renderizam
 - [ ] 8.8 Zero regressões em testes existentes ia-core e Biblia
+
+## 9. Melhorias Baseadas em Literatura Review (Gaps G-001 a G-007)
+
+### G-001: Single View Selection para redução de escopo de schema em NL2BI
+
+- [ ] 9.1.1 Criar `BiViewSelectionService` - seleção automática de view única para reduzir colunas antes do schema linking (ChatBI, arXiv:2405.00527)
+- [ ] 9.1.2 Criar `BiSchemaLinker` - schema linking com modelo menor e mais barato após seleção de view
+- [ ] 9.1.3 Implementar process flow em fases para NL2BI (decomposição de problema antes da resolução)
+
+### G-002: Database profiling e KB mantida para NL2SQL industrial
+
+- [ ] 9.2.1 Criar `BiDatabaseProfilerService` - profiling automático de bancos de dados (estatísticas, cardinalidade, distribuições)
+- [ ] 9.2.2 Criar `BiKnowledgeBaseService` - KB unificada para NL2SQL (database profiling, structured information extraction, agentic rule mining)
+- [ ] 9.2.3 Criar `BiSqlProfilingService` - CoT-enhanced SQL profiling para refinamento contínuo da KB
+- [ ] 9.2.4 Implementar learned rule mining a partir de consultas históricas
+
+### G-003: Loop interativo para redução de custo de tokens
+
+- [ ] 9.3.1 Criar `BiSelectiveSchemaService` - loop interativo onde o LLM solicita seletivamente apenas meta-informação necessária (Datalake Agent, arXiv:2510.14808)
+- [ ] 9.3.2 Implementar mecanismo de redução de custo de tokens (meta: até 87% de redução)
+- [ ] 9.3.3 Integrar com `BiNl2SqlService` para uso seletivo de schema
+
+### G-004: Isolamento de tenant detalhado para orquestração multi-agente
+
+- [ ] 9.4.1 Especificar tenant_id obrigatório em todas as consultas de agente (RN-BI-004.1)
+- [ ] 9.4.2 Implementar `BiTenantContextFilter` - filtro automático de tenant_id em consultas
+- [ ] 9.4.3 Implementar `BiAgentCommunicationAudit` - registro de mensagens entre agentes com tenant_id (RN-BI-004.2)
+- [ ] 9.4.4 Implementar validação de protocolo de agente aprovado (RN-BI-004.3)
+- [ ] 9.4.5 Implementar filtro de resultado consolidado por tenant (RN-BI-004.4)
+
+### G-005: Incorporação de conhecimento de domínio empresarial
+
+- [ ] 9.5.1 Criar `BiDomainKnowledgeService` - módulo de incorporação de conhecimento de domínio específico da empresa (DataLab, arXiv:2412.02205)
+- [ ] 9.5.2 Implementar integração com dicionário de dados empresarial e glossário de negócio
+- [ ] 9.5.3 Mecanismo de customização de usuário sobre conhecimento de domínio incorporado
+
+### G-006: Gerenciamento de contexto baseado em sessão/notebook
+
+- [ ] 9.6.1 Criar `BiSessionContextService` - gerenciamento de contexto de sessão para análise conversacional (DataLab, arXiv:2412.02205)
+- [ ] 9.6.2 Implementar estratégia FIFO para descarte de interações antigas quando limite excedido
+- [ ] 9.6.3 Limite configurável de contexto via application.yml (padrão: 10 interações)
+- [ ] 9.6.4 Resolução de referências contextuais (pronomes, "e no mês anterior?", etc.)
+
+### G-007: Quatro objetivos de design para agentes de análise de dados
+
+- [ ] 9.7.1 Documentar semantic-aware design na arquitetura multi-agente (arXiv:2509.23988)
+- [ ] 9.7.2 Implementar autonomous pipelines (execução autônoma sem intervenção manual)
+- [ ] 9.7.3 Implementar tool-augmented workflows (agentes com acesso a ferramentas externas via MCP)
+- [ ] 9.7.4 Implementar suporte para open-world tasks (tarefas fora do escopo pré-definido)
