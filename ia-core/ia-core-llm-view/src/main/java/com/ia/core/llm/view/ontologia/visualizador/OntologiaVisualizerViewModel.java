@@ -3,8 +3,6 @@ package com.ia.core.llm.view.ontologia.visualizador;
 import com.ia.core.llm.service.model.ontologia.OntologiaDTO;
 import com.ia.core.llm.view.ontologia.OntologiaManager;
 import com.ia.core.view.components.IViewModel;
-import lombok.extern.slf4j.Slf4j;
-
 /**
  * ViewModel para OntologiaVisualizerView.
  * <p>
@@ -13,8 +11,9 @@ import lombok.extern.slf4j.Slf4j;
  * @author Israel Araújo
  * @since 1.0.0
  */
-@Slf4j
 public class OntologiaVisualizerViewModel implements IViewModel {
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(OntologiaVisualizerViewModel.class);
+
 
   private final OntologiaManager manager;
   private OntologiaDTO ontologiaAtual;

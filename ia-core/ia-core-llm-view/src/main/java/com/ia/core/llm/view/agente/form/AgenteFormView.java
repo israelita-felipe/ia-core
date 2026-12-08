@@ -4,6 +4,7 @@ import com.ia.core.llm.service.model.agente.AgenteDTO;
 import com.ia.core.llm.service.model.agente.AgenteTranslator;
 import com.ia.core.view.components.form.FormView;
 import com.ia.core.view.components.form.viewModel.IFormViewModel;
+import com.ia.core.view.components.dialog.factory.ViewFactory;
 import com.vaadin.flow.component.textfield.TextArea;
 import com.vaadin.flow.component.textfield.TextField;
 
@@ -22,8 +23,8 @@ public class AgenteFormView
   /**
    * @param viewModel
    */
-  public AgenteFormView(IFormViewModel<AgenteDTO> viewModel) {
-    super(viewModel);
+  public AgenteFormView(IFormViewModel<AgenteDTO> viewModel, ViewFactory viewFactory) {
+    super(viewModel, viewFactory);
   }
 
   public TextArea createDescricao(String label, String help) {
@@ -56,11 +57,35 @@ public class AgenteFormView
     return field;
   }
 
+  public TextField createAcpProvider(String label, String help) {
+    TextField field = createTextField(label, help);
+    add(field, 6);
+    return field;
+  }
+
+  public TextField createAcpApiType(String label, String help) {
+    TextField field = createTextField(label, help);
+    add(field, 6);
+    return field;
+  }
+
+  public TextField createAcpBaseUrl(String label, String help) {
+    TextField field = createTextField(label, help);
+    add(field, 6);
+    return field;
+  }
+
+  public TextField createAcpApiKey(String label, String help) {
+    TextField field = createTextField(label, help);
+    add(field, 6);
+    return field;
+  }
+
   @Override
   public void createLayout() {
     super.createLayout();
     bind("identificador", createIdentificador($(AgenteTranslator.IDENTIFICADOR),
-                                           $(AgenteTranslator.HELP.IDENTIFICADOR)));
+                                            $(AgenteTranslator.HELP.IDENTIFICADOR)));
     bind("titulo", createTitulo($(AgenteTranslator.TITULO),
                                 $(AgenteTranslator.HELP.TITULO)));
     bind("descricao", createDescricao($(AgenteTranslator.DESCRICAO),
@@ -69,6 +94,14 @@ public class AgenteFormView
                                          $(AgenteTranslator.HELP.INSTRUCOES)));
     bind("modelo", createModelo($(AgenteTranslator.MODELO),
                                 $(AgenteTranslator.HELP.MODELO)));
+    bind("acpProvider", createAcpProvider($(AgenteTranslator.ACP_PROVIDER),
+                                          $(AgenteTranslator.HELP.ACP_PROVIDER)));
+    bind("acpApiType", createAcpApiType($(AgenteTranslator.ACP_API_TYPE),
+                                        $(AgenteTranslator.HELP.ACP_API_TYPE)));
+    bind("acpBaseUrl", createAcpBaseUrl($(AgenteTranslator.ACP_BASE_URL),
+                                        $(AgenteTranslator.HELP.ACP_BASE_URL)));
+    bind("acpApiKey", createAcpApiKey($(AgenteTranslator.ACP_API_KEY),
+                                      $(AgenteTranslator.HELP.ACP_API_KEY)));
   }
 
   @Override
@@ -76,3 +109,4 @@ public class AgenteFormView
     return super.getViewModel().cast();
   }
 }
+

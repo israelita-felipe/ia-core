@@ -4,8 +4,6 @@ import com.ia.core.llm.service.model.chat.ChatRequestDTO;
 import jakarta.annotation.PostConstruct;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
-
 /**
  * @author Israel Araújo
  */
@@ -18,8 +16,9 @@ import lombok.extern.slf4j.Slf4j;
  * @since 1.0
  */
 @RequiredArgsConstructor
-@Slf4j
 public class ChatManager {
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(ChatManager.class);
+
 
   @Getter
   private final ChatClient client;

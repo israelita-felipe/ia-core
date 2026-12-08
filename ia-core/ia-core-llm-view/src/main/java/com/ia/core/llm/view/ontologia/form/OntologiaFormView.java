@@ -6,11 +6,12 @@ import com.ia.core.view.components.form.FormView;
 import com.ia.core.view.components.form.viewModel.IFormViewModel;
 import com.vaadin.flow.component.textfield.TextArea;
 import com.vaadin.flow.component.textfield.TextField;
+import com.ia.core.view.components.dialog.factory.ViewFactory;
 
 public class OntologiaFormView extends FormView<OntologiaDTO> {
 
-  public OntologiaFormView(IFormViewModel<OntologiaDTO> viewModel) {
-    super(viewModel);
+  public OntologiaFormView(IFormViewModel<OntologiaDTO> viewModel, ViewFactory viewFactory) {
+    super(viewModel, viewFactory);
     TextField iriField = createTextField(OntologiaTranslator.IRI, "IRI da ontologia");
     TextField nomeField = createTextField(OntologiaTranslator.NOME, "Nome da ontologia");
     TextField versaoField = createTextField(OntologiaTranslator.VERSAO, "Versão");

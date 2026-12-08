@@ -1,0 +1,857 @@
+{
+  "projeto": "ia-core",
+  "versao": "1.0.0",
+  "fase_atual": "code_review",
+  "ultima_atualizacao": "2026-12-07T14:24:08Z",
+  "caminhos": {
+    "raiz": "/home/israel/git/ia-core-apps/ia-core/ia-core-harness",
+    "docs": "/home/israel/git/ia-core-apps/ia-core/ia-core-harness/docs",
+    "openspec": "/home/israel/git/ia-core-apps/ia-core/ia-core-harness/openspec",
+    "rastreabilidade": "/home/israel/git/ia-core-apps/ia-core/ia-core-harness/rastreabilidade"
+  },
+  "extracao": {
+    "status": "concluida",
+    "modulos_analisados": 37,
+    "surface_mapeado": true,
+    "regras_extraidas": 22,
+    "decisoes_arquiteturais": 11,
+    "confianca_distribuicao": {
+      "CONFIRMED": 22,
+      "INFERRED": 0,
+      "GAP": 0
+    }
+  },
+  "validacao_confianca": {
+    "status": "concluida",
+    "regras_validadas": 22,
+    "regras_aprovadas": 22,
+    "regras_rejeitadas": 0,
+    "confianca_distribuicao": {
+      "CONFIRMED": 22,
+      "INFERRED": 0,
+      "GAP": 0
+    },
+    "observacao": "Todas as 22 regras classificadas como CONFIRMED foram auto-aprovadas. Nenhum GAP ou INFERRED requerendo validação humana."
+  },
+  "confianca_por_afirmacao": {
+    "descricao": "Confiança por afirmação individual, vinculada a arquivo e linha de código quando CONFIRMED. 🟢 CONFIRMED = extraído diretamente do código com arquivo+linha; 🟡 INFERRED = deduzido de padrões; 🔴 GAP = não determinável do código, requer validação humana.",
+    "afirmacoes": [],
+    "distribuicao": {
+      "CONFIRMED": 0,
+      "INFERRED": 0,
+      "GAP": 0
+    },
+    "relatorio": "docs/coverage/confidence-report.md"
+  },
+  "provider_por_tarefa": {},
+  "aprovacao_code_review": {
+    "task": "T-011",
+    "decisao": "APROVADO",
+    "timestamp": "2026-12-05T19:40:00Z",
+    "descricao": "10 MapStruct mappers para ia-core-llm-service-model aprovados. Cumprem ADR-001, ADR-015, ADR-020. Compilacao e testes passaram. Sem commit."
+  },
+  "aprovacao_code_review_fase_2": {
+    "task": "T-001-a-T-009",
+    "decisao": "APROVADO",
+    "timestamp": "2026-12-08T11:05:00Z",
+    "descricao": "Change 2026-12-07-remocao-legado-llm-fase-2: remocao de ContextoConversacao, ChatSession, ChatSessionStatus e 60+ classes Owl*Tool. Implementacao LlmConfigurationProvider (ConfigurationProvider), LlmConfig refatorado, 7 regras ACP, compilacao e testes de 5 modulos ia-core-llm-* aprovados. Change 2026-12-07-bugfix-seguranca-ia-core: null safety em ContextRegistry/AuthenticationDetails/RoleService/UserService, endpoint /refresh. Zero GAP. Rastreabilidade AIUP->task->teste->codigo confirmada. Sem commit por workers."
+  },
+  "rastreabilidade": {
+    "specs_sem_codigo": [],
+    "codigo_sem_spec": [],
+    "testes_sem_spec": [],
+    "specs_sem_teste": []
+  },
+  "personas": [
+    {
+      "nome": "Orquestrador",
+      "provedor": "kilo",
+      "modelo": "kilo-auto",
+      "fase": "todas"
+    },
+    {
+      "nome": "Explorador",
+      "provedor": "kilo",
+      "modelo": "kilo-auto",
+      "fase": "descricao"
+    },
+    {
+      "nome": "Extrator de Conhecimento",
+      "provedor": "kilo",
+      "modelo": "kilo-auto",
+      "fase": "extracao_conhecimento"
+    },
+    {
+      "nome": "Validador de Confianca",
+      "provedor": "claude",
+      "modelo": "claude-3-5-sonnet",
+      "fase": "validacao_confianca"
+    },
+    {
+      "nome": "Analista",
+      "provedor": "claude",
+      "modelo": "claude-3-5-sonnet",
+      "fase": "especificar_aup"
+    },
+    {
+      "nome": "Gerador OpenSpec",
+      "provedor": "kilo",
+      "modelo": "kilo-auto",
+      "fase": "gerar_openspec"
+    },
+    {
+      "nome": "Codificador",
+      "provedor": "codex",
+      "modelo": "codex",
+      "fase": "implementar"
+    },
+    {
+      "nome": "CodeReview",
+      "provedor": "claude",
+      "modelo": "claude-3-5-sonnet",
+      "fase": "code_review"
+    },
+    {
+      "nome": "Arquiteto",
+      "provedor": "claude",
+      "modelo": "claude-3-5-sonnet",
+      "fase": "especificar_aup"
+    },
+    {
+      "nome": "Sincronizador de Rastreabilidade",
+      "provedor": "kilo",
+      "modelo": "kilo-auto",
+      "fase": "sincronizar_rastreabilidade"
+    }
+  ],
+  "fluxo": [
+    "descricao",
+    "extracao_conhecimento",
+    "validacao_confianca",
+    "especificar_aup",
+    "gerar_openspec",
+    "implementar",
+    "code_review",
+    "sincronizar_rastreabilidade",
+    "aprovado"
+  ],
+  "checkpoints": [
+    {
+      "fase": "descricao",
+      "timestamp": "2026-12-05T17:59:30Z",
+      "descricao": "Iniciando change adaptacao-conceitos-engenharia-harware - criacao de state.json"
+    },
+    {
+      "fase": "extracao_conhecimento",
+      "timestamp": "2026-12-05T19:31:00Z",
+      "descricao": "T-007 Extrator de Conhecimento: extracao profunda de conhecimento de engenharia concluida - 22 regras (todas CONFIRMED), 11 ADRs retroativos, fluxos de controle mapeados, estruturas de dados documentadas. Matrizes de rastreabilidade inicializadas (spec-impact-matrix.md e code-spec-matrix.md). fase_atual definida como 'validacao_confianca'."
+    },
+    {
+      "fase": "validacao_confianca",
+      "timestamp": "2026-12-05T19:33:00Z",
+      "descricao": "T-008 Validador de Confianca: validacao automatica concluida - 22 regras validadas, 22 aprovadas (CONFIRMED), 0 rejeitadas, 0 GAP requerendo validação humana. fase_atual definida como 'especificar_aup'."
+    },
+    {
+      "fase": "validacao_confianca",
+      "timestamp": "2026-12-05T18:50:00Z",
+      "descricao": "Validação de confiança concluída - Todas as 22 regras classificadas como 🟢 CONFIRMED"
+    },
+    {
+      "fase": "especificar_aup",
+      "timestamp": "2026-12-05T19:33:03Z",
+      "descricao": "T-009 Analista: 8 CDU, 10 TC e 9 RN gerados em docs/ (AIUP). Contadores atualizados: CDU=25, TC=30, RN=15."
+    },
+    {
+      "fase": "implementar",
+      "timestamp": "2026-12-05T19:40:00Z",
+      "descricao": "T-011 Codificador: 10 MapStruct mappers implementados em ia-core-llm-service-model. Compilacao e testes passaram. CodeReview APROVADO. Sem commit."
+    },
+    {
+      "fase": "sincronizar_rastreabilidade",
+      "timestamp": "2026-12-05T19:43:00Z",
+      "descricao": "T-013 Sincronizador de Rastreabilidade: 10 mappers adicionados a spec-impact-matrix.md e code-spec-matrix.md vinculados a RN-MAPPER. Matrizes atualizadas com historico."
+    },
+    {
+      "fase": "aprovado",
+      "timestamp": "2026-12-05T19:45:00Z",
+      "descricao": "Fluxo fluxo-desenvolvimento-multiagente-alethe concluido: T-006 a T-013 executados com sucesso. 10 mappers implementados e aprovados. Rastreabilidade sincronizada."
+    },
+    {
+      "fase": "aprovado",
+      "timestamp": "2026-12-05T19:10:00Z",
+      "descricao": "Todas as tarefas concluídas - state.json, config.toml, plan.md, docs/vision.md, ADRs retroativos (11), regras de negócio (6), CDU (17), TC (20), matrizes de rastreabilidade populadas, health check passando"
+    },
+    {
+      "fase": "descricao",
+      "timestamp": "2026-12-05T19:29:36Z",
+      "descricao": "T-006 Explorador: panorama_codigo extraido do repositorio ia-core (38 modulos, 23 regras CONFIRMED, 11 ADRs retroativos) e fase_atual definida como 'descricao'"
+    },
+    {
+      "fase": "extracao_conhecimento",
+      "timestamp": "2026-12-05T19:31:00Z",
+      "descricao": "T-007 Extrator de Conhecimento: extracao profunda de conhecimento de engenharia concluida - 22 regras (todas CONFIRMED), 11 ADRs retroativos, fluxos de controle mapeados, estruturas de dados documentadas. Matrizes de rastreabilidade inicializadas (spec-impact-matrix.md e code-spec-matrix.md). fase_atual definida como 'validacao_confianca'."
+    },
+    {
+      "fase": "especificar_aup",
+      "timestamp": "2026-12-05T19:33:03Z",
+      "descricao": "T-009 Analista: especificacao AUP concluida - 8 CDU gerados (UC-047 a UC-054) para modulos sem cobertura, 10 TC gerados (TC-CDU047 a TC-CDU054 + TC-EV-001/002 preenchendo gap de domain_events), 9 RN gerados para regras sem cobertura dedicada (RN-BASE-TSID, RN-BASE-VERSION, RN-CHAIN-STOP, RN-VALIDATOR, RN-FAILFAST, RN-EVENTS, RN-CONFIG, RN-JWT, RN-MAPPER). Arquivos salvos em docs/use_cases/, docs/test_cases/, docs/business-rules/. Contadores atualizados: CDU=25, TC=30, RN=15. fase_atual mantida como 'especificar_aup'."
+    },
+    {
+      "fase": "implementar",
+      "timestamp": "2026-12-07T11:30:00Z",
+      "descricao": "T-001 a T-010 Change OpenSpec 2026-12-07-revisao-seguranca-ia-core criada: CDU (UC-031 a UC-035), RN (RN-VIEW-SEC-001 a 005), TC (TC-CDU031 a TC-CDU035) criados em docs/; artifacts OpenSpec (proposal, spec, design, tasks, .openspec.yaml) criados em openspec/changes/2026-12-07-revisao-seguranca-ia-core/. Bugs identificados: S1/S2/S3 (seguranca), F1/F2 (funcionamento), R1/R2 (regra de negocio), C1/C2 (concorrencia/estado). fase_atual definida como 'implementar'."
+    },
+    {
+      "fase": "implementar",
+      "timestamp": "2026-12-07T12:28:07Z",
+      "descricao": "T-001 a T-010 concluídas: Todos os bugs de segurança da camada view corrigidos (TokenRefreshManager, JwtRefreshInterceptor, SecurityUtils.logout, LoginView validação, fallback de logout). 18 testes JUnit 5 criados e aprovados. Validação OpenSpec/AIUP aprovada. Change pronta para revisão de código e arquivamento."
+    },
+    {
+      "fase": "arquivado",
+      "timestamp": "2026-12-07T12:41:43Z",
+      "descricao": "Change 2026-12-07-revisao-seguranca-ia-core arquivada com sucesso após aprovação do usuário. Todos os artefatos preservados em openspec/changes/archive/."
+    },
+    {
+      "fase": "implementar",
+      "timestamp": "2026-12-07T13:27:10Z",
+      "descricao": "Change 2026-12-07-revisao-tradutor-ia-core criada: CDU (UC-061 a UC-067), RN (RN-I18N-001 a 005), TC (TC-CDU061 a TC-CDU067) criados em docs/; artifacts OpenSpec (proposal, spec, design, tasks, .openspec.yaml) criados em openspec/changes/2026-12-07-revisao-tradutor-ia-core/. Objetivo: revisar mecanismo de Translator (ADR-003), corrigir strings hardcoded em exceções, views e notificações, adicionar suporte a multi-idioma e validação automática. fase_atual definida como implementar."
+    },
+    {
+      "fase": "code_review",
+      "timestamp": "2026-12-08T11:05:00Z",
+      "descricao": "CodeReview APROVADO para change 2026-12-07-remocao-legado-llm-fase-2 e 2026-12-07-bugfix-seguranca-ia-core. Gate metodologico validado (Reversa/AIUP/OpenSpec/Alethe). Rastreabilidade AIUP->task->teste->codigo confirmada. Nivel de confianca: 22 regras CONFIRMED, 0 INFERRED, 0 GAP. Testes de 5 modulos ia-core-llm-* aprovados. Nao-destrutividade: apenas arquivos no escopo autorizado modificados. Workers nao fazem commit."
+    }
+  ],
+  "resumo": {
+    "total_tasks": 28,
+    "tasks_concluidas": 28,
+    "tasks_pendentes": 0,
+    "cdu_criados": 30,
+    "tc_criados": 35,
+    "adrs_retroativos": 11,
+    "regras_negocio": 20,
+    "modulos_analisados": 37,
+    "mappers_implementados": 10,
+    "modulo_implementado": "ia-core (revisao tradutor i18n) - change aberta",
+    "code_review": "APROVADO",
+    "change_arquivada": "2026-12-07-revisao-seguranca-ia-core"
+  },
+  "panorama_codigo": {
+    "modulos": [
+      {
+        "nome": "ia-core-model",
+        "camada": "model",
+        "responsabilidade": "Entidades base (BaseEntity), TSID, HasVersion, Specifications, filtros (SearchRequest/FilterRequest), exceções de domínio, conversores",
+        "main_java": 31,
+        "test_java": 19
+      },
+      {
+        "nome": "ia-core-service-model",
+        "camada": "service-model",
+        "responsabilidade": "DTOs genéricos, Requests/Responses, Mappers MapStruct",
+        "main_java": 36,
+        "test_java": 34
+      },
+      {
+        "nome": "ia-core-service",
+        "camada": "service",
+        "responsabilidade": "Serviços genéricos (AbstractBaseService, CrudBaseService), ServiceExecutionContext, BusinessRuleChain, ServiceValidator, DomainEventPublisher, ConfigurationProvider/Registry, anotações transacionais",
+        "main_java": 71,
+        "test_java": 30
+      },
+      {
+        "nome": "ia-core-rest",
+        "camada": "rest",
+        "responsabilidade": "Controllers base (DefaultBaseController e derivados), filtros (CorrelationId, JWT), CoreRestSecurityConfig, error handling (CoreRestControllerAdvice), CoreAPIBase",
+        "main_java": 22,
+        "test_java": 4
+      },
+      {
+        "nome": "ia-core-view",
+        "camada": "view",
+        "responsabilidade": "MVVM Vaadin: PageView, ListView, FormView, EditorView, SearchRequestView, ViewModels, conversores, properties (HasSaveAction, HasEditAction, etc.), i18n CoreViewTranslator",
+        "main_java": 186,
+        "test_java": 32
+      },
+      {
+        "nome": "ia-core-security-model",
+        "camada": "model",
+        "responsabilidade": "Entidades User, Role, Permission",
+        "main_java": 26,
+        "test_java": 1
+      },
+      {
+        "nome": "ia-core-security-service-model",
+        "camada": "service-model",
+        "responsabilidade": "DTOs de segurança (LoginDTO, JwtTokenDTO, UserDTO) e mappers",
+        "main_java": 41,
+        "test_java": 6
+      },
+      {
+        "nome": "ia-core-security-service",
+        "camada": "service",
+        "responsabilidade": "Autenticação, autorização, JWT, UserDetailsService",
+        "main_java": 67,
+        "test_java": 19
+      },
+      {
+        "nome": "ia-core-security-view",
+        "camada": "view",
+        "responsabilidade": "LoginView, UserListView, RoleMgmt (Vaadin)",
+        "main_java": 120,
+        "test_java": 0
+      },
+      {
+        "nome": "ia-core-llm-model",
+        "camada": "model",
+        "responsabilidade": "Entidades Conversation, ChatMessage, Prompt, Agente, Ferramenta, Skill, Template",
+        "main_java": 25,
+        "test_java": 11
+      },
+      {
+        "nome": "ia-core-llm-service-model",
+        "camada": "service-model",
+        "responsabilidade": "DTOs LLM (ChatRequest, ChatResponse, AgenteDTO) e mappers",
+        "main_java": 65,
+        "test_java": 16
+      },
+      {
+        "nome": "ia-core-llm-service",
+        "camada": "service",
+        "responsabilidade": "Integração Spring AI/Ollama, LlmAgentService, AgentOrchestratorService, ConversationalAgentService, ferramentas, skills, prompts, ontologias (OWLAPI/OpenLlet), extração de entidades/relações",
+        "main_java": 88,
+        "test_java": 45
+      },
+      {
+        "nome": "ia-core-llm-rest",
+        "camada": "rest",
+        "responsabilidade": "Endpoints REST LLM",
+        "main_java": 5,
+        "test_java": 0
+      },
+      {
+        "nome": "ia-core-llm-view",
+        "camada": "view",
+        "responsabilidade": "ChatView, ConversationList, Prompt views (Vaadin)",
+        "main_java": 77,
+        "test_java": 0
+      },
+      {
+        "nome": "ia-core-quartz-model",
+        "camada": "model",
+        "responsabilidade": "Entidades JobDetail, JobExecution",
+        "main_java": 14,
+        "test_java": 11
+      },
+      {
+        "nome": "ia-core-quartz-service-model",
+        "camada": "service-model",
+        "responsabilidade": "DTOs de agendamento (CreateJobRequest, JobDetailDTO) e mappers",
+        "main_java": 29,
+        "test_java": 8
+      },
+      {
+        "nome": "ia-core-quartz-service",
+        "camada": "service",
+        "responsabilidade": "Agendamento, jobs, scheduler (Spring Quartz)",
+        "main_java": 34,
+        "test_java": 20
+      },
+      {
+        "nome": "ia-core-quartz-view",
+        "camada": "view",
+        "responsabilidade": "JobListView, ExecutionHistory (Vaadin)",
+        "main_java": 37,
+        "test_java": 0
+      },
+      {
+        "nome": "ia-core-communication-model",
+        "camada": "model",
+        "responsabilidade": "Entidades Email, Notification, Channel",
+        "main_java": 7,
+        "test_java": 6
+      },
+      {
+        "nome": "ia-core-communication-service-model",
+        "camada": "service-model",
+        "responsabilidade": "DTOs de comunicação (SendEmailRequest, SendResultDTO) e mappers",
+        "main_java": 23,
+        "test_java": 17
+      },
+      {
+        "nome": "ia-core-communication-service",
+        "camada": "service",
+        "responsabilidade": "Email, SMS, notificações, templates (Spring Mail/WebFlux/Feign)",
+        "main_java": 65,
+        "test_java": 15
+      },
+      {
+        "nome": "ia-core-communication-rest",
+        "camada": "rest",
+        "responsabilidade": "Endpoints REST de comunicação",
+        "main_java": 4,
+        "test_java": 0
+      },
+      {
+        "nome": "ia-core-communication-view",
+        "camada": "view",
+        "responsabilidade": "EmailHistory, TemplateEditor (Vaadin)",
+        "main_java": 41,
+        "test_java": 0
+      },
+      {
+        "nome": "ia-core-flyway-model",
+        "camada": "model",
+        "responsabilidade": "Entidades MigrationHistory, SchemaVersion",
+        "main_java": 2,
+        "test_java": 1
+      },
+      {
+        "nome": "ia-core-flyway-service-model",
+        "camada": "service-model",
+        "responsabilidade": "DTOs de migração (MigrationResult, ValidationResult) e mappers",
+        "main_java": 5,
+        "test_java": 2
+      },
+      {
+        "nome": "ia-core-flyway-service",
+        "camada": "service",
+        "responsabilidade": "Migrações e validação de banco (Flyway)",
+        "main_java": 16,
+        "test_java": 3
+      },
+      {
+        "nome": "ia-core-flyway-view",
+        "camada": "view",
+        "responsabilidade": "MigrationHistory, SchemaValidation (Vaadin)",
+        "main_java": 7,
+        "test_java": 0
+      },
+      {
+        "nome": "ia-core-grammar",
+        "camada": "grammar",
+        "responsabilidade": "Gramáticas ANTLR (runtime + generated); sem código Java principal",
+        "main_java": 0,
+        "test_java": 0
+      },
+      {
+        "nome": "ia-core-nlp",
+        "camada": "nlp",
+        "responsabilidade": "Processamento de linguagem natural (OpenNLP): Node, CompactNode, tokenizer, operadores",
+        "main_java": 7,
+        "test_java": 6
+      },
+      {
+        "nome": "ia-core-report",
+        "camada": "report",
+        "responsabilidade": "Relatórios JasperReports (XML, coleção, JSON stream) + Apache POI",
+        "main_java": 5,
+        "test_java": 3
+      },
+      {
+        "nome": "ia-core-resilience4j",
+        "camada": "resilience",
+        "responsabilidade": "Resiliência: circuit breaker, retry, bulkhead, rate limiter, timeout (Resilience4j + AOP), ResilienceContext/Profile",
+        "main_java": 29,
+        "test_java": 7
+      },
+      {
+        "nome": "ia-core-test",
+        "camada": "test",
+        "responsabilidade": "Biblioteca base de testes (BaseCucumberTest etc.)",
+        "main_java": 1,
+        "test_java": 0
+      },
+      {
+        "nome": "ia-core-model-test",
+        "camada": "test",
+        "responsabilidade": "Fixtures/helpers de teste do model",
+        "main_java": 1,
+        "test_java": 0
+      },
+      {
+        "nome": "ia-core-service-model-test",
+        "camada": "test",
+        "responsabilidade": "Fixtures/helpers de teste do service-model",
+        "main_java": 1,
+        "test_java": 0
+      },
+      {
+        "nome": "ia-core-service-test",
+        "camada": "test",
+        "responsabilidade": "Fixtures/helpers de teste do service",
+        "main_java": 3,
+        "test_java": 0
+      },
+      {
+        "nome": "ia-core-view-test",
+        "camada": "test",
+        "responsabilidade": "Fixtures/helpers de teste do view",
+        "main_java": 5,
+        "test_java": 0
+      },
+      {
+        "nome": "ia-core-harness",
+        "camada": "harness",
+        "responsabilidade": "Harness de orquestração multiagente (state.json, config, scripts, docs, openspec, rastreabilidade); sem código Java",
+        "main_java": 0,
+        "test_java": 0
+      }
+    ],
+    "linguagens": [
+      "Java 25"
+    ],
+    "frameworks": [
+      "Spring Boot 4.1.2",
+      "Spring Cloud 2025.1.1",
+      "Spring Data JPA/Hibernate",
+      "Jakarta EE (Validation, Persistence)",
+      "Vaadin 25.3.4",
+      "Spring AI 2.0.0-M1 (Ollama/OpenAI)",
+      "Spring Security + JWT (JJWT 0.13.0)",
+      "Quartz",
+      "Resilience4j 2.2.0",
+      "ANTLR 4.13.2",
+      "OpenNLP",
+      "JasperReports 6.21.4",
+      "Apache POI 5.5.0",
+      "OWLAPI 5.5.1 + OpenLlet 2.6.5",
+      "MapStruct 1.6.3",
+      "Lombok 1.18.38",
+      "Flyway",
+      "springdoc-openapi 2.7.0",
+      "JUnit 5 + Mockito 5.11.0 + Testcontainers 1.19.3",
+      "JaCoCo 0.8.15",
+      "Checkstyle/PMD/SpotBugs/OWASP Dependency-Check"
+    ],
+    "build_tool": "Maven (mvnw) 3.9+",
+    "dependencias_principais": [
+      "spring-boot-starter-data-jpa",
+      "spring-boot-starter-validation",
+      "spring-boot-starter-web",
+      "spring-boot-starter-security",
+      "spring-boot-starter-actuator",
+      "spring-boot-starter-quartz",
+      "spring-boot-starter-mail",
+      "spring-boot-starter-webflux",
+      "spring-boot-starter-aop",
+      "spring-cloud-starter-openfeign",
+      "vaadin-spring-boot-starter",
+      "spring-ai-starter-model-ollama",
+      "spring-ai-advisors-vector-store",
+      "spring-ai-tika-document-reader",
+      "owlapi-distribution",
+      "openllet-owlapi",
+      "antlr4-runtime",
+      "opennlp-tools",
+      "jasperreports",
+      "poi",
+      "resilience4j-spring-boot3",
+      "mapstruct",
+      "lombok",
+      "jjwt-api/impl/jackson",
+      "springdoc-openapi-starter-webmvc-ui",
+      "gson",
+      "reflections",
+      "cron-utils",
+      "ckeditor-vaadin",
+      "flexmark-all",
+      "selenium-java",
+      "webdrivermanager",
+      "hsqldb"
+    ],
+    "pontos_entrada": [
+      {
+        "tipo": "framework-base",
+        "classe": "com.ia.core.model.BaseEntity",
+        "modulo": "ia-core-model",
+        "descricao": "MappedSuperclass abstrata para todas as entidades (TSID + version + Comparable)"
+      },
+      {
+        "tipo": "framework-base",
+        "classe": "com.ia.core.service.AbstractBaseService / CrudBaseService",
+        "modulo": "ia-core-service",
+        "descricao": "Base genérica de serviços CRUD com ServiceExecutionContext e validações"
+      },
+      {
+        "tipo": "framework-base",
+        "classe": "com.ia.core.rest.control.DefaultBaseController",
+        "modulo": "ia-core-rest",
+        "descricao": "Controller REST genérico (Find/Save/Delete/List/Count)"
+      },
+      {
+        "tipo": "framework-base",
+        "classe": "com.ia.core.view.components (PageView/ListView/FormView/EditorView)",
+        "modulo": "ia-core-view",
+        "descricao": "Componentes MVVM Vaadin reutilizáveis"
+      },
+      {
+        "tipo": "servico",
+        "classe": "com.ia.core.llm.service.agente.LlmAgentService / AgentOrchestratorService",
+        "modulo": "ia-core-llm-service",
+        "descricao": "Orquestração de agentes LLM e sessões"
+      },
+      {
+        "tipo": "config",
+        "classe": "application-<modulo>.yml",
+        "modulo": "varios",
+        "descricao": "Configurações Spring Boot por módulo (ex.: application-view.yml, application-llm-rest.yml)"
+      },
+      {
+        "tipo": "observacao",
+        "classe": "-",
+        "modulo": "ia-core",
+        "descricao": "Framework/biblioteca: nao possui classe @SpringBootApplication; e consumido por aplicacoes (ex.: Biblia)"
+      }
+    ],
+    "regras_negocio_extraidas": [
+      {
+        "id": "CTX_001",
+        "nome": "Contexto Imutavel Apos Persistencia",
+        "confidence": "CONFIRMED",
+        "fonte": "ia-core-service/.../context/rules/ContextoImutavelAposPersistenciaRule.java"
+      },
+      {
+        "id": "CTX_002",
+        "nome": "Cancelamento Impede Persistencia",
+        "confidence": "CONFIRMED",
+        "fonte": "ia-core-service/.../context/rules/CancelamentoImpedePersistenciaRule.java"
+      },
+      {
+        "id": "CTX_003",
+        "nome": "IsUpdate Verifica ID do Modelo",
+        "confidence": "CONFIRMED",
+        "fonte": "ia-core-service/.../context/rules/IsUpdateVerificaIDModeloRule.java"
+      },
+      {
+        "id": "CTX_004",
+        "nome": "Dados do Contexto Consistentes",
+        "confidence": "CONFIRMED",
+        "fonte": "ia-core-service/.../context/rules/DadosContextoConsistentesRule.java"
+      },
+      {
+        "id": "CTX_005",
+        "nome": "GetToSave Retorna DTO Original",
+        "confidence": "CONFIRMED",
+        "fonte": "ia-core-service/.../context/rules/GetToSaveRetornaDTOOriginalRule.java"
+      },
+      {
+        "id": "CTX_006",
+        "nome": "CancelReason Informado",
+        "confidence": "CONFIRMED",
+        "fonte": "ia-core-service/.../context/rules/CancelReasonInformadoRule.java"
+      },
+      {
+        "id": "AGENTE_RN001",
+        "nome": "Identificador do Agente Unico",
+        "confidence": "CONFIRMED",
+        "fonte": "ia-core-llm-service/.../agente/rules/AgenteIdentificadorUnicoRule.java"
+      },
+      {
+        "id": "AGENTE_RN002",
+        "nome": "Titulo do Agente Obrigatorio",
+        "confidence": "CONFIRMED",
+        "fonte": "ia-core-llm-service/.../agente/rules/AgenteTituloObrigatorioRule.java"
+      },
+      {
+        "id": "RN-BASE-TSID",
+        "nome": "Identidade por TSID gerada no PrePersist",
+        "confidence": "CONFIRMED",
+        "fonte": "ia-core-model/.../BaseEntity.java#generateIdIfAbsent"
+      },
+      {
+        "id": "RN-BASE-VERSION",
+        "nome": "Lock otimista via @Version (HasVersion)",
+        "confidence": "CONFIRMED",
+        "fonte": "ia-core-model/.../BaseEntity.java / HasVersion.java"
+      },
+      {
+        "id": "RN-CHAIN-STOP",
+        "nome": "BusinessRuleChain com stopCondition e acumulo de erros",
+        "confidence": "CONFIRMED",
+        "fonte": "ia-core-service/.../rules/BusinessRuleChain.java"
+      },
+      {
+        "id": "RN-VALIDATOR",
+        "nome": "ServiceValidator registra HasValidation e executa BusinessRuleChain",
+        "confidence": "CONFIRMED",
+        "fonte": "ia-core-service/.../validators/ServiceValidator.java"
+      },
+      {
+        "id": "RN-FAILFAST",
+        "nome": "Fail-fast: dependencias nulas rejeitadas no construtor",
+        "confidence": "CONFIRMED",
+        "fonte": "ia-core-rest/.../DefaultBaseController.java (Objects.requireNonNull)"
+      },
+      {
+        "id": "RN-TX",
+        "nome": "Anotacoes transacionais padronizadas (TransactionalWrite/ReadOnly/Nested/Mandatory/Independent/NonTransactional)",
+        "confidence": "CONFIRMED",
+        "fonte": "ia-core-service/.../annotations/"
+      },
+      {
+        "id": "RN-EVENTS",
+        "nome": "Domain Events para comunicacao desacoplada (DomainEventPublisher/BaseServiceEvent)",
+        "confidence": "CONFIRMED",
+        "fonte": "ia-core-service/.../event/"
+      },
+      {
+        "id": "RN-CONFIG",
+        "nome": "Configuracao extensivel via ConfigurationProvider/ConfigurationRegistry/ConfiguracaoSistema",
+        "confidence": "CONFIRMED",
+        "fonte": "ia-core-service/.../configuracao/"
+      },
+      {
+        "id": "RN-RESILIENCE",
+        "nome": "Resiliencia via Resilience4j (circuit breaker/retry/bulkhead/rate limiter/timeout) com fallback handler",
+        "confidence": "CONFIRMED",
+        "fonte": "ia-core-resilience4j/.../aspect/"
+      },
+      {
+        "id": "RN-JWT",
+        "nome": "Autenticacao stateless JWT (CoreJwtAuthenticationFilter/TokenService)",
+        "confidence": "CONFIRMED",
+        "fonte": "ia-core-rest/.../security/"
+      },
+      {
+        "id": "RN-FILTER",
+        "nome": "Filtragem dinamica via Specification + SearchRequest/FilterRequest",
+        "confidence": "CONFIRMED",
+        "fonte": "ia-core-model/.../specification/ e filter/"
+      },
+      {
+        "id": "RN-I18N",
+        "nome": "Internacionalizacao via Translator (CoreTranslator/CoreViewTranslator)",
+        "confidence": "CONFIRMED",
+        "fonte": "ia-core-service/.../translator/ e ia-core-view/.../translator/"
+      },
+      {
+        "id": "RN-MAPPER",
+        "nome": "Mapeamento DTO<->Entidade via MapStruct (componentModel=spring)",
+        "confidence": "CONFIRMED",
+        "fonte": "pom.xml pai (annotationProcessorPaths) e mappers por modulo"
+      },
+      {
+        "id": "RN-MVVM",
+        "nome": "Padrao MVVM com PageView/ListView/FormView + ViewModels",
+        "confidence": "CONFIRMED",
+        "fonte": "ia-core-view/.../components/"
+      }
+    ],
+    "adrs_retroativos": [
+      {
+        "id": "ADR-200",
+        "titulo": "Padrao Entidade Base + TSID",
+        "arquivo": "docs/architecture/decisions/retroativos/ADR-200-padrao-entidade-base-tsid.md"
+      },
+      {
+        "id": "ADR-201",
+        "titulo": "Padrao Business Rule Chain",
+        "arquivo": "docs/architecture/decisions/retroativos/ADR-201-padrao-business-rule-chain.md"
+      },
+      {
+        "id": "ADR-202",
+        "titulo": "Padrao Service Validator",
+        "arquivo": "docs/architecture/decisions/retroativos/ADR-202-padrao-service-validator.md"
+      },
+      {
+        "id": "ADR-203",
+        "titulo": "Padrao Excecoes de Dominio",
+        "arquivo": "docs/architecture/decisions/retroativos/ADR-203-padrao-excecoes-dominio.md"
+      },
+      {
+        "id": "ADR-204",
+        "titulo": "Padrao Especificacao Dinamica",
+        "arquivo": "docs/architecture/decisions/retroativos/ADR-204-padrao-especificacao-dinamica.md"
+      },
+      {
+        "id": "ADR-205",
+        "titulo": "Padrao Contexto de Execucao",
+        "arquivo": "docs/architecture/decisions/retroativos/ADR-205-padrao-contexto-execucao.md"
+      },
+      {
+        "id": "ADR-206",
+        "titulo": "Padrao Eventos de Dominio",
+        "arquivo": "docs/architecture/decisions/retroativos/ADR-206-padrao-eventos-dominio.md"
+      },
+      {
+        "id": "ADR-207",
+        "titulo": "Padrao Annotations de Transacao",
+        "arquivo": "docs/architecture/decisions/retroativos/ADR-207-padrao-annotations-transacao.md"
+      },
+      {
+        "id": "ADR-208",
+        "titulo": "Padrao Filtros Dinamicos",
+        "arquivo": "docs/architecture/decisions/retroativos/ADR-208-padrao-filtros-dinamicos.md"
+      },
+      {
+        "id": "ADR-209",
+        "titulo": "Padrao Tradutor i18n",
+        "arquivo": "docs/architecture/decisions/retroativos/ADR-209-padrao-tradutor-i18n.md"
+      },
+      {
+        "id": "ADR-210",
+        "titulo": "Padrao DTO Mapper",
+        "arquivo": "docs/architecture/decisions/retroativos/ADR-210-padrao-dto-mapper.md"
+      }
+    ],
+    "total_modulos": 37,
+    "modulos_com_codigo_java": 35,
+    "data_extracao": "2026-12-05T19:29:36Z"
+  },
+  "bugs": {
+    "descricao": "Traceabilidade causal SPEC <-> CODE <-> TEST <-> BUG. Cada bug tem YAML front matter rastreável à spec, código e testes vinculados, visual fix plan aprovado antes da mudança, e DONE.md lock ao fechar.",
+    "bugs": [],
+    "traceability_matrix": "rastreabilidade/bugs-traceability.md"
+  },
+  "stagio_fisico": {
+    "detectado_em": "2026-12-07T14:38:41Z",
+    "artefatos": {
+      "docs/use_cases/": {
+        "existe": false,
+        "tipo": "nao_encontrado"
+      },
+      "docs/business-rules/": {
+        "existe": false,
+        "tipo": "nao_encontrado"
+      },
+      "docs/test_cases/": {
+        "existe": false,
+        "tipo": "nao_encontrado"
+      },
+      "docs/architecture/decisions/": {
+        "existe": false,
+        "tipo": "nao_encontrado"
+      },
+      "docs/ui/": {
+        "existe": false,
+        "tipo": "nao_encontrado"
+      },
+      "docs/database/": {
+        "existe": false,
+        "tipo": "nao_encontrado"
+      },
+      "docs/design-system/": {
+        "existe": false,
+        "tipo": "nao_encontrado"
+      },
+      "docs/coverage/": {
+        "existe": false,
+        "tipo": "nao_encontrado"
+      },
+      "docs/open_questions.md": {
+        "existe": false,
+        "tipo": "nao_encontrado"
+      },
+      "docs/release-notes.md": {
+        "existe": false,
+        "tipo": "nao_encontrado"
+      },
+      "docs/user_guide/": {
+        "existe": false,
+        "tipo": "nao_encontrado"
+      }
+    },
+    "proximo_passo_sugerido": "Criar specs de UI em docs/ui/"
+  }
+}

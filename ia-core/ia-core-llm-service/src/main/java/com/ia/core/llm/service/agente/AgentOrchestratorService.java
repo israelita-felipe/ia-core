@@ -1,7 +1,7 @@
 package com.ia.core.llm.service.agente;
 
 import com.ia.core.llm.service.chat.ChatApplicationService;
-import com.ia.core.llm.service.config.LlmModuleProperties;
+import com.ia.core.llm.service.config.LlmConfigurationProvider;
 import com.ia.core.llm.service.model.chat.ChatRequestDTO;
 import com.ia.core.llm.service.model.ferramenta.FerramentaActivationDTO;
 import com.ia.core.llm.service.model.ferramenta.FerramentaMetadataDTO;
@@ -37,7 +37,7 @@ public class AgentOrchestratorService {
 
   private final FerramentaUseCase ferramentaUseCase;
   private final ChatApplicationService chatApplicationService;
-  private final LlmModuleProperties properties;
+  private final LlmConfigurationProvider llmConfigurationProvider;
 
   private final Map<String, PendingSession> pendingSessions = new ConcurrentHashMap<>();
 
@@ -95,7 +95,7 @@ public class AgentOrchestratorService {
 
   private String buildSystemPrompt(Long ferramentaId) {
     if (ferramentaId == null) {
-      return "Você é o orquestrador " + properties.getAgent().getOrchestratorId()
+      return "Você é o orquestrador " + llmConfigurationProvider.getLlmModuleProperties().getAgent().getOrchestratorId()
           + ". Delegue tarefas às ferramentas disponíveis quando necessário.";
     }
     FerramentaActivationDTO ferramenta = ferramentaUseCase.loadForActivation(ferramentaId);

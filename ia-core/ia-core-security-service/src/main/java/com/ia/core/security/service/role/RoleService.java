@@ -88,10 +88,12 @@ public class RoleService
         Objects.requireNonNull(requestDTO, "requestDTO não pode ser null");
         if (canList(requestDTO)) {
             SearchRequest request = getSearchRequestMapper().toModel(requestDTO);
-            request.setFilters(request.getFilters().stream()
-                .filter(filter -> filter.getKey() != null
-                    && filter.getOperator() != null)
-                .collect(Collectors.toList()));
+            if (request.getFilters() != null) {
+                request.setFilters(request.getFilters().stream()
+                    .filter(filter -> filter.getKey() != null
+                        && filter.getOperator() != null)
+                    .collect(Collectors.toList()));
+            }
             // cria a especificação
             SearchSpecification<Role> specification = new SearchSpecification<>(request);
             // cria a paginação

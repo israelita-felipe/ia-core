@@ -1,152 +1,198 @@
 package com.ia.core.llm.service.agente;
 
-import com.ia.core.llm.service.chat.ChatService;
-import com.ia.core.llm.service.model.template.TemplateDTO;
+import com.ia.core.llm.service.chat.LlmChatService;
+import com.ia.core.llm.service.model.chat.LlmChatRequestDTO;
+import com.ia.core.llm.service.model.chat.LlmChatResponseDTO;
 import com.ia.core.llm.service.template.TemplateService;
+import com.ia.core.llm.service.tool.owl.OwlTool;
 import com.ia.core.owl.service.DefaultOwlService;
-import com.ia.core.owl.service.tool.base.OwlConstructorTool;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
-import java.util.List;
-import java.util.Map;
-import java.util.Optional;
-
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.mockito.ArgumentMatchers.*;
-import static org.mockito.Mockito.verify;
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.when;
 
-/**
- * Testes para {@link OntologyBuilderService}.
- *
- * @author Israel Araújo
- */
 @ExtendWith(MockitoExtension.class)
-@DisplayName("OntologyBuilderService")
 class OntologyBuilderServiceTest {
 
-  @Mock
-  private ChatService chatService;
+    @Mock
+    private LlmChatService llmChatService;
+    @Mock
+    private DefaultOwlService owlService;
+    @Mock
+    private TemplateService templateService;
+    @Mock
+    private OwlTool owlTool;
 
-  @Mock
-  private DefaultOwlService owlService;
+    private OntologyBuilderService service;
 
-  @Mock
-  private TemplateService templateService;
-
-  @Mock
-  private List<OwlConstructorTool> owlTools;
-
-  private OntologyBuilderService service;
-
-  @BeforeEach
-  void setUp() {
-    service = new OntologyBuilderService(chatService, owlService, templateService, owlTools);
-  }
-
-  @Nested
-  @DisplayName("buildOntology")
-  class TestesBuildOntology {
-
-    @Test
-    @DisplayName("Deve construir ontologia a partir de corpus")
-    void deveConstruirOntologiaAPartirDeCorpus() {
-      // Dado
-      String sessionId = "session-123";
-      String corpus = "Animais têm partes do corpo. Cães são animais.";
-      String domain = "biologia";
-
-      String systemPrompt = "Construa uma ontologia OWL 2 DL para o domínio de biologia.";
-      String response = "SubClassOf(Animal ObjectSomeValuesFrom(hasPart Body))\nSubClassOf(Cachorro Animal)";
-      TemplateDTO template = TemplateDTO.builder()
-          .conteudo(systemPrompt)
-          .build();
-
-      when(templateService.loadById("ontology-builder-system")).thenReturn(Optional.of(template));
-      when(templateService.processTemplate(eq(template), any(Map.class))).thenReturn(systemPrompt);
-      when(chatService.ask(anyString(), anyMap(), anyString(), anyString(), any())).thenReturn(response);
-
-      // Quando
-      String result = service.buildOntology(sessionId, corpus, domain);
-
-      // Então
-      assertThat(result).isNotNull();
-      assertThat(result).contains("SubClassOf");
-      verify(templateService).loadById("ontology-builder-system");
-      verify(chatService).ask(anyString(), anyMap(), anyString(), anyString(), any());
+    @BeforeEach
+    void setUp() {
+        service = new OntologyBuilderService(llmChatService, owlService, templateService, owlTool);
     }
 
     @Test
-    @DisplayName("Deve usar prompt padrão quando template não disponível")
-    void deveUsarPromptPadraoQuandoTemplateNaoDisponivel() {
-      // Dado
-      String sessionId = "session-123";
-      String corpus = "Animais têm partes do corpo.";
-      String domain = "biologia";
+    @DisplayName("buildOntology com template encontrado no banco")
+    void buildOntology_comTemplate() {
+        // Arrange
+        when(templateService.loadById("ontology-builder-system"))
+            .thenReturn(java.util.Optional.of(
+                com.ia.core.llm.service.model.template.TemplateDTO.builder()
+                .identificador("ontology-builder-system")
+                .conteudo("Template para {domain}")
+                .build()));
+        when(templateService.processTemplate(
+            com.ia.core.llm.service.model.template.TemplateDTO.builder()
+            .identificador("ontology-builder-system")
+            .conteudo("Template para {domain}")
+            .build(),
+            java.util.Map.of("domain", "biologia")))
+            .thenReturn("Template para biologia");
+        when(llmChatService.ask(any(LlmChatRequestDTO.class)))
+            .thenReturn(LlmChatResponseDTO.builder()
+            .resposta("Ontologia construída com sucesso")
+            .sessionId("session-1")
+            .build());
 
-      String response = "SubClassOf(Animal ObjectSomeValuesFrom(hasPart Body))";
+        // Act
+        String resultado = service.buildOntology("session-1", "corpo do texto", "biologia");
 
-      when(chatService.ask(anyString(), anyMap(), anyString(), anyString(), any())).thenReturn(response);
-
-      // Quando
-      String result = service.buildOntology(sessionId, corpus, domain);
-
-      // Então
-      assertThat(result).isNotNull();
-      assertThat(result).contains("SubClassOf");
-      verify(chatService).ask(anyString(), anyMap(), anyString(), anyString(), any());
-    }
-  }
-
-  @Nested
-  @DisplayName("refineOntology")
-  class TestesRefineOntology {
-
-    @Test
-    @DisplayName("Deve refinar ontologia existente")
-    void deveRefinarOntologiaExistente() {
-      // Dado
-      String sessionId = "session-123";
-      String feedback = "Adicionar classe Mamífero";
-
-      String response = "SubClassOf(Mamifero Animal)\nSubClassOf(Cachorro Mamifero)";
-
-      when(chatService.ask(anyString(), anyMap(), anyString(), anyString(), any())).thenReturn(response);
-
-      // Quando
-      String result = service.refineOntology(sessionId, feedback);
-
-      // Então
-      assertThat(result).isNotNull();
-      assertThat(result).contains("SubClassOf");
-      assertThat(result).contains("Mamifero");
-      verify(chatService).ask(anyString(), anyMap(), anyString(), anyString(), any());
+        // Assert
+        assertThat(resultado).isEqualTo("Ontologia construída com sucesso");
     }
 
     @Test
-    @DisplayName("Deve usar prompt padrão quando template não disponível")
-    void deveUsarPromptPadraoQuandoTemplateNaoDisponivelRefine() {
-      // Dado
-      String sessionId = "session-123";
-      String feedback = "Adicionar classe Mamífero";
+    @DisplayName("buildOntology com template não encontrado usa prompt padrão")
+    void buildOntology_semTemplate() {
+        // Arrange
+        when(templateService.loadById("ontology-builder-system"))
+            .thenReturn(java.util.Optional.empty());
+        when(llmChatService.ask(any(LlmChatRequestDTO.class)))
+            .thenReturn(LlmChatResponseDTO.builder()
+            .resposta("Ontologia construída com prompt padrão")
+            .sessionId("session-1")
+            .build());
 
-      String response = "SubClassOf(Mamifero Animal)";
+        // Act
+        String resultado = service.buildOntology("session-1", "corpo do texto", "biologia");
 
-      when(chatService.ask(anyString(), anyMap(), anyString(), anyString(), any())).thenReturn(response);
-
-      // Quando
-      String result = service.refineOntology(sessionId, feedback);
-
-      // Então
-      assertThat(result).isNotNull();
-      assertThat(result).contains("SubClassOf");
-      verify(chatService).ask(anyString(), anyMap(), anyString(), anyString(), any());
+        // Assert
+        assertThat(resultado).isEqualTo("Ontologia construída com prompt padrão");
     }
-  }
+
+    @Test
+    @DisplayName("buildOntology com erro ao obter template usa prompt padrão")
+    void buildOntology_erroTemplate() {
+        // Arrange
+        when(templateService.loadById("ontology-builder-system"))
+            .thenThrow(new RuntimeException("Erro de conexão"));
+        when(llmChatService.ask(any(LlmChatRequestDTO.class)))
+            .thenReturn(LlmChatResponseDTO.builder()
+            .resposta("Ontologia construída após erro")
+            .sessionId("session-1")
+            .build());
+
+        // Act
+        String resultado = service.buildOntology("session-1", "corpo do texto", "biologia");
+
+        // Assert
+        assertThat(resultado).isEqualTo("Ontologia construída após erro");
+    }
+
+    @Test
+    @DisplayName("refineOntology com sucesso")
+    void refineOntology_sucesso() {
+        // Arrange
+        when(llmChatService.ask(any(LlmChatRequestDTO.class)))
+            .thenReturn(LlmChatResponseDTO.builder()
+            .resposta("Ontologia refinada com sucesso")
+            .sessionId("session-1")
+            .build());
+
+        // Act
+        String resultado = service.refineOntology("session-1", "adicionar novo conceito");
+
+        // Assert
+        assertThat(resultado).isEqualTo("Ontologia refinada com sucesso");
+    }
+
+    @Test
+    @DisplayName("buildOntology com corpus vazio")
+    void buildOntology_corpusVazio() {
+        // Arrange
+        when(templateService.loadById("ontology-builder-system"))
+            .thenReturn(java.util.Optional.empty());
+        when(llmChatService.ask(any(LlmChatRequestDTO.class)))
+            .thenReturn(LlmChatResponseDTO.builder()
+            .resposta("Ontologia vazia")
+            .sessionId("session-1")
+            .build());
+
+        // Act
+        String resultado = service.buildOntology("session-1", "", "biologia");
+
+        // Assert
+        assertThat(resultado).isEqualTo("Ontologia vazia");
+    }
+
+    @Test
+    @DisplayName("buildOntology com sessionId nulo")
+    void buildOntology_sessionIdNulo() {
+        // Arrange
+        when(templateService.loadById("ontology-builder-system"))
+            .thenReturn(java.util.Optional.empty());
+        when(llmChatService.ask(any(LlmChatRequestDTO.class)))
+            .thenReturn(LlmChatResponseDTO.builder()
+            .resposta("Resultado sem session")
+            .sessionId(null)
+            .build());
+
+        // Act
+        String resultado = service.buildOntology(null, "corpo", "biologia");
+
+        // Assert
+        assertThat(resultado).isEqualTo("Resultado sem session");
+    }
+
+    @Test
+    @DisplayName("buildOntology com domain nulo usa prompt padrão")
+    void buildOntology_domainNulo() {
+        // Arrange
+        when(templateService.loadById("ontology-builder-system"))
+            .thenReturn(java.util.Optional.empty());
+        when(llmChatService.ask(any(LlmChatRequestDTO.class)))
+            .thenReturn(LlmChatResponseDTO.builder()
+            .resposta("Ontologia sem domain")
+            .sessionId("session-1")
+            .build());
+
+        // Act
+        String resultado = service.buildOntology("session-1", "corpo", null);
+
+        // Assert
+        assertThat(resultado).isEqualTo("Ontologia sem domain");
+    }
+
+    @Test
+    @DisplayName("refineOntology com feedback vazio")
+    void refineOntology_feedbackVazio() {
+        // Arrange
+        when(llmChatService.ask(any(LlmChatRequestDTO.class)))
+            .thenReturn(LlmChatResponseDTO.builder()
+            .resposta("Refinamento vazio")
+            .sessionId("session-1")
+            .build());
+
+        // Act
+        String resultado = service.refineOntology("session-1", "");
+
+        // Assert
+        assertThat(resultado).isEqualTo("Refinamento vazio");
+    }
 }

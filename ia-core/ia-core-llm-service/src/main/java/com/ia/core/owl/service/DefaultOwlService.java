@@ -7,7 +7,6 @@ import com.ia.core.owl.service.exception.OWLParserException;
 import com.ia.core.owl.service.model.AnaliseInferenciaDTO;
 import com.ia.core.owl.service.model.axioma.AxiomaDTO;
 import com.ia.core.owl.service.model.axioma.HasAxiomas;
-import lombok.extern.slf4j.Slf4j;
 import org.semanticweb.owlapi.apibinding.OWLManager;
 import org.semanticweb.owlapi.formats.ManchesterSyntaxDocumentFormat;
 import org.semanticweb.owlapi.formats.OWLXMLDocumentFormat;
@@ -31,10 +30,9 @@ import java.util.*;
  * @author Israel Araújo
  * @since 1.0.0
  */
-@Slf4j
-public class DefaultOwlService
-  implements CoreOWLService, OWLOntologyManagementService, OWLParsingService,
-  DefaultOWLUseCase {
+public class DefaultOwlService implements CoreOWLService {
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(DefaultOwlService.class);
+
 
   private OWLReasoningService reasonerService;
 
@@ -102,7 +100,6 @@ public class DefaultOwlService
                                                     IRI.create(version)));
   }
 
-  @Override
   public OWLReasoningService getReasoningService() {
     return this.reasonerService;
   }
@@ -244,7 +241,6 @@ public class DefaultOwlService
    * @return lista de novos axiomas inferidos
    * @throws OWLParserException
    */
-  @Override
   public List<AxiomaDTO> extractInferredAxioms(OWLOntology ontology, Set<OWLAxiom> axioms)
     throws OWLParserException {
     Objects.requireNonNull(ontology, "ontology cannot be null");
@@ -285,7 +281,6 @@ public class DefaultOwlService
    *         tipo não for suportado
    * @throws IllegalArgumentException se o axioma for nulo
    */
-  @Override
   public AxiomaDTO convertOWLAxiomToDTO(OWLAxiom axiom, String uri, String prefix, String version)
     throws OWLParserException {
     try {
@@ -374,7 +369,6 @@ public class DefaultOwlService
     }
   }
 
-  @Override
   public void addAxiom(OWLOntologyManager manager, OWLOntology ontology, HasAxiomas hasAxiomas, AxiomaDTO axioma) {
     // Convert OWL API objects to DTO and call DTO-based method
     try {
@@ -394,7 +388,6 @@ public class DefaultOwlService
     }
   }
 
-  @Override
   public void addAxioms(OWLOntologyManager manager, OWLOntology ontology, HasAxiomas hasAxiomas)
     throws OWLParserException, OWLOntologyCreationException {
     // Convert OWL API objects to DTO and call DTO-based method
@@ -411,7 +404,6 @@ public class DefaultOwlService
     addAxioms(ontologiaDTO, hasAxiomas);
   }
 
-  @Override
   public AnaliseInferenciaDTO checkInferrences(OWLOntologyManager manager, OWLOntology ontology) {
     // Convert OWL API objects to DTO and call DTO-based method
     String content = saveOntologyToString(ontology);
@@ -427,7 +419,6 @@ public class DefaultOwlService
     return checkInferrences(ontologiaDTO);
   }
 
-  @Override
   public OWLOntology loadOntologyFromAxioms(OWLOntologyManager manager, Set<OWLAxiom> axiomas)
     throws OWLOntologyCreationException {
     Objects.requireNonNull(manager, "manager cannot be null");
@@ -447,7 +438,6 @@ public class DefaultOwlService
     }
   }
 
-  @Override
   public OWLOntology parseOntology(String format, String content, String prefix, String uri)
     throws OWLParserException, OWLOntologyCreationException {
     Objects.requireNonNull(format, "Format cannot be null");

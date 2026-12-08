@@ -22,8 +22,6 @@ class DtoLayerTestCaseCoverageTest {
     "AnaliseInferenciaDTO",
     "AxiomaDTO",
     "ChatRequestDTO",
-    "ChatSessionDTO",
-    "ContextConversacaoDTO",
     "EstatisticasOntologiaDTO",
     "FerramentaActivationDTO",
     "FerramentaDTO",

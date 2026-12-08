@@ -7,8 +7,6 @@ import com.ia.core.resilience4j.annotation.Resilient;
 import com.ia.core.resilience4j.profile.ResilienceProfile;
 import com.ia.core.service.CrudBaseService;
 import com.ia.core.service.annotations.TransactionalReadOnly;
-import lombok.extern.slf4j.Slf4j;
-
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
@@ -22,10 +20,11 @@ import java.util.Optional;
  * @author Israel Araújo
  * @since 1.0.0
  */
-@Slf4j
 public class TemplateService
   extends CrudBaseService<Template, TemplateDTO>
   implements TemplateUseCase {
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(TemplateService.class);
+
 
   public TemplateService(TemplateServiceConfig config) {
     super(Objects.requireNonNull(config, "config não pode ser null"));

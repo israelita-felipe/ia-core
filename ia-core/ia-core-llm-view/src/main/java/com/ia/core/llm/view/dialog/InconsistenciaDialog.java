@@ -11,8 +11,6 @@ import com.vaadin.flow.component.orderedlayout.FlexComponent;
 import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.component.textfield.TextArea;
-import lombok.extern.slf4j.Slf4j;
-
 import java.util.List;
 
 /**
@@ -21,8 +19,9 @@ import java.util.List;
  * @author Israel Araújo
  * @since 1.0.0
  */
-@Slf4j
 public class InconsistenciaDialog extends Dialog {
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(InconsistenciaDialog.class);
+
 
   private final TextArea explicacaoArea;
   private final TextArea axiomasArea;

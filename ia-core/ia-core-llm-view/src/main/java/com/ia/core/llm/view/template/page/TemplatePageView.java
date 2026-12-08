@@ -9,6 +9,7 @@ import com.ia.core.view.components.form.viewModel.IFormViewModel;
 import com.ia.core.view.components.list.IListView;
 import com.ia.core.view.components.list.viewModel.IListViewModel;
 import com.ia.core.view.components.page.viewModel.IPageViewModel;
+import com.ia.core.view.components.dialog.factory.ViewFactory;
 /**
  * View para exibição e manipulação de template page.
  * <p>
@@ -27,13 +28,13 @@ public class TemplatePageView
   /**
    * @param viewModel
    */
-  public TemplatePageView(IPageViewModel<TemplateDTO> viewModel) {
-    super(viewModel);
+  public TemplatePageView(IPageViewModel<TemplateDTO> viewModel, ViewFactory viewFactory) {
+    super(viewModel, viewFactory);
   }
 
   @Override
   public IFormView<TemplateDTO> createFormView(IFormViewModel<TemplateDTO> formViewModel) {
-    return new TemplateFormView(formViewModel);
+    return new TemplateFormView(formViewModel, viewFactory);
   }
 
   @Override

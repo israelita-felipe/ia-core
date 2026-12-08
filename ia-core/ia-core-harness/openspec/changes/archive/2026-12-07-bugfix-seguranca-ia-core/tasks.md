@@ -1,0 +1,9 @@
+# Tasks: Bugfix Segurança ia-core
+
+- [x] T-001 Add /refresh endpoint to AuthenticationBaseController Referências: docs/use_cases/UC-048-endpoints-rest-llm.md, docs/business-rules/RN-Manter-REST.md RN-MANTER-REST, docs/test_cases/TC-CDU048-endpoints-rest-llm.md
+- [x] T-002 Null-safety in ContextRegistry Referências: docs/use_cases/UC-018-orquestrar-sessao-agentes.md, docs/business-rules/RN-Orquestrar-Sessao-Agentes.md RN-ORQUESTRAR-SESSAO-AGENTES, docs/test_cases/TC-CDU018-cdu018-orquestrar-sessao-agentes.md
+- [x] T-003 Null-safety in AuthenticationDetails.getRefreshToken Referências: docs/use_cases/UC-018-orquestrar-sessao-agentes.md, docs/business-rules/RN-Orquestrar-Sessao-Agentes.md RN-ORQUESTRAR-SESSAO-AGENTES, docs/test_cases/TC-CDU018-cdu018-orquestrar-sessao-agentes.md
+- [x] T-004 Session null-safety in setAuthenticationOnSecurityContext Referências: docs/use_cases/UC-018-orquestrar-sessao-agentes.md, docs/business-rules/RN-Orquestrar-Sessao-Agentes.md RN-ORQUESTRAR-SESSAO-AGENTES, docs/test_cases/TC-CDU018-cdu018-orquestrar-sessao-agentes.md
+- [x] T-005 Null-filter guard in RoleService.findAllUserRoles Referências: docs/use_cases/UC-018-orquestrar-sessao-agentes.md, docs/business-rules/RN-Orquestrar-Sessao-Agentes.md RN-ORQUESTRAR-SESSAO-AGENTES, docs/test_cases/TC-CDU018-cdu018-orquestrar-sessao-agentes.md
+- [x] T-006 Null-filter guard in UserService changePassword/resetPassword Referências: docs/use_cases/UC-018-orquestrar-sessao-agentes.md, docs/business-rules/RN-Orquestrar-Sessao-Agentes.md RN-ORQUESTRAR-SESSAO-AGENTES, docs/test_cases/TC-CDU018-cdu018-orquestrar-sessao-agentes.md
+- [x] T-007 Compile & test verification Referências: docs/use_cases/UC-048-endpoints-rest-llm.md, docs/business-rules/RN-Manter-REST.md RN-MANTER-REST, docs/test_cases/TC-CDU048-endpoints-rest-llm.md

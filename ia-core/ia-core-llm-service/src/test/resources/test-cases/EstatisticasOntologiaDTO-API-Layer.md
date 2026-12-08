@@ -122,7 +122,7 @@ Este caso de teste foi gerado como documento vivo de rastreabilidade entre teste
 - [ADR-012 - Padrões de Teste Automatizado](../../../../ADR/012-testing-patterns.md)
 - [ADR-050 - Diretrizes Gerais de Padronização](../../../../ADR/050-standardization-guidelines.md)
 - [ADR-052 - MADR e Linguagem Normativa](../../../../ADR/052-adopt-madr-and-rfc-normative-language-for-adrs.md)
-- [ADR-051 - RFC 9110 HTTP Semantics](../../../../ADR/051-use-http-semantics-rfc7231.md)
+- [ADR-051 - RFC 9110 HTTP Semantics](../../../../ADR/051-use-http-semantics-rfc9110.md)
 - [ADR-011 - Exception Handling](../../../../ADR/011-exception-handling-patterns.md)
 - [ADR-028 - JWT Stateless](../../../../ADR/028-use-jwt-for-stateless-authentication.md)
 - [ADR-042 - OAuth 2.0 Refresh Token](../../../../ADR/042-use-oauth-2-0-for-refresh-token-flow.md)

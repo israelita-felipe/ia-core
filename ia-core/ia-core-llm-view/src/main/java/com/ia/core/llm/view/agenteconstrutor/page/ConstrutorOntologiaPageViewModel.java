@@ -4,8 +4,6 @@ import com.ia.core.llm.service.model.agente.RequisicaoConstrucaoOntologiaDTO;
 import com.ia.core.llm.service.model.agente.ResultadoConstrucaoOntologiaDTO;
 import com.ia.core.llm.view.agenteconstrutor.AgenteConstrutorManager;
 import com.ia.core.view.components.IViewModel;
-import lombok.extern.slf4j.Slf4j;
-
 /**
  * ViewModel para ConstrutorOntologiaPageView.
  * <p>
@@ -14,8 +12,9 @@ import lombok.extern.slf4j.Slf4j;
  * @author Israel Araújo
  * @since 1.0.0
  */
-@Slf4j
 public class ConstrutorOntologiaPageViewModel implements IViewModel {
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(ConstrutorOntologiaPageViewModel.class);
+
 
   private final AgenteConstrutorManager manager;
   private ResultadoConstrucaoOntologiaDTO resultadoAtual;

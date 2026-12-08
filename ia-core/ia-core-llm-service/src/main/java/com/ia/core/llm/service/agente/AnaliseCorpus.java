@@ -1,7 +1,7 @@
 package com.ia.core.llm.service.agente;
 
-import com.ia.core.llm.service.chat.ChatService;
-import lombok.extern.slf4j.Slf4j;
+import com.ia.core.llm.service.chat.LlmChatService;
+import com.ia.core.llm.service.model.chat.LlmChatRequestDTO;
 import org.springframework.ai.tool.annotation.Tool;
 import org.springframework.ai.tool.annotation.ToolParam;
 import org.springframework.stereotype.Service;
@@ -22,19 +22,20 @@ import java.util.regex.Pattern;
  * @author Israel Araújo
  * @since 1.0.0
  */
-@Slf4j
 @Service
 public class AnaliseCorpus {
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(AnaliseCorpus.class);
 
-  private final ChatService chatService;
+
+  private final LlmChatService llmChatService;
   private final ExtratorEntidadesRelacoes extrator;
 
   private static final Pattern FRASE_PATTERN = Pattern.compile("[.!?]+\\s*");
   private static final Pattern PALAVRA_PATTERN = Pattern.compile("\\b[a-zA-ZÀ-ÿ]{3,}\\b");
 
-  public AnaliseCorpus(ChatService chatService,
-                      ExtratorEntidadesRelacoes extrator) {
-    this.chatService = chatService;
+  public AnaliseCorpus(LlmChatService llmChatService,
+                       ExtratorEntidadesRelacoes extrator) {
+    this.llmChatService = llmChatService;
     this.extrator = extrator;
   }
 
@@ -124,7 +125,12 @@ public class AnaliseCorpus {
     Map<String, List<String>> elementos = new TreeMap<>();
 
     try {
-      String resposta = chatService.ask("", prompt, sessionId);
+      LlmChatRequestDTO request = LlmChatRequestDTO.builder()
+          .texto(prompt)
+          .sessionId(sessionId)
+          .systemPromptOverride("")
+          .build();
+      String resposta = llmChatService.ask(request).getResposta();
 
       // Parse simplificado do JSON (na implementação completa, usaria biblioteca JSON)
       parseRespostaLLM(resposta, elementos);
@@ -164,7 +170,12 @@ public class AnaliseCorpus {
         """, corpus.length() > 2000 ? corpus.substring(0, 2000) : corpus);
 
     try {
-      String resposta = chatService.ask("", prompt, sessionId);
+      LlmChatRequestDTO request = LlmChatRequestDTO.builder()
+          .texto(prompt)
+          .sessionId(sessionId)
+          .systemPromptOverride("")
+          .build();
+      String resposta = llmChatService.ask(request).getResposta();
       String dominio = resposta.trim().split("\n")[0];
       log.debug("Domínio identificado: {}", dominio);
       return dominio;

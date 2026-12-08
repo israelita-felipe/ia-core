@@ -39,13 +39,13 @@ class AxiomaSearchRequestDTO
                   FieldType.BOOLEAN, OperatorDTO.EQUAL, OperatorDTO.NOT_EQUAL);
   }
 
-  /**
-   * Retorna os filtros disponíveis para busca.
-   *
-   * @return mapa de filtros disponíveis
-   */
-  @Override
-  public Map<FilterProperty, Collection<FilterRequestDTO>> getAvaliableFilters() {
-    return filterMap;
-  }
+   /**
+    * Retorna os filtros disponíveis para busca.
+    *
+    * @return mapa de filtros disponíveis
+    */
+   @Override
+   public Map<FilterProperty, Collection<FilterRequestDTO>> getAvaliableFilters() {
+     return filterMap;
+   }
 }

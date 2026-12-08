@@ -2,8 +2,6 @@ package com.ia.core.llm.view.agente.form;
 
 import com.ia.core.llm.service.model.agente.AgenteDTO;
 import com.ia.core.view.components.form.viewModel.FormViewModelConfig;
-import lombok.extern.slf4j.Slf4j;
-
 /**
  * Classe de configuração para agente form view model.
  * <p>
@@ -13,9 +11,10 @@ import lombok.extern.slf4j.Slf4j;
  * @author Israel Araújo
  * @since 1.0.0
  */
-@Slf4j
 public class AgenteFormViewModelConfig
   extends FormViewModelConfig<AgenteDTO> {
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(AgenteFormViewModelConfig.class);
+
 
   /**
    * @param readOnly indica se o formulário é somente leitura

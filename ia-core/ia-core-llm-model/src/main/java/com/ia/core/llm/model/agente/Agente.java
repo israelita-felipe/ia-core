@@ -8,8 +8,6 @@ import jakarta.persistence.*;
 import lombok.*;
 import lombok.Builder.Default;
 import lombok.experimental.SuperBuilder;
-import lombok.extern.slf4j.Slf4j;
-
 import java.util.HashSet;
 import java.util.Set;
 
@@ -22,7 +20,6 @@ import java.util.Set;
  * @author Israel Araújo
  * @since 1.0.0
  */
-@Slf4j
 @Entity
 @Table(name = Agente.TABLE_NAME, schema = Agente.SCHEMA_NAME)
 @Getter
@@ -34,6 +31,8 @@ import java.util.Set;
 @ToString(callSuper = false)
 public class Agente
   extends BaseEntity {
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(Agente.class);
+
 
   private static final long serialVersionUID = 1234567890123456789L;
 
@@ -71,6 +70,47 @@ public class Agente
    */
   @Column(name = "modelo", length = 100)
   private String modelo;
+
+  /**
+   * Modelo ACP (Agent Communication Protocol) para este agente.
+   */
+  @Column(name = "acp_model", length = 100)
+  private String acpModel;
+
+  /**
+   * Modo de sessão ACP (ex: "streaming", "request-response").
+   */
+  @Column(name = "acp_session_mode", length = 50)
+  private String acpSessionMode;
+
+  /**
+   * Provedor ACP (ex: "openai", "main").
+   */
+  @Column(name = "acp_provider", length = 100)
+  private String acpProvider;
+
+  /**
+   * Tipo de API ACP (ex: "openai", "anthropic", "azure", "vertex", "bedrock", "other").
+   */
+  @Column(name = "acp_api_type", length = 50)
+  private String acpApiType;
+
+  /**
+   * URL base do endpoint ACP (formato URI).
+   */
+  @Column(name = "acp_base_url", length = 500)
+  private String acpBaseUrl;
+
+  /**
+   * Chave de API ACP (dado sensível - não logar nem expôr).
+   */
+  @Column(name = "acp_api_key", length = 1000)
+  private String acpApiKey;
+
+  @Override
+  public String toString() {
+    return String.format("Agente{identificador=%s, titulo=%s}", identificador, titulo);
+  }
 
   /**
    * Indica se o agente está disponível para uso.

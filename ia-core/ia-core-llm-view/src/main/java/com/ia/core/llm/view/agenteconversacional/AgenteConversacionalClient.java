@@ -1,6 +1,6 @@
 package com.ia.core.llm.view.agenteconversacional;
 
-import com.ia.core.llm.service.model.agente.ContextConversacaoDTO;
+import com.ia.core.llm.service.model.session.LlmSessionDTO;
 import com.ia.core.view.client.DefaultBaseClient;
 import org.springframework.cloud.openfeign.FeignClient;
 
@@ -13,7 +13,7 @@ import org.springframework.cloud.openfeign.FeignClient;
  * @since 1.0.0
  */
 @FeignClient(name = AgenteConversacionalClient.NOME, url = AgenteConversacionalClient.URL)
-public interface AgenteConversacionalClient extends DefaultBaseClient<ContextConversacaoDTO> {
+public interface AgenteConversacionalClient extends DefaultBaseClient<LlmSessionDTO> {
 
   String NOME = "agente-conversacional";
   String URL = "${feign.host}/api/${api.version}/${feign.url.agente-conversacional}";

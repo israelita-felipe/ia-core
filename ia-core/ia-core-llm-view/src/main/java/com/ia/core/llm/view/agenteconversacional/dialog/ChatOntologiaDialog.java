@@ -1,7 +1,7 @@
 package com.ia.core.llm.view.agenteconversacional.dialog;
 
-import com.ia.core.llm.service.model.agente.ContextConversacaoDTO;
 import com.ia.core.llm.service.model.agente.RespostaAgenteDTO;
+import com.ia.core.llm.service.model.session.LlmSessionDTO;
 import com.ia.core.llm.view.agenteconversacional.AgenteConversacionalManager;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.dialog.Dialog;
@@ -11,8 +11,6 @@ import com.vaadin.flow.component.orderedlayout.FlexComponent;
 import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.component.textfield.TextField;
-import lombok.extern.slf4j.Slf4j;
-
 /**
  * Dialog para chat com agente conversacional guiado por ontologia.
  * <p>
@@ -21,14 +19,15 @@ import lombok.extern.slf4j.Slf4j;
  * @author Israel Araújo
  * @since 1.0.0
  */
-@Slf4j
 public class ChatOntologiaDialog extends Dialog {
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(ChatOntologiaDialog.class);
+
 
   private final AgenteConversacionalManager manager;
   private TextField mensagemField;
   private Pre respostaPre;
   private Pre axiomasPre;
-  private ContextConversacaoDTO contextoAtual;
+  private LlmSessionDTO contextoAtual;
 
   public ChatOntologiaDialog(AgenteConversacionalManager manager) {
     this.manager = manager;
@@ -61,7 +60,7 @@ public class ChatOntologiaDialog extends Dialog {
     setSizeFull();
   }
 
-  public void setContexto(ContextConversacaoDTO contexto) {
+  public void setContexto(LlmSessionDTO contexto) {
     this.contextoAtual = contexto;
   }
 

@@ -79,6 +79,42 @@ public class AgenteDTO
   private String modelo;
 
   /**
+   * Modelo ACP (Agent Communication Protocol) para este agente.
+   */
+  @Size(max = 100, message = AgenteTranslator.VALIDATION.ACP_MODEL_SIZE)
+  private String acpModel;
+
+  /**
+   * Modo de sessão ACP (ex: "streaming", "request-response").
+   */
+  @Size(max = 50, message = AgenteTranslator.VALIDATION.ACP_SESSION_MODE_SIZE)
+  private String acpSessionMode;
+
+  /**
+   * Provedor ACP (ex: "openai", "main").
+   */
+  @Size(max = 100, message = AgenteTranslator.VALIDATION.ACP_PROVIDER_SIZE)
+  private String acpProvider;
+
+  /**
+   * Tipo de API ACP (ex: "openai", "anthropic", "azure", "vertex", "bedrock", "other").
+   */
+  @Size(max = 50, message = AgenteTranslator.VALIDATION.ACP_API_TYPE_SIZE)
+  private String acpApiType;
+
+  /**
+   * URL base do endpoint ACP (formato URI).
+   */
+  @Size(max = 500, message = AgenteTranslator.VALIDATION.ACP_BASE_URL_SIZE)
+  private String acpBaseUrl;
+
+  /**
+   * Chave de API ACP (dado sensível - não logar nem expôr).
+   */
+  @Size(max = 1000, message = AgenteTranslator.VALIDATION.ACP_API_KEY_SIZE)
+  private String acpApiKey;
+
+  /**
    * Indica se o agente está disponível para uso.
    */
   @Default
@@ -150,6 +186,12 @@ public class AgenteDTO
     public static final String DESCRICAO = "descricao";
     public static final String INSTRUCOES = "instrucoes";
     public static final String MODELO = "modelo";
+    public static final String ACP_MODEL = "acpModel";
+    public static final String ACP_SESSION_MODE = "acpSessionMode";
+    public static final String ACP_PROVIDER = "acpProvider";
+    public static final String ACP_API_TYPE = "acpApiType";
+    public static final String ACP_BASE_URL = "acpBaseUrl";
+    public static final String ACP_API_KEY = "acpApiKey";
     public static final String ATIVO = "ativo";
     public static final String MODULO_ORIGEM = "moduloOrigem";
     public static final String TEMPERATURE = "temperature";
@@ -160,8 +202,9 @@ public class AgenteDTO
 
     public static Set<String> values() {
       var baseValues = AbstractBaseEntityDTO.CAMPOS.values();
-      var currentValues = Set.of(IDENTIFICADOR, TITULO, DESCRICAO, INSTRUCOES, MODELO, ATIVO,
-          MODULO_ORIGEM, TEMPERATURE, MAX_TOKENS, FERRAMENTAS, SKILLS);
+      var currentValues = Set.of(IDENTIFICADOR, TITULO, DESCRICAO, INSTRUCOES, MODELO,
+          ACP_MODEL, ACP_SESSION_MODE, ACP_PROVIDER, ACP_API_TYPE, ACP_BASE_URL, ACP_API_KEY,
+          ATIVO, MODULO_ORIGEM, TEMPERATURE, MAX_TOKENS, FERRAMENTAS, SKILLS);
       var allValues = new HashSet<String>();
       allValues.addAll(baseValues);
       allValues.addAll(currentValues);

@@ -64,16 +64,17 @@ public class ChatDialog
   protected void createAsk() {
     createUseTemplateAsk();
     createAskLayout();
+    DataProvider<PromptDTO, String> promptDataProvider = DataProviderFactory
+        .createBaseDataProviderFromManager(getViewModel()
+            .getConfig()
+            .getPromptService(), PromptDTO.propertyFilters());
     bind(binder -> {
       binder
           .forField(createPromptField($(ChatRequestTranslator.REQUEST),
                                       $(ChatRequestTranslator.HELP.REQUEST),
-                                      DataProviderFactory
-                                          .createBaseDataProviderFromManager(getViewModel()
-                                              .getConfig()
-                                              .getPromptService(), PromptDTO.propertyFilters()),
+                                      promptDataProvider,
                                       PromptDTO::getTitulo))
-          .withConverter(createPromptDTOToIdConverter())
+          .withConverter(createPromptDTOToIdConverter(promptDataProvider))
           .bind(parseProperty("promptId"));
     });
     bind("request", createAskField($(ChatRequestTranslator.REQUEST),
@@ -119,14 +120,12 @@ public class ChatDialog
   /**
    * @return
    */
-  protected Converter<PromptDTO, Long> createPromptDTOToIdConverter() {
+  protected Converter<PromptDTO, Long> createPromptDTOToIdConverter(
+      DataProvider<PromptDTO, String> dataProvider) {
     return new Converter<PromptDTO, Long>() {
-
-      private static final InheritableThreadLocal<PromptDTO> ctx = new InheritableThreadLocal<>();
 
       @Override
       public Result<Long> convertToModel(PromptDTO value, ValueContext context) {
-        ctx.set(value);
         if (value == null) {
           return Result.ok(null);
         }
@@ -137,13 +136,6 @@ public class ChatDialog
       public PromptDTO convertToPresentation(Long value, ValueContext context) {
         if (value == null) {
           return null;
-        }
-        PromptDTO promptDTO = ctx.get();
-        if (promptDTO == null) {
-          return null;
-        }
-        if (Objects.equals(value, promptDTO.getId())) {
-          return promptDTO;
         }
         return null;
       }

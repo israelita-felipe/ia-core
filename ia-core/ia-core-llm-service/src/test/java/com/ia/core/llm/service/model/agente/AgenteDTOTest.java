@@ -12,7 +12,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 @Tag("unit")
 @DisplayName("AgenteDTO Tests")
 class AgenteDTOTest {
-  private static final List<String> FIELDS = List.of("identificador", "titulo", "descricao", "instrucoes", "modelo", "ativo", "moduloOrigem", "temperature", "maxTokens", "ferramentas", "skills");
+  private static final List<String> FIELDS = List.of("identificador", "titulo", "descricao", "instrucoes", "modelo", "acpModel", "acpSessionMode", "acpProvider", "acpApiType", "acpBaseUrl", "acpApiKey", "ativo", "moduloOrigem", "temperature", "maxTokens", "ferramentas", "skills");
 
   @Test
   @DisplayName("Should create DTO with declared fields")

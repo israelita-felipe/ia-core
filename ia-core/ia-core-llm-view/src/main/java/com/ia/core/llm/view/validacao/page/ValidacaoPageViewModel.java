@@ -3,8 +3,6 @@ package com.ia.core.llm.view.validacao.page;
 import com.ia.core.llm.service.model.ontologia.ResultadoValidacaoDTO;
 import com.ia.core.llm.view.validacao.ValidacaoManager;
 import com.ia.core.view.components.IViewModel;
-import lombok.extern.slf4j.Slf4j;
-
 /**
  * ViewModel para ValidacaoPageView.
  * <p>
@@ -13,8 +11,9 @@ import lombok.extern.slf4j.Slf4j;
  * @author Israel Araújo
  * @since 1.0.0
  */
-@Slf4j
 public class ValidacaoPageViewModel implements IViewModel {
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(ValidacaoPageViewModel.class);
+
 
   private final ValidacaoManager manager;
   private ResultadoValidacaoDTO resultadoAtual;

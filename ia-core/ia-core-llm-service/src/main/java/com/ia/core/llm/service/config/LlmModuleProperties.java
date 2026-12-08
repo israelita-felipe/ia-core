@@ -1,6 +1,5 @@
 package com.ia.core.llm.service.config;
 
-import lombok.Data;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 
 import java.util.ArrayList;
@@ -14,8 +13,10 @@ import java.util.List;
  *
  * @author Israel Araújo
  * @since 1.0.0
+ * @deprecated Use {@link com.ia.core.llm.service.config.LlmConfig} instead.
+ * This class will be removed in a future version.
  */
-@Data
+@Deprecated(forRemoval = false, since = "2.0.0")
 @ConfigurationProperties(prefix = "ia-core.llm")
 public class LlmModuleProperties {
 
@@ -26,12 +27,66 @@ public class LlmModuleProperties {
   private Audit audit = new Audit();
   private HttpConfig http = new HttpConfig();
 
-  @Data
-  public static class Security {
-    private List<String> protectedPaths = List.of("/mcp/**", "/.well-known/agent-card.json");
+  public boolean isEnabled() {
+    return enabled;
   }
 
-  @Data
+  public void setEnabled(boolean enabled) {
+    this.enabled = enabled;
+  }
+
+  public Security getSecurity() {
+    return security;
+  }
+
+  public void setSecurity(Security security) {
+    this.security = security;
+  }
+
+  public Agent getAgent() {
+    return agent;
+  }
+
+  public void setAgent(Agent agent) {
+    this.agent = agent;
+  }
+
+  public Ferramenta getFerramenta() {
+    return ferramenta;
+  }
+
+  public void setFerramenta(Ferramenta ferramenta) {
+    this.ferramenta = ferramenta;
+  }
+
+  public Audit getAudit() {
+    return audit;
+  }
+
+  public void setAudit(Audit audit) {
+    this.audit = audit;
+  }
+
+  public HttpConfig getHttp() {
+    return http;
+  }
+
+  public void setHttp(HttpConfig http) {
+    this.http = http;
+  }
+
+  public static class Security {
+    private List<String> protectedPaths = List.of("/mcp/**", "/.well-known/agent-card.json");
+
+    public List<String> getProtectedPaths() {
+      return protectedPaths;
+    }
+
+    public void setProtectedPaths(List<String> protectedPaths) {
+      this.protectedPaths = protectedPaths;
+    }
+  }
+
   public static class Agent {
     private String orchestratorId = "ia-core-orchestrator";
     private List<String> toolScanPackages = new ArrayList<>(List.of("com.ia"));
@@ -42,58 +97,257 @@ public class LlmModuleProperties {
     private A2A a2a = new A2A();
     private MultiModel multiModel = new MultiModel();
 
-    @Data
+    public String getOrchestratorId() {
+      return orchestratorId;
+    }
+
+    public void setOrchestratorId(String orchestratorId) {
+      this.orchestratorId = orchestratorId;
+    }
+
+    public List<String> getToolScanPackages() {
+      return toolScanPackages;
+    }
+
+    public void setToolScanPackages(List<String> toolScanPackages) {
+      this.toolScanPackages = toolScanPackages;
+    }
+
+    public boolean isEnabled() {
+      return enabled;
+    }
+
+    public void setEnabled(boolean enabled) {
+      this.enabled = enabled;
+    }
+
+    public int getMaxSubAgentTurns() {
+      return maxSubAgentTurns;
+    }
+
+    public void setMaxSubAgentTurns(int maxSubAgentTurns) {
+      this.maxSubAgentTurns = maxSubAgentTurns;
+    }
+
+    public SubagentResolver getSubagentResolver() {
+      return subagentResolver;
+    }
+
+    public void setSubagentResolver(SubagentResolver subagentResolver) {
+      this.subagentResolver = subagentResolver;
+    }
+
+    public BuiltInTools getBuiltInTools() {
+      return builtInTools;
+    }
+
+    public void setBuiltInTools(BuiltInTools builtInTools) {
+      this.builtInTools = builtInTools;
+    }
+
+    public A2A getA2a() {
+      return a2a;
+    }
+
+    public void setA2a(A2A a2a) {
+      this.a2a = a2a;
+    }
+
+    public MultiModel getMultiModel() {
+      return multiModel;
+    }
+
+    public void setMultiModel(MultiModel multiModel) {
+      this.multiModel = multiModel;
+    }
+
     public static class SubagentResolver {
       private boolean enabled = true;
       private String type = "database";
-    }
 
-    @Data
-    public static class BuiltInTools {
-      private WebSearch webSearch = new WebSearch();
+      public boolean isEnabled() {
+        return enabled;
+      }
 
-      @Data
-      public static class WebSearch {
-        private boolean enabled = true;
+      public void setEnabled(boolean enabled) {
+        this.enabled = enabled;
+      }
+
+      public String getType() {
+        return type;
+      }
+
+      public void setType(String type) {
+        this.type = type;
       }
     }
 
-    @Data
+    public static class BuiltInTools {
+      private WebSearch webSearch = new WebSearch();
+
+      public WebSearch getWebSearch() {
+        return webSearch;
+      }
+
+      public void setWebSearch(WebSearch webSearch) {
+        this.webSearch = webSearch;
+      }
+
+      public static class WebSearch {
+        private boolean enabled = true;
+
+        public boolean isEnabled() {
+          return enabled;
+        }
+
+        public void setEnabled(boolean enabled) {
+          this.enabled = enabled;
+        }
+      }
+    }
+
     public static class A2A {
       private boolean enabled = true;
       private String serverUrl = "http://localhost:8080";
       private String agentId = "ia-core-llm-agent";
+
+      public boolean isEnabled() {
+        return enabled;
+      }
+
+      public void setEnabled(boolean enabled) {
+        this.enabled = enabled;
+      }
+
+      public String getServerUrl() {
+        return serverUrl;
+      }
+
+      public void setServerUrl(String serverUrl) {
+        this.serverUrl = serverUrl;
+      }
+
+      public String getAgentId() {
+        return agentId;
+      }
+
+      public void setAgentId(String agentId) {
+        this.agentId = agentId;
+      }
     }
 
-    @Data
     public static class MultiModel {
       private boolean enabled = true;
       private String defaultModel = "llama3.2-vision";
+
+      public boolean isEnabled() {
+        return enabled;
+      }
+
+      public void setEnabled(boolean enabled) {
+        this.enabled = enabled;
+      }
+
+      public String getDefaultModel() {
+        return defaultModel;
+      }
+
+      public void setDefaultModel(String defaultModel) {
+        this.defaultModel = defaultModel;
+      }
     }
   }
 
-  @Data
   public static class Ferramenta {
     private boolean progressiveDisclosure = true;
     private Discovery discovery = new Discovery();
 
-    @Data
+    public boolean isProgressiveDisclosure() {
+      return progressiveDisclosure;
+    }
+
+    public void setProgressiveDisclosure(boolean progressiveDisclosure) {
+      this.progressiveDisclosure = progressiveDisclosure;
+    }
+
+    public Discovery getDiscovery() {
+      return discovery;
+    }
+
+    public void setDiscovery(Discovery discovery) {
+      this.discovery = discovery;
+    }
+
     public static class Discovery {
       private boolean enabled = true;
       private List<String> scanPackages = new ArrayList<>(List.of("com.ia"));
       private boolean refreshOnStartup = true;
+
+      public boolean isEnabled() {
+        return enabled;
+      }
+
+      public void setEnabled(boolean enabled) {
+        this.enabled = enabled;
+      }
+
+      public List<String> getScanPackages() {
+        return scanPackages;
+      }
+
+      public void setScanPackages(List<String> scanPackages) {
+        this.scanPackages = scanPackages;
+      }
+
+      public boolean isRefreshOnStartup() {
+        return refreshOnStartup;
+      }
+
+      public void setRefreshOnStartup(boolean refreshOnStartup) {
+        this.refreshOnStartup = refreshOnStartup;
+      }
     }
   }
 
-  @Data
   public static class Audit {
     private boolean enabled = true;
     private String table = "LLM_AI_INTERACTION_LOG";
+
+    public boolean isEnabled() {
+      return enabled;
+    }
+
+    public void setEnabled(boolean enabled) {
+      this.enabled = enabled;
+    }
+
+    public String getTable() {
+      return table;
+    }
+
+    public void setTable(String table) {
+      this.table = table;
+    }
   }
 
-  @Data
   public static class HttpConfig {
     private int readTimeout = 600000;
     private int connectTimeout = 600000;
+
+    public int getReadTimeout() {
+      return readTimeout;
+    }
+
+    public void setReadTimeout(int readTimeout) {
+      this.readTimeout = readTimeout;
+    }
+
+    public int getConnectTimeout() {
+      return connectTimeout;
+    }
+
+    public void setConnectTimeout(int connectTimeout) {
+      this.connectTimeout = connectTimeout;
+    }
   }
 }

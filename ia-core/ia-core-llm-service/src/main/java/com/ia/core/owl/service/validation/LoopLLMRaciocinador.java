@@ -4,7 +4,6 @@ import com.ia.core.llm.service.model.ontologia.FeedbackRaciocinadorDTO;
 import com.ia.core.owl.service.DefaultOwlService;
 import com.ia.core.owl.service.LLMCommunicator;
 import com.ia.core.owl.service.model.axioma.AxiomaDTO;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
 /**
@@ -15,9 +14,10 @@ import org.springframework.stereotype.Service;
  * @author Israel Araújo
  * @since 1.0.0
  */
-@Slf4j
 @Service
 public class LoopLLMRaciocinador {
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(LoopLLMRaciocinador.class);
+
 
   private final LLMCommunicator llmCommunicator;
   private final DefaultOwlService owlService;

@@ -24,7 +24,19 @@ public final class AgenteTranslator {
         public static final String TITULO_SIZE = "agente.validation.titulo.size";
         public static final String DESCRICAO_SIZE = "agente.validation.descricao.size";
         public static final String MODELO_SIZE = "agente.validation.modelo.size";
+        public static final String ACP_MODEL_SIZE = "agente.validation.acp_model.size";
+        public static final String ACP_SESSION_MODE_SIZE = "agente.validation.acp_session_mode.size";
+        public static final String ACP_PROVIDER_SIZE = "agente.validation.acp_provider.size";
+        public static final String ACP_API_TYPE_SIZE = "agente.validation.acp_api_type.size";
+        public static final String ACP_BASE_URL_SIZE = "agente.validation.acp_base_url.size";
+        public static final String ACP_API_KEY_SIZE = "agente.validation.acp_api_key.size";
         public static final String MODULO_ORIGEM_SIZE = "agente.validation.modulo_origem.size";
+        public static final String ACP_API_KEY_REQUIRED = "agente.validation.acp_api_key_required";
+        public static final String ACP_BASE_URL_INVALID = "agente.validation.acp_base_url_invalid";
+        public static final String ACP_PROVIDER_AND_API_TYPE_TOGETHER = "agente.validation.acp_provider_and_api_type_together";
+        public static final String LLM_ACP_004_BASE_URL_OBRIGATORIO = "agente.validation.llm_acp_004_base_url_obrigatorio";
+        public static final String LLM_ACP_005_TIMEOUT_NAO_CONFIGURADO = "agente.validation.llm_acp_005_timeout_nao_configurado";
+        public static final String LLM_ACP_006_CHAVE_NAO_EXPOSTA = "agente.validation.llm_acp_006_chave_nao_exposta";
     }
 
     /**
@@ -36,6 +48,12 @@ public final class AgenteTranslator {
         public static final String DESCRICAO = "agente.help.descricao";
         public static final String INSTRUCOES = "agente.help.instrucoes";
         public static final String MODELO = "agente.help.modelo";
+        public static final String ACP_MODEL = "agente.help.acp_model";
+        public static final String ACP_SESSION_MODE = "agente.help.acp_session_mode";
+        public static final String ACP_PROVIDER = "agente.help.acp_provider";
+        public static final String ACP_API_TYPE = "agente.help.acp_api_type";
+        public static final String ACP_BASE_URL = "agente.help.acp_base_url";
+        public static final String ACP_API_KEY = "agente.help.acp_api_key";
         public static final String MODULO_ORIGEM = "agente.help.modulo_origem";
     }
 
@@ -80,6 +98,12 @@ public final class AgenteTranslator {
     public static final String DESCRICAO = "agente.descricao";
     public static final String INSTRUCOES = "agente.instrucoes";
     public static final String MODELO = "agente.modelo";
+    public static final String ACP_MODEL = "agente.acpModel";
+    public static final String ACP_SESSION_MODE = "agente.acpSessionMode";
+    public static final String ACP_PROVIDER = "agente.acpProvider";
+    public static final String ACP_API_TYPE = "agente.acpApiType";
+    public static final String ACP_BASE_URL = "agente.acpBaseUrl";
+    public static final String ACP_API_KEY = "agente.acpApiKey";
     public static final String ATIVO = "agente.ativo";
     public static final String MODULO_ORIGEM = "agente.modulo_origem";
     public static final String TEMPERATURE = "agente.temperature";

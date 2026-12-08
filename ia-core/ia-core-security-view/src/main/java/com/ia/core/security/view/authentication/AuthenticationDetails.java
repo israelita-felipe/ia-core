@@ -1,6 +1,7 @@
 package com.ia.core.security.view.authentication;
 
 import com.ia.core.security.model.authentication.AuthenticationRequest;
+import com.ia.core.security.model.authentication.JwtManager;
 import com.ia.core.security.service.model.authentication.JwtAuthenticationResponseDTO;
 import com.ia.core.security.service.model.privilege.PrivilegeDTO;
 import com.ia.core.security.service.model.user.UserDTO;
@@ -26,9 +27,15 @@ import java.util.List;
 @RequiredArgsConstructor
 public class AuthenticationDetails {
 
+  private static final ThreadLocal<AuthenticationDetails> CURRENT = new ThreadLocal<>();
+
   private JwtAuthenticationResponseDTO authentication = null;
 
   private final AuthenticationManager service;
+
+  private final JwtManager jwtManager;
+
+  private final TokenRefreshManager tokenRefreshManager;
 
   public void authenticate(AuthenticationRequest request) {
     service.authenticate(request, this);
@@ -39,6 +46,7 @@ public class AuthenticationDetails {
   }
 
   public void refreshAccessToken() {
+      ensureAuthenticated();
     if (authentication.getRefreshToken() == null || authentication.getRefreshToken().isEmpty()) {
       throw new IllegalStateException("Refresh token not available");
     }
@@ -63,7 +71,7 @@ public class AuthenticationDetails {
    * @return
    */
   protected UserDTO createUser() {
-    JwtUserProvider userProvider = new JwtUserProvider();
+      JwtUserProvider userProvider = new JwtUserProvider(jwtManager);
     UserDTO userDTO = userProvider.get(authentication);
     return userDTO;
   }
@@ -103,6 +111,9 @@ public class AuthenticationDetails {
   }
 
   public String getRefreshToken() {
+    if (authentication == null) {
+      return null;
+    }
     return authentication.getRefreshToken();
   }
 
@@ -111,6 +122,9 @@ public class AuthenticationDetails {
   }
 
   public boolean hasRefreshToken() {
+      if (authentication == null) {
+          return false;
+      }
     return authentication.getRefreshToken() != null && !authentication.getRefreshToken().isEmpty();
   }
 
@@ -119,6 +133,7 @@ public class AuthenticationDetails {
    */
   public void setAuthentication(JwtAuthenticationResponseDTO authentication) {
     this.authentication = authentication;
+    CURRENT.set(this);
     UserDTO user = createUser();
     UsernamePasswordAuthenticationToken authenticated = createAuthenticationToken(user);
     setAuthenticationOnSecurityContext(authenticated);
@@ -127,9 +142,68 @@ public class AuthenticationDetails {
   /**
    * @param refreshToken atualiza {@link #refreshToken}.
    */
-  public void setRefreshToken(String refreshToken) {
-    this.authentication.setRefreshToken(refreshToken);
+    public void setRefreshToken(String refreshToken) {
+        ensureAuthenticated();
+      this.authentication.setRefreshToken(refreshToken);
+    }
+
+  /**
+   * Limpa todo o estado de autenticação: SecurityContext, HttpSession,
+   * AuthenticationDetails.authentication e para o TokenRefreshManager.
+   */
+  public void clearAuthentication() {
+    // Parar o monitoramento proativo de refresh
+    tokenRefreshManager.clearTokens();
+
+    // Limpar o SecurityContextHolder
+    SecurityContextHolder.clearContext();
+
+    // Invalidar a HttpSession
+    VaadinServletRequest currentRequest = getCurrentRequest();
+    if (currentRequest != null) {
+      HttpSession session = currentRequest.getSession(false);
+      if (session != null) {
+        session.invalidate();
+      }
+    }
+
+    // Limpar o token de autenticação
+    this.authentication = null;
+
+    // Limpar o ThreadLocal da instância corrente
+    CURRENT.remove();
   }
+
+  /**
+   * Retorna a instância corrente de {@link AuthenticationDetails} para a thread atual.
+   *
+   * @return instância corrente ou null se não houver
+   */
+  public static AuthenticationDetails getCurrent() {
+    return CURRENT.get();
+  }
+
+  /**
+   * Define a instância corrente para testes.
+   *
+   * @param details instância corrente ou null para limpar
+   */
+  public static void setCurrent(AuthenticationDetails details) {
+    if (details == null) {
+      CURRENT.remove();
+    } else {
+      CURRENT.set(details);
+    }
+  }
+
+    /**
+     * Garante que haja autenticação corrente; caso contrário lança IllegalStateException.
+     */
+    private void ensureAuthenticated() {
+        if (authentication == null) {
+            throw new IllegalStateException("Nenhuma autenticação corrente. Autentique-se antes de executar esta operação.");
+        }
+    }
 
   /**
    * @param authenticated
@@ -152,9 +226,11 @@ public class AuthenticationDetails {
                                                     VaadinServletRequest currentRequest) {
     SecurityContext context = SecurityContextHolder.getContext();
     context.setAuthentication(authenticated);
-    HttpSession session = currentRequest.getSession(false);
-    session
-        .setAttribute(HttpSessionSecurityContextRepository.SPRING_SECURITY_CONTEXT_KEY,
-                      context);
+    HttpSession session = currentRequest.getSession(true);
+    if (session != null) {
+      session
+          .setAttribute(HttpSessionSecurityContextRepository.SPRING_SECURITY_CONTEXT_KEY,
+                        context);
+    }
   }
 }

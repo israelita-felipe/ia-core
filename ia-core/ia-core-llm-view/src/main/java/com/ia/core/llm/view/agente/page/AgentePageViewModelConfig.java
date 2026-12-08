@@ -5,7 +5,6 @@ import com.ia.core.llm.view.agente.AgenteManager;
 import com.ia.core.security.view.log.operation.LogOperationManager;
 import com.ia.core.security.view.log.operation.page.EntityPageViewModelConfig;
 import com.vaadin.flow.spring.annotation.UIScope;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 
 /**
@@ -17,11 +16,12 @@ import org.springframework.stereotype.Component;
  * @author Israel Araújo
  * @since 1.0.0
  */
-@Slf4j
 @UIScope
 @Component
 public class AgentePageViewModelConfig
   extends EntityPageViewModelConfig<AgenteDTO> {
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(AgentePageViewModelConfig.class);
+
 
   /**
    * @param service serviço de agentes
