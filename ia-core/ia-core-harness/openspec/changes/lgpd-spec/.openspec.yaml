@@ -1,13 +1,15 @@
 schema: spec-driven
 name: lgpd-spec
-description: "LGPD Compliance Module for ia-core framework (5-layer: model, service-model, service, rest, view) with 10 annotations, APT processor, Maven plugin, 20+ REST endpoints, Vaadin DPO dashboard. Includes Biblia application implementation guide merging lgpd-protecao-dados-fieis."
+description: "LGPD Compliance features integrated into ia-core-security-service module (existing). Adds LGPD annotations, consent management, audit logging, erasure/anonymization, and international transfer validation to the security service layer. No new framework modules created."
 created: "2026-10-09"
 lastModified: "2026-12-08"
 author: "israel"
 status: "active"
 merged:
   - "lgpd-protecao-dados-fieis (archived 2026-10-13)"
-skip_specs: true
+skip_specs: false
+
+target_module: ia-core-security-service
 
 artifacts:
   cdu:
@@ -27,27 +29,29 @@ artifacts:
     - TC-LGPD-004-TransferenciaInternacional
 
 models:
-  - LgpdConsent (com campos ISO/IEC TS 27560:2023: legalBasis, jurisdiction, storageCondition, consentStatus, indicationMethod, indicationAtTime)
-  - LgpdAuditAccess (integrado com LogOperationService existente)
-  - LgpdForgettablePayload (com estratégias formais de anonimização: k-anonimato, generalização, perturbação)
-  - LgpdSubjectKey (chaves de cripto-shredding)
-  - RevocationRecord (registro de propagação de revogação a terceiros)
+  - LgpdConsent (JPA entity in ia-core-security-service/model, ISO/IEC TS 27560:2023 fields: legalBasis, jurisdiction, storageCondition, consentStatus, indicationMethod, indicationAtTime)
+  - LgpdAuditAccess (extends LogOperation, audit log for LGPD operations)
+  - LgpdForgettablePayload (external PII store for erasure/anonymization)
+  - LgpdSubjectKey (crypto-shredding keys)
+  - RevocationRecord (revocation propagation to third parties)
 
 services:
-  - LgpdConsentService (registro, consulta, revogação de consentimento)
-  - LgpdErasureService (eliminação, anonimização, bloqueio, cripto-shredding)
-  - LgpdAccessService (consulta de dados do titular)
-  - LgpdAuditService (auditoria de operações de tratamento)
-  - LgpdTransferService (validação de transferência internacional Art. 33)
-  - RevocationPropagationService (notificação de revogação a terceiros)
+  - LgpdConsentService (register, query, revoke consent)
+  - LgpdErasureService (erasure, anonymization, blocking, crypto-shredding)
+  - LgpdAccessService (data subject access requests)
+  - LgpdAuditService (query audit log, compliance reports)
+  - LgpdTransferService (international transfer validation Art. 33)
+  - RevocationPropagationService (notify third parties of revocation)
 
 modified:
-  - LogOperationService (ia-core-security-service: estender para auditoria LGPD)
-  - ContextRegistry (ia-core-security-service: contexto de consentimento)
+  - LogOperationService (ia-core-security-service: extend for LGPD audit logging)
+  - ContextRegistry (ia-core-security-service: consent context provider)
+  - AuthenticationBaseController (ia-core-rest: add LGPD endpoints under /lgpd/**)
 
 adrs:
   - ADR-003 (Translator para i18n)
   - ADR-005 (Domain Events)
+  - ADR-007 (BaseEntity para padronização)
   - ADR-015 (TSID para identidade)
   - ADR-018 (Business Rule Chain Pattern)
   - ADR-019 (Service Validator Pattern)
@@ -56,10 +60,10 @@ adrs:
   - ADR-040 (Classe CAMPOS aninhada para DTOs)
 
 dependencies:
-  - ia-core-security-service (LogOperationService, ContextRegistry)
+  - ia-core-security-service (LogOperationService, ContextRegistry, existing security infrastructure)
   - ia-core-model (BaseEntity, TSID, @SuperBuilder, @HasVersion)
-  - ia-core-rest (CoreRestControllerAdvice)
-  - ia-core-view (Vaadin DPO dashboard)
+  - ia-core-rest (CoreRestControllerAdvice, AuthenticationBaseController)
+  - ia-core-view (optional Vaadin DPO dashboard)
 
 references:
   - arxiv-2025-anonimizacao-lgpd-2507.18360 (técnicas de anonimização para LGPD)
@@ -70,9 +74,9 @@ references:
   - tech-spring-boot-4-java-25 (stack tecnológica)
 
 gaps:
-  - G-001: Estratégias de anonimização não especificadas tecnicamente (apenas nomes: DELETE, ANONYMIZE, BLOCK, CRYPTO_SHRED) — ver literatura-review.md seção "Técnicas de Anonimização"
-  - G-002: Modelo de consentimento não segue ISO/IEC TS 27560:2023 (campos obrigatórios ausentes) — ver literatura-review.md seção "Consent Records"
-  - G-003: Falta mecanismo de propagação de revogação a terceiros/processadores (gap crítico, 74% de violação) — ver literatura-review.md seção "Revogação de Consentimento"
-  - G-004: Não há integração com módulo de segurança existente (ContextRegistry, LogOperationService) — ver literatura-review.md seção "Validação contra Código Atual"
-  - G-005: Não há decision records para seleção de estratégias de privacidade — ver literatura-review.md seção "Privacy Engineering"
-  - G-006: Não há uso de RAG/LLM para derivação de requisitos a partir da Lei 13.709/2018 — ver literatura-review.md seção "RE para LGPD com LLM"
+  - G-001: Estratégias de anonimização não especificadas tecnicamente (apenas nomes: DELETE, ANONYMIZE, BLOCK, CRYPTO_SHRED) — ver literatura-review.md
+  - G-002: Modelo de consentimento não segue ISO/IEC TS 27560:2023 (campos obrigatórios ausentes) — ver literatura-review.md
+  - G-003: Falta mecanismo de propagação de revogação a terceiros/processadores (gap crítico, 74% de violação) — ver literatura-review.md
+  - G-004: Não há integração com módulo de segurança existente (ContextRegistry, LogOperationService) — ver literatura-review.md
+  - G-005: Não há decision records para seleção de estratégias de privacidade — ver literatura-review.md
+  - G-006: Não há uso de RAG/LLM para derivação de requisitos a partir da Lei 13.709/2018 — ver literatura-review.md

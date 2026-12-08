@@ -2,35 +2,53 @@
 
 ## Architecture Overview
 
-Following the ia-core modular architecture (domain + 5 layers) with build-time modules integrated. This module is part of the ia-core framework, providing LGPD compliance capabilities that applications can depend on.
+LGPD compliance features integrated into the existing **ia-core-security-service** module, following ia-core domain patterns. No new framework modules are created — LGPD capabilities extend the security service layer, leveraging existing infrastructure (LogOperationService for audit, ContextRegistry for consent context).
 
-### Runtime Modules (5-layer pattern per domain)
+### Integration in ia-core-security-service
 
 ```
-ia-core-lgpd/
-├── ia-core-lgpd-model/              # JPA entities + LGPD annotations + APT processor + tests (framework module)
-├── ia-core-lgpd-service-model/      # DTOs for REST endpoints + **Maven Plugin** (lgpd:ropa, lgpd:dpia, lgpd:datamap, lgpd:verify) + tests (framework module)
-├── ia-core-lgpd-service/            # Business logic (services, rules, validators) + tests (framework module)
-├── ia-core-lgpd-rest/               # REST controllers (/lgpd/**), OpenAPI, security + tests (framework module)
-└── ia-core-lgpd-view/               # Vaadin views (DPO dashboard) + tests (framework module)
+ia-core-security-service/
+├── src/main/java/com/ia/core/security/service/
+│   ├── context/
+│   │   ├── ContextRegistry.java (existing - extended with LgpdConsentContextProvider)
+│   │   └── ...
+│   ├── log/operation/
+│   │   ├── LogOperationService.java (existing - extended for LGPD audit)
+│   │   └── ...
+│   ├── lgpd/ (NEW - LGPD compliance package)
+│   │   ├── model/ (JPA entities)
+│   │   ├── service/ (LgpdConsentService, LgpdErasureService, etc.)
+│   │   ├── rule/ (Business Rule Chain rules)
+│   │   ├── validator/ (Service Validator validators)
+│   │   └── spi/ (ErasureHandler, SubjectDataProvider, etc.)
+│   └── ...
+├── src/main/java/com/ia/core/rest/control/
+│   └── AuthenticationBaseController.java (existing - extended with /lgpd/** endpoints)
+└── src/main/resources/
+    └── db/migration/ (Flyway migrations for LGPD tables)
 ```
-
-**Framework Integration**: Applications (e.g., Biblia) add these modules as dependencies and implement SPIs (`ErasureHandler`, `SubjectDataProvider`) to customize LGPD behavior for their domain entities.
 
 ### Module Responsibilities
 
-| Module | Layer | Responsibility |
-|--------|-------|----------------|
-| `ia-core-lgpd-model` | Model | JPA entities (AuditLog, Consent, ForgettablePayload, SubjectKey), LGPD annotations (`@LgpdPersonalData`, etc.), Repository interfaces, **APT processor** generating `ropa.csv`, `dpia.md`, `data-mapping.json`, **unit/integration tests** |
-| `ia-core-lgpd-service-model` | Service Model | DTOs for REST: `ErasureRequestDTO`, `AccessExportDTO`, `ConsentHistoryDTO`, `RectificationDTO`, `PortabilityDTO`, `BreachNotificationDTO`, **Maven Plugin** with goals `lgpd:ropa`, `lgpd:dpia`, `lgpd:datamap`, `lgpd:verify` (uses annotations from model + DTOs), **tests** |
-| `ia-core-lgpd-service` | Service | `LgpdErasureService`, `LgpdRetentionScheduler`, `LgpdConsentService`, `LgpdAuditService`, `LgpdAccessService`, Business Rules (ADR-018), Service Validators (ADR-019), **tests** |
-| `ia-core-lgpd-rest` | REST | Controllers for `/lgpd/**` endpoints, exception handlers, OpenAPI documentation, security, masking, **tests** |
-| `ia-core-lgpd-view` | View | Vaadin DPO Dashboard, Consent Management UI, Audit Log Viewer, Data Mapping UI, **tests** |
-
-**Testing Principle**: Each module owns its tests (unit + integration). Test fixtures and base classes live in `src/test` of each module. Shared test utilities (Testcontainers config, builders) can be in a common `ia-core-lgpd-test-support` module if needed, but preference is module-local tests.
+| Component | Location | Responsibility |
+|-----------|----------|----------------|
+| `LgpdConsent` | ia-core-security-service/model | JPA entity for consent records (ISO/IEC TS 27560:2023 fields) |
+| `LgpdAuditAccess` | ia-core-security-service/model | JPA entity extending LogOperation for LGPD audit |
+| `LgpdForgettablePayload` | ia-core-security-service/model | External PII store for erasure/anonymization |
+| `LgpdSubjectKey` | ia-core-security-service/model | Crypto-shredding keys |
+| `RevocationRecord` | ia-core-security-service/model | Revocation propagation to third parties |
+| `LgpdConsentService` | ia-core-security-service/lgpd/service | Register, query, revoke consent |
+| `LgpdErasureService` | ia-core-security-service/lgpd/service | Erasure, anonymization, blocking, crypto-shredding |
+| `LgpdAccessService` | ia-core-security-service/lgpd/service | Data subject access requests |
+| `LgpdAuditService` | ia-core-security-service/lgpd/service | Query audit log, compliance reports |
+| `LgpdTransferService` | ia-core-security-service/lgpd/service | International transfer validation (Art. 33) |
+| `RevocationPropagationService` | ia-core-security-service/lgpd/service | Notify third parties of revocation |
+| `LogOperationService` | ia-core-security-service/log/operation | **Extended** for LGPD audit logging |
+| `ContextRegistry` | ia-core-security-service/context | **Extended** with LgpdConsentContextProvider |
+| `AuthenticationBaseController` | ia-core-rest/control | **Extended** with /lgpd/** endpoints |
 
 **Framework vs Application Responsibility**:
-- **Framework (ia-core-lgpd-*)**: Provides annotations, SPIs, services, REST endpoints, and UI components
+- **Framework (ia-core-security-service)**: Provides LGPD annotations, entities, services, REST endpoints, SPIs
 - **Applications (e.g., Biblia)**: Annotate domain entities, implement SPIs for custom behavior, configure application-specific settings
 
 ## Module Specifications

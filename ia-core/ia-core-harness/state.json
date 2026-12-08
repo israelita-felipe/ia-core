@@ -1747,412 +1747,308 @@
       },
       "lgpd-spec": {
         "tasks": {
-          "001": {
+          "1": {
             "status": "pending",
             "started_at": null,
             "completed_at": null,
             "updated_at": null,
-            "evidence": "Task pendente - change não iniciada",
+            "evidence": "Task pendente - change revisada para módulo de segurança existente",
             "markdown_sync": false
           },
-          "002": {
+          "2": {
             "status": "pending",
             "started_at": null,
             "completed_at": null,
             "updated_at": null,
-            "evidence": "Task pendente - change não iniciada",
+            "evidence": "Task pendente - change revisada para módulo de segurança existente",
             "markdown_sync": false
           },
-          "003": {
+          "3": {
             "status": "pending",
             "started_at": null,
             "completed_at": null,
             "updated_at": null,
-            "evidence": "Task pendente - change não iniciada",
+            "evidence": "Task pendente - change revisada para módulo de segurança existente",
             "markdown_sync": false
           },
-          "004": {
+          "4": {
             "status": "pending",
             "started_at": null,
             "completed_at": null,
             "updated_at": null,
-            "evidence": "Task pendente - change não iniciada",
+            "evidence": "Task pendente - change revisada para módulo de segurança existente",
             "markdown_sync": false
           },
-          "005": {
+          "5": {
             "status": "pending",
             "started_at": null,
             "completed_at": null,
             "updated_at": null,
-            "evidence": "Task pendente - change não iniciada",
+            "evidence": "Task pendente - change revisada para módulo de segurança existente",
             "markdown_sync": false
           },
-          "006": {
+          "6": {
             "status": "pending",
             "started_at": null,
             "completed_at": null,
             "updated_at": null,
-            "evidence": "Task pendente - change não iniciada",
+            "evidence": "Task pendente - change revisada para módulo de segurança existente",
             "markdown_sync": false
           },
-          "007": {
+          "7": {
             "status": "pending",
             "started_at": null,
             "completed_at": null,
             "updated_at": null,
-            "evidence": "Task pendente - change não iniciada",
+            "evidence": "Task pendente - change revisada para módulo de segurança existente",
             "markdown_sync": false
           },
-          "008": {
+          "8": {
             "status": "pending",
             "started_at": null,
             "completed_at": null,
             "updated_at": null,
-            "evidence": "Task pendente - change não iniciada",
+            "evidence": "Task pendente - change revisada para módulo de segurança existente",
             "markdown_sync": false
           },
-          "009": {
+          "9": {
             "status": "pending",
             "started_at": null,
             "completed_at": null,
             "updated_at": null,
-            "evidence": "Task pendente - change não iniciada",
+            "evidence": "Task pendente - change revisada para módulo de segurança existente",
             "markdown_sync": false
           },
-          "010": {
+          "10": {
             "status": "pending",
             "started_at": null,
             "completed_at": null,
             "updated_at": null,
-            "evidence": "Task pendente - change não iniciada",
+            "evidence": "Task pendente - change revisada para módulo de segurança existente",
             "markdown_sync": false
           },
-          "011": {
+          "11": {
             "status": "pending",
             "started_at": null,
             "completed_at": null,
             "updated_at": null,
-            "evidence": "Task pendente - change não iniciada",
+            "evidence": "Task pendente - change revisada para módulo de segurança existente",
             "markdown_sync": false
           },
-          "012": {
+          "12": {
             "status": "pending",
             "started_at": null,
             "completed_at": null,
             "updated_at": null,
-            "evidence": "Task pendente - change não iniciada",
+            "evidence": "Task pendente - change revisada para módulo de segurança existente",
             "markdown_sync": false
           },
-          "013": {
+          "13": {
             "status": "pending",
             "started_at": null,
             "completed_at": null,
             "updated_at": null,
-            "evidence": "Task pendente - change não iniciada",
+            "evidence": "Task pendente - change revisada para módulo de segurança existente",
             "markdown_sync": false
           },
-          "014": {
+          "14": {
             "status": "pending",
             "started_at": null,
             "completed_at": null,
             "updated_at": null,
-            "evidence": "Task pendente - change não iniciada",
+            "evidence": "Task pendente - change revisada para módulo de segurança existente",
             "markdown_sync": false
           },
-          "015": {
+          "15": {
             "status": "pending",
             "started_at": null,
             "completed_at": null,
             "updated_at": null,
-            "evidence": "Task pendente - change não iniciada",
+            "evidence": "Task pendente - change revisada para módulo de segurança existente",
             "markdown_sync": false
           },
-          "016": {
+          "16": {
             "status": "pending",
             "started_at": null,
             "completed_at": null,
             "updated_at": null,
-            "evidence": "Task pendente - change não iniciada",
+            "evidence": "Task pendente - change revisada para módulo de segurança existente",
             "markdown_sync": false
           },
-          "017": {
+          "17": {
             "status": "pending",
             "started_at": null,
             "completed_at": null,
             "updated_at": null,
-            "evidence": "Task pendente - change não iniciada",
+            "evidence": "Task pendente - change revisada para módulo de segurança existente",
             "markdown_sync": false
           },
-          "018": {
+          "18": {
             "status": "pending",
             "started_at": null,
             "completed_at": null,
             "updated_at": null,
-            "evidence": "Task pendente - change não iniciada",
+            "evidence": "Task pendente - change revisada para módulo de segurança existente",
             "markdown_sync": false
           },
-          "019": {
+          "19": {
             "status": "pending",
             "started_at": null,
             "completed_at": null,
             "updated_at": null,
-            "evidence": "Task pendente - change não iniciada",
+            "evidence": "Task pendente - change revisada para módulo de segurança existente",
             "markdown_sync": false
           },
-          "020": {
+          "20": {
             "status": "pending",
             "started_at": null,
             "completed_at": null,
             "updated_at": null,
-            "evidence": "Task pendente - change não iniciada",
+            "evidence": "Task pendente - change revisada para módulo de segurança existente",
             "markdown_sync": false
           },
-          "021": {
+          "21": {
             "status": "pending",
             "started_at": null,
             "completed_at": null,
             "updated_at": null,
-            "evidence": "Task pendente - change não iniciada",
+            "evidence": "Task pendente - change revisada para módulo de segurança existente",
             "markdown_sync": false
           },
-          "022": {
+          "22": {
             "status": "pending",
             "started_at": null,
             "completed_at": null,
             "updated_at": null,
-            "evidence": "Task pendente - change não iniciada",
+            "evidence": "Task pendente - change revisada para módulo de segurança existente",
             "markdown_sync": false
           },
-          "023": {
+          "23": {
             "status": "pending",
             "started_at": null,
             "completed_at": null,
             "updated_at": null,
-            "evidence": "Task pendente - change não iniciada",
+            "evidence": "Task pendente - change revisada para módulo de segurança existente",
             "markdown_sync": false
           },
-          "024": {
+          "24": {
             "status": "pending",
             "started_at": null,
             "completed_at": null,
             "updated_at": null,
-            "evidence": "Task pendente - change não iniciada",
+            "evidence": "Task pendente - change revisada para módulo de segurança existente",
             "markdown_sync": false
           },
-          "025": {
+          "25": {
             "status": "pending",
             "started_at": null,
             "completed_at": null,
             "updated_at": null,
-            "evidence": "Task pendente - change não iniciada",
+            "evidence": "Task pendente - change revisada para módulo de segurança existente",
             "markdown_sync": false
           },
-          "026": {
+          "26": {
             "status": "pending",
             "started_at": null,
             "completed_at": null,
             "updated_at": null,
-            "evidence": "Task pendente - change não iniciada",
+            "evidence": "Task pendente - change revisada para módulo de segurança existente",
             "markdown_sync": false
           },
-          "027": {
+          "27": {
             "status": "pending",
             "started_at": null,
             "completed_at": null,
             "updated_at": null,
-            "evidence": "Task pendente - change não iniciada",
+            "evidence": "Task pendente - change revisada para módulo de segurança existente",
             "markdown_sync": false
           },
-          "028": {
+          "28": {
             "status": "pending",
             "started_at": null,
             "completed_at": null,
             "updated_at": null,
-            "evidence": "Task pendente - change não iniciada",
+            "evidence": "Task pendente - change revisada para módulo de segurança existente",
             "markdown_sync": false
           },
-          "029": {
+          "29": {
             "status": "pending",
             "started_at": null,
             "completed_at": null,
             "updated_at": null,
-            "evidence": "Task pendente - change não iniciada",
+            "evidence": "Task pendente - change revisada para módulo de segurança existente",
             "markdown_sync": false
           },
-          "030": {
+          "30": {
             "status": "pending",
             "started_at": null,
             "completed_at": null,
             "updated_at": null,
-            "evidence": "Task pendente - change não iniciada",
+            "evidence": "Task pendente - change revisada para módulo de segurança existente",
             "markdown_sync": false
           },
-          "031": {
+          "31": {
             "status": "pending",
             "started_at": null,
             "completed_at": null,
             "updated_at": null,
-            "evidence": "Task pendente - change não iniciada",
+            "evidence": "Task pendente - change revisada para módulo de segurança existente",
             "markdown_sync": false
           },
-          "032": {
+          "32": {
             "status": "pending",
             "started_at": null,
             "completed_at": null,
             "updated_at": null,
-            "evidence": "Task pendente - change não iniciada",
+            "evidence": "Task pendente - change revisada para módulo de segurança existente",
             "markdown_sync": false
           },
-          "033": {
+          "33": {
             "status": "pending",
             "started_at": null,
             "completed_at": null,
             "updated_at": null,
-            "evidence": "Task pendente - change não iniciada",
+            "evidence": "Task pendente - change revisada para módulo de segurança existente",
             "markdown_sync": false
           },
-          "034": {
+          "34": {
             "status": "pending",
             "started_at": null,
             "completed_at": null,
             "updated_at": null,
-            "evidence": "Task pendente - change não iniciada",
+            "evidence": "Task pendente - change revisada para módulo de segurança existente",
             "markdown_sync": false
           },
-          "035": {
+          "35": {
             "status": "pending",
             "started_at": null,
             "completed_at": null,
             "updated_at": null,
-            "evidence": "Task pendente - change não iniciada",
+            "evidence": "Task pendente - change revisada para módulo de segurança existente",
             "markdown_sync": false
           },
-          "036": {
+          "36": {
             "status": "pending",
             "started_at": null,
             "completed_at": null,
             "updated_at": null,
-            "evidence": "Task pendente - change não iniciada",
+            "evidence": "Task pendente - change revisada para módulo de segurança existente",
             "markdown_sync": false
           },
-          "037": {
+          "37": {
             "status": "pending",
             "started_at": null,
             "completed_at": null,
             "updated_at": null,
-            "evidence": "Task pendente - change não iniciada",
+            "evidence": "Task pendente - change revisada para módulo de segurança existente",
             "markdown_sync": false
           },
-          "038": {
+          "38": {
             "status": "pending",
             "started_at": null,
             "completed_at": null,
             "updated_at": null,
-            "evidence": "Task pendente - change não iniciada",
-            "markdown_sync": false
-          },
-          "039": {
-            "status": "pending",
-            "started_at": null,
-            "completed_at": null,
-            "updated_at": null,
-            "evidence": "Task pendente - change não iniciada",
-            "markdown_sync": false
-          },
-          "040": {
-            "status": "pending",
-            "started_at": null,
-            "completed_at": null,
-            "updated_at": null,
-            "evidence": "Task pendente - change não iniciada",
-            "markdown_sync": false
-          },
-          "041": {
-            "status": "pending",
-            "started_at": null,
-            "completed_at": null,
-            "updated_at": null,
-            "evidence": "Task pendente - change não iniciada",
-            "markdown_sync": false
-          },
-          "42": {
-            "status": "pending",
-            "started_at": null,
-            "completed_at": null,
-            "updated_at": null,
-            "evidence": "Task pendente - baseada em gaps da literatura review",
-            "markdown_sync": false
-          },
-          "43": {
-            "status": "pending",
-            "started_at": null,
-            "completed_at": null,
-            "updated_at": null,
-            "evidence": "Task pendente - baseada em gaps da literatura review",
-            "markdown_sync": false
-          },
-          "44": {
-            "status": "pending",
-            "started_at": null,
-            "completed_at": null,
-            "updated_at": null,
-            "evidence": "Task pendente - baseada em gaps da literatura review",
-            "markdown_sync": false
-          },
-          "45": {
-            "status": "pending",
-            "started_at": null,
-            "completed_at": null,
-            "updated_at": null,
-            "evidence": "Task pendente - baseada em gaps da literatura review",
-            "markdown_sync": false
-          },
-          "46": {
-            "status": "pending",
-            "started_at": null,
-            "completed_at": null,
-            "updated_at": null,
-            "evidence": "Task pendente - baseada em gaps da literatura review",
-            "markdown_sync": false
-          },
-          "47": {
-            "status": "pending",
-            "started_at": null,
-            "completed_at": null,
-            "updated_at": null,
-            "evidence": "Task pendente - baseada em gaps da literatura review",
-            "markdown_sync": false
-          },
-          "48": {
-            "status": "pending",
-            "started_at": null,
-            "completed_at": null,
-            "updated_at": null,
-            "evidence": "Task pendente - baseada em gaps da literatura review",
-            "markdown_sync": false
-          },
-          "49": {
-            "status": "pending",
-            "started_at": null,
-            "completed_at": null,
-            "updated_at": null,
-            "evidence": "Task pendente - baseada em gaps da literatura review",
-            "markdown_sync": false
-          },
-          "50": {
-            "status": "pending",
-            "started_at": null,
-            "completed_at": null,
-            "updated_at": null,
-            "evidence": "Task pendente - baseada em gaps da literatura review",
-            "markdown_sync": false
-          },
-          "51": {
-            "status": "pending",
-            "started_at": null,
-            "completed_at": null,
-            "updated_at": null,
-            "evidence": "Task pendente - baseada em gaps da literatura review",
+            "evidence": "Task pendente - change revisada para módulo de segurança existente",
             "markdown_sync": false
           }
         },

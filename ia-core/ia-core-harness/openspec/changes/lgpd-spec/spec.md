@@ -44,40 +44,28 @@ Key findings from **official LGPD text**:
 
 ## Proposed Solution
 
-Create an **LGPD Compliance Module** for the **ia-core framework** following the **ia-core 5-layer domain pattern** (`ia-core-lgpd-{model,service-model,service,rest,view}`) with build-time capabilities integrated. This module will be part of the ia-core framework, allowing any application built on top of ia-core to use LGPD compliance features by simply adding the appropriate dependencies.
+Integrate **LGPD Compliance features** into the existing **ia-core-security-service** module, following the ia-core domain patterns (BaseEntity, TSID, @SuperBuilder, @HasVersion, Business Rule Chain, Service Validator, Translator, Domain Events). No new framework modules are created — LGPD capabilities are added as extensions to the security service layer, leveraging existing infrastructure (LogOperationService for audit, ContextRegistry for consent context).
 
-### Module Structure (5 Modules)
+### Integration Points in ia-core-security-service
 
-```
-ia-core-lgpd/
-├── ia-core-lgpd-model/              # JPA entities + 10 LGPD annotations + APT processor + tests (framework module)
-├── ia-core-lgpd-service-model/      # DTOs + Maven Plugin (lgpd:ropa, lgpd:dpia, lgpd:datamap, lgpd:verify) + tests (framework module)
-├── ia-core-lgpd-service/            # Business logic, rules (ADR-018), validators (ADR-019) + tests (framework module)
-├── ia-core-lgpd-rest/               # REST controllers (20+ endpoints), OpenAPI, security + tests (framework module)
-└── ia-core-lgpd-view/               # Vaadin views (DPO dashboard), MVVM + tests (framework module)
-```
+| Area | Integration | Description |
+|------|-------------|-------------|
+| Model | New JPA entities | `LgpdConsent`, `LgpdAuditAccess`, `LgpdForgettablePayload`, `LgpdSubjectKey`, `RevocationRecord` |
+| Service | New services | `LgpdConsentService`, `LgpdErasureService`, `LgpdAccessService`, `LgpdAuditService`, `LgpdTransferService`, `RevocationPropagationService` |
+| Audit | Extend LogOperationService | LGPD audit operations logged via existing LogOperation infrastructure |
+| Context | Extend ContextRegistry | `LgpdConsentContextProvider` implements ContextProvider |
+| REST | Extend AuthenticationBaseController | LGPD endpoints under `/lgpd/**` requiring ROLE_DPO |
+| Business Rules | ADR-018 Business Rule Chain | 7 LGPD-specific rules (consent, minimization, special category, minor consent, retention, automated decision, international transfer) |
+| Validation | ADR-019 Service Validator | Dynamic LGPD validation registration |
+| I18n | ADR-003 Translator | All messages via `lgpd.*` keys (pt_BR/en_US) |
 
-**Framework Integration**: Applications (e.g., Biblia) will add these modules as dependencies and implement SPIs (`ErasureHandler`, `SubjectDataProvider`) to customize LGPD behavior for their domain entities.
+### Build-Time Capabilities (APT Processor)
 
-### 1. ia-core-lgpd-model (Annotations + Entities + APT Processor)
-- **10 LGPD Annotations**: `@LgpdPersonalData`, `@LgpdDataSubjects`, `@LgpdLegalBasis`, `@LgpdRetention`, `@LgpdErasable`, `@LgpdConsent`, `@LgpdDpo`, `@LgpdAutomatedDecision`, `@LgpdInternationalTransfer`
-- **JPA Entities**: `LgpdAuditAccess`, `LgpdConsent`, `LgpdForgettablePayload`, `LgpdSubjectKey`
-- **Flyway Migrations**: Reference SQL for all tables
-- **Repositories**: Spring Data JPA interfaces
-- **APT Processor**: Generates `ropa.csv` (Art. 37), `dpia.md` (Art. 38), `data-mapping.json` during `mvn compile`
+An annotation processor generates `ropa.csv` (Art. 37), `dpia.md` (Art. 38), and `data-mapping.json` during `mvn compile`, reading `@Lgpd*` annotations from domain entities.
 
-### 2. ia-core-lgpd-service-model (DTOs + Maven Plugin)
-- **DTO Records**: 20+ records for all REST payloads
-- **Maven Plugin**: Goals `lgpd:ropa`, `lgpd:dpia`, `lgpd:datamap`, `lgpd:verify` (CI gate)
+### Framework Integration
 
-### 3. ia-core-lgpd-service (Business Logic)
-- **Services**: `LgpdErasureService`, `LgpdRetentionScheduler`, `LgpdConsentService`, `LgpdAccessService`, `LgpdAuditService`
-- **SPIs**: `ErasureHandler`, `SubjectDataProvider`, `ForgettablePayloadStore`, `SubjectKeyStore` - Applications implement these to customize LGPD behavior for their domain entities
-- **Business Rules (ADR-018)**: 7 LGPD-specific rules that applications can extend
-- **Service Validators (ADR-019)**: Dynamic LGPD validation registration
-- **Translator (ADR-003)**: All messages via `lgpd.*` keys (pt_BR/en_US) - Applications can override translations
-
-### 4. ia-core-lgpd-rest (REST Endpoints)
+Applications (e.g., Biblia) annotate their domain entities with `@LgpdPersonalData`, `@LgpdConsent`, etc., and implement SPIs (`ErasureHandler`, `SubjectDataProvider`) to customize LGPD behavior for their domain entities.
 - **20+ Endpoints**: All 9 Art. 18 rights + Art. 19, 20, 33, 37, 38, 46, 48
 - **Security**: `ROLE_DPO` required, startup WARN if unsecured
 - **OpenAPI**: Full documentation with LGPD article tags
