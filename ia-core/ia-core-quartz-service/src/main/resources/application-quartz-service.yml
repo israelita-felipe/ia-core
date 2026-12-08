@@ -23,7 +23,7 @@ ia-core:
 
     job-store:
       class: "org.quartz.impl.jdbcjobstore.JobStoreTX"
-      driver-delegate-class: "org.quartz.impl.jdbcjobstore.HSQLDBDelegate"
+      driver-delegate-class: "com.ia.core.quartz.jdbcjobstore.CoreHSQLDBDelegate"
       table-prefix: "QUARTZ.QRTZ_"
       use-properties: false
       misfire-threshold: 60000ms

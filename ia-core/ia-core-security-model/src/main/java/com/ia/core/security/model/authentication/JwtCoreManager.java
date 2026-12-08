@@ -4,6 +4,7 @@ import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.io.Decoders;
 import io.jsonwebtoken.security.Keys;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.stereotype.Service;
 
 import javax.crypto.SecretKey;
 import java.util.Collection;
@@ -18,52 +19,29 @@ import java.util.Objects;
  *
  * @since 1.0
  */
+@Service
 public class JwtCoreManager
     implements JwtManager {
 
     private static final String CLAIM_FUNCTIONALITIES_KEY = "claim.functionalities";
     private static final String CLAIM_USER_NAME_KEY = "claim.userName";
-    private static volatile SecretKey signingKey;
-    /**
-     * Instância singleton com thread-safety garantida via volatile e double-checked locking.
-     * <p>
-     * O modificador volatile garante visibilidade entre threads. O double-checked locking
-     * evita a criação de múltiplas instâncias em ambientes concorrentes.
-     *
-     * @bugfix SECURITY: Tornado thread-safe com volatile + double-checked locking
-     * (era race condition em get())
-     */
-    private static volatile JwtCoreManager INSTANCE = null;
-    @Value("${jwt.secret:hvIRaPetw4yPjt65kITgF45T6UJ21ss7ppYhBnff55Tttredc9tty}")
-    private String secret = "hvIRaPetw4yPjt65kITgF45T6UJ21ss7ppYhBnff55Tttredc9tty";
+    private final SecretKey signingKey;
 
     /**
-     * Construtor privado para singleton.
+     * Construtor público para injeção de dependência via Spring.
      * <p>
-     * Impede instanciação externa. A inicialização é lazy (na primeira chamada a get()).
+     * O parâmetro secret é injetado via @Value da propriedade jwt.secret.
+     * A propriedade é obrigatória e não possui valor default por segurança.
      *
-     * @bugfix SECURITY: Adicionada documentação de segurança para construtor privado
+     * @param secret chave secreta JWT configurada via propriedade jwt.secret
      */
-    private JwtCoreManager() {
-        // Construtor privado para singleton
-    }
-
-    /**
-     * Retorna a instância singleton de forma thread-safe.
-     * <p>
-     * Usa double-checked locking para performance e segurança de threads.
-     *
-     * @return instância única de JwtCoreManager
-     */
-    public static JwtCoreManager get() {
-        if (INSTANCE == null) {
-            synchronized (JwtCoreManager.class) {
-                if (INSTANCE == null) {
-                    INSTANCE = new JwtCoreManager();
-                }
-            }
+    public JwtCoreManager(@Value("${jwt.secret}") String secret) {
+        Objects.requireNonNull(secret, "secret não pode ser null");
+        if (secret.isBlank()) {
+            throw new IllegalArgumentException("jwt.secret não pode estar em branco");
         }
-        return INSTANCE;
+        byte[] bytes = Decoders.BASE64.decode(secret);
+        this.signingKey = Keys.hmacShaKeyFor(bytes);
     }
 
     @Override
@@ -85,7 +63,7 @@ public class JwtCoreManager
             .subject(userCode)
             .issuedAt(currentDate)
             .expiration(expirationDate)
-            .signWith(getKey(getSecret()))
+            .signWith(signingKey)
             .compact();
         return token;
     }
@@ -103,7 +81,7 @@ public class JwtCoreManager
             .subject(userCode)
             .issuedAt(currentDate)
             .expiration(expirationDate)
-            .signWith(getKey(getSecret()))
+            .signWith(signingKey)
             .compact();
         return token;
     }
@@ -124,7 +102,7 @@ public class JwtCoreManager
         Objects.requireNonNull(token, "Token não pode ser null");
 
         return Jwts.parser()
-            .verifyWith(getKey(getSecret()))
+            .verifyWith(signingKey)
             .build()
             .parseSignedClaims(token)
             .getPayload()
@@ -132,32 +110,12 @@ public class JwtCoreManager
     }
 
 
-    public SecretKey getKey(String secret) {
-        if (signingKey != null) {
-            return signingKey;
-        }
-        byte[] bytes = Decoders.BASE64.decode(secret);
-        return signingKey = Keys.hmacShaKeyFor(bytes);
-    }
-
-    /**
-     * @return {@link #secret}
-     * @throws IllegalStateException if jwt.secret property is not configured
-     */
-    public String getSecret() {
-        if (secret == null || secret.isBlank()) {
-            throw new IllegalStateException(
-                "JWT secret not configured. Set the 'jwt.secret' property with a secure Base64-encoded key.");
-        }
-        return secret;
-    }
-
     @Override
     public String getUserCodeFromJWT(String token) {
         Objects.requireNonNull(token, "Token não pode ser null");
 
         return Jwts.parser()
-            .verifyWith(getKey(getSecret()))
+            .verifyWith(signingKey)
             .build()
             .parseSignedClaims(token)
             .getPayload()
@@ -169,7 +127,7 @@ public class JwtCoreManager
         Objects.requireNonNull(token, "Token não pode ser null");
 
         return Jwts.parser()
-            .verifyWith(getKey(getSecret()))
+            .verifyWith(signingKey)
             .build()
             .parseSignedClaims(token)
             .getPayload()
@@ -184,7 +142,7 @@ public class JwtCoreManager
 
         try {
             Jwts.parser()
-                .verifyWith(getKey(getSecret()))
+                .verifyWith(signingKey)
                 .build()
                 .parseSignedClaims(token);
             return true;
@@ -210,5 +168,24 @@ public class JwtCoreManager
     public boolean validateRefreshToken(String token) {
         // Refresh tokens use the same validation logic as access tokens
         return validateToken(token);
+    }
+
+    @Override
+    public long getExpirationFromToken(String token) {
+        Objects.requireNonNull(token, "Token não pode ser null");
+        try {
+            return Jwts.parser()
+                .verifyWith(signingKey)
+                .build()
+                .parseSignedClaims(token)
+                .getPayload()
+                .getExpiration()
+                .getTime();
+        } catch (io.jsonwebtoken.ExpiredJwtException e) {
+            // Token expirado - retorna a data de expiração mesmo assim
+            return e.getClaims().getExpiration().getTime();
+        } catch (Exception e) {
+            return -1;
+        }
     }
 }

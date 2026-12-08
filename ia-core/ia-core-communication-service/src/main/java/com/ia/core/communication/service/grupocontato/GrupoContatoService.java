@@ -5,7 +5,6 @@ import com.ia.core.communication.service.model.grupocontato.GrupoContatoUseCase;
 import com.ia.core.communication.service.model.grupocontato.dto.GrupoContatoDTO;
 import com.ia.core.communication.service.model.grupocontato.dto.GrupoContatoTranslator;
 import com.ia.core.security.service.CrudSecuredBaseService;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
 /**
@@ -13,11 +12,12 @@ import org.springframework.stereotype.Service;
  *
  * @author Israel Araújo
  */
-@Slf4j
 @Service
 public class GrupoContatoService
   extends CrudSecuredBaseService<GrupoContato, GrupoContatoDTO>
   implements GrupoContatoUseCase {
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(GrupoContatoService.class);
+
 
   public GrupoContatoService(GrupoContatoServiceConfig config) {
     super(config);

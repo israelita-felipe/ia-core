@@ -4,7 +4,6 @@ import com.ia.core.quartz.service.SchedulerJobManagementService;
 import com.ia.core.quartz.service.SchedulerListenerService;
 import jakarta.annotation.PostConstruct;
 import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
 import org.quartz.Scheduler;
 import org.springframework.stereotype.Component;
 
@@ -19,10 +18,11 @@ import org.springframework.stereotype.Component;
  * @see SchedulerListenerService
  * @since 1.0
  */
-@Slf4j
 @Component
 @RequiredArgsConstructor
 public class SchedulerRegistry {
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(SchedulerRegistry.class);
+
 
     /**
      * Serviço de gerenciamento de jobs.

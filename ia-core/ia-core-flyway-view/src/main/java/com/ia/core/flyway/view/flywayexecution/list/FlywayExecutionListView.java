@@ -1,8 +1,11 @@
 package com.ia.core.flyway.view.flywayexecution.list;
 
 import com.ia.core.flyway.service.model.flywayexecution.dto.FlywayExecutionDTO;
+import com.ia.core.flyway.service.model.flywayexecution.dto.FlywayExecutionTranslator;
+import com.ia.core.service.translator.CoreApplicationTranslator;
 import com.ia.core.view.components.list.ListView;
 import com.ia.core.view.components.list.viewModel.IListViewModel;
+import com.ia.core.view.components.dialog.factory.ViewFactory;
 
 /**
  * ListView para exibir a lista de execuções do Flyway.
@@ -23,34 +26,37 @@ public class FlywayExecutionListView<T extends FlywayExecutionDTO<?>>
     @Override
     protected void createColumns() {
         addColumn((T execution) -> execution.getId())
-            .setHeader("Rank")
+            .setHeader($(FlywayExecutionTranslator.RANK))
             .setSortable(true);
 
         addColumn((T execution) -> execution.getMigrationVersion())
-            .setHeader("Versão")
+            .setHeader($(FlywayExecutionTranslator.VERSION))
             .setSortable(true);
 
         addColumn((T execution) -> execution.getDescription())
-            .setHeader("Descrição")
+            .setHeader($(FlywayExecutionTranslator.DESCRIPTION))
             .setSortable(true);
 
         addColumn((T execution) -> execution.getType())
-            .setHeader("Tipo");
+            .setHeader($(FlywayExecutionTranslator.TYPE));
 
         addColumn((T execution) -> execution.getScript())
-            .setHeader("Script");
+            .setHeader($(FlywayExecutionTranslator.SCRIPT));
 
         addColumn((T execution) -> execution.getInstalledBy())
-            .setHeader("Executado por");
+            .setHeader($(FlywayExecutionTranslator.INSTALLED_BY));
 
         addColumn((T execution) -> execution.getInstalledOn())
-            .setHeader("Data");
+            .setHeader($(FlywayExecutionTranslator.INSTALLED_ON));
 
         addColumn((T execution) -> execution.getExecutionTime())
-            .setHeader("Tempo (ms)");
+            .setHeader($(FlywayExecutionTranslator.EXECUTION_TIME));
 
-        addColumn((T execution) -> execution.getSuccess() ? "✓ Sucesso" : "✗ Falha")
-            .setHeader("Status")
+        addColumn((T execution) -> execution.getSuccess()
+            ? $(FlywayExecutionTranslator.STATUS_SUCCESS)
+            : $(FlywayExecutionTranslator.STATUS_FAILURE))
+            .setHeader($(FlywayExecutionTranslator.STATUS))
             .setSortable(true);
+        getColumns().forEach(column -> column.setAutoWidth(true));
     }
 }

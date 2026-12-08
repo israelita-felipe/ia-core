@@ -2,8 +2,6 @@ package com.ia.core.model.filter;
 
 import com.ia.core.model.util.DateTimeUtils;
 import com.ia.core.model.util.EnumUtils;
-import lombok.extern.slf4j.Slf4j;
-
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
@@ -28,7 +26,6 @@ import java.util.Optional;
  * @see Operator
  * @since 1.0.0
  */
-@Slf4j
 public enum FieldType {
   /**
    * Tipo {@link Boolean}.
@@ -74,7 +71,7 @@ public enum FieldType {
                                  DateTimeUtils.DATE_FORMATTER);
         }
       } catch (Exception e) {
-        log.error("Erro ao fazer parse de DATE: {}",
+        logger.error("Erro ao fazer parse de DATE: {}",
                   e.getLocalizedMessage());
       }
       return super.parse(value);
@@ -94,7 +91,7 @@ public enum FieldType {
                                  DateTimeUtils.TIME_FORMATTER);
         }
       } catch (Exception e) {
-        log.error("Erro ao fazer parse de TIME: {}",
+        logger.error("Erro ao fazer parse de TIME: {}",
                   e.getLocalizedMessage());
       }
       return super.parse(value);
@@ -115,7 +112,7 @@ public enum FieldType {
                                      DateTimeUtils.DATE_TIME_FORMATTER);
         }
       } catch (Exception e) {
-        log.error("Erro ao fazer parse de DATETIME: {}",
+        logger.error("Erro ao fazer parse de DATETIME: {}",
                   e.getLocalizedMessage());
       }
       return super.parse(value);
@@ -148,7 +145,7 @@ public enum FieldType {
         return Long.parseLong(Optional.ofNullable(value)
             .map(Object::toString).orElse("0"));
       } catch (NumberFormatException e) {
-        log.error("Erro ao fazer parse de LONG: {}",
+        logger.error("Erro ao fazer parse de LONG: {}",
                   e.getLocalizedMessage());
         return 0L;
       }
@@ -169,7 +166,7 @@ public enum FieldType {
         return Integer.parseInt(Optional.ofNullable(value)
             .map(Object::toString).orElse("0"));
       } catch (NumberFormatException e) {
-        log.error("Erro ao fazer parse de INTEGER: {}",
+        logger.error("Erro ao fazer parse de INTEGER: {}",
                   e.getLocalizedMessage());
         return 0;
       }
@@ -190,7 +187,7 @@ public enum FieldType {
         return Double.parseDouble(Optional.ofNullable(value)
             .map(Object::toString).orElse("0.0"));
       } catch (NumberFormatException e) {
-        log.error("Erro ao fazer parse de DOUBLE: {}",
+        logger.error("Erro ao fazer parse de DOUBLE: {}",
                   e.getLocalizedMessage());
         return 0.0;
       }
@@ -210,7 +207,7 @@ public enum FieldType {
           return EnumUtils.deserialize((String) value);
         }
       } catch (ClassNotFoundException e) {
-        log.error("Erro ao fazer parse de ENUM: {}",
+        logger.error("Erro ao fazer parse de ENUM: {}",
                   e.getLocalizedMessage());
       }
       return super.parse(value);
@@ -223,6 +220,8 @@ public enum FieldType {
    * Útil para filtros que precisam passar objetos diretamente.
    */
   OBJECT;
+
+  private static final org.slf4j.Logger logger = org.slf4j.LoggerFactory.getLogger(FieldType.class);
 
   /**
    * Faz parsing do valor para o tipo de campo correspondente.

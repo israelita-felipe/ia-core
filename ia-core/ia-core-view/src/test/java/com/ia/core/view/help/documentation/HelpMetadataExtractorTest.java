@@ -1,13 +1,16 @@
 package com.ia.core.view.help.documentation;
 
+import com.ia.core.view.components.dialog.factory.ViewFactory;
 import com.ia.core.view.components.form.FormView;
 import com.ia.core.view.components.form.viewModel.FormViewModel;
 import com.ia.core.view.components.form.viewModel.FormViewModelConfig;
+import com.ia.core.view.help.dialog.HelpDialogViewFactory;
 import com.vaadin.flow.component.textfield.TextField;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.*;
 
 /**
  * Testes para HelpMetadataExtractor.
@@ -168,7 +171,7 @@ class HelpMetadataExtractorTest {
         private TextField emailField;
 
         TestFormView() {
-            super(new TestFormViewModel());
+            super(new TestFormViewModel(), createViewFactory());
 
             nomeField = new TextField("Nome");
             emailField = new TextField("Email");
@@ -194,6 +197,13 @@ class HelpMetadataExtractorTest {
         public String getHelpDescription() {
             return "Descrição detalhada da view de teste";
         }
+    }
+
+    private static ViewFactory createViewFactory() {
+        ViewFactory factory = mock(ViewFactory.class);
+        HelpDialogViewFactory helpFactory = mock(HelpDialogViewFactory.class);
+        when(factory.help()).thenReturn(helpFactory);
+        return factory;
     }
 
     /**

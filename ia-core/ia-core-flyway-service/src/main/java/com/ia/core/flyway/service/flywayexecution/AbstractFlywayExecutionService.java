@@ -24,7 +24,6 @@ import com.ia.core.service.mapper.SearchRequestMapper;
 import com.ia.core.service.repository.BaseEntityRepository;
 import com.ia.core.service.translator.Translator;
 import lombok.Getter;
-import lombok.extern.slf4j.Slf4j;
 import org.flywaydb.core.api.output.MigrateResult;
 import org.springframework.ai.tool.annotation.Tool;
 import org.springframework.ai.tool.annotation.ToolParam;
@@ -44,12 +43,13 @@ import java.util.Set;
  * @see FlywayExecutionUseCase
  * @since 1.0.0
  */
-@Slf4j
 public abstract class AbstractFlywayExecutionService<T extends FlywayExecution, D extends FlywayExecutionDTO<T>>
     implements FindSecuredBaseService<T, D>,
     ListSecuredBaseService<T, D>,
     CountSecuredBaseService<T, D>,
     FlywayExecutionUseCase<T, D> {
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(AbstractFlywayExecutionService.class);
+
 
     /**
      * Configuração

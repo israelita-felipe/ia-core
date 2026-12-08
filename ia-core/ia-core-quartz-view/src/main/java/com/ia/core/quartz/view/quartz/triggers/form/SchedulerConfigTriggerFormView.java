@@ -6,6 +6,7 @@ import com.ia.core.view.components.form.FormView;
 import com.ia.core.view.components.form.viewModel.IFormViewModel;
 import com.vaadin.flow.component.datetimepicker.DateTimePicker;
 import com.vaadin.flow.component.textfield.TextField;
+import com.ia.core.view.components.dialog.factory.ViewFactory;
 
 
 /**
@@ -23,8 +24,8 @@ public class SchedulerConfigTriggerFormView
   /**
    * @param viewModel
    */
-  public SchedulerConfigTriggerFormView(IFormViewModel<SchedulerConfigTriggerDTO> viewModel) {
-    super(viewModel);
+  public SchedulerConfigTriggerFormView(IFormViewModel<SchedulerConfigTriggerDTO> viewModel, ViewFactory viewFactory) {
+    super(viewModel, viewFactory);
   }
 
   @Override

@@ -6,7 +6,6 @@ import com.ia.core.service.configuracao.ConfigurationProvider;
 import com.ia.core.service.configuracao.ConfigPropertyUtils;
 import com.ia.core.service.configuracao.dto.ConfiguracaoSistemaDTO;
 import lombok.Getter;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.stereotype.Component;
 
@@ -24,10 +23,11 @@ import java.util.Set;
  * @author Israel Araújo
  * @since 1.0.0
  */
-@Slf4j
 @Component
 @EnableConfigurationProperties(CommunicationProperties.class)
 public class CommunicationConfigurationProvider implements ConfigurationProvider {
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(CommunicationConfigurationProvider.class);
+
 
     private static final Set<String> ALLOWED_CHAVES = Set.of(
         CommunicationPropertiesConstants.SMS_ENABLED,
@@ -63,6 +63,19 @@ public class CommunicationConfigurationProvider implements ConfigurationProvider
          CommunicationPropertiesConstants.TELEGRAM_CHAT_ID,
          CommunicationPropertiesConstants.TELEGRAM_ENABLE_HTML,
          CommunicationPropertiesConstants.TELEGRAM_TIMEOUT,
+         CommunicationPropertiesConstants.FACEBOOK_ENABLED,
+         CommunicationPropertiesConstants.FACEBOOK_API_URL,
+         CommunicationPropertiesConstants.FACEBOOK_PAGE_ACCESS_TOKEN,
+         CommunicationPropertiesConstants.FACEBOOK_PAGE_ID,
+         CommunicationPropertiesConstants.TWITTER_X_ENABLED,
+         CommunicationPropertiesConstants.TWITTER_X_API_URL,
+         CommunicationPropertiesConstants.TWITTER_X_ACCESS_TOKEN,
+         CommunicationPropertiesConstants.TWITTER_X_API_VERSION,
+         CommunicationPropertiesConstants.INSTAGRAM_ENABLED,
+         CommunicationPropertiesConstants.INSTAGRAM_API_URL,
+         CommunicationPropertiesConstants.INSTAGRAM_ACCESS_TOKEN,
+         CommunicationPropertiesConstants.INSTAGRAM_IG_USER_ID,
+         CommunicationPropertiesConstants.INSTAGRAM_PAGE_ID,
         CommunicationPropertiesConstants.NOTIFICATION_DEFAULT_CHANNEL,
         CommunicationPropertiesConstants.NOTIFICATION_ASYNC_ENABLED,
         CommunicationPropertiesConstants.NOTIFICATION_RETRY_ATTEMPTS,
@@ -124,7 +137,10 @@ public class CommunicationConfigurationProvider implements ConfigurationProvider
                  CommunicationPropertiesConstants.EMAIL_USE_TLS,
                  CommunicationPropertiesConstants.NOTIFICATION_ASYNC_ENABLED,
                  CommunicationPropertiesConstants.NOTIFICATION_TEMPLATES_ENABLED,
-                 CommunicationPropertiesConstants.TELEGRAM_ENABLE_HTML:
+                 CommunicationPropertiesConstants.TELEGRAM_ENABLE_HTML,
+                 CommunicationPropertiesConstants.FACEBOOK_ENABLED,
+                 CommunicationPropertiesConstants.TWITTER_X_ENABLED,
+                 CommunicationPropertiesConstants.INSTAGRAM_ENABLED:
                 if (config.getValor() != null) {
                     Boolean.parseBoolean(config.getValor());
                 }
@@ -165,6 +181,9 @@ public class CommunicationConfigurationProvider implements ConfigurationProvider
         CommunicationProperties.EmailConfig email = communicationProperties.getEmail();
         CommunicationProperties.WhatsAppConfig whatsapp = communicationProperties.getWhatsapp();
         CommunicationProperties.TelegramConfig telegram = communicationProperties.getTelegram();
+        CommunicationProperties.FacebookConfig facebook = communicationProperties.getFacebook();
+        CommunicationProperties.TwitterXConfig twitterX = communicationProperties.getTwitterX();
+        CommunicationProperties.InstagramConfig instagram = communicationProperties.getInstagram();
         CommunicationProperties.NotificationConfig notification = communicationProperties.getNotification();
 
         switch (chave) {
@@ -201,6 +220,19 @@ public class CommunicationConfigurationProvider implements ConfigurationProvider
             case CommunicationPropertiesConstants.TELEGRAM_CHAT_ID -> telegram.setChatId(valor);
             case CommunicationPropertiesConstants.TELEGRAM_ENABLE_HTML -> telegram.setEnableHtml(Boolean.parseBoolean(valor));
             case CommunicationPropertiesConstants.TELEGRAM_TIMEOUT -> telegram.setTimeout(Integer.parseInt(valor));
+            case CommunicationPropertiesConstants.FACEBOOK_ENABLED -> facebook.setEnabled(Boolean.parseBoolean(valor));
+            case CommunicationPropertiesConstants.FACEBOOK_API_URL -> facebook.setApiUrl(valor);
+            case CommunicationPropertiesConstants.FACEBOOK_PAGE_ACCESS_TOKEN -> facebook.setPageAccessToken(valor);
+            case CommunicationPropertiesConstants.FACEBOOK_PAGE_ID -> facebook.setPageId(valor);
+            case CommunicationPropertiesConstants.TWITTER_X_ENABLED -> twitterX.setEnabled(Boolean.parseBoolean(valor));
+            case CommunicationPropertiesConstants.TWITTER_X_API_URL -> twitterX.setApiUrl(valor);
+            case CommunicationPropertiesConstants.TWITTER_X_ACCESS_TOKEN -> twitterX.setAccessToken(valor);
+            case CommunicationPropertiesConstants.TWITTER_X_API_VERSION -> twitterX.setApiVersion(valor);
+            case CommunicationPropertiesConstants.INSTAGRAM_ENABLED -> instagram.setEnabled(Boolean.parseBoolean(valor));
+            case CommunicationPropertiesConstants.INSTAGRAM_API_URL -> instagram.setApiUrl(valor);
+            case CommunicationPropertiesConstants.INSTAGRAM_ACCESS_TOKEN -> instagram.setAccessToken(valor);
+            case CommunicationPropertiesConstants.INSTAGRAM_IG_USER_ID -> instagram.setIgUserId(valor);
+            case CommunicationPropertiesConstants.INSTAGRAM_PAGE_ID -> instagram.setPageId(valor);
             case CommunicationPropertiesConstants.NOTIFICATION_DEFAULT_CHANNEL -> notification.setDefaultChannel(valor);
             case CommunicationPropertiesConstants.NOTIFICATION_ASYNC_ENABLED -> notification.setAsyncEnabled(Boolean.parseBoolean(valor));
             case CommunicationPropertiesConstants.NOTIFICATION_RETRY_ATTEMPTS -> notification.setRetryAttempts(Integer.parseInt(valor));
@@ -225,6 +257,9 @@ public class CommunicationConfigurationProvider implements ConfigurationProvider
         CommunicationProperties.EmailConfig email = communicationProperties.getEmail();
         CommunicationProperties.WhatsAppConfig whatsapp = communicationProperties.getWhatsapp();
         CommunicationProperties.TelegramConfig telegram = communicationProperties.getTelegram();
+        CommunicationProperties.FacebookConfig facebook = communicationProperties.getFacebook();
+        CommunicationProperties.TwitterXConfig twitterX = communicationProperties.getTwitterX();
+        CommunicationProperties.InstagramConfig instagram = communicationProperties.getInstagram();
         CommunicationProperties.NotificationConfig notification = communicationProperties.getNotification();
 
         // SMS
@@ -268,6 +303,25 @@ public class CommunicationConfigurationProvider implements ConfigurationProvider
         add(configs, CommunicationPropertiesConstants.TELEGRAM_ENABLE_HTML, telegram.isEnableHtml(), TipoConfiguracao.BOOLEAN, "Telegram", "Habilitar HTML", false);
         add(configs, CommunicationPropertiesConstants.TELEGRAM_TIMEOUT, telegram.getTimeout(), TipoConfiguracao.INTEGER, "Telegram", "Timeout em milissegundos", false);
 
+        // Facebook
+        add(configs, CommunicationPropertiesConstants.FACEBOOK_ENABLED, facebook.isEnabled(), TipoConfiguracao.BOOLEAN, "Facebook", "Habilitar Facebook", false);
+        add(configs, CommunicationPropertiesConstants.FACEBOOK_API_URL, facebook.getApiUrl(), TipoConfiguracao.STRING, "Facebook", "URL da API", true);
+        add(configs, CommunicationPropertiesConstants.FACEBOOK_PAGE_ACCESS_TOKEN, facebook.getPageAccessToken(), TipoConfiguracao.STRING, "Facebook", "Token da página", false);
+        add(configs, CommunicationPropertiesConstants.FACEBOOK_PAGE_ID, facebook.getPageId(), TipoConfiguracao.STRING, "Facebook", "ID da página", true);
+
+        // Twitter/X
+        add(configs, CommunicationPropertiesConstants.TWITTER_X_ENABLED, twitterX.isEnabled(), TipoConfiguracao.BOOLEAN, "Twitter/X", "Habilitar Twitter/X", false);
+        add(configs, CommunicationPropertiesConstants.TWITTER_X_API_URL, twitterX.getApiUrl(), TipoConfiguracao.STRING, "Twitter/X", "URL da API", true);
+        add(configs, CommunicationPropertiesConstants.TWITTER_X_ACCESS_TOKEN, twitterX.getAccessToken(), TipoConfiguracao.STRING, "Twitter/X", "Token de acesso", false);
+        add(configs, CommunicationPropertiesConstants.TWITTER_X_API_VERSION, twitterX.getApiVersion(), TipoConfiguracao.STRING, "Twitter/X", "Versão da API", true);
+
+        // Instagram
+        add(configs, CommunicationPropertiesConstants.INSTAGRAM_ENABLED, instagram.isEnabled(), TipoConfiguracao.BOOLEAN, "Instagram", "Habilitar Instagram", false);
+        add(configs, CommunicationPropertiesConstants.INSTAGRAM_API_URL, instagram.getApiUrl(), TipoConfiguracao.STRING, "Instagram", "URL da API", true);
+        add(configs, CommunicationPropertiesConstants.INSTAGRAM_ACCESS_TOKEN, instagram.getAccessToken(), TipoConfiguracao.STRING, "Instagram", "Token de acesso", false);
+        add(configs, CommunicationPropertiesConstants.INSTAGRAM_IG_USER_ID, instagram.getIgUserId(), TipoConfiguracao.STRING, "Instagram", "ID do usuário", true);
+        add(configs, CommunicationPropertiesConstants.INSTAGRAM_PAGE_ID, instagram.getPageId(), TipoConfiguracao.STRING, "Instagram", "ID da página", true);
+
         // Notificações gerais
         add(configs, CommunicationPropertiesConstants.NOTIFICATION_DEFAULT_CHANNEL, notification.getDefaultChannel(), TipoConfiguracao.STRING, "Notificações", "Canal padrão", false);
         add(configs, CommunicationPropertiesConstants.NOTIFICATION_ASYNC_ENABLED, notification.isAsyncEnabled(), TipoConfiguracao.BOOLEAN, "Notificações", "Envio assíncrono", false);
@@ -294,6 +348,9 @@ public class CommunicationConfigurationProvider implements ConfigurationProvider
         CommunicationProperties.EmailConfig email = communicationProperties.getEmail();
         CommunicationProperties.WhatsAppConfig whatsapp = communicationProperties.getWhatsapp();
         CommunicationProperties.TelegramConfig telegram = communicationProperties.getTelegram();
+        CommunicationProperties.FacebookConfig facebook = communicationProperties.getFacebook();
+        CommunicationProperties.TwitterXConfig twitterX = communicationProperties.getTwitterX();
+        CommunicationProperties.InstagramConfig instagram = communicationProperties.getInstagram();
         CommunicationProperties.NotificationConfig notification = communicationProperties.getNotification();
 
         // SMS
@@ -336,6 +393,25 @@ public class CommunicationConfigurationProvider implements ConfigurationProvider
         ConfigPropertyUtils.setProperty(properties, CommunicationPropertiesConstants.TELEGRAM_CHAT_ID, telegram.getChatId());
         ConfigPropertyUtils.setBooleanProperty(properties, CommunicationPropertiesConstants.TELEGRAM_ENABLE_HTML, telegram.isEnableHtml());
         ConfigPropertyUtils.setProperty(properties, CommunicationPropertiesConstants.TELEGRAM_TIMEOUT, String.valueOf(telegram.getTimeout()));
+
+        // Facebook
+        ConfigPropertyUtils.setBooleanProperty(properties, CommunicationPropertiesConstants.FACEBOOK_ENABLED, facebook.isEnabled());
+        ConfigPropertyUtils.setProperty(properties, CommunicationPropertiesConstants.FACEBOOK_API_URL, facebook.getApiUrl());
+        ConfigPropertyUtils.setProperty(properties, CommunicationPropertiesConstants.FACEBOOK_PAGE_ACCESS_TOKEN, facebook.getPageAccessToken());
+        ConfigPropertyUtils.setProperty(properties, CommunicationPropertiesConstants.FACEBOOK_PAGE_ID, facebook.getPageId());
+
+        // Twitter/X
+        ConfigPropertyUtils.setBooleanProperty(properties, CommunicationPropertiesConstants.TWITTER_X_ENABLED, twitterX.isEnabled());
+        ConfigPropertyUtils.setProperty(properties, CommunicationPropertiesConstants.TWITTER_X_API_URL, twitterX.getApiUrl());
+        ConfigPropertyUtils.setProperty(properties, CommunicationPropertiesConstants.TWITTER_X_ACCESS_TOKEN, twitterX.getAccessToken());
+        ConfigPropertyUtils.setProperty(properties, CommunicationPropertiesConstants.TWITTER_X_API_VERSION, twitterX.getApiVersion());
+
+        // Instagram
+        ConfigPropertyUtils.setBooleanProperty(properties, CommunicationPropertiesConstants.INSTAGRAM_ENABLED, instagram.isEnabled());
+        ConfigPropertyUtils.setProperty(properties, CommunicationPropertiesConstants.INSTAGRAM_API_URL, instagram.getApiUrl());
+        ConfigPropertyUtils.setProperty(properties, CommunicationPropertiesConstants.INSTAGRAM_ACCESS_TOKEN, instagram.getAccessToken());
+        ConfigPropertyUtils.setProperty(properties, CommunicationPropertiesConstants.INSTAGRAM_IG_USER_ID, instagram.getIgUserId());
+        ConfigPropertyUtils.setProperty(properties, CommunicationPropertiesConstants.INSTAGRAM_PAGE_ID, instagram.getPageId());
 
         // Notificações gerais
         ConfigPropertyUtils.setProperty(properties, CommunicationPropertiesConstants.NOTIFICATION_DEFAULT_CHANNEL, notification.getDefaultChannel());

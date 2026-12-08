@@ -5,7 +5,6 @@ import com.ia.core.resilience4j.dto.ResilienceContext;
 import com.ia.core.resilience4j.profile.ResilienceProfile;
 import com.ia.core.resilience4j.registry.ResilienceRegistry;
 import com.ia.core.resilience4j.template.ResilienceTemplate;
-import lombok.extern.slf4j.Slf4j;
 import org.aspectj.lang.ProceedingJoinPoint;
 import org.aspectj.lang.annotation.Around;
 import org.aspectj.lang.annotation.Aspect;
@@ -48,10 +47,11 @@ import java.util.function.Supplier;
  * @author Israel Araújo
  * @since 1.0.0
  */
-@Slf4j
 @Aspect
 @Component
 public class ResilienceAspect {
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(ResilienceAspect.class);
+
 
     private final ResilienceRegistry resilienceRegistry;
     private final ResilienceTemplate resilienceTemplate;

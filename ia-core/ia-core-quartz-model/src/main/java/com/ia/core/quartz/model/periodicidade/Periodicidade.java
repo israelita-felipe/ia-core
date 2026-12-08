@@ -3,6 +3,8 @@ package com.ia.core.quartz.model.periodicidade;
 import com.ia.core.model.BaseEntity;
 import com.ia.core.quartz.model.QuartzModel;
 import jakarta.persistence.*;
+import jakarta.persistence.PrePersist;
+import jakarta.persistence.PreUpdate;
 import lombok.*;
 import lombok.Builder.Default;
 import lombok.experimental.SuperBuilder;
@@ -11,6 +13,7 @@ import java.time.LocalDate;
 import java.time.ZoneId;
 import java.util.HashSet;
 import java.util.Set;
+import jakarta.validation.ConstraintViolationException;
 
 /**
  * Entidade que representa a periodicidade de um evento.
@@ -158,4 +161,20 @@ public class Periodicidade
      @Column(name = "ativo", nullable = false)
      private Boolean ativo = Boolean.TRUE;
 
+  /**
+   * Valida campos obrigatórios antes de persistir ou atualizar.
+   * <p>
+   * Campos anotados com {@code @Column(nullable = false)} são verificados.
+   * Lança {@link ConstraintViolationException} se algum campo obrigatório
+   * estiver nulo.
+   *
+   * @throws ConstraintViolationException se algum campo obrigatório for nulo
+   */
+  @PrePersist
+  @PreUpdate
+  public void validateRequiredFields() {
+    if (this.ativo == null) {
+      throw new ConstraintViolationException("O campo ativo é obrigatório", null);
+    }
+  }
 }

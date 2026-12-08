@@ -4,19 +4,33 @@ import com.ia.core.quartz.service.model.job.QuartzJobUseCase;
 import com.ia.core.quartz.service.model.job.dto.QuartzJobDTO;
 import com.ia.core.quartz.service.model.job.dto.QuartzJobInstanceDTO;
 import com.ia.core.quartz.service.model.job.dto.QuartzJobTriggerDTO;
+import com.ia.core.service.dto.request.SearchRequestDTO;
+import com.ia.core.service.dto.filter.FilterRequestDTO;
+import com.ia.core.service.dto.filter.OperatorDTO;
+import com.ia.core.service.dto.sort.SortDirectionDTO;
+import com.ia.core.service.dto.sort.SortRequestDTO;
 import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
 import org.quartz.*;
 import org.quartz.impl.matchers.GroupMatcher;
 import org.springframework.ai.tool.annotation.Tool;
 import org.springframework.ai.tool.annotation.ToolParam;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 
+import java.io.Serializable;
+import java.lang.reflect.Field;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
 import java.util.List;
+import java.util.Objects;
 import java.util.Set;
+import java.util.function.Predicate;
+import java.util.stream.Collectors;
 
 /**
  * Serviço para controle de jobs no scheduler Quartz.
@@ -27,10 +41,11 @@ import java.util.Set;
  * @author Israel Araújo
  * @since 1.0.0
  */
-@Slf4j
 @Service
 @RequiredArgsConstructor
 public class SchedulerJobControlService implements QuartzJobUseCase {
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(SchedulerJobControlService.class);
+
 
   private final SchedulerConfigServiceConfig config;
 
@@ -446,5 +461,146 @@ public class SchedulerJobControlService implements QuartzJobUseCase {
     }
 
     return dto;
+  }
+
+  /**
+   * Busca jobs com paginação e filtros em memória.
+   * <p>
+   * Segue o padrão {@link com.ia.core.service.ListBaseService#findAll(SearchRequestDTO)},
+   * mas implementa a filtragem em memória usando {@link OperatorDTO}.
+   *
+   * @param request Requisição de busca com filtros, ordenação e paginação
+   * @return Página de jobs filtrados e ordenados
+   */
+  public Page<QuartzJobDTO> findAll(SearchRequestDTO request) {
+      List<QuartzJobDTO> allJobs = findAllJobs();
+
+      // Aplica filtros em memória
+      List<QuartzJobDTO> filtered = applyFilters(allJobs, request.getFilters(), request.isDisjunction());
+
+      // Aplica ordenação em memória
+      applySorting(filtered, request.getSorts());
+
+      // Aplica paginação
+      int page = request.getPage() != null ? request.getPage() : 0;
+      int size = request.getSize() != null ? request.getSize() : 100;
+
+      PageRequest pageable = PageRequest.of(page, size);
+      int start = (int) pageable.getOffset();
+      int end = Math.min(start + size, filtered.size());
+
+      List<QuartzJobDTO> pageContent = start >= filtered.size()
+          ? Collections.emptyList()
+          : filtered.subList(start, end);
+
+      return new PageImpl<>(pageContent, pageable, filtered.size());
+  }
+
+  /**
+   * Conta jobs que atendem aos filtros em memória.
+   * <p>
+   * Segue o padrão {@link com.ia.core.service.CountBaseService#count(SearchRequestDTO)},
+   * mas implementa a filtragem em memória usando {@link OperatorDTO}.
+   *
+   * @param request Requisição de busca com filtros
+   * @return Quantidade de jobs que atendem aos filtros
+   */
+  public int count(SearchRequestDTO request) {
+      List<QuartzJobDTO> allJobs = findAllJobs();
+      List<QuartzJobDTO> filtered = applyFilters(allJobs, request.getFilters(), request.isDisjunction());
+      return filtered.size();
+  }
+
+  /**
+   * Aplica filtros em memória usando {@link OperatorDTO}.
+   * <p>
+   * Replica o comportamento de {@link com.ia.core.model.specification.SearchSpecification}
+   * para operar em memória ao invés de JPA Criteria API.
+   *
+   * @param jobs        Lista de jobs a ser filtrada
+   * @param filters     Lista de filtros a aplicar
+   * @param disjunction Se {@code true}, combina filtros com AND; se {@code false}, com OR
+   * @return Lista de jobs filtrada
+   */
+  private List<QuartzJobDTO> applyFilters(List<QuartzJobDTO> jobs, List<FilterRequestDTO> filters, boolean disjunction) {
+      if (filters == null || filters.isEmpty()) {
+          return new ArrayList<>(jobs);
+      }
+
+      Predicate<QuartzJobDTO> predicate = disjunction
+          ? (Serializable & Predicate<QuartzJobDTO>) job -> true
+          : (Serializable & Predicate<QuartzJobDTO>) job -> false;
+
+      for (FilterRequestDTO filter : filters) {
+          if (filter.getKey() == null || filter.getOperator() == null) {
+              continue;
+          }
+
+          predicate = filter.getOperator().build(filter, predicate, disjunction);
+      }
+
+      return jobs.stream()
+          .filter(predicate)
+          .collect(Collectors.toList());
+  }
+
+  /**
+   * Aplica ordenação em memória usando reflexão.
+   * <p>
+   * Suporta ordenação por múltiplos campos e direção ascendente/descendente.
+   *
+   * @param jobs  Lista de jobs a ser ordenada
+   * @param sorts Lista de critérios de ordenação
+   */
+  @SuppressWarnings({"unchecked", "rawtypes"})
+  private void applySorting(List<QuartzJobDTO> jobs, List<SortRequestDTO> sorts) {
+      if (sorts == null || sorts.isEmpty()) {
+          return;
+      }
+
+      Comparator<QuartzJobDTO> comparator = null;
+
+      for (SortRequestDTO sort : sorts) {
+          if (sort.getKey() == null) {
+              continue;
+          }
+
+          Comparator<QuartzJobDTO> fieldComparator = (job1, job2) -> {
+              try {
+                  Field field = QuartzJobDTO.class.getDeclaredField(sort.getKey());
+                  field.setAccessible(true);
+                  Object val1 = field.get(job1);
+                  Object val2 = field.get(job2);
+
+                  if (val1 == null && val2 == null) {
+                      return 0;
+                  }
+                  if (val1 == null) {
+                      return 1;
+                  }
+                  if (val2 == null) {
+                      return -1;
+                  }
+
+                  if (val1 instanceof Comparable && val2 instanceof Comparable) {
+                      return ((Comparable) val1).compareTo(val2);
+                  }
+
+                  return Objects.toString(val1).compareTo(Objects.toString(val2));
+              } catch (Exception e) {
+                  return 0;
+              }
+          };
+
+          if (sort.getDirection() == SortDirectionDTO.DESC) {
+              fieldComparator = fieldComparator.reversed();
+          }
+
+          comparator = comparator == null ? fieldComparator : comparator.thenComparing(fieldComparator);
+      }
+
+      if (comparator != null) {
+          jobs.sort(comparator);
+      }
   }
 }

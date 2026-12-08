@@ -5,7 +5,6 @@ import com.ia.core.communication.service.model.modelomensagem.ModeloMensagemUseC
 import com.ia.core.communication.service.model.modelomensagem.dto.ModeloMensagemDTO;
 import com.ia.core.communication.service.model.modelomensagem.dto.ModeloMensagemTranslator;
 import com.ia.core.security.service.CrudSecuredBaseService;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
 import java.util.Map;
@@ -19,11 +18,12 @@ import com.ia.core.communication.service.model.contatomensagem.dto.ContatoMensag
  *
  * @author Israel Araújo
  */
-@Slf4j
 @Service
 public class ModeloMensagemService
   extends CrudSecuredBaseService<ModeloMensagem, ModeloMensagemDTO>
   implements ModeloMensagemUseCase {
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(ModeloMensagemService.class);
+
 
   public ModeloMensagemService(ModeloMensagemServiceConfig config) {
     super(config);

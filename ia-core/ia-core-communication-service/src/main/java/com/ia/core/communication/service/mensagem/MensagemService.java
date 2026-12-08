@@ -21,7 +21,6 @@ import com.ia.core.resilience4j.annotation.Resilient;
 import com.ia.core.resilience4j.profile.ResilienceProfile;
 import com.ia.core.security.service.CrudSecuredBaseService;
 import com.ia.core.service.exception.ServiceException;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.ai.tool.annotation.Tool;
 import org.springframework.ai.tool.annotation.ToolParam;
 import org.springframework.stereotype.Service;
@@ -39,11 +38,12 @@ import java.util.Optional;
  *
  * @author Israel Araújo
  */
-@Slf4j
 @Service
 public class MensagemService
   extends CrudSecuredBaseService<Mensagem, MensagemDTO>
   implements MensagemUseCase {
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(MensagemService.class);
+
 
     /**
      * Construtor com dependências.

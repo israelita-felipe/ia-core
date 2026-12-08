@@ -51,8 +51,10 @@ public final class AttachmentTranslator {
      */
     public static final class VALIDATION {
         public static final String FILE_NAME_NOT_NULL = "attachment.validation.filename.not.null";
+        public static final String FILE_NAME_NOT_BLANK = "attachment.validation.filename.not.blank";
         public static final String SIZE_NOT_NULL = "attachment.validation.size.not.null";
         public static final String MEDIA_TYPE_NOT_NULL = "attachment.validation.mediatype.not.null";
+        public static final String MEDIA_TYPE_NOT_BLANK = "attachment.validation.mediatype.not.blank";
         public static final String CONTENT_NOT_NULL = "attachment.validation.content.not.null";
     }
 

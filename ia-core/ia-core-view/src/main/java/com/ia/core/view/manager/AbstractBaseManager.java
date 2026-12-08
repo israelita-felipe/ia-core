@@ -4,8 +4,6 @@ import com.ia.core.view.client.BaseClient;
 import jakarta.annotation.PostConstruct;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
-
 import java.io.Serializable;
 
 /**
@@ -15,10 +13,11 @@ import java.io.Serializable;
  * @param <D> {@link Serializable}
  */
 @RequiredArgsConstructor
-@Slf4j
 @Getter
 public abstract class AbstractBaseManager<D extends Serializable>
   implements BaseManager<D> {
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(AbstractBaseManager.class);
+
 
   /**
    * Serviço do controlador.

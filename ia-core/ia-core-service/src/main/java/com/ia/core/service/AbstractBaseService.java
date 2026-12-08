@@ -13,8 +13,8 @@ import com.ia.core.service.mapper.SearchRequestMapper;
 import com.ia.core.service.repository.BaseEntityRepository;
 import com.ia.core.service.translator.Translator;
 import lombok.Getter;
-import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.context.ApplicationEventPublisher;
 
 import java.io.Serializable;
@@ -31,10 +31,12 @@ import java.io.Serializable;
  * @param <D> {@link DTO}
  * @author Israel Araújo
  */
-@Slf4j
 public abstract class AbstractBaseService<T extends BaseEntity, D extends DTO<?>>
     implements BaseService<T, D>, HasRepository<T>, HasMapper<T, D>,
     HasSearchRequestMapper, HasTranslator {
+
+    private static final Logger log = LoggerFactory.getLogger(AbstractBaseService.class);
+
     /**
      * Configuração do serviço base.
      */
@@ -213,7 +215,7 @@ public abstract class AbstractBaseService<T extends BaseEntity, D extends DTO<?>
     /**
      * Publica um evento de domínio com dados adicionais.
      *
-     * @param dto       DTO afetado
+     * @param dto       DTO afetado pela operação
      * @param eventType Tipo de evento
      * @param data      Dados adicionais do evento
      */
@@ -233,9 +235,6 @@ public abstract class AbstractBaseService<T extends BaseEntity, D extends DTO<?>
      * @param <T> {@link BaseEntity}
      * @param <D> {@link DTO}
      */
-
-    @RequiredArgsConstructor
-    @Slf4j
     public static class AbstractBaseServiceConfig<T extends Serializable, D extends DTO<?>> {
 
         /**
@@ -267,5 +266,26 @@ public abstract class AbstractBaseService<T extends BaseEntity, D extends DTO<?>
          */
         @Getter
         private final ApplicationEventPublisher eventPublisher;
+
+        /**
+         * Construtor com validação.
+         *
+         * @param repository          porta de persistência
+         * @param mapper              conversor entidade/DTO
+         * @param searchRequestMapper conversor de requisição de busca
+         * @param translator          tradutor de mensagens
+         * @param eventPublisher      publicador de eventos (opcional)
+         */
+        public AbstractBaseServiceConfig(BaseEntityRepository<T> repository,
+                                         Mapper<T, D> mapper,
+                                         SearchRequestMapper searchRequestMapper,
+                                         Translator translator,
+                                         ApplicationEventPublisher eventPublisher) {
+            this.repository = repository;
+            this.mapper = mapper;
+            this.searchRequestMapper = searchRequestMapper;
+            this.translator = translator;
+            this.eventPublisher = eventPublisher;
+        }
     }
 }

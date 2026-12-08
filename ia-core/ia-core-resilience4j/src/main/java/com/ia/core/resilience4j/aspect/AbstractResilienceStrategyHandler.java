@@ -3,7 +3,6 @@ package com.ia.core.resilience4j.aspect;
 import com.ia.core.resilience4j.annotation.Resilient;
 import com.ia.core.resilience4j.dto.ResilienceContext;
 import com.ia.core.resilience4j.profile.ResilienceProfile;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 
 import java.util.Objects;
@@ -27,9 +26,10 @@ import java.util.function.Supplier;
  * @author Israel Araújo
  * @since 1.0.0
  */
-@Slf4j
 @Component
 public abstract class AbstractResilienceStrategyHandler<T> implements ResilienceStrategyHandler<T> {
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(AbstractResilienceStrategyHandler.class);
+
 
     /**
      * Extrai o perfil e annotation do contexto com validação de null.

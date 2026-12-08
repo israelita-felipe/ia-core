@@ -65,7 +65,7 @@ class SchedulerConfigTriggerTest {
     @Test
     @DisplayName("CT003 - Verificar constantes TABLE_NAME e SCHEMA_NAME")
     void testConstantes() {
-        assertEquals("QRTZ_TRIGGERS", SchedulerConfigTrigger.TABLE_NAME);
+        assertEquals("QRTZ_SCHEDULER_TRIGGER", SchedulerConfigTrigger.TABLE_NAME);
         assertEquals("QUARTZ", SchedulerConfigTrigger.SCHEMA_NAME);
     }
 

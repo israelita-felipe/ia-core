@@ -7,8 +7,8 @@ import com.ia.core.communication.service.mensagem.ResultadoEnvio;
 import com.ia.core.communication.service.model.mensagem.dto.MensagemDTO;
 import com.ia.core.resilience4j.annotation.Resilient;
 import com.ia.core.resilience4j.profile.ResilienceProfile;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.ai.tool.annotation.Tool;
 import org.springframework.ai.tool.annotation.ToolParam;
 import org.springframework.stereotype.Component;
@@ -29,18 +29,21 @@ import java.util.Map;
  *   <li>Envio de mensagens de texto</li>
  *   <li>Validação de webhooks</li>
  *   <li>Tratamento de erros de envio</li>
+ *   <li>Suporte a credenciais dinâmicas via {@link MensagemDTO#credenciais}</li>
  * </ul>
  *
  * @author Israel Araújo
  * @since 1.0.0
  */
-@Slf4j
 @Component
 @RequiredArgsConstructor
 public class WhatsAppService implements MensagemProvider {
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(WhatsAppService.class);
+
 
   private final WhatsAppClient whatsAppClient;
   private final CommunicationConfigurationProvider communicationConfigurationProvider;
+  private final ObjectMapper objectMapper = new ObjectMapper();
 
   @Override
   public ResultadoEnvio enviar(MensagemDTO mensagem) {
@@ -51,6 +54,35 @@ public class WhatsAppService implements MensagemProvider {
       log.error("Erro ao enviar mensagem WhatsApp: {}", e.getMessage(), e);
       return ResultadoEnvio.falha(e.getLocalizedMessage());
     }
+  }
+
+  /**
+   * Extrai credenciais do WhatsApp a partir do JSON de credenciais dinâmicas
+   * ou das properties globais.
+   *
+   * @param mensagem mensagem com possíveis credenciais dinâmicas
+   * @return mapa com accessToken, phoneNumberId e apiUrl resolvidos
+   */
+  private Map<String, String> extrairCredenciaisWhatsApp(MensagemDTO mensagem) {
+    Map<String, String> credenciais = new HashMap<>();
+
+    try {
+      if (mensagem.getCredenciais() != null && !mensagem.getCredenciais().isBlank()) {
+        Map<String, Object> json = objectMapper.readValue(mensagem.getCredenciais(), Map.class);
+        credenciais.put("accessToken", (String) json.getOrDefault("accessToken", ""));
+        credenciais.put("phoneNumberId", (String) json.getOrDefault("phoneNumberId", ""));
+        credenciais.put("apiUrl", (String) json.getOrDefault("apiUrl", ""));
+      }
+    } catch (Exception e) {
+      log.debug("Falha ao parsear credenciais WhatsApp, usando properties: {}", e.getMessage());
+    }
+
+    var properties = communicationConfigurationProvider.getCommunicationProperties().getWhatsapp();
+    credenciais.putIfAbsent("accessToken", properties.getApiKey());
+    credenciais.putIfAbsent("phoneNumberId", properties.getPhoneNumberId());
+    credenciais.putIfAbsent("apiUrl", properties.getApiUrl());
+
+    return credenciais;
   }
 
   /**
@@ -74,6 +106,21 @@ public class WhatsAppService implements MensagemProvider {
     }
 
     try {
+      Map<String, String> credenciais = extrairCredenciaisWhatsApp(mensagem);
+
+      String apiUrl = credenciais.getOrDefault("apiUrl", "https://graph.facebook.com/v18.0");
+      String accessToken = credenciais.getOrDefault("accessToken", "");
+      String phoneNumberId = credenciais.getOrDefault("phoneNumberId", "");
+
+      if (accessToken.isBlank() || phoneNumberId.isBlank()) {
+        log.warn("Credenciais WhatsApp incompletas para mensagem id={}", mensagem.getId());
+        mensagem.setStatusMensagem(StatusMensagem.FALHA);
+        mensagem.setMotivoFalha("Credenciais WhatsApp não configuradas");
+        return mensagem;
+      }
+
+      String bearerToken = "Bearer " + accessToken;
+
       // Cria o request
       Map<String, String> textMessage = new HashMap<>();
       textMessage.put("body", mensagem.getCorpoMensagem() != null ? mensagem.getCorpoMensagem() : "");
@@ -85,9 +132,7 @@ public class WhatsAppService implements MensagemProvider {
           textMessage
       );
 
-      // Envia via Feign Client com token Bearer
-      String accessToken = communicationConfigurationProvider.getCommunicationProperties().getWhatsapp().getApiKey();
-      String bearerToken = "Bearer " + (accessToken != null ? accessToken : "");
+      String targetUrl = apiUrl.endsWith("/") ? apiUrl + phoneNumberId + "/messages" : apiUrl + "/" + phoneNumberId + "/messages";
       Map<String, Object> response = whatsAppClient.sendMessage(bearerToken, request);
 
       if (response != null) {

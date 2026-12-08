@@ -10,7 +10,6 @@ import com.ia.core.service.mapper.SearchRequestMapper;
 import com.ia.core.service.repository.BaseEntityRepository;
 import com.ia.core.service.translator.Translator;
 import lombok.Getter;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.context.ApplicationEventPublisher;
 
 import java.io.Serializable;
@@ -28,10 +27,11 @@ import java.io.Serializable;
  * @param <D> {@link DTO}
  * @author Israel Araújo
  */
-@Slf4j
 public abstract class AbstractSecuredBaseService<T extends BaseEntity, D extends DTO<?>>
     extends AbstractBaseService<T, D>
     implements BaseSecuredService<T, D> {
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(AbstractSecuredBaseService.class);
+
 
     @Getter
     private final AbstractSecuredBaseServiceConfig<T, D> config;
@@ -77,7 +77,7 @@ public abstract class AbstractSecuredBaseService<T extends BaseEntity, D extends
      */
 
     public static class AbstractSecuredBaseServiceConfig<T extends Serializable, D extends DTO<?>>
-        extends AbstractBaseServiceConfig<T, D> {
+        extends AbstractBaseService.AbstractBaseServiceConfig<T, D> {
 
         /**
          * Gerenciador de autorização baseado em funcionalidades.
@@ -111,6 +111,14 @@ public abstract class AbstractSecuredBaseService<T extends BaseEntity, D extends
                                                 ApplicationEventPublisher eventPublisher) {
             super(repository, mapper, searchRequestMapper, translator,
                 eventPublisher);
+            if (authorizationManager == null) {
+                throw new IllegalStateException(
+                    translator.getTranslation("security.service.authorization.manager.null"));
+            }
+            if (logOperationService == null) {
+                throw new IllegalStateException(
+                    translator.getTranslation("security.service.log.operation.null"));
+            }
             this.authorizationManager = authorizationManager;
             this.logOperationService = logOperationService;
         }

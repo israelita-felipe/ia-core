@@ -6,7 +6,6 @@ import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -17,9 +16,10 @@ import java.io.IOException;
 /**
  * @author Israel Araújo
  */
-@Slf4j
 public abstract class OncePerRequestAuthenticationFilter
   extends OncePerRequestFilter {
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(OncePerRequestAuthenticationFilter.class);
+
 
   private boolean enabled = true;
   /** Token inválido */
@@ -55,7 +55,7 @@ public abstract class OncePerRequestAuthenticationFilter
       } catch (Exception e) {
         log.error(e.getLocalizedMessage(), e);
         response.setStatus(HttpStatus.INTERNAL_SERVER_ERROR.value());
-        response.addHeader("x-error", e.getLocalizedMessage());
+        response.addHeader("x-error", "INTERNAL_ERROR");
         return;
       }
     }

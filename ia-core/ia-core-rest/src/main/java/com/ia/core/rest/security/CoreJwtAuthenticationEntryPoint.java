@@ -25,6 +25,6 @@ public class CoreJwtAuthenticationEntryPoint
                        AuthenticationException authException)
     throws IOException, ServletException {
     response.sendError(HttpServletResponse.SC_UNAUTHORIZED,
-                       authException.getMessage());
+                       "Não autorizado");
   }
 }

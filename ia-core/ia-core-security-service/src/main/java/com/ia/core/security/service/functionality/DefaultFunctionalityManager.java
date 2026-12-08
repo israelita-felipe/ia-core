@@ -6,16 +6,15 @@ import com.ia.core.security.service.model.functionality.FunctionalityManager;
 import com.ia.core.security.service.model.functionality.FunctionalityMapper;
 import com.ia.core.security.service.model.functionality.HasFunctionality;
 import com.ia.core.security.service.privilege.PrivilegeRepository;
-import lombok.extern.slf4j.Slf4j;
-
 import java.util.Collection;
 
 /**
  * @author Israel Araújo
  */
-@Slf4j
 public class DefaultFunctionalityManager
     implements FunctionalityManager {
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(DefaultFunctionalityManager.class);
+
 
     /**
      * Serviço de privilégios

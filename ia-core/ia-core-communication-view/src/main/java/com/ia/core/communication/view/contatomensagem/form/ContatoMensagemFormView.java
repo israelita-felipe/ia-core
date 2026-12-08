@@ -3,6 +3,7 @@ package com.ia.core.communication.view.contatomensagem.form;
 import com.ia.core.communication.service.model.contatomensagem.dto.ContatoMensagemDTO;
 import com.ia.core.communication.service.model.contatomensagem.dto.ContatoMensagemTranslator;
 import com.ia.core.view.components.form.FormView;
+import com.ia.core.view.components.dialog.factory.ViewFactory;
 import com.ia.core.view.components.form.viewModel.IFormViewModel;
 import com.vaadin.flow.component.textfield.TextField;
 
@@ -24,8 +25,9 @@ public class ContatoMensagemFormView extends FormView<ContatoMensagemDTO> {
   /**
    * @param formViewModel ViewModel do formulário
    */
-  public ContatoMensagemFormView(IFormViewModel<ContatoMensagemDTO> formViewModel) {
-    super(formViewModel);
+  public ContatoMensagemFormView(IFormViewModel<ContatoMensagemDTO> formViewModel,
+                                 ViewFactory viewFactory) {
+    super(formViewModel, viewFactory);
   }
 
   @Override

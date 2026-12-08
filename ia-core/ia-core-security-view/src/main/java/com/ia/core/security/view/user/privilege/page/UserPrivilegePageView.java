@@ -3,12 +3,16 @@ package com.ia.core.security.view.user.privilege.page;
 import com.ia.core.security.service.model.user.UserPrivilegeDTO;
 import com.ia.core.security.view.user.privilege.form.UserPrivilegeFormView;
 import com.ia.core.security.view.user.privilege.list.UserPrivilegeListView;
+import com.ia.core.view.components.dialog.confirm.ConfirmDialogViewFactory;
 import com.ia.core.view.components.form.IFormView;
 import com.ia.core.view.components.form.viewModel.IFormViewModel;
 import com.ia.core.view.components.list.IListView;
 import com.ia.core.view.components.list.viewModel.IListViewModel;
 import com.ia.core.view.components.page.CollectionPageView;
 import com.ia.core.view.components.page.viewModel.ICollectionPageViewModel;
+import com.ia.core.view.help.dialog.HelpDialogViewFactory;
+import com.ia.core.view.utils.ReportUtils;
+import com.ia.core.view.components.dialog.factory.ViewFactory;
 /**
  * View para exibição e manipulação de user privilege page.
  * <p>
@@ -23,13 +27,14 @@ public class UserPrivilegePageView
   /**
    * @param viewModel
    */
-  public UserPrivilegePageView(ICollectionPageViewModel<UserPrivilegeDTO> viewModel) {
-    super(viewModel);
+  public UserPrivilegePageView(ICollectionPageViewModel<UserPrivilegeDTO> viewModel,
+                                    ViewFactory viewFactory) {
+    super(viewModel, viewFactory);
   }
 
   @Override
   public IFormView<UserPrivilegeDTO> createFormView(IFormViewModel<UserPrivilegeDTO> formViewModel) {
-    return new UserPrivilegeFormView(formViewModel);
+    return new UserPrivilegeFormView(formViewModel, viewFactory);
   }
 
   @Override

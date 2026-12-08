@@ -1,6 +1,7 @@
 package com.ia.core.view.components.layout.menu;
 
 import com.ia.core.view.components.dialog.exception.ExceptionViewFactory;
+import com.ia.core.view.components.dialog.factory.ViewFactory;
 import com.ia.core.view.components.properties.HasConfirmDialog;
 import com.ia.core.view.components.properties.HasMessageNotification;
 import com.ia.core.view.components.properties.HasTranslator;
@@ -40,16 +41,24 @@ public class AbstractMenuLayoutView
      */
     @Getter
     private AbstractMenuLayoutViewModel viewModel;
+    /**
+     * Fábrica genérica de views e diálogos
+     */
+    @Getter
+    private final ViewFactory viewFactory;
 
     /**
      * Construtor padrão
      *
      * @param viewModel {@link AbstractMenuLayoutViewModel}
+     * @param viewFactory fábrica genérica de views e diálogos
      */
-    public AbstractMenuLayoutView(AbstractMenuLayoutViewModel viewModel) {
+    public AbstractMenuLayoutView(AbstractMenuLayoutViewModel viewModel,
+                                  ViewFactory viewFactory) {
         super();
         menuMap.put(null, new ArrayList<>());
         this.viewModel = viewModel;
+        this.viewFactory = viewFactory;
         createLayout();
     }
 
@@ -161,8 +170,14 @@ public class AbstractMenuLayoutView
     }
 
     @Override
+    public void confirm(Runnable action, String title, String message) {
+        viewFactory.confirm().show(action, title, message);
+    }
+
+    @Override
     public void handleError(Exception ex) {
         HasErrorHandle.super.handleError(ex);
         ExceptionViewFactory.handle(ex);
     }
+
 }

@@ -6,7 +6,6 @@ import com.ia.core.resilience4j.profile.ResilienceProfile;
 import io.github.resilience4j.bulkhead.Bulkhead;
 import io.github.resilience4j.bulkhead.BulkheadConfig;
 import io.github.resilience4j.bulkhead.BulkheadFullException;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 
 import java.time.Duration;
@@ -31,9 +30,10 @@ import java.util.function.Supplier;
  * @author Israel Araújo
  * @since 1.0.0
  */
-@Slf4j
 @Component
 public class BulkheadStrategyHandler extends AbstractResilienceStrategyHandler<Bulkhead> {
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(BulkheadStrategyHandler.class);
+
 
     /**
       * Creates or resolves a Bulkhead instance for the given context.

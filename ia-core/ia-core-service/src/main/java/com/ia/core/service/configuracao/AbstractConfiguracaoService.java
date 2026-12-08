@@ -3,8 +3,6 @@ package com.ia.core.service.configuracao;
 import com.ia.core.model.configuracao.ConfiguracaoSistema;
 import com.ia.core.service.CrudBaseService;
 import com.ia.core.service.configuracao.dto.ConfiguracaoSistemaDTO;
-import lombok.extern.slf4j.Slf4j;
-
 import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
@@ -19,9 +17,10 @@ import java.util.Optional;
  * @author Israel Araújo
  * @since 1.0.0
  */
-@Slf4j
 public abstract class AbstractConfiguracaoService<T extends ConfiguracaoSistema, D extends ConfiguracaoSistemaDTO<T>>
     extends CrudBaseService<T, D> {
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(AbstractConfiguracaoService.class);
+
 
     /**
      * Construtor do serviço de configuração.

@@ -1,7 +1,6 @@
 package com.ia.core.quartz.service;
 
 import com.ia.core.service.annotations.TransactionalWrite;
-import lombok.extern.slf4j.Slf4j;
 import org.quartz.JobListener;
 import org.quartz.Scheduler;
 import org.quartz.TriggerListener;
@@ -18,9 +17,10 @@ import java.util.Objects;
  * @author Israel Araújo
  * @since 1.0.0
  */
-@Slf4j
 @Service
 public class SchedulerListenerService {
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(SchedulerListenerService.class);
+
 
   /**
    * Cria e registra os listeners para jobs e triggers no scheduler Quartz.

@@ -206,7 +206,7 @@ public final class FlywayPropertiesConstants {
     /**
      * Property key: flyway.cleanOnValidationError
      */
-    public static final String CLEAN_ON_VALIDATION_ERROR = ConfigUtils.CLEAN_ON_VALIDATION_ERROR;
+    public static final String CLEAN_ON_VALIDATION_ERROR = "flyway.cleanOnValidationError";
 
     // =========================================================================
     // Execution Properties
@@ -465,6 +465,14 @@ public final class FlywayPropertiesConstants {
      * Property key: flyway.oracle.sqlplusWarn (deprecated)
      */
     public static final String ORACLE_SQLPLUS_WARN = "flyway.oracle.sqlplusWarn";
+
+    // =========================================================================
+    // Multi-Module Properties (custom)
+    // =========================================================================
+    /**
+     * Property key: flyway.modules (multi-module configuration)
+     */
+    public static final String MODULES = "flyway.modules";
 
     private FlywayPropertiesConstants() {
         // Utility class

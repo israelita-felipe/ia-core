@@ -3,6 +3,7 @@ package com.ia.core.communication.view.grupocontato.form;
 import com.ia.core.communication.service.model.grupocontato.dto.GrupoContatoDTO;
 import com.ia.core.communication.service.model.grupocontato.dto.GrupoContatoTranslator;
 import com.ia.core.view.components.form.FormView;
+import com.ia.core.view.components.dialog.factory.ViewFactory;
 import com.ia.core.view.components.form.viewModel.IFormViewModel;
 import com.vaadin.flow.component.checkbox.Checkbox;
 import com.vaadin.flow.component.textfield.TextField;
@@ -25,8 +26,9 @@ public class GrupoContatoFormView extends FormView<GrupoContatoDTO> {
   /**
    * @param formViewModel ViewModel do formulário
    */
-  public GrupoContatoFormView(IFormViewModel<GrupoContatoDTO> formViewModel) {
-    super(formViewModel);
+  public GrupoContatoFormView(IFormViewModel<GrupoContatoDTO> formViewModel,
+                              ViewFactory viewFactory) {
+    super(formViewModel, viewFactory);
   }
 
   @Override

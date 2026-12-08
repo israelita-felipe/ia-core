@@ -14,6 +14,7 @@ import com.vaadin.flow.component.textfield.TextField;
 
 import java.time.DayOfWeek;
 import java.time.Month;
+import com.ia.core.view.components.dialog.factory.ViewFactory;
 /**
  * View para exibição e manipulação de recorrencia form.
  * <p>
@@ -46,8 +47,8 @@ public class RecorrenciaFormView
   /**
    * @param viewModel
    */
-  public RecorrenciaFormView(IFormViewModel<RecorrenciaDTO> viewModel) {
-    super(viewModel);
+  public RecorrenciaFormView(IFormViewModel<RecorrenciaDTO> viewModel, ViewFactory viewFactory) {
+    super(viewModel, viewFactory);
   }
 
   // ========================

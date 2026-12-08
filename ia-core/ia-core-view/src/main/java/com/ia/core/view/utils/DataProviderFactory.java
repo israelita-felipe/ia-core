@@ -14,8 +14,6 @@ import com.ia.core.view.manager.ListBaseManager;
 import com.vaadin.flow.data.provider.CallbackDataProvider.CountCallback;
 import com.vaadin.flow.data.provider.CallbackDataProvider.FetchCallback;
 import com.vaadin.flow.data.provider.*;
-import lombok.extern.slf4j.Slf4j;
-
 import java.io.Serializable;
 import java.util.Collection;
 import java.util.Collections;
@@ -31,8 +29,9 @@ import java.util.stream.Stream;
  *
  * @author Israel Araújo
  */
-@Slf4j
 public class DataProviderFactory {
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(DataProviderFactory.class);
+
 
     /**
      * Cria {@link DataProvider} a partir de {@link FetchCallback} e

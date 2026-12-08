@@ -52,6 +52,30 @@ public enum TipoCanal {
   TELEGRAM("Telegram"),
 
   /**
+   * Canal de comunicação via Facebook.
+   * <p>
+   * Envio de publicações e mensagens através da Graph API do Facebook.
+   * Suporta postagens em páginas e integração com apps do Facebook.
+   */
+  FACEBOOK("Facebook"),
+
+  /**
+   * Canal de comunicação via Twitter/X.
+   * <p>
+   * Envio de posts e mensagens através da API do Twitter/X.
+   * Adequado para comunicação pública e engajamento em rede social.
+   */
+  TWITTER_X("Twitter/X"),
+
+  /**
+   * Canal de comunicação via Instagram.
+   * <p>
+   * Envio de publicações através da Graph API do Instagram.
+   * Suporta mídia, legendas e publicação em perfis empresariais.
+   */
+  INSTAGRAM("Instagram"),
+
+  /**
    * Canal de comunicação via Webhook.
    * <p>
    * Integração através de chamadas HTTP POST para endpoints configurados.

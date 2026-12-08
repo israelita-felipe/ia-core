@@ -2,8 +2,6 @@ package com.ia.core.view.components.form.viewModel;
 
 import com.ia.core.service.dto.properties.HasPropertyChangeSupport;
 import lombok.Getter;
-import lombok.extern.slf4j.Slf4j;
-
 import java.beans.PropertyChangeSupport;
 import java.io.Serializable;
 
@@ -13,9 +11,10 @@ import java.io.Serializable;
  * @author Israel Araújo
  * @param <T> Tipo do dado do formulário
  */
-@Slf4j
 public abstract class FormViewModel<T extends Serializable>
   implements IFormViewModel<T>, HasPropertyChangeSupport {
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(FormViewModel.class);
+
 
   /** Indicativo de somente leitura */
   @Getter

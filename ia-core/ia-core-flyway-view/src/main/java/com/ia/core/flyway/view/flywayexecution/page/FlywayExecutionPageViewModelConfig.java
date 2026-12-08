@@ -4,7 +4,6 @@ import com.ia.core.flyway.service.model.flywayexecution.dto.FlywayExecutionDTO;
 import com.ia.core.view.components.page.viewModel.PageViewModelConfig;
 import com.ia.core.view.manager.DefaultBaseManager;
 import lombok.Getter;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 
 /**
@@ -15,11 +14,12 @@ import org.springframework.stereotype.Component;
  * @author Israel Araújo
  * @since 1.0.0
  */
-@Slf4j
 @Getter
 @Component
 public class FlywayExecutionPageViewModelConfig<T extends FlywayExecutionDTO<?>>
   extends PageViewModelConfig<T> {
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(FlywayExecutionPageViewModelConfig.class);
+
   /**
    * @param service
    */

@@ -5,8 +5,16 @@ import com.ia.core.security.service.model.privilege.PrivilegeOperationDTO;
 import com.ia.core.security.service.model.privilege.PrivilegeOperationTranslator;
 import com.ia.core.security.view.privilege.operation.context.page.PrivilegeOperationContextPageView;
 import com.ia.core.security.view.privilege.operation.context.page.PrivilegeOperationContextPageViewModel;
+import com.ia.core.view.components.dialog.confirm.ConfirmDialogViewFactory;
+import com.ia.core.view.components.dialog.exception.ExceptionDialogViewFactory;
+import com.ia.core.view.components.dialog.exception.ExceptionViewFactory;
+import com.ia.core.view.components.dialog.factory.ViewFactory;
+import com.ia.core.view.components.dialog.frame.FrameDialogViewFactory;
+import com.ia.core.view.components.dialog.information.InformationDialogViewFactory;
 import com.ia.core.view.components.form.FormView;
 import com.ia.core.view.components.form.viewModel.IFormViewModel;
+import com.ia.core.view.help.dialog.HelpDialogViewFactory;
+import com.ia.core.view.utils.ReportUtils;
 import com.vaadin.flow.component.ItemLabelGenerator;
 import com.vaadin.flow.component.checkbox.CheckboxGroup;
 import com.vaadin.flow.component.combobox.ComboBox;
@@ -28,8 +36,8 @@ public class PrivilegeOperationFormView
   /**
    * @param viewModel View Model
    */
-  public PrivilegeOperationFormView(IFormViewModel<PrivilegeOperationDTO> viewModel) {
-    super(viewModel);
+  public PrivilegeOperationFormView(IFormViewModel<PrivilegeOperationDTO> viewModel, ViewFactory viewFactory) {
+    super(viewModel, viewFactory);
   }
 
   @Override
@@ -54,7 +62,14 @@ public class PrivilegeOperationFormView
   public PrivilegeOperationContextPageView createContextField(String label,
                                                              String help,
                                                              PrivilegeOperationContextPageViewModel pageViewModel) {
-    PrivilegeOperationContextPageView privilegeOperationContextPageView = new PrivilegeOperationContextPageView(pageViewModel);
+    PrivilegeOperationContextPageView privilegeOperationContextPageView = new PrivilegeOperationContextPageView(pageViewModel,
+            new ViewFactory(
+                new InformationDialogViewFactory(),
+                new FrameDialogViewFactory(),
+                new ExceptionDialogViewFactory(),
+                new ConfirmDialogViewFactory(),
+                new HelpDialogViewFactory(),
+                new ReportUtils(new FrameDialogViewFactory())));
     add(privilegeOperationContextPageView, 6);
     return privilegeOperationContextPageView;
   }

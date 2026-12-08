@@ -5,7 +5,6 @@ import com.ia.core.communication.service.grupocontato.GrupoContatoService;
 import com.ia.core.communication.service.model.grupocontato.dto.GrupoContatoDTO;
 import com.ia.core.rest.control.DefaultBaseController;
 import io.swagger.v3.oas.annotations.tags.Tag;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -14,13 +13,14 @@ import org.springframework.web.bind.annotation.RestController;
  *
  * @author Israel Araújo
  */
-@Slf4j
 @Tag(name = "GrupoContato",
      description = "Gerenciamento de grupos de contatos")
 @RestController
 @RequestMapping("/api/${api.version}/grupo/contato")
 public class GrupoContatoController
   extends DefaultBaseController<GrupoContato, GrupoContatoDTO> {
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(GrupoContatoController.class);
+
 
   public GrupoContatoController(GrupoContatoService grupoContatoService) {
     super(grupoContatoService);

@@ -44,10 +44,10 @@ public class LogOperationService
   /** Parâmetro - objeto atualizado */
   public static final String UPDATE_ENTITY_UPDATED_OBJECT_PARAMETER = "UPDATE_ENTITY_UPDATED_OBJECT_PARAMETER";
   /** Escutadores das operações */
-  private static final Map<LogOperationEnum, Collection<BiConsumer<Map<String, Object>, DTO<?>>>> listeners = new ConcurrentHashMap<>();
+  private final Map<LogOperationEnum, Collection<BiConsumer<Map<String, Object>, DTO<?>>>> listeners = new ConcurrentHashMap<>();
   /** Avaliadores */
-  private static BiFunction<Map<String, Object>, DTO<?>, Boolean> listenerEvaluator = (map,
-                                                                                       entity) -> true;
+  private BiFunction<Map<String, Object>, DTO<?>, Boolean> listenerEvaluator = (map,
+                                                                                 entity) -> true;
   /** Escutador da operação que define nome de usuário e código */
   private Runnable operationSetUserDetailsListenerRemover;
   /** Contexto */
@@ -85,7 +85,7 @@ public class LogOperationService
       log.error("Erro ao converter DTO para JSON durante logDelete: {}", e.getLocalizedMessage(), e);
       throw new RuntimeException("Erro ao converter DTO para JSON durante logDelete", e);
     } finally {
-      getContext().clear();
+      clearContext();
     }
   }
 
@@ -99,6 +99,13 @@ public class LogOperationService
       context.set(map);
     }
     return map;
+  }
+
+  /**
+   * Remove o contexto do ThreadLocal, evitando memory leak em thread pools.
+   */
+  private void clearContext() {
+    context.remove();
   }
 
   /**
@@ -125,7 +132,7 @@ public class LogOperationService
       log.error("Erro ao converter DTO para JSON durante logInsert: {}", e.getLocalizedMessage(), e);
       throw new RuntimeException("Erro ao converter DTO para JSON durante logInsert", e);
     } finally {
-      getContext().clear();
+      clearContext();
     }
   }
 
@@ -157,7 +164,7 @@ public class LogOperationService
       log.error("Erro ao converter DTO para JSON durante logUpdate: {}", e.getLocalizedMessage(), e);
       throw new RuntimeException("Erro ao converter DTO para JSON durante logUpdate", e);
     } finally {
-      getContext().clear();
+      clearContext();
     }
   }
 
@@ -351,8 +358,8 @@ public class LogOperationService
    * @param consumer  {@link BiConsumer}
    * @return {@link Runnable} para remoção do escutador.
    */
-  public static Runnable addOperationListener(final LogOperationEnum operation,
-                                              final BiConsumer<Map<String, Object>, DTO<?>> consumer) {
+  public Runnable addOperationListener(final LogOperationEnum operation,
+                                               final BiConsumer<Map<String, Object>, DTO<?>> consumer) {
     Collection<BiConsumer<Map<String, Object>, DTO<?>>> operationListener = listeners
         .getOrDefault(operation, new CopyOnWriteArraySet<>());
     operationListener.add(consumer);
@@ -379,7 +386,7 @@ public class LogOperationService
    * @param evaluator {@link BiFunction} com mapa de parâmetros e objeto no
    *                  contexto
    */
-  public static void setEvaluator(BiFunction<Map<String, Object>, DTO<?>, Boolean> evaluator) {
+  public void setEvaluator(BiFunction<Map<String, Object>, DTO<?>, Boolean> evaluator) {
     listenerEvaluator = evaluator;
   }
 
@@ -494,7 +501,7 @@ public class LogOperationService
       }
       return toSave;
     } finally {
-      getContext().clear();
+      clearContext();
     }
   }
 
@@ -522,7 +529,7 @@ public class LogOperationService
       }
       return saved;
     } finally {
-      getContext().clear();
+      clearContext();
     }
   }
 
@@ -538,7 +545,7 @@ public class LogOperationService
       postDeleted(entity);
       return entity;
     } finally {
-      getContext().clear();
+      clearContext();
     }
   }
 
@@ -559,7 +566,7 @@ public class LogOperationService
       preDelete(dto);
       return dto;
     } finally {
-      getContext().clear();
+      clearContext();
     }
   }
 

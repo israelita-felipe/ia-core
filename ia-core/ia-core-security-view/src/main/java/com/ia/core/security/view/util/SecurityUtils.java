@@ -1,8 +1,10 @@
 package com.ia.core.security.view.util;
 
+import com.ia.core.security.view.authentication.AuthenticationDetails;
 import com.vaadin.flow.component.UI;
 import com.vaadin.flow.server.VaadinServletRequest;
 import org.springframework.security.web.authentication.logout.SecurityContextLogoutHandler;
+
 /**
  * Classe utilitária para operações com security.
  * <p>
@@ -14,7 +16,10 @@ import org.springframework.security.web.authentication.logout.SecurityContextLog
 public class SecurityUtils {
 
   /**
-   * Realiza o logout e atualiza a página atual
+   * Realiza o logout limpo e atualiza a página atual.
+   * <p>
+   * Limpa todo o estado de autenticação (SecurityContext, HttpSession,
+   * AuthenticationDetails, TokenRefreshManager) e recarrega a página.
    *
    * @param ui {@link UI} de origem
    */
@@ -22,20 +27,32 @@ public class SecurityUtils {
     try {
       logout();
     } finally {
-      if (ui != null) {
+      if (ui != null && ui.getPage() != null) {
         ui.getPage().reload();
       }
     }
   }
 
   /**
-   * Realiza o logout
+   * Realiza o logout limpo.
+   * <p>
+   * Limpa o SecurityContextHolder, invalida a HttpSession, limpa o
+   * AuthenticationDetails.authentication e para o TokenRefreshManager.
    */
   protected static void logout() {
-    SecurityContextLogoutHandler logoutHandler = new SecurityContextLogoutHandler();
-    logoutHandler
-        .logout(VaadinServletRequest.getCurrent().getHttpServletRequest(),
-                null, null);
+    AuthenticationDetails details = AuthenticationDetails.getCurrent();
+    if (details != null) {
+      details.clearAuthentication();
+    } else {
+      // Fallback: usar SecurityContextLogoutHandler se não houver AuthenticationDetails
+      VaadinServletRequest currentRequest = VaadinServletRequest.getCurrent();
+      if (currentRequest != null) {
+        SecurityContextLogoutHandler logoutHandler = new SecurityContextLogoutHandler();
+        logoutHandler
+            .logout(currentRequest.getHttpServletRequest(),
+                    null, null);
+      }
+    }
   }
 
 }

@@ -3,6 +3,7 @@ package com.ia.core.communication.view.grupocontato.list;
 import com.ia.core.communication.service.model.grupocontato.dto.GrupoContatoDTO;
 import com.ia.core.view.components.list.ListView;
 import com.ia.core.view.components.list.viewModel.IListViewModel;
+import com.ia.core.view.components.dialog.factory.ViewFactory;
 /**
  * Interface visual para lista de grupos de contatos.
  * <p>

@@ -9,7 +9,9 @@ import com.ia.core.service.translator.Translator;
 import jakarta.annotation.PostConstruct;
 import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
+import org.slf4j.MDC;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.core.env.Environment;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -36,9 +38,10 @@ import java.util.stream.Collectors;
  */
 @RestControllerAdvice
 @RequiredArgsConstructor
-@Slf4j
 public class CoreRestControllerAdvice
   extends ResponseEntityExceptionHandler {
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(CoreRestControllerAdvice.class);
+
 
   /** Service error header name */
   private static final String HEADER_SERVICE_ERROR = "x-service-error";
@@ -46,9 +49,16 @@ public class CoreRestControllerAdvice
   private static final String HEADER_INTERNAL_ERROR = "x-error";
   /** Trace ID header name */
   private static final String HEADER_TRACE_ID = "x-trace-id";
+  /** Correlation ID header name */
+  private static final String HEADER_CORRELATION_ID = "x-correlation-id";
 
   /** Tradutor */
   private final Translator translator;
+
+  private final Environment environment;
+
+  @Value("${ia.core.rest.error.include-details:false}")
+  private boolean includeDetails;
 
   /**
    * Chamada na inicialização
@@ -80,6 +90,27 @@ public class CoreRestControllerAdvice
   }
 
   /**
+   * Resolve correlation ID from request header, MDC or generates a new one.
+   */
+  private String resolveCorrelationId(WebRequest request) {
+    String correlationId = null;
+    if (request != null) {
+      try {
+        correlationId = request.getHeader(HEADER_CORRELATION_ID);
+      } catch (Exception ignored) {
+        // ignore
+      }
+    }
+    if (correlationId == null || correlationId.isBlank()) {
+      correlationId = MDC.get("correlationId");
+    }
+    if (correlationId == null || correlationId.isBlank()) {
+      correlationId = generateTraceId();
+    }
+    return correlationId;
+  }
+
+  /**
    * Constrói uma ResponseEntity de erro padrão com trace ID.
    *
    * <p>Este método centraliza a lógica comum de criação de respostas de erro,
@@ -102,7 +133,7 @@ public class CoreRestControllerAdvice
       String logLevel,
       String logMessage,
       String... headers) {
-    String traceId = generateTraceId();
+    String traceId = resolveCorrelationId(request);
 
     if ("error".equals(logLevel)) {
       log.error("{} [{}]: {}", logMessage, traceId, message);
@@ -112,7 +143,9 @@ public class CoreRestControllerAdvice
 
     ErrorResponse error = ErrorResponse.of(status.value(), errorCode.getCode(), message, getPath(request), traceId);
 
-    ResponseEntity.BodyBuilder builder = ResponseEntity.status(status).header(HEADER_TRACE_ID, traceId);
+    ResponseEntity.BodyBuilder builder = ResponseEntity.status(status)
+        .header(HEADER_CORRELATION_ID, traceId)
+        .header(HEADER_TRACE_ID, traceId);
 
     if (headers != null && headers.length > 0) {
       for (int i = 0; i < headers.length; i += 2) {
@@ -291,8 +324,8 @@ public class CoreRestControllerAdvice
   @ExceptionHandler(ServiceException.class)
   public ResponseEntity<ErrorResponse> handleServiceException(ServiceException ex,
                                                               WebRequest request) {
-    String traceId = generateTraceId();
-    log.error("Erro de serviço [{}]: {}", traceId, ex.getMessage(), ex);
+    String correlationId = resolveCorrelationId(request);
+    log.error("Erro de serviço [{}]: {}", correlationId, ex.getMessage(), ex);
 
     List<String> errors = ex.getErrors().collect(Collectors.toList());
 
@@ -306,11 +339,12 @@ public class CoreRestControllerAdvice
         .withDetails(HttpStatus.BAD_REQUEST.value(),
                      RestErrorCode.SERVICE_ERROR.getCode(),
                      getTranslatedMessageWithSuffix(RestErrorCode.SERVICE_ERROR),
-                     getPath(request), traceId, details);
+                     getPath(request), correlationId, details);
 
     return ResponseEntity.badRequest()
         .header(HEADER_SERVICE_ERROR, ex.getErrors().toArray(String[]::new))
-        .header(HEADER_TRACE_ID, traceId).body(error);
+        .header(HEADER_CORRELATION_ID, correlationId)
+        .header(HEADER_TRACE_ID, correlationId).body(error);
   }
 
   /**
@@ -323,15 +357,27 @@ public class CoreRestControllerAdvice
   @ExceptionHandler(Exception.class)
   public ResponseEntity<ErrorResponse> handleGenericException(Exception ex,
                                                               WebRequest request) {
-    return buildErrorResponse(
-        HttpStatus.INTERNAL_SERVER_ERROR,
-        RestErrorCode.INTERNAL_ERROR,
-        getTranslatedMessageWithSuffix(RestErrorCode.INTERNAL_ERROR),
-        request,
-        "error",
-        "Erro não tratado",
-        HEADER_INTERNAL_ERROR, ex.getLocalizedMessage()
-    );
+    String traceId = generateTraceId();
+    log.error("Erro não tratado [{}]: {}", traceId, ex.getMessage(), ex);
+
+    String message = getTranslatedMessageWithSuffix(RestErrorCode.INTERNAL_ERROR);
+    String errorCode = RestErrorCode.INTERNAL_ERROR.getCode();
+
+    ResponseEntity.BodyBuilder builder = ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+        .header(HEADER_CORRELATION_ID, traceId)
+        .header(HEADER_TRACE_ID, traceId)
+        .header("x-error-code", errorCode)
+        .header(HEADER_INTERNAL_ERROR, errorCode);
+
+    if (includeDetails && "true".equalsIgnoreCase(
+        environment.getProperty("ia.core.rest.error.include-details"))) {
+      builder.header("x-error-details", ex.getLocalizedMessage());
+    }
+
+    ErrorResponse error = ErrorResponse.of(HttpStatus.INTERNAL_SERVER_ERROR.value(),
+        errorCode, message, getPath(request), traceId);
+
+    return builder.body(error);
   }
 
   /**

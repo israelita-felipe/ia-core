@@ -15,7 +15,7 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.HttpServletRequest;
-import lombok.extern.slf4j.Slf4j;
+import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -28,13 +28,14 @@ import java.util.Map;
  *
  * @author Israel Araújo
  */
-@Slf4j
 @Tag(name = "ModeloMensagem",
       description = "Gerenciamento de modelos de mensagens")
 @RestController
 @RequestMapping("/api/${api.version}/modelo/mensagem")
 public class ModeloMensagemController
   extends DefaultBaseController<ModeloMensagem, ModeloMensagemDTO> {
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(ModeloMensagemController.class);
+
 
   public ModeloMensagemController(ModeloMensagemService modeloMensagemService) {
     super(modeloMensagemService);
@@ -79,7 +80,7 @@ public class ModeloMensagemController
        @Parameter(description = "ID do modelo de mensagem", required = true, example = "1")
        @PathVariable Long id,
        @Parameter(description = "Parâmetros para substituição no template")
-       @RequestBody Map<String, String> parametros,
+       @Valid @RequestBody Map<String, String> parametros,
        HttpServletRequest request) {
      log.info("Aplicando template {} com parâmetros", id);
      String corpo = getService().aplicarTemplate(id, parametros);

@@ -11,7 +11,6 @@ import com.ia.core.service.annotations.TransactionalReadOnly;
 import com.ia.core.service.annotations.TransactionalWrite;
 import com.ia.core.service.dto.request.SearchRequestDTO;
 import com.ia.core.service.exception.ServiceException;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.ai.tool.annotation.Tool;
 import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Service;
@@ -36,11 +35,12 @@ import java.util.Map;
  * @see SchedulerConfig
  * @see SchedulerConfigDTO
  */
-@Slf4j
 @Service
 public class SchedulerConfigService
     extends CrudSecuredBaseService<SchedulerConfig, SchedulerConfigDTO>
     implements SchedulerUseCase {
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(SchedulerConfigService.class);
+
 
     private final SchedulerListenerService listenerService;
     private final SchedulerJobDiscoveryService jobDiscoveryService;

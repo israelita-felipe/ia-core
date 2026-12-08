@@ -5,7 +5,7 @@ import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.util.Base64;
 import java.util.Objects;
-import java.util.zip.Deflater;
+
 import java.util.zip.GZIPInputStream;
 import java.util.zip.GZIPOutputStream;
 
@@ -26,10 +26,11 @@ public class ZipUtil {
   public static byte[] unzip(String base64Dto)
     throws IOException {
     Objects.requireNonNull(base64Dto, "Conteúdo base64 não pode ser null");
-    ByteArrayInputStream input = new ByteArrayInputStream(Base64
+    try (ByteArrayInputStream input = new ByteArrayInputStream(Base64
         .getDecoder().decode(base64Dto));
-    GZIPInputStream zipInput = new GZIPInputStream(input);
-    return zipInput.readAllBytes();
+         GZIPInputStream zipInput = new GZIPInputStream(input)) {
+      return zipInput.readAllBytes();
+    }
   }
 
   /**
@@ -37,8 +38,8 @@ public class ZipUtil {
    * em base 64
    *
    * @param base64Dto Conteúdo zipado em gzip e depois base64
-   * @return Arquivo descompactado e em base64
-   * @throws IOException caso haja erro de leitura ou escrita
+   * @return Arquivo descompactado e em base 64
+   * @throws IOException caso ocorra erro de leitura ou escrita
    */
   public static String unZipBase64(String base64Dto)
     throws IOException {
@@ -56,17 +57,12 @@ public class ZipUtil {
   public static byte[] zip(String base64Dto)
     throws IOException {
     Objects.requireNonNull(base64Dto, "Conteúdo base64 não pode ser null");
-    ByteArrayOutputStream out = new ByteArrayOutputStream();
-    GZIPOutputStream zipOut = new GZIPOutputStream(out) {
-      {
-        this.def = new Deflater(Deflater.BEST_COMPRESSION, true);
-      }
-    };
-    zipOut.write(Base64.getDecoder().decode(base64Dto));
-    zipOut.flush();
-    zipOut.close();
-    out.close();
-    return out.toByteArray();
+    try (ByteArrayOutputStream out = new ByteArrayOutputStream();
+         GZIPOutputStream zipOut = new GZIPOutputStream(out)) {
+      zipOut.write(Base64.getDecoder().decode(base64Dto));
+      zipOut.finish();
+      return out.toByteArray();
+    }
   }
 
   /**

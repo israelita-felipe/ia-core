@@ -1,5 +1,6 @@
 package com.ia.core.view.components.configuracao.page;
 
+import com.ia.core.view.components.dialog.factory.ViewFactory;
 import com.ia.core.view.components.form.FormView;
 import com.vaadin.flow.component.Component;
 import com.vaadin.flow.component.formlayout.FormLayout;
@@ -31,10 +32,12 @@ public abstract class MapFormView<K, V> extends FormView<TreeMap<K, V>>
     /**
      * Cria uma nova MapFormView.
      *
-     * @param viewModel view model para mapas
+     * @param viewModel   view model para mapas
+     * @param viewFactory fábrica genérica de diálogos
      */
-    public MapFormView(MapFormViewModel<K, V> viewModel) {
-        super(viewModel);
+    public MapFormView(MapFormViewModel<K, V> viewModel,
+                       ViewFactory viewFactory) {
+        super(viewModel, viewFactory);
         setSizeFull();
     }
 

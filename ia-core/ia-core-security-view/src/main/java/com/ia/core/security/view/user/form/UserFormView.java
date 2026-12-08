@@ -7,10 +7,18 @@ import com.ia.core.security.service.model.user.UserRoleDTO;
 import com.ia.core.security.service.model.user.UserTranslator;
 import com.ia.core.security.view.user.privilege.page.UserPrivilegePageView;
 import com.ia.core.security.view.user.privilege.page.UserPrivilegePageViewModel;
+import com.ia.core.view.components.dialog.confirm.ConfirmDialogViewFactory;
+import com.ia.core.view.components.dialog.exception.ExceptionDialogViewFactory;
+import com.ia.core.view.components.dialog.exception.ExceptionViewFactory;
+import com.ia.core.view.components.dialog.factory.ViewFactory;
+import com.ia.core.view.components.dialog.frame.FrameDialogViewFactory;
+import com.ia.core.view.components.dialog.information.InformationDialogViewFactory;
 import com.ia.core.view.components.form.FormView;
 import com.ia.core.view.components.form.viewModel.IFormViewModel;
 import com.ia.core.view.manager.DefaultBaseManager;
+import com.ia.core.view.help.dialog.HelpDialogViewFactory;
 import com.ia.core.view.utils.DataProviderFactory;
+import com.ia.core.view.utils.ReportUtils;
 import com.vaadin.flow.component.ItemLabelGenerator;
 import com.vaadin.flow.component.checkbox.Checkbox;
 import com.vaadin.flow.component.checkbox.CheckboxGroup;
@@ -36,8 +44,8 @@ public class UserFormView
   /**
    * @param viewModel View Model
    */
-  public UserFormView(IFormViewModel<UserDTO> viewModel) {
-    super(viewModel);
+  public UserFormView(IFormViewModel<UserDTO> viewModel, ViewFactory viewFactory) {
+    super(viewModel, viewFactory);
   }
 
   /**
@@ -121,7 +129,14 @@ public class UserFormView
   public UserPrivilegePageView createPrivilegesField(String label,
                                                      String help,
                                                      UserPrivilegePageViewModel pageViewModel) {
-    var field = new UserPrivilegePageView(pageViewModel);
+    var field = new UserPrivilegePageView(pageViewModel,
+            new ViewFactory(
+                new InformationDialogViewFactory(),
+                new FrameDialogViewFactory(),
+                new ExceptionDialogViewFactory(),
+                new ConfirmDialogViewFactory(),
+                new HelpDialogViewFactory(),
+                new ReportUtils(new FrameDialogViewFactory())));
     field.setLabel(label);
     setHelp(field, help);
     createTab(tabSheet, VaadinIcon.KEY.create(), label, field);

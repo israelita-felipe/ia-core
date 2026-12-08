@@ -5,6 +5,7 @@ import com.ia.core.security.service.model.privilege.PrivilegeTranslator;
 import com.ia.core.view.components.form.FormView;
 import com.ia.core.view.components.form.viewModel.IFormViewModel;
 import com.vaadin.flow.component.textfield.TextField;
+import com.ia.core.view.components.dialog.factory.ViewFactory;
 
 /**
  * Formulário de {@link PrivilegeDTO}
@@ -21,8 +22,8 @@ public class PrivilegeFormView
     /**
      * @param viewModel View Model do formulário
      */
-    public PrivilegeFormView(IFormViewModel<PrivilegeDTO> viewModel) {
-        super(viewModel);
+    public PrivilegeFormView(IFormViewModel<PrivilegeDTO> viewModel, ViewFactory viewFactory) {
+        super(viewModel, viewFactory);
     }
 
     @Override

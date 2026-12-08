@@ -4,6 +4,7 @@ import com.ia.core.quartz.service.model.scheduler.dto.SchedulerConfigDTO;
 import com.ia.core.service.usecase.CrudUseCase;
 
 import java.util.List;
+import org.quartz.SchedulerException;
 
 /**
  * Interface de Use Case para Scheduler (Agendamento).
@@ -25,11 +26,15 @@ public interface SchedulerUseCase extends CrudUseCase<SchedulerConfigDTO> {
 
     /**
      * Verifica atualizações nos jobs.
+     *
+     * @throws SchedulerException se ocorrer erro no scheduler
      */
-    void verificarAtualizacoes();
+    void verificarAtualizacoes() throws SchedulerException;
 
     /**
      * Inicia todos os jobs ativos no scheduler.
+     *
+     * @throws SchedulerException se ocorrer erro no scheduler
      */
-    void iniciarJobs();
+    void iniciarJobs() throws SchedulerException;
 }

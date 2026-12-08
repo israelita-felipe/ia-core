@@ -21,6 +21,7 @@ import com.vaadin.flow.component.icon.VaadinIcon;
 
 import java.util.ArrayList;
 import java.util.Collection;
+import com.ia.core.view.components.dialog.factory.ViewFactory;
 /**
  * View para exibição e manipulação de user page.
  * <p>
@@ -39,8 +40,8 @@ public class UserPageView
   /**
    * @param viewModel view model da página
    */
-  public UserPageView(IPageViewModel<UserDTO> viewModel) {
-    super(viewModel);
+  public UserPageView(IPageViewModel<UserDTO> viewModel, ViewFactory viewFactory) {
+    super(viewModel, viewFactory);
   }
 
   @Override
@@ -55,7 +56,7 @@ public class UserPageView
 
   @Override
   public IFormView<UserDTO> createFormView(IFormViewModel<UserDTO> formViewModel) {
-    return new UserFormView(formViewModel);
+    return new UserFormView(formViewModel, viewFactory);
   }
 
   @Override

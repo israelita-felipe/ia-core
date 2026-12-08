@@ -5,6 +5,7 @@ import com.ia.core.view.components.properties.HasTranslator;
 import com.vaadin.flow.component.Html;
 import com.vaadin.flow.component.dialog.Dialog;
 import com.vaadin.flow.component.UI;
+import org.springframework.stereotype.Component;
 
 /**
  * Fábrica para diálogos de ajuda online.
@@ -21,37 +22,16 @@ import com.vaadin.flow.component.UI;
  *
  * @author Israel Araújo
  */
+@Component
 public class HelpDialogViewFactory implements HasTranslator {
-
-  /** Instância singleton */
-  private static HelpDialogViewFactory instance = null;
-
-  /**
-   * Captura o singleton desta classe
-   *
-   * @return {@link #instance}
-   */
-  private static HelpDialogViewFactory get() {
-    if (instance == null) {
-      instance = new HelpDialogViewFactory();
-    }
-    return instance;
-  }
-
   /**
    * Exibe o diálogo de ajuda com conteúdo HTML.
    *
    * @param title título do diálogo
    * @param htmlContent conteúdo HTML
    */
-  public static void show(String title, String htmlContent) {
-    get().showDialog(title, htmlContent);
-  }
-
-  /**
-   * Construtor privado
-   */
-  private HelpDialogViewFactory() {
+  public void show(String title, String htmlContent) {
+    showDialog(title, htmlContent);
   }
 
   /**

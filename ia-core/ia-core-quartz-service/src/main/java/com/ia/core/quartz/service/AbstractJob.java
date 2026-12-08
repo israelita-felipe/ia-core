@@ -2,7 +2,6 @@ package com.ia.core.quartz.service;
 
 import lombok.Getter;
 import lombok.NoArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
 import org.quartz.JobExecutionContext;
 import org.quartz.JobExecutionException;
 import org.springframework.scheduling.quartz.QuartzJobBean;
@@ -20,6 +19,8 @@ import java.util.function.Consumer;
  * Exemplo de uso:
  * <pre>
  * public class MeuJob extends AbstractJob {
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(MeuJob.class);
+
  *     &#64;Override
  *     protected void executeInternal(JobExecutionContext context)
  *             throws JobExecutionException {
@@ -33,7 +34,6 @@ import java.util.function.Consumer;
  * @see QuartzJobBean
  * @see org.quartz.Job
  */
-@Slf4j
 @NoArgsConstructor
 public abstract class AbstractJob extends QuartzJobBean {
 

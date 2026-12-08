@@ -4,7 +4,6 @@ import com.ia.core.resilience4j.dto.ResilienceContext;
 import com.ia.core.resilience4j.metrics.ResilienceMetrics;
 import com.ia.core.resilience4j.profile.ResilienceProfile;
 import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
 import org.aspectj.lang.ProceedingJoinPoint;
 import org.springframework.stereotype.Component;
 
@@ -29,10 +28,11 @@ import java.util.Objects;
  * @author Israel Araújo
  * @since 1.0.0
  */
-@Slf4j
 @Component
 @RequiredArgsConstructor
 public class ResilienceMetricsCollector {
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(ResilienceMetricsCollector.class);
+
 
     private final ResilienceMetrics resilienceMetrics;
 

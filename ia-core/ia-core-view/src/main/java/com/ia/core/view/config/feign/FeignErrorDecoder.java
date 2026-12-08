@@ -4,8 +4,6 @@ import com.ia.core.service.exception.ServiceException;
 import feign.Response;
 import feign.codec.ErrorDecoder;
 import io.jsonwebtoken.ExpiredJwtException;
-import lombok.extern.slf4j.Slf4j;
-
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
@@ -16,9 +14,10 @@ import java.util.Optional;
  *
  * @author Israel Araújo
  */
-@Slf4j
 public class FeignErrorDecoder
     implements ErrorDecoder {
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(FeignErrorDecoder.class);
+
     private static final String HEADER_INVALID_TOKEN_SERVICE_ERROR = "x-service-error-invalid-token";
     private static final String HEADER_ERROR = "x-error";
     private static final String HEADER_SERVICE_ERROR = "x-service-error";

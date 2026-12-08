@@ -2,7 +2,6 @@ package com.ia.core.resilience4j.aspect;
 
 import com.ia.core.resilience4j.dto.ResilienceContext;
 import lombok.Getter;
-import lombok.extern.slf4j.Slf4j;
 import org.aspectj.lang.ProceedingJoinPoint;
 import org.springframework.stereotype.Component;
 
@@ -46,9 +45,10 @@ import java.util.function.Supplier;
  * @author Israel Araújo
  * @since 1.0.0
  */
-@Slf4j
 @Component
 public class ResilienceExecutionChainBuilder {
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(ResilienceExecutionChainBuilder.class);
+
 
     private final ResilienceMetricsCollector resilienceMetricsCollector;
     private final ResilienceAspect.ResilienceAspectContext contextPropagator;

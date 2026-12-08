@@ -43,6 +43,8 @@ public final class UserTranslator {
         public static final String PASSWORD_CHANGE_OLD_PASSWORD_REQUIRED = "validation.user.passwordchange.oldpassword.required";
         public static final String PASSWORD_CHANGE_NEW_PASSWORD_REQUIRED = "validation.user.passwordchange.newpassword.required";
         public static final String PASSWORD_RESET_USER_CODE_REQUIRED = "validation.user.passwordreset.usercode.required";
+        public static final String EMAIL_INVALID = "validation.user.email.invalid";
+        public static final String EMAIL_REQUIRED = "validation.user.email.required";
     }
 
     /**

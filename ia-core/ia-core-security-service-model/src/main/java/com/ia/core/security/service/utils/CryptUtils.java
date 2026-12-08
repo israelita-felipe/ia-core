@@ -31,28 +31,54 @@ public class CryptUtils {
     public static final int DEFAULT_QTD_UPPERCASE = 4;
     public static final int DEFAULT_QTD_SPECIALS = 2;
     public static final int DEFAULT_QTD_NUMBERS = 2;
-    private static final String SECRET_KEY = System.getenv().getOrDefault("USER_ENCRYPTION_KEY", "5s6ad4f&%$#.");
     private static final String ALGORITHM = "AES/CBC/PKCS5Padding";
-    private static final byte[] IV = new byte[]{0, 1, 1, 1, 0, 0, 0, 1, 1, 0, 0, 1, 1, 1, 0, 0};
+
+    /**
+     * Chave secreta para criptografia. Deve ser fornecida via variavel de
+     * ambiente USER_ENCRYPTION_KEY. Nao tem valor default por seguranca.
+     */
+    private static final String SECRET_KEY = System.getenv("USER_ENCRYPTION_KEY");
+
+    static {
+        if (SECRET_KEY == null || SECRET_KEY.isBlank()) {
+            throw new IllegalStateException(
+                "Variavel de ambiente USER_ENCRYPTION_KEY nao configurada. " +
+                "Defina uma chave secreta para criptografia de senhas."
+            );
+        }
+    }
 
     /**
      * Descriptografa um texto usando AES com salt.
+     * <p>
+     * O IV (vetor de inicializacao) e esperado como prefixo (16 bytes) do
+     * texto cifrado em Base64, garantindo que cada criptografia use um IV
+     * aleatorio e unico.
      *
-     * @param cipherText texto criptografado
+     * @param cipherText texto criptografado (IV + dados cifrados em Base64)
      * @param salt       salt para geração da chave
      * @return texto descriptografado
      */
     public static String decrypt(String cipherText, String salt) {
         try {
-            IvParameterSpec ivParameterSpec = new IvParameterSpec(IV);
+            byte[] combined = Base64.getDecoder().decode(cipherText);
+            if (combined.length < 16) {
+                throw new IllegalArgumentException("Ciphertext muito curto para conter IV");
+            }
+            byte[] ivBytes = new byte[16];
+            System.arraycopy(combined, 0, ivBytes, 0, 16);
+            byte[] encryptedBytes = new byte[combined.length - 16];
+            System.arraycopy(combined, 16, encryptedBytes, 0, encryptedBytes.length);
+
+            IvParameterSpec ivParameterSpec = new IvParameterSpec(ivBytes);
             SecretKey key = getKeyFromPassword(SECRET_KEY, salt);
-            return decrypt(ALGORITHM, cipherText, key, ivParameterSpec);
+            return decrypt(ALGORITHM, encryptedBytes, key, ivParameterSpec);
         } catch (Exception e) {
             throw new RuntimeException(e.getLocalizedMessage(), e);
         }
     }
 
-    public static String decrypt(String algorithm, String cipherText,
+    public static String decrypt(String algorithm, byte[] cipherText,
                                  SecretKey key, IvParameterSpec iv)
         throws NoSuchPaddingException, NoSuchAlgorithmException,
         InvalidAlgorithmParameterException, InvalidKeyException,
@@ -60,28 +86,38 @@ public class CryptUtils {
 
         Cipher cipher = Cipher.getInstance(algorithm);
         cipher.init(Cipher.DECRYPT_MODE, key, iv);
-        byte[] plainText = cipher.doFinal(Base64.getDecoder().decode(cipherText));
+        byte[] plainText = cipher.doFinal(cipherText);
         return new String(plainText);
     }
 
     /**
      * Criptografa um texto usando AES com salt.
+     * <p>
+     * Gera um IV aleatorio para cada operacao e o prefixa ao texto cifrado
+     * em Base64, evitando padrões determinísticos que vulnerabilizam a criptografia.
      *
      * @param plainText texto em claro
      * @param salt      salt para geração da chave
-     * @return texto criptografado
+     * @return texto criptografado (IV + dados cifrados em Base64)
      */
     public static String encrypt(String plainText, String salt) {
         try {
-            IvParameterSpec ivParameterSpec = new IvParameterSpec(IV);
+            byte[] ivBytes = generateRandomIv();
+            IvParameterSpec ivParameterSpec = new IvParameterSpec(ivBytes);
             SecretKey key = getKeyFromPassword(SECRET_KEY, salt);
-            return encrypt(ALGORITHM, plainText, key, ivParameterSpec);
+            byte[] encrypted = encrypt(ALGORITHM, plainText.getBytes(), key, ivParameterSpec);
+
+            // Combina IV + ciphertext e codifica em Base64
+            byte[] combined = new byte[16 + encrypted.length];
+            System.arraycopy(ivBytes, 0, combined, 0, 16);
+            System.arraycopy(encrypted, 0, combined, 16, encrypted.length);
+            return Base64.getEncoder().encodeToString(combined);
         } catch (Exception e) {
             throw new RuntimeException(e.getLocalizedMessage(), e);
         }
     }
 
-    public static String encrypt(String algorithm, String input,
+    public static byte[] encrypt(String algorithm, byte[] input,
                                  SecretKey key, IvParameterSpec iv)
         throws NoSuchAlgorithmException, NoSuchPaddingException,
         InvalidKeyException, InvalidAlgorithmParameterException,
@@ -89,12 +125,18 @@ public class CryptUtils {
 
         Cipher cipher = Cipher.getInstance(algorithm);
         cipher.init(Cipher.ENCRYPT_MODE, key, iv);
-        byte[] cipherText = cipher.doFinal(input.getBytes());
-        return Base64.getEncoder().encodeToString(cipherText);
+        return cipher.doFinal(input);
     }
 
-    public static IvParameterSpec generateIv() {
-        return new IvParameterSpec(IV);
+    /**
+     * Gera um IV (vetor de inicializacao) aleatorio de 16 bytes para AES.
+     *
+     * @return array de 16 bytes com IV aleatorio
+     */
+    public static byte[] generateRandomIv() {
+        byte[] iv = new byte[16];
+        new SecureRandom().nextBytes(iv);
+        return iv;
     }
 
     public static SecretKey getKeyFromPassword(String password, String salt)

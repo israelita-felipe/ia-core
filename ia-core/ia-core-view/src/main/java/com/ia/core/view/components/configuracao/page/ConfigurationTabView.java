@@ -1,6 +1,7 @@
 package com.ia.core.view.components.configuracao.page;
 
 import com.ia.core.service.configuracao.dto.ConfiguracaoSistemaDTO;
+import com.ia.core.view.components.dialog.factory.ViewFactory;
 import com.vaadin.flow.component.Component;
 import com.vaadin.flow.component.checkbox.Checkbox;
 import com.vaadin.flow.component.formlayout.FormLayout;
@@ -33,10 +34,12 @@ public class ConfigurationTabView<T extends ConfiguracaoSistemaDTO<?>>
     /**
      * Cria uma nova aba de configuração.
      *
-     * @param viewModel view model previamente configurado
+     * @param viewModel   view model previamente configurado
+     * @param viewFactory fábrica genérica de diálogos
      */
-    public ConfigurationTabView(ConfigurationTabViewModel<T> viewModel) {
-        super(viewModel);
+    public ConfigurationTabView(ConfigurationTabViewModel<T> viewModel,
+                                ViewFactory viewFactory) {
+        super(viewModel, viewFactory);
     }
 
 

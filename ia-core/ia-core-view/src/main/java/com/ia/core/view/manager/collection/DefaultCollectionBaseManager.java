@@ -4,8 +4,6 @@ import com.ia.core.service.dto.DTO;
 import com.ia.core.view.client.collection.DefaultCollectionBaseClient;
 import com.ia.core.view.exception.ValidationException;
 import com.ia.core.view.manager.*;
-import lombok.extern.slf4j.Slf4j;
-
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -19,11 +17,12 @@ import java.util.function.BiConsumer;
  * @author Israel Araújo
  * @param <D> Tipo de dado {@link DTO}
  */
-@Slf4j
 public abstract class DefaultCollectionBaseManager<D extends Serializable>
   extends DefaultBaseManager<D>
   implements CountBaseManager<D>, FindBaseManager<D>, DeleteBaseManager<D>,
   ListBaseManager<D>, SaveBaseManager<D> {
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(DefaultCollectionBaseManager.class);
+
 
   /**
    * @param config {@link DefaultCollectionBaseClient}
@@ -111,17 +110,19 @@ public abstract class DefaultCollectionBaseManager<D extends Serializable>
       throw new ValidationException("Old object is null");
     }
     Collection<D> data = getClient().getData();
-    data.add(updated);
+    synchronized (data) {
+      data.add(updated);
 
-    ArrayList<D> list = new ArrayList<>(data);
-    int index = list.indexOf(old);
-    if (index > -1) {
-      Collections.swap(list, index, list.size() - 1);
-      list.remove(old);
-      data.clear();
-      data.addAll(list);
-    } else {
-      data.remove(updated);
+      ArrayList<D> list = new ArrayList<>(data);
+      int index = list.indexOf(old);
+      if (index > -1) {
+        Collections.swap(list, index, list.size() - 1);
+        list.remove(old);
+        data.clear();
+        data.addAll(list);
+      } else {
+        data.remove(updated);
+      }
     }
     return updated;
   }

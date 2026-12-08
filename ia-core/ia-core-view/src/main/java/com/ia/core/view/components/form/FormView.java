@@ -1,6 +1,7 @@
 package com.ia.core.view.components.form;
 
 import com.ia.core.service.translator.CoreApplicationTranslator;
+import com.ia.core.view.components.dialog.factory.ViewFactory;
 import com.ia.core.view.components.form.viewModel.IFormViewModel;
 import com.ia.core.view.components.properties.HasColorPickerCreator;
 import com.ia.core.view.components.properties.HasHelp;
@@ -45,16 +46,23 @@ public abstract class FormView<T extends Serializable>
      */
     @SuppressWarnings("rawtypes")
     private Binder binder;
+    /**
+     * Fábrica genérica de visualização que encapsula todas as dialog factories
+     */
+    protected final ViewFactory viewFactory;
 
     /**
      * Construtor padrão.
      *
-     * @param viewModel {@link IFormViewModel}
+     * @param viewModel   {@link IFormViewModel}
+     * @param viewFactory fábrica genérica de diálogos
      */
-    public FormView(IFormViewModel<T> viewModel) {
+    public FormView(IFormViewModel<T> viewModel,
+                    ViewFactory viewFactory) {
         this.binder = createBinder(viewModel);
         setId(createId());
-        super.add(new HelpOnlineComponent(this));
+        this.viewFactory = viewFactory;
+        super.add(new HelpOnlineComponent(this, viewFactory.help()));
         super.add(layout);
         setSizeFull();
         createLayout();
@@ -62,6 +70,15 @@ public abstract class FormView<T extends Serializable>
             refreshFields();
         });
         refreshFields();
+    }
+
+    /**
+     * Retorna a fábrica genérica de visualização.
+     *
+     * @return {@link ViewFactory}
+     */
+    protected ViewFactory getViewFactory() {
+        return viewFactory;
     }
 
     @Override

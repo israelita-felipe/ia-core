@@ -20,14 +20,19 @@ import java.util.stream.Collectors;
 public class JwtUserProvider
   implements UserProvider<JwtAuthenticationResponseDTO> {
 
+  private final JwtManager jwtManager;
+
+  public JwtUserProvider(JwtManager jwtManager) {
+    this.jwtManager = jwtManager;
+  }
+
   @Override
   public UserDTO get(JwtAuthenticationResponseDTO response) {
     if (response != null) {
-      JwtAuthenticationResponseDTO jwtResponse = response;
-      String token = jwtResponse.getToken();
-      String userCode = JwtManager.get().getUserCodeFromJWT(token);
-      String userName = JwtManager.get().getUserNameFromJWT(token);
-      Collection<String> functionalities = JwtManager.get()
+      String token = response.getToken();
+      String userCode = jwtManager.getUserCodeFromJWT(token);
+      String userName = jwtManager.getUserNameFromJWT(token);
+      Collection<String> functionalities = jwtManager
           .getFunctionalitiesFromJWT(token);
       return UserDTO.builder().userCode(userCode).userName(userName)
           .password(token).privileges(getPrivileges(functionalities))

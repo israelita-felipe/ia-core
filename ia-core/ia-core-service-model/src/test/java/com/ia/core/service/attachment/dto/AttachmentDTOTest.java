@@ -19,13 +19,6 @@ class AttachmentDTOTest extends CoreDTOUnitTest<AttachmentDTO> {
         return DTO.class;
     }
   @Test
-  @DisplayName("deve ter constantes de chave definidas")
-  void testKeyConstants() {
-    assertThat(AttachmentDTO.PRIVATE_KEY).isNotNull();
-    assertThat(AttachmentDTO.PUBLIC_KEY).isNotNull();
-  }
-
-  @Test
   @DisplayName("deve criar instância com builder")
   void testBuilder() {
     AttachmentDTO<Attachment> dto = AttachmentDTO.<Attachment>builder()

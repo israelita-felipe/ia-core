@@ -4,6 +4,7 @@ import java.awt.*;
 import java.awt.image.BufferedImage;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Objects;
 
 /**
  * Classe utilitária para tratamento de cor.
@@ -35,6 +36,7 @@ public class ColorUtils {
    * @return String no formato "rgba(r, g, b, a)"
    */
   public static String hexToRgba(String hex, double alpha) {
+    Objects.requireNonNull(hex, "hex não pode ser null");
     // Remove o caractere '#' se presente
     String hexSemPrefixo = hex.replace("#", "");
 

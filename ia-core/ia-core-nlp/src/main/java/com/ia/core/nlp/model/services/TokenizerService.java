@@ -1,7 +1,6 @@
 package com.ia.core.nlp.model.services;
 
 import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
 import opennlp.tools.tokenize.Tokenizer;
 import opennlp.tools.tokenize.TokenizerME;
 import opennlp.tools.tokenize.TokenizerModel;
@@ -34,10 +33,11 @@ import java.io.InputStream;
  * @see TokenizerME
  * @since 1.0.0
  */
-@Slf4j
 @RequiredArgsConstructor
 public class TokenizerService
   implements CoreTokenizerService {
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(TokenizerService.class);
+
 
   /** Caminho do modelo de tokenização no classpath. */
   public static final String MODEL_RESOURCE = "classpath:com/ia/core/nlp/apache/models/pt-token.bin";

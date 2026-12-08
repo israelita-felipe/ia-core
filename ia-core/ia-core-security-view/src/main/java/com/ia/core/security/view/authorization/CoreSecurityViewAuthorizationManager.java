@@ -2,6 +2,7 @@ package com.ia.core.security.view.authorization;
 
 import com.ia.core.security.service.model.authorization.CoreSecurityAuthorizationManager;
 
+import java.util.Collections;
 import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
@@ -56,7 +57,7 @@ public interface CoreSecurityViewAuthorizationManager
                               String... roles) {
     Set<String> accessSet = getAccessMap().get(target);
     if (accessSet == null) {
-      accessSet = new HashSet<>();
+      accessSet = Collections.synchronizedSet(new HashSet<>());
       getAccessMap().put(target, accessSet);
     }
     Stream.of(roles).forEach(accessSet::add);

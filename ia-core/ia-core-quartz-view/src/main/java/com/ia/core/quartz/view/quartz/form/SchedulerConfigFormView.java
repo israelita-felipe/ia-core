@@ -6,8 +6,15 @@ import com.ia.core.quartz.service.model.scheduler.dto.SchedulerConfigTranslator;
 import com.ia.core.quartz.service.model.scheduler.dto.triggers.SchedulerConfigTriggerTranslator;
 import com.ia.core.quartz.view.periodicidade.form.PeriodicidadeFormView;
 import com.ia.core.quartz.view.quartz.triggers.page.SchedulerConfigTriggerCollectionPageView;
+import com.ia.core.view.components.dialog.confirm.ConfirmDialogViewFactory;
+import com.ia.core.view.components.dialog.exception.ExceptionDialogViewFactory;
+import com.ia.core.view.components.dialog.factory.ViewFactory;
+import com.ia.core.view.components.dialog.frame.FrameDialogViewFactory;
+import com.ia.core.view.components.dialog.information.InformationDialogViewFactory;
 import com.ia.core.view.components.form.FormView;
 import com.ia.core.view.components.form.viewModel.IFormViewModel;
+import com.ia.core.view.help.dialog.HelpDialogViewFactory;
+import com.ia.core.view.utils.ReportUtils;
 import com.vaadin.flow.component.combobox.ComboBox;
 import com.vaadin.flow.component.formlayout.FormLayout;
 import com.vaadin.flow.component.icon.VaadinIcon;
@@ -34,8 +41,8 @@ public class SchedulerConfigFormView
   /**
    * @param viewModel
    */
-  public SchedulerConfigFormView(IFormViewModel<SchedulerConfigDTO> viewModel) {
-    super(viewModel);
+  public SchedulerConfigFormView(IFormViewModel<SchedulerConfigDTO> viewModel, ViewFactory viewFactory) {
+    super(viewModel, viewFactory);
   }
 
   @Override
@@ -69,11 +76,18 @@ public class SchedulerConfigFormView
   public void createTriggersPageView() {
     tarefasTabLayout
         .add(new SchedulerConfigTriggerCollectionPageView(getViewModel()
-            .getSchedulerConfigTriggerCollectionPageViewModel()), 6);
+            .getSchedulerConfigTriggerCollectionPageViewModel(),
+            new ViewFactory(
+                new InformationDialogViewFactory(),
+                new FrameDialogViewFactory(),
+                new ExceptionDialogViewFactory(),
+                new ConfirmDialogViewFactory(),
+                new HelpDialogViewFactory(),
+                new ReportUtils(new FrameDialogViewFactory()))), 6);
   }
 
   public PeriodicidadeFormView createPeriodicidadeField(IFormViewModel<PeriodicidadeDTO> viewModel) {
-    PeriodicidadeFormView field = new PeriodicidadeFormView(viewModel);
+    PeriodicidadeFormView field = new PeriodicidadeFormView(viewModel, viewFactory);
     periodicidadeTabLayout.add(field, 6);
     return field;
   }

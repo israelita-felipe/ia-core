@@ -3,8 +3,12 @@ package com.ia.core.security.view.privilege.operation.context.filter.page;
 import com.ia.core.security.view.privilege.operation.context.filter.form.FilterRequestCollectionFormView;
 import com.ia.core.security.view.privilege.operation.context.filter.list.FilterRequestCollectionListView;
 import com.ia.core.service.dto.filter.FilterRequestDTO;
+import com.ia.core.view.components.dialog.confirm.ConfirmDialogViewFactory;
 import com.ia.core.view.components.page.CollectionPageView;
 import com.ia.core.view.components.page.viewModel.ICollectionPageViewModel;
+import com.ia.core.view.help.dialog.HelpDialogViewFactory;
+import com.ia.core.view.utils.ReportUtils;
+import com.ia.core.view.components.dialog.factory.ViewFactory;
 
 /**
  * View de página de coleção para filtros de requisição de contexto de operação de privilégio.
@@ -29,8 +33,9 @@ public class FilterRequestCollectionPageView
      *
      * @param viewModel o view model da página de coleção (não pode ser null)
      */
-    public FilterRequestCollectionPageView(ICollectionPageViewModel<FilterRequestDTO> viewModel) {
-        super(viewModel);
+    public FilterRequestCollectionPageView(ICollectionPageViewModel<FilterRequestDTO> viewModel,
+        ViewFactory viewFactory) {
+        super(viewModel, viewFactory);
     }
 
     /**
@@ -41,7 +46,7 @@ public class FilterRequestCollectionPageView
      */
     @Override
     public FilterRequestCollectionFormView createFormView(com.ia.core.view.components.form.viewModel.IFormViewModel<FilterRequestDTO> formViewModel) {
-        return new FilterRequestCollectionFormView(formViewModel);
+        return new FilterRequestCollectionFormView(formViewModel, viewFactory);
     }
 
     /**

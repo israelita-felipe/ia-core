@@ -1,6 +1,7 @@
 package com.ia.core.view.help.e2e;
 
 import com.ia.core.view.CoreBaseE2ETest;
+import com.ia.core.view.components.dialog.factory.ViewFactory;
 import com.ia.core.view.help.dialog.HelpDialogViewFactory;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.router.Route;
@@ -8,10 +9,12 @@ import org.junit.jupiter.api.*;
 import org.openqa.selenium.By;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebElement;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.web.server.LocalServerPort;
 
 import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.*;
 
 /**
  * Testes E2E de acessibilidade para o diálogo de ajuda.
@@ -27,8 +30,8 @@ import static org.junit.jupiter.api.Assertions.*;
  *
  * @author Israel Araújo
  */
- @Disabled("E2E tests require frontend build and Chrome browser setup")
- @SpringBootTest(
+@Disabled("E2E tests require frontend build and Chrome browser setup")
+@SpringBootTest(
     classes = E2eTestApplication.class,
     webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT
 )
@@ -39,6 +42,9 @@ class HelpDialogAccessibilityE2eTest extends CoreBaseE2ETest {
     private int port;
 
     private String baseUrl;
+
+    @Autowired
+    private ViewFactory viewFactory;
 
     @BeforeEach
     void setUp() {
@@ -300,13 +306,22 @@ class HelpDialogAccessibilityE2eTest extends CoreBaseE2ETest {
     @Route("test-dialog-view")
     public static class TestDialogView extends com.vaadin.flow.component.orderedlayout.VerticalLayout {
 
+        private static final ViewFactory viewFactory = createViewFactory();
+
         public TestDialogView() {
             Button openButton = new Button("Abrir Diálogo", event -> {
-                HelpDialogViewFactory.show("Ajuda de Teste", "<p>Conteúdo de ajuda para teste de acessibilidade.</p>");
+                viewFactory.help().show("Ajuda de Teste", "<p>Conteúdo de ajuda para teste de acessibilidade.</p>");
             });
             openButton.addClassName("open-dialog-button");
 
             add(openButton);
+        }
+
+        private static ViewFactory createViewFactory() {
+            ViewFactory factory = mock(ViewFactory.class);
+            HelpDialogViewFactory helpFactory = mock(HelpDialogViewFactory.class);
+            when(factory.help()).thenReturn(helpFactory);
+            return factory;
         }
     }
 }

@@ -84,6 +84,16 @@ public class MensagemDTO
     private String nomeDestinatario;
 
     /**
+     * Assunto da mensagem.
+     * <p>
+     * Título ou assunto da mensagem. Campo obrigatório.
+     * </p>
+     */
+    @NotBlank(message = MensagemTranslator.VALIDATION.ASSUNTO_NOT_BLANK)
+    @Schema(description = "Assunto da mensagem", example = "Lembrete de consulta", required = true)
+    private String assunto;
+
+    /**
      * Corpo da mensagem.
      * <p>
      * Conteúdo textual da mensagem a ser enviada. Campo obrigatório.
@@ -171,6 +181,29 @@ public class MensagemDTO
     @Size(max = 500, message = MensagemTranslator.VALIDATION.MOTIVO_FALHA_SIZE)
     @Schema(description = "Motivo da falha no envio", example = "Número inválido")
     private String motivoFalha;
+
+    /**
+     * Credenciais dinâmicas da plataforma de comunicação.
+     * <p>
+     * Campo opcional. JSON com credenciais específicas do canal, permitindo
+     * envio de mensagens com múltiplas contas/credenciais por requisição.
+     * Quando preenchido, tem prioridade sobre as credenciais globais do
+     * {@code application.yml}.
+     * </p>
+     *
+     * <p>Exemplos por canal:</p>
+     * <ul>
+     *   <li>WhatsApp: {@code {"accessToken":"...","phoneNumberId":"..."}}</li>
+     *   <li>Telegram: {@code {"botToken":"...","chatId":"..."}}</li>
+     *   <li>Facebook: {@code {"pageId":"...","pageAccessToken":"..."}}</li>
+     *   <li>Twitter/X: {@code {"accessToken":"..."}}</li>
+     *   <li>Instagram: {@code {"igUserId":"...","accessToken":"...","pageId":"..."}}</li>
+     * </ul>
+     */
+    @Size(max = 2000, message = MensagemTranslator.VALIDATION.CREDENCIAIS_SIZE)
+    @Schema(description = "Credenciais dinâmicas da plataforma (JSON opcional)",
+            example = "{\"accessToken\":\"...\",\"phoneNumberId\":\"...\"}")
+    private String credenciais;
 
     /**
      * Retorna uma requisição de busca padrão para mensagens.
@@ -288,6 +321,9 @@ public class MensagemDTO
         /** Telefone do destinatário. */
         public static final String TELEFONE_DESTINATARIO = "telefoneDestinatario";
 
+        /** Assunto da mensagem. */
+        public static final String ASSUNTO = "assunto";
+
         /** Nome do destinatário. */
         public static final String NOME_DESTINATARIO = "nomeDestinatario";
 
@@ -315,6 +351,9 @@ public class MensagemDTO
         /** Motivo da falha no envio. */
         public static final String MOTIVO_FALHA = "motivoFalha";
 
+        /** Credenciais dinâmicas da plataforma. */
+        public static final String CREDENCIAIS = "credenciais";
+
         /**
          * Retorna todos os nomes de campos deste DTO incluindo os da superclasse.
          *
@@ -322,8 +361,9 @@ public class MensagemDTO
          */
         public static Set<String> values() {
             var baseValues = com.ia.core.service.dto.entity.AbstractBaseEntityDTO.CAMPOS.values();
-            var currentValues = Set.of(TELEFONE_DESTINATARIO, NOME_DESTINATARIO, CORPO_MENSAGEM,
-                TIPO_CANAL, STATUS_MENSAGEM, ID_EXTERNO, DATA_ENVIO, DATA_ENTREGA, DATA_LEITURA, MOTIVO_FALHA);
+            var currentValues = Set.of(TELEFONE_DESTINATARIO, NOME_DESTINATARIO, ASSUNTO, CORPO_MENSAGEM,
+                TIPO_CANAL, STATUS_MENSAGEM, ID_EXTERNO, DATA_ENVIO, DATA_ENTREGA, DATA_LEITURA,
+                MOTIVO_FALHA, CREDENCIAIS);
             var allValues = new java.util.HashSet<String>();
             allValues.addAll(baseValues);
             allValues.addAll(currentValues);

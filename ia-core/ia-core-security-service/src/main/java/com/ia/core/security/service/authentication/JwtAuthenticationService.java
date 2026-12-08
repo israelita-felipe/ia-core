@@ -24,15 +24,22 @@ import java.util.stream.Collectors;
 public interface JwtAuthenticationService
     extends AuthenticationService<AuthenticationRequest> {
 
+    /**
+     * Retorna o gerenciador JWT injetado.
+     *
+     * @return instância de JwtManager
+     */
+    JwtManager getJwtManager();
+
     default JwtAuthenticationResponseDTO generateToken(UserDTO user) {
-        String accessToken = JwtManager.get()
+        String accessToken = getJwtManager()
             .generateToken(user.getUserCode(), user.getUserName(),
                 getExpirationTime(),
                 user.getAllPrivileges().stream()
                     .map(PrivilegeDTO::getName)
                     .collect(Collectors.toUnmodifiableSet()));
 
-        String refreshToken = JwtManager.get()
+        String refreshToken = getJwtManager()
             .generateRefreshToken(user.getUserCode(), user.getUserName(),
                 getRefreshExpirationTime());
 
@@ -50,12 +57,12 @@ public interface JwtAuthenticationService
         }
 
         // Validate the refresh token
-        if (!JwtManager.get().validateRefreshToken(token)) {
+        if (!getJwtManager().validateRefreshToken(token)) {
             throw new InvalidPasswordException("Refresh token inválido ou expirado");
         }
 
         // Extract user code from refresh token
-        String userCode = JwtManager.get().getUserCodeFromJWT(token);
+        String userCode = getJwtManager().getUserCodeFromJWT(token);
         if (userCode == null) {
             throw new InvalidPasswordException("Não foi possível extrair usuário do refresh token");
         }
@@ -67,7 +74,7 @@ public interface JwtAuthenticationService
         }
 
         // Generate new access token (keep the same refresh token)
-        String accessToken = JwtManager.get()
+        String accessToken = getJwtManager()
             .generateToken(user.getUserCode(), user.getUserName(),
                 getExpirationTime(),
                 user.getAllPrivileges().stream()

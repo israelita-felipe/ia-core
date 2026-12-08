@@ -157,13 +157,11 @@ public abstract class BaseEntity
     if (this == obj) {
       return true;
     }
-    if (!(obj instanceof BaseEntity other)) {
+      if (obj == null || getClass() != obj.getClass()) {
       return false;
     }
-      if (id == null && other.getId() == null) {
-          return Objects.equals(hashCode(), other.hashCode());
-      }
-    return Objects.equals(id, other.id);
+      BaseEntity other = (BaseEntity) obj;
+      return id != null && Objects.equals(id, other.id);
   }
 
   /**
@@ -180,9 +178,6 @@ public abstract class BaseEntity
    */
   @Override
   public int hashCode() {
-    if (id != null) {
-      return Objects.hash(id);
-    }
-    return super.hashCode();
+      return id != null ? Objects.hash(id) : getClass().hashCode();
   }
 }

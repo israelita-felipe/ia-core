@@ -36,7 +36,7 @@ public interface OccurrenceCalculator {
    * @return o calculador libRecur
    */
   public static OccurrenceCalculator libRecurCalculator() {
-    return LibRecurOccurrenceCalculator.get();
+    return new LibRecurOccurrenceCalculator();
   }
 
   /**

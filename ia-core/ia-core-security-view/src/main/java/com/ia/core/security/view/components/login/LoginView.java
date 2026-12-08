@@ -21,6 +21,8 @@ import com.vaadin.flow.dom.Style.JustifyContent;
 import com.vaadin.flow.dom.Style.TextAlign;
 import com.vaadin.flow.router.BeforeEnterEvent;
 import com.vaadin.flow.router.BeforeEnterObserver;
+import com.ia.core.view.components.dialog.factory.ViewFactory;
+import com.vaadin.flow.component.notification.Notification;
 /**
  * View para exibição e manipulação de login.
  * <p>
@@ -39,8 +41,8 @@ public class LoginView
 
   private LoginForm login;
 
-  public LoginView(LoginViewModel viewModel) {
-    super(viewModel);
+  public LoginView(LoginViewModel viewModel, ViewFactory viewFactory) {
+    super(viewModel, viewFactory);
     addClassName("login-view");
     setSizeFull();
     getStyle().setAlignItems(AlignItems.CENTER);
@@ -133,11 +135,48 @@ public class LoginView
     AuthenticationRequest model = viewModel.getModel();
     model.setCodUsuario(loginEvent.getUsername());
     model.setSenha(loginEvent.getPassword());
+
+    // Validação local de campos obrigatórios antes de enviar ao servidor
+    if (!validateFields(model)) {
+      return;
+    }
+
     if (viewModel.isFirstLogin()) {
       viewModel.createFirstUser(this::onSuccess, this::onFail);
     } else {
       viewModel.login(this::onSuccess, this::onFail);
     }
+  }
+
+  /**
+   * Valida os campos obrigatórios do formulário de login.
+   *
+   * @param model modelo de autenticação
+   * @return {@code true} se os campos são válidos, {@code false} caso contrário
+   */
+  private boolean validateFields(AuthenticationRequest model) {
+    boolean valid = true;
+    StringBuilder errorMessage = new StringBuilder();
+
+    if (model.getCodUsuario() == null || model.getCodUsuario().trim().isEmpty()) {
+      errorMessage.append($(LoginTranslator.VALIDATION.USERNAME_REQUIRED_SHORT)).append(" ");
+      valid = false;
+    }
+    if (model.getSenha() == null || model.getSenha().trim().isEmpty()) {
+      errorMessage.append($(LoginTranslator.VALIDATION.PASSWORD_REQUIRED_SHORT)).append(" ");
+      valid = false;
+    }
+
+    if (!valid) {
+      setError(true);
+      Notification.show(
+          errorMessage.toString().trim(),
+          5000,
+          Notification.Position.MIDDLE
+      );
+    }
+
+    return valid;
   }
 
 

@@ -1,5 +1,6 @@
 package com.ia.core.view.components.editor.pageEditor;
 
+import com.ia.core.view.components.dialog.factory.ViewFactory;
 import com.ia.core.view.components.editor.EditorView;
 import com.ia.core.view.components.editor.pageEditor.viewModel.IPageEditorViewModel;
 import com.ia.core.view.components.editor.viewModel.IEditorViewModel;
@@ -21,9 +22,11 @@ public abstract class PageEditorView<T extends Serializable>
 
   /**
    * @param viewModel {@link IEditorViewModel} padrão deste editor
+   * @param viewFactory fábrica de views
    */
-  public PageEditorView(IEditorViewModel<T> viewModel) {
-    super(viewModel);
+  public PageEditorView(IEditorViewModel<T> viewModel,
+                        ViewFactory viewFactory) {
+      super(viewModel, viewFactory);
   }
 
   @Override

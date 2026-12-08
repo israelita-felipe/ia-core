@@ -6,6 +6,7 @@ import com.ia.core.view.components.form.FormView;
 import com.ia.core.view.components.form.viewModel.IFormViewModel;
 import com.vaadin.flow.component.datepicker.DatePicker;
 import com.vaadin.flow.component.timepicker.TimePicker;
+import com.ia.core.view.components.dialog.factory.ViewFactory;
 /**
  * View para exibição e manipulação de intervalo temporal form.
  * <p>
@@ -25,8 +26,8 @@ public class IntervaloTemporalFormView
   /**
    * @param viewModel
    */
-  public IntervaloTemporalFormView(IFormViewModel<IntervaloTemporalDTO> viewModel) {
-    super(viewModel);
+  public IntervaloTemporalFormView(IFormViewModel<IntervaloTemporalDTO> viewModel, ViewFactory viewFactory) {
+    super(viewModel, viewFactory);
   }
 
   public DatePicker createStartDateField(String label, String help) {

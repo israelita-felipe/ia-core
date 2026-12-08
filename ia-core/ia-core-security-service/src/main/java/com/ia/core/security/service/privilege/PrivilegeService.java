@@ -69,15 +69,24 @@ public class PrivilegeService
    * @return <code>true</code> caso exista privilégio com mesmo nome.
    */
   @Tool(description = "Verifica se existe um privilégio com o nome especificado no sistema. " +
-                     "Retorna true se já existir um privilégio com o mesmo nome (case-sensitive), " +
-                     "false caso contrário. Útil para validação antes de criar novos privilégios " +
-                     "para evitar duplicidade de nomes.")
-  public boolean exitsByName(
+                      "Retorna true se já existir um privilégio com o mesmo nome (case-sensitive), " +
+                      "false caso contrário. Útil para validação antes de criar novos privilégios " +
+                      "para evitar duplicidade de nomes.")
+  public boolean existsByName(
           @ToolParam(description = "Nome do privilégio a verificar (String, obrigatório). " +
                                    "Case-sensitive. Deve corresponder exatamente ao nome do privilégio existente.",
-                      required = true) String name) {
+                     required = true) String name) {
     Objects.requireNonNull(name, "name não pode ser null");
     return getRepository().existsByName(name);
+  }
+
+  /**
+   * @deprecated Use {@link #existsByName(String)} instead. This method name
+   *             contains a typo ("exits" instead of "exists").
+   */
+  @Deprecated
+  public boolean exitsByName(String name) {
+    return existsByName(name);
   }
 
   @Override

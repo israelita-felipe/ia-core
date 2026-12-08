@@ -2,7 +2,6 @@ package com.ia.core.quartz.config;
 
 import com.ia.core.quartz.service.AbstractJob;
 import lombok.Setter;
-import lombok.extern.slf4j.Slf4j;
 import org.quartz.JobExecutionContext;
 import org.quartz.spi.TriggerFiredBundle;
 import org.springframework.beans.factory.config.AutowireCapableBeanFactory;
@@ -25,11 +24,12 @@ import java.util.function.Consumer;
  * @see ApplicationContextAware
  * @since 1.0
  */
-@Slf4j
 @Component
 public class CoreSpringBeanJobFactory
     extends SpringBeanJobFactory
     implements ApplicationContextAware {
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(CoreSpringBeanJobFactory.class);
+
 
     /**
      * Factory de beans do Spring para injeção de dependências.
@@ -44,6 +44,7 @@ public class CoreSpringBeanJobFactory
 
     @Override
     public void setApplicationContext(ApplicationContext applicationContext) {
+        super.setApplicationContext(applicationContext);
         this.beanFactory = applicationContext.getAutowireCapableBeanFactory();
     }
 

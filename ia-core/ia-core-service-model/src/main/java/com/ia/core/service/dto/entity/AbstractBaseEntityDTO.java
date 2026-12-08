@@ -9,8 +9,6 @@ import lombok.Builder.Default;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import lombok.experimental.SuperBuilder;
-import lombok.extern.slf4j.Slf4j;
-
 import java.io.Serializable;
 import java.util.Objects;
 import java.util.Set;
@@ -23,7 +21,6 @@ import java.util.UUID;
  * @author Israel Araújo
  * @see DTO
  */
-@Slf4j
 @Data
 @SuperBuilder(toBuilder = true)
 @AllArgsConstructor
@@ -31,6 +28,8 @@ import java.util.UUID;
 public abstract class AbstractBaseEntityDTO<T extends Serializable>
     extends AbstractDTO<T>
     implements BaseEntityDTO<T>, Comparable<AbstractBaseEntityDTO<T>> {
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(AbstractBaseEntityDTO.class);
+
     /**
      * Serial UID
      */
@@ -85,28 +84,21 @@ public abstract class AbstractBaseEntityDTO<T extends Serializable>
         return this.id.compareTo(o.id);
     }
 
-    @SuppressWarnings("unchecked")
     @Override
     public boolean equals(Object obj) {
         if (this == obj) {
             return true;
         }
-        if (id == null) {
-            return this == obj;
-        }
-        if (!(getClass().isInstance(obj))) {
+        if (obj == null || getClass() != obj.getClass()) {
             return false;
         }
-        AbstractBaseEntityDTO<T> other = (AbstractBaseEntityDTO<T>) obj;
-        return Objects.equals(id, other.id);
+        AbstractBaseEntityDTO<?> other = (AbstractBaseEntityDTO<?>) obj;
+        return id != null && Objects.equals(id, other.id);
     }
 
     @Override
     public int hashCode() {
-        if (id != null) {
-            return Objects.hash(id);
-        }
-        return super.hashCode();
+        return id != null ? Objects.hash(id) : getClass().hashCode();
     }
 
     @SuppressWarnings("javadoc")

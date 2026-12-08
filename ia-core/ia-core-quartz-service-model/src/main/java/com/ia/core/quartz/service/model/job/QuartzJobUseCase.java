@@ -5,6 +5,7 @@ import com.ia.core.quartz.service.model.job.dto.QuartzJobInstanceDTO;
 import com.ia.core.quartz.service.model.job.dto.QuartzJobTriggerDTO;
 
 import java.util.List;
+import org.quartz.SchedulerException;
 
 /**
  * Interface de Use Case para manipulação direta de Jobs do Quartz.
@@ -39,7 +40,7 @@ public interface QuartzJobUseCase {
    * @param jobGroup Grupo do job
    * @return true se pausado com sucesso
    */
-  boolean pauseJob(String jobName, String jobGroup);
+  boolean pauseJob(String jobName, String jobGroup) throws SchedulerException;
 
   /**
    * Resume um job pausado.
@@ -48,7 +49,7 @@ public interface QuartzJobUseCase {
    * @param jobGroup Grupo do job
    * @return true se resumido com sucesso
    */
-  boolean resumeJob(String jobName, String jobGroup);
+  boolean resumeJob(String jobName, String jobGroup) throws SchedulerException;
 
   /**
    * Remove um job.
@@ -57,7 +58,7 @@ public interface QuartzJobUseCase {
    * @param jobGroup Grupo do job
    * @return true se removido com sucesso
    */
-  boolean deleteJob(String jobName, String jobGroup);
+  boolean deleteJob(String jobName, String jobGroup) throws SchedulerException;
 
   /**
    * Dispara um job para execução imediata.
@@ -66,7 +67,7 @@ public interface QuartzJobUseCase {
    * @param jobGroup Grupo do job
    * @return true se disparado com sucesso
    */
-  boolean triggerJob(String jobName, String jobGroup);
+  boolean triggerJob(String jobName, String jobGroup) throws SchedulerException;
 
   /**
    * Lista os triggers de um job.

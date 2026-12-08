@@ -4,7 +4,7 @@ import com.ia.core.model.attachment.Attachment;
 import com.ia.core.service.dto.entity.AbstractBaseEntityDTO;
 import com.ia.core.service.dto.request.SearchRequestDTO;
 import jakarta.persistence.Transient;
-import jakarta.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -27,28 +27,6 @@ public class AttachmentDTO<T extends Attachment>
   extends AbstractBaseEntityDTO<T> {
   /** Serial UID */
   private static final long serialVersionUID = -603284728960194977L;
-  /** Chave de encriptação */
-  public static final String PRIVATE_KEY = /** RSA 1024 */
-      "MIICXQIBAAKBgQCbksa85gy9S4ec+vdy8X2I1dF91TyYk7Jfzq71A65OPujVhxRk\n"
-          + "Jgb9ndXlkOhrg7J6JBwthBm1zhO5FdI/7k4H5L0aXEhbWDCNH/hYeuNHWsdhgzAr\n"
-          + "huc9KDrOREODHb+LEBivaWoHjgMEfAIuzu+lldNbp6sGsPuOefHShI7EbQIDAQAB\n"
-          + "AoGAUyhOsPQrBRgVYjTIBhnNZ1Ibi65qmIgCRbH91RvllQ+Nd22f2bR18iTnC7G8\n"
-          + "epPH1//rS+0brRF9e2aNnvyrmjhSDxLJql0sgRYQby1pZWDgF6HxkP21HEgmgj1r\n"
-          + "QVjvweWkowzNyGztzqDOzgejRJwlXpVU+IlzT7TQCzt+WqECQQDaekenVRb2t0tg\n"
-          + "JLis8cvqS7IpXp7tz064Hx5vg3qH/49stKYa8ZOw1O5zN17vvx5bpRzL6L7Hh9Zw\n"
-          + "bzY9gJ3VAkEAtkrOwSJhJT5eWvIgEoP/gRNkNi8nzKJ+sxX2Q6g9sl3XGoLzXYEA\n"
-          + "RWcAp40in01vpjRzrJcZmWdCB5jtne0gOQJBANZmjY6+yAxRkBzHrJu7pftFUY+b\n"
-          + "laeWe4/gqgORKVvxBZUOKrviOqecLmzO99Ga4nXZMMtCmoZA3cX0vWvZngkCQQCm\n"
-          + "uKZ+J1ZX/MHJRfclWAo/4B9gGyK4WsmsOuLfoCjFUGQiQDAajZhU4U7M7x0CO41o\n"
-          + "okJFUHC+R50xW6G/NZepAkA0tUNQ0V9Q9g7r59/5L8qZ2xz9J9SzrYSNqeO1tlXy\n"
-          + "qyeZ1Z02qi7AS7REAnIagTYHrYt1Ym5m0OzH9HlKROMm";
-  /** Chave de decriptação pública */
-  public static final String PUBLIC_KEY = /** RSA 1024 */
-      "MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQCbksa85gy9S4ec+vdy8X2I1dF9\n"
-          + "1TyYk7Jfzq71A65OPujVhxRkJgb9ndXlkOhrg7J6JBwthBm1zhO5FdI/7k4H5L0a\n"
-          + "XEhbWDCNH/hYeuNHWsdhgzArhuc9KDrOREODHb+LEBivaWoHjgMEfAIuzu+lldNb\n"
-          + "p6sGsPuOefHShI7EbQIDAQAB";
-
   /**
    * @return {@link SearchRequestDTO} de busca
    */
@@ -72,7 +50,7 @@ public class AttachmentDTO<T extends Attachment>
    * Nome do arquivo.
    */
   @NotNull(message = AttachmentTranslator.VALIDATION.FILE_NAME_NOT_NULL)
-  @NotEmpty(message = AttachmentTranslator.VALIDATION.FILE_NAME_NOT_NULL)
+  @NotBlank(message = AttachmentTranslator.VALIDATION.FILE_NAME_NOT_BLANK)
   private String filename;
 
   /**
@@ -85,7 +63,7 @@ public class AttachmentDTO<T extends Attachment>
    * É o MIME Type do arquivo
    */
   @NotNull(message = AttachmentTranslator.VALIDATION.MEDIA_TYPE_NOT_NULL)
-  @NotEmpty(message = AttachmentTranslator.VALIDATION.MEDIA_TYPE_NOT_NULL)
+  @NotBlank(message = AttachmentTranslator.VALIDATION.MEDIA_TYPE_NOT_BLANK)
   private String mediaType;
 
   /** Conteúdo base64 */

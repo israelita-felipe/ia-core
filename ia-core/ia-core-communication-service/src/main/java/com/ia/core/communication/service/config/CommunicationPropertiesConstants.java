@@ -189,6 +189,80 @@ public final class CommunicationPropertiesConstants {
     public static final String TELEGRAM_TIMEOUT = "telegram.timeout";
 
     // =========================================================================
+    // Facebook Properties (ia-core.communication.facebook.*)
+    // =========================================================================
+    /**
+     * Property key: ia-core.communication.facebook.enabled
+     */
+    public static final String FACEBOOK_ENABLED = "facebook.enabled";
+
+    /**
+     * Property key: ia-core.communication.facebook.api-url
+     */
+    public static final String FACEBOOK_API_URL = "facebook.api-url";
+
+    /**
+     * Property key: ia-core.communication.facebook.page-access-token
+     */
+    public static final String FACEBOOK_PAGE_ACCESS_TOKEN = "facebook.page-access-token";
+
+    /**
+     * Property key: ia-core.communication.facebook.page-id
+     */
+    public static final String FACEBOOK_PAGE_ID = "facebook.page-id";
+
+    // =========================================================================
+    // Twitter/X Properties (ia-core.communication.twitter-x.*)
+    // =========================================================================
+    /**
+     * Property key: ia-core.communication.twitter-x.enabled
+     */
+    public static final String TWITTER_X_ENABLED = "twitter-x.enabled";
+
+    /**
+     * Property key: ia-core.communication.twitter-x.api-url
+     */
+    public static final String TWITTER_X_API_URL = "twitter-x.api-url";
+
+    /**
+     * Property key: ia-core.communication.twitter-x.access-token
+     */
+    public static final String TWITTER_X_ACCESS_TOKEN = "twitter-x.access-token";
+
+    /**
+     * Property key: ia-core.communication.twitter-x.api-version
+     */
+    public static final String TWITTER_X_API_VERSION = "twitter-x.api-version";
+
+    // =========================================================================
+    // Instagram Properties (ia-core.communication.instagram.*)
+    // =========================================================================
+    /**
+     * Property key: ia-core.communication.instagram.enabled
+     */
+    public static final String INSTAGRAM_ENABLED = "instagram.enabled";
+
+    /**
+     * Property key: ia-core.communication.instagram.api-url
+     */
+    public static final String INSTAGRAM_API_URL = "instagram.api-url";
+
+    /**
+     * Property key: ia-core.communication.instagram.access-token
+     */
+    public static final String INSTAGRAM_ACCESS_TOKEN = "instagram.access-token";
+
+    /**
+     * Property key: ia-core.communication.instagram.ig-user-id
+     */
+    public static final String INSTAGRAM_IG_USER_ID = "instagram.ig-user-id";
+
+    /**
+     * Property key: ia-core.communication.instagram.page-id
+     */
+    public static final String INSTAGRAM_PAGE_ID = "instagram.page-id";
+
+    // =========================================================================
     // Notification Properties (ia-core.communication.notification.*)
     // =========================================================================
     /**

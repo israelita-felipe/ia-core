@@ -7,6 +7,7 @@ import org.dmfs.rfc5545.recur.RecurrenceRule;
 import org.dmfs.rfc5545.recur.RecurrenceRuleIterator;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.stereotype.Component;
 
 import java.time.*;
 import java.util.*;
@@ -20,33 +21,17 @@ import java.util.*;
  * @see OccurrenceCalculator
  * @since 1.0.0
  */
+@Component
 public class LibRecurOccurrenceCalculator
   implements OccurrenceCalculator {
 
   private static final Logger log = LoggerFactory
       .getLogger(LibRecurOccurrenceCalculator.class);
-  private static volatile LibRecurOccurrenceCalculator INSTANCE = null;
 
   /**
-   * Retorna a instância singleton do calculador.
-   *
-   * @return a instância singleton
+   * Construtor público para injeção de dependência Spring.
    */
-  protected static LibRecurOccurrenceCalculator get() {
-    if (INSTANCE == null) {
-      synchronized (LibRecurOccurrenceCalculator.class) {
-        if (INSTANCE == null) {
-          INSTANCE = new LibRecurOccurrenceCalculator();
-        }
-      }
-    }
-    return INSTANCE;
-  }
-
-  /**
-   * Construtor privado para padrão singleton.
-   */
-  private LibRecurOccurrenceCalculator() {
+  public LibRecurOccurrenceCalculator() {
   }
 
   @Override

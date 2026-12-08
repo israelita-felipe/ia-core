@@ -11,7 +11,6 @@ import com.ia.core.resilience4j.profile.ResilienceProfile;
 import io.github.resilience4j.circuitbreaker.CallNotPermittedException;
 import io.github.resilience4j.ratelimiter.RequestNotPermitted;
 import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 
 import java.lang.reflect.Method;
@@ -25,10 +24,11 @@ import java.lang.reflect.Method;
  * @author Israel Araújo
  * @since 1.0.0
  */
-@Slf4j
 @Component
 @RequiredArgsConstructor
 public class ResilienceFallbackHandler {
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(ResilienceFallbackHandler.class);
+
 
     private final FallbackStrategyRegistry fallbackRegistry;
 

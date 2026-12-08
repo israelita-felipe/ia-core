@@ -12,10 +12,6 @@ import java.util.Collection;
  */
 public interface JwtManager {
 
-    static JwtManager get() {
-        return JwtCoreManager.get();
-    }
-
     <T> String generateToken(String userCode, String userName,
                              long expiration,
                              Collection<String> functionalities);
@@ -44,5 +40,13 @@ public interface JwtManager {
     boolean validateToken(String token);
 
     boolean validateRefreshToken(String token);
+
+    /**
+     * Extrai a data de expiração do token JWT.
+     *
+     * @param token token JWT
+     * @return timestamp de expiração em milissegundos, ou -1 se não conseguir extrair
+     */
+    long getExpirationFromToken(String token);
 
 }

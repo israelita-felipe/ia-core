@@ -44,6 +44,8 @@ public final class LoginTranslator {
     public static final class VALIDATION {
         public static final String USERNAME_REQUIRED = "validation.login.username.required";
         public static final String PASSWORD_REQUIRED = "validation.login.password.required";
+        public static final String USERNAME_REQUIRED_SHORT = "login.validation.username.required";
+        public static final String PASSWORD_REQUIRED_SHORT = "login.validation.password.required";
     }
 
     /**
@@ -62,6 +64,7 @@ public final class LoginTranslator {
         public static final String FAILED = "login.error.failed";
         public static final String WRONG_PASSWORD = "login.error.wrong.password";
         public static final String WRONG_USERNAME = "login.error.wrong.username";
+        public static final String ACCESS_DENIED = "login.error.access.denied";
     }
 
     /**
