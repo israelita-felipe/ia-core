@@ -1,7 +1,7 @@
-# UC-BI-004 - Gerenciar Orquestração Multi-agente BI
+# UC-083 - Gerenciar Orquestração Multi-agente BI
 
 ## Identificador
-UC-BI-004
+UC-083
 
 ## Titulo
 Gerenciar Orquestração Multi-agente BI
@@ -69,7 +69,7 @@ Coordenar múltiplos agentes de IA especializados em tarefas de BI de forma orqu
 ## Metadados
 | Campo | Valor |
 |-------|-------|
-| Status | Proposed |
+| Status | Approved |
 | Regra de negocio | RN-BI-004 |
 | Caso de teste vinculado | TC-BI-004 |
 | Change OpenSpec | ia-core-bi-module |

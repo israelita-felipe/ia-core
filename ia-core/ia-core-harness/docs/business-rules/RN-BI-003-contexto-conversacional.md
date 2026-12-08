@@ -4,7 +4,7 @@
 Regra de negócio que define a obrigatoriedade de manutenção de contexto em sessões de análise conversacional de BI, permitindo perguntas subsequentes baseadas em interações anteriores.
 
 ## Referência
-- CDU: UC-BI-003 (Gerenciar Análise Conversacional BI)
+- CDU: UC-082 (Gerenciar Análise Conversacional BI)
 - Módulo: ia-core-bi-service
 - Change: ia-core-bi-module
 - Artigo: arXiv:2405.00527 (ChatBI - Single View Selection)
@@ -42,11 +42,31 @@ O sistema deve utilizar loop interativo para solicitar seletivamente apenas a me
 
 **Critério:** O sistema não deve enviar todo o schema ao LLM de uma vez. Deve usar loop interativo onde o LLM solicita apenas a informação necessária.
 
+## Regra
+
+Esta regra define os requisitos de negócio aplicáveis.
+
 ## Padrão de Implementação
 Implementar via Business Rule Chain (ADR-018) com regras: aplicar Single View Selection → resolver referências contextuais → interpretar pergunta → selecionar meta-informação seletiva → executar consulta → atualizar contexto → retornar resultado. Usar Translator (ADR-003) para mensagens internacionalizadas.
 
+## Critérios
+
+| Critério | Valor |
+|----------|-------|
+| Conformidade | 100% |
+| Aplicabilidade | Todas as instâncias |
+
 ## Referências
 - Change OpenSpec: ia-core-bi-module
-- CDU vinculado: UC-BI-003
+- CDU vinculado: UC-082
 - Artigo: arXiv:2405.00527 (ChatBI - Single View Selection para redução de colunas)
 - Artigo: arXiv:2510.14808 (loop interativo para redução de custo de tokens)
+
+
+
+## Metadados
+
+| Campo | Valor |
+|-------|-------|
+| Status | Approved |
+

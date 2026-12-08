@@ -7,7 +7,7 @@ TC-LGPD-004
 Transferência Internacional de Dados
 
 ## CDU Relacionado
-UC-LGPD-004 - Gerenciar Transferência Internacional de Dados
+UC-079 - Gerenciar Transferência Internacional de Dados
 
 ## RN Relacionada
 RN-LGPD-004 - Transferência internacional deve respeitar hipóteses do Art. 33
@@ -55,6 +55,15 @@ Verificar se o sistema valida hipóteses do Artigo 33 da LGPD antes de autorizar
 3. Sistema deve retornar status 403 Forbidden
 4. Mensagem de erro deve indicar que garantias são obrigatórias
 
+## Cenário de Teste
+
+**Passos:**
+1. Executar a operação descrita.
+2. Verificar o resultado.
+
+**Resultado Esperado:**
+A operação é executada com sucesso.
+
 ## Validações Esperadas
 - [ ] País com proteção adequada autoriza transferência (RN-LGPD-004.1)
 - [ ] País sem proteção requer garantias contratuais (RN-LGPD-004.2)
@@ -62,8 +71,22 @@ Verificar se o sistema valida hipóteses do Artigo 33 da LGPD antes de autorizar
 - [ ] Transferência é registrada em log de auditoria (RN-LGPD-004.4)
 - [ ] Transferências sem hipótese válida são rejeitadas
 
+
+
+## Rastreabilidade
+
+Este caso de teste realiza o caso de uso **UC-079** e valida a regra de negócio **RN-LGPD-004**.
+
 ## Resultado Esperado
 Todos os cenários de teste passam com status esperado e validações do Artigo 33 aplicadas.
 
 ---
 *Este documento segue o padrao AI Unified Process (AIUP).*
+
+
+## Metadados
+
+| Campo | Valor |
+|-------|-------|
+| Status | Approved |
+

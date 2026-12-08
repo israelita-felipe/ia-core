@@ -13,4 +13,4 @@ Apresenta DataLab, uma plataforma unificada de BI que integra um framework de ag
 
 ## Relevância para ia-core-bi-module
 - **Crítica**: A change propõe módulos de pipeline de BI, descoberta de padrões, análise conversacional e orquestração multi-agente. O DataLab valida exatamente essa arquitetura: múltiplos agentes colaborando (NL2SQL, NL2DSCode, NL2VIS, detecção de anomalias, análise causal, previsão de séries temporais) com comunicação inter-agente e gerenciamento de contexto.
-- **Impacto na spec**: A arquitetura de orquestração multi-agente (UC-BI-004) deve seguir o padrão de inter-agent communication do DataLab, e a análise conversacional (UC-BI-003) deve incluir gerenciamento de contexto baseado em sessão/notebook.
+- **Impacto na spec**: A arquitetura de orquestração multi-agente (UC-083) deve seguir o padrão de inter-agent communication do DataLab, e a análise conversacional (UC-082) deve incluir gerenciamento de contexto baseado em sessão/notebook.

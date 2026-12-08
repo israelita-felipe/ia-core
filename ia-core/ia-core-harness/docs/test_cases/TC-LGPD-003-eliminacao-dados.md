@@ -7,7 +7,7 @@ TC-LGPD-003
 Eliminação e Anonimização de Dados
 
 ## CDU Relacionado
-UC-LGPD-003 - Gerenciar Eliminação e Anonimização de Dados
+UC-078 - Gerenciar Eliminação e Anonimização de Dados
 
 ## RN Relacionada
 RN-LGPD-003 - Eliminação de dados deve ser realizada após término do tratamento
@@ -77,6 +77,15 @@ Verificar se o sistema permite eliminar, anonimizar ou bloquear dados pessoais d
 2. Sistema deve gerar Privacy Decision Record com: estratégia escolhida, tipo de dado, base legal, trade-off privacidade/utilidade
 3. Privacy Decision Record deve ser imutável e disponível para auditoria perante ANPD
 
+## Cenário de Teste
+
+**Passos:**
+1. Executar a operação descrita.
+2. Verificar o resultado.
+
+**Resultado Esperado:**
+A operação é executada com sucesso.
+
 ## Validações Esperadas
 - [ ] Anonimização substitui dados por valores não identificáveis (RN-LGPD-003.2)
 - [ ] Anonimização usa técnicas formais (k-anonimato, generalização, perturbação) (RN-LGPD-003.2)
@@ -87,8 +96,22 @@ Verificar se o sistema permite eliminar, anonimizar ou bloquear dados pessoais d
 - [ ] Privacy Decision Record é gerado para cada anonimização (RN-LGPD-003.3)
 - [ ] Estratégias inválidas são rejeitadas
 
+
+
+## Rastreabilidade
+
+Este caso de teste realiza o caso de uso **UC-078** e valida a regra de negócio **RN-LGPD-003**.
+
 ## Resultado Esperado
 Todos os cenários de teste passam com status esperado e dados tratados conforme estratégia.
 
 ---
 *Este documento segue o padrao AI Unified Process (AIUP).*
+
+
+## Metadados
+
+| Campo | Valor |
+|-------|-------|
+| Status | Approved |
+

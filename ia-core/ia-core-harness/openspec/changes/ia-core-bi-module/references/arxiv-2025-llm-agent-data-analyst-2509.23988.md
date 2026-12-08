@@ -12,4 +12,4 @@ Revisão sobre LLM/Agent-as-Data-Analyst. Aborda técnicas LLM para dados estrut
 
 ## Relevância para ia-core-bi-module
 - **Alta**: Fornece framework de design para agentes de análise de dados com LLMs. Os quatro objetivos de design são diretamente aplicáveis ao módulo BI (pipeline autônomo, workflows com ferramentas, design semântico-aware).
-- **Impacto na spec**: A arquitetura multi-agente (UC-BI-004) deve incorporar esses quatro objetivos de design: semantic-aware design, autonomous pipelines, tool-augmented workflows, open-world tasks.
+- **Impacto na spec**: A arquitetura multi-agente (UC-083) deve incorporar esses quatro objetivos de design: semantic-aware design, autonomous pipelines, tool-augmented workflows, open-world tasks.

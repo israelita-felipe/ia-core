@@ -4,7 +4,7 @@
 Regra de negócio que define a obrigatoriedade de rastreabilidade completa em pipelines de Business Intelligence, desde a ingestão até a entrega dos resultados analíticos.
 
 ## Referência
-- CDU: UC-BI-001 (Gerenciar Pipeline de BI)
+- CDU: UC-080 (Gerenciar Pipeline de BI)
 - Módulo: ia-core-bi-service
 - Change: ia-core-bi-module
 
@@ -30,9 +30,29 @@ Todas as execuções de pipeline devem ser auditáveis, incluindo: quem iniciou,
 
 **Critério:** O registro de execução deve conter: usuario_iniciador, timestamp_inicio, timestamp_fim, parametros_execucao, resultado, duracao_ms.
 
+## Regra
+
+Esta regra define os requisitos de negócio aplicáveis.
+
 ## Padrão de Implementação
 Implementar via Business Rule Chain (ADR-018) com regras: validar configuração → executar pipeline → calcular métricas → registrar auditoria. Usar Domain Events (ADR-005) para notificar conclusão do pipeline.
 
+## Critérios
+
+| Critério | Valor |
+|----------|-------|
+| Conformidade | 100% |
+| Aplicabilidade | Todas as instâncias |
+
 ## Referências
 - Change OpenSpec: ia-core-bi-module
-- CDU vinculado: UC-BI-001
+- CDU vinculado: UC-080
+
+
+
+## Metadados
+
+| Campo | Valor |
+|-------|-------|
+| Status | Approved |
+

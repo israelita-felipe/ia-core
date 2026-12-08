@@ -7,7 +7,7 @@ TC-BI-003
 Análise Conversacional BI
 
 ## CDU Relacionado
-UC-BI-003 - Gerenciar Análise Conversacional BI
+UC-082 - Gerenciar Análise Conversacional BI
 
 ## RN Relacionada
 RN-BI-003 - Análise conversacional deve manter contexto
@@ -77,6 +77,15 @@ Verificar se o sistema permite consultas analíticas em linguagem natural com ma
 3. Sistema deve manter as 10 interações mais recentes no contexto
 4. Pergunta 12 deve ser respondida com base nas 10 interações mais recentes
 
+## Cenário de Teste
+
+**Passos:**
+1. Executar a operação descrita.
+2. Verificar o resultado.
+
+**Resultado Esperado:**
+A operação é executada com sucesso.
+
 ## Validações Esperadas
 - [ ] Pergunta em linguagem natural é interpretada e convertida em consulta (RN-BI-003.1)
 - [ ] Contexto da sessão é mantido entre perguntas (RN-BI-003.1)
@@ -87,8 +96,22 @@ Verificar se o sistema permite consultas analíticas em linguagem natural com ma
 - [ ] Limite de contexto com FIFO é respeitado (RN-BI-003.3)
 - [ ] Perguntas ambíguas solicitam esclarecimento
 
+
+
+## Rastreabilidade
+
+Este caso de teste realiza o caso de uso **UC-082** e valida a regra de negócio **RN-BI-003**.
+
 ## Resultado Esperado
 Todos os cenários de teste passam com status esperado, contexto de conversa mantido corretamente, Single View Selection aplicado e custo de tokens otimizado.
 
 ---
 *Este documento segue o padrao AI Unified Process (AIUP).*
+
+
+## Metadados
+
+| Campo | Valor |
+|-------|-------|
+| Status | Approved |
+

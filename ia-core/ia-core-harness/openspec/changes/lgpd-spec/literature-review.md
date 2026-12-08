@@ -25,7 +25,7 @@ A revisão consolida 5 artigos arXiv (2024-2026) sobre técnicas de anonimizaç�
 
 O artigo analisa agregação, generalização, perturbação e k-anonimato aplicados a datasets com dados pessoais e sensíveis. Conclusão: a mera remoção de dados pessoais não garante anonimização conforme LGPD; técnicas formais são essenciais, especialmente quando dados são compartilhados com terceiros.
 
-**Implicação para a change**: A estratégia `CRYPTO_SHRED` e `ANONYMIZE` propostas no UC-LGPD-003 devem ser implementadas com técnicas formais (k-anonimato, generalização, perturbação), não apenas remoção simplista de campos. A entidade `LgpdForgettablePayload` deve armazenar metadados suficientes para permitir reidentificação controlada quando necessário.
+**Implicação para a change**: A estratégia `CRYPTO_SHRED` e `ANONYMIZE` propostas no UC-078 devem ser implementadas com técnicas formais (k-anonimato, generalização, perturbação), não apenas remoção simplista de campos. A entidade `LgpdForgettablePayload` deve armazenar metadados suficientes para permitir reidentificação controlada quando necessário.
 
 ### 2. Consent Records — ISO/IEC TS 27560:2023 (arXiv:2405.04528)
 
@@ -37,7 +37,7 @@ O padrão define modelo estruturado para registros de consentimento com campos c
 
 Auditoria de 74% dos sites revela que terceiros que receberam consentimento não são informados da revogação, levando a processamento ilegal de dados. A revogação deve ser comunicada de forma consistente e uniforme a todos os processadores.
 
-**Implicação para a change**: O UC-LGPD-001 (fluxo alternativo de revogação) deve incluir mecanismo de notificação de revogação a terceiros/processadores. Atualmente, a spec apenas menciona "sistema interrompe o tratamento" — precisa incluir propagação de revogação.
+**Implicação para a change**: O UC-076 (fluxo alternativo de revogação) deve incluir mecanismo de notificação de revogação a terceiros/processadores. Atualmente, a spec apenas menciona "sistema interrompe o tratamento" — precisa incluir propagação de revogação.
 
 ### 4. Privacy Engineering (arXiv:2606.23696)
 

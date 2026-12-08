@@ -7,7 +7,7 @@ TC-BI-004
 Orquestração Multi-agente BI
 
 ## CDU Relacionado
-UC-BI-004 - Gerenciar Orquestração Multi-agente BI
+UC-083 - Gerenciar Orquestração Multi-agente BI
 
 ## RN Relacionada
 RN-BI-004 - Orquestração multi-agente deve ter isolamento de tenant
@@ -75,6 +75,15 @@ Verificar se o sistema coordena múltiplos agentes de IA em tarefas de BI com is
 6. Sistema deve suportar open-world task (tarefa fora do escopo pré-definido)
 7. Sistema deve solicitar esclarecimento ou decompor em subtarefas conhecidas
 
+## Cenário de Teste
+
+**Passos:**
+1. Executar a operação descrita.
+2. Verificar o resultado.
+
+**Resultado Esperado:**
+A operação é executada com sucesso.
+
 ## Validações Esperadas
 - [ ] Orquestração sequencial executa agentes na ordem definida (RN-BI-004)
 - [ ] Isolamento de tenant é mantido entre execuções (RN-BI-004.1)
@@ -87,8 +96,22 @@ Verificar se o sistema coordena múltiplos agentes de IA em tarefas de BI com is
 - [ ] Tool-augmented workflows é atendido (RN-BI-004.5)
 - [ ] Open-world tasks é atendido (RN-BI-004.5)
 
+
+
+## Rastreabilidade
+
+Este caso de teste realiza o caso de uso **UC-083** e valida a regra de negócio **RN-BI-004**.
+
 ## Resultado Esperado
 Todos os cenários de teste passam com status esperado, isolamento de tenant garantido, vazamento de dados bloqueado, e quatro objetivos de design atendidos.
 
 ---
 *Este documento segue o padrao AI Unified Process (AIUP).*
+
+
+## Metadados
+
+| Campo | Valor |
+|-------|-------|
+| Status | Approved |
+

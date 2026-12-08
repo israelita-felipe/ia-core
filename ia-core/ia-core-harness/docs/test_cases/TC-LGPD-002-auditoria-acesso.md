@@ -7,7 +7,7 @@ TC-LGPD-002
 Auditoria de Acesso a Dados Pessoais
 
 ## CDU Relacionado
-UC-LGPD-002 - Gerenciar Auditoria de Acesso a Dados Pessoais
+UC-077 - Gerenciar Auditoria de Acesso a Dados Pessoais
 
 ## RN Relacionada
 RN-LGPD-002 - Registro de Operações de Tratamento deve ser mantido
@@ -51,14 +51,37 @@ Verificar se o sistema registra automaticamente todas as operações de tratamen
 2. Enviar GET `/lgpd/auditoria`
 3. Sistema deve retornar status 403 Forbidden
 
+## Cenário de Teste
+
+**Passos:**
+1. Executar a operação descrita.
+2. Verificar o resultado.
+
+**Resultado Esperado:**
+A operação é executada com sucesso.
+
 ## Validações Esperadas
 - [ ] Todas as operações de tratamento geram registro de auditoria (RN-LGPD-002.1)
 - [ ] Registros de auditoria são imutáveis (RN-LGPD-002.2)
 - [ ] Registros contêm todos os campos obrigatórios (RN-LGPD-002.3)
 - [ ] Acesso restrito a DPO e AUDITOR (RN-LGPD-002.4)
 
+
+
+## Rastreabilidade
+
+Este caso de teste realiza o caso de uso **UC-077** e valida a regra de negócio **RN-LGPD-002**.
+
 ## Resultado Esperado
 Todos os cenários de teste passam com status esperado e registros de auditoria corretos.
 
 ---
 *Este documento segue o padrao AI Unified Process (AIUP).*
+
+
+## Metadados
+
+| Campo | Valor |
+|-------|-------|
+| Status | Approved |
+

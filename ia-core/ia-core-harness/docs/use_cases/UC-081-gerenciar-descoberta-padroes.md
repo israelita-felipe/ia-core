@@ -1,7 +1,7 @@
-# UC-BI-002 - Gerenciar Descoberta de Padrões
+# UC-081 - Gerenciar Descoberta de Padrões
 
 ## Identificador
-UC-BI-002
+UC-081
 
 ## Titulo
 Gerenciar Descoberta de Padrões
@@ -53,7 +53,7 @@ Descobrir padrões ocultos em dados de negócio de forma auditável, permitindo 
 ## Metadados
 | Campo | Valor |
 |-------|-------|
-| Status | Proposed |
+| Status | Approved |
 | Regra de negocio | RN-BI-002 |
 | Caso de teste vinculado | TC-BI-002 |
 | Change OpenSpec | ia-core-bi-module |

@@ -1,7 +1,7 @@
-# UC-LGPD-003 - Gerenciar Eliminação e Anonimização de Dados
+# UC-078 - Gerenciar Eliminação e Anonimização de Dados
 
 ## Identificador
-UC-LGPD-003
+UC-078
 
 ## Titulo
 Gerenciar Eliminação e Anonimização de Dados

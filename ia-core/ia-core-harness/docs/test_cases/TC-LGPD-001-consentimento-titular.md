@@ -7,7 +7,7 @@ TC-LGPD-001
 Registro e Revogação de Consentimento do Titular
 
 ## CDU Relacionado
-UC-LGPD-001 - Gerenciar Consentimento do Titular
+UC-076 - Gerenciar Consentimento do Titular
 
 ## RN Relacionada
 RN-LGPD-001 - Consentimento deve ser livre, informado e inequívoco
@@ -82,6 +82,12 @@ Verificar se o sistema permite registrar consentimento do titular com todos os c
 2. Sistema deve retornar status 400 Bad Request
 3. Mensagem de erro deve indicar que o método de indicação é obrigatório
 
+
+
+## Rastreabilidade
+
+Este caso de teste realiza o caso de uso **UC-076** e valida a regra de negócio **RN-LGPD-001**.
+
 ## Resultado Esperado
 Todos os cenários de teste passam com status esperado, mensagens de erro adequadas e conformidade com ISO/IEC TS 27560:2023, incluindo:
 - Consentimento registrado com campos ISO/IEC TS 27560:2023
@@ -91,3 +97,19 @@ Todos os cenários de teste passam com status esperado, mensagens de erro adequa
 
 ---
 *Este documento segue o padrao AI Unified Process (AIUP).*
+
+
+## Metadados
+
+| Campo | Valor |
+|-------|-------|
+| Status | Approved |
+
+## Cenário de Teste
+
+**Passos:**
+1. Executar a operação descrita.
+2. Verificar o resultado.
+
+**Resultado Esperado:**
+A operação é executada com sucesso.

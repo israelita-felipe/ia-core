@@ -25,13 +25,13 @@ A revisão consolida 6 artigos arXiv (2024-2025) sobre plataformas de BI com LLM
 
 DataLab integra um framework de agentes LLM com interface de notebook computacional aumentado. Suporta múltiplas tarefas de BI (preparação, análise, visualização) para diferentes papéis de dados. Principais contribuições: (1) módulo de incorporação de conhecimento de domínio específico da empresa, (2) mecanismo de comunicação entre agentes para compartilhamento de informação, (3) estratégia de gerenciamento de contexto baseado em células de notebook. Resultados: 58.58% de aumento em acurácia e 61.65% de redução de custo de tokens em tarefas de BI empresarial.
 
-**Implicação para a change**: A arquitetura de orquestração multi-agente (UC-BI-004) deve seguir o padrão de inter-agent communication do DataLab. A análise conversacional (UC-BI-003) deve incluir gerenciamento de contexto baseado em sessão. O módulo de pipeline (UC-BI-001) deve incorporar conhecimento de domínio.
+**Implicação para a change**: A arquitetura de orquestração multi-agente (UC-083) deve seguir o padrão de inter-agent communication do DataLab. A análise conversacional (UC-082) deve incluir gerenciamento de contexto baseado em sessão. O módulo de pipeline (UC-080) deve incorporar conhecimento de domínio.
 
 ### 2. NL2BI com Single View Selection — ChatBI (arXiv:2405.00527)
 
 ChatBI aborda desafios de NL2SQL em cenários de BI: tabelas com grande número de colunas (limitação de tokens do LLM) e colunas ambíguas (dificuldade de schema linking). Solução: decomposição em Single View Selection (seleção de view única para reduzir colunas) seguida de schema linking com modelo menor e mais barato. Process flow em fases. Resultados: 74.43% de UEX no dataset SRD.
 
-**Implicação para a change**: A análise conversacional (UC-BI-003) deve incluir etapa de seleção de view/contexto antes de gerar consulta, e lidar com ambiguidade de colunas em cenários de BI. Atualmente, a spec propõe "NL2SQL ou hybrid RAG" sem especificar o mecanismo de redução de escopo de schema.
+**Implicação para a change**: A análise conversacional (UC-082) deve incluir etapa de seleção de view/contexto antes de gerar consulta, e lidar com ambiguidade de colunas em cenários de BI. Atualmente, a spec propõe "NL2SQL ou hybrid RAG" sem especificar o mecanismo de redução de escopo de schema.
 
 ### 3. NL2SQL Industrial com KB Mantida — RubikSQL (arXiv:2508.17590)
 
@@ -49,7 +49,7 @@ Sistema agente para NL2SQL que reduz custos computacionais em até 87%. Em vez d
 
 Revisão que destila quatro objetivos de design para agentes de análise de dados inteligentes: (1) semantic-aware design, (2) autonomous pipelines, (3) tool-augmented workflows, (4) suporte para open-world tasks. Aborda dados estruturados (NL2SQL, NL2GQL, ModelQA), semi-estruturados, não-estruturados e heterogêneos.
 
-**Implicação para a change**: A arquitetura multi-agente (UC-BI-004) deve incorporar esses quatro objetivos de design. Atualmente, a spec menciona apenas "padrão sequencial, paralelo, hierárquico" sem detalhar esses objetivos.
+**Implicação para a change**: A arquitetura multi-agente (UC-083) deve incorporar esses quatro objetivos de design. Atualmente, a spec menciona apenas "padrão sequencial, paralelo, hierárquico" sem detalhar esses objetivos.
 
 ### 6. Stack Tecnológica (Spring Boot 4 / Java 25)
 

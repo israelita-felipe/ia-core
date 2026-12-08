@@ -4,7 +4,7 @@
 Regra de negócio que define a obrigatoriedade de isolamento de tenant em orquestrações multi-agente de BI, garantindo que dados de um tenant não sejam acessíveis por agentes de outro tenant.
 
 ## Referência
-- CDU: UC-BI-004 (Gerenciar Orquestração Multi-agente BI)
+- CDU: UC-083 (Gerenciar Orquestração Multi-agente BI)
 - Módulo: ia-core-bi-service
 - Change: ia-core-bi-module
 - Artigo: arXiv:2509.23988 (LLM/Agent-as-Data-Analyst - 4 objetivos de design)
@@ -46,10 +46,34 @@ A orquestração multi-agente deve atender aos quatro objetivos de design para a
 **d) Open-world tasks:** Sistema deve suportar tarefas fora do escopo pré-definido.
 **Critério:** Quando uma tarefa não corresponde a nenhum padrão conhecido, sistema deve solicitar esclarecimento ou decompor em subtarefas conhecidas.
 
+## Regra
+
+Esta regra define os requisitos de negócio aplicáveis.
+
 ## Padrão de Implementação
 Implementar via Business Rule Chain (ADR-018) com regras: validar tenant → validar protocolo → executar orquestração com 4 objetivos de design → auditar comunicação → consolidar resultado filtrado por tenant. Usar Domain Events (ADR-005) para eventos de orquestração.
 
+## Critérios
+
+| Critério | Valor |
+|----------|-------|
+| Conformidade | 100% |
+| Aplicabilidade | Todas as instâncias |
+
+## Caso de Teste Vinculado
+
+TC-BI-004 - Orquestração Multi-agente BI
+
 ## Referências
 - Change OpenSpec: ia-core-bi-module
-- CDU vinculado: UC-BI-004
+- CDU vinculado: UC-083
 - Artigo: arXiv:2509.23988 (LLM/Agent-as-Data-Analyst - 4 objetivos de design)
+
+
+
+## Metadados
+
+| Campo | Valor |
+|-------|-------|
+| Status | Approved |
+

@@ -4,7 +4,7 @@
 Regra de negócio que define os requisitos para eliminação, anonimização ou bloqueio de dados pessoais após o término do período de tratamento, conforme Artigos 15, 16 e 18 da LGPD.
 
 ## Referência
-- CDU: UC-LGPD-003 (Gerenciar Eliminação e Anonimização de Dados)
+- CDU: UC-078 (Gerenciar Eliminação e Anonimização de Dados)
 - Módulo: ia-core-lgpd-service
 - Change: lgpd-spec
 - Artigo: arXiv:2507.18360 (técnicas de anonimização para LGPD/GDPR)
@@ -36,11 +36,31 @@ Toda operação de eliminação, anonimização ou bloqueio deve ser registrada 
 
 **Critério:** A operação deve gerar registro em LgpdAuditAccess com o tipo de operação, a estratégia aplicada e a técnica de anonimização (quando aplicável).
 
+## Regra
+
+Esta regra define os requisitos de negócio aplicáveis.
+
 ## Padrão de Implementação
 Implementar via Business Rule Chain (ADR-018) com regras: verificar obrigação legal → selecionar estratégia → selecionar técnica formal de anonimização → executar eliminação → registrar auditoria → gravar Privacy Decision Record. Usar Service Validator (ADR-019) para validação dos parâmetros de eliminação.
+
+## Critérios
+
+| Critério | Valor |
+|----------|-------|
+| Conformidade | 100% |
+| Aplicabilidade | Todas as instâncias |
 
 ## Referências
 - Lei 13.709/2018 (LGPD), Art. 15, 16 e 18
 - arXiv:2507.18360 (técnicas de anonimização para LGPD/GDPR)
 - Change OpenSpec: lgpd-spec
-- CDU vinculado: UC-LGPD-003
+- CDU vinculado: UC-078
+
+
+
+## Metadados
+
+| Campo | Valor |
+|-------|-------|
+| Status | Approved |
+

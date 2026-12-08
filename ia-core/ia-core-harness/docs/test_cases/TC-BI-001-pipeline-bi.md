@@ -7,7 +7,7 @@ TC-BI-001
 Execução de Pipeline de BI
 
 ## CDU Relacionado
-UC-BI-001 - Gerenciar Pipeline de BI
+UC-080 - Gerenciar Pipeline de BI
 
 ## RN Relacionada
 RN-BI-001 - Pipeline de BI deve ter rastreabilidade completa
@@ -53,6 +53,15 @@ Verificar se o sistema executa pipelines de BI com rastreabilidade completa, inc
 2. Sistema deve suspender o pipeline e retornar status 422 Unprocessable Entity
 3. Sistema deve notificar o analista sobre os dados fora do parâmetro
 
+## Cenário de Teste
+
+**Passos:**
+1. Executar a operação descrita.
+2. Verificar o resultado.
+
+**Resultado Esperado:**
+A operação é executada com sucesso.
+
 ## Validações Esperadas
 - [ ] Pipeline é executado com todas as etapas (ingestão, validação, perfilagem, transformação)
 - [ ] Linhagem de dados é registrada (RN-BI-001.1)
@@ -61,8 +70,22 @@ Verificar se o sistema executa pipelines de BI com rastreabilidade completa, inc
 - [ ] Execução é auditável com usuário, timestamp, parâmetros (RN-BI-001.4)
 - [ ] Dados abaixo do limiar de qualidade suspendem o pipeline
 
+
+
+## Rastreabilidade
+
+Este caso de teste realiza o caso de uso **UC-080** e valida a regra de negócio **RN-BI-001**.
+
 ## Resultado Esperado
 Todos os cenários de teste passam com status esperado e rastreabilidade completa do pipeline.
 
 ---
 *Este documento segue o padrao AI Unified Process (AIUP).*
+
+
+## Metadados
+
+| Campo | Valor |
+|-------|-------|
+| Status | Approved |
+

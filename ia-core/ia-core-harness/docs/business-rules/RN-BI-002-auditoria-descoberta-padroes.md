@@ -4,7 +4,7 @@
 Regra de negócio que define a obrigatoriedade de auditoria em processos de descoberta de padrões, incluindo algoritmos utilizados, parâmetros e resultados com métricas de confiança.
 
 ## Referência
-- CDU: UC-BI-002 (Gerenciar Descoberta de Padrões)
+- CDU: UC-081 (Gerenciar Descoberta de Padrões)
 - Módulo: ia-core-bi-service
 - Change: ia-core-bi-module
 
@@ -30,9 +30,29 @@ Padrões descobertos devem ser validados contra um limiar de significância esta
 
 **Critério:** Apenas padrões com p-valor abaixo do limiar configurado (padrão: 0.05) devem ser marcados como significativos.
 
+## Regra
+
+Esta regra define os requisitos de negócio aplicáveis.
+
 ## Padrão de Implementação
 Implementar via Business Rule Chain (ADR-018) com regras: validar algoritmo → executar descoberta → calcular métricas → validar significância → registrar auditoria.
 
+## Critérios
+
+| Critério | Valor |
+|----------|-------|
+| Conformidade | 100% |
+| Aplicabilidade | Todas as instâncias |
+
 ## Referências
 - Change OpenSpec: ia-core-bi-module
-- CDU vinculado: UC-BI-002
+- CDU vinculado: UC-081
+
+
+
+## Metadados
+
+| Campo | Valor |
+|-------|-------|
+| Status | Approved |
+

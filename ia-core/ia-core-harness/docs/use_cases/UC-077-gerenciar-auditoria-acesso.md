@@ -1,7 +1,7 @@
-# UC-LGPD-002 - Gerenciar Auditoria de Acesso a Dados Pessoais
+# UC-077 - Gerenciar Auditoria de Acesso a Dados Pessoais
 
 ## Identificador
-UC-LGPD-002
+UC-077
 
 ## Titulo
 Gerenciar Auditoria de Acesso a Dados Pessoais

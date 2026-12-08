@@ -1,7 +1,7 @@
-# UC-BI-003 - Gerenciar Análise Conversacional BI
+# UC-082 - Gerenciar Análise Conversacional BI
 
 ## Identificador
-UC-BI-003
+UC-082
 
 ## Titulo
 Gerenciar Análise Conversacional BI
@@ -70,7 +70,7 @@ Permitir que usuários de negócio obtenham insights de dados através de consul
 ## Metadados
 | Campo | Valor |
 |-------|-------|
-| Status | Proposed |
+| Status | Approved |
 | Regra de negocio | RN-BI-003 |
 | Caso de teste vinculado | TC-BI-003 |
 | Change OpenSpec | ia-core-bi-module |

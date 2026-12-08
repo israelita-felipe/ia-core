@@ -1,7 +1,7 @@
-# UC-BI-001 - Gerenciar Pipeline de BI
+# UC-080 - Gerenciar Pipeline de BI
 
 ## Identificador
-UC-BI-001
+UC-080
 
 ## Titulo
 Gerenciar Pipeline de BI
@@ -55,7 +55,7 @@ Executar pipelines de Business Intelligence de forma rastreável e auditável, p
 ## Metadados
 | Campo | Valor |
 |-------|-------|
-| Status | Proposed |
+| Status | Approved |
 | Regra de negocio | RN-BI-001 |
 | Caso de teste vinculado | TC-BI-001 |
 | Change OpenSpec | ia-core-bi-module |

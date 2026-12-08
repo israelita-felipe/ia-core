@@ -8,14 +8,14 @@ Os requisitos funcionais estão organizados por caso de uso em `docs/use_cases/U
 
 | UC | Título | CDU Original | Status |
 |----|--------|--------------|--------|
-| UC-001 | Conversação Chat | CDU001 | Em Revisão |
-| UC-002 | Manter Agente | CDU002 | Em Revisão |
-| UC-003 | Manter Communication | CDU003 | Em Revisão |
-| UC-004 | Manter Ferramenta | CDU004 | Em Revisão |
-| UC-005 | Manter Ferramenta LLM | CDU005 | Em Revisão |
-| UC-006 | Manter Flyway | CDU006 | Em Revisão |
-| UC-007 | Manter Grammar | CDU007 | Em Revisão |
-| UC-008 | Manter NLP | CDU008 | Em Revisão |
+| UC-076 | Conversação Chat | CDU001 | Em Revisão |
+| UC-077 | Manter Agente | CDU002 | Em Revisão |
+| UC-078 | Manter Communication | CDU003 | Em Revisão |
+| UC-079 | Manter Ferramenta | CDU004 | Em Revisão |
+| UC-080 | Manter Ferramenta LLM | CDU005 | Em Revisão |
+| UC-081 | Manter Flyway | CDU006 | Em Revisão |
+| UC-082 | Manter Grammar | CDU007 | Em Revisão |
+| UC-083 | Manter NLP | CDU008 | Em Revisão |
 | UC-009 | Manter OWL | CDU009 | Em Revisão |
 | UC-010 | Manter Ontologia | CDU010 | Em Revisão |
 | UC-011 | Manter Quartz | CDU011 | Em Revisão |

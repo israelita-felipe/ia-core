@@ -1,7 +1,7 @@
-# UC-LGPD-004 - Gerenciar Transferência Internacional de Dados
+# UC-079 - Gerenciar Transferência Internacional de Dados
 
 ## Identificador
-UC-LGPD-004
+UC-079
 
 ## Titulo
 Gerenciar Transferência Internacional de Dados

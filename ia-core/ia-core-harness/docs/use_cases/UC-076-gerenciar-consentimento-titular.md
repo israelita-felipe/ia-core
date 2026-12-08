@@ -1,7 +1,7 @@
-# UC-LGPD-001 - Gerenciar Consentimento do Titular
+# UC-076 - Gerenciar Consentimento do Titular
 
 ## Identificador
-UC-LGPD-001
+UC-076
 
 ## Titulo
 Gerenciar Consentimento do Titular

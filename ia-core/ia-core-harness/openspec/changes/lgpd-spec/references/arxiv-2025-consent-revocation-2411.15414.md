@@ -10,5 +10,5 @@
 Audita conformidade de revogação de consentimento na web. Encontra violações em 74% dos sites: terceiros que receberam consentimento não são informados da revogação, levando a processamento ilegal de dados. Enfatiza a necessidade de comunicação consistente e uniforme de revogação e práticas de exclusão de dados.
 
 ## Relevância para lgpd-spec
-- **Crítica**: O UC-LGPD-001 inclui fluxo alternativo de revogação de consentimento. O artigo mostra que revogação não comunicada a terceiros é uma violação comum e ilegal.
+- **Crítica**: O UC-076 inclui fluxo alternativo de revogação de consentimento. O artigo mostra que revogação não comunicada a terceiros é uma violação comum e ilegal.
 - **Impacto na spec**: A change deve incluir mecanismo de notificação de revogação a terceiros/processadores (propagação de revogação) e registro imutável da revogação em log de auditoria.

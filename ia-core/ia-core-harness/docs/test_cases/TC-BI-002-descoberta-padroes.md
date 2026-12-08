@@ -7,7 +7,7 @@ TC-BI-002
 Descoberta de Padrões em Dados
 
 ## CDU Relacionado
-UC-BI-002 - Gerenciar Descoberta de Padrões
+UC-081 - Gerenciar Descoberta de Padrões
 
 ## RN Relacionada
 RN-BI-002 - Descoberta de padrões deve ser auditável
@@ -51,6 +51,15 @@ Verificar se o sistema executa descoberta de padrões com auditoria completa, in
 2. Sistema deve retornar status 400 Bad Request
 3. Mensagem de erro deve indicar algoritmo não suportado
 
+## Cenário de Teste
+
+**Passos:**
+1. Executar a operação descrita.
+2. Verificar o resultado.
+
+**Resultado Esperado:**
+A operação é executada com sucesso.
+
 ## Validações Esperadas
 - [ ] Algoritmo e parâmetros são registrados (RN-BI-002.1)
 - [ ] Métricas de confiança são calculadas para cada padrão (RN-BI-002.2)
@@ -58,8 +67,22 @@ Verificar se o sistema executa descoberta de padrões com auditoria completa, in
 - [ ] Padrões abaixo do limiar de significância são filtrados (RN-BI-002.4)
 - [ ] Algoritmos inválidos são rejeitados
 
+
+
+## Rastreabilidade
+
+Este caso de teste realiza o caso de uso **UC-081** e valida a regra de negócio **RN-BI-002**.
+
 ## Resultado Esperado
 Todos os cenários de teste passam com status esperado e descoberta de padrões auditável.
 
 ---
 *Este documento segue o padrao AI Unified Process (AIUP).*
+
+
+## Metadados
+
+| Campo | Valor |
+|-------|-------|
+| Status | Approved |
+

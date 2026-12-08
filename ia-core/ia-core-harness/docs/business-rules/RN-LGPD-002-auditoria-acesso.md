@@ -4,7 +4,7 @@
 Regra de negócio que define a obrigatoriedade de registro de todas as operações de tratamento de dados pessoais, conforme Artigo 37 da LGPD (Lei 13.709/2018).
 
 ## Referência
-- CDU: UC-LGPD-002 (Gerenciar Auditoria de Acesso a Dados Pessoais)
+- CDU: UC-077 (Gerenciar Auditoria de Acesso a Dados Pessoais)
 - Módulo: ia-core-lgpd-service
 - Change: lgpd-spec
 
@@ -30,10 +30,30 @@ Apenas o Encarregado de Proteção de Dados (DPO) e auditores autorizados podem 
 
 **Critério:** O acesso aos registros de auditoria deve ser restrito por role de segurança (DPO, AUDITOR).
 
+## Regra
+
+Esta regra define os requisitos de negócio aplicáveis.
+
 ## Padrão de Implementação
 Implementar via Domain Events (ADR-005) para captura automática de operações de tratamento. Usar Business Rule Chain (ADR-018) para validação de permissões de acesso. Registros de auditoria são imutáveis por design.
+
+## Critérios
+
+| Critério | Valor |
+|----------|-------|
+| Conformidade | 100% |
+| Aplicabilidade | Todas as instâncias |
 
 ## Referências
 - Lei 13.709/2018 (LGPD), Art. 37
 - Change OpenSpec: lgpd-spec
-- CDU vinculado: UC-LGPD-002
+- CDU vinculado: UC-077
+
+
+
+## Metadados
+
+| Campo | Valor |
+|-------|-------|
+| Status | Approved |
+

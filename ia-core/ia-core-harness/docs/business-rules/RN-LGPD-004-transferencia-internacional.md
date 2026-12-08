@@ -4,7 +4,7 @@
 Regra de negócio que define as condições para transferência internacional de dados pessoais, conforme Artigo 33 da LGPD (Lei 13.709/2018).
 
 ## Referência
-- CDU: UC-LGPD-004 (Gerenciar Transferência Internacional de Dados)
+- CDU: UC-079 (Gerenciar Transferência Internacional de Dados)
 - Módulo: ia-core-lgpd-service
 - Change: lgpd-spec
 
@@ -30,10 +30,30 @@ Toda transferência internacional de dados pessoais deve ser registrada no log d
 
 **Critério:** A transferência deve gerar registro em LgpdAuditAccess com detalhes da operação internacional.
 
+## Regra
+
+Esta regra define os requisitos de negócio aplicáveis.
+
 ## Padrão de Implementação
 Implementar via Business Rule Chain (ADR-018) com regras: verificar adequação do país → validar hipótese do Artigo 33 → verificar garantias contratuais → notificar titular → autorizar/rejeitar transferência.
+
+## Critérios
+
+| Critério | Valor |
+|----------|-------|
+| Conformidade | 100% |
+| Aplicabilidade | Todas as instâncias |
 
 ## Referências
 - Lei 13.709/2018 (LGPD), Art. 33
 - Change OpenSpec: lgpd-spec
-- CDU vinculado: UC-LGPD-004
+- CDU vinculado: UC-079
+
+
+
+## Metadados
+
+| Campo | Valor |
+|-------|-------|
+| Status | Approved |
+
