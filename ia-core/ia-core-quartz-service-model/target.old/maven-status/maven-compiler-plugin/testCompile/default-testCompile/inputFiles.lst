@@ -1,0 +1,7 @@
+/home/israel/git/ia-core-apps/ia-core/ia-core-quartz-service-model/src/test/java/com/ia/core/quartz/service/model/job/dto/QuartzJobInstanceSearchRequestDTOTest.java
+/home/israel/git/ia-core-apps/ia-core/ia-core-quartz-service-model/src/test/java/com/ia/core/quartz/service/model/job/dto/QuartzJobSearchRequestTest.java
+/home/israel/git/ia-core-apps/ia-core/ia-core-quartz-service-model/src/test/java/com/ia/core/quartz/service/model/job/dto/QuartzJobTriggerSearchRequestDTOTest.java
+/home/israel/git/ia-core-apps/ia-core/ia-core-quartz-service-model/src/test/java/com/ia/core/quartz/service/model/periodicidade/dto/PeriodicidadeSearchRequestDTOTest.java
+/home/israel/git/ia-core-apps/ia-core/ia-core-quartz-service-model/src/test/java/com/ia/core/quartz/service/model/scheduler/dto/SchedulerConfigSearchRequestDTOTest.java
+/home/israel/git/ia-core-apps/ia-core/ia-core-quartz-service-model/src/test/java/com/ia/core/quartz/service/model/scheduler/dto/triggers/SchedulerConfigTriggerSearchRequestDTOTest.java
+/home/israel/git/ia-core-apps/ia-core/ia-core-quartz-service-model/src/test/java/com/ia/core/quartz/service/periodicidade/dto/OccurrenceCalculatorExamples.java

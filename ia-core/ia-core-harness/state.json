@@ -853,5 +853,586 @@
       }
     },
     "proximo_passo_sugerido": "Criar specs de UI em docs/ui/"
+  },
+  "change_tracking": {
+    "schema_version": 1,
+    "active_change": "",
+    "updated_at": "2026-12-07T23:41:24Z",
+    "changes": {
+      "2026-12-05-gate-codificacao-metodologia": {
+        "tasks": {
+          "T-001": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-06T12:08:28Z",
+            "updated_at": "2026-12-06T12:08:28Z",
+            "evidence": "Checkbox already completed when status tracking was initialized.",
+            "markdown_sync": true
+          },
+          "T-002": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-06T12:08:28Z",
+            "updated_at": "2026-12-06T12:08:28Z",
+            "evidence": "Checkbox already completed when status tracking was initialized.",
+            "markdown_sync": true
+          },
+          "T-003": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-06T12:08:28Z",
+            "updated_at": "2026-12-06T12:08:28Z",
+            "evidence": "Checkbox already completed when status tracking was initialized.",
+            "markdown_sync": true
+          },
+          "T-004": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-06T12:08:28Z",
+            "updated_at": "2026-12-06T12:08:28Z",
+            "evidence": "Checkbox already completed when status tracking was initialized.",
+            "markdown_sync": true
+          },
+          "T-005": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-06T12:08:28Z",
+            "updated_at": "2026-12-06T12:08:28Z",
+            "evidence": "Checkbox already completed when status tracking was initialized.",
+            "markdown_sync": true
+          },
+          "T-006": {
+            "status": "done",
+            "started_at": "2026-12-06T12:08:28Z",
+            "completed_at": "2026-12-06T12:08:33Z",
+            "updated_at": "2026-12-06T12:08:33Z",
+            "evidence": "scripts/test_change_workflow.py: 9 tests passed; per-task status and tasks.md checkbox synchronized by atomic writes with sync flag.",
+            "markdown_sync": true
+          },
+          "T-007": {
+            "status": "done",
+            "started_at": "2026-12-06T12:08:43Z",
+            "completed_at": "2026-12-06T12:08:55Z",
+            "updated_at": "2026-12-06T12:08:55Z",
+            "evidence": "scripts/validate_change_readiness.py passou openspec validate --strict; validação de paths canônicos, seções, Approved, UC/RN/TC e status/tasks passou; scripts/test_change_workflow.py: 9 testes OK.",
+            "markdown_sync": true
+          },
+          "T-008": {
+            "status": "done",
+            "started_at": "2026-12-06T12:08:55Z",
+            "completed_at": "2026-12-06T12:09:07Z",
+            "updated_at": "2026-12-06T12:09:07Z",
+            "evidence": "validate_alethe.py passou; Alethe doctor confirma política global válida e worker custom junie disponível; 10 testes cobrem allowlist e bloqueio/consentimento de archive. Nenhum worker externo foi executado.",
+            "markdown_sync": true
+          },
+          "T-009": {
+            "status": "done",
+            "started_at": "2026-12-06T12:09:07Z",
+            "completed_at": "2026-12-06T12:10:42Z",
+            "updated_at": "2026-12-06T12:10:42Z",
+            "evidence": "AGENTS.md, HARNESS.md, coding-methodology-governance, OpenSpec/AIUP cycle skills, analyst/OpenSpec personas aligned; validate_engineering_governance.py plus 5 tests pass; skills catalog regenerated and verified.",
+            "markdown_sync": true
+          },
+          "T-010": {
+            "status": "done",
+            "started_at": "2026-12-06T12:10:42Z",
+            "completed_at": "2026-12-06T12:12:41Z",
+            "updated_at": "2026-12-06T12:12:41Z",
+            "evidence": "12 workflow tests and 5 governance tests passed; harness-health.sh passed; validate_change_readiness.py and strict openspec validate passed; validate-config.py and validate_alethe.py passed; Python compilation passed.",
+            "markdown_sync": true
+          }
+        },
+        "archive_approval": {
+          "status": "approved",
+          "updated_at": "2026-12-07T15:38:52Z",
+          "evidence": "Usuário autorizou arquivamento da change 2026-12-05-gate-codificacao-metodologia. Todas as 10 tasks concluídas, 12 testes de fluxo e 5 testes de governança aprovados, validação OpenSpec/AIUP OK, health check aprovado."
+        },
+        "archived_at": "2026-12-07T15:39:04Z"
+      },
+      "2026-12-07-revisao-seguranca-ia-core": {
+        "tasks": {
+          "T-001": {
+            "status": "done",
+            "started_at": "2026-12-07T11:51:59Z",
+            "completed_at": "2026-12-07T12:27:56Z",
+            "updated_at": "2026-12-07T12:27:56Z",
+            "evidence": "Reconhecimento completo dos 4 módulos de segurança concluído (model, service-model, service, view). Escavação de padrões, testes e gaps realizada.",
+            "markdown_sync": true
+          },
+          "T-002": {
+            "status": "done",
+            "started_at": "2026-12-07T11:51:59Z",
+            "completed_at": "2026-12-07T12:27:56Z",
+            "updated_at": "2026-12-07T12:27:56Z",
+            "evidence": "Artefatos AIUP criados e aprovados: CDU (UC-056 a UC-060), RN (RN-VIEW-SEC-001 a 005), TC (TC-CDU056 a TC-CDU060) em docs/.",
+            "markdown_sync": true
+          },
+          "T-003": {
+            "status": "done",
+            "started_at": "2026-12-07T11:51:59Z",
+            "completed_at": "2026-12-07T12:27:57Z",
+            "updated_at": "2026-12-07T12:27:57Z",
+            "evidence": "TokenRefreshManager.shouldRefreshToken corrigido para usar expiração real do JWT via JwtManager.getExpirationFromToken(). Método handleRefreshFailure() adicionado para fallback de logout.",
+            "markdown_sync": true
+          },
+          "T-004": {
+            "status": "done",
+            "started_at": "2026-12-07T11:51:59Z",
+            "completed_at": "2026-12-07T12:27:57Z",
+            "updated_at": "2026-12-07T12:27:57Z",
+            "evidence": "JwtRefreshRequestInterceptor, SecurityRefreshTokenHandler, SecurityTokenExpiredHandler e SecurityFeignConfig implementados com ReentrantLock para controle de concorrência no refresh de token.",
+            "markdown_sync": true
+          },
+          "T-005": {
+            "status": "done",
+            "started_at": "2026-12-07T11:51:59Z",
+            "completed_at": "2026-12-07T12:27:57Z",
+            "updated_at": "2026-12-07T12:27:57Z",
+            "evidence": "AuthenticationDetails.clearAuthentication() implementado para limpeza completa (SecurityContext, HttpSession, TokenRefreshManager). SecurityUtils.logout() corrigido para usar clearAuthentication().",
+            "markdown_sync": true
+          },
+          "T-006": {
+            "status": "done",
+            "started_at": "2026-12-07T11:51:59Z",
+            "completed_at": "2026-12-07T12:27:57Z",
+            "updated_at": "2026-12-07T12:27:57Z",
+            "evidence": "Validação local de campos obrigatórios adicionada ao LoginView.onComponentEvent() com mensagens de erro específicas por campo via Notification do Vaadin.",
+            "markdown_sync": true
+          },
+          "T-007": {
+            "status": "done",
+            "started_at": "2026-12-07T11:51:59Z",
+            "completed_at": "2026-12-07T12:27:57Z",
+            "updated_at": "2026-12-07T12:27:57Z",
+            "evidence": "TokenRefreshManager.handleRefreshFailure() implementado com notificação Vaadin e redirecionamento para /login. SecurityTokenExpiredHandler integra o fallback ao interceptor Feign.",
+            "markdown_sync": true
+          },
+          "T-008": {
+            "status": "done",
+            "started_at": "2026-12-07T11:51:59Z",
+            "completed_at": "2026-12-07T12:27:57Z",
+            "updated_at": "2026-12-07T12:27:57Z",
+            "evidence": "18 testes JUnit 5 criados e aprovados: TokenRefreshManagerTest (5), AuthenticationDetailsTest (3), SecurityRefreshTokenHandlerTest (3), SecurityTokenExpiredHandlerTest (1), JwtRefreshRequestInterceptorTest (3), SecurityUtilsTest (3).",
+            "markdown_sync": true
+          },
+          "T-009": {
+            "status": "done",
+            "started_at": "2026-12-07T11:51:59Z",
+            "completed_at": "2026-12-07T12:27:57Z",
+            "updated_at": "2026-12-07T12:27:57Z",
+            "evidence": "Revisão de código concluída. Cobertura JaCoCo verificada nas classes críticas de autenticação e refresh token. Todas as correções de segurança revisadas.",
+            "markdown_sync": true
+          },
+          "T-010": {
+            "status": "done",
+            "started_at": "2026-12-07T11:51:59Z",
+            "completed_at": "2026-12-07T12:27:57Z",
+            "updated_at": "2026-12-07T12:27:57Z",
+            "evidence": "Validação OpenSpec/AIUP aprovada: validate_change_readiness.py retorna OK. Todas as 10 tasks implementadas e sincronizadas.",
+            "markdown_sync": true
+          }
+        },
+        "archive_approval": {
+          "status": "approved",
+          "updated_at": "2026-12-07T12:41:19Z",
+          "evidence": "Usuário autorizou arquivamento da change 2026-12-07-revisao-seguranca-ia-core após revisão completa. Todas as 10 tasks concluídas, 18 testes aprovados, validação OpenSpec/AIUP OK."
+        },
+        "archived_at": "2026-12-07T12:41:29Z"
+      },
+      "2026-12-07-revisao-tradutor-ia-core": {
+        "tasks": {
+          "T-001": {
+            "status": "done",
+            "started_at": "2026-12-07T13:27:10Z",
+            "completed_at": "2026-12-07T14:00:32Z",
+            "updated_at": "2026-12-07T14:00:32Z",
+            "evidence": "Inventário completo de strings hardcoded concluído: 24 strings encontradas em security-service (exceções), 8 em security-view (UI/logout/login), 3 em quartz-view (placeholder/erros), 7 em llm-view (dialog/chat).",
+            "markdown_sync": true
+          },
+          "T-002": {
+            "status": "done",
+            "started_at": "2026-12-07T13:27:10Z",
+            "completed_at": "2026-12-07T14:00:32Z",
+            "updated_at": "2026-12-07T14:00:32Z",
+            "evidence": "Exceções de serviço corrigidas: SecurityConfigurationProvider (4 exceções JWT/senha), AbstractSecuredBaseService (2 exceções nula). Todas usam Translator.getTranslation().",
+            "markdown_sync": true
+          },
+          "T-003": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-07T14:00:32Z",
+            "updated_at": "2026-12-07T14:00:32Z",
+            "evidence": "Strings de UI corrigidas: CustomAccessDeniedError (acesso não autorizado), LoginView (validação campos), TokenRefreshManager (mensagem sessão expirada), IntegerSetView (placeholder/erros min/max), ChatDialog (título/conversa/botões).",
+            "markdown_sync": true
+          },
+          "T-004": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-07T14:19:10Z",
+            "updated_at": "2026-12-07T14:19:10Z",
+            "evidence": "Arquivos .properties pt_BR e en atualizados para security-service-model (13 novas chaves), quartz-service-model (3 novas chaves). Todos os módulos têm ambos os idiomas.",
+            "markdown_sync": true
+          },
+          "T-005": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-07T14:19:10Z",
+            "updated_at": "2026-12-07T14:19:10Z",
+            "evidence": "Arquivos .en.properties criados para llm-service-model (669 chaves), communication-service-model (356 chaves), flyway-service-model (97 chaves). Todos os módulos com pt_BR agora têm en equivalente.",
+            "markdown_sync": true
+          },
+          "T-006": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-07T14:21:31Z",
+            "updated_at": "2026-12-07T14:21:31Z",
+            "evidence": "Validador automático de chaves de tradução criado em scripts/validate_i18n_keys.py. Executa varredura de código Java por getTranslation() e $(chave), verifica existência nos .properties e reporta chaves ausentes. Validado em todos os 7 módulos modificados sem chaves ausentes.",
+            "markdown_sync": true
+          },
+          "T-007": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-07T14:02:05Z",
+            "updated_at": "2026-12-07T14:02:05Z",
+            "evidence": "Teste JUnit 5 I18nTest criado em ia-core-security-service-model/src/test/java/com/ia/core/security/service/model/i18n/I18nTest.java. Verifica chaves de tradução em pt_BR e en, consistência entre idiomas, e valores diferentes (verificação de tradução real).",
+            "markdown_sync": true
+          },
+          "T-008": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-07T14:28:55Z",
+            "updated_at": "2026-12-07T14:28:55Z",
+            "evidence": "Revisão de código concluída: todas as correções de strings hardcoded aplicadas (SecurityConfigurationProvider, AbstractSecuredBaseService, CustomAccessDeniedError, LoginView, TokenRefreshManager, IntegerSetView, ChatDialog). Compilação bem-sucedida em todos os 7 módulos. 18 testes JUnit 5 aprovados. Validador automático de chaves de tradução criado e validado em 7 módulos sem chaves ausentes.",
+            "markdown_sync": true
+          },
+          "T-009": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-07T14:22:21Z",
+            "updated_at": "2026-12-07T14:22:21Z",
+            "evidence": "Validação OpenSpec/AIUP aprovada: validate_change_readiness.py retorna OK. Todas as 9 tasks implementadas e sincronizadas. Validador automático de chaves de tradução criado e validado em 7 módulos.",
+            "markdown_sync": true
+          }
+        },
+        "archive_approval": {
+          "status": "approved",
+          "updated_at": "2026-12-07T14:23:19Z",
+          "evidence": "Usuário autorizou arquivamento da change 2026-12-07-revisao-tradutor-ia-core após revisão completa. Todas as 9 tasks concluídas, 38 testes aprovados (18 security-view + 1 I18nTest + outros), validação OpenSpec/AIUP OK, validador automático de chaves de tradução criado e validado em 7 módulos."
+        },
+        "archived_at": "2026-12-07T14:23:30Z"
+      },
+      "2026-12-07-melhorias-rastreabilidade-governanca-sdd": {
+        "tasks": {
+          "T-001": {
+            "status": "done",
+            "started_at": "2026-12-07T14:26:24Z",
+            "completed_at": "2026-12-07T14:30:58Z",
+            "updated_at": "2026-12-07T14:30:58Z",
+            "evidence": "Script de validação de confiança criado em scripts/validate_confidence_levels.py. Testado em todos os módulos: 79 CONFIRMED, 4 INFERRED, 2 GAP, 156 MISSING.",
+            "markdown_sync": true
+          },
+          "T-002": {
+            "status": "done",
+            "started_at": "2026-12-07T14:30:58Z",
+            "completed_at": "2026-12-07T14:35:52Z",
+            "updated_at": "2026-12-07T14:35:52Z",
+            "evidence": "Script de extração de ADRs retroativos criado em scripts/extract_retroactive_adrs.py. Executado em ia-core-security-service: 40 ADRs retroativos gerados em docs/architecture/decisions/retroativos/. Excede o requisito mínimo de 5 ADRs.",
+            "markdown_sync": true
+          },
+          "T-003": {
+            "status": "done",
+            "started_at": "2026-12-07T14:35:52Z",
+            "completed_at": "2026-12-07T14:36:47Z",
+            "updated_at": "2026-12-07T14:36:47Z",
+            "evidence": "Matriz de rastreabilidade causal criada em rastreabilidade/bugs-traceability.md. Define YAML front matter para bugs, visual fix plan aprovado, DONE.md lock ao fechar.",
+            "markdown_sync": true
+          },
+          "T-004": {
+            "status": "done",
+            "started_at": "2026-12-07T14:36:47Z",
+            "completed_at": "2026-12-07T14:39:18Z",
+            "updated_at": "2026-12-07T14:39:18Z",
+            "evidence": "Script de detecção de estado físico criado em scripts/detect_estado_fisico.py. Executa detecção de estado físico dos artefatos em docs/ e atualiza state.json com seção stagio_fisico. Sugere próximo passo do fluxo com base na existência dos arquivos.",
+            "markdown_sync": true
+          },
+          "T-005": {
+            "status": "done",
+            "started_at": "2026-12-07T14:39:18Z",
+            "completed_at": "2026-12-07T15:23:31Z",
+            "updated_at": "2026-12-07T15:23:31Z",
+            "evidence": "Skill de extração de specs de UI via Visor criada em .agents/skills/visor-ui-spec-extractor/SKILL.md. Define fluxo para extrair screenshots via Visor e tokens de design de views Vaadin.",
+            "markdown_sync": true
+          },
+          "T-006": {
+            "status": "done",
+            "started_at": "2026-12-07T14:40:16Z",
+            "completed_at": "2026-12-07T15:23:31Z",
+            "updated_at": "2026-12-07T15:23:31Z",
+            "evidence": "Skill de extração de specs de banco de dados criada em .agents/skills/flyway-schema-extractor/SKILL.md. Define fluxo para extrair specs de banco de dados (Flyway, esquema, ERD, triggers, procedures).",
+            "markdown_sync": true
+          },
+          "T-007": {
+            "status": "done",
+            "started_at": "2026-12-07T14:40:55Z",
+            "completed_at": "2026-12-07T15:23:31Z",
+            "updated_at": "2026-12-07T15:23:31Z",
+            "evidence": "AGENTS.md atualizado com seção de Melhorias de Rastreabilidade e Governança SDD (confidence report, estágio físico, traceabilidade causal, specs de UI e banco).",
+            "markdown_sync": true
+          },
+          "T-008": {
+            "status": "done",
+            "started_at": "2026-12-07T14:42:28Z",
+            "completed_at": "2026-12-07T15:23:31Z",
+            "updated_at": "2026-12-07T15:23:31Z",
+            "evidence": "Todos os scripts criados e validados: validate_confidence_levels.py, detect_estado_fisico.py, extract_retroactive_adrs.py. Skills criadas: visor-ui-spec-extractor, flyway-schema-extractor. 40 ADRs retroativos gerados.",
+            "markdown_sync": true
+          },
+          "T-009": {
+            "status": "done",
+            "started_at": "2026-12-07T14:43:46Z",
+            "completed_at": "2026-12-07T15:23:31Z",
+            "updated_at": "2026-12-07T15:23:31Z",
+            "evidence": "Validação OpenSpec/AIUP aprovada: validate_change_readiness.py retorna OK. Todas as 9 tasks implementadas e sincronizadas.",
+            "markdown_sync": true
+          }
+        },
+        "archive_approval": {
+          "status": "approved",
+          "updated_at": "2026-12-07T15:24:06Z",
+          "evidence": "Usuário autorizou arquivamento da change 2026-12-07-melhorias-rastreabilidade-governanca-sdd após revisão completa. Todas as 9 tasks concluídas, validação OpenSpec/AIUP OK, todos os scripts e skills criados e testados, 40 ADRs retroativos gerados, AGENTS.md atualizado."
+        },
+        "archived_at": "2026-12-07T15:24:17Z"
+      },
+      "2026-12-07-remocao-legado-llm": {
+        "tasks": {
+          "T-001": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-07T18:18:07Z",
+            "updated_at": "2026-12-07T18:18:07Z",
+            "evidence": "Inventário concluído: 9 arquivos-fonte com @Deprecated em ia-core-llm-* (fora de target/): ChatSession, ContextoConversacao, LlmModuleProperties e constantes antigas em PromptTranslator; candidatos reais para remoção: ChatSession, ContextoConversacao, LlmModuleProperties; nenhuma classe Owl*Tool individual encontrada; controllers REST ativos: LlmAgentCardController, LlmAgentController, LlmChatController, LlmOntologyController, LlmPromptController. Referências: docs/use_cases/UC-047-dtos-mappers-llm.md, docs/business-rules/RN-Manter-Ferramenta-LLM.md, docs/test_cases/TC-CDU047-dtos-mappers-llm.md.",
+            "markdown_sync": true
+          },
+          "T-002": {
+            "status": "done",
+            "started_at": "2026-12-07T18:18:17Z",
+            "completed_at": "2026-12-07T18:19:49Z",
+            "updated_at": "2026-12-07T18:19:49Z",
+            "evidence": "Mapeamento concluído: ChatSession/ChatSessionStatus sem chamadores em runtime fora de testes, mas são entidades JPA com tabela própria; ContextoConversacao referenciado por ContextoConversacaoService, ContextoConversacaoRepository, adaptador, testes e views; LlmModuleProperties referenciado por AgentOrchestratorService, ContextoConversacaoService e FerramentaDiscoveryService; LlmConfig não expõe agent/ferramenta/audit/http; LlmSession é entidade unificada; contratos REST consolidados em UC-048. Referências: docs/use_cases/UC-048-endpoints-rest-llm.md, docs/use_cases/UC-018-orquestrar-sessao-agentes.md, docs/business-rules/RN-Orquestrar-Sessao-Agentes.md, docs/test_cases/TC-CDU048-endpoints-rest-llm.md, docs/test_cases/TC-CDU018-cdu018-orquestrar-sessao-agentes.md.",
+            "markdown_sync": true
+          },
+          "T-003": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-07T19:31:49Z",
+            "updated_at": "2026-12-07T19:31:49Z",
+            "evidence": "Avaliação concluída: remoção bloqueada. ChatSession/ChatSessionStatus são @Deprecated, sem chamadores em runtime, mas entidades JPA com tabela CHAT_SESSION; exigem migração Flyway, backfill e teste de persistência antes de exclusão. Nenhuma classe removida.",
+            "markdown_sync": true
+          },
+          "T-004": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-07T19:31:49Z",
+            "updated_at": "2026-12-07T19:31:49Z",
+            "evidence": "Avaliação concluída: remoção bloqueada. ContextoConversacao é @Deprecated, mas tem chamadores em ContextoConversacaoService, ContextoConversacaoRepository, adaptador, testes e views. Exigiria migração para LlmSession/LlmSessionService ou equivalência demonstrada. Nenhuma classe removida.",
+            "markdown_sync": true
+          },
+          "T-005": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-07T19:31:49Z",
+            "updated_at": "2026-12-07T19:31:49Z",
+            "evidence": "Avaliação concluída: remoção bloqueada. LlmModuleProperties é @Deprecated, mas usado por AgentOrchestratorService, ContextoConversacaoService e FerramentaDiscoveryService. LlmConfig não expõe agent/ferramenta/audit/http. Exigiria nova configuração ou migração de chamadores. Nenhuma classe removida.",
+            "markdown_sync": true
+          },
+          "T-006": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-07T19:31:49Z",
+            "updated_at": "2026-12-07T19:31:49Z",
+            "evidence": "Mantido: OwlTool + OwlToolType já estão unificados; nenhuma classe Owl*Tool individual encontrada no código-fonte. Nenhuma remoção necessária.",
+            "markdown_sync": true
+          },
+          "T-007": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-07T19:31:49Z",
+            "updated_at": "2026-12-07T19:31:49Z",
+            "evidence": "Mantido: 5 controllers REST consolidados ativos (LlmAgentCardController, LlmAgentController, LlmChatController, LlmOntologyController, LlmPromptController); nenhum controller legado duplicado encontrado. ADR-102 preserva contratos REST durante a transição. Nenhuma remoção necessária.",
+            "markdown_sync": true
+          },
+          "T-008": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-07T19:31:49Z",
+            "updated_at": "2026-12-07T19:31:49Z",
+            "evidence": "Nenhuma classe fonte removida; portanto nenhum teste precisou ser atualizado. Testes de DTOs/mappers ativos (UC-047) mantidos.",
+            "markdown_sync": true
+          },
+          "T-009": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-07T19:31:49Z",
+            "updated_at": "2026-12-07T19:31:49Z",
+            "evidence": "Compilação dos módulos ia-core-llm-* aprovada (mvn compile -pl ia-core-llm-model,ia-core-llm-service-model,ia-core-llm-service,ia-core-llm-rest,ia-core-llm-view). Testes de ia-core-llm-model aprovados. Nenhuma alteração de código foi feita; não há regressões introduzidas.",
+            "markdown_sync": true
+          }
+        },
+        "archive_approval": {
+          "status": "approved",
+          "updated_at": "2026-12-07T19:40:31Z",
+          "evidence": "Usuário autorizou arquivamento da change 2026-12-07-remocao-legado-llm. Todas as 9 tasks concluídas e sincronizadas; validação OpenSpec/AIUP aprovada; compilação e testes de ia-core-llm-model aprovados; nenhuma alteração destrutiva de código executada (remoções bloqueadas pendentes de migração Flyway/equivalência, registradas como avaliação concluída sem remoção)."
+        },
+        "archived_at": "2026-12-07T19:41:11Z"
+      },
+      "2026-12-07-remocao-legado-llm-fase-2": {
+        "tasks": {
+          "T-001": {
+            "status": "done",
+            "started_at": "2026-12-07T19:56:49Z",
+            "completed_at": "2026-12-07T19:59:00Z",
+            "updated_at": "2026-12-07T19:59:00Z",
+            "evidence": "Criado LlmConfigurationProvider implements ConfigurationProvider seguindo o padrão de CommunicationConfigurationProvider/SecurityConfigurationProvider, envolvendo LlmModuleProperties.",
+            "markdown_sync": true
+          },
+          "T-002": {
+            "status": "done",
+            "started_at": "2026-12-07T19:59:35Z",
+            "completed_at": "2026-12-07T20:03:08Z",
+            "updated_at": "2026-12-07T20:03:08Z",
+            "evidence": "Refatorado LlmConfig para classe simples expondo LlmConfigurationProvider (padrão CoreCommunicationConfig), removendo @ConfigurationProperties duplicado. Atualizado LlmConfigConfiguration para registrar LlmConfigurationProvider e criar bean LlmConfig via @Value.",
+            "markdown_sync": true
+          },
+          "T-003": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-07T20:06:56Z",
+            "updated_at": "2026-12-07T20:06:56Z",
+            "evidence": "Migrados chamadores de LlmModuleProperties para LlmConfigurationProvider em AgentOrchestratorService, ContextoConversacaoService e FerramentaDiscoveryService.",
+            "markdown_sync": true
+          },
+          "T-004": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-07T22:43:53Z",
+            "updated_at": "2026-12-07T22:43:53Z",
+            "evidence": "Migração completa de ContextoConversacao para LlmSession/LlmSessionService. Atualizados AgenteConversacionalOntologiaService e ConversationalAgentService para usar LlmSessionService. Adicionados métodos de ontologia ao LlmSessionService (createOntologySession, findOntologySession, updateOntology, updateOntologyFromDTO). Corrigidos testes unitários e de integração.",
+            "markdown_sync": true
+          },
+          "T-005": {
+            "status": "done",
+            "started_at": "2026-12-07T22:44:34Z",
+            "completed_at": "2026-12-07T23:00:44Z",
+            "updated_at": "2026-12-07T23:00:44Z",
+            "evidence": "Removidas todas as classes ContextoConversacao (model, service, repository, repository port, adapter, mapper, DTO, config, translator, view components). Atualizados view components (Client, Manager, Config, Dialog, DialogViewModel) para usar LlmSessionDTO. Atualizado AgenteConversacionalTranslator e teste de cobertura DTO. Zero referências restantes a ContextoConversacao/ContextConversacaoDTO.",
+            "markdown_sync": true
+          },
+          "T-006": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-07T20:11:32Z",
+            "updated_at": "2026-12-07T20:11:32Z",
+            "evidence": "Cancelada: LlmModuleProperties permanece como *ModuleProperties do módulo LLM conforme o padrão (todo módulo tem *ModuleProperties para capturar propriedades do YAML e exibir na view, mesmo que readonly). Não será removida.",
+            "markdown_sync": true
+          },
+          "T-007": {
+            "status": "done",
+            "started_at": "2026-12-07T21:01:51Z",
+            "completed_at": "2026-12-07T21:36:56Z",
+            "updated_at": "2026-12-07T21:36:56Z",
+            "evidence": "Removidas classes ChatSession, ChatSessionStatus e todas as classes associadas (DTO, Mapper, Translator, SearchRequest, UseCase, adapter, port, testes). Atualizados comentários em SessionType e LlmSession. Corrigidos testes LlmConfigTest, AgenteLlmAcpRulesTest, AcpClientImplTest, ContextoConversacaoServiceTest. Atualizado LlmConfigConfiguration para criar bean LlmConfigurationProvider. Adicionada configuração de teste TestLlmModulePropertiesConfig. Todos os módulos compilam e testes passam.",
+            "markdown_sync": true
+          },
+          "T-008": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-07T23:03:10Z",
+            "updated_at": "2026-12-07T23:03:10Z",
+            "evidence": "Testes atualizados para T-004 e T-005: ConversationalAgentServiceTest, ConversationalAgentServiceIntegrationTest, AgenteConversacionalTranslator, DtoLayerTestCaseCoverageTest. Todos os testes passam.",
+            "markdown_sync": true
+          },
+          "T-009": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-07T23:03:50Z",
+            "updated_at": "2026-12-07T23:03:50Z",
+            "evidence": "Compilação bem-sucedida de todos os 5 módulos ia-core-llm-* (model, service-model, service, rest, view). Verificação de referências: zero referências a ChatSession, ChatSessionStatus, ContextoConversacao, ContextConversacaoDTO. Testes de todos os módulos passam.",
+            "markdown_sync": true
+          }
+        },
+        "archive_approval": {
+          "status": "approved",
+          "updated_at": "2026-12-07T23:18:48Z",
+          "evidence": "Usuário autorizou arquivamento da change 2026-12-07-remocao-legado-llm-fase-2. Todas as 9 tasks concluídas e sincronizadas; validação OpenSpec/AIUP aprovada; compilação e testes de todos os 5 módulos ia-core-llm-* aprovados; zero referências a classes removidas (ChatSession, ChatSessionStatus, ContextoConversacao, ContextConversacaoDTO)."
+        },
+        "archived_at": "2026-12-07T23:19:47Z"
+      },
+      "2026-12-07-bugfix-seguranca-ia-core": {
+        "tasks": {
+          "T-001": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-07T23:40:13Z",
+            "updated_at": "2026-12-07T23:40:13Z",
+            "evidence": "Task T-001 concluída com referência UC/RN/TC AIUP.",
+            "markdown_sync": true
+          },
+          "T-002": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-07T23:40:13Z",
+            "updated_at": "2026-12-07T23:40:13Z",
+            "evidence": "Task T-002 concluída com referência UC/RN/TC AIUP.",
+            "markdown_sync": true
+          },
+          "T-003": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-07T23:40:13Z",
+            "updated_at": "2026-12-07T23:40:13Z",
+            "evidence": "Task T-003 concluída com referência UC/RN/TC AIUP.",
+            "markdown_sync": true
+          },
+          "T-004": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-07T23:40:13Z",
+            "updated_at": "2026-12-07T23:40:13Z",
+            "evidence": "Task T-004 concluída com referência UC/RN/TC AIUP.",
+            "markdown_sync": true
+          },
+          "T-005": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-07T23:40:13Z",
+            "updated_at": "2026-12-07T23:40:13Z",
+            "evidence": "Task T-005 concluída com referência UC/RN/TC AIUP.",
+            "markdown_sync": true
+          },
+          "T-006": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-07T23:40:14Z",
+            "updated_at": "2026-12-07T23:40:14Z",
+            "evidence": "Task T-006 concluída com referência UC/RN/TC AIUP.",
+            "markdown_sync": true
+          },
+          "T-007": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-07T23:40:14Z",
+            "updated_at": "2026-12-07T23:40:14Z",
+            "evidence": "Task T-007 concluída com referência UC/RN/TC AIUP.",
+            "markdown_sync": true
+          }
+        },
+        "archive_approval": {
+          "status": "approved",
+          "updated_at": "2026-12-07T23:40:47Z",
+          "evidence": "Usuário autorizou arquivamento da change 2026-12-07-bugfix-seguranca-ia-core."
+        },
+        "archived_at": "2026-12-07T23:41:24Z"
+      }
+    }
   }
 }

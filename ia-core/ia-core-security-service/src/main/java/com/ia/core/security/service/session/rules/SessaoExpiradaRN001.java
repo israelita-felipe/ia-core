@@ -7,8 +7,6 @@ import com.ia.core.service.translator.Translator;
 import com.ia.core.service.validators.ValidationResult;
 import com.ia.core.service.validators.ValidatorScope;
 import lombok.Getter;
-import lombok.extern.slf4j.Slf4j;
-
 import java.time.LocalDateTime;
 
 /**
@@ -24,9 +22,10 @@ import java.time.LocalDateTime;
  * @author Israel Araújo
  * @since 1.0.0
  */
-@Slf4j
 @ValidatorScope
 public class SessaoExpiradaRN001 implements BusinessRule<UserDTO> {
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(SessaoExpiradaRN001.class);
+
 
     private static final int SESSION_TIMEOUT_MINUTES = 30;
 

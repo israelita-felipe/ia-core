@@ -1,0 +1,10 @@
+schema: spec-driven
+created: "2026-12-05"
+goal: "Adaptar conceitos de engenharia de software ao ia-core-harness: extração de especificações a partir de código existente, rastreabilidade bidirecional spec-código-teste, nível de confiança em afirmações e progresso persistido entre sessões via state.json na raiz do projeto."
+affected_areas:
+  - ia-core-harness
+  - biblia
+initiative:
+  id: adaptacao-conceitos-engenharia-harware
+  store: default
+skip_specs: true

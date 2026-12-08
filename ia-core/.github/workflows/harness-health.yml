@@ -1,0 +1,24 @@
+name: Harness validation
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  harness:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Run harness regression tests
+        run: |
+          python3 .agents/scripts/test-scan-secrets.py
+          python3 .agents/scripts/test-validate-skills.py
+
+      - name: Validate ia-core harness
+        run: bash .agents/scripts/harness-health.sh .

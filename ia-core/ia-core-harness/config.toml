@@ -1,0 +1,177 @@
+# Configuração da Extração de Conceitos de Engenharia
+# Arquivo: config.toml
+# Change: adaptacao-conceitos-engenharia-harware
+# CDU: CDU001-ExtracaoConceitosEngenharia
+
+[projeto]
+nome = "ia-core"
+versao = "1.0.0"
+descricao = "Framework base para agentes LLM, orquestração Alethe, OpenSpec e AIUP"
+raiz = "/home/israel/git/ia-core-apps/ia-core/ia-core-harness"
+linguagem_principal = "Java"
+versao_java = "25"
+framework_principal = "Spring Boot 4.x"
+build_tool = "Maven"
+
+[extracao]
+# Configurações do processo de extração de conhecimento
+modo = "nao_destrutivo"  # Nunca modificar arquivos do projeto alvo (RN-ENG-001)
+pastas_permitidas_escrita = [
+  "docs/",
+  "openspec/",
+  "rastreabilidade/",
+  "state.json",
+  "status.json",
+  "config.toml",
+  "plan.md"
+]
+# Módulos a analisar (vazio = todos)
+modulos_alvo = [
+  "ia-core-harness",
+  "ia-core-llm-service",
+  "ia-core-test",
+  "ia-core-model",
+  "ia-core-service"
+]
+# Padrões de arquivo a ignorar
+ignorar_padroes = [
+  "**/target/**",
+  "**/.git/**",
+  "**/node_modules/**",
+  "**/*.class",
+  "**/*.jar",
+  "**/build/**",
+  "**/.idea/**",
+  "**/*.log"
+]
+# Profundidade máxima de análise de diretórios
+profundidade_maxima = 10
+# Extensões de arquivo a analisar
+extensoes_analise = [".java", ".md", ".xml", ".yml", ".yaml", ".toml", ".sh", ".py", ".js", ".ts"]
+
+[rastreabilidade]
+# Configurações das matrizes de rastreabilidade (RN-ENG-003)
+arquivo_spec_impact = "rastreabilidade/spec-impact-matrix.md"
+arquivo_code_spec = "rastreabilidade/code-spec-matrix.md"
+# Colunas obrigatórias nas matrizes
+colunas_spec_impact = ["Spec ID", "Arquivo de Código", "Linha", "Nível de Confiança"]
+colunas_code_spec = ["Arquivo de Código", "Spec ID", "Nível de Confiança"]
+# Atualização automática após cada fase
+atualizacao_automatica = true
+# Validação de consistência
+validar_consistencia = true
+
+[confianca]
+# Configurações de nível de confiança (RN-ENG-002)
+niveis = [
+  { codigo = "confirmado", emoji = "🟢", label = "CONFIRMED", descricao = "Extraída diretamente do código com arquivo e linha" },
+  { codigo = "inferido", emoji = "🟡", label = "INFERRED", descricao = "Deduzida de padrões, pode estar incorreta" },
+  { codigo = "gap", emoji = "🔴", label = "GAP", descricao = "Não determinável do código, requer validação humana" }
+]
+# Regras de aprovação
+gap_requer_validacao_humana = true
+inferido_requer_revisao = true
+confirmado_auto_aprovado = true
+# Percentual mínimo de afirmações confirmadas para aprovação
+minimo_confirmado_pct = 70
+
+[personas]
+# Configuração das personas do fluxo (referência: CDU001)
+orquestrador = { papel = "orquestrador", fase = "todas" }
+explorador = { papel = "explorador", fase = "descricao" }
+extrator_conhecimento = { papel = "extrator_conhecimento", fase = "extracao_conhecimento" }
+validador_confianca = { papel = "validador_confianca", fase = "validacao_confianca" }
+analista = { papel = "analista", fase = "especificar_aup" }
+gerador_openspec = { papel = "gerador_openspec", fase = "gerar_openspec" }
+codificador = { papel = "codificador", fase = "implementar" }
+codereview = { papel = "codereview", fase = "code_review" }
+arquiteto = { papel = "arquiteto", fase = "especificar_aup" }
+sincronizador_rastreabilidade = { papel = "sincronizador_rastreabilidade", fase = "sincronizar_rastreabilidade" }
+
+[roteamento]
+# Todas as tarefas usam Alethe global; use XDG quando definido, senão o caminho padrão.
+alethe_config_xdg = "${XDG_CONFIG_HOME}/alethe"
+alethe_config_padrao = "~/.config/alethe"
+alethe_skill_global = "~/.agents/skills/alethe"
+dispatcher = "alethe"
+falhar_se_global_ausente = true
+classificacao_obrigatoria_antes_de_cada_despacho = true
+classificacoes_permitidas = ["baixa", "media", "alta", "critica"]
+destinos_permitidos = [
+  { adapter = "kilo", model = "kilo-auto/free" },
+  { adapter = "junie", model = "junie-lite" }
+]
+max_niveis_delegacao_aninhada = 1
+aguardar_resultado_subtarefa = true
+subtarefas_via_alethe = true
+subagentes_diretos_de_provedor = false
+
+[fluxo]
+# Fases do fluxo de extração (ordem obrigatória)
+fases = [
+  "descricao",
+  "extracao_conhecimento",
+  "validacao_confianca",
+  "especificar_aup",
+  "gerar_openspec",
+  "implementar",
+  "code_review",
+  "sincronizar_rastreabilidade",
+  "aprovado"
+]
+# Controle de sessão (RN-ENG-006)
+aguardar_continuar_entre_fases = true
+# Dry-run obrigatório (RN-ENG-007)
+dry_run_obrigatorio = true
+# Proibição de commit por workers (RN-ENG-008)
+workers_nao_commitam = true
+
+[paths]
+# Caminhos importantes do projeto
+state_json = "state.json"
+status_json = "status.json"
+config_toml = "config.toml"
+plan_md = "plan.md"
+vision_md = "docs/vision.md"
+retroativos_dir = "docs/architecture/decisions/retroativos/"
+use_cases_dir = "docs/use_cases/"
+test_cases_dir = "docs/test_cases/"
+openspec_changes_dir = "openspec/changes/"
+openspec_specs_dir = "openspec/specs/"
+scripts_dir = "scripts/"
+harness_health_sh = "scripts/harness-health.sh"
+validate_rastreabilidade_py = "scripts/validate-rastreabilidade.py"
+validate_engineering_governance_py = "scripts/validate_engineering_governance.py"
+validate_change_readiness_py = "scripts/validate_change_readiness.py"
+update_change_task_py = "scripts/update_change_task.py"
+validate_alethe_py = "scripts/validate_alethe.py"
+
+[ferramentas]
+# Ferramentas externas necessárias
+openspec_cli = true
+aiup_marketplace = "~/.aiup/marketplace"
+java_version = "25"
+maven_version = "3.9+"
+docker = true
+
+[validacao]
+# Regras de validação do health check
+health_checks = [
+  "configuracao",
+  "skills",
+  "links",
+  "segredos",
+  "state_json_existe",
+  "state_json_valido",
+  "rastreabilidade_existe",
+  "matrizes_validas",
+  "vision_md_existe",
+  "retroativos_dir_existe",
+  "config_toml_existe",
+  "metodologia_implementacao",
+  "status_json_valido",
+  "prontidao_openspec_aiup",
+  "alethe_global_disponivel",
+  "plan_md_existe",
+  "validate_rastreabilidade_existe"
+]

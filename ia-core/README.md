@@ -45,7 +45,7 @@ ia-core/
 
 ## 🔧 Tecnologias
 
-- **Java 21** (LTS) com Spring Boot 3.x
+- **Java 25** (LTS) com Spring Boot 4.x
 - **Jakarta EE** (Validation, Persistence)
 - **Spring Data JPA** com Flyway migrations
 - **Spring AI** para integração com LLMs (OpenAI, Ollama)
@@ -70,7 +70,7 @@ ia-core/
 
 ```bash
 # Instalação
-Java 21+: sdk install java 21-open
+Java 25+: sdk install java 21-open
 Maven 3.9+: sdk install maven
 Docker: (opcional, para bancos e LLM)
 ```

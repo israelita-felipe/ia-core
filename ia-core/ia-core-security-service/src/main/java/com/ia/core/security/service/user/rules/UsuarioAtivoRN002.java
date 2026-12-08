@@ -4,11 +4,11 @@ import com.ia.core.security.service.model.user.UserDTO;
 import com.ia.core.security.service.model.user.UserTranslator;
 import com.ia.core.service.rules.BusinessRule;
 import com.ia.core.service.translator.Translator;
+import com.ia.core.service.validators.Severity;
+import com.ia.core.service.validators.ValidationError;
 import com.ia.core.service.validators.ValidationResult;
 import com.ia.core.service.validators.ValidatorScope;
 import lombok.Getter;
-import lombok.extern.slf4j.Slf4j;
-
 /**
  * Regra de negócio RN002: Usuário ativo.
  * <p>
@@ -21,9 +21,10 @@ import lombok.extern.slf4j.Slf4j;
  * @author Israel Araújo
  * @since 1.0.0
  */
-@Slf4j
 @ValidatorScope
 public class UsuarioAtivoRN002 implements BusinessRule<UserDTO> {
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(UsuarioAtivoRN002.class);
+
 
     @Getter
     private final Translator translator;
@@ -56,7 +57,18 @@ public class UsuarioAtivoRN002 implements BusinessRule<UserDTO> {
             return;
         }
 
-        log.debug("Regra {} verificada para usuário: {}", getCode(), dto.getUserCode());
+        if (!isUserActive(dto)) {
+            result.addError(new ValidationError(
+                "user",
+                translator.getTranslation(UserTranslator.RULE.USUARIO_ATIVO),
+                Severity.ERROR));
+            log.debug("Regra {} violada: usuario {} nao esta ativo",
+                getCode(), dto.getUserCode());
+            return;
+        }
+
+        log.debug("Regra {} validada com sucesso para usuario: {}",
+            getCode(), dto.getUserCode());
     }
 
     /**

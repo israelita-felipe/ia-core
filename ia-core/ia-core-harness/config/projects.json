@@ -1,0 +1,60 @@
+{
+  "projetos": [
+    {
+      "nome": "ia-core",
+      "caminho": "/home/israel/git/ia-core-apps/ia-core",
+      "tipo": "spring-boot",
+      "modulos": [
+        "ia-core-nlp",
+        "ia-core-llm-service",
+        "ia-core-llm-view",
+        "ia-core-security-service",
+        "ia-core-quartz-service"
+      ]
+    },
+    {
+      "nome": "Biblia",
+      "caminho": "/home/israel/git/gestor-igreja/Biblia",
+      "tipo": "spring-boot-vaadin",
+      "modulos": [
+        "biblia-service",
+        "biblia-view"
+      ]
+    }
+  ],
+  "harness": {
+    "caminho": "/home/israel/git/ia-core-apps/ia-core/ia-core-harness",
+    "estado": "/home/israel/git/ia-core-apps/ia-core/ia-core-harness/state.json"
+  },
+  "global": {
+    "agentes_dir": "/home/logus",
+    "pastas": [
+      ".kilo", ".claude", ".junie", ".codex", ".aiassistant", ".air"
+    ],
+    "copiado": {
+      "rules": true,
+      "skills": true,
+      "agents": true,
+      "mcp_merge": true
+    },
+    "clis": {
+      "junie": true,
+      "kilo": true,
+      "claude": false,
+      "codex": false,
+      "openclaw": false,
+      "opencode": false
+    },
+    "skills_npx": false,
+    "aiup": {
+      "installed_via": "npx_skills_add",
+      "plugins": [
+        "AI-Unified-Process/marketplace/aiup-core",
+        "AI-Unified-Process/marketplace/aiup-spring-boot",
+        "AI-Unified-Process/marketplace/aiup-vaadin",
+        "AI-Unified-Process/marketplace/aiup-jooq",
+        "AI-Unified-Process/marketplace/aiup-flyway"
+      ]
+    }
+  }
+}

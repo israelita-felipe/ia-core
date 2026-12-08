@@ -1,0 +1,10 @@
+com/ia/core/quartz/model/periodicidade/ExclusaoRecorrencia.class
+com/ia/core/quartz/model/QuartzModel.class
+com/ia/core/quartz/model/periodicidade/Periodicidade.class
+com/ia/core/quartz/model/periodicidade/Recorrencia.class
+com/ia/core/quartz/model/periodicidade/ExclusaoRecorrencia$ExclusaoRecorrenciaBuilder.class
+com/ia/core/quartz/model/periodicidade/Periodicidade$PeriodicidadeBuilder.class
+com/ia/core/quartz/model/periodicidade/Periodicidade$PeriodicidadeBuilderImpl.class
+com/ia/core/quartz/model/periodicidade/Recorrencia$RecorrenciaBuilder.class
+com/ia/core/quartz/model/periodicidade/IntervaloTemporal.class
+com/ia/core/quartz/model/periodicidade/Frequencia.class

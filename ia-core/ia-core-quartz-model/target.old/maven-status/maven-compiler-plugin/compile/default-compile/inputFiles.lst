@@ -1,0 +1,14 @@
+/home/israel/git/ia-core-apps/ia-core/ia-core-quartz-model/src/main/java/com/ia/core/quartz/model/QuartzModel.java
+/home/israel/git/ia-core-apps/ia-core/ia-core-quartz-model/src/main/java/com/ia/core/quartz/model/periodicidade/ExclusaoRecorrencia.java
+/home/israel/git/ia-core-apps/ia-core/ia-core-quartz-model/src/main/java/com/ia/core/quartz/model/periodicidade/Frequencia.java
+/home/israel/git/ia-core-apps/ia-core/ia-core-quartz-model/src/main/java/com/ia/core/quartz/model/periodicidade/IntervaloTemporal.java
+/home/israel/git/ia-core-apps/ia-core/ia-core-quartz-model/src/main/java/com/ia/core/quartz/model/periodicidade/Periodicidade.java
+/home/israel/git/ia-core-apps/ia-core/ia-core-quartz-model/src/main/java/com/ia/core/quartz/model/periodicidade/Recorrencia.java
+/home/israel/git/ia-core-apps/ia-core/ia-core-quartz-model/src/main/java/com/ia/core/quartz/model/periodicidade/adapter/PeriodicidadeJpaRepositoryAdapter.java
+/home/israel/git/ia-core-apps/ia-core/ia-core-quartz-model/src/main/java/com/ia/core/quartz/model/periodicidade/converter/DayOfWeekConverter.java
+/home/israel/git/ia-core-apps/ia-core/ia-core-quartz-model/src/main/java/com/ia/core/quartz/model/periodicidade/converter/FrequenciaConverter.java
+/home/israel/git/ia-core-apps/ia-core/ia-core-quartz-model/src/main/java/com/ia/core/quartz/model/periodicidade/converter/MonthConverter.java
+/home/israel/git/ia-core-apps/ia-core/ia-core-quartz-model/src/main/java/com/ia/core/quartz/model/periodicidade/port/PeriodicidadeRepositoryPort.java
+/home/israel/git/ia-core-apps/ia-core/ia-core-quartz-model/src/main/java/com/ia/core/quartz/model/periodicidade/repository/PeriodicidadeRepository.java
+/home/israel/git/ia-core-apps/ia-core/ia-core-quartz-model/src/main/java/com/ia/core/quartz/model/scheduler/SchedulerConfig.java
+/home/israel/git/ia-core-apps/ia-core/ia-core-quartz-model/src/main/java/com/ia/core/quartz/model/scheduler/SchedulerConfigTrigger.java
