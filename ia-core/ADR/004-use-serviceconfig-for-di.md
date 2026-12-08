@@ -6,7 +6,8 @@
 
 ## Contexto
 
-O projeto precisa de uma forma consistente de gerenciar dependências complexas em serviços, especialmente aqueles que precisam de múltiplas dependências opcionais ou específicas.
+O projeto precisa de uma forma consistente de gerenciar dependências complexas em serviços, especialmente aqueles que
+precisam de múltiplas dependências opcionais ou específicas.
 
 ## Decisão
 
@@ -17,13 +18,14 @@ Usar **ServiceConfig Pattern** com classes de configuração injetáveis via con
 ### Estrutura do ServiceConfig
 
 ```java
+
 @Component
-public class PessoaServiceConfig 
-    extends DefaultSecuredBaseServiceConfig<Pessoa, PessoaDTO> {
+public class PessoaServiceConfig
+        extends DefaultSecuredBaseServiceConfig<Pessoa, PessoaDTO> {
 
     @Getter
     private final EnderecoRepository enderecoRepository;
-    
+
     @Getter
     private final ContatoRepository contatoRepository;
 
@@ -34,14 +36,14 @@ public class PessoaServiceConfig
             SearchRequestMapper searchRequestMapper,
             Translator translator,
             CoreSecurityAuthorizationManager authorizationManager,
-            SecurityContextService securityContextService,
+
             LogOperationService logOperationService,
             List<IServiceValidator<PessoaDTO>> validators,
             EnderecoRepository enderecoRepository,
             ContatoRepository contatoRepository) {
         super(transactionManager, repository, mapper, searchRequestMapper,
-              translator, authorizationManager, securityContextService,
-              logOperationService, validators);
+                translator, authorizationManager,
+                logOperationService, validators);
         this.enderecoRepository = enderecoRepository;
         this.contatoRepository = contatoRepository;
     }
@@ -52,7 +54,7 @@ public class PessoaServiceConfig
 
 ```java
 @Service
-public class PessoaService 
+public class PessoaService
     extends DefaultSecuredBaseService<Pessoa, PessoaDTO> {
 
     public PessoaService(PessoaServiceConfig config) {
@@ -70,7 +72,7 @@ public class PessoaService
 
 ```java
 @Component
-public class PessoaManagerConfig 
+public class PessoaManagerConfig
     extends DefaultSecuredViewBaseMangerConfig<PessoaDTO> {
 
     public PessoaManagerConfig(
@@ -97,12 +99,12 @@ public class PessoaManagerConfig
 void testSave() {
     // Criar config com mocks
     PessoaServiceConfig config = new PessoaServiceConfig(
-        transactionManager, repository, mapper, 
+        transactionManager, repository, mapper,
         searchRequestMapper, translator, authManager,
         securityContext, logService, validators,
         enderecoRepository, contatoRepository
     );
-    
+
     PessoaService service = new PessoaService(config);
     // ...
 }
@@ -127,7 +129,9 @@ void testSave() {
 
 ✅ **COMPLETO**
 
-- [`DefaultSecuredBaseServiceConfig`](../../security-core-service/src/main/java/com/ia/core/security/service/DefaultSecuredBaseService.java) implementado
+- [
+  `DefaultSecuredBaseServiceConfig`](../../security-core-service/src/main/java/com/ia/core/security/service/DefaultSecuredBaseService.java)
+  implementado
 - 32+ ServiceConfigs em `biblia-service`
 - 21+ ManagerConfigs em `biblia-view`
 
@@ -143,21 +147,21 @@ void testSave() {
 ## Referências
 
 1. **Spring Framework Documentation - Constructor Injection**
-   - URL: https://docs.spring.io/spring-framework/reference/core/beans/dependencies.html#beans-constructor-injection
-   - Documentação oficial sobre injeção de dependência via construtor
+    - URL: https://docs.spring.io/spring-framework/reference/core/beans/dependencies.html#beans-constructor-injection
+    - Documentação oficial sobre injeção de dependência via construtor
 
 2. **Baeldung - Spring Dependency Injection**
-   - URL: https://www.baeldung.com/spring-dependency-injection
-   - Guia completo sobre diferentes tipos de injeção de dependência no Spring
+    - URL: https://www.baeldung.com/spring-dependency-injection
+    - Guia completo sobre diferentes tipos de injeção de dependência no Spring
 
 3. **Martin Fowler - Inversion of Control Containers**
-   - URL: https://martinfowler.com/articles/injection.html
-   - Artigo clássico sobre containers de IoC e Service Locator
+    - URL: https://martinfowler.com/articles/injection.html
+    - Artigo clássico sobre containers de IoC e Service Locator
 
 4. **Baeldung - Spring Bean Configuration**
-   - URL: https://www.baeldung.com/spring-bean-configuration
-   - Boas práticas para configuração de beans
+    - URL: https://www.baeldung.com/spring-bean-configuration
+    - Boas práticas para configuração de beans
 
 5. **Reflectoring - Dependency Injection Patterns**
-   - URL: https://reflectoring.io/dependency-injection-patterns/
-   - Padrões de DI com exemplos práticos em Java
+    - URL: https://reflectoring.io/dependency-injection-patterns/
+    - Padrões de DI com exemplos práticos em Java

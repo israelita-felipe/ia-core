@@ -39,4 +39,5 @@ Vamos seguir as especificações HTTP atualmente vigentes para toda comunicaçã
 - RFC 9111: HTTP Caching
 - RFC 9112: HTTP/1.1
 - RFC 9113: HTTP/2
+- RFC 8259: The JavaScript Object Notation (JSON)
 - RFC 7230-7235: referências históricas substituídas por RFC 9110-9113

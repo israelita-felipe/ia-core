@@ -1,6 +1,6 @@
 # Referências ADR/RFC para o Projeto ia-core
 
-Data da pesquisa: 2026-06-11
+Data da pesquisa: 2026-08-05
 
 ## Resumo Executivo
 
@@ -49,7 +49,7 @@ Recomendação: todos os ADRs devem incluir a frase “As palavras-chave `MUST`,
 
 | Tema | RFC vigente | RFC obsoleta ou relacionada | ADRs impactados | Recomendação |
 |------|-------------|-----------------------------|-----------------|--------------|
-| HTTP semantics | RFC 9110 | RFC 7231 | [`044-use-http-1-1-for-rest-communication.md`](../044-use-http-1-1-for-rest-communication.md), [`051-use-http-semantics-rfc7231.md`](../051-use-http-semantics-rfc7231.md) | Atualizar referências de RFC 7231 para RFC 9110. |
+| HTTP semantics | RFC 9110 | RFC 7231 | [`044-use-http-1-1-for-rest-communication.md`](../044-use-http-1-1-for-rest-communication.md), [`051-use-http-semantics-rfc9110.md`](../051-use-http-semantics-rfc9110.md) | Atualizar referências de RFC 7231 para RFC 9110. |
 | HTTP/1.1 message syntax and routing | RFC 9112 | RFC 7230 | [`044-use-http-1-1-for-rest-communication.md`](../044-use-http-1-1-for-rest-communication.md) | Atualizar RFC 7230 para RFC 9112. |
 | HTTP caching | RFC 9111 | RFC 7234 | [`044-use-http-1-1-for-rest-communication.md`](../044-use-http-1-1-for-rest-communication.md) | Atualizar RFC 7234 para RFC 9111. |
 | HTTP conditional requests | RFC 9110 | RFC 7232 | [`044-use-http-1-1-for-rest-communication.md`](../044-use-http-1-1-for-rest-communication.md) | Atualizar RFC 7232 para RFC 9110. |
@@ -67,6 +67,7 @@ Recomendação: todos os ADRs devem incluir a frase “As palavras-chave `MUST`,
 | OAuth 2.0 Bearer Token Usage | RFC 6750 | — | [`042-use-oauth-2-0-for-refresh-token-flow.md`](../042-use-oauth-2-0-for-refresh-token-flow.md), [`043-use-jwt-tokens-for-authentication.md`](../043-use-jwt-tokens-for-authentication.md) | Manter RFC 6750 para bearer tokens. |
 | JWT | RFC 7519 | — | [`028-use-jwt-for-stateless-authentication.md`](../028-use-jwt-for-stateless-authentication.md), [`043-use-jwt-tokens-for-authentication.md`](../043-use-jwt-tokens-for-authentication.md) | Manter RFC 7519. |
 | JWT Profile for OAuth 2.0 Access Tokens | RFC 9068 | — | APIs que emitem access tokens JWT | Preferir RFC 9068 quando o access token for JWT. |
+| JWT Best Current Practices | RFC 8725 | — | [`028-use-jwt-for-stateless-authentication.md`](../028-use-jwt-for-stateless-authentication.md), [`043-use-jwt-tokens-for-authentication.md`](../043-use-jwt-tokens-for-authentication.md) | Seguir RFC 8725 para segurança na implementação de JWT. |
 | iCalendar | RFC 5545 | RFC 2445 | [`045-use-icalendar-itip-for-scheduling.md`](../045-use-icalendar-itip-for-scheduling.md) | Manter RFC 5545. |
 | iTIP | RFC 5546 | RFC 2446 | [`045-use-icalendar-itip-for-scheduling.md`](../045-use-icalendar-itip-for-scheduling.md) | Manter RFC 5546. |
 
@@ -88,6 +89,7 @@ Recomendação: todos os ADRs devem incluir a frase “As palavras-chave `MUST`,
    - RFC 5646 para tags de idioma;
    - RFC 5545/RFC 5546 para iCalendar/iTIP;
    - RFC 7519 para JWT;
+   - RFC 8725 para JWT Best Current Practices;
    - RFC 6749/RFC 6750 para OAuth 2.0 e bearer tokens.
 5. **Criar um processo de revisão de ADRs** com checklist:
    - status claro;
@@ -106,11 +108,11 @@ Recomendação: todos os ADRs devem incluir a frase “As palavras-chave `MUST`,
 
 ## ADRs Locais Considerados
 
-Inventário resumido executado em 2026-06-11:
+Inventário resumido executado em 2026-08-05:
 
-- 40 arquivos ADR `.md` no diretório `ADR`, excluindo `README.md`.
-- ADRs com referências RFC existentes: [`003-use-translator-for-i18n.md`](../003-use-translator-for-i18n.md), [`010-nomenclature-standards.md`](../010-nomenclature-standards.md), [`011-exception-handling-patterns.md`](../011-exception-handling-patterns.md), [`017-use-flyway-for-database-migrations.md`](../017-use-flyway-for-database-migrations.md), [`028-use-jwt-for-stateless-authentication.md`](../028-use-jwt-for-stateless-authentication.md), [`042-use-oauth-2-0-for-refresh-token-flow.md`](../042-use-oauth-2-0-for-refresh-token-flow.md), [`043-use-jwt-tokens-for-authentication.md`](../043-use-jwt-tokens-for-authentication.md), [`044-use-http-1-1-for-rest-communication.md`](../044-use-http-1-1-for-rest-communication.md), [`045-use-icalendar-itip-for-scheduling.md`](../045-use-icalendar-itip-for-scheduling.md), [`047-use-utf-8-language-tags-web-linking-for-nlp.md`](../047-use-utf-8-language-tags-web-linking-for-nlp.md), [`050-standardization-guidelines.md`](../050-standardization-guidelines.md), [`051-use-http-semantics-rfc7231.md`](../051-use-http-semantics-rfc7231.md).
-- ADRs de padronização e documentação mais diretamente impactados: [`016-best-practices-adr.md`](../016-best-practices-adr.md), [`050-standardization-guidelines.md`](../050-standardization-guidelines.md), [`051-use-http-semantics-rfc7231.md`](../051-use-http-semantics-rfc7231.md), [`052-adopt-madr-and-rfc-normative-language-for-adrs.md`](../052-adopt-madr-and-rfc-normative-language-for-adrs.md).
+- 52 arquivos ADR `.md` no diretório `ADR`, excluindo `README.md`.
+- ADRs com referências RFC existentes: [`003-use-translator-for-i18n.md`](../003-use-translator-for-i18n.md), [`010-nomenclature-standards.md`](../010-nomenclature-standards.md), [`011-exception-handling-patterns.md`](../011-exception-handling-patterns.md), [`017-use-flyway-for-database-migrations.md`](../017-use-flyway-for-database-migrations.md), [`028-use-jwt-for-stateless-authentication.md`](../028-use-jwt-for-stateless-authentication.md), [`042-use-oauth-2-0-for-refresh-token-flow.md`](../042-use-oauth-2-0-for-refresh-token-flow.md), [`043-use-jwt-tokens-for-authentication.md`](../043-use-jwt-tokens-for-authentication.md), [`044-use-http-1-1-for-rest-communication.md`](../044-use-http-1-1-for-rest-communication.md), [`045-use-icalendar-itip-for-scheduling.md`](../045-use-icalendar-itip-for-scheduling.md), [`047-use-utf-8-language-tags-web-linking-for-nlp.md`](../047-use-utf-8-language-tags-web-linking-for-nlp.md), [`050-standardization-guidelines.md`](../050-standardization-guidelines.md), [`051-use-http-semantics-rfc9110.md`](../051-use-http-semantics-rfc9110.md), [`064-use-post-searchrequest-body-for-search.md`](../064-use-post-searchrequest-body-for-search.md), [`065-auto-refresh-jwt-token-in-feign.md`](../065-auto-refresh-jwt-token-in-feign.md).
+- ADRs de padronização e documentação mais diretamente impactados: [`016-best-practices-adr.md`](../016-best-practices-adr.md), [`050-standardization-guidelines.md`](../050-standardization-guidelines.md), [`051-use-http-semantics-rfc9110.md`](../051-use-http-semantics-rfc9110.md), [`052-adopt-madr-and-rfc-normative-language-for-adrs.md`](../052-adopt-madr-and-rfc-normative-language-for-adrs.md), [`064-use-post-searchrequest-body-for-search.md`](../064-use-post-searchrequest-body-for-search.md), [`065-auto-refresh-jwt-token-in-feign.md`](../065-auto-refresh-jwt-token-in-feign.md).
 
 ## Observação sobre “RFC que padronizam ADR”
 

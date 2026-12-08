@@ -1,0 +1,43 @@
+tools:
+    shell:
+        allow:
+            - find *
+            - sort
+            - wc *
+            - head *
+            - grep *
+            - ls *
+            - xargs *
+            - mkdir *
+            - sort *
+            - tail *
+            - cd *
+            - mvn compile *
+            - mvn test-compile *
+            - mv *
+            - rm *
+            - echo *
+            - sed *
+            - cat *
+            - mvn test *
+            - read *
+            - ./mvnw compile *
+            - java *
+            - stat *
+            - git checkout *
+            - git diff *
+            - git status *
+            - javac *
+            - diff *
+            - git *
+            - sleep 30
+            - sleep 60
+            - sleep 120
+            - mvn *
+            - sleep 35
+            - tree *
+            - "true"
+paths:
+    allow:
+        - path: /home/israel/git/gestor-igreja/Biblia/**
+        - path: /home/israel/git/ia-core-apps/**

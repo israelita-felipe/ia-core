@@ -6,7 +6,7 @@
 
 ## Contexto
 
-O projeto `ia-core` já possui um conjunto expressivo de ADRs no diretório [`ADR`](/), com decisões que cobrem padrões de desenvolvimento, arquitetura, segurança, qualidade, documentação e integração com IA. Entretanto, os ADRs atuais usam formatos variados: alguns seguem o template do [`README.md`](README.md), enquanto outros usam front matter YAML e seções mais enxutas, como [`051-use-http-semantics-rfc7231.md`](051-use-http-semantics-rfc7231.md).
+O projeto `ia-core` já possui um conjunto expressivo de ADRs no diretório [`ADR`](/), com decisões que cobrem padrões de desenvolvimento, arquitetura, segurança, qualidade, documentação e integração com IA. Entretanto, os ADRs atuais usam formatos variados: alguns seguem o template do [`README.md`](README.md), enquanto outros usam front matter YAML e seções mais enxutas, como [`051-use-http-semantics-rfc9110.md`](051-use-http-semantics-rfc9110.md).
 
 Essa variação reduz a comparabilidade entre decisões, dificulta a revisão arquitetural e aumenta o risco de ADRs incompletos. Ao mesmo tempo, práticas modernas como MADR — Markdown Architectural Decision Records — e evidências recentes sobre geração e análise de ADRs com LLMs indicam que um formato mais explícito melhora rastreabilidade, adoção e automação.
 
@@ -125,7 +125,7 @@ A adoção de RFC 2119 e RFC 8174 evita ambiguidade em decisões como:
 - [`050-standardization-guidelines.md`](050-standardization-guidelines.md) foi enriquecido com RFCs de linguagem normativa, HTTP, Web Linking e Problem Details.
 - [`044-use-http-1-1-for-rest-communication.md`](044-use-http-1-1-for-rest-communication.md) foi atualizado de RFC 7230-7235 para RFC 9110-9113.
 - [`047-use-utf-8-language-tags-web-linking-for-nlp.md`](047-use-utf-8-language-tags-web-linking-for-nlp.md) foi atualizado de RFC 5988 para RFC 8288.
-- [`051-use-http-semantics-rfc7231.md`](051-use-http-semantics-rfc7231.md) foi reescrito para RFC 9110 e RFC 9112.
+- [`051-use-http-semantics-rfc9110.md`](051-use-http-semantics-rfc9110.md) foi reescrito para RFC 9110 e RFC 9112.
 - O [`README.md`](README.md) foi atualizado com a nova referência e o índice de ADRs.
 
 ## Referências
