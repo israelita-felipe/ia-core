@@ -1,0 +1,465 @@
+/* ============================================
+   Material Design 3 - Vaadin Component Styling
+   Decorator Pattern: Vaadin components styled via theme attribute + CSS classes
+   ============================================ */
+
+/* ============================================
+   BUTTON VARIANTS
+   Usage: button.addClassName("md3-filled") | "md3-tonal" | "md3-outlined"
+   ============================================ */
+
+/* Filled Button - High Emphasis */
+vaadin-button[theme~="md3-filled"] {
+  background: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+  border-radius: var(--md3-shape-small);
+  box-shadow: var(--md3-elevation-0);
+  transition: box-shadow var(--md3-motion-short) var(--md3-easing-standard),
+              background-color var(--md3-motion-short) var(--md3-easing-standard);
+}
+
+vaadin-button[theme~="md3-filled"]:hover:not([disabled]) {
+  box-shadow: var(--md3-elevation-1);
+}
+
+vaadin-button[theme~="md3-filled"]:active:not([disabled]) {
+  box-shadow: var(--md3-elevation-2);
+}
+
+vaadin-button[theme~="md3-filled"][disabled] {
+  opacity: var(--md-sys-state-disabled);
+  background: var(--md-sys-color-on-surface);
+  color: var(--md-sys-color-on-surface);
+}
+
+/* Tonal Button - Medium Emphasis */
+vaadin-button[theme~="md3-tonal"] {
+  background: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+  border-radius: var(--md3-shape-small);
+  box-shadow: var(--md3-elevation-0);
+  transition: box-shadow var(--md3-motion-short) var(--md3-easing-standard),
+              background-color var(--md3-motion-short) var(--md3-easing-standard);
+}
+
+vaadin-button[theme~="md3-tonal"]:hover:not([disabled]) {
+  box-shadow: var(--md3-elevation-1);
+  background: var(--md-sys-color-secondary);
+  color: var(--md-sys-color-on-secondary);
+}
+
+vaadin-button[theme~="md3-tonal"]:active:not([disabled]) {
+  box-shadow: var(--md3-elevation-2);
+}
+
+/* Outlined Button - Low Emphasis */
+vaadin-button[theme~="md3-outlined"] {
+  background: transparent;
+  border: 1px solid var(--md-sys-color-outline);
+  color: var(--md-sys-color-primary);
+  border-radius: var(--md3-shape-small);
+  transition: border-color var(--md3-motion-short) var(--md3-easing-standard),
+              background-color var(--md3-motion-short) var(--md3-easing-standard);
+}
+
+vaadin-button[theme~="md3-outlined"]:hover:not([disabled]) {
+  background: color-mix(in srgb, var(--md-sys-color-primary) var(--md-sys-state-hover), transparent);
+}
+
+vaadin-button[theme~="md3-outlined"]:active:not([disabled]) {
+  background: color-mix(in srgb, var(--md-sys-color-primary) var(--md-sys-state-pressed), transparent);
+}
+
+/* Text Button - Lowest Emphasis */
+vaadin-button[theme~="md3-text"] {
+  background: transparent;
+  border: none;
+  color: var(--md-sys-color-primary);
+  border-radius: var(--md3-shape-small);
+  transition: background-color var(--md3-motion-short) var(--md3-easing-standard);
+}
+
+vaadin-button[theme~="md3-text"]:hover:not([disabled]) {
+  background: color-mix(in srgb, var(--md-sys-color-primary) var(--md-sys-state-hover), transparent);
+}
+
+/* ============================================
+   TEXT FIELD VARIANTS
+   Usage: textField.addClassName("md3-outlined") | "md3-filled"
+   ============================================ */
+
+/* Outlined Text Field */
+vaadin-text-field[theme~="md3-outlined"]::part(input-field) {
+  border: 1px solid var(--md-sys-color-outline);
+  border-radius: var(--md3-shape-extra-small) var(--md3-shape-extra-small) 0 0;
+  background: var(--md-sys-color-surface);
+  transition: border-color var(--md3-motion-short) var(--md3-easing-standard),
+              box-shadow var(--md3-motion-short) var(--md3-easing-standard);
+}
+
+vaadin-text-field[theme~="md3-outlined"]:hover:not([disabled])::part(input-field) {
+  border-color: var(--md-sys-color-on-surface);
+}
+
+vaadin-text-field[theme~="md3-outlined"]:focus-within::part(input-field) {
+  border-color: var(--md-sys-color-primary);
+  border-width: 2px;
+  box-shadow: 0 0 0 1px var(--md-sys-color-primary);
+}
+
+vaadin-text-field[theme~="md3-outlined"][invalid]::part(input-field) {
+  border-color: var(--md-sys-color-error);
+}
+
+vaadin-text-field[theme~="md3-outlined"][invalid]:focus-within::part(input-field) {
+  border-color: var(--md-sys-color-error);
+  box-shadow: 0 0 0 1px var(--md-sys-color-error);
+}
+
+/* Filled Text Field */
+vaadin-text-field[theme~="md3-filled"]::part(input-field) {
+  background: var(--md-sys-color-surface-variant);
+  border: none;
+  border-radius: var(--md3-shape-extra-small) var(--md3-shape-extra-small) 0 0;
+  transition: background-color var(--md3-motion-short) var(--md3-easing-standard);
+}
+
+vaadin-text-field[theme~="md3-filled"]:hover:not([disabled])::part(input-field) {
+  background: color-mix(in srgb, var(--md-sys-color-on-surface) var(--md-sys-state-hover), var(--md-sys-color-surface-variant));
+}
+
+vaadin-text-field[theme~="md3-filled"]:focus-within::part(input-field) {
+  background: var(--md-sys-color-surface);
+  box-shadow: 0 0 0 1px var(--md-sys-color-primary);
+}
+
+/* ============================================
+   COMBO BOX / SELECT VARIANTS
+   ============================================ */
+
+vaadin-combo-box[theme~="md3-outlined"]::part(input-field),
+vaadin-select[theme~="md3-outlined"]::part(input-field) {
+  border: 1px solid var(--md-sys-color-outline);
+  border-radius: var(--md3-shape-extra-small) var(--md3-shape-extra-small) 0 0;
+}
+
+vaadin-combo-box[theme~="md3-outlined"]:focus-within::part(input-field),
+vaadin-select[theme~="md3-outlined"]:focus-within::part(input-field) {
+  border-color: var(--md-sys-color-primary);
+  border-width: 2px;
+  box-shadow: 0 0 0 1px var(--md-sys-color-primary);
+}
+
+/* ============================================
+   CARD
+   Usage: <div class="md3-card"> or card.addClassName("md3-card")
+   ============================================ */
+
+.md3-card {
+  background: var(--md-sys-color-surface-container-low);
+  color: var(--md-sys-color-on-surface);
+  border-radius: var(--md3-shape-medium);
+  box-shadow: var(--md3-elevation-1);
+  padding: var(--md3-space-m);
+  transition: box-shadow var(--md3-motion-medium) var(--md3-easing-standard);
+}
+
+.md3-card:hover {
+  box-shadow: var(--md3-elevation-2);
+}
+
+.md3-card-elevated {
+  box-shadow: var(--md3-elevation-3);
+}
+
+.md3-card-outlined {
+  border: 1px solid var(--md-sys-color-outline-variant);
+  box-shadow: none;
+}
+
+/* ============================================
+   DIALOG
+   Usage: dialog.addClassName("md3") or dialog.getElement().setAttribute("theme", "md3")
+   ============================================ */
+
+vaadin-dialog-overlay[theme~="md3"]::part(dialog) {
+  background: var(--md-sys-color-surface-container-high);
+  color: var(--md-sys-color-on-surface);
+  border-radius: var(--md3-shape-large);
+  box-shadow: var(--md3-elevation-3);
+  padding: 0;
+  max-width: 560px;
+}
+
+vaadin-dialog-overlay[theme~="md3"]::part(overlay) {
+  background: color-mix(in srgb, var(--md-sys-color-scrim) 50%, transparent);
+}
+
+/* Dialog header */
+vaadin-dialog-overlay[theme~="md3"]::part(header) {
+  padding: var(--md3-space-m) var(--md3-space-l);
+  border-bottom: 1px solid var(--md-sys-color-outline-variant);
+}
+
+vaadin-dialog-overlay[theme~="md3"]::part(title) {
+  font-size: var(--md-sys-typescale-title-large-size);
+  line-height: var(--md-sys-typescale-title-large-line-height);
+  font-weight: var(--md-sys-typescale-title-large-weight);
+  color: var(--md-sys-color-on-surface);
+}
+
+/* Dialog content */
+vaadin-dialog-overlay[theme~="md3"]::part(content) {
+  padding: var(--md3-space-m) var(--md3-space-l);
+}
+
+/* Dialog actions */
+vaadin-dialog-overlay[theme~="md3"]::part(actions) {
+  padding: var(--md3-space-s) var(--md3-space-l) var(--md3-space-l);
+  border-top: 1px solid var(--md-sys-color-outline-variant);
+  justify-content: flex-end;
+  gap: var(--md3-space-s);
+}
+
+/* ============================================
+   TABS
+   ============================================ */
+
+vaadin-tabs[theme~="md3"]::part(tabs) {
+  border-bottom: 1px solid var(--md-sys-color-outline-variant);
+  background: var(--md-sys-color-surface);
+}
+
+vaadin-tabs[theme~="md3"]::part(tab) {
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: var(--md-sys-typescale-label-large-size);
+  font-weight: var(--md-sys-typescale-label-large-weight);
+  text-transform: none;
+  min-width: 96px;
+  transition: color var(--md3-motion-short) var(--md3-easing-standard);
+}
+
+vaadin-tabs[theme~="md3"]::part(tab-selected) {
+  color: var(--md-sys-color-primary);
+}
+
+vaadin-tabs[theme~="md3"]::part(indicator) {
+  background: var(--md-sys-color-primary);
+  height: 3px;
+}
+
+/* ============================================
+   AVATAR
+   ============================================ */
+
+vaadin-avatar[theme~="md3"]::part(avatar) {
+  background: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+  border-radius: var(--md3-shape-full);
+}
+
+vaadin-avatar[theme~="md3"]::part(name) {
+  font-size: var(--md-sys-typescale-title-large-size);
+  font-weight: var(--md-sys-typescale-title-large-weight);
+}
+
+/* ============================================
+   CHIP
+   ============================================ */
+
+vaadin-chip[theme~="md3"]::part(chip) {
+  background: var(--md-sys-color-surface-container-high);
+  color: var(--md-sys-color-on-surface);
+  border-radius: var(--md3-shape-full);
+  font-size: var(--md-sys-typescale-label-medium-size);
+  font-weight: var(--md-sys-typescale-label-medium-weight);
+  height: 32px;
+}
+
+vaadin-chip[theme~="md3"][selected]::part(chip) {
+  background: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+}
+
+/* ============================================
+   LIST ITEM
+   ============================================ */
+
+vaadin-list-box[theme~="md3"]::part(item) {
+  color: var(--md-sys-color-on-surface);
+  border-radius: var(--md3-shape-small);
+  transition: background-color var(--md3-motion-short) var(--md3-easing-standard);
+}
+
+vaadin-list-box[theme~="md3"]::part(item-focused) {
+  background: color-mix(in srgb, var(--md-sys-color-primary) var(--md-sys-state-hover), transparent);
+}
+
+vaadin-list-box[theme~="md3"]::part(item-selected) {
+  background: color-mix(in srgb, var(--md-sys-color-primary) var(--md-sys-state-pressed), transparent);
+  color: var(--md-sys-color-primary);
+}
+
+/* ============================================
+   GRID
+   ============================================ */
+
+vaadin-grid[theme~="md3"]::part(header-cell) {
+  background: var(--md-sys-color-surface-container);
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: var(--md-sys-typescale-label-small-size);
+  font-weight: var(--md-sys-typescale-label-small-weight);
+  text-transform: uppercase;
+  letter-spacing: var(--md-sys-typescale-label-small-tracking);
+  border-bottom: 1px solid var(--md-sys-color-outline-variant);
+}
+
+vaadin-grid[theme~="md3"]::part(body-cell) {
+  color: var(--md-sys-color-on-surface);
+  border-bottom: 1px solid var(--md-sys-color-outline-variant);
+}
+
+vaadin-grid[theme~="md3"]::part(row-selected) {
+  background: color-mix(in srgb, var(--md-sys-color-primary) 8%, transparent);
+}
+
+/* ============================================
+   PROGRESS BAR
+   ============================================ */
+
+vaadin-progress-bar[theme~="md3"]::part(progress) {
+  background: var(--md-sys-color-primary);
+  border-radius: var(--md3-shape-full);
+}
+
+vaadin-progress-bar[theme~="md3"]::part(background) {
+  background: var(--md-sys-color-primary-container);
+  border-radius: var(--md3-shape-full);
+}
+
+/* ============================================
+   SLIDER
+   ============================================ */
+
+vaadin-slider[theme~="md3"]::part(track) {
+  background: var(--md-sys-color-outline-variant);
+  height: 4px;
+  border-radius: var(--md3-shape-full);
+}
+
+vaadin-slider[theme~="md3"]::part(track-filled) {
+  background: var(--md-sys-color-primary);
+  height: 4px;
+  border-radius: var(--md3-shape-full);
+}
+
+vaadin-slider[theme~="md3"]::part(thumb) {
+  background: var(--md-sys-color-primary);
+  border-radius: var(--md3-shape-full);
+  width: 20px;
+  height: 20px;
+}
+
+vaadin-slider[theme~="md3"]::part(thumb)::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 12px;
+  height: 12px;
+  background: var(--md-sys-color-on-primary);
+  border-radius: var(--md3-shape-full);
+}
+
+/* ============================================
+   CONTEXT MENU
+   ============================================ */
+
+vaadin-context-menu[theme~="md3"]::part(overlay) {
+  background: var(--md-sys-color-surface-container-low);
+  border-radius: var(--md3-shape-medium);
+  box-shadow: var(--md3-elevation-3);
+  border: 1px solid var(--md-sys-color-outline-variant);
+}
+
+vaadin-context-menu[theme~="md3"]::part(item) {
+  color: var(--md-sys-color-on-surface);
+  border-radius: var(--md3-shape-small);
+}
+
+vaadin-context-menu[theme~="md3"]::part(item-focused) {
+  background: color-mix(in srgb, var(--md-sys-color-primary) var(--md-sys-state-hover), transparent);
+}
+
+/* ============================================
+   NOTIFICATION
+   ============================================ */
+
+vaadin-notification[theme~="md3"]::part(overlay) {
+  background: var(--md-sys-color-inverse-surface);
+  color: var(--md-sys-color-inverse-on-surface);
+  border-radius: var(--md3-shape-medium);
+  box-shadow: var(--md3-elevation-3);
+  padding: var(--md3-space-m) var(--md3-space-l);
+}
+
+vaadin-notification[theme~="md3"][theme~="error"]::part(overlay) {
+  background: var(--md-sys-color-error-container);
+  color: var(--md-sys-color-on-error-container);
+}
+
+vaadin-notification[theme~="md3"][theme~="success"]::part(overlay) {
+  background: var(--md-sys-color-tertiary-container);
+  color: var(--md-sys-color-on-tertiary-container);
+}
+
+/* ============================================
+   TOOLTIP
+   ============================================ */
+
+vaadin-tooltip[theme~="md3"]::part(tooltip) {
+  background: var(--md-sys-color-inverse-surface);
+  color: var(--md-sys-color-inverse-on-surface);
+  border-radius: var(--md3-shape-small);
+  padding: var(--md3-space-xs) var(--md3-space-s);
+  font-size: var(--md-sys-typescale-body-small-size);
+  line-height: var(--md-sys-typescale-body-small-line-height);
+  box-shadow: var(--md3-elevation-3);
+}
+
+/* ============================================
+   FAB (Floating Action Button)
+   ============================================ */
+
+vaadin-button[theme~="md3-fab"] {
+  border-radius: var(--md3-shape-full);
+  width: 56px;
+  height: 56px;
+  box-shadow: var(--md3-elevation-3);
+  background: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+  transition: box-shadow var(--md3-motion-short) var(--md3-easing-standard),
+              transform var(--md3-motion-short) var(--md3-easing-standard);
+}
+
+vaadin-button[theme~="md3-fab"]:hover:not([disabled]) {
+  box-shadow: var(--md3-elevation-4);
+  transform: scale(1.05);
+}
+
+vaadin-button[theme~="md3-fab"]:active:not([disabled]) {
+  box-shadow: var(--md3-elevation-2);
+  transform: scale(0.95);
+}
+
+/* Extended FAB */
+vaadin-button[theme~="md3-extended-fab"] {
+  border-radius: var(--md3-shape-full);
+  height: 48px;
+  padding: 0 var(--md3-space-l);
+  gap: var(--md3-space-s);
+  box-shadow: var(--md3-elevation-3);
+  background: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+}
