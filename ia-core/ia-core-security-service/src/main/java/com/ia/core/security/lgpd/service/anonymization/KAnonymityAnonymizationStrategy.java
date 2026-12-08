@@ -37,7 +37,7 @@ public class KAnonymityAnonymizationStrategy implements AnonymizationStrategy {
 
   @Override
   public boolean supports(String dataType) {
-    return dataType != null && !dataType.isEmpty();
+    return dataType != null;
   }
 
   @Override
