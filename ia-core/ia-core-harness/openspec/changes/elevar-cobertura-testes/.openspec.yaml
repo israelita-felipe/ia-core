@@ -1,0 +1,7 @@
+schema: spec-driven
+name: elevar-cobertura-testes
+status: active
+created: 2026-10-06
+lastModified: 2026-11-16
+module: biblia-service
+goal: Aumentar cobertura de testes (line e branch) para ≥ 85% conforme ADR-012 e gate JaCoCo

@@ -1,0 +1,52 @@
+change: agente-llm-provedores-multiplos
+name: Suporte a Múltiplos Provedores de LLM na Captura de Milagres
+description: Extensão da change agente-navegacao-autonoma para suportar múltiplos provedores de LLM (Kilo, OpenAI, Claude, OpenAI-compatible) na captura autônoma de milagres
+domain: biblia-service
+module: milagres
+status: proposed
+version: 1.0
+created: 2026-11-13
+author: DevAssist / Israel Araújo
+
+artifacts:
+  cdu:
+    - CDU-LLM-001-ProvedorLLMConfiguravel
+  rn:
+    - AGT_006-ProvedorLLMConfiguravel
+    - AGT_007-ValidacaoConfiguracaoProvedor
+    - AGT_008-FormatoRespostaUnificado
+    - AGT_009-Retrocompatibilidade
+  test-cases:
+    - TC-LLM-001-ProvedorKilo
+    - TC-LLM-002-ProvedorOpenAI
+    - TC-LLM-003-ProvedorAnthropic
+    - TC-LLM-004-ProvedorOpenSpec
+    - TC-LLM-005-FactorySelecao
+    - TC-LLM-006-SemApiKey
+    - TC-LLM-007-ProvedorDesconhecido
+
+models:
+  - LlmProvider (interface)
+  - LlmProviderType (enum)
+  - LlmProviderFactory
+
+services:
+  - KiloLlmProvider
+  - OpenAiLlmProvider
+  - AnthropicLlmProvider
+  - OpenSpecLlmProvider
+
+modified:
+  - MiracleScraperProperties (Adicionar campos de provedor em AgenteConfig)
+  - KiloGatewayMilagreCaptureAgent (Usar LlmProvider)
+
+adrs:
+  - CORE-098
+  - CORE-066
+  - CORE-012
+  - CORE-018
+  - CORE-019
+
+dependencies:
+  - agente-navegacao-autonoma (implementação base do Kilo Gateway)
+  - biblia-service (serviço de captura de milagres existente)

@@ -1,0 +1,50 @@
+name: Maven Build & Test
+
+on:
+  push:
+    branches:
+      - '**'    # Run the workflow on every branch push
+  pull_request:
+    branches:
+      - '**'    # Run the workflow on every pull request
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      GPG_PRIVATE_KEY: ${{ secrets.GPG_PRIVATE_KEY }}
+      GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE}}
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v6
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v5
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Cache Maven packages
+        uses: actions/cache@v5
+        with:
+          path: ~/.m2/repository
+          key: ${{ runner.os }}-maven-${{ hashFiles('**/pom.xml') }}
+          restore-keys: |
+            ${{ runner.os }}-maven-
+
+      - name: Import GPG key
+        run: |
+          echo "$GPG_PRIVATE_KEY" | gpg --batch --yes --import
+#           --pinentry-mode loopback --passphrase "$GPG_PASSPHRASE"
+
+
+      - name: Build with Maven
+        run: mvn -B verify -Dgpg.passphrase="${GPG_PASSPHRASE}"
+
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-results
+          path: target/surefire-reports/

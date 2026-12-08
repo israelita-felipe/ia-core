@@ -1,0 +1,7 @@
+schema: spec-driven
+name: ia-core-bi-module
+description: "Create ia-core BI module with model, service, rest, view layers for Business Intelligence capabilities"
+created: "2026-10-08"
+author: "BI Team"
+skip_specs: true
+

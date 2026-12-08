@@ -1,0 +1,27 @@
+schema: spec-driven
+name: log-standardization-spec
+status: active
+created: 2026-10-09
+lastModified: 2026-10-13
+artifacts:
+  - proposal.md
+  - design.md
+  - tasks.md
+  - LITERATURE_REVIEW.md
+references:
+  - 2301.13415v1.pdf (LogAI)
+  - 2304.11940v1.pdf (MoniLog)
+  - 2307.09950v2.pdf (LogDiv)
+  - 2308.07085v1.pdf (Hue)
+  - 2310.01796v2.pdf (LILAC)
+  - 2403.01975v1.pdf (OCEL 2.0)
+  - 2406.05942.pdf (SETC)
+  - 2406.07174v2.pdf (LUNAR)
+  - 2412.18012.pdf (Extended Event Log)
+  - 2510.02991v1.pdf (Tracing/Metrics Patterns)
+related-changes:
+  - lgpd-spec (LGPD audit logging requirements, 7-year retention, dual-write)
+merged:
+  - logging-system (archived 2026-10-13)
+skip_specs: true
+

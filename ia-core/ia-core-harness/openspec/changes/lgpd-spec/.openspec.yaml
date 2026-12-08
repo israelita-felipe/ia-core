@@ -1,0 +1,11 @@
+schema: spec-driven
+name: lgpd-spec
+description: "LGPD Compliance Module for ia-core framework (5-layer: model, service-model, service, rest, view) with 10 annotations, APT processor, Maven plugin, 20+ REST endpoints, Vaadin DPO dashboard. Includes Biblia application implementation guide merging lgpd-protecao-dados-fieis."
+created: "2026-10-09"
+lastModified: "2026-10-13"
+author: "israel"
+status: "active"
+merged:
+  - "lgpd-protecao-dados-fieis (archived 2026-10-13)"
+skip_specs: true
+

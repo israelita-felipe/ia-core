@@ -1,0 +1,20 @@
+schema: spec-driven
+name: comunicacao-multicanal
+status: active
+created: "2026-10-06"
+lastModified: "2026-10-06"
+phase: FASE_5
+priority: baixa
+dependencies:
+  - estrutura-canonica-diocesana
+  - portal-fiel-e-app
+tags:
+  - comunicacao
+  - whatsapp
+  - email
+  - sms
+  - template
+  - disparo
+changeId: C22
+skip_specs: true
+

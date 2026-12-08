@@ -1,0 +1,7 @@
+schema: spec-driven
+name: sistema-filas-mensageria
+description: "Messaging and queuing system for Biblia application following ia-core patterns. Implements Transactional Outbox, Inbox Pattern, Retry with Exponential Backoff, and Dead Letter Queue using PostgreSQL backend (Phase 1). Architecture prepared for RabbitMQ/Kafka integration (Phase 2)."
+created: "2026-11-06"
+lastModified: "2026-11-06"
+author: "israel"
+status: "active"

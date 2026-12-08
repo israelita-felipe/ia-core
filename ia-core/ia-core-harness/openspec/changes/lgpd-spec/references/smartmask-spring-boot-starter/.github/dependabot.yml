@@ -1,0 +1,41 @@
+version: 2
+updates:
+  # GitHub Actions
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "tuesday"
+      time: "09:00"
+      timezone: "Europe/Berlin"
+    open-pull-requests-limit: 3
+    labels:
+      - "dependencies"
+      - "github-actions"
+      - "ci/cd"
+    commit-message:
+      prefix: "ci"
+      include: "scope"
+  # Maven Java-Project
+  - package-ecosystem: "maven"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "10:00"
+      timezone: "Europe/Berlin"
+    open-pull-requests-limit: 5
+    labels:
+      - "dependencies"
+      - "java"
+      - "backend"
+    commit-message:
+      prefix: "backend-java"
+      include: "scope"
+    ignore:
+      - dependency-name: "org.springframework.security:spring-security-core"
+      - dependency-name: "org.springframework:spring-core"
+      - dependency-name: "org.springframework:spring-web"
+      - dependency-name: "ch.qos.logback:logback-core"
+      - dependency-name: "org.springframework:spring-context"
+      - dependency-name: "org.springframework.boot:spring-boot-dependencies"
