@@ -5,7 +5,7 @@
 This index is generated from the available `*/SKILL.md` files. Update the skill
 frontmatter, then regenerate this catalog; do not maintain a separate skill list.
 
-**Available skills: 80**
+**Available skills: 82**
 
 | Skill | Description |
 | --- | --- |
@@ -18,6 +18,7 @@ frontmatter, then regenerate this catalog; do not maintain a separate skill list
 | [execucao-incremental](execucao-incremental/SKILL.md) | Divide qualquer tarefa complexa em etapas menores, executáveis e retomáveis. Executa somente uma etapa por vez, registra o estado e exige confirmação explícita do usuário... |
 | [extract-knowledge-from-code](extract-knowledge-from-code/SKILL.md) | Extract engineering concepts from existing code without modifying it, to inform AIUP's canonical domain artifacts in docs/. OpenSpec tracks changes and tasks; it is not the... |
 | [flyway-schema](flyway-schema/SKILL.md) | Builds the migration layer of a use case (UC-XXX) with Flyway: versioned V*.sql scripts with sequences, tables, snake_case columns, CHECK and UNIQUE constraints, and foreign... |
+| [flyway-schema-extractor](flyway-schema-extractor/SKILL.md) | Extrai specs de banco de dados (migrations Flyway, esquema, ERD, triggers e procedures) para documentar a camada de persistência. Vincula cada spec ao UC de persistência... |
 | [generating-skills-from-architecture-decision-records](generating-skills-from-architecture-decision-records/SKILL.md) | Generating AI skills based on patterns identified in Architecture Decision Records (ADRs) to transform architectural documentation into practical guides for developers and AI... |
 | [generating-skills-from-project-patterns](generating-skills-from-project-patterns/SKILL.md) | Automatically analyze the codebase to detect recurring patterns (naming, structure, conventions, commands, operations) and generate new project-specific skills with SKILL.md,... |
 | [harness-preflight-check](harness-preflight-check/SKILL.md) | Verifica a integridade do harness ia-core-harness antes de iniciar o diálogo com o usuário. Confirma se o harness está instalado, se a configuração é válida, se as skills estão... |
@@ -88,6 +89,7 @@ frontmatter, then regenerate this catalog; do not maintain a separate skill list
 | [vaadin-flow-ui](vaadin-flow-ui/SKILL.md) | Implements the UI layer of a use case (UC-XXX) as server-side Java with Vaadin Flow: @Route views inside the application layout, Grids with lazy data providers that call the... |
 | [vaadin-flow-ui-test](vaadin-flow-ui-test/SKILL.md) | Writes the UI layer tests of a use case (UC-XXX) for Vaadin Flow views with Vaadin Browserless Testing — the official server-side framework that runs the view inside the JVM... |
 | [validate-confidence-levels](validate-confidence-levels/SKILL.md) | Validate and classify confidence levels of all extracted assertions. Ensures 100% of specifications have confidence level defined (🟢 CONFIRMED, 🟡 INFERRED, 🔴 GAP). Marks GAPs... |
+| [visor-ui-spec-extractor](visor-ui-spec-extractor/SKILL.md) | Extrai specs de UI (screenshots via Visor e tokens de design) para views Vaadin que não têm especificação correspondente. Vincula cada spec ao UC correspondente. |
 | [writing-javadoc-documentation](writing-javadoc-documentation/SKILL.md) | Escrevendo e mantendo documentação Javadoc seguindo os padrões ADR-014 para documentação clara, completa e padronizada de elementos públicos. Use ao criar novas classes,... |
 
 ## Validation

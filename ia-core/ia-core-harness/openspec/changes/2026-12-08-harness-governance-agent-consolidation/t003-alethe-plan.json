@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "strategy": "economy",
+  "workers": [
+    {
+      "id": "t003-writer",
+      "provider": "auto",
+      "mode": "write",
+      "isolate": true,
+      "seedPaths": [
+        ".agents/rules/coding-methodology-governance.md",
+        ".agents/agents/codificador.md",
+        ".agents/agents/code-implementer.md",
+        ".agents/agents/java-ia-core-especialista.md",
+        "scripts/validate_engineering_governance.py",
+        "scripts/test_engineering_governance.py"
+      ],
+      "cwd": "/home/israel/git/ia-core-apps/ia-core/ia-core-harness",
+      "task": "Implement only OpenSpec T-003. Classification: tipo REFATORAÇÃO; risco media. Read `.agents/HARNESS.md`, `.agents/rules/coding-methodology-governance.md`, and all three profiles before editing; the two legacy files are deleted in the current checkout, so read their tracked source with `git show HEAD:.agents/agents/code-implementer.md` and `git show HEAD:.agents/agents/java-ia-core-especialista.md`. Consolidate the useful implementation and Java/ia-core responsibilities into `.agents/agents/codificador.md`; preserve applicable Java/ia-core conventions, ADR/AIUP/stack references, Reversa/AIUP/OpenSpec/TDD/review, and global Alethe-only delegation. Remove `.agents/agents/code-implementer.md` and `.agents/agents/java-ia-core-especialista.md` without aliases. Do not select provider/model or reintroduce fixed Kilo/Junie routing. Update `scripts/validate_engineering_governance.py` and its existing tests to require the canonical profile only. Do not edit AIUP/OpenSpec/state/tasks/global policy or general status.json references in AGENTS/rules/skills (those are T-004). No commits or pushes. Acceptance: the canonical profile is non-contradictory, legacy files are absent, `PYTHONDONTWRITEBYTECODE=1 python3 scripts/test_engineering_governance.py` and `PYTHONDONTWRITEBYTECODE=1 python3 scripts/validate_engineering_governance.py .` pass; return changed paths, diff summary and exact check results to the parent. Parent alone synchronizes task state."
+    }
+  ]
+}

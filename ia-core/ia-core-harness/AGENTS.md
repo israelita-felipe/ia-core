@@ -85,7 +85,7 @@ ia-core/
 - Nunca use default exports em TypeScript (use named exports)
 - Nunca hardcode strings de UI (use Translator pattern)
 - Nunca trate uma task OpenSpec como evidência suficiente: requisitos, CDU/use cases, RN, Test-Cases e stack têm sua fonte canônica AIUP em `docs/`; vincule-os à change sem duplicar/mover a fonte de verdade
-- Nunca implemente antes do preflight OpenSpec+AIUP nem conclua task sem sincronizar `tasks.md` e `status.json` com evidência
+- Nunca implemente antes do preflight OpenSpec+AIUP nem conclua task sem sincronizar `tasks.md` e `state.json.change_tracking` com evidência
 - Nunca arquive/remova uma change sem aprovação explícita do usuário após validação final; nunca apague seu histórico arquivado
 
 ## Testing
@@ -128,7 +128,7 @@ open target/site/jacoco/index.html
 - Antes de alterar código, valide completude/aprovação pelo `.agents/rules/domain-artifacts-governance.md` e siga `.agents/rules/coding-methodology-governance.md`.
 - Use Red-Green-Refactor com evidência executável e skills AIUP específicas da stack/camada. A revisão verifica os gates Reversa, AIUP, OpenSpec e Alethe, não apenas os testes.
 - Antes de implementar, rode `python3 scripts/validate_change_readiness.py <change>`; UC/RN/TC precisam existir, ter formato válido, estar aprovados e rastreáveis a cada task.
-- Inicialize `status.json` ao criar a change; registre cada task como `in_progress` e, ao concluí-la, use `scripts/update_change_task.py` para sincronizar status/evidência e checkbox em `tasks.md`.
+- Inicialize `state.json.change_tracking` ao criar a change; registre cada task como `in_progress` e, ao concluí-la, use `scripts/update_change_task.py` para sincronizar status/evidência e checkbox em `tasks.md`.
 - Antes de encerrar, valide todas as tasks/testes/revisão e pergunte ao usuário se autoriza arquivar. Só então use `scripts/archive_change.py`; não exclua o histórico arquivado.
 
 ### Melhorias de Rastreabilidade e Governança SDD

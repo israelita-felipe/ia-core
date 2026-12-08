@@ -27,7 +27,7 @@ o ciclo da change inteira. Para código, a regra `.agents/rules/coding-methodolo
 ## Gate 0 — Estado e escopo
 
 1. Confirme raiz do repositório, worktree, arquivos permitidos e change ativa.
-2. Leia proposal, design, spec(s), tasks, estado em `status.json` e artefatos AIUP.
+2. Leia proposal, design, spec(s), tasks, estado em `state.json.change_tracking` e artefatos AIUP.
 3. Faça Reversa: reconheça módulos/entry points, escave código/callers/testes/ADRs,
    interprete fatos/inferências/gaps e registre caminhos/linhas relevantes.
 
@@ -57,7 +57,7 @@ o ciclo da change inteira. Para código, a regra `.agents/rules/coding-methodolo
 2. Classifique e, se delegar, despache exclusivamente pelo runner global Alethe;
     inclua objetivo, classificação, escopo, restrições, critérios e checks. Aguarde
     todos os resultados e confira diff/checks; worker não commita nem faz push. Só o
-    agente pai/orquestrador atualiza `status.json`/`tasks.md`; workers retornam
+    agente pai/orquestrador atualiza `state.json.change_tracking`/`tasks.md`; workers retornam
     evidências ao pai para evitar gravações concorrentes ou progresso divergente.
 3. No fim, registre evidência e sincronize checkbox e status em uma chamada:
 

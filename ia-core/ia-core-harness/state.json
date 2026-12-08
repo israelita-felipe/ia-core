@@ -856,8 +856,8 @@
   },
   "change_tracking": {
     "schema_version": 1,
-    "active_change": "",
-    "updated_at": "2026-12-07T23:41:24Z",
+    "active_change": "2026-12-08-harness-governance-agent-consolidation",
+    "updated_at": "2026-12-08T13:56:38Z",
     "changes": {
       "2026-12-05-gate-codificacao-metodologia": {
         "tasks": {
@@ -1432,6 +1432,53 @@
           "evidence": "Usuário autorizou arquivamento da change 2026-12-07-bugfix-seguranca-ia-core."
         },
         "archived_at": "2026-12-07T23:41:24Z"
+      },
+      "2026-12-08-harness-governance-agent-consolidation": {
+        "tasks": {
+          "T-001": {
+            "status": "done",
+            "started_at": "2026-12-08T13:09:25Z",
+            "completed_at": "2026-12-08T13:32:56Z",
+            "updated_at": "2026-12-08T13:32:56Z",
+            "evidence": "Red: os testes novos falharam sem estado canônico; Green: 18 testes de workflow passaram. Readiness e health check passaram com progresso somente em state.json.change_tracking, preservação de metadados e rollback tasks/state.",
+            "markdown_sync": true
+          },
+          "T-002": {
+            "status": "done",
+            "started_at": "2026-12-08T13:13:42Z",
+            "completed_at": "2026-12-08T13:33:13Z",
+            "updated_at": "2026-12-08T13:33:13Z",
+            "evidence": "Red: validator legado rejeitou a policy suportada sem workerAllowlist; Green: os testes cobrem Copilot elegível, interseção vazia e JSON inválido. scripts/validate_alethe.py passou com doctor/policy show reais e a execução permanece sob controle global do Alethe.",
+            "markdown_sync": true
+          },
+          "T-003": {
+            "status": "blocked",
+            "started_at": "2026-12-08T13:16:11Z",
+            "completed_at": null,
+            "updated_at": "2026-12-08T13:47:32Z",
+            "evidence": "Código e testes locais implementados; bloqueio de governança: dispatch Alethe global falhou com No authentication information found, sem diff do worker; manter bloqueado até autenticação e revisão independente.",
+            "markdown_sync": true
+          },
+          "T-004": {
+            "status": "done",
+            "started_at": "2026-12-08T13:42:18Z",
+            "completed_at": "2026-12-08T13:56:38Z",
+            "updated_at": "2026-12-08T13:56:38Z",
+            "evidence": "Instruções, skills, validadores, state tracking, matriz BUG-002 e relatório docs/coverage/confidence-report.md sincronizados; UC-055/TC-CDU055 atualizados. 18 testes de workflow, 8 de governança, readiness, openspec strict, validate_alethe, harness-health, skills, symlinks, secrets e diff-check passaram. Relatório: 84 CONFIRMED, 4 INFERRED, 2 GAP, 156 MISSING; novos UC/RN/TC estão marcados. T-003 continua blocked por autenticação Alethe.",
+            "markdown_sync": true
+          },
+          "T-005": {
+            "status": "done",
+            "started_at": "2026-12-08T13:42:18Z",
+            "completed_at": "2026-12-08T13:47:22Z",
+            "updated_at": "2026-12-08T13:47:22Z",
+            "evidence": "Emenda UC-055/TC-CDU055 autorizada pelo usuário; referências atualizadas para state.json.change_tracking e readiness OpenSpec/AIUP passou.",
+            "markdown_sync": true
+          }
+        },
+        "archive_approval": {
+          "status": "not_requested"
+        }
       }
     }
   }

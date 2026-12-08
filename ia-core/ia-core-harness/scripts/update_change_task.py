@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Keep OpenSpec task checkboxes and per-change status.json synchronized."""
+"""Keep OpenSpec task checkboxes and state.json change tracking synchronized."""
 
 from __future__ import annotations
 
@@ -33,6 +33,43 @@ def atomic_write(path: Path, text: str) -> None:
     os.replace(temporary_path, path)
 
 
+def atomic_write_pair(
+    first_path: Path,
+    first_text: str,
+    second_path: Path,
+    second_text: str,
+    first_original: str,
+) -> None:
+    temporary_paths: list[Path] = []
+    first_replaced = False
+    try:
+        for path, text in ((first_path, first_text), (second_path, second_text)):
+            path.parent.mkdir(parents=True, exist_ok=True)
+            with tempfile.NamedTemporaryFile(
+                mode="w", encoding="utf-8", dir=path.parent, delete=False
+            ) as temporary:
+                temporary.write(text)
+                temporary.flush()
+                os.fsync(temporary.fileno())
+                temporary_paths.append(Path(temporary.name))
+        os.replace(temporary_paths[0], first_path)
+        first_replaced = True
+        os.replace(temporary_paths[1], second_path)
+    except OSError as error:
+        if first_replaced:
+            try:
+                atomic_write(first_path, first_original)
+            except OSError as rollback_error:
+                raise OSError(
+                    f"{error}; rollback de {first_path} também falhou: {rollback_error}"
+                ) from error
+        raise
+    finally:
+        for temporary_path in temporary_paths:
+            if temporary_path.exists():
+                temporary_path.unlink()
+
+
 def parse_tasks(text: str) -> tuple[list[dict[str, str]], list[str]]:
     tasks: list[dict[str, str]] = []
     lines = text.splitlines(keepends=True)
@@ -49,21 +86,28 @@ def parse_tasks(text: str) -> tuple[list[dict[str, str]], list[str]]:
     return tasks, lines
 
 
-def load_status(path: Path) -> dict[str, Any]:
+def load_project_state(path: Path) -> tuple[dict[str, Any], dict[str, Any]]:
     if not path.exists():
-        return {
-            "schema_version": 1,
-            "active_change": "",
-            "updated_at": now(),
-            "changes": {},
-        }
+        raise ValueError(f"state.json ausente: {path}")
     try:
-        status = json.loads(path.read_text(encoding="utf-8"))
+        state = json.loads(path.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError) as error:
-        raise ValueError(f"status.json inválido: {error}") from error
-    if not isinstance(status, dict) or status.get("schema_version") != 1 or not isinstance(status.get("changes"), dict):
-        raise ValueError("status.json deve ter schema_version=1 e objeto changes")
-    return status
+        raise ValueError(f"state.json inválido: {error}") from error
+    if not isinstance(state, dict):
+        raise ValueError("state.json deve conter um objeto JSON")
+    tracking = state.get("change_tracking")
+    if not isinstance(tracking, dict):
+        raise ValueError("state.json deve conter change_tracking como objeto")
+    if (
+        tracking.get("schema_version") != 1
+        or not isinstance(tracking.get("active_change"), str)
+        or not isinstance(tracking.get("updated_at"), str)
+        or not isinstance(tracking.get("changes"), dict)
+    ):
+        raise ValueError(
+            "state.json.change_tracking deve ter schema_version=1, active_change, updated_at e changes"
+        )
+    return state, tracking
 
 
 def change_directory(root: Path, change: str) -> Path:
@@ -81,7 +125,7 @@ def run(root: Path, change: str, initialize: bool, task_id: str | None,
         archive_approval: str | None = None) -> None:
     directory = change_directory(root, change)
     tasks_path = directory / "tasks.md"
-    status_path = root / "status.json"
+    state_path = root / "state.json"
     if not tasks_path.is_file():
         raise ValueError(f"tasks.md ausente: {tasks_path}")
 
@@ -93,8 +137,10 @@ def run(root: Path, change: str, initialize: bool, task_id: str | None,
     if len(ids) != len(set(ids)):
         raise ValueError("tasks.md contém IDs T-NNN duplicados")
 
-    status = load_status(status_path)
-    change_status = status["changes"].setdefault(
+    state, tracking = load_project_state(state_path)
+    if tracking["active_change"] not in ("", change):
+        raise ValueError(f"{change} não é a change ativa em state.json.change_tracking")
+    change_status = tracking["changes"].setdefault(
         change, {"tasks": {}, "archive_approval": {"status": "not_requested"}}
     )
     if not isinstance(change_status, dict):
@@ -102,27 +148,29 @@ def run(root: Path, change: str, initialize: bool, task_id: str | None,
     records = change_status.setdefault("tasks", {})
     if not isinstance(records, dict):
         raise ValueError(f"mapa de tasks inválido para {change}")
+    if set(records) - set(ids):
+        raise ValueError(f"state.json contém tasks inexistentes em {change}")
     timestamp = now()
 
     if initialize:
         for task in parsed:
             task_id_value = task["id"]
             if task_id_value not in records:
-                completed = bool(task["checked"])
+                if task["checked"]:
+                    raise ValueError(
+                        f"checkbox de {task_id_value} marcada sem evidência em state.json"
+                    )
                 records[task_id_value] = {
-                    "status": "done" if completed else "pending",
+                    "status": "pending",
                     "started_at": None,
-                    "completed_at": timestamp if completed else None,
+                    "completed_at": None,
                     "updated_at": timestamp,
-                    "evidence": (
-                        "Checkbox already completed when status tracking was initialized."
-                        if completed else ""
-                    ),
+                    "evidence": "",
                     "markdown_sync": True,
                 }
-        status["active_change"] = change
-        status["updated_at"] = timestamp
-        atomic_write(status_path, json.dumps(status, ensure_ascii=False, indent=2) + "\n")
+        tracking["active_change"] = change
+        tracking["updated_at"] = timestamp
+        atomic_write(state_path, json.dumps(state, ensure_ascii=False, indent=2) + "\n")
         print(f"[OK] Progresso inicializado para {len(parsed)} tasks em {change}.")
         return
 
@@ -140,15 +188,15 @@ def run(root: Path, change: str, initialize: bool, task_id: str | None,
             or records[item].get("markdown_sync") is not True
             for item in ids
         ):
-            raise ValueError("tasks.md e status.json precisam estar sincronizados antes do arquivamento")
+            raise ValueError("tasks.md e state.json precisam estar sincronizados antes do arquivamento")
         change_status["archive_approval"] = {
             "status": archive_approval,
             "updated_at": timestamp,
             "evidence": evidence,
         }
-        status["active_change"] = change
-        status["updated_at"] = timestamp
-        atomic_write(status_path, json.dumps(status, ensure_ascii=False, indent=2) + "\n")
+        tracking["active_change"] = change
+        tracking["updated_at"] = timestamp
+        atomic_write(state_path, json.dumps(state, ensure_ascii=False, indent=2) + "\n")
         print(f"[OK] Aprovação de arquivamento registrada como {archive_approval}; nenhum arquivo foi arquivado.")
         return
 
@@ -179,8 +227,8 @@ def run(root: Path, change: str, initialize: bool, task_id: str | None,
     record["completed_at"] = timestamp if task_status == "done" else None
     record["markdown_sync"] = False
     change_status["tasks"] = records
-    status["active_change"] = change
-    status["updated_at"] = timestamp
+    tracking["active_change"] = change
+    tracking["updated_at"] = timestamp
 
     task_index = ids.index(task_id)
     line_index = int(parsed[task_index]["line"])
@@ -192,12 +240,15 @@ def run(root: Path, change: str, initialize: bool, task_id: str | None,
     checkbox = "x" if task_status == "done" else " "
     lines[line_index] = f"{match.group(1)}[{checkbox}] {match.group(3)}{match.group(4)}{end}"
 
-    atomic_write(status_path, json.dumps(status, ensure_ascii=False, indent=2) + "\n")
-    atomic_write(tasks_path, "".join(lines))
     record["markdown_sync"] = True
-    status["updated_at"] = now()
-    atomic_write(status_path, json.dumps(status, ensure_ascii=False, indent=2) + "\n")
-    print(f"[OK] {task_id}: {task_status}; status.json e tasks.md sincronizados.")
+    atomic_write_pair(
+        tasks_path,
+        "".join(lines),
+        state_path,
+        json.dumps(state, ensure_ascii=False, indent=2) + "\n",
+        tasks_text,
+    )
+    print(f"[OK] {task_id}: {task_status}; state.json e tasks.md sincronizados.")
 
 
 def main() -> int:

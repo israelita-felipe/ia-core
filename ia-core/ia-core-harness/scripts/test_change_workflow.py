@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import json
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
@@ -38,6 +39,7 @@ class ChangeWorkflowTest(unittest.TestCase):
             ),
         }.items():
             (change_dir / filename).write_text(content, encoding="utf-8")
+        self.write_state()
         self.write_artifacts()
         update_task(self.root, CHANGE, True, None, None, None)
 
@@ -69,8 +71,69 @@ class ChangeWorkflowTest(unittest.TestCase):
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(content, encoding="utf-8")
 
+    def write_state(self, state: dict | None = None) -> None:
+        state = state or {
+            "project_metadata": {"name": "fixture", "preserve": True},
+            "change_tracking": {
+                "schema_version": 1,
+                "active_change": "",
+                "updated_at": "2026-01-01T00:00:00Z",
+                "changes": {},
+            },
+        }
+        (self.root / "state.json").write_text(
+            json.dumps(state, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+        )
+
     def test_valid_open_spec_and_approved_aiup_artifacts_pass(self) -> None:
         self.assertEqual(validate(self.root, CHANGE, run_openspec=False), [])
+
+    def test_readiness_uses_canonical_state_without_status_json(self) -> None:
+        (self.root / "status.json").unlink(missing_ok=True)
+        self.assertEqual(validate(self.root, CHANGE, run_openspec=False), [])
+
+    def test_initialization_preserves_project_state_and_does_not_create_status_json(self) -> None:
+        state = json.loads((self.root / "state.json").read_text(encoding="utf-8"))
+        self.assertEqual(state["project_metadata"], {"name": "fixture", "preserve": True})
+        tracking = state["change_tracking"]
+        self.assertEqual(tracking["active_change"], CHANGE)
+        self.assertEqual(set(tracking["changes"][CHANGE]["tasks"]), {"T-001"})
+        self.assertFalse((self.root / "status.json").exists())
+
+    def test_invalid_canonical_state_fails_without_partial_writes(self) -> None:
+        state_path = self.root / "state.json"
+        state_path.write_text('{"project_metadata":{"preserve":true}}\n', encoding="utf-8")
+        original_state = state_path.read_text(encoding="utf-8")
+        tasks_path = self.root / "openspec" / "changes" / CHANGE / "tasks.md"
+        original_tasks = tasks_path.read_text(encoding="utf-8")
+        (self.root / "status.json").unlink(missing_ok=True)
+        with self.assertRaisesRegex(ValueError, "change_tracking"):
+            update_task(self.root, CHANGE, False, "T-001", "in_progress", "Start.")
+        self.assertEqual(state_path.read_text(encoding="utf-8"), original_state)
+        self.assertEqual(tasks_path.read_text(encoding="utf-8"), original_tasks)
+        self.assertFalse((self.root / "status.json").exists())
+
+    def test_failed_task_sync_rolls_back_state_and_markdown(self) -> None:
+        state_path = self.root / "state.json"
+        tasks_path = self.root / "openspec" / "changes" / CHANGE / "tasks.md"
+        original_state = state_path.read_text(encoding="utf-8")
+        original_tasks = tasks_path.read_text(encoding="utf-8")
+        real_replace = __import__("os").replace
+        replace_calls = 0
+
+        def fail_state_replace(source: str, target: str) -> None:
+            nonlocal replace_calls
+            replace_calls += 1
+            if replace_calls == 2:
+                raise OSError("simulated state write failure")
+            real_replace(source, target)
+
+        with patch("update_change_task.os.replace", side_effect=fail_state_replace):
+            with self.assertRaisesRegex(OSError, "simulated state write failure"):
+                update_task(self.root, CHANGE, False, "T-001", "done", "Evidence.")
+        self.assertEqual(state_path.read_text(encoding="utf-8"), original_state)
+        self.assertEqual(tasks_path.read_text(encoding="utf-8"), original_tasks)
+        self.assertFalse((self.root / "status.json").exists())
 
     def test_invalid_or_unapproved_aiup_artifact_blocks_readiness(self) -> None:
         self.write_artifacts(status="Proposed")
@@ -93,17 +156,21 @@ class ChangeWorkflowTest(unittest.TestCase):
 
     def test_starting_task_persists_in_progress_status(self) -> None:
         update_task(self.root, CHANGE, False, "T-001", "in_progress", "Reversa concluída.")
-        status = json.loads((self.root / "status.json").read_text(encoding="utf-8"))
-        task = status["changes"][CHANGE]["tasks"]["T-001"]
+        state = json.loads((self.root / "state.json").read_text(encoding="utf-8"))
+        task = state["change_tracking"]["changes"][CHANGE]["tasks"]["T-001"]
         self.assertEqual(task["status"], "in_progress")
         self.assertIsNotNone(task["started_at"])
 
-    def test_completing_task_updates_markdown_and_status_json(self) -> None:
+    def test_completing_task_updates_markdown_and_state_json(self) -> None:
         update_task(self.root, CHANGE, False, "T-001", "done", "Red failed, Green passed.")
         tasks = (self.root / "openspec" / "changes" / CHANGE / "tasks.md").read_text(encoding="utf-8")
-        status = json.loads((self.root / "status.json").read_text(encoding="utf-8"))
+        state = json.loads((self.root / "state.json").read_text(encoding="utf-8"))
         self.assertIn("- [x] T-001", tasks)
-        self.assertEqual(status["changes"][CHANGE]["tasks"]["T-001"]["status"], "done")
+        self.assertEqual(
+            state["change_tracking"]["changes"][CHANGE]["tasks"]["T-001"]["status"],
+            "done",
+        )
+        self.assertFalse((self.root / "status.json").exists())
         self.assertEqual(validate(self.root, CHANGE, run_openspec=False), [])
 
     def test_done_requires_evidence(self) -> None:
@@ -149,30 +216,67 @@ class ChangeWorkflowTest(unittest.TestCase):
                 capture_output=True,
                 check=False,
             )
-        status = json.loads((self.root / "status.json").read_text(encoding="utf-8"))
-        self.assertEqual(status["active_change"], "")
-        self.assertIn("archived_at", status["changes"][CHANGE])
+        state = json.loads((self.root / "state.json").read_text(encoding="utf-8"))
+        tracking = state["change_tracking"]
+        self.assertEqual(tracking["active_change"], "")
+        self.assertIn("archived_at", tracking["changes"][CHANGE])
+        self.assertFalse((self.root / "status.json").exists())
 
-    def test_alethe_global_runner_and_allowlisted_worker_are_required(self) -> None:
+    def prepare_alethe(self, home: Path) -> tuple[Path, Path]:
+        config_home = home / ".config"
+        policy_path = config_home / "alethe" / "orchestrate.json"
+        policy_path.parent.mkdir(parents=True)
+        policy_path.write_text(
+            json.dumps({"backend": "skill", "providerOrder": ["copilot"]}),
+            encoding="utf-8",
+        )
+        runner = home / ".agents" / "skills" / "alethe" / "scripts" / "orchestrate.py"
+        runner.parent.mkdir(parents=True)
+        runner.write_text("# runner", encoding="utf-8")
+        return config_home, home
+
+    def test_alethe_accepts_installed_global_provider_without_worker_allowlist(self) -> None:
         with tempfile.TemporaryDirectory(prefix="alethe-readiness-") as directory:
-            home = Path(directory)
-            config_home = home / ".config"
-            policy_path = config_home / "alethe" / "orchestrate.json"
-            policy_path.parent.mkdir(parents=True)
-            policy_path.write_text(
-                json.dumps({
-                    "backend": "skill",
-                    "workerAllowlist": [{"command": "junie"}],
-                }),
-                encoding="utf-8",
-            )
-            runner = home / ".agents" / "skills" / "alethe" / "scripts" / "orchestrate.py"
-            runner.parent.mkdir(parents=True)
-            runner.write_text("# runner", encoding="utf-8")
-            with patch("validate_alethe.shutil.which", return_value="/bin/junie"):
+            config_home, home = self.prepare_alethe(Path(directory))
+            doctor = {
+                "installedProviders": ["copilot"],
+                "hints": ["no default budget; policy set can add hard limits"],
+            }
+            policy = {"path": "global-policy", "policy": {
+                "backend": "skill", "providerOrder": ["copilot", "claude"]
+            }}
+
+            def mock_run(command: list[str], **_: object) -> subprocess.CompletedProcess[str]:
+                output = doctor if command[-1] == "doctor" else policy
+                return subprocess.CompletedProcess(command, 0, json.dumps(output), "")
+
+            with patch("subprocess.run", side_effect=mock_run):
                 self.assertEqual(validate_alethe(config_home, home), [])
-            with patch("validate_alethe.shutil.which", return_value=None):
-                self.assertTrue(any("nenhum worker" in item for item in validate_alethe(config_home, home)))
+
+    def test_alethe_rejects_policy_without_installed_provider(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="alethe-readiness-") as directory:
+            config_home, home = self.prepare_alethe(Path(directory))
+            doctor = {"installedProviders": ["copilot"], "hints": []}
+            policy = {"policy": {"backend": "skill", "providerOrder": ["claude"]}}
+
+            def mock_run(command: list[str], **_: object) -> subprocess.CompletedProcess[str]:
+                output = doctor if command[-1] == "doctor" else policy
+                return subprocess.CompletedProcess(command, 0, json.dumps(output), "")
+
+            with patch("subprocess.run", side_effect=mock_run):
+                failures = validate_alethe(config_home, home)
+            self.assertTrue(any("provider elegível" in failure for failure in failures))
+
+    def test_alethe_rejects_invalid_runner_json(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="alethe-readiness-") as directory:
+            config_home, home = self.prepare_alethe(Path(directory))
+
+            def mock_run(command: list[str], **_: object) -> subprocess.CompletedProcess[str]:
+                return subprocess.CompletedProcess(command, 0, "not-json", "")
+
+            with patch("subprocess.run", side_effect=mock_run):
+                failures = validate_alethe(config_home, home)
+            self.assertTrue(any("JSON" in failure for failure in failures))
 
 
 if __name__ == "__main__":

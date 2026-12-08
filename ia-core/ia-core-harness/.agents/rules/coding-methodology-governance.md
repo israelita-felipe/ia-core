@@ -20,7 +20,7 @@ metadata:
 ## Encerramento da change
 
 - Só conclua depois de todas as tasks estarem `done`, sincronizadas em
-  `tasks.md`/`status.json`, revisão aprovada, validação OpenSpec/AIUP e testes
+  `tasks.md`/`state.json.change_tracking`, revisão aprovada, validação OpenSpec/AIUP e testes
   concluídos.
 - Então pergunte explicitamente ao usuário se autoriza arquivar a change. Não rode
   `openspec archive` diretamente: após resposta afirmativa, use

@@ -4,13 +4,14 @@
 from __future__ import annotations
 
 import argparse
-import json
 import re
 import shutil
 import subprocess
 import sys
 from pathlib import Path
 from pathlib import PurePosixPath
+
+from update_change_task import load_project_state
 
 
 TASK_RE = re.compile(r"^\s*[-*]\s+\[([ xX])\]\s+(T-\d{3})\b(.*)$")
@@ -181,36 +182,36 @@ def validate(root: Path, change: str, run_openspec: bool = True) -> list[str]:
     if not task_lines:
         failures.append("tasks.md não contém tasks com IDs estáveis T-NNN")
 
-    status_path = root / "status.json"
     try:
-        status = json.loads(status_path.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError) as error:
-        failures.append(f"status.json ausente ou inválido: {error}")
+        _, tracking = load_project_state(root / "state.json")
+    except (OSError, ValueError) as error:
+        failures.append(str(error))
         return failures
-    if not isinstance(status, dict):
-        failures.append("status.json deve conter um objeto JSON")
-        return failures
-    if status.get("schema_version") != 1 or status.get("active_change") != change:
-        failures.append(f"status.json deve usar schema_version=1 e active_change={change}")
-    changes = status.get("changes")
+    if tracking["active_change"] != change:
+        failures.append(
+            f"state.json.change_tracking.active_change deve ser {change}"
+        )
+    changes = tracking["changes"]
     if not isinstance(changes, dict) or not isinstance(changes.get(change), dict):
-        failures.append(f"status.json sem objeto de progresso para {change}")
+        failures.append(f"state.json.change_tracking sem progresso para {change}")
         return failures
     records = changes[change].get("tasks")
     if not isinstance(records, dict):
-        failures.append(f"status.json sem mapa de tasks para {change}")
+        failures.append(f"state.json.change_tracking sem mapa de tasks para {change}")
         return failures
     task_by_id = {task_id: (body, checked) for task_id, body, checked in task_lines}
     if set(records) != set(task_by_id):
-        failures.append("tasks.md e status.json contêm conjuntos diferentes de IDs de task")
+        failures.append(
+            "tasks.md e state.json.change_tracking contêm conjuntos diferentes de IDs de task"
+        )
     for task_id, (body, checked) in task_by_id.items():
         record = records.get(task_id)
         if not isinstance(record, dict):
             continue
         if record.get("markdown_sync") is not True:
-            failures.append(f"{task_id} ainda não está sincronizada no status.json")
+            failures.append(f"{task_id} ainda não está sincronizada no state.json")
         if checked != (record.get("status") == "done"):
-            failures.append(f"checkbox de {task_id} diverge do status.json")
+            failures.append(f"checkbox de {task_id} diverge do state.json")
         if record.get("status") == "done" and not str(record.get("evidence", "")).strip():
             failures.append(f"{task_id} está concluída sem evidência registrada")
 

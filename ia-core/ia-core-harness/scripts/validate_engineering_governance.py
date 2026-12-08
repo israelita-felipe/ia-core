@@ -15,24 +15,30 @@ LINKS = {
         "docs/business-rules/",
         "docs/test_cases/",
         "validate_change_readiness.py",
-        "status.json",
+        "state.json",
+        "change_tracking",
         "archive_change.py",
     ),
     ".agents/rules/use-adr.md": ("fonte de verdade", "docs/business-rules/"),
     ".agents/agents/openspec-specialist.md": ("Não cria, move ou mantém artefatos de domínio AIUP",),
-    ".agents/agents/java-ia-core-especialista.md": (RULE, "Gate metodológico obrigatório"),
-    ".agents/agents/code-implementer.md": (RULE,),
-    ".agents/agents/codificador.md": (RULE,),
+    ".agents/agents/codificador.md": (
+        RULE,
+        "Java e ia-core",
+        "Business Rule Chain",
+        "TSID",
+        "Alethe global",
+    ),
     ".agents/agents/codereview.md": (RULE, "reprovar"),
     ".agents/agents/analista.md": ("valide formato e", "aprovação explícita"),
     ".agents/agents/gerador-openspec.md": ("Não converta nem copie", "validate_change_readiness.py"),
     ".agents/skills/openspec-aup-cycle/SKILL.md": (
-        "status.json",
+        "state.json",
         "validate_change_readiness.py",
         "Perguntar ao usuário",
         "scripts/archive_change.py",
     ),
     ".agents/skills/openspec-implementation-cycle/SKILL.md": (
+        "state.json",
         "validate_change_readiness.py",
         "update_change_task.py",
         "archive_change.py",
@@ -49,7 +55,7 @@ REQUIRED_RULE_TEXT = (
     "Geração",
     "Revisão",
     "AIUP",
-    "status.json",
+    "state.json",
     "validate_change_readiness.py",
     "archive_change.py",
     "docs/architecture/stack.md",
@@ -58,6 +64,10 @@ REQUIRED_RULE_TEXT = (
     "Red → Green → Refactor",
     "bloqueia a aprovação",
     "pergunte explicitamente ao usuário",
+)
+LEGACY_PROFILES = (
+    ".agents/agents/code-implementer.md",
+    ".agents/agents/java-ia-core-especialista.md",
 )
 FORBIDDEN_CONTRADICTIONS = (
     "TDD Reverso",
@@ -89,9 +99,13 @@ def validate(root: Path) -> list[str]:
                 failures.append(f"{relative_path} não vincula o gate obrigatório")
                 break
 
-    specialist = root / ".agents/agents/java-ia-core-especialista.md"
-    if specialist.is_file():
-        content = specialist.read_text(encoding="utf-8")
+    for relative_path in LEGACY_PROFILES:
+        if (root / relative_path).exists():
+            failures.append(f"perfil redundante ainda existe: {relative_path}")
+
+    canonical_profile = root / ".agents/agents/codificador.md"
+    if canonical_profile.is_file():
+        content = canonical_profile.read_text(encoding="utf-8")
         for contradiction in FORBIDDEN_CONTRADICTIONS:
             if contradiction in content:
                 failures.append(f"instrução conflitante encontrada: {contradiction}")
@@ -106,7 +120,7 @@ def main() -> int:
         for failure in failures:
             print(f"[FALHA] {failure}", file=sys.stderr)
         return 1
-    print("[OK] Gate Reversa/AIUP/OpenSpec/Alethe vinculado às personas obrigatórias.")
+    print("[OK] Gate Reversa/AIUP/OpenSpec/Alethe vinculado à persona Codificador canônica.")
     return 0
 
 

@@ -77,12 +77,16 @@ run_check "OpenSpec CLI validação de change ativa" bash -c '
         change_name=$(basename "$change")
         [ "$change_name" = "archive" ] && continue
         [ -d "$change" ] || continue
-        for artifact in .openspec.yaml proposal.md spec.md design.md tasks.md; do
+        for artifact in .openspec.yaml proposal.md design.md tasks.md; do
           if [ ! -f "$change/$artifact" ]; then
             echo "  [FALHA] Change $change_name: artefato obrigatório ausente: $artifact"
             exit 1
           fi
         done
+        if [ ! -f "$change/spec.md" ] && [ ! -d "$change/specs" ]; then
+          echo "  [FALHA] Change $change_name: spec.md ou specs/ ausente"
+          exit 1
+        fi
         if [ -d "$change/cdu" ] || [ -d "$change/rn" ] || [ -d "$change/test-cases" ]; then
           echo "  [INFO] Change $change_name: artefatos de domínio (CDU/RN/TC) são responsabilidade do AIUP em docs/"
         fi
@@ -103,9 +107,9 @@ run_check "Gate metodológico de codificação" python3 "$ROOT/scripts/validate_
 run_check "Runner e worker Alethe global" python3 "$ROOT/scripts/validate_alethe.py"
 run_check "Prontidão OpenSpec + AIUP da change ativa" bash -c '
   ROOT="$1"
-  status_file="$ROOT/status.json"
-  [ -f "$status_file" ] || { echo "  [FALHA] status.json ausente"; exit 1; }
-  active_change=$(python3 -c "import json,sys; print(json.load(open(sys.argv[1], encoding=\"utf-8\")).get(\"active_change\", \"\"))" "$status_file")
+  state_file="$ROOT/state.json"
+  [ -f "$state_file" ] || { echo "  [FALHA] state.json ausente"; exit 1; }
+  active_change=$(python3 -c '\''import json,sys; state=json.load(open(sys.argv[1], encoding="utf-8")); tracking=state.get("change_tracking") if isinstance(state,dict) else None; valid=isinstance(tracking,dict) and tracking.get("schema_version")==1 and isinstance(tracking.get("active_change"),str) and isinstance(tracking.get("changes"),dict); valid or sys.exit("state.json.change_tracking ausente ou inválido"); print(tracking["active_change"])'\'' "$state_file") || { echo "  [FALHA] state.json.change_tracking inválido"; exit 1; }
   [ -n "$active_change" ] || { echo "  [OK] Nenhuma change ativa em acompanhamento"; exit 0; }
   python3 "$ROOT/scripts/validate_change_readiness.py" "$active_change" --root "$ROOT"
 ' _ "$ROOT"

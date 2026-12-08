@@ -36,9 +36,11 @@ obrigatória
 falha.
 
 ## Cenário 5: task concluída atualiza o progresso em tempo real
-**Dado** uma task registrada como `in_progress` em `status.json` e ainda aberta em `tasks.md`  
-**Quando** o implementador conclui a task com evidência usando `update_change_task.py`  
-**Então** `status.json` registra `done` e a checkbox correspondente em `tasks.md` passa a concluída; divergência bloqueia a prontidão.
+**Dado** uma task registrada como `in_progress` em `state.json.change_tracking` e ainda aberta em `tasks.md`
+
+**Quando** o implementador conclui a task com evidência usando `update_change_task.py`
+
+**Então** `state.json.change_tracking` registra `done` e a checkbox correspondente em `tasks.md` passa a concluída; divergência bloqueia a prontidão.
 
 ## Cenário 6: artefato AIUP inválido bloqueia a implementação
 **Dado** uma change que referencia UC/RN/TC ausente, inválido ou não aprovado  

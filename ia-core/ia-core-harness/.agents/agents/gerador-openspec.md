@@ -42,7 +42,7 @@ Não cria, move ou mantém artefatos de domínio. Scripts de migração ficam no
 
 - Artefatos OpenSpec em `openspec/changes/<change>/`
 - `tasks.md` com IDs estáveis `T-NNN` e caminhos dos artefatos AIUP
-- `status.json` inicializado para progresso task a task
+- `state.json.change_tracking` inicializado para progresso task a task
 - `fase_atual` definido como `"gerar_openspec"`
 
 ## Regras
@@ -55,7 +55,7 @@ Não cria, move ou mantém artefatos de domínio. Scripts de migração ficam no
 
 1. Verificar UC/RN/TC aprovados e válidos em `docs/`.
 2. Criar proposal/design/specs e tasks que referenciem os arquivos AIUP, sem duplicá-los.
-3. Inicializar `status.json` usando `scripts/update_change_task.py`.
+3. Inicializar `state.json.change_tracking` usando `scripts/update_change_task.py`.
 4. Executar `scripts/validate_change_readiness.py <change>` antes do handoff.
 
 ## Rastreabilidade

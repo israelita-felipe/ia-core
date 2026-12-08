@@ -42,7 +42,7 @@ OpenSpec e delegada pelo Alethe global quando necessário.
 1. Registrar a evidência Reversa e identificar os artefatos UC, RN e TC aplicáveis.
 2. Validar formato, aprovação e rastreabilidade AIUP/OpenSpec antes de editar código.
 3. Atualizar status da task para `in_progress`; implementar com TDD e Alethe quando houver dispatch.
-4. Ao concluir, registrar evidência em `status.json` e sincronizar a task em `tasks.md`.
+4. Ao concluir, registrar evidência em `state.json.change_tracking` e sincronizar a task em `tasks.md`.
 5. Revisar e executar validações/testes; quando todas as tasks terminarem, solicitar autorização explícita antes de arquivar.
 
 ## Fluxos alternativos

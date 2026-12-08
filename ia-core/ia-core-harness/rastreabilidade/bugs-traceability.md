@@ -12,7 +12,7 @@ Esta matriz mantém a rastreabilidade causal entre defeitos (bugs) e os artefato
 
 | Bug ID | Spec (UC/RN/TC) | Código | Teste | Status | Visual Fix Plan | DONE.md | Data |
 |--------|-----------------|--------|-------|--------|-----------------|---------|------|
-|        |                 |        |       |        |                 |         |      |
+| BUG-002 | UC-075, RN-HARNESS-002/003, TC-CDU075; UC-070, RN-TRAC-003, TC-TRAC-003 | `scripts/validate_alethe.py`, `scripts/update_change_task.py`, `scripts/validate_change_readiness.py`, `scripts/archive_change.py`, `scripts/harness-health.sh` | `scripts/test_change_workflow.py`, TC-CDU075, TC-TRAC-003 | open — revisão Alethe pendente | N/A aprovado (sem UI) | não criado | 2026-12-08 |
 
 ## Regras de Negócio
 
