@@ -856,8 +856,8 @@
   },
   "change_tracking": {
     "schema_version": 1,
-    "active_change": "lgpd-spec",
-    "updated_at": "2026-12-08T23:12:55.727669+00:00",
+    "active_change": "",
+    "updated_at": "2026-12-09T00:15:01Z",
     "changes": {
       "2026-12-05-gate-codificacao-metodologia": {
         "tasks": {
@@ -3261,11 +3261,11 @@
           }
         },
         "archive_approval": {
-          "status": "pending",
-          "updated_at": null,
-          "evidence": ""
+          "status": "approved",
+          "updated_at": "2026-12-09T00:14:50.337483+00:00",
+          "evidence": "Usuário aprovou explicitamente o arquivamento da change lgpd-spec em 2026-12-09. Todas as 45 tasks concluídas (45/45), build passando (BUILD SUCCESS), 69 testes unitários aprovados, implementação completa do módulo de compliance LGPD integrado ao ia-core-security-service."
         },
-        "archived_at": null
+        "archived_at": "2026-12-09T00:15:01Z"
       }
     }
   }

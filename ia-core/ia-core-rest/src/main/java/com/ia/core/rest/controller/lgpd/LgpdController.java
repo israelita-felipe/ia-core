@@ -1,10 +1,10 @@
-package com.ia.core.security.lgpd.rest.controller;
+package com.ia.core.rest.controller.lgpd;
 
-import com.ia.core.security.lgpd.rest.dto.AccessRequestDTO;
-import com.ia.core.security.lgpd.rest.dto.ConsentRequestDTO;
-import com.ia.core.security.lgpd.rest.dto.ConsentResponseDTO;
-import com.ia.core.security.lgpd.rest.dto.ErasureRequestDTO;
-import com.ia.core.security.lgpd.rest.dto.TransferRequestDTO;
+import com.ia.core.security.lgpd.dto.AccessRequestDTO;
+import com.ia.core.security.lgpd.dto.ConsentRequestDTO;
+import com.ia.core.security.lgpd.dto.ConsentResponseDTO;
+import com.ia.core.security.lgpd.dto.ErasureRequestDTO;
+import com.ia.core.security.lgpd.dto.TransferRequestDTO;
 import com.ia.core.security.lgpd.service.LgpdAccessService;
 import com.ia.core.security.lgpd.service.LgpdConsentService;
 import com.ia.core.security.lgpd.service.LgpdErasureService;
@@ -277,13 +277,17 @@ public class LgpdController {
   }
 
   private ConsentResponseDTO toResponse(com.ia.core.security.lgpd.model.LgpdConsent consent) {
-    return new ConsentResponseDTO(
-        consent.getId(), consent.getDataSubjectId(), consent.getDataController(),
-        consent.getPurpose(), consent.getLegalBasis().name(),
-        consent.getConsentStatus().name(),
-        consent.getIndicationMethod().name(),
-        consent.getIndicationAtTime(),
-        consent.getTermsVersion()
-    );
+    return ConsentResponseDTO.builder()
+        .id(consent.getId())
+        .version(consent.getVersion())
+        .dataSubjectId(consent.getDataSubjectId())
+        .dataController(consent.getDataController())
+        .purpose(consent.getPurpose())
+        .legalBasis(consent.getLegalBasis().name())
+        .consentStatus(consent.getConsentStatus().name())
+        .indicationMethod(consent.getIndicationMethod().name())
+        .indicationAtTime(consent.getIndicationAtTime())
+        .termsVersion(consent.getTermsVersion())
+        .build();
   }
 }
