@@ -1,7 +1,7 @@
 package com.ia.core.security.lgpd.service;
 
-import com.ia.core.security.lgpd.model.RevocationRecord;
-import com.ia.core.security.lgpd.model.RevocationRecord.NotificationStatus;
+import com.ia.core.security.model.lgpd.RevocationRecord;
+import com.ia.core.security.model.lgpd.RevocationRecord.NotificationStatus;
 import com.ia.core.security.lgpd.repository.RevocationRecordRepository;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;

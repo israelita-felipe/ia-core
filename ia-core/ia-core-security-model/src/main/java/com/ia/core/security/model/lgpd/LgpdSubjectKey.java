@@ -1,4 +1,4 @@
-package com.ia.core.security.lgpd.model;
+package com.ia.core.security.model.lgpd;
 
 import com.ia.core.model.BaseEntity;
 import jakarta.persistence.Column;

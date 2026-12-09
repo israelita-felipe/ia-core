@@ -1,9 +1,17 @@
 package com.ia.core.security.service.utils;
 
-import javax.crypto.*;
-import javax.crypto.spec.IvParameterSpec;
+import javax.crypto.Cipher;
+import javax.crypto.SecretKey;
+import javax.crypto.SecretKeyFactory;
+import javax.crypto.spec.GCMParameterSpec;
 import javax.crypto.spec.PBEKeySpec;
 import javax.crypto.spec.SecretKeySpec;
+import javax.crypto.BadPaddingException;
+import javax.crypto.IllegalBlockSizeException;
+import javax.crypto.NoSuchPaddingException;
+import javax.crypto.spec.IvParameterSpec;
+import java.nio.ByteBuffer;
+import java.nio.charset.StandardCharsets;
 import java.security.InvalidAlgorithmParameterException;
 import java.security.InvalidKeyException;
 import java.security.NoSuchAlgorithmException;
@@ -25,6 +33,11 @@ import java.util.stream.Stream;
  *
  */
 public class CryptUtils {
+
+    // LGPD encryption constants (AES-256-GCM)
+    private static final int IV_LENGTH = 12;
+    private static final int TAG_LENGTH_BITS = 128;
+    private static final SecureRandom SECURE_RANDOM = new SecureRandom();
 
     // Password generation constants
     public static final int DEFAULT_QTD_LOWERCASE = 2;
@@ -204,5 +217,131 @@ public class CryptUtils {
         Random random = new SecureRandom();
         IntStream stream = random.ints(count, 33, 45);
         return stream.mapToObj(data -> (char) data);
+    }
+
+    /**
+     * Criptografa um texto usando AES-256-GCM com chave fornecida em Base64.
+     * <p>
+     * Cada operação gera um IV aleatório de 12 bytes. O formato de saída é
+     * {@code Base64(IV + ciphertext + authTag)}, compatível com
+     * {@code AesGcmEncryptionService}.
+     *
+     * @param plaintext texto em claro a ser criptografado
+     * @param keyBase64 chave de 256 bits em Base64
+     * @return texto criptografado no formato Base64(IV + ciphertext + authTag)
+     * @throws IllegalArgumentException se a chave for inválida
+     */
+    public static String encryptLgpd(String plaintext, String keyBase64) {
+        if (plaintext == null) {
+            return null;
+        }
+        if (keyBase64 == null || keyBase64.isBlank()) {
+            throw new IllegalArgumentException("USER_ENCRYPTION_KEY não configurado");
+        }
+        try {
+            byte[] decoded = Base64.getDecoder().decode(keyBase64);
+            if (decoded.length != 32) {
+                throw new IllegalArgumentException(
+                    "Chave deve ser 256 bits (32 bytes). Tamanho atual: " + decoded.length + " bytes"
+                );
+            }
+            SecretKeySpec key = new SecretKeySpec(decoded, "AES");
+            byte[] encrypted = encryptGcm(plaintext.getBytes(StandardCharsets.UTF_8), key);
+            return Base64.getEncoder().encodeToString(encrypted);
+        } catch (Exception e) {
+            throw new RuntimeException("Falha ao criptografar dados LGPD", e);
+        }
+    }
+
+    /**
+     * Descriptografa um texto criptografado com AES-256-GCM usando chave em Base64.
+     * <p>
+     * Espera formato Base64(IV + ciphertext + authTag), compatível com
+     * {@code AesGcmEncryptionService}.
+     *
+     * @param ciphertext texto criptografado em Base64
+     * @param keyBase64  chave de 256 bits em Base64
+     * @return texto em claro descriptografado
+     * @throws IllegalArgumentException se a chave for inválida ou o texto estiver corrompido
+     */
+    public static String decryptLgpd(String ciphertext, String keyBase64) {
+        if (ciphertext == null) {
+            return null;
+        }
+        if (keyBase64 == null || keyBase64.isBlank()) {
+            throw new IllegalArgumentException("USER_ENCRYPTION_KEY não configurado");
+        }
+        try {
+            byte[] decoded = Base64.getDecoder().decode(keyBase64);
+            if (decoded.length != 32) {
+                throw new IllegalArgumentException(
+                    "Chave deve ser 256 bits (32 bytes). Tamanho atual: " + decoded.length + " bytes"
+                );
+            }
+            SecretKeySpec key = new SecretKeySpec(decoded, "AES");
+            byte[] data = Base64.getDecoder().decode(ciphertext);
+            if (data.length < IV_LENGTH + 1) {
+                throw new IllegalArgumentException("Ciphertext muito curto");
+            }
+            byte[] iv = new byte[IV_LENGTH];
+            System.arraycopy(data, 0, iv, 0, IV_LENGTH);
+            byte[] ciphertextAndTag = new byte[data.length - IV_LENGTH];
+            System.arraycopy(data, IV_LENGTH, ciphertextAndTag, 0, ciphertextAndTag.length);
+            Cipher cipher = Cipher.getInstance("AES/GCM/NoPadding");
+            GCMParameterSpec spec = new GCMParameterSpec(TAG_LENGTH_BITS, iv);
+            cipher.init(Cipher.DECRYPT_MODE, key, spec);
+            byte[] plaintext = cipher.doFinal(ciphertextAndTag);
+            return new String(plaintext, StandardCharsets.UTF_8);
+        } catch (Exception e) {
+            throw new IllegalArgumentException("Falha ao descriptografar dados LGPD", e);
+        }
+    }
+
+    /**
+     * Rotaciona a chave de criptografia LGPD.
+     * <p>
+     * Valida se a nova chave tem o tamanho correto (256 bits).
+     *
+     * @param newKeyBase64 nova chave em Base64
+     * @return a nova chave validada
+     * @throws IllegalArgumentException se a chave for inválida
+     */
+    public static String rotateLgpdKey(String newKeyBase64) {
+        if (newKeyBase64 == null || newKeyBase64.isBlank()) {
+            throw new IllegalArgumentException("Nova chave não pode ser nula ou vazia");
+        }
+        byte[] decoded;
+        try {
+            decoded = Base64.getDecoder().decode(newKeyBase64);
+        } catch (IllegalArgumentException e) {
+            throw new IllegalArgumentException("Nova chave não é Base64 válido", e);
+        }
+        if (decoded.length != 32) {
+            throw new IllegalArgumentException(
+                "Nova chave deve ser 256 bits (32 bytes). Tamanho atual: " + decoded.length + " bytes"
+            );
+        }
+        return newKeyBase64;
+    }
+
+    /**
+     * Criptografa dados usando AES-256-GCM.
+     *
+     * @param plaintext dados em claro
+     * @param key       chave secreta
+     * @return dados criptografados (IV + ciphertext + authTag)
+     * @throws Exception se ocorrer falha na criptografia
+     */
+    private static byte[] encryptGcm(byte[] plaintext, SecretKeySpec key) throws Exception {
+        byte[] iv = new byte[IV_LENGTH];
+        SECURE_RANDOM.nextBytes(iv);
+        Cipher cipher = Cipher.getInstance("AES/GCM/NoPadding");
+        GCMParameterSpec spec = new GCMParameterSpec(TAG_LENGTH_BITS, iv);
+        cipher.init(Cipher.ENCRYPT_MODE, key, spec);
+        byte[] ciphertext = cipher.doFinal(plaintext);
+        ByteBuffer buffer = ByteBuffer.allocate(IV_LENGTH + ciphertext.length);
+        buffer.put(iv);
+        buffer.put(ciphertext);
+        return buffer.array();
     }
 }

@@ -1,6 +1,6 @@
 package com.ia.core.security.lgpd.repository;
 
-import com.ia.core.security.lgpd.model.LgpdAuditAccess;
+import com.ia.core.security.model.lgpd.LgpdAuditAccess;
 import com.ia.core.service.repository.BaseEntityRepository;
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 import org.springframework.data.repository.query.Param;
@@ -38,7 +38,7 @@ public interface LgpdAuditAccessRepository extends BaseEntityRepository<LgpdAudi
    * @param operation tipo de operação
    * @return lista de registros
    */
-  List<LgpdAuditAccess> findByOperation(@Param("operation") com.ia.core.security.lgpd.model.LgpdAuditAccess.OperationType operation);
+  List<LgpdAuditAccess> findByOperation(@Param("operation") com.ia.core.security.model.lgpd.LgpdAuditAccess.OperationType operation);
 
   /**
    * Busca registros de auditoria em um período de tempo.

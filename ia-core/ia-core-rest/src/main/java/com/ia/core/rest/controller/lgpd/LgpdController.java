@@ -87,7 +87,7 @@ public class LgpdController {
     var consent = consentService.registerConsent(
         dto.getDataSubjectId(), dto.getDataController(), dto.getPurpose(),
         dto.getLegalBasis(),
-        com.ia.core.security.lgpd.model.LgpdConsent.IndicationMethod.valueOf(dto.getIndicationMethod()));
+        com.ia.core.security.model.lgpd.LgpdConsent.IndicationMethod.valueOf(dto.getIndicationMethod()));
     return ResponseEntity.status(HttpStatus.CREATED).body(toResponse(consent));
   }
 
@@ -184,7 +184,7 @@ public class LgpdController {
   public ResponseEntity<com.ia.core.security.lgpd.service.LgpdErasureService.ErasureResult> requestErasure(
       @Parameter(description = "Dados da solicitação de eliminação", required = true)
       @Validated @RequestBody ErasureRequestDTO dto) {
-    var strategy = com.ia.core.security.lgpd.model.LgpdForgettablePayload.ErasureStrategy.valueOf(dto.getStrategy());
+    var strategy =         com.ia.core.security.model.lgpd.LgpdForgettablePayload.ErasureStrategy.valueOf(dto.getStrategy());
     var result = erasureService.erase(dto.getDataSubjectId(), strategy, dto.getLegalReason());
     return ResponseEntity.ok(result);
   }
@@ -276,7 +276,7 @@ public class LgpdController {
     return ResponseEntity.ok(response);
   }
 
-  private ConsentResponseDTO toResponse(com.ia.core.security.lgpd.model.LgpdConsent consent) {
+  private ConsentResponseDTO toResponse(com.ia.core.security.model.lgpd.LgpdConsent consent) {
     return ConsentResponseDTO.builder()
         .id(consent.getId())
         .version(consent.getVersion())

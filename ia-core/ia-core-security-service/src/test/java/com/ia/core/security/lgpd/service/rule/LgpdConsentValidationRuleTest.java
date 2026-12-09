@@ -16,14 +16,14 @@ class LgpdConsentValidationRuleTest {
 
   @Test
   void deveRetornarResultadoValidoParaConsentimentoValido() {
-    var consent = com.ia.core.security.lgpd.model.LgpdConsent.builder()
+    var consent = com.ia.core.security.model.lgpd.LgpdConsent.builder()
         .dataSubjectId("subj-001")
         .dataController("ctrl-001")
         .purpose("Marketing")
-        .legalBasis(com.ia.core.security.lgpd.annotations.LgpdLegalBasis.LawfulBasis.CONSENT)
-        .indicationMethod(com.ia.core.security.lgpd.model.LgpdConsent.IndicationMethod.EXPLICIT_CONSENT)
+        .legalBasis(com.ia.core.security.model.lgpd.annotations.LgpdLegalBasis.LawfulBasis.CONSENT)
+        .indicationMethod(com.ia.core.security.model.lgpd.LgpdConsent.IndicationMethod.EXPLICIT_CONSENT)
         .indicationAtTime(java.time.LocalDateTime.now())
-        .consentStatus(com.ia.core.security.lgpd.model.LgpdConsent.ConsentStatus.GRANTED)
+        .consentStatus(com.ia.core.security.model.lgpd.LgpdConsent.ConsentStatus.GRANTED)
         .termsVersion("1.0")
         .build();
 
@@ -35,14 +35,14 @@ class LgpdConsentValidationRuleTest {
 
   @Test
   void deveRetornarResultadoInvalidoParaConsentimentoNaoAtivo() {
-    var consent = com.ia.core.security.lgpd.model.LgpdConsent.builder()
+    var consent = com.ia.core.security.model.lgpd.LgpdConsent.builder()
         .dataSubjectId("subj-001")
         .dataController("ctrl-001")
         .purpose("Marketing")
-        .legalBasis(com.ia.core.security.lgpd.annotations.LgpdLegalBasis.LawfulBasis.CONSENT)
-        .indicationMethod(com.ia.core.security.lgpd.model.LgpdConsent.IndicationMethod.EXPLICIT_CONSENT)
+        .legalBasis(com.ia.core.security.model.lgpd.annotations.LgpdLegalBasis.LawfulBasis.CONSENT)
+        .indicationMethod(com.ia.core.security.model.lgpd.LgpdConsent.IndicationMethod.EXPLICIT_CONSENT)
         .indicationAtTime(java.time.LocalDateTime.now())
-        .consentStatus(com.ia.core.security.lgpd.model.LgpdConsent.ConsentStatus.WITHDRAWN)
+        .consentStatus(com.ia.core.security.model.lgpd.LgpdConsent.ConsentStatus.WITHDRAWN)
         .termsVersion("1.0")
         .build();
 
@@ -54,13 +54,13 @@ class LgpdConsentValidationRuleTest {
 
   @Test
   void deveRetornarResultadoInvalidoSemMetodoIndicacao() {
-    var consent = com.ia.core.security.lgpd.model.LgpdConsent.builder()
+    var consent = com.ia.core.security.model.lgpd.LgpdConsent.builder()
         .dataSubjectId("subj-001")
         .dataController("ctrl-001")
         .purpose("Marketing")
-        .legalBasis(com.ia.core.security.lgpd.annotations.LgpdLegalBasis.LawfulBasis.CONSENT)
+        .legalBasis(com.ia.core.security.model.lgpd.annotations.LgpdLegalBasis.LawfulBasis.CONSENT)
         .indicationAtTime(java.time.LocalDateTime.now())
-        .consentStatus(com.ia.core.security.lgpd.model.LgpdConsent.ConsentStatus.GRANTED)
+        .consentStatus(com.ia.core.security.model.lgpd.LgpdConsent.ConsentStatus.GRANTED)
         .termsVersion("1.0")
         .build();
 

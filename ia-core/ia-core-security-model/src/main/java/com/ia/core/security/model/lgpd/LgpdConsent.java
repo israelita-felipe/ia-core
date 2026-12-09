@@ -1,8 +1,8 @@
-package com.ia.core.security.lgpd.model;
+package com.ia.core.security.model.lgpd;
 
 import com.ia.core.model.BaseEntity;
-import com.ia.core.security.lgpd.annotations.LgpdConsentAnnotation;
-import com.ia.core.security.lgpd.annotations.LgpdLegalBasis;
+import com.ia.core.security.model.lgpd.annotations.LgpdConsentAnnotation;
+import com.ia.core.security.model.lgpd.annotations.LgpdLegalBasis;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
@@ -38,7 +38,7 @@ import java.time.LocalDateTime;
 @EqualsAndHashCode(callSuper = true)
 @SuperBuilder
 @LgpdConsentAnnotation(purpose = "", version = "1.0")
-@LgpdLegalBasis(value = com.ia.core.security.lgpd.annotations.LgpdLegalBasis.LawfulBasis.CONSENT)
+@LgpdLegalBasis(value = com.ia.core.security.model.lgpd.annotations.LgpdLegalBasis.LawfulBasis.CONSENT)
 public class LgpdConsent extends BaseEntity {
 
   /**
@@ -79,7 +79,7 @@ public class LgpdConsent extends BaseEntity {
    */
   @Enumerated(EnumType.STRING)
   @Column(name = "special_category_basis", length = 50)
-  private com.ia.core.security.lgpd.annotations.LgpdLegalBasis.SpecialCategoryBasis specialCategoryBasis;
+  private com.ia.core.security.model.lgpd.annotations.LgpdLegalBasis.SpecialCategoryBasis specialCategoryBasis;
 
   /**
    * Finalidade do tratamento de dados.

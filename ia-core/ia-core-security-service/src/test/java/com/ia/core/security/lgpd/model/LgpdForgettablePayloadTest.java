@@ -1,4 +1,4 @@
-package com.ia.core.security.lgpd.model;
+package com.ia.core.security.model.lgpd;
 
 import static org.junit.jupiter.api.Assertions.*;
 

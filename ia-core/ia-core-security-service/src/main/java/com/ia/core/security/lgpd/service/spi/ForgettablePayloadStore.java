@@ -1,6 +1,6 @@
 package com.ia.core.security.lgpd.service.spi;
 
-import com.ia.core.security.lgpd.model.LgpdForgettablePayload;
+import com.ia.core.security.model.lgpd.LgpdForgettablePayload;
 
 /**
  * Interface de ponto de extensão para armazenamento de payloads esquecíveis.

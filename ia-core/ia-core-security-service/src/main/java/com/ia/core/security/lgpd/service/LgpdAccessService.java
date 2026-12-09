@@ -1,7 +1,7 @@
 package com.ia.core.security.lgpd.service;
 
-import com.ia.core.security.lgpd.model.LgpdForgettablePayload;
-import com.ia.core.security.lgpd.model.LgpdSubjectKey;
+import com.ia.core.security.model.lgpd.LgpdForgettablePayload;
+import com.ia.core.security.model.lgpd.LgpdSubjectKey;
 import com.ia.core.security.lgpd.repository.LgpdForgettablePayloadRepository;
 import com.ia.core.security.lgpd.repository.LgpdSubjectKeyRepository;
 import com.ia.core.security.lgpd.service.spi.SubjectDataProvider;

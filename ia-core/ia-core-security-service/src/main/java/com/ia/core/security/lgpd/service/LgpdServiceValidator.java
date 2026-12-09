@@ -60,7 +60,7 @@ public class LgpdServiceValidator {
    */
   @PostConstruct
   public void registerValidators() {
-    validatorRegistry.register("LGPD_CONSENT_001", (ServiceValidator<com.ia.core.security.lgpd.model.LgpdConsent>) consent ->
+    validatorRegistry.register("LGPD_CONSENT_001", (ServiceValidator<com.ia.core.security.model.lgpd.LgpdConsent>) consent ->
         consentRule.validate(consent).isValid() ?
             ServiceValidator.ValidationResult.valid() :
             ServiceValidator.ValidationResult.invalid(
@@ -104,7 +104,7 @@ public class LgpdServiceValidator {
    * @return resultado da validação
    */
   public LgpdConsentValidationRule.ValidationResult validateConsent(
-      com.ia.core.security.lgpd.model.LgpdConsent consent) {
+      com.ia.core.security.model.lgpd.LgpdConsent consent) {
     return consentRule.validate(consent);
   }
 

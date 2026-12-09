@@ -1,6 +1,6 @@
 package com.ia.core.security.lgpd.repository;
 
-import com.ia.core.security.lgpd.model.RevocationRecord;
+import com.ia.core.security.model.lgpd.RevocationRecord;
 import com.ia.core.service.repository.BaseEntityRepository;
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 import org.springframework.data.repository.query.Param;
@@ -38,5 +38,5 @@ public interface RevocationRecordRepository extends BaseEntityRepository<Revocat
    * @return lista de registros
    */
   List<RevocationRecord> findByNotificationStatus(
-      @Param("status") com.ia.core.security.lgpd.model.RevocationRecord.NotificationStatus status);
+      @Param("status") com.ia.core.security.model.lgpd.RevocationRecord.NotificationStatus status);
 }

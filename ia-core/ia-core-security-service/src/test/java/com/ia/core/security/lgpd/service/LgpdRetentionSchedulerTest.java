@@ -4,7 +4,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 import org.junit.jupiter.api.Test;
 
-import com.ia.core.security.lgpd.model.LgpdForgettablePayload;
+import com.ia.core.security.model.lgpd.LgpdForgettablePayload;
 import com.ia.core.security.lgpd.repository.LgpdForgettablePayloadRepository;
 
 /**

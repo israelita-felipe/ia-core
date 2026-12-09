@@ -1,6 +1,6 @@
 package com.ia.core.security.lgpd.repository;
 
-import com.ia.core.security.lgpd.model.LgpdConsent;
+import com.ia.core.security.model.lgpd.LgpdConsent;
 import com.ia.core.service.repository.BaseEntityRepository;
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 import org.springframework.data.repository.query.Param;
@@ -33,7 +33,7 @@ public interface LgpdConsentRepository extends BaseEntityRepository<LgpdConsent>
    */
   Optional<LgpdConsent> findByDataSubjectIdAndConsentStatus(
       @Param("dataSubjectId") String dataSubjectId,
-      @Param("consentStatus") com.ia.core.security.lgpd.model.LgpdConsent.ConsentStatus consentStatus);
+      @Param("consentStatus") com.ia.core.security.model.lgpd.LgpdConsent.ConsentStatus consentStatus);
 
   /**
    * Busca todos os consentimentos de um titular.
@@ -50,6 +50,6 @@ public interface LgpdConsentRepository extends BaseEntityRepository<LgpdConsent>
    * @return lista de consentimentos revogados
    */
   List<LgpdConsent> findByConsentStatusAndIndicationAtTimeAfter(
-      @Param("consentStatus") com.ia.core.security.lgpd.model.LgpdConsent.ConsentStatus consentStatus,
+      @Param("consentStatus") com.ia.core.security.model.lgpd.LgpdConsent.ConsentStatus consentStatus,
       @Param("after") LocalDateTime after);
 }

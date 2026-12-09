@@ -1,6 +1,6 @@
 package com.ia.core.security.lgpd.repository;
 
-import com.ia.core.security.lgpd.model.LgpdForgettablePayload;
+import com.ia.core.security.model.lgpd.LgpdForgettablePayload;
 import com.ia.core.service.repository.BaseEntityRepository;
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 import org.springframework.data.repository.query.Param;
@@ -38,5 +38,5 @@ public interface LgpdForgettablePayloadRepository extends BaseEntityRepository<L
    * @return lista de payloads
    */
   List<LgpdForgettablePayload> findByProcessingStatus(
-      @Param("status") com.ia.core.security.lgpd.model.LgpdForgettablePayload.ProcessingStatus status);
+      @Param("status") com.ia.core.security.model.lgpd.LgpdForgettablePayload.ProcessingStatus status);
 }

@@ -1,7 +1,7 @@
 package com.ia.core.security.lgpd.service;
 
-import com.ia.core.security.lgpd.model.LgpdAuditAccess;
-import com.ia.core.security.lgpd.model.LgpdAuditAccess.OperationType;
+import com.ia.core.security.model.lgpd.LgpdAuditAccess;
+import com.ia.core.security.model.lgpd.LgpdAuditAccess.OperationType;
 import com.ia.core.security.lgpd.repository.LgpdAuditAccessRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;

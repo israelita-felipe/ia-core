@@ -1,6 +1,6 @@
 package com.ia.core.security.lgpd.service.rule;
 
-import com.ia.core.security.lgpd.model.LgpdConsent;
+import com.ia.core.security.model.lgpd.LgpdConsent;
 import com.ia.core.security.lgpd.repository.LgpdConsentRepository;
 import org.springframework.stereotype.Component;
 

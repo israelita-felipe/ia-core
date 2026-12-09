@@ -1,6 +1,6 @@
 package com.ia.core.security.lgpd.service.spi;
 
-import com.ia.core.security.lgpd.model.LgpdSubjectKey;
+import com.ia.core.security.model.lgpd.LgpdSubjectKey;
 
 /**
  * Interface de ponto de extensão para armazenamento de chaves de criptografia

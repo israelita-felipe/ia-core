@@ -1,7 +1,7 @@
 package com.ia.core.security.lgpd.service;
 
-import com.ia.core.security.lgpd.model.LgpdConsent;
-import com.ia.core.security.lgpd.model.LgpdConsent.ConsentStatus;
+import com.ia.core.security.model.lgpd.LgpdConsent;
+import com.ia.core.security.model.lgpd.LgpdConsent.ConsentStatus;
 import com.ia.core.security.lgpd.repository.LgpdConsentRepository;
 import com.ia.core.security.lgpd.service.spi.SubjectDataProvider;
 import org.springframework.stereotype.Service;
@@ -49,12 +49,12 @@ public class LgpdConsentService {
   @Transactional
   public LgpdConsent registerConsent(String dataSubjectId, String dataController,
                                      String purpose, String legalBasis,
-                                     com.ia.core.security.lgpd.model.LgpdConsent.IndicationMethod indicationMethod) {
+                                     com.ia.core.security.model.lgpd.LgpdConsent.IndicationMethod indicationMethod) {
     LgpdConsent consent = LgpdConsent.builder()
         .dataSubjectId(dataSubjectId)
         .dataController(dataController)
         .purpose(purpose)
-        .legalBasis(com.ia.core.security.lgpd.annotations.LgpdLegalBasis.LawfulBasis.valueOf(legalBasis))
+        .legalBasis(com.ia.core.security.model.lgpd.annotations.LgpdLegalBasis.LawfulBasis.valueOf(legalBasis))
         .indicationMethod(indicationMethod)
         .indicationAtTime(LocalDateTime.now())
         .consentStatus(ConsentStatus.GRANTED)

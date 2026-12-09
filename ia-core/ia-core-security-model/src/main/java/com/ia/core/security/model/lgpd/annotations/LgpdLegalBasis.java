@@ -1,4 +1,4 @@
-package com.ia.core.security.lgpd.annotations;
+package com.ia.core.security.model.lgpd.annotations;
 
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;

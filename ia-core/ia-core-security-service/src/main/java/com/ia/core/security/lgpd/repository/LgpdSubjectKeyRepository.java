@@ -1,6 +1,6 @@
 package com.ia.core.security.lgpd.repository;
 
-import com.ia.core.security.lgpd.model.LgpdSubjectKey;
+import com.ia.core.security.model.lgpd.LgpdSubjectKey;
 import com.ia.core.service.repository.BaseEntityRepository;
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 import org.springframework.data.repository.query.Param;
