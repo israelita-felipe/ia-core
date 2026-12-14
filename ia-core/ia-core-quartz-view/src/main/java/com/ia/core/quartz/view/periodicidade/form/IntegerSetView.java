@@ -27,7 +27,8 @@ import java.util.stream.Collectors;
  */
 @Tag("integer-set-field")
 public class IntegerSetView
-  extends CustomField<Set<Integer>> {
+  extends CustomField<Set<Integer>>
+  implements HasTranslator {
 
   private static final long serialVersionUID = 1L;
 
@@ -67,7 +68,7 @@ public class IntegerSetView
 
   private void configureNumberField() {
     numberField.setWidthFull();
-    numberField.setPlaceholder($(quartz.integerset.placeholder.enter));
+    numberField.setPlaceholder($("quartz.integerset.placeholder.enter"));
     numberField.setPattern("\\d*");
     numberField.setValueChangeMode(ValueChangeMode.LAZY);
     numberField.setValueChangeTimeout(300);
@@ -82,14 +83,14 @@ public class IntegerSetView
 
             // Valida mínimo
             if (minValue != null && number < minValue) {
-              numberField.setErrorMessage($(quartz.integerset.error.min, minValue));
+              numberField.setErrorMessage($("quartz.integerset.error.min", minValue));
               numberField.setInvalid(true);
               return;
             }
 
             // Valida máximo
             if (maxValue != null && number > maxValue) {
-              numberField.setErrorMessage($(quartz.integerset.error.max, maxValue));
+              numberField.setErrorMessage($("quartz.integerset.error.max", maxValue));
               numberField.setInvalid(true);
               return;
             }

@@ -1,6 +1,7 @@
 package com.ia.core.security.model.lgpd;
 
 import com.ia.core.model.BaseEntity;
+import com.ia.core.security.model.SecurityModel;
 import com.ia.core.security.model.lgpd.annotations.LgpdConsentAnnotation;
 import com.ia.core.security.model.lgpd.annotations.LgpdLegalBasis;
 import jakarta.persistence.Column;
@@ -12,6 +13,8 @@ import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
+import lombok.NoArgsConstructor;
+import lombok.AllArgsConstructor;
 import lombok.experimental.SuperBuilder;
 
 import java.time.LocalDateTime;
@@ -31,143 +34,161 @@ import java.time.LocalDateTime;
  * @see BaseEntity
  */
 @Entity
-@Table(name = "lgpd_consent")
+@Table(name = LgpdConsent.TABLE_NAME, schema = LgpdConsent.SCHEMA_NAME,
+    indexes = {
+        @jakarta.persistence.Index(name = "idx_lgpd_consent_data_subject_id",
+            columnList = "data_subject_id"),
+        @jakarta.persistence.Index(name = "idx_lgpd_consent_consent_status",
+            columnList = "consent_status")
+    })
 @Getter
 @Setter
 @ToString(callSuper = true)
 @EqualsAndHashCode(callSuper = true)
-@SuperBuilder
+@SuperBuilder(toBuilder = true)
+@NoArgsConstructor
+@AllArgsConstructor
 @LgpdConsentAnnotation(purpose = "", version = "1.0")
 @LgpdLegalBasis(value = com.ia.core.security.model.lgpd.annotations.LgpdLegalBasis.LawfulBasis.CONSENT)
 public class LgpdConsent extends BaseEntity {
 
-  /**
-   * Identificador do titular de dados (data subject ID).
-   * Deve ser um identificador estável que permita identificar o titular
-   * sem expor dados pessoais diretos.
-   */
-  @Column(name = "data_subject_id", nullable = false, length = 255)
-  private String dataSubjectId;
+    /**
+     * NOME DA TABELA
+     */
+    public static final String TABLE_NAME = SecurityModel.TABLE_PREFIX
+        + "LGBP_CONSENT";
+    /**
+     * NOME DO SCHEMA
+     */
+    public static final String SCHEMA_NAME = SecurityModel.SCHEMA;
 
-  /**
-   * Identificador do controlador de dados.
-   */
-  @Column(name = "data_controller", nullable = false, length = 255)
-  private String dataController;
+    /**
+     * Identificador do titular de dados (data subject ID).
+     * Deve ser um identificador estável que permita identificar o titular
+     * sem expor dados pessoais diretos.
+     */
+    @Column(name = "data_subject_id", nullable = false, length = 255)
+    private String dataSubjectId;
 
-  /**
-   * Identificador do processador de dados, se houver.
-   */
-  @Column(name = "data_processor", length = 255)
-  private String dataProcessor;
+    /**
+     * Identificador do controlador de dados.
+     */
+    @Column(name = "data_controller", nullable = false, length = 255)
+    private String dataController;
 
-  /**
-   * Jurisdição aplicável ao tratamento de dados.
-   */
-  @Column(name = "jurisdiction", length = 100)
-  private String jurisdiction;
+    /**
+     * Identificador do processador de dados, se houver.
+     */
+    @Column(name = "data_processor", length = 255)
+    private String dataProcessor;
 
-  /**
-   * Base legal para o tratamento conforme Artigo 7º da LGPD.
-   */
-  @Enumerated(EnumType.STRING)
-  @Column(name = "legal_basis", nullable = false, length = 50)
-  private LgpdLegalBasis.LawfulBasis legalBasis;
+    /**
+     * Jurisdição aplicável ao tratamento de dados.
+     */
+    @Column(name = "jurisdiction", length = 100)
+    private String jurisdiction;
 
-  /**
-   * Base legal para dados sensíveis conforme Artigo 11 da LGPD.
-   */
-  @Enumerated(EnumType.STRING)
-  @Column(name = "special_category_basis", length = 50)
-  private com.ia.core.security.model.lgpd.annotations.LgpdLegalBasis.SpecialCategoryBasis specialCategoryBasis;
+    /**
+     * Base legal para o tratamento conforme Artigo 7º da LGPD.
+     */
+    @Enumerated(EnumType.STRING)
+    @Column(name = "legal_basis", nullable = false, length = 50)
+    private LgpdLegalBasis.LawfulBasis legalBasis;
 
-  /**
-   * Finalidade do tratamento de dados.
-   */
-  @Column(name = "process", nullable = false, length = 500)
-  private String process;
+    /**
+     * Base legal para dados sensíveis conforme Artigo 11 da LGPD.
+     */
+    @Enumerated(EnumType.STRING)
+    @Column(name = "special_category_basis", length = 50)
+    private com.ia.core.security.model.lgpd.annotations.LgpdLegalBasis.SpecialCategoryBasis specialCategoryBasis;
 
-  /**
-   * Propósito específico do consentimento.
-   */
-  @Column(name = "purpose", nullable = false, length = 500)
-  private String purpose;
+    /**
+     * Finalidade do tratamento de dados.
+     */
+    @Column(name = "process", nullable = false, length = 500)
+    private String process;
 
-  /**
-   * Dados pessoais abrangidos por este consentimento.
-   */
-  @Column(name = "personal_data", length = 1000)
-  private String personalData;
+    /**
+     * Propósito específico do consentimento.
+     */
+    @Column(name = "purpose", nullable = false, length = 500)
+    private String purpose;
 
-  /**
-   * Status do consentimento conforme ISO/IEC TS 27560:2023.
-   */
-  @Enumerated(EnumType.STRING)
-  @Column(name = "consent_status", nullable = false, length = 20)
-  private ConsentStatus consentStatus = ConsentStatus.GRANTED;
+    /**
+     * Dados pessoais abrangidos por este consentimento.
+     */
+    @Column(name = "personal_data", length = 1000)
+    private String personalData;
 
-  /**
-   * Método de manifestação do consentimento pelo titular.
-   */
-  @Enumerated(EnumType.STRING)
-  @Column(name = "indication_method", nullable = false, length = 50)
-  private IndicationMethod indicationMethod;
+    /**
+     * Status do consentimento conforme ISO/IEC TS 27560:2023.
+     */
+    @Enumerated(EnumType.STRING)
+    @Column(name = "consent_status", nullable = false, length = 20)
+    private ConsentStatus consentStatus = ConsentStatus.GRANTED;
 
-  /**
-   * Timestamp da manifestação do consentimento.
-   */
-  @Column(name = "indication_at_time", nullable = false)
-  private LocalDateTime indicationAtTime;
+    /**
+     * Método de manifestação do consentimento pelo titular.
+     */
+    @Enumerated(EnumType.STRING)
+    @Column(name = "indication_method", nullable = false, length = 50)
+    private IndicationMethod indicationMethod;
 
-  /**
-   * Versão dos termos de consentimento apresentados ao titular.
-   */
-  @Column(name = "terms_version", nullable = false, length = 20)
-  private String termsVersion = "1.0";
+    /**
+     * Timestamp da manifestação do consentimento.
+     */
+    @Column(name = "indication_at_time", nullable = false)
+    private LocalDateTime indicationAtTime;
 
-  /**
-   * Condições de armazenamento dos dados pessoais.
-   */
-  @Column(name = "storage_condition", length = 500)
-  private String storageCondition;
+    /**
+     * Versão dos termos de consentimento apresentados ao titular.
+     */
+    @Column(name = "terms_version", nullable = false, length = 20)
+    private String termsVersion = "1.0";
 
-  /**
-   * Duração do armazenamento em dias.
-   */
-  @Column(name = "storage_duration_days")
-  private Integer storageDurationDays;
+    /**
+     * Condições de armazenamento dos dados pessoais.
+     */
+    @Column(name = "storage_condition", length = 500)
+    private String storageCondition;
 
-  /**
-   * Status do consentimento conforme ISO/IEC TS 27560:2023.
-   */
-  public enum ConsentStatus {
-    GRANTED,   // Consentimento dado
-    WITHDRAWN, // Consentimento revogado
-    EXPIRED    // Consentimento expirado
-  }
+    /**
+     * Duração do armazenamento em dias.
+     */
+    @Column(name = "storage_duration_days")
+    private Integer storageDurationDays;
 
-  /**
-   * Método de manifestação do consentimento.
-   */
-  public enum IndicationMethod {
-    EXPLICIT_CONSENT,   // Consentimento explícito
-    IMPLIED_CONSENT,    // Consentimento implícito
-    OPT_IN,             // Opt-in
-    OPT_OUT,            // Opt-out
-    OTHER               // Outro
-  }
+    /**
+     * Status do consentimento conforme ISO/IEC TS 27560:2023.
+     */
+    public enum ConsentStatus {
+        GRANTED,   // Consentimento dado
+        WITHDRAWN, // Consentimento revogado
+        EXPIRED    // Consentimento expirado
+    }
 
-  /**
-   * Revoga este consentimento, alterando o status para WITHDRAWN.
-   */
-  public void revoke() {
-    this.consentStatus = ConsentStatus.WITHDRAWN;
-  }
+    /**
+     * Método de manifestação do consentimento.
+     */
+    public enum IndicationMethod {
+        EXPLICIT_CONSENT,   // Consentimento explícito
+        IMPLIED_CONSENT,    // Consentimento implícito
+        OPT_IN,             // Opt-in
+        OPT_OUT,            // Opt-out
+        OTHER               // Outro
+    }
 
-  /**
-   * Marca este consentimento como expirado.
-   */
-  public void expire() {
-    this.consentStatus = ConsentStatus.EXPIRED;
-  }
+    /**
+     * Revoga este consentimento, alterando o status para WITHDRAWN.
+     */
+    public void revoke() {
+        this.consentStatus = ConsentStatus.WITHDRAWN;
+    }
+
+    /**
+     * Marca este consentimento como expirado.
+     */
+    public void expire() {
+        this.consentStatus = ConsentStatus.EXPIRED;
+    }
 }

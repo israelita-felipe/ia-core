@@ -2,6 +2,7 @@ package com.ia.core.security.lgpd.service.rule;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+import com.ia.core.security.service.lgpd.rules.LgpdConsentValidationRule;
 import org.junit.jupiter.api.Test;
 
 /**

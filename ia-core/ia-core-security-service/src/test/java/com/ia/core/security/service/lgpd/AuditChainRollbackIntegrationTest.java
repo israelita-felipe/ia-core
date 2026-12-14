@@ -1,0 +1,231 @@
+package com.ia.core.security.service.lgpd;
+
+import com.ia.core.security.model.lgpd.LgpdAuditAccess;
+import com.ia.core.security.model.lgpd.annotations.LgpdLegalBasis;
+import com.ia.core.security.model.lgpd.annotations.LgpdPersonalData;
+import com.ia.core.security.model.log.operation.LogOperation;
+import com.ia.core.security.service.log.adapter.LogOperationJpaRepositoryAdapter;
+import com.ia.core.security.service.log.operation.LogOperationRepository;
+import com.ia.core.security.service.log.port.LogOperationRepositoryPort;
+import com.ia.core.service.dto.DTO;
+import com.ia.core.service.event.CrudOperationType;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.PersistenceContext;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.autoconfigure.ImportAutoConfiguration;
+import org.springframework.boot.data.jpa.autoconfigure.DataJpaRepositoriesAutoConfiguration;
+import org.springframework.boot.hibernate.autoconfigure.HibernateJpaAutoConfiguration;
+import org.springframework.boot.jdbc.autoconfigure.DataSourceAutoConfiguration;
+import org.springframework.boot.persistence.autoconfigure.EntityScan;
+import org.springframework.boot.transaction.autoconfigure.TransactionAutoConfiguration;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.core.annotation.Order;
+import org.springframework.data.jpa.repository.config.EnableJpaRepositories;
+import org.springframework.test.context.TestPropertySource;
+import org.springframework.transaction.PlatformTransactionManager;
+import org.springframework.transaction.support.TransactionTemplate;
+
+import java.util.List;
+
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
+
+/**
+ * Teste de integração (R7): entidade modificada + {@link LogOperation} +
+ * {@link LgpdAuditAccess} na MESMA transação/sessão, com handlers e
+ * repositórios reais sobre H2 (perfil {@code test}, ver
+ * {@code application-test.properties}).
+ *
+ * <p>Cenários:
+ * <ul>
+ *   <li>Sucesso: entidade, log genérico (com old/newValue e usuário do mapa de
+ *       detalhes) e log LGPD correlacionado persistem juntos;</li>
+ *   <li>Falha em handler posterior à escrita LGPD: rollback conjunto — nenhuma
+ *       entidade sem log e nenhum log sem entidade.</li>
+ * </ul>
+ */
+@SpringBootTest(classes = AuditChainRollbackIntegrationTest.TestConfig.class)
+@TestPropertySource(properties = {
+    "spring.datasource.url=jdbc:h2:mem:auditchain;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=false;INIT=CREATE SCHEMA IF NOT EXISTS SECURITY",
+    "spring.datasource.driver-class-name=org.h2.Driver",
+    "spring.datasource.username=sa",
+    "spring.datasource.password=",
+    "spring.jpa.hibernate.ddl-auto=create-drop",
+    "spring.jpa.show-sql=false",
+    "spring.jpa.properties.jakarta.persistence.schema-generation.create-database-schemas=true",
+    "spring.jpa.properties.hibernate.hbm2ddl.create_schemas=true"
+})
+class AuditChainRollbackIntegrationTest {
+
+    @Configuration
+    @ImportAutoConfiguration({
+        DataSourceAutoConfiguration.class,
+        HibernateJpaAutoConfiguration.class,
+        DataJpaRepositoriesAutoConfiguration.class,
+        TransactionAutoConfiguration.class
+    })
+    @EntityScan(basePackages = {
+        "com.ia.core.security.model.log.operation",
+        "com.ia.core.security.model.lgpd",
+        "com.ia.core.security.service.lgpd"
+    })
+    @EnableJpaRepositories(basePackages = {
+        "com.ia.core.security.service.lgpd",
+        "com.ia.core.security.service.log.operation"
+    })
+    static class TestConfig {
+
+        @Bean
+        AuditHandlerChain auditHandlerChain() {
+            return new AuditHandlerChain();
+        }
+
+        @Bean
+        LogOperationRepositoryPort logOperationRepositoryPort(LogOperationRepository repository) {
+            return new LogOperationJpaRepositoryAdapter(repository);
+        }
+
+        @Bean
+        LogOperationHandler logOperationHandler(LogOperationRepositoryPort port,
+                                                AuditHandlerChain chain) {
+            return new LogOperationHandler(port, chain);
+        }
+
+        @Bean
+        LgpdAuditHandler lgpdAuditHandler(LgpdAuditAccessRepository repository,
+                                          AuditHandlerChain chain) {
+            return new LgpdAuditHandler(repository, chain);
+        }
+
+        @Bean
+        DefaultContextBuilder contextBuilder() {
+            DefaultContextBuilder builder = new DefaultContextBuilder();
+            // Mesmo contrato usado pelo CoreRestSecurityConfig (JWT): popula o
+            // mapa de detalhes do AuditContext com código/nome do usuário.
+            builder.setUserDetails((userCodeLabel, userNameLabel, map) -> {
+                map.put(userCodeLabel, "COD-IT");
+                map.put(userNameLabel, "Usuário IT");
+            });
+            return builder;
+        }
+    }
+
+    static class TestEntityDTO implements DTO<Long> {
+        @LgpdPersonalData
+        @LgpdLegalBasis(LgpdLegalBasis.LawfulBasis.CONSENT)
+        private String nome;
+
+        @Override
+        public DTO<Long> cloneObject() {
+            return this;
+        }
+    }
+
+    @Order(0)
+    static class FailingHandler implements AuditHandler {
+        FailingHandler(AuditHandlerChain chain) {
+            if (chain != null) {
+                chain.addHandler(this);
+            }
+        }
+
+        @Override
+        public boolean handle(AuditContext context) {
+            throw new IllegalStateException("falha simulada pós-escrita LGPD");
+        }
+    }
+
+    @PersistenceContext
+    private EntityManager entityManager;
+
+    @Autowired
+    private AuditHandlerChain chain;
+
+    @Autowired
+    private DefaultContextBuilder contextBuilder;
+
+    @Autowired
+    private LogOperationRepositoryPort logOperationRepositoryPort;
+
+    @Autowired
+    private LgpdAuditAccessRepository lgpdAuditAccessRepository;
+
+    @Autowired
+    private PlatformTransactionManager transactionManager;
+
+    private TransactionTemplate tx() {
+        return new TransactionTemplate(transactionManager);
+    }
+
+    private long contarEntidades(String nome) {
+        return tx().execute(status -> entityManager
+            .createQuery("select count(e) from AuditRollbackTestEntity e where e.nome = :nome", Long.class)
+            .setParameter("nome", nome)
+            .getSingleResult());
+    }
+
+    @Test
+    void transacaoComSucesso_devePersistirEntidadeLogELgpdCorrelacionados() {
+        Long entityId = tx().execute(status -> {
+            AuditRollbackTestEntity entity = new AuditRollbackTestEntity();
+            entity.setNome("Maria");
+            entityManager.persist(entity);
+            entityManager.flush();
+            return entity.getId();
+        });
+
+        tx().executeWithoutResult(status -> {
+            AuditContext<TestEntityDTO> context = contextBuilder.newContext(
+                new TestEntityDTO(), "TestEntity", entityId, CrudOperationType.CREATED);
+            context.setOldValue(null);
+            context.setNewValue("{\"nome\":\"Maria\"}");
+            chain.execute(context);
+        });
+
+        List<LogOperation> logs = logOperationRepositoryPort.findAll();
+        assertThat(logs).hasSize(1);
+        LogOperation log = logs.get(0);
+        assertThat(log.getValueId()).isEqualTo(entityId);
+        assertThat(log.getNewValue()).contains("Maria");
+        assertThat(log.getUserCode()).isEqualTo("COD-IT");
+        assertThat(log.getUserName()).isEqualTo("Usuário IT");
+
+        List<LgpdAuditAccess> lgpd = lgpdAuditAccessRepository.findAll();
+        assertThat(lgpd).hasSize(1);
+        assertThat(lgpd.get(0).getLogOperationId()).isEqualTo(log.getId());
+        assertThat(lgpd.get(0).getLegalBasis()).isEqualTo("CONSENT");
+        assertThat(lgpd.get(0).getUserId()).isEqualTo("COD-IT");
+        assertThat(contarEntidades("Maria")).isEqualTo(1L);
+    }
+
+    @Test
+    void falhaAposEscritaLgpd_deveDesfazerEntidadeELogsConjuntamente() {
+        long logsAntes = logOperationRepositoryPort.count();
+        long lgpdAntes = lgpdAuditAccessRepository.count();
+
+        assertThatThrownBy(() -> tx().executeWithoutResult(status -> {
+            AuditRollbackTestEntity entity = new AuditRollbackTestEntity();
+            entity.setNome("Rollback");
+            entityManager.persist(entity);
+            entityManager.flush();
+
+            AuditHandlerChain failingChain = new AuditHandlerChain();
+            new LogOperationHandler(logOperationRepositoryPort, failingChain);
+            new LgpdAuditHandler(lgpdAuditAccessRepository, failingChain);
+            new FailingHandler(failingChain);
+
+            AuditContext<TestEntityDTO> context = contextBuilder.newContext(
+                new TestEntityDTO(), "TestEntity", entity.getId(), CrudOperationType.CREATED);
+            context.setNewValue("{\"nome\":\"Rollback\"}");
+            failingChain.execute(context);
+        })).isInstanceOf(IllegalStateException.class)
+            .hasMessageContaining("falha simulada");
+
+        assertThat(contarEntidades("Rollback")).isZero();
+        assertThat(logOperationRepositoryPort.count()).isEqualTo(logsAntes);
+        assertThat(lgpdAuditAccessRepository.count()).isEqualTo(lgpdAntes);
+    }
+}

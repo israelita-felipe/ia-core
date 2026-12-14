@@ -8,10 +8,19 @@ import com.ia.core.security.service.functionality.DefaultFunctionalityManager;
 import com.ia.core.security.service.model.functionality.FunctionalityManager;
 import com.ia.core.security.service.model.functionality.FunctionalityMapper;
 import com.ia.core.security.service.model.functionality.HasFunctionality;
+import com.ia.core.security.service.lgpd.LgpdAuditHandler;
+import com.ia.core.security.service.lgpd.AuditHandlerChain;
+import com.ia.core.security.service.lgpd.ContextBuilder;
+import com.ia.core.security.service.lgpd.DefaultContextBuilder;
+import com.ia.core.security.service.lgpd.LogOperationHandler;
+import com.ia.core.security.service.lgpd.AuditContext;
 import com.ia.core.security.service.model.user.UserDTO;
 import com.ia.core.security.service.privilege.PrivilegeRepository;
 import com.ia.core.security.service.user.UserRepository;
 import com.ia.core.service.mapper.BaseEntityMapper;
+import com.ia.core.security.service.log.operation.LogOperationService;
+import com.ia.core.security.service.log.port.LogOperationRepositoryPort;
+import com.ia.core.security.service.lgpd.LgpdAuditAccessRepository;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Bean;
@@ -57,4 +66,50 @@ public abstract class CoreSecurityServiceConfiguration {
         return new DefaultFunctionalityManager(repository, hasFunctionalities, functionalityMapper);
     }
 
+    @Bean
+    LgpdAuditHandler lgpdAuditHandler(LgpdAuditAccessRepository lgpdAuditAccessRepository,
+                                      AuditHandlerChain auditHandlerChain) {
+        log.info("INICIALIZANDO LGPD AUDIT HANDLER");
+        // Auto-registra-se na cadeia ao ser construído (ver LgpdAuditHandler)
+        return new LgpdAuditHandler(lgpdAuditAccessRepository, auditHandlerChain);
+    }
+
+    @Bean
+    LogOperationHandler logOperationHandler(LogOperationRepositoryPort logOperationRepository,
+                                            AuditHandlerChain auditHandlerChain) {
+        log.info("INICIALIZANDO LOG OPERATION HANDLER");
+        // Auto-registra-se na cadeia ao ser construído (ver LogOperationHandler)
+        return new LogOperationHandler(logOperationRepository, auditHandlerChain);
+    }
+
+    @Bean
+    AuditHandlerChain auditHandlerChain() {
+        log.info("INICIALIZANDO AUDIT HANDLER CHAIN");
+        // Vazia: cada handler se auto-registra em seu construtor; a ordem de
+        // execução é definida pela anotação @Order de cada handler.
+        return new AuditHandlerChain();
+    }
+
+    @Bean
+    ContextBuilder contextBuilder() {
+        log.info("INICIALIZANDO CONTEXT BUILDER");
+        DefaultContextBuilder contextBuilder = new DefaultContextBuilder();
+        contextBuilder.setUserDetails(userDetailsConsumer());
+        return contextBuilder;
+    }
+
+    /**
+     * Consumidor que resolve nome/código do usuário autenticado e os deposita no
+     * mapa de detalhes do {@link AuditContext} (mesmo contrato do
+     * {@code LogOperationService.setUserDetails}). A implementação concreta fica
+     * na configuração de cada mecanismo de autenticação (ex.:
+     * {@code CoreRestSecurityConfig} para REST/JWT), para que trocar o mecanismo
+     * de autenticação/autorização não exija tocar na cadeia de auditoria.
+     *
+     * @return resolvedor de detalhes do usuário, ou {@code null} para manter o
+     *         fallback baseado em {@code SecurityContextHolder}
+     */
+    protected LogOperationService.UserDetailsConsumer userDetailsConsumer() {
+        return null;
+    }
 }

@@ -14,6 +14,8 @@ import com.ia.core.security.service.FindSecuredBaseService;
 import com.ia.core.security.service.ListSecuredBaseService;
 import com.ia.core.security.service.log.operation.LogOperationService;
 import com.ia.core.security.service.authorization.CoreAuthorizationManager;
+import com.ia.core.security.service.lgpd.AuditHandlerChain;
+import com.ia.core.security.service.lgpd.ContextBuilder;
 import com.ia.core.security.service.model.functionality.FunctionalityManager;
 import com.ia.core.service.dto.filter.FilterRequestDTO;
 import com.ia.core.service.dto.filter.OperatorDTO;
@@ -153,6 +155,16 @@ public abstract class AbstractFlywayExecutionService<T extends FlywayExecution, 
     @Override
     public CoreAuthorizationManager getAuthorizationManager() {
         return getConfig().getAuthorizationManager();
+    }
+
+    @Override
+    public AuditHandlerChain getAuditHandlerChain() {
+        return getConfig().getAuditHandlerChain();
+    }
+
+    @Override
+    public ContextBuilder getContextBuilder() {
+        return getConfig().getContextBuilder();
     }
 
     @Override

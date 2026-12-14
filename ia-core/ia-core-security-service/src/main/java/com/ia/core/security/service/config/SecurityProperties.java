@@ -47,6 +47,26 @@ public class SecurityProperties {
      */
     private PasswordConfig password = new PasswordConfig();
 
+    /**
+     * Habilitar módulo de segurança.
+     */
+    private boolean enabled = true;
+
+    /**
+     * Configurações do agente de segurança.
+     */
+    private AgentConfig agent = new AgentConfig();
+
+    /**
+     * Configurações HTTP.
+     */
+    private HttpConfig http = new HttpConfig();
+
+    /**
+     * Configurações do Swagger.
+     */
+    private SwaggerConfig swagger = new SwaggerConfig();
+
     @Getter
     @Setter
     public static class JwtConfig {
@@ -95,16 +115,6 @@ public class SecurityProperties {
         private boolean requireSpecial = false;
     }
 
-    /**
-     * Habilitar módulo de segurança.
-     */
-    private boolean enabled = true;
-
-    /**
-     * Configurações do agente de segurança.
-     */
-    private AgentConfig agent = new AgentConfig();
-
     @Getter
     @Setter
     public static class AgentConfig {
@@ -114,15 +124,39 @@ public class SecurityProperties {
         private java.util.List<String> toolScanPackages = new java.util.ArrayList<>(List.of("com.ia.core.security.service.tool"));
     }
 
-    /**
-     * Configurações HTTP.
-     */
-    private HttpConfig http = new HttpConfig();
+    @Getter
+    @Setter
+    public static class HttpConfig {
+        /**
+         * Habilitar CORS.
+         */
+        private boolean corsEnabled = true;
 
-    /**
-     * Configurações do Swagger.
-     */
-    private SwaggerConfig swagger = new SwaggerConfig();
+        /**
+         * Origens permitidas (separadas por vírgula).
+         */
+        private String corsAllowedOrigins = "*";
+
+        /**
+         * Métodos permitidos.
+         */
+        private String corsAllowedMethods = "GET,POST,PUT,DELETE,OPTIONS";
+
+        /**
+         * Headers permitidos.
+         */
+        private String corsAllowedHeaders = "*";
+
+        /**
+         * Habilitar CSRF.
+         */
+        private boolean csrfEnabled = true;
+
+        /**
+         * Habilitar session.
+         */
+        private boolean sessionEnabled = false;
+    }
 
     @Getter
     @Setter
@@ -171,39 +205,5 @@ public class SecurityProperties {
          * Formato do bearer token. Padrão: JWT
          */
         private String securityBearerFormat = "JWT";
-    }
-
-    @Getter
-    @Setter
-    public static class HttpConfig {
-        /**
-         * Habilitar CORS.
-         */
-        private boolean corsEnabled = true;
-
-        /**
-         * Origens permitidas (separadas por vírgula).
-         */
-        private String corsAllowedOrigins = "*";
-
-        /**
-         * Métodos permitidos.
-         */
-        private String corsAllowedMethods = "GET,POST,PUT,DELETE,OPTIONS";
-
-        /**
-         * Headers permitidos.
-         */
-        private String corsAllowedHeaders = "*";
-
-        /**
-         * Habilitar CSRF.
-         */
-        private boolean csrfEnabled = true;
-
-        /**
-         * Habilitar session.
-         */
-        private boolean sessionEnabled = false;
     }
 }

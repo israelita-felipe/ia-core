@@ -2,6 +2,8 @@ package com.ia.core.security.service;
 
 import com.ia.core.model.BaseEntity;
 import com.ia.core.security.service.authorization.HasAuthorizationManager;
+import com.ia.core.security.service.lgpd.AuditHandlerChain;
+import com.ia.core.security.service.lgpd.ContextBuilder;
 import com.ia.core.security.service.model.functionality.HasFunctionality;
 import com.ia.core.service.BaseService;
 import com.ia.core.service.dto.DTO;
@@ -36,4 +38,19 @@ import java.io.Serializable;
 public interface BaseSecuredService<T extends Serializable, D extends DTO<?>>
     extends BaseService<T, D>, HasFunctionality, HasLogOperation,
     HasAuthorizationManager {
+
+    /**
+     * Obtém a cadeia de handlers de auditoria (LogOperation + LGPD).
+     *
+     * @return {@link AuditHandlerChain}
+     */
+    AuditHandlerChain getAuditHandlerChain();
+
+    /**
+     * Obtém o builder para criar contextos de auditoria com informações de usuário.
+     *
+     * @return {@link ContextBuilder}
+     */
+    ContextBuilder getContextBuilder();
 }
+

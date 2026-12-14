@@ -4,6 +4,8 @@ import com.ia.core.model.BaseEntity;
 import com.ia.core.model.filter.FieldType;
 import com.ia.core.security.model.functionality.Functionality;
 import com.ia.core.security.service.model.functionality.FunctionalityManager;
+import com.ia.core.security.service.lgpd.AuditContext;
+import com.ia.core.security.service.lgpd.AuditHandlerChain;
 import com.ia.core.service.SaveBaseService;
 import com.ia.core.service.annotations.TransactionalWrite;
 import com.ia.core.service.dto.DTO;
@@ -11,8 +13,10 @@ import com.ia.core.service.dto.entity.AbstractBaseEntityDTO;
 import com.ia.core.service.dto.filter.FilterRequestDTO;
 import com.ia.core.service.dto.filter.OperatorDTO;
 import com.ia.core.service.dto.request.SearchRequestDTO;
+import com.ia.core.service.event.CrudOperationType;
 import com.ia.core.service.exception.ServiceException;
 import com.ia.core.service.repository.BaseEntityRepository;
+import com.ia.core.service.util.JsonUtil;
 
 import java.util.Collections;
 import java.util.Set;
@@ -94,25 +98,62 @@ public interface SaveSecuredBaseService<T extends BaseEntity, D extends DTO<?>>
       Long id = toModel(toSave).getId();
       if (id == null) {
           if (canCreate(saveSearchRequest)) {
-              return performSave(toSave);
+              return performSave(toSave, true);
           }
       } else {
           if (canUpdate(saveSearchRequest)) {
-              return performSave(toSave);
+              return performSave(toSave, false);
           }
       }
       return null;
   }
 
-    private D performSave(D toSave) throws ServiceException {
+    private D performSave(D toSave, boolean isCreate) throws ServiceException {
     ServiceException ex = new ServiceException();
     D saved = null;
     try {
-      getLogOperationService().logBeforeSave(toSave, getRepository(),
-                                             getMapper());
+      var auditChain = getAuditHandlerChain();
+      boolean willAudit = auditChain != null && getContextBuilder() != null;
+
+      // Captura do valor anterior (mesma captura do antigo logBeforeSave do
+      // LogOperationService) ANTES da modificação, somente em update e somente
+      // quando a cadeia de auditoria será executada.
+      String oldValue = null;
+      if (!isCreate && willAudit) {
+        Long id = toModel(toSave).getId();
+        T oldModel = getRepository().findById(id)
+            .orElseThrow(() -> new IllegalArgumentException("Entity not found with id: " + id));
+        oldValue = JsonUtil.toJson(getMapper().toDTO(oldModel));
+      }
+
       saved = SaveBaseService.super.save(toSave);
-      getLogOperationService().logAfterSave(toSave, saved, getRepository(),
-                                            getMapper());
+
+      // Executa cadeia de handlers de auditoria (LogOperation + LGPD) na mesma
+      // transação/sessão do save (@TransactionalWrite REQUIRED em save()): se qualquer
+      // handler falhar, a exceção é coletada abaixo e relançada como ServiceException
+      // (RuntimeException), desfazendo entidade + logs conjuntamente. O
+      // LogOperationHandler grava old/newValue a partir do contexto — substitui
+      // as chamadas legadas logBeforeSave/logAfterSave, sem trilha duplicada.
+      if (auditChain != null && saved != null && getContextBuilder() != null) {
+        T model = toModel(saved);
+        Long entityId = model != null ? model.getId() : null;
+        AuditContext<D> context = getContextBuilder().newContext(
+            saved,
+            model != null ? model.getClass().getSimpleName() : saved.getClass().getSimpleName(),
+            entityId,
+            isCreate ? com.ia.core.service.event.CrudOperationType.CREATED
+                    : com.ia.core.service.event.CrudOperationType.UPDATED
+        );
+        context.setDto(saved);
+        context.setOldValue(oldValue);
+        context.setNewValue(JsonUtil.toJson(saved));
+        context.setDataAffected(null);
+        context.setLegalBasis(null);
+        context.setExecutionContext("CrudSecuredBaseService.performSave");
+        context.setSourceIp(null);
+
+        auditChain.execute(context);
+      }
     } catch (Exception e) {
       ex.add(e);
     }

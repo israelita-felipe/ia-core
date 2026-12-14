@@ -2,10 +2,9 @@ package com.ia.core.security.lgpd.service;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+import com.ia.core.security.service.lgpd.LgpdErasureService;
+import com.ia.core.security.service.lgpd.LgpdRetentionScheduler;
 import org.junit.jupiter.api.Test;
-
-import com.ia.core.security.model.lgpd.LgpdForgettablePayload;
-import com.ia.core.security.lgpd.repository.LgpdForgettablePayloadRepository;
 
 /**
  * Testes para LgpdRetentionScheduler.

@@ -40,6 +40,11 @@
 		<mockito.version>5.11.0</mockito.version>
     <java.version>25</java.version>
     <jacoco.version>0.8.15</jacoco.version>
+    <!-- Chave SOMENTE para testes: Base64 dos bytes sequenciais 0..31 (32 bytes).
+         Injetada como USER_ENCRYPTION_KEY no JVM forkado pelo Surefire (ver
+         maven-surefire-plugin abaixo). Nunca usar em producao: o codigo le a
+         variavel de ambiente real e nao tem default. -->
+    <user.encryption.test.key>AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=</user.encryption.test.key>
 	</properties>
 	<dependencyManagement>
 		<dependencies>
@@ -266,6 +271,13 @@
 				<artifactId>maven-surefire-plugin</artifactId>
 				<configuration>
 					<argLine>${argLine}</argLine>
+					<!-- CryptUtils/AesGcmEncryptionService leem USER_ENCRYPTION_KEY via
+					     System.getenv na inicializacao; sem a variavel o carregamento
+					     da classe falha (ExceptionInInitializerError). Declarar aqui,
+					     antes do fork, garante a chave de teste em todas as suites. -->
+					<environmentVariables>
+						<USER_ENCRYPTION_KEY>${user.encryption.test.key}</USER_ENCRYPTION_KEY>
+					</environmentVariables>
 				</configuration>
 			</plugin>
 		</plugins>

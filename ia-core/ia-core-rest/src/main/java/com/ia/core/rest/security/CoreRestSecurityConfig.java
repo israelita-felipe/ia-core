@@ -121,10 +121,6 @@ public abstract class CoreRestSecurityConfig
      */
     private static final String LOG_INICIALIZANDO_USER_DETAILS_SERVICE = "Inicializando User Details Service para carregamento de dados do usuário";
     /**
-     * Mensagem de log para configuração dos detalhes do usuário.
-     */
-    private static final String LOG_CONFIGURANDO_USER_DETAILS = "Configurando User Details para operações de log";
-    /**
      * Mensagem de log para inicialização geral da configuração de segurança.
      */
     private static final String LOG_INICIALIZANDO_SEGURANCA = "Inicializando configuração de segurança REST";
@@ -135,9 +131,16 @@ public abstract class CoreRestSecurityConfig
 
     /**
      * Construtor principal para injeção de dependências.
+     * <p>
+     * O parâmetro {@code logOperationService} é mantido apenas por
+     * compatibilidade com subclasses existentes: a resolução de detalhes do
+     * usuário para a trilha de auditoria não passa mais pelos métodos legados
+     * do {@code LogOperationService} (removidos), e sim pelo
+     * {@link #userDetailsConsumer()} consumido pelo {@code ContextBuilder} da
+     * cadeia de auditoria.
      *
      * @param configurationProvider provedor de configuração de segurança
-     * @param logOperationService serviço de operações de log a ser configurado
+     * @param logOperationService serviço de operações de log (legado, sem uso)
      * @param jwtCoreManager gerenciador JWT core
      */
     public CoreRestSecurityConfig(SecurityConfigurationProvider configurationProvider,
@@ -145,7 +148,6 @@ public abstract class CoreRestSecurityConfig
                                   JwtCoreManager jwtCoreManager) {
         super(configurationProvider);
         this.jwtCoreManager = jwtCoreManager;
-        configure(logOperationService);
     }
 
     /**
@@ -436,14 +438,19 @@ public abstract class CoreRestSecurityConfig
     }
 
     /**
-     * Configura o serviço de operações de log com provedor de detalhes do
-     * usuário.
+     * Resolvedor de detalhes do usuário para a cadeia de auditoria
+     * ({@code AuditHandlerChain}): reutiliza {@link #configureUserDetails(String, String, Map)}
+     * para popular o mapa de detalhes do {@code AuditContext} com código/nome
+     * do usuário extraídos do token JWT, no mesmo padrão do mapa de contexto do
+     * {@link LogOperationService}. Centralizar aqui a resolução permite trocar o
+     * mecanismo de autenticação/autorização (ex.: JWT por sessão) sem tocar nos
+     * handlers de auditoria.
      *
-     * @param logOperationService serviço de operações de log a ser configurado
+     * @return resolvedor de detalhes do usuário para o {@code AuditContext}
      */
-    public void configure(LogOperationService logOperationService) {
-        log.info(LOG_CONFIGURANDO_USER_DETAILS);
-        logOperationService.setUserDetails(this::configureUserDetails);
+    @Override
+    protected LogOperationService.UserDetailsConsumer userDetailsConsumer() {
+        return this::configureUserDetails;
     }
 
     /**

@@ -2,6 +2,7 @@ package com.ia.core.security.lgpd.service.anonymization;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+import com.ia.core.security.service.lgpd.anonymization.CryptoShreddingStrategy;
 import org.junit.jupiter.api.Test;
 
 /**

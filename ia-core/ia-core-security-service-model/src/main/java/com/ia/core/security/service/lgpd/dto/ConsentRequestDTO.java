@@ -1,11 +1,10 @@
-package com.ia.core.security.lgpd.dto;
+package com.ia.core.security.service.lgpd.dto;
 
-import com.ia.core.model.HasVersion;
-import com.ia.core.security.lgpd.dto.LgpdTranslator;
+import com.ia.core.security.model.lgpd.LgpdConsent;
+import com.ia.core.security.service.model.lgpd.LgpdTranslator;
 import com.ia.core.service.dto.entity.AbstractBaseEntityDTO;
 import com.ia.core.service.dto.request.SearchRequestDTO;
 import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 import lombok.AllArgsConstructor;
 import lombok.Builder.Default;
@@ -121,6 +120,7 @@ public class ConsentRequestDTO
         public static final String PURPOSE = "purpose";
         public static final String LEGAL_BASIS = "legalBasis";
         public static final String INDICATION_METHOD = "indicationMethod";
+        public static final String CONSENT_STATUS = "consentStatus";
 
         /**
          * Retorna todos os nomes de campos deste DTO incluindo os da superclasse.
@@ -129,7 +129,7 @@ public class ConsentRequestDTO
          */
         public static java.util.Set<String> values() {
             var baseValues = AbstractBaseEntityDTO.CAMPOS.values();
-            var currentValues = java.util.Set.of(DATA_SUBJECT_ID, DATA_CONTROLLER, PURPOSE, LEGAL_BASIS, INDICATION_METHOD);
+            var currentValues = java.util.Set.of(DATA_SUBJECT_ID, DATA_CONTROLLER, PURPOSE, LEGAL_BASIS, INDICATION_METHOD, CONSENT_STATUS);
             var allValues = new java.util.HashSet<String>();
             allValues.addAll(baseValues);
             allValues.addAll(currentValues);

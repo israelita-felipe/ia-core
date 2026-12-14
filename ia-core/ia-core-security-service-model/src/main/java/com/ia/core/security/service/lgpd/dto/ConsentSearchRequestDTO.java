@@ -1,6 +1,7 @@
-package com.ia.core.security.lgpd.dto;
+package com.ia.core.security.service.lgpd.dto;
 
 import com.ia.core.model.filter.FieldType;
+import com.ia.core.security.service.model.lgpd.LgpdTranslator;
 import com.ia.core.service.dto.filter.FilterProperty;
 import com.ia.core.service.dto.filter.FilterRequestDTO;
 import com.ia.core.service.dto.filter.OperatorDTO;
@@ -18,7 +19,8 @@ import java.util.Map;
  *
  * @since 1.0.0
  */
-class ConsentSearchRequestDTO extends SearchRequestDTO {
+class ConsentSearchRequestDTO
+    extends SearchRequestDTO {
 
     private static final Map<FilterProperty, Collection<FilterRequestDTO>> filterMap = new HashMap<>();
 
@@ -27,11 +29,13 @@ class ConsentSearchRequestDTO extends SearchRequestDTO {
      */
     protected ConsentSearchRequestDTO() {
         createFilters(filterMap, LgpdTranslator.DATA_SUBJECT_ID, ConsentRequestDTO.CAMPOS.DATA_SUBJECT_ID,
-                      FieldType.STRING, OperatorDTO.EQUAL, OperatorDTO.NOT_EQUAL,
-                      OperatorDTO.LIKE);
+                      FieldType.STRING, OperatorDTO.LIKE, OperatorDTO.EQUAL,
+                      OperatorDTO.NOT_EQUAL);
         createFilters(filterMap, LgpdTranslator.PURPOSE, ConsentRequestDTO.CAMPOS.PURPOSE,
                       FieldType.STRING, OperatorDTO.LIKE, OperatorDTO.EQUAL,
                       OperatorDTO.NOT_EQUAL);
+        createFilters(filterMap, LgpdTranslator.CONSENT_STATUS, ConsentRequestDTO.CAMPOS.CONSENT_STATUS,
+                      FieldType.ENUM, OperatorDTO.EQUAL, OperatorDTO.NOT_EQUAL);
     }
 
     @Override

@@ -10,6 +10,10 @@ import com.ia.core.communication.service.model.modelomensagem.dto.ProcessadorVar
 import com.ia.core.communication.service.modelomensagem.ModeloMensagemRepository;
 import com.ia.core.security.service.CrudSecuredBaseService.CrudSecuredBaseServiceConfig;
 import com.ia.core.security.service.log.operation.LogOperationService;
+import com.ia.core.security.service.log.operation.AuditSink;
+import com.ia.core.security.service.lgpd.LgpdAuditHandler;
+import com.ia.core.security.service.lgpd.AuditHandlerChain;
+import com.ia.core.security.service.lgpd.ContextBuilder;
 import com.ia.core.security.service.authorization.CoreAuthorizationManager;
 import com.ia.core.service.mapper.Mapper;
 import com.ia.core.service.mapper.SearchRequestMapper;
@@ -43,8 +47,8 @@ public class MensagemServiceConfig
     private final ProcessadorVariaveis processadorVariaveis;
     private final ContatoMensagemMapper contatoMensagemMapper;
 
-    public MensagemServiceConfig(BaseEntityRepository<Mensagem> repository, Mapper<Mensagem, MensagemDTO> mapper, SearchRequestMapper searchRequestMapper, Translator translator, CoreAuthorizationManager authorizationManager, LogOperationService logOperationService, List<IServiceValidator<MensagemDTO>> iServiceValidators, ApplicationEventPublisher eventPublisher, EstrategiaEnvioFactory estrategiaEnvioFactory, GrupoContatoRepository grupoContatoRepository, ContatoMensagemRepository contatoMensagemRepository, ModeloMensagemRepository modeloMensagemRepository, ProcessadorVariaveis processadorVariaveis, ContatoMensagemMapper contatoMensagemMapper) {
-        super(repository, mapper, searchRequestMapper, translator, authorizationManager, logOperationService, iServiceValidators, eventPublisher);
+    public MensagemServiceConfig(BaseEntityRepository<Mensagem> repository, Mapper<Mensagem, MensagemDTO> mapper, SearchRequestMapper searchRequestMapper, Translator translator, CoreAuthorizationManager authorizationManager, LogOperationService logOperationService, AuditSink auditSink, LgpdAuditHandler lgpdAuditHandler, AuditHandlerChain auditHandlerChain, ContextBuilder contextBuilder, List<IServiceValidator<MensagemDTO>> iServiceValidators, ApplicationEventPublisher eventPublisher, EstrategiaEnvioFactory estrategiaEnvioFactory, GrupoContatoRepository grupoContatoRepository, ContatoMensagemRepository contatoMensagemRepository, ModeloMensagemRepository modeloMensagemRepository, ProcessadorVariaveis processadorVariaveis, ContatoMensagemMapper contatoMensagemMapper) {
+        super(repository, mapper, searchRequestMapper, translator, authorizationManager, logOperationService, auditSink, lgpdAuditHandler, auditHandlerChain, contextBuilder, iServiceValidators, eventPublisher);
         this.estrategiaEnvioFactory = estrategiaEnvioFactory;
         this.grupoContatoRepository = grupoContatoRepository;
         this.contatoMensagemRepository = contatoMensagemRepository;

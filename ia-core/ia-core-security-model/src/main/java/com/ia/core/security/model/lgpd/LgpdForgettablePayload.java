@@ -1,6 +1,7 @@
 package com.ia.core.security.model.lgpd;
 
 import com.ia.core.model.BaseEntity;
+import com.ia.core.security.model.SecurityModel;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
@@ -10,6 +11,8 @@ import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
+import lombok.NoArgsConstructor;
+import lombok.AllArgsConstructor;
 import lombok.experimental.SuperBuilder;
 
 import java.time.LocalDateTime;
@@ -28,102 +31,120 @@ import java.time.LocalDateTime;
  * @see BaseEntity
  */
 @Entity
-@Table(name = "lgpd_forgettable_payload")
+@Table(name = LgpdForgettablePayload.TABLE_NAME, schema = LgpdForgettablePayload.SCHEMA_NAME,
+    indexes = {
+        @jakarta.persistence.Index(name = "idx_lgpd_forgettable_payload_data_subject_id",
+            columnList = "data_subject_id"),
+        @jakarta.persistence.Index(name = "idx_lgpd_forgettable_payload_processing_status",
+            columnList = "processing_status")
+    })
 @Getter
 @Setter
 @ToString(callSuper = true)
 @EqualsAndHashCode(callSuper = true)
-@SuperBuilder
+@SuperBuilder(toBuilder = true)
+@NoArgsConstructor
+@AllArgsConstructor
 public class LgpdForgettablePayload extends BaseEntity {
 
-  /**
-   * Identificador do titular de dados.
-   */
-  @Column(name = "data_subject_id", nullable = false, length = 255)
-  private String dataSubjectId;
+    /**
+     * NOME DA TABELA
+     */
+    public static final String TABLE_NAME = SecurityModel.TABLE_PREFIX
+        + "LGBP_FORGETTABLE_PAYLOAD";
+    /**
+     * NOME DO SCHEMA
+     */
+    public static final String SCHEMA_NAME = SecurityModel.SCHEMA;
 
-  /**
-   * Nome da entidade de origem dos dados.
-   */
-  @Column(name = "source_entity", nullable = false, length = 255)
-  private String sourceEntity;
+    /**
+     * Identificador do titular de dados.
+     */
+    @Column(name = "data_subject_id", nullable = false, length = 255)
+    private String dataSubjectId;
 
-  /**
-   * ID do registro de origem dos dados.
-   */
-  @Column(name = "source_entity_id", nullable = false)
-  private Long sourceEntityId;
+    /**
+     * Nome da entidade de origem dos dados.
+     */
+    @Column(name = "source_entity", nullable = false, length = 255)
+    private String sourceEntity;
 
-  /**
-   * Dados pessoais serializados em JSON.
-   */
-  @Column(name = "personal_data_json", columnDefinition = "text")
-  private String personalDataJson;
+    /**
+     * ID do registro de origem dos dados.
+     */
+    @Column(name = "source_entity_id", nullable = false)
+    private Long sourceEntityId;
 
-  /**
-   * Estratégia de eliminação aplicada.
-   */
-  @Enumerated(EnumType.STRING)
-  @Column(name = "erasure_strategy", nullable = false, length = 30)
-  private ErasureStrategy erasureStrategy;
+    /**
+     * Dados pessoais serializados em JSON.
+     */
+    @Column(name = "personal_data_json", columnDefinition = "text")
+    private String personalDataJson;
 
-  /**
-   * Status do processamento de eliminação.
-   */
-  @Enumerated(EnumType.STRING)
-  @Column(name = "processing_status", nullable = false, length = 20)
-  private ProcessingStatus processingStatus = ProcessingStatus.PENDING;
+    /**
+     * Estratégia de eliminação aplicada.
+     */
+    @Enumerated(EnumType.STRING)
+    @Column(name = "erasure_strategy", nullable = false, length = 30)
+    private ErasureStrategy erasureStrategy;
 
-  /**
-   * Timestamp da solicitação de eliminação.
-   */
-  @Column(name = "request_timestamp", nullable = false)
-  private LocalDateTime requestTimestamp;
+    /**
+     * Status do processamento de eliminação.
+     */
+    @Enumerated(EnumType.STRING)
+    @Column(name = "processing_status", nullable = false, length = 20)
+    private ProcessingStatus processingStatus = ProcessingStatus.PENDING;
 
-  /**
-   * Timestamp da conclusão da eliminação.
-   */
-  @Column(name = "completion_timestamp")
-  private LocalDateTime completionTimestamp;
+    /**
+     * Timestamp da solicitação de eliminação.
+     */
+    @Column(name = "request_timestamp", nullable = false)
+    private LocalDateTime requestTimestamp;
 
-  /**
-   * Motivo legal para a eliminação.
-   */
-  @Column(name = "legal_reason", length = 500)
-  private String legalReason;
+    /**
+     * Timestamp da conclusão da eliminação.
+     */
+    @Column(name = "completion_timestamp")
+    private LocalDateTime completionTimestamp;
 
-  /**
-   * Estratégia de eliminação de dados pessoais.
-   */
-  public enum ErasureStrategy {
-    DELETE,      // Exclusão física
-    ANONYMIZE,   // Anonimização
-    BLOCK,       // Bloqueio
-    CRYPTO_SHRED // Cripto-shredding
-  }
+    /**
+     * Motivo legal para a eliminação.
+     */
+    @Column(name = "legal_reason", length = 500)
+    private String legalReason;
 
-  /**
-   * Status do processamento de eliminação.
-   */
-  public enum ProcessingStatus {
-    PENDING,     // Pendente de processamento
-    IN_PROGRESS, // Em processamento
-    COMPLETED,   // Concluído
-    FAILED       // Falhou
-  }
+    /**
+     * Estratégia de eliminação de dados pessoais.
+     */
+    public enum ErasureStrategy {
+        DELETE,      // Exclusão física
+        ANONYMIZE,   // Anonimização
+        BLOCK,       // Bloqueio
+        CRYPTO_SHRED // Cripto-shredding
+    }
 
-  /**
-   * Marca a eliminação como concluída.
-   */
-  public void complete() {
-    this.processingStatus = ProcessingStatus.COMPLETED;
-    this.completionTimestamp = LocalDateTime.now();
-  }
+    /**
+     * Status do processamento de eliminação.
+     */
+    public enum ProcessingStatus {
+        PENDING,     // Pendente de processamento
+        IN_PROGRESS, // Em processamento
+        COMPLETED,   // Concluído
+        FAILED       // Falhou
+    }
 
-  /**
-   * Marca a eliminação como falhada.
-   */
-  public void fail() {
-    this.processingStatus = ProcessingStatus.FAILED;
-  }
+    /**
+     * Marca a eliminação como concluída.
+     */
+    public void complete() {
+        this.processingStatus = ProcessingStatus.COMPLETED;
+        this.completionTimestamp = LocalDateTime.now();
+    }
+
+    /**
+     * Marca a eliminação como falhada.
+     */
+    public void fail() {
+        this.processingStatus = ProcessingStatus.FAILED;
+    }
 }

@@ -64,10 +64,10 @@ public final class LogOperationTranslator {
     }
 
     /**
-     * Business rule message keys
+     * Business rules message keys
      */
     public static final class RULE {
-        public static final String OPERACAO_NAO_PERMITIDA = "log.operation.rule.operacao.nao.permitida";
+        public static final String OPERACAO_NAO_PERMITIDA = "log.operation.rules.operacao.nao.permitida";
     }
 
     /**

@@ -2,6 +2,7 @@ package com.ia.core.security.lgpd.service;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+import com.ia.core.security.service.lgpd.RevocationPropagationService;
 import org.junit.jupiter.api.Test;
 
 /**

@@ -7,6 +7,8 @@ import com.ia.core.model.specification.SearchSpecification;
 import com.ia.core.security.model.functionality.Functionality;
 import com.ia.core.security.service.authorization.CoreAuthorizationManager;
 import com.ia.core.security.service.model.functionality.FunctionalityManager;
+import com.ia.core.security.service.lgpd.AuditContext;
+import com.ia.core.security.service.lgpd.AuditHandlerChain;
 import com.ia.core.service.DeleteBaseService;
 import com.ia.core.service.annotations.TransactionalWrite;
 import com.ia.core.service.dto.DTO;
@@ -14,8 +16,10 @@ import com.ia.core.service.dto.entity.AbstractBaseEntityDTO;
 import com.ia.core.service.dto.filter.FilterRequestDTO;
 import com.ia.core.service.dto.filter.OperatorDTO;
 import com.ia.core.service.dto.request.SearchRequestDTO;
+import com.ia.core.service.event.CrudOperationType;
 import com.ia.core.service.exception.ServiceException;
 import com.ia.core.service.repository.BaseEntityRepository;
+import com.ia.core.service.util.JsonUtil;
 import org.springframework.data.domain.Pageable;
 
 import java.util.Collections;
@@ -83,14 +87,42 @@ public interface DeleteSecuredBaseService<T extends BaseEntity, D extends DTO<?>
                 .map(BaseEntity::getId)
                 .orElse(null);
 
-            if (id != null) {
+                if (id != null) {
                 ServiceException ex = new ServiceException();
                 try {
-                    D dto = getLogOperationService().logBeforeDelete(id, getRepository(),
-                        getMapper());
+                    // Captura do DTO a excluir (mesma captura do antigo
+                    // logBeforeDelete do LogOperationService) para o oldValue;
+                    // o LogOperationHandler grava o contexto após a exclusão —
+                    // substitui logBeforeDelete/logAfterDelete, sem trilha duplicada.
+                    T deletedModel = getRepository().findById(id)
+                        .orElseThrow(() -> new IllegalArgumentException("Entity not found with id: " + id));
+                    D dto = getMapper().toDTO(deletedModel);
+
                     DeleteBaseService.super.delete(id);
-                    getLogOperationService().logAfterDelete(dto, getRepository(),
-                        getMapper());
+
+                    // Executa cadeia de handlers de auditoria (LogOperation + LGPD) somente
+                    // após a exclusão efetiva, na mesma transação/sessão do delete
+                    // (@TransactionalWrite REQUIRED em delete(Long)): se a exclusão falhar,
+                    // nenhum log é gravado; se a cadeia falhar, a exceção relançada abaixo
+                    // desfaz exclusão + logs conjuntamente.
+                    var auditChain = getAuditHandlerChain();
+                    if (auditChain != null && dto != null && getContextBuilder() != null) {
+                        AuditContext<D> context = getContextBuilder().newContext(
+                            dto,
+                            dto.getClass().getSimpleName(),
+                            id,
+                            com.ia.core.service.event.CrudOperationType.DELETED
+                        );
+                        context.setDto(dto);
+                        context.setOldValue(JsonUtil.toJson(dto));
+                        context.setNewValue(null);
+                        context.setDataAffected(null);
+                        context.setLegalBasis(null);
+                        context.setExecutionContext("DeleteSecuredBaseService.delete");
+                        context.setSourceIp(null);
+
+                        auditChain.execute(context);
+                    }
                 } catch (Exception e) {
                     ex.add(e);
                 }

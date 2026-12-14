@@ -2,6 +2,10 @@ package com.ia.core.security.service;
 
 import com.ia.core.model.BaseEntity;
 import com.ia.core.security.service.authorization.CoreAuthorizationManager;
+import com.ia.core.security.service.lgpd.LgpdAuditHandler;
+import com.ia.core.security.service.lgpd.AuditHandlerChain;
+import com.ia.core.security.service.lgpd.ContextBuilder;
+import com.ia.core.security.service.log.operation.AuditSink;
 import com.ia.core.security.service.log.operation.LogOperationService;
 import com.ia.core.service.dto.DTO;
 import com.ia.core.service.event.CrudOperationType;
@@ -106,6 +110,10 @@ public abstract class CrudSecuredBaseService<T extends BaseEntity, D extends DTO
          * @param translator           tradutor para internacionalização
          * @param authorizationManager gerenciador de autorização
          * @param logOperationService  serviço de operação de log
+         * @param auditSink            porta de escrita de auditoria (pode ser decorada com LGPD)
+         * @param lgpdAuditHandler     handler LGPD para detecção de dados pessoais em DTOs
+         * @param auditHandlerChain    cadeia de handlers de auditoria
+         * @param contextBuilder       builder para criar contextos de auditoria
          * @param validators           lista de validadores
          * @param eventPublisher       publicador de eventos de aplicação
          */
@@ -115,11 +123,15 @@ public abstract class CrudSecuredBaseService<T extends BaseEntity, D extends DTO
                                             Translator translator,
                                             CoreAuthorizationManager authorizationManager,
                                             LogOperationService logOperationService,
+                                            AuditSink auditSink,
+                                            LgpdAuditHandler lgpdAuditHandler,
+                                            AuditHandlerChain auditHandlerChain,
+                                            ContextBuilder contextBuilder,
                                             List<IServiceValidator<D>> validators,
                                             ApplicationEventPublisher eventPublisher) {
             super(repository, mapper, searchRequestMapper, translator,
                 authorizationManager,
-                logOperationService, eventPublisher);
+                logOperationService, auditSink, lgpdAuditHandler, auditHandlerChain, contextBuilder, eventPublisher);
             this.validators = validators;
         }
 
