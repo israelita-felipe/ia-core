@@ -1,5 +1,5 @@
 ---
-name: implementing-business-rule-chain
+name: implementing-business-rules-chain
 description: >-
   Implementing reusable and composable business rules using the Business Rule Chain pattern
   to combine multiple validation rules with sequential execution, conditional stopping,
@@ -143,10 +143,10 @@ public class PessoaService extends DefaultSecuredBaseService<Pessoa, PessoaDTO> 
     @Override
     public PessoaDTO save(PessoaDTO dto) {
         log.debug("Salvando pessoa com email: {}", dto.getEmail());
-        
-        // Execute rule chain before saving
+
+        // Execute rules chain before saving
         ruleChain.validate(dto);
-        
+
         Pessoa entity = getConfig().getMapper().toEntity(dto);
         Pessoa saved = getRepository().save(entity);
         return getConfig().getMapper().toDTO(saved);
@@ -178,7 +178,7 @@ public class MaiorIdadeRule implements BusinessRule<PessoaDTO> {
     public void validate(PessoaDTO dto, ValidationResult result) {
         long idade = ChronoUnit.YEARS.between(dto.getDataNascimento(), LocalDate.now());
         if (idade < 18) {
-            result.addError("dataNascimento", 
+            result.addError("dataNascimento",
                 getTranslator().get(PessoaTranslator.ERROR.MENOR_IDADE));
         }
     }

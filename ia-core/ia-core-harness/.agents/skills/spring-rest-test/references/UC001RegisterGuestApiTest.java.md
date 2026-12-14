@@ -39,8 +39,8 @@ import static org.assertj.core.api.Assertions.assertThat;
  * - Class name UC<id><PascalCaseUseCaseName>ApiTest, every test method annotated @UseCase
  * - Full stack: controller → service → persistence → Testcontainers database, nothing mocked
  * - Asserts what the client relies on: status, Location where the Handover lists it, JSON field names and formats, the Problem Details body
- *   of each rejection — and, as the integration layer, every business rule with its allowed and its rejected
- *   request at the boundary the rule names
+ *   of each rejection — and, as the integration layer, every business rules with its allowed and its rejected
+ *   request at the boundary the rules names
  * - Fixtures come from the Flyway test migration src/test/resources/db/migration/R__uc001_register_guest.sql:
  *     insert into guest (id, version, first_name, last_name, email, birth_date, registered_at)
  *     values (nextval('guest_seq'), 0, 'Alice', 'Example', 'alice@example.com', date '1985-01-01',

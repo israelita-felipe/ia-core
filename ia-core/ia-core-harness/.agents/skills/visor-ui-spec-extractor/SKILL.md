@@ -11,7 +11,7 @@ tools:
   - Glob
   - List
 schema_version: "1"
-protocol: rule
+protocol: rules
 readonly: true
 metadata:
   version: "1.0.0"

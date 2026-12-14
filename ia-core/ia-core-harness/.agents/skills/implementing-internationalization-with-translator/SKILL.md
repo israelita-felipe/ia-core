@@ -89,7 +89,7 @@ public final class PessoaTranslator {
     }
 
     public static final class RULE {
-        public static final String EMAIL_UNICO = "pessoa.rule.email.unico";
+        public static final String EMAIL_UNICO = "pessoa.rules.email.unico";
     }
 
     public static final class MESSAGE {

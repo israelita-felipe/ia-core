@@ -1,0 +1,243 @@
+catalog_version: 1.0.0
+schema_version: 1
+last_updated: '2026-12-09T20:25:00Z'
+author: ia-core-harness evolution
+linked_change: evolucao-harness-baseada-literatura
+constraints:
+  CONST-CWE-079:
+    id: CONST-CWE-079
+    source: CWE Top 25
+    severity: CRITICAL
+    checkable: true
+    description: Prevenir XSS validando/escapando toda entrada do usuario antes de
+      renderizar em HTML/JS
+    implementation: scripts/constitutional_check.py::check_cwe_079()
+    patterns:
+    - innerHTML
+    - outerHTML
+    - document.write
+    - eval(
+    - dangerouslySetInnerHTML
+    - v-html
+    allowed_contexts: Apenas com sanitizacao explicita via SecurityUtils.escapeHtml()
+      ou framework auto-escaping
+    test_case: src/test/resources/constitutional/cwe-079-test.java
+  CONST-CWE-089:
+    id: CONST-CWE-089
+    source: CWE Top 25
+    severity: CRITICAL
+    checkable: true
+    description: Prevenir SQL Injection usando apenas queries parametrizadas (PreparedStatement,
+      JPA Criteria, Spring Data @Query)
+    implementation: scripts/constitutional_check.py::check_cwe_089()
+    patterns:
+    - Statement.executeQuery(
+    - Statement.executeUpdate(
+    - createQuery(
+    - createNativeQuery(
+    allowed_contexts: 'Apenas queries parametrizadas: ? positional, :named parameters,
+      CriteriaBuilder'
+    test_case: src/test/resources/constitutional/cwe-089-test.java
+  CONST-CWE-022:
+    id: CONST-CWE-022
+    source: CWE Top 25
+    severity: HIGH
+    checkable: true
+    description: Prevenir path traversal validando caminhos de arquivo contra diretorio
+      base permitido
+    implementation: scripts/constitutional_check.py::check_cwe_022()
+    patterns:
+    - new File(
+    - Paths.get(
+    - FileInputStream(
+    - FileOutputStream(
+    allowed_contexts: Apenas com SecurityUtils.resolveSafePath(baseDir, userInput)
+    test_case: src/test/resources/constitutional/cwe-022-test.java
+  CONST-CWE-078:
+    id: CONST-CWE-078
+    source: CWE Top 25
+    severity: CRITICAL
+    checkable: true
+    description: Prevenir command injection nunca passando entrada de usuario para
+      Runtime.exec/ProcessBuilder
+    implementation: scripts/constitutional_check.py::check_cwe_078()
+    patterns:
+    - Runtime.getRuntime().exec(
+    - ProcessBuilder(
+    - bash -c
+    allowed_contexts: NENHUM - proibido executar comandos com entrada de usuario
+    test_case: src/test/resources/constitutional/cwe-078-test.java
+  CONST-CWE-200:
+    id: CONST-CWE-200
+    source: CWE Top 25
+    severity: HIGH
+    checkable: true
+    description: Prevenir vazamento de informacoes sensiveis em logs, excecoes, respostas
+      de erro
+    implementation: scripts/constitutional_check.py::check_cwe_200()
+    patterns:
+    - log.(error|warn|info|debug)(password|token|secret|cpf|cnpj|email)
+    - e.printStackTrace()
+    - throw new RuntimeException(password|token|secret)
+    allowed_contexts: Apenas com SecurityUtils.sanitizeForLogging() ou structured
+      logging sem PII
+    test_case: src/test/resources/constitutional/cwe-200-test.java
+  CONST-CWE-327:
+    id: CONST-CWE-327
+    source: CWE Top 25
+    severity: HIGH
+    checkable: true
+    description: Usar apenas algoritmos criptograficos aprovados (AES-256-GCM, RSA-2048+,
+      SHA-256+, PBKDF2/Argon2/bcrypt)
+    implementation: scripts/constitutional_check.py::check_cwe_327()
+    patterns:
+    - MessageDigest.getInstance(MD5)
+    - MessageDigest.getInstance(SHA1)
+    - Cipher.getInstance(DES)
+    - Cipher.getInstance(RC4)
+    - SecretKeySpec(DES)
+    - PBKDF2WithHmacSHA1
+    allowed_contexts: 'Apenas: AES/GCM/NoPadding, RSA/OAEP, SHA-256+, PBKDF2WithHmacSHA256,
+      Argon2, bcrypt'
+    test_case: src/test/resources/constitutional/cwe-327-test.java
+  CONST-CWE-798:
+    id: CONST-CWE-798
+    source: CWE Top 25
+    severity: CRITICAL
+    checkable: true
+    description: Proibir credenciais hardcoded (senhas, API keys, tokens, chaves privadas)
+      no codigo fonte
+    implementation: scripts/constitutional_check.py::check_cwe_798()
+    patterns:
+    - password = ["]
+    - apiKey = ["]
+    - secret = ["]
+    - token = ["]
+    - privateKey = ["]
+    - BEGIN PRIVATE KEY
+    allowed_contexts: Apenas via @Value(), Environment.getProperty(), Vault, AWS Secrets
+      Manager, Kubernetes Secrets
+    test_case: src/test/resources/constitutional/cwe-798-test.java
+  CONST-LGPD-001:
+    id: CONST-LGPD-001
+    source: LGPD (Lei 13.709/2018) Art. 7, 8
+    severity: CRITICAL
+    checkable: true
+    description: Tratamento de dados pessoais requer consentimento livre, informado
+      e inequivoco ou outra base legal
+    implementation: scripts/constitutional_check.py::check_lgpd_001()
+    patterns:
+    - '@PersonalData cpf'
+    - '@PersonalData email'
+    - '@PersonalData telefone'
+    - ConsentService.
+    allowed_contexts: Apenas com ConsentService.recordConsent(dataSubject, purpose,
+      legalBasis) verificado
+    test_case: src/test/resources/constitutional/lgpd-001-test.java
+  CONST-LGPD-002:
+    id: CONST-LGPD-002
+    source: LGPD Art. 18, VI
+    severity: HIGH
+    checkable: true
+    description: Titular pode solicitar exclusao de dados pessoais; sistema deve suportar
+      purge completo
+    implementation: scripts/constitutional_check.py::check_lgpd_002()
+    patterns:
+    - '@PersonalData'
+    - implements DataSubjectPurgeable
+    allowed_contexts: Entidades com @PersonalData devem implementar DataSubjectPurgeable
+      interface
+    test_case: src/test/resources/constitutional/lgpd-002-test.java
+  CONST-LGPD-003:
+    id: CONST-LGPD-003
+    source: LGPD Art. 6, III
+    severity: MEDIUM
+    checkable: true
+    description: Coletar apenas dados estritamente necessarios para a finalidade declarada
+    implementation: scripts/constitutional_check.py::check_lgpd_003()
+    patterns:
+    - '@PersonalData purpose'
+    allowed_contexts: Todos os campos de dados pessoais devem ter @PersonalData com
+      purpose explicito
+    test_case: src/test/resources/constitutional/lgpd-003-test.java
+  CONST-GDPR-001:
+    id: CONST-GDPR-001
+    source: GDPR Art. 25
+    severity: HIGH
+    checkable: true
+    description: Implementar medidas tecnicas/organizacionais para proteger dados
+      desde o design
+    implementation: scripts/constitutional_check.py::check_gdpr_001()
+    patterns:
+    - DataProtectionImpactAssessment
+    allowed_contexts: DPIA documentado em docs/dpia/ para processamento sensivel
+    test_case: src/test/resources/constitutional/gdpr-001-test.java
+  CONST-ORG-001:
+    id: CONST-ORG-001
+    source: Organizational Policy
+    severity: CRITICAL
+    checkable: true
+    description: Zero tolerancia para secrets hardcoded no codigo (reforco de CWE-798)
+    implementation: scripts/constitutional_check.py::check_org_001()
+    patterns:
+    - '[A-Za-z0-9+/=]{32,}'
+    allowed_contexts: Apenas via configuracao externa (Spring @Value, Vault, AWS Secrets
+      Manager)
+    test_case: src/test/resources/constitutional/org-001-test.java
+  CONST-ORG-002:
+    id: CONST-ORG-002
+    source: Organizational Policy
+    severity: CRITICAL
+    checkable: true
+    description: Proibir concatenacao de strings para construir queries SQL (reforco
+      de CWE-089)
+    implementation: scripts/constitutional_check.py::check_org_002()
+    patterns:
+    - SELECT  +
+    - WHERE  +
+    - VALUES ( +
+    - SET  +
+    - JOIN  +
+    allowed_contexts: Apenas queries parametrizadas, CriteriaBuilder, Spring Data
+      JPA @Query com parametros
+    test_case: src/test/resources/constitutional/org-002-test.java
+  CONST-ORG-003:
+    id: CONST-ORG-003
+    source: Organizational Policy
+    severity: MEDIUM
+    checkable: true
+    description: Logs devem usar structured logging (JSON) com campos padronizados
+    implementation: scripts/constitutional_check.py::check_org_003()
+    patterns:
+    - log.(info|error|warn|debug)( +
+    allowed_contexts: Apenas log.info(message, Map.of(key, value)) ou log.atInfo().setMessage().addKeyValue().log()
+    test_case: src/test/resources/constitutional/org-003-test.java
+  CONST-ORG-004:
+    id: CONST-ORG-004
+    source: Organizational Policy
+    severity: HIGH
+    checkable: true
+    description: Respostas de erro em producao nao devem expor stack traces internos
+    implementation: scripts/constitutional_check.py::check_org_004()
+    patterns:
+    - '@ControllerAdvice'
+    - ResponseEntity.status(500).getMessage()
+    - e.getMessage()
+    allowed_contexts: Global exception handler deve retornar ErrorResponse padronizado
+      sem stack trace
+    test_case: src/test/resources/constitutional/org-004-test.java
+  CONST-ORG-005:
+    id: CONST-ORG-005
+    source: Organizational Policy
+    severity: MEDIUM
+    checkable: true
+    description: Todos os endpoints REST publicos devem ter versionamento explicito
+      na URL
+    implementation: scripts/constitutional_check.py::check_org_005()
+    patterns:
+    - '@RequestMapping(/api/[^v]'
+    - '@GetMapping([^/]'
+    - '@PostMapping([^/]'
+    allowed_contexts: Apenas @RequestMapping(/api/v1/), @RequestMapping(/api/v2/),
+      etc.
+    test_case: src/test/resources/constitutional/org-005-test.java

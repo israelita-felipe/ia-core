@@ -1,0 +1,164 @@
+name: Constitutional Checks
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+
+jobs:
+  constitutional-checks:
+    name: Constitutional Constraints Validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # Needed for git history analysis
+      
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+          cache: maven
+      
+      - name: Cache Maven packages
+        uses: actions/cache@v4
+        with:
+          path: ~/.m2
+          key: ${{ runner.os }}-m2-${{ hashFiles('**/pom.xml') }}
+          restore-keys: ${{ runner.os }}-m2
+      
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+      
+      - name: Install Python dependencies
+        run: |
+          pip install pyyaml --quiet
+      
+      - name: Run Constitutional Checks (All Changes)
+        run: |
+          python3 scripts/constitutional_check.py \
+            --root . \
+            --dir . \
+            --json \
+            --severity ALL \
+            --ci
+        env:
+          MAVEN_OPTS: "-Xmx2g"
+      
+      - name: Run Constitutional Checks on Changed Files (PR)
+        if: github.event_name == 'pull_request'
+        run: |
+          # Get changed Java files in PR
+          CHANGED_FILES=$(git diff --name-only origin/${{ github.base_ref }}...HEAD | grep '\.java$' || true)
+          if [ -n "$CHANGED_FILES" ]; then
+            echo "Changed Java files:"
+            echo "$CHANGED_FILES"
+            python3 scripts/constitutional_check.py \
+              --root . \
+              --files $CHANGED_FILES \
+              --json \
+              --severity ALL \
+              --ci
+          else
+            echo "No Java files changed in this PR"
+          fi
+        env:
+          MAVEN_OPTS: "-Xmx2g"
+      
+      - name: Upload Constitutional Check Report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: constitutional-check-report
+          path: |
+            constitutional-check-report.json
+          retention-days: 30
+      
+      - name: Comment PR with Results
+        if: github.event_name == 'pull_request' && failure()
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const reportPath = 'constitutional-check-report.json';
+            if (fs.existsSync(reportPath)) {
+              const report = JSON.parse(fs.readFileSync(reportPath, 'utf8'));
+              const violations = report.violations || [];
+              const criticalHigh = violations.filter(v => ['CRITICAL', 'HIGH'].includes(v.severity));
+              
+              let body = '## ❌ Constitutional Checks Failed\n\n';
+              body += `**Total violations:** ${violations.length}\n`;
+              body += `**CRITICAL/HIGH:** ${criticalHigh.length}\n\n`;
+              
+              if (criticalHigh.length > 0) {
+                body += '### CRITICAL/HIGH Violations:\n\n';
+                body += '| Constraint | File | Line | Severity | Message |\n';
+                body += '|------------|------|------|----------|---------|\n';
+                for (const v of criticalHigh) {
+                  body += `| ${v.constraint_id} | ${v.file} | ${v.line} | ${v.severity} | ${v.message.substring(0, 80)} |\n`;
+                }
+              }
+              
+              github.rest.issues.createComment({
+                issue_number: context.issue.number,
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                body: body
+              });
+            }
+
+  # Also run on schedule for comprehensive checks
+  scheduled-constitutional-checks:
+    name: Scheduled Constitutional Checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    if: github.repository == 'ia-core/ia-core-harness'
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+          cache: maven
+      
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+      
+      - name: Install Python dependencies
+        run: pip install pyyaml --quiet
+      
+      - name: Full Constitutional Scan
+        run: |
+          python3 scripts/constitutional_check.py \
+            --root . \
+            --dir . \
+            --json \
+            --severity ALL \
+            --ci
+        env:
+          MAVEN_OPTS: "-Xmx4g"
+      
+      - name: Upload Full Report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: scheduled-constitutional-report
+          path: constitutional-check-report.json
+          retention-days: 90

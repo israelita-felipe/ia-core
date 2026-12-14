@@ -236,7 +236,7 @@ public class ApiExceptionHandler extends ResponseEntityExceptionHandler {
 
     @ExceptionHandler(BusinessRuleException.class)
     ProblemDetail ruleViolated(BusinessRuleException e) {
-        return problem(HttpStatus.CONFLICT, "Business rule violated", e);
+        return problem(HttpStatus.CONFLICT, "Business rules violated", e);
     }
 
     // only when the service Handover lists the kind: an external system did not answer

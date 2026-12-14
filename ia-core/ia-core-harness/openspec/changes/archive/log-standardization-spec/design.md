@@ -29,7 +29,7 @@ Esta change padroniza o logging no ia-core adotando **OpenTelemetry Log Data Mod
 
 **Decisão**: Todos os logs estruturados seguem o modelo de dados OpenTelemetry (Timestamp, TraceId, SpanId, TraceFlags, SeverityText, SeverityNumber, Body, Resource, InstrumentationScope, Attributes, EventName).
 
-**Rationale**: 
+**Rationale**:
 - Padronização da indústria (CNCF graduated project)
 - Interoperabilidade com ELK, Loki, Datadog, Jaeger, Tempo
 - Base para LogAI, MoniLog, e futuras análises ML
@@ -41,7 +41,7 @@ Esta change padroniza o logging no ia-core adotando **OpenTelemetry Log Data Mod
 
 **Decisão**: Logs em produção usam JSON com Logstash Logback Encoder (Logback) ou JSONLayout (Log4j2). Desenvolvimento pode usar formato texto colorido.
 
-**Rationale**: 
+**Rationale**:
 - Parsing automatizado por agregadores
 - Schema validation possível
 - Extensível com campos customizados
@@ -79,11 +79,11 @@ Esta change padroniza o logging no ia-core adotando **OpenTelemetry Log Data Mod
 
 ### D-06: Auditoria Dupla: Banco (LogOperation) + Arquivo Imutável (JSON Lines + HMAC)
 
-**Decisão**: 
+**Decisão**:
 - **Banco**: Mantém `LogOperation` (ia-core-security-model) para auditoria transacional, queryável, integrada ao domínio
 - **Arquivo**: Novo appender `AUDIT_FILE` (JSON Lines, HMAC, retenção 7 anos, criptografia) para compliance LGPD, imutabilidade, exportação
 
-**Operações auditadas (arquivo)**: 
+**Operações auditadas (arquivo)**:
 - Autenticação/autorização (login, logout, token refresh, acesso negado)
 - Transações financeiras (quando houver módulo financeiro no ia-core)
 - LGPD: consentimento, exclusão, portabilidade
@@ -266,7 +266,7 @@ logging:
     level: DEBUG
     fields:
       - nlp.pipeline: stage (tokenize, parse, extract, classify), duration_ms
-      - antlr.parsing: grammar, rule, input_length, parse_tree_depth
+      - antlr.parsing: grammar, rules, input_length, parse_tree_depth
       - llm.skill: skill_name, input_tokens, output_tokens, confidence
       - grammar.query: reference, parsed_entities, resolution
 ```
@@ -355,7 +355,7 @@ logging:
         <groupId>org.slf4j</groupId>
         <artifactId>slf4j-api</artifactId>
     </dependency>
-    
+
     <!-- Logback Classic + Logstash Encoder -->
     <dependency>
         <groupId>ch.qos.logback</groupId>
@@ -366,7 +366,7 @@ logging:
         <artifactId>logstash-logback-encoder</artifactId>
         <version>7.4</version>
     </dependency>
-    
+
     <!-- Micrometer Tracing (correlation) -->
     <dependency>
         <groupId>io.micrometer</groupId>
@@ -376,13 +376,13 @@ logging:
         <groupId>io.zipkin.reporter2</groupId>
         <artifactId>zipkin-reporter-brave</artifactId>
     </dependency>
-    
+
     <!-- Context Propagation -->
     <dependency>
         <groupId>io.github.resilience4j</groupId>
         <artifactId>resilience4j-micrometer</artifactId>
     </dependency>
-    
+
     <!-- JSON Processing -->
     <dependency>
         <groupId>com.fasterxml.jackson.core</groupId>
@@ -392,7 +392,7 @@ logging:
         <groupId>com.fasterxml.jackson.datatype</groupId>
         <artifactId>jackson-datatype-jsr310</artifactId>
     </dependency>
-    
+
     <!-- Testing -->
     <dependency>
         <groupId>org.springframework.boot</groupId>
@@ -411,14 +411,14 @@ O `ia-core-logging` fornece `LoggingAutoConfiguration` que programa este Logback
     <!-- Properties -->
     <property name="LOG_PATTERN" value="%d{yyyy-MM-dd'T'HH:mm:ss.SSSXXX} [%thread] %-5level %logger{36} - %msg%n"/>
     <property name="JSON_PATTERN" value=""/>
-    
+
     <!-- Standard Console Appender (dev) -->
     <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
         <encoder>
             <pattern>${LOG_PATTERN}</pattern>
         </encoder>
     </appender>
-    
+
     <!-- Structured JSON Appender (prod) -->
     <appender name="JSON_FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
         <file>${LOG_PATH:-/var/log/ia-core}/application.json</file>
@@ -441,7 +441,7 @@ O `ia-core-logging` fornece `LoggingAutoConfiguration` que programa este Logback
             <customFields>{"service.name":"${SERVICE_NAME:-ia-core}","service.namespace":"ia-core"}</customFields>
         </encoder>
     </appender>
-    
+
     <!-- Audit Log Appender (immutable, HMAC) — complementa LogOperation em banco -->
     <appender name="AUDIT_FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
         <file>${LOG_PATH:-/var/log/ia-core}/audit.json</file>
@@ -456,7 +456,7 @@ O `ia-core-logging` fornece `LoggingAutoConfiguration` que programa este Logback
             <customFields>{"service.name":"${SERVICE_NAME:-ia-core}","service.namespace":"ia-core","log.type":"audit"}</customFields>
         </encoder>
     </appender>
-    
+
     <!-- Async Wrappers for Performance -->
     <appender name="ASYNC_JSON" class="ch.qos.logback.classic.AsyncAppender">
         <queueSize>8192</queueSize>
@@ -464,25 +464,25 @@ O `ia-core-logging` fornece `LoggingAutoConfiguration` que programa este Logback
         <neverBlock>true</neverBlock>
         <appender-ref ref="JSON_FILE"/>
     </appender>
-    
+
     <appender name="ASYNC_AUDIT" class="ch.qos.logback.classic.AsyncAppender">
         <queueSize>4096</queueSize>
         <discardingThreshold>0</discardingThreshold>
         <neverBlock>true</neverBlock>
         <appender-ref ref="AUDIT_FILE"/>
     </appender>
-    
+
     <!-- Root Logger -->
     <root level="INFO">
         <appender-ref ref="CONSOLE"/>
         <appender-ref ref="ASYNC_JSON"/>
     </root>
-    
+
     <!-- Audit Logger (separate hierarchy) -->
     <logger name="AUDIT" level="INFO" additivity="false">
         <appender-ref ref="ASYNC_AUDIT"/>
     </logger>
-    
+
     <!-- Module-specific levels -->
     <logger name="com.ia.core.model" level="INFO"/>
     <logger name="com.ia.core.service" level="INFO"/>
@@ -491,7 +491,7 @@ O `ia-core-logging` fornece `LoggingAutoConfiguration` que programa este Logback
     <logger name="com.ia.core.grammar" level="DEBUG"/>
     <logger name="com.ia.core.nlp" level="DEBUG"/>
     <logger name="com.ia.core.security" level="INFO"/>
-    
+
     <!-- Hibernate SQL (slow query logging via datasource-proxy) -->
     <logger name="org.hibernate.SQL" level="WARN"/>
     <logger name="org.hibernate.type.descriptor.sql.BasicBinder" level="WARN"/>
@@ -506,27 +506,27 @@ O `application-actuator.yml` já usa `%X{correlationId}` no pattern. Este filtro
 @Component
 @Order(Ordered.HIGHEST_PRECEDENCE)
 public class CorrelationIdFilter extends OncePerRequestFilter {
-    
+
     private static final String TRACE_PARENT_HEADER = "traceparent";
     private static final String TRACE_STATE_HEADER = "tracestate";
     private static final String CORRELATION_ID_HEADER = "x-correlation-id";
-    
+
     @Override
-    protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain) 
+    protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain)
             throws ServletException, IOException {
-        
+
         String traceId = extractTraceId(request);
         String spanId = extractSpanId(request);
-        
+
         try (var scope = LogContext.withTraceId(traceId).withSpanId(spanId).open()) {
             // Adiciona headers de resposta para propagação
             response.addHeader(CORRELATION_ID_HEADER, traceId); // compatibilidade
             response.addHeader(TRACE_PARENT_HEADER, buildTraceParent(traceId, spanId));
-            
+
             filterChain.doFilter(request, response);
         }
     }
-    
+
     private String extractTraceId(HttpServletRequest request) {
         String traceParent = request.getHeader(TRACE_PARENT_HEADER);
         if (traceParent != null && traceParent.matches("^[0-9a-f]{2}-[0-9a-f]{32}-[0-9a-f]{16}-[0-9a-f]{2}$")) {
@@ -540,7 +540,7 @@ public class CorrelationIdFilter extends OncePerRequestFilter {
         // Gera novo trace-id se não presente
         return UUID.randomUUID().toString().replace("-", "").toLowerCase();
     }
-    
+
     private String extractSpanId(HttpServletRequest request) {
         String traceParent = request.getHeader(TRACE_PARENT_HEADER);
         if (traceParent != null && traceParent.matches("^[0-9a-f]{2}-[0-9a-f]{32}-[0-9a-f]{16}-[0-9a-f]{2}$")) {
@@ -548,7 +548,7 @@ public class CorrelationIdFilter extends OncePerRequestFilter {
         }
         return UUID.randomUUID().toString().replace("-", "").substring(0, 16).toLowerCase();
     }
-    
+
     private String buildTraceParent(String traceId, String spanId) {
         return String.format("00-%s-%s-01", traceId, spanId);
     }
@@ -562,23 +562,23 @@ Wrapper type-safe sobre SLF4J que injeta campos OTel via MDC. Evolui o uso diret
 ```java
 @Slf4j
 public class StructuredLogger {
-    
+
     private final Logger delegate;
     private final String instrumentationScope;
-    
+
     public StructuredLogger(Class<?> clazz) {
         this.delegate = LoggerFactory.getLogger(clazz);
         this.instrumentationScope = clazz.getName();
     }
-    
+
     public void info(String eventName, String message, Object... keyValues) {
         logWithContext(Level.INFO, 9, eventName, message, keyValues);
     }
-    
+
     public void warn(String eventName, String message, Object... keyValues) {
         logWithContext(Level.WARN, 13, eventName, message, keyValues);
     }
-    
+
     public void error(String eventName, String message, Throwable throwable, Object... keyValues) {
         logWithContext(Level.ERROR, 17, eventName, message, keyValues);
         if (throwable != null) {
@@ -589,24 +589,24 @@ public class StructuredLogger {
             MDC.remove("error.message");
         }
     }
-    
+
     public void debug(String eventName, String message, Object... keyValues) {
         logWithContext(Level.DEBUG, 5, eventName, message, keyValues);
     }
-    
+
     public void trace(String eventName, String message, Object... keyValues) {
         logWithContext(Level.TRACE, 1, eventName, message, keyValues);
     }
-    
+
     private void logWithContext(Level level, int severityNumber, String eventName, String message, Object[] keyValues) {
         Map<String, Object> attributes = buildAttributes(keyValues);
         attributes.put("event_name", eventName);
         attributes.put("severity_number", severityNumber);
         attributes.put("instrumentation_scope", instrumentationScope);
-        
+
         // Adiciona ao MDC para encoder JSON
         attributes.forEach((k, v) -> MDC.put(k, String.valueOf(v)));
-        
+
         try {
             switch (level.toInt()) {
                 case Level.INFO_INT -> delegate.info(message);
@@ -619,7 +619,7 @@ public class StructuredLogger {
             attributes.keySet().forEach(MDC::remove);
         }
     }
-    
+
     private Map<String, Object> buildAttributes(Object[] keyValues) {
         Map<String, Object> map = new LinkedHashMap<>();
         for (int i = 0; i < keyValues.length; i += 2) {
@@ -638,8 +638,8 @@ public class StructuredLogger {
 log.info("Dízimo confirmado: dizimistaId={}, valor={}", dizimistaId, valor);
 
 // Depois (StructuredLogger injetado via construtor)
-structuredLogger.info("dizimo.confirmado", "Dízimo confirmado", 
-    "dizimista_id", dizimistaId, 
+structuredLogger.info("dizimo.confirmado", "Dízimo confirmado",
+    "dizimista_id", dizimistaId,
     "valor", valor,
     "payment_method", "PIX");
 ```
@@ -651,16 +651,16 @@ Integra com `LogOperationService` existente (ia-core-security-service) e adicion
 ```java
 @Component
 public class AuditLogger {
-    
+
     private static final Logger AUDIT_LOG = LoggerFactory.getLogger("AUDIT");
     private final HmacSigner hmacSigner;
     private final LogOperationService logOperationService; // existente
-    
+
     public void log(AuditEvent event) {
         // 1. Persiste no banco via LogOperation existente (transacional, queryável)
         LogOperationDTO logOperation = toLogOperationDTO(event);
         logOperationService.save(logOperation);
-        
+
         // 2. Escreve no arquivo imutável (compliance, exportação, HMAC)
         Map<String, Object> auditData = Map.of(
             "audit.timestamp", Instant.now().toString(),
@@ -675,13 +675,13 @@ public class AuditLogger {
             "audit.after", event.getAfterState(),
             "audit.metadata", event.getMetadata()
         );
-        
+
         // Adiciona HMAC para integridade
         String payload = JsonUtil.toJson(auditData);
         String hmac = hmacSigner.sign(payload);
         auditData.put("audit.hmac", hmac);
         auditData.put("audit.hmac_algorithm", "HmacSHA256");
-        
+
         // Log via MDC para encoder JSON
         auditData.forEach((k, v) -> MDC.put(k, String.valueOf(v)));
         try {
@@ -690,7 +690,7 @@ public class AuditLogger {
             auditData.keySet().forEach(MDC::remove);
         }
     }
-    
+
     private LogOperationDTO toLogOperationDTO(AuditEvent event) {
         return LogOperationDTO.builder()
             .dateTimeOperation(LocalDateTime.now())

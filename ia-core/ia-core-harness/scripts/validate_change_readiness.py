@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 import re
 import shutil
 import subprocess
@@ -12,6 +13,10 @@ from pathlib import Path
 from pathlib import PurePosixPath
 
 from update_change_task import load_project_state
+
+# Import blast_radius classifier
+sys.path.insert(0, str(Path(__file__).parent))
+from blast_radius import classify_blast_radius, analyze_change_files
 
 
 TASK_RE = re.compile(r"^\s*[-*]\s+\[([ xX])\]\s+(T-\d{3})\b(.*)$")
@@ -105,6 +110,91 @@ def check_openspec(root: Path, change: str) -> list[str]:
     return [f"openspec validate falhou para {change}: {output or 'sem detalhes'}"]
 
 
+def check_blast_radius(root: Path, change: str) -> list[str]:
+    """Validate that the change has a blast radius classification recorded in state.json."""
+    failures: list[str] = []
+    change_dir = (root / "openspec" / "changes" / change).resolve()
+    
+    # Run blast radius classification
+    analysis = analyze_change_files(change_dir)
+    result = classify_blast_radius(analysis)
+    
+    # Check if state.json has blast_radius_gates section
+    try:
+        _, tracking = load_project_state(root / "state.json")
+    except (OSError, ValueError) as error:
+        failures.append(str(error))
+        return failures
+    
+    changes_tracking = tracking.get("changes", {})
+    change_tracking = changes_tracking.get(change, {})
+    blast_radius_gates = change_tracking.get("blast_radius_gates")
+    
+    if not blast_radius_gates:
+        failures.append(f"state.json.change_tracking.{change}.blast_radius_gates ausente; execute blast_radius.py para classificar")
+    else:
+        # Verify classification matches
+        recorded = blast_radius_gates.get("classification")
+        if recorded != result.classification:
+            failures.append(f"Blast radius divergente: state.json tem '{recorded}', classificação atual é '{result.classification}'")
+    
+    return failures
+
+
+def check_constitutional(root: Path, change: str) -> list[str]:
+    """Run constitutional checks on change-related files."""
+    failures: list[str] = []
+    
+    # Find the constitutional check script
+    script_path = root / "scripts" / "constitutional_check.py"
+    catalog_path = root / "docs" / "constitutional" / "constraints.yaml"
+    
+    if not script_path.exists():
+        failures.append(f"Constitutional check script não encontrado: {script_path}")
+        return failures
+    
+    if not catalog_path.exists():
+        failures.append(f"Constitutional catalog não encontrado: {catalog_path}")
+        return failures
+    
+    # Run constitutional check on change directory
+    change_dir = (root / "openspec" / "changes" / change).resolve()
+    if not change_dir.exists():
+        change_dir = (root / "openspec" / "changes" / "archive" / change).resolve()
+    
+    if not change_dir.exists():
+        failures.append(f"Change directory não encontrado para constitutional check: {change}")
+        return failures
+    
+    import subprocess
+    result = subprocess.run(
+        [
+            "python3", str(script_path),
+            "--catalog", str(catalog_path),
+            "--dir", str(change_dir),
+            "--root", str(root),
+            "--json",
+            "--severity", "CRITICAL"
+        ],
+        cwd=root,
+        text=True,
+        capture_output=True,
+        check=False,
+    )
+    
+    if result.returncode != 0:
+        try:
+            output = json.loads(result.stdout)
+            violations = output.get("violations", [])
+            for v in violations:
+                if v.get("severity") in ("CRITICAL", "HIGH"):
+                    failures.append(f"CONSTITUTIONAL VIOLATION: {v['constraint_id']} @ {v['file']}:{v['line']} - {v['message']}")
+        except json.JSONDecodeError:
+            failures.append(f"Constitutional check falhou: {result.stderr or result.stdout}")
+    
+    return failures
+
+
 def validate(root: Path, change: str, run_openspec: bool = True) -> list[str]:
     failures: list[str] = []
     if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", change):
@@ -120,6 +210,8 @@ def validate(root: Path, change: str, run_openspec: bool = True) -> list[str]:
         failures.append(f"spec OpenSpec ausente: {change}/spec.md ou {change}/specs/*/spec.md")
     if run_openspec and not failures:
         failures.extend(check_openspec(root, change))
+    failures.extend(check_blast_radius(root, change))
+    failures.extend(check_constitutional(root, change))
 
     tasks_path = change_dir / "tasks.md"
     if not tasks_path.is_file():

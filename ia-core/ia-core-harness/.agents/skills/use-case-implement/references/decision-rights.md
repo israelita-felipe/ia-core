@@ -3,9 +3,9 @@
 <!--
 Which decisions the AI agent takes alone during construction, which it asks about first, and which it never takes.
 /use-case-implement, its layer skills, and /use-case-test read this file; without it, they use the defaults of
-/use-case-implement, which this file starts as. Move a rule between "decides alone" and "asks first", reword it, or
-add one of your own. The rules under "never" always apply, also when this file leaves them out: you can add a rule
-there, not remove one. A decision no rule names is asked first.
+/use-case-implement, which this file starts as. Move a rules between "decides alone" and "asks first", reword it, or
+add one of your own. The rules under "never" always apply, also when this file leaves them out: you can add a rules
+there, not remove one. A decision no rules names is asked first.
 -->
 
 ## The agent decides alone

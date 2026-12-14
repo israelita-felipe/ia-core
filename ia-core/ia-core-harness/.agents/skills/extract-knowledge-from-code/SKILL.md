@@ -306,8 +306,8 @@ find <projectRoot> -name "*.md" -path "*/docs/*" | head -20
     "confianca": "confirmado",
     "adr_referencia": "ADR-018",
     "arquivos": [
-      "biblia-service/src/main/java/com/ia/biblia/service/rule/BusinessRule.java",
-      "biblia-service/src/main/java/com/ia/biblia/service/rule/PessoaValidationRule.java"
+      "biblia-service/src/main/java/com/ia/biblia/service/rules/BusinessRule.java",
+      "biblia-service/src/main/java/com/ia/biblia/service/rules/PessoaValidationRule.java"
     ]
   }
 ]

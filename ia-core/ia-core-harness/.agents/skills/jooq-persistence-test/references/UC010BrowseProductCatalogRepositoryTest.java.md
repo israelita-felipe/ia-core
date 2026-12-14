@@ -56,7 +56,7 @@ class UC010BrowseProductCatalogRepositoryTest {
     }
 
     // Only when persistence is the integration layer, or when nothing runs above it: otherwise the integration
-    // layer's tests own the business rule.
+    // layer's tests own the business rules.
     @Test
     @UseCase(id = "UC-010", businessRules = {"BR-001"})
     void never_returns_products_out_of_stock() {

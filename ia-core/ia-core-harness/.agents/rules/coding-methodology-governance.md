@@ -6,7 +6,7 @@ description: >-
 category: governance
 when_to_use: Antes, durante e depois de toda implementação, correção ou refatoração.
 schema_version: "1"
-protocol: rule
+protocol: rules
 readonly: true
 metadata:
   version: "1.0.0"
@@ -162,3 +162,57 @@ quando executável, comandos e resultados, limitações/gaps e estado da revisã
 O revisor deve verificar esses itens contra o diff. Ausência de evidência aplicável,
 teste falhando, contrato não aprovado, regressão ou violação de ADR/stack/Alethe
 **bloqueia a aprovação**; corrija e revise novamente antes de avançar OpenSpec.
+
+## Gate 7 — Blast Radius Gates: autoridade segue blast radius e reversibilidade
+
+Toda mudança DEVE ser classificada em exatamente uma de três categorias de blast radius
+antes de qualquer implementação, usando `scripts/blast_radius.py` com regras determinísticas:
+
+### HARD — Alto blast radius, baixa reversibilidade
+**Requer aprovação humana explícita antes de merge.**
+Critérios (qualquer um dispara):
+- Modifica root invariants: `BaseEntity`, `TSID`, `HasVersion`, ADRs core, `coding-methodology-governance.md`, `HARNESS.md`, `state.json`, `validate_change_readiness.py`, `update_change_task.py`, `archive_change.py`
+- Afeta segurança/autenticação: JWT, TokenRefresh, AuthenticationDetails, SecurityUtils, LoginView, Logout, Feign Interceptor, 401, SecurityContext, autorização
+- Quebra contratos públicos: remove/modifica endpoints REST (`@RequestMapping`, `@GetMapping`, etc.), interfaces públicas (`Repository`, `Service`, `Controller`), DTOs/Records/enums públicos, entidades JPA (`@Entity`, `@Table`, `@Column`, `@Id`, `@Version`)
+- Cria novo container boundary: novo módulo, novo package boundary
+
+**Workflow:** Classificação HARD → checkpoint humano obrigatório → aprovação registrada em `state.json.change_tracking.<change>.blast_radius_gates` → só então implementação.
+
+### SOFT — Médio blast radius, média reversibilidade
+**Requer review assíncrono (notificação), não bloqueia merge.**
+Critérios (qualquer um dispara):
+- Mudanças aditivas a contratos: novos endpoints, novos campos opcionais com default, novos parâmetros opcionais
+- Novo component boundary: nova feature, novo endpoint, nova entity, novo service (sem quebrar existentes)
+
+**Workflow:** Classificação SOFT → registra review assíncrono em `state.json` → prossegue implementação → review humano pós-merge.
+
+### AUTO — Baixo blast radius, alta reversibilidade
+**Prossegue sob engine policy, sem intervenção humana.**
+Critérios (todos devem se aplicar):
+- Apenas refatoração interna: `private`/`protected` members, `@Component`, `@Service`, `@Repository`, `@Configuration`, `impl` blocks
+- Testes, docs, formatação, lint, comments, README
+- Otimizações, cleanup, refactor sem impacto em contratos públicos
+- Adições puras a `provides` (novas funcionalidades sem modificar existentes)
+
+**Workflow:** Classificação AUTO → engine policy aprova automaticamente → registra em `state.json` → prossegue.
+
+### Regras de Classificação
+1. **Prioridade:** HARD > SOFT > AUTO (primeira correspondência vence)
+2. **Determinística:** `scripts/blast_radius.py` usa regras baseadas em AST e padrões textuais, sem LLM
+3. **Validação:** `validate_change_readiness.py` bloqueia implementação se `state.json.change_tracking.<change>.blast_radius_gates` ausente ou classificação divergente
+4. **Registro:** Classificação, reasons, affected_components, confidence, timestamp salvos em `state.json.change_tracking.<change>.blast_radius_gates`
+5. **Migração:** `scripts/migrate_state_v2.py` classifica changes arquivadas retroativamente
+
+### Gate Checklists
+Templates em `templates/gate-checklists/`:
+- `HARD-checklist.md`: aprovação humana, evidence pack completo, rollback plan
+- `SOFT-checklist.md`: review assíncrono, evidence pack, monitoramento pós-merge
+- `AUTO-checklist.md`: engine policy, evidence pack automático, smoke tests
+
+## Rastreabilidade
+
+- Fonte canônica: `.agents/HARNESS.md`
+- Gate obrigatório: `.agents/rules/coding-methodology-governance.md`
+- Stack: `docs/architecture/stack.md`
+- ADRs: `docs/architecture/decisions/`
+- Scripts: `scripts/blast_radius.py`, `scripts/validate_change_readiness.py`, `scripts/migrate_state_v2.py`

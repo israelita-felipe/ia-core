@@ -99,13 +99,14 @@ def load_project_state(path: Path) -> tuple[dict[str, Any], dict[str, Any]]:
     if not isinstance(tracking, dict):
         raise ValueError("state.json deve conter change_tracking como objeto")
     if (
-        tracking.get("schema_version") != 1
+        not isinstance(tracking.get("schema_version"), int)
+        or tracking.get("schema_version") < 1
         or not isinstance(tracking.get("active_change"), str)
         or not isinstance(tracking.get("updated_at"), str)
         or not isinstance(tracking.get("changes"), dict)
     ):
         raise ValueError(
-            "state.json.change_tracking deve ter schema_version=1, active_change, updated_at e changes"
+            "state.json.change_tracking deve ter schema_version>=1, active_change, updated_at e changes"
         )
     return state, tracking
 

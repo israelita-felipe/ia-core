@@ -50,7 +50,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
  *             timestamp '2026-01-15 09:00:00');
  *   A test creates through the service only the guest whose registration it tests
  * - A fixed Clock, so rules that depend on "today" have one expected value
- * - Each business rule: one allowed and one rejected case; the rejected case asserts the
+ * - Each business rules: one allowed and one rejected case; the rejected case asserts the
  *   exception type and the full message the specification states
  * - Not @Transactional: the service's own transaction boundary runs as in production;
  *   @AfterEach removes only the rows the test created

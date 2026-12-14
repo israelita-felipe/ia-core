@@ -1,0 +1,141 @@
+{
+  "version": "1.0",
+  "project": "ia-core-harness",
+  "worker_specializations": {
+    "navigator": {
+      "description": "Code exploration: code_search, go_to_definition, call_graph, impact_analysis",
+      "tools": [
+        "code_search",
+        "go_to_definition",
+        "call_graph",
+        "impact_analysis",
+        "traceability_query"
+      ],
+      "model_preference": "codex",
+      "task_types": [
+        "exploration",
+        "code_search",
+        "impact_analysis",
+        "spec_mapping"
+      ],
+      "blast_radius_awareness": true,
+      "constitutional_checks": true
+    },
+    "editor": {
+      "description": "Code modification: auto_repair_editor, code_search, open_file, refactor_tools, tdd_runner",
+      "tools": [
+        "auto_repair_editor",
+        "code_search",
+        "open_file",
+        "refactor_tools",
+        "tdd_runner",
+        "pattern_applier",
+        "constitutional_check"
+      ],
+      "model_preference": "claude",
+      "task_types": [
+        "implementation",
+        "code_generation",
+        "refactoring",
+        "tdd"
+      ],
+      "blast_radius_awareness": true,
+      "constitutional_checks": true,
+      "tdd_mode": "red_green_refactor"
+    },
+    "qa-engineer": {
+      "description": "Quality validation: test_executor, static_analyzer, contract_checker, mutation_tester",
+      "tools": [
+        "test_executor",
+        "static_analyzer",
+        "contract_checker",
+        "mutation_tester",
+        "blast_radius_gate",
+        "evidence_pack_validator",
+        "traceability_verifier",
+        "constitutional_check"
+      ],
+      "model_preference": "codex",
+      "task_types": [
+        "validation",
+        "test_execution",
+        "static_analysis",
+        "contract_check",
+        "gate_verification"
+      ],
+      "blast_radius_awareness": true,
+      "constitutional_checks": true,
+      "validation_components": [
+        "V_stat",
+        "V_test",
+        "V_contract",
+        "V_arch"
+      ]
+    },
+    "executor": {
+      "description": "Sandboxed execution: sandboxed_test_runner, container_pool_manager, secret_scanner",
+      "tools": [
+        "sandboxed_test_runner",
+        "container_pool_manager",
+        "secret_scanner",
+        "coverage_collector",
+        "database_provisioner",
+        "resource_monitor"
+      ],
+      "model_preference": "codex",
+      "task_types": [
+        "execution",
+        "test_execution_in_sandbox",
+        "mutation_testing",
+        "integration_testing"
+      ],
+      "blast_radius_awareness": true,
+      "constitutional_checks": false,
+      "isolation": "testcontainers_docker"
+    }
+  },
+  "routing_rules": {
+    "default_specialization": "editor",
+    "task_type_mapping": {
+      "exploration": "navigator",
+      "code_search": "navigator",
+      "impact_analysis": "navigator",
+      "spec_mapping": "navigator",
+      "implementation": "editor",
+      "code_generation": "editor",
+      "refactoring": "editor",
+      "tdd": "editor",
+      "validation": "qa-engineer",
+      "test_execution": "qa-engineer",
+      "static_analysis": "qa-engineer",
+      "contract_check": "qa-engineer",
+      "gate_verification": "qa-engineer",
+      "execution": "executor",
+      "test_execution_in_sandbox": "executor",
+      "mutation_testing": "executor",
+      "integration_testing": "executor"
+    }
+  },
+  "blast_radius_gates": {
+    "HARD": {
+      "requires_human_approval": true,
+      "blocks_auto_merge": true
+    },
+    "SOFT": {
+      "requires_async_review": true,
+      "allows_auto_merge_with_monitoring": true
+    },
+    "AUTO": {
+      "engine_policy_approval": true,
+      "allows_auto_merge": true
+    }
+  },
+  "constitutional_checks_integration": true,
+  "heterogeneous_models": {
+    "planner": "gemini",
+    "navigator": "codex",
+    "editor": "claude",
+    "qa_engineer": "codex",
+    "executor": "codex"
+  }
+}
