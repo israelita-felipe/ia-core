@@ -59,7 +59,7 @@ public final class SkillTranslator {
     }
 
     /**
-     * Business rule message keys
+     * Business rules message keys
      */
     public static final class RULE {
         public static final String IDENTIFICADOR_DUPLICADO = "skill.rule.identificador.duplicado";

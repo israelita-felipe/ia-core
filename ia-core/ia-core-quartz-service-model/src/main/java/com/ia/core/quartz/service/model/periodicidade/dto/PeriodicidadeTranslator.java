@@ -77,12 +77,12 @@ public final class PeriodicidadeTranslator {
     }
 
     /**
-     * Business rule message keys
+     * Business rules message keys
      */
     public static final class RULE {
-        public static final String DATA_INICIO_MAIOR_DATA_FIM = "periodicidade.rule.dataInicio.maior.dataFim";
-        public static final String INTERVALO_INVALIDO = "periodicidade.rule.intervalo.invalido";
-        public static final String REGRA_INVALIDA = "periodicidade.rule.regra.invalida";
+        public static final String DATA_INICIO_MAIOR_DATA_FIM = "periodicidade.rules.dataInicio.maior.dataFim";
+        public static final String INTERVALO_INVALIDO = "periodicidade.rules.intervalo.invalido";
+        public static final String REGRA_INVALIDA = "periodicidade.rules.regra.invalida";
     }
 
     /**

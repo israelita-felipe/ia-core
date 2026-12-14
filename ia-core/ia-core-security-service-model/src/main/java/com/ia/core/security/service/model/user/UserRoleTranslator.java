@@ -44,11 +44,11 @@ public final class UserRoleTranslator {
     }
 
     /**
-     * Business rule message keys
+     * Business rules message keys
      */
     public static final class RULE {
-        public static final String PAPEL_OBRIGATORIO = "user.role.rule.papel.obrigatorio";
-        public static final String USUARIO_SEM_ACESSO = "user.role.rule.usuario.sem.acesso";
+        public static final String PAPEL_OBRIGATORIO = "user.role.rules.papel.obrigatorio";
+        public static final String USUARIO_SEM_ACESSO = "user.role.rules.usuario.sem.acesso";
     }
 
     /**

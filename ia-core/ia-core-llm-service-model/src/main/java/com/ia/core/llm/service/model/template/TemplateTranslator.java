@@ -57,7 +57,7 @@ public final class TemplateTranslator {
     }
 
     /**
-     * Business rule message keys
+     * Business rules message keys
      */
     public static final class RULE {
         public static final String TEMPLATE_INVALIDO = "template.rule.template.invalido";

@@ -1,6 +1,6 @@
 ---
 adr: ADR-018
-title: adr-018:-usar-business-rule-chain-para-validações-de-negócio
+title: adr-018:-usar-business-rules-chain-para-validações-de-negócio
 status: Aceito
 deciders: Equipe de Arquitetura
 data: 2026-11-29

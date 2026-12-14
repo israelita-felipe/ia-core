@@ -57,7 +57,7 @@ public final class ModeloMensagemTranslator {
     }
 
     /**
-     * Business rule message keys
+     * Business rules message keys
      */
     public static final class RULE {
         public static final String NOME_DUPLICADO = "modelo.mensagem.rule.nome.duplicado";

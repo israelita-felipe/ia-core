@@ -42,7 +42,7 @@ public final class EnvioMensagemTranslator {
     }
 
     /**
-     * Business rule message keys
+     * Business rules message keys
      */
     public static final class RULE {
         public static final String CANAL_NAO_SUPORTADO = "envio.mensagem.rule.canal.nao.suportado";

@@ -53,7 +53,7 @@ public final class SchedulerConfigTriggerTranslator {
     }
 
     /**
-     * Business rule message keys
+     * Business rules message keys
      */
     public static final class RULE {
         public static final String TRIGGER_JA_EXISTENTE = "scheduler.rule.trigger.ja.existente";

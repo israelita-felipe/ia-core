@@ -53,7 +53,7 @@ public final class GrupoContatoTranslator {
     }
 
     /**
-     * Business rule message keys
+     * Business rules message keys
      */
     public static final class RULE {
         public static final String GRUPO_SEM_CONTATOS = "grupo.contato.rule.grupo.sem.contatos";

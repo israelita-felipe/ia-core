@@ -9,7 +9,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 /**
  * Test class for RRuleValidator.
  * <p>
- * Tests RFC 5545 recurrence rule validation.
+ * Tests RFC 5545 recurrence rules validation.
  * </p>
  *
  * @author Israel Araújo

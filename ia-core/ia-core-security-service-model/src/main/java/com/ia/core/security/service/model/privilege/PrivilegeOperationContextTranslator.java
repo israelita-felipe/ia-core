@@ -46,7 +46,7 @@ public final class PrivilegeOperationContextTranslator {
     }
 
     /**
-     * Business rule message keys
+     * Business rules message keys
      */
     public static final class RULE {
         public static final String CONTEXTO_INVALIDO = "privilege.operation.context.rule.contexto.invalido";

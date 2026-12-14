@@ -46,7 +46,7 @@ public final class PrivilegeOperationTranslator {
     }
 
     /**
-     * Business rule message keys
+     * Business rules message keys
      */
     public static final class RULE {
         public static final String OPERACAO_JA_EXISTE = "privilege.operation.rule.operacao.ja.existe";

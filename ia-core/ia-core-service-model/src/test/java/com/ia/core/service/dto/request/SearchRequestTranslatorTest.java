@@ -48,8 +48,8 @@ class SearchRequestTranslatorTest {
   @Test
   @DisplayName("RULE deve ter constantes definidas")
   void testRuleConstants() {
-    assertThat(SearchRequestTranslator.RULE.PAGE_INVALIDA).isEqualTo("search.request.rule.pagina.invalida");
-    assertThat(SearchRequestTranslator.RULE.TAMANHO_PAGINA_INVALIDO).isEqualTo("search.request.rule.tamanho.pagina.invalido");
+    assertThat(SearchRequestTranslator.RULE.PAGE_INVALIDA).isEqualTo("search.request.rules.pagina.invalida");
+    assertThat(SearchRequestTranslator.RULE.TAMANHO_PAGINA_INVALIDO).isEqualTo("search.request.rules.tamanho.pagina.invalido");
   }
 
   @Test

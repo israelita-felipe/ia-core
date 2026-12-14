@@ -75,10 +75,10 @@ public final class AgenteTranslator {
     }
 
     /**
-     * Business rule message keys
+     * Business rules message keys
      */
     public static final class RULE {
-        public static final String IDENTIFICADOR_DUPLICADO = "agente.rule.identificador.duplicado";
+        public static final String IDENTIFICADOR_DUPLICADO = "agente.rules.identificador.duplicado";
     }
 
     /**

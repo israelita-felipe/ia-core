@@ -48,7 +48,7 @@ public final class ChatRequestTranslator {
     }
 
     /**
-     * Business rule message keys
+     * Business rules message keys
      */
     public static final class RULE {
         public static final String PROMPT_INVALIDO = "chat.request.rule.prompt.invalido";

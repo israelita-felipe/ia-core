@@ -16,7 +16,7 @@ import static org.assertj.core.api.Assertions.assertThat;
  * @author Israel Araújo
  */
 /**
- * Classe que representa os serviços de negócio para business rule chain test.
+ * Classe que representa os serviços de negócio para business rules chain test.
  * <p>
  * Responsável por gerenciar as funcionalidades relacionadas a BusinessRuleChainTest
  * dentro do sistema.

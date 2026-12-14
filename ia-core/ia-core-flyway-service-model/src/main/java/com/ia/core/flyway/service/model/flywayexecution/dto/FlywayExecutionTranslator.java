@@ -62,7 +62,7 @@ public final class FlywayExecutionTranslator {
     }
 
     /**
-     * Business rule message keys
+     * Business rules message keys
      */
     public static final class RULE {
         public static final String MIGRACAO_JA_APLICADA = "flyway.execution.rule.migracao.ja.aplicada";

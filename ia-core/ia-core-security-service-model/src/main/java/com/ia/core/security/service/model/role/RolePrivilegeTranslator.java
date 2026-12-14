@@ -33,7 +33,7 @@ public final class RolePrivilegeTranslator {
     }
 
     /**
-     * Business rule message keys
+     * Business rules message keys
      */
     public static final class RULE {
         public static final String PERMISSAO_DUPLICADA = "role.privilege.rule.permissao.duplicada";

@@ -52,7 +52,7 @@ public final class RoleTranslator {
     }
 
     /**
-     * Business rule message keys
+     * Business rules message keys
      */
     public static final class RULE {
         public static final String NOME_OBRIGATORIO = "role.rule.nome.obrigatorio";

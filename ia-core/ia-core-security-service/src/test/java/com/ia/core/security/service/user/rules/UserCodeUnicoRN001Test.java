@@ -1,6 +1,7 @@
 package com.ia.core.security.service.user.rules;
 
 import com.ia.core.security.service.model.user.UserDTO;
+import com.ia.core.security.service.model.user.UserTranslator;
 import com.ia.core.service.translator.Translator;
 import com.ia.core.service.validators.ValidationResult;
 import org.junit.jupiter.api.BeforeEach;
@@ -41,7 +42,7 @@ class UserCodeUnicoRN001Test {
     @Test
     @DisplayName("Should return correct name from translator")
     void shouldReturnCorrectName() {
-        lenient().when(translator.getTranslation("user.rule.codigo.unico.name")).thenReturn("Código único");
+        lenient().when(translator.getTranslation(UserTranslator.RULE.CODIGO_UNICO + ".name")).thenReturn("Código único");
         assertThat(rule.getName()).isEqualTo("Código único");
     }
 

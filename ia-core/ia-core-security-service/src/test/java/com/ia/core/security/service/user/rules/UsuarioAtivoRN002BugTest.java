@@ -25,7 +25,7 @@ class UsuarioAtivoRN002BugTest {
     @DisplayName("R1: Deve adicionar erro quando usuario esta inativo (enabled=false)")
     void deveAdicionarErroQuandoUsuarioInativo() {
         Translator translator = Mockito.mock(Translator.class);
-        Mockito.when(translator.getTranslation("security.user.rule.usuario_ativo"))
+        Mockito.when(translator.getTranslation("security.user.rules.usuario_ativo"))
             .thenReturn("Usuario nao esta ativo");
         UsuarioAtivoRN002 regra = new UsuarioAtivoRN002(translator);
 
@@ -48,7 +48,7 @@ class UsuarioAtivoRN002BugTest {
     @DisplayName("R1: Deve adicionar erro quando usuario esta com account locked")
     void deveAdicionarErroQuandoContaBloqueada() {
         Translator translator = Mockito.mock(Translator.class);
-        Mockito.when(translator.getTranslation("security.user.rule.usuario_ativo"))
+        Mockito.when(translator.getTranslation("security.user.rules.usuario_ativo"))
             .thenReturn("Usuario nao esta ativo");
         UsuarioAtivoRN002 regra = new UsuarioAtivoRN002(translator);
 

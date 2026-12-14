@@ -72,7 +72,7 @@ public final class QuartzJobTranslator {
   }
 
   /**
-   * Business rule message keys
+   * Business rules message keys
    */
   public static final class RULE {
     public static final String JOB_JA_EXISTENTE = "quartz.rule.job.ja.existente";

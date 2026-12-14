@@ -42,11 +42,11 @@ public final class SearchRequestTranslator {
     }
 
     /**
-     * Business rule message keys
+     * Business rules message keys
      */
     public static final class RULE {
-        public static final String PAGE_INVALIDA = "search.request.rule.pagina.invalida";
-        public static final String TAMANHO_PAGINA_INVALIDO = "search.request.rule.tamanho.pagina.invalido";
+        public static final String PAGE_INVALIDA = "search.request.rules.pagina.invalida";
+        public static final String TAMANHO_PAGINA_INVALIDO = "search.request.rules.tamanho.pagina.invalido";
     }
 
     /**

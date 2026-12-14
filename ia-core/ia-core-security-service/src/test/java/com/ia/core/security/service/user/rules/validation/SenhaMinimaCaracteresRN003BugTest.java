@@ -26,11 +26,11 @@ class SenhaMinimaCaracteresRN003BugTest {
     @DisplayName("R2: Deve detectar inconsistencia - regra exige 8, DTO aceita 6")
     void deveDetectarInconsistenciaTamanhoMinimo() {
         Translator translator = Mockito.mock(Translator.class);
-        Mockito.when(translator.getTranslation("security.user.rule.senha_minima.name"))
+        Mockito.when(translator.getTranslation("security.user.rules.senha_minima.name"))
             .thenReturn("Senha minima");
-        Mockito.when(translator.getTranslation("security.user.rule.senha_minima.description"))
+        Mockito.when(translator.getTranslation("security.user.rules.senha_minima.description"))
             .thenReturn("A senha deve ter no minimo 8 caracteres");
-        Mockito.when(translator.getTranslation("security.user.rule.senha_minima"))
+        Mockito.when(translator.getTranslation("security.user.rules.senha_minima"))
             .thenReturn("Senha muito curta");
 
         SenhaMinimaCaracteresRN003 regra = new SenhaMinimaCaracteresRN003(translator);

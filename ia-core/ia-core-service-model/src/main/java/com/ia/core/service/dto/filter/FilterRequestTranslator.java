@@ -62,11 +62,11 @@ public final class FilterRequestTranslator {
     }
 
     /**
-     * Business rule message keys
+     * Business rules message keys
      */
     public static final class RULE {
-        public static final String CAMPO_INEXISTENTE = "filter.request.rule.campo.inexistente";
-        public static final String OPERADOR_INVALIDO = "filter.request.rule.operador.invalido";
+        public static final String CAMPO_INEXISTENTE = "filter.request.rules.campo.inexistente";
+        public static final String OPERADOR_INVALIDO = "filter.request.rules.operador.invalido";
     }
 
     /**

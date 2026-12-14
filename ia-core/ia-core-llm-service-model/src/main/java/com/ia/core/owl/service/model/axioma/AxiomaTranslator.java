@@ -59,7 +59,7 @@ public final class AxiomaTranslator {
     }
 
     /**
-     * Business rule message keys
+     * Business rules message keys
      */
     public static final class RULE {
         public static final String AXIOMA_INVALIDO = "axioma.rule.axioma.invalido";

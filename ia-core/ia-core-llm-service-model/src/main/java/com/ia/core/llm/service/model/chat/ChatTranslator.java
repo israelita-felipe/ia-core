@@ -40,7 +40,7 @@ public final class ChatTranslator {
     }
 
     /**
-     * Business rule message keys
+     * Business rules message keys
      */
     public static final class RULE {
         public static final String CHAT_INVALIDO = "chat.rule.chat.invalido";

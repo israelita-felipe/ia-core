@@ -55,11 +55,11 @@ public final class ConfiguracaoSistemaTranslator {
     }
 
     /**
-     * Business rule message keys
+     * Business rules message keys
      */
     public static final class RULE {
-        public static final String CHAVE_UNICA = "configuracao.rule.chave.unica";
-        public static final String MODULO_NAO_VAZIO = "configuracao.rule.modulo.nao.vazio";
+        public static final String CHAVE_UNICA = "configuracao.rules.chave.unica";
+        public static final String MODULO_NAO_VAZIO = "configuracao.rules.modulo.nao.vazio";
     }
 
     /**

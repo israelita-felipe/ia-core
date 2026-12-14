@@ -37,7 +37,7 @@ public final class ContatoMensagemTranslator {
     }
 
     /**
-     * Business rule message keys
+     * Business rules message keys
      */
     public static final class RULE {
         public static final String GRUPO_NAO_ENCONTRADO = "contato.mensagem.rule.grupo.nao.encontrado";

@@ -55,10 +55,10 @@ public final class FerramentaTranslator {
   }
 
   /**
-   * Business rule message keys
+   * Business rules message keys
    */
   public static final class RULE {
-    public static final String IDENTIFICADOR_DUPLICADO = "ferramenta.rule.identificador.duplicado";
+    public static final String IDENTIFICADOR_DUPLICADO = "ferramenta.rules.identificador.duplicado";
   }
 
   /**

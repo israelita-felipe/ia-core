@@ -71,7 +71,7 @@ class ConfiguracaoSistemaValidatorTest extends CoreBaseUnitTest {
     }
 
     @Test
-    @DisplayName("Should execute business rule during validation")
+    @DisplayName("Should execute business rules during validation")
     void shouldExecuteBusinessRuleDuringValidation() {
         // Arrange
         ConfiguracaoSistemaDTO<?> dto = createTestDto();

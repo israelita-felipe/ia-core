@@ -48,16 +48,16 @@ public final class UserTranslator {
     }
 
     /**
-     * Business rule message keys
+     * Business rules message keys
      */
     public static final class RULE {
         public static final String CODIGO_UNICO = "user.rule.codigo.unico";
         public static final String SENHA_ATUAL_INVALIDA = "user.rule.senha.atual.invalida";
         public static final String USUARIO_ATIVO = "user.rule.usuario.ativo";
-        public static final String SENHA_MINIMA = "user.rule.senha.minima";
-        public static final String TENTATIVAS_LOGIN = "user.rule.tentativas.login";
-        public static final String BLOQUEIO_TEMPORARIO = "user.rule.bloqueio.temporario";
-        public static final String SESSAO_EXPIRADA = "user.rule.sessao.expirada";
+        public static final String SENHA_MINIMA = "user.rules.senha.minima";
+        public static final String TENTATIVAS_LOGIN = "user.rules.tentativas.login";
+        public static final String BLOQUEIO_TEMPORARIO = "user.rules.bloqueio.temporario";
+        public static final String SESSAO_EXPIRADA = "user.rules.sessao.expirada";
     }
 
     /**

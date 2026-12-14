@@ -44,8 +44,8 @@ class FilterRequestTranslatorTest {
   @Test
   @DisplayName("RULE deve ter constantes definidas")
   void testRuleConstants() {
-    assertThat(FilterRequestTranslator.RULE.CAMPO_INEXISTENTE).isEqualTo("filter.request.rule.campo.inexistente");
-    assertThat(FilterRequestTranslator.RULE.OPERADOR_INVALIDO).isEqualTo("filter.request.rule.operador.invalido");
+    assertThat(FilterRequestTranslator.RULE.CAMPO_INEXISTENTE).isEqualTo("filter.request.rules.campo.inexistente");
+    assertThat(FilterRequestTranslator.RULE.OPERADOR_INVALIDO).isEqualTo("filter.request.rules.operador.invalido");
   }
 
   @Test

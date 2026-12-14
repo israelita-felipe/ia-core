@@ -49,7 +49,7 @@ public final class LoginTranslator {
     }
 
     /**
-     * Business rule message keys
+     * Business rules message keys
      */
     public static final class RULE {
         public static final String CONTA_BLOQUEADA = "login.rule.conta.bloqueada";

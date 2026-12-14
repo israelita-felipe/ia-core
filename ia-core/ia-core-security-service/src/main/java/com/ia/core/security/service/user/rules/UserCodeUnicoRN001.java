@@ -60,7 +60,7 @@ public class UserCodeUnicoRN001 implements BusinessRule<UserDTO> {
         }
 
         // Validation is handled by database constraint (UNIQUE)
-        // This rule is for documentation and future extensibility
+        // This rules is for documentation and future extensibility
         log.debug("Regra {} verificada para userCode: {}",
             getCode(), dto.getUserCode());
     }

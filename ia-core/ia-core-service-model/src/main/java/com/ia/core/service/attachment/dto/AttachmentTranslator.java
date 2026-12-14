@@ -59,12 +59,12 @@ public final class AttachmentTranslator {
     }
 
     /**
-     * Business rule message keys
+     * Business rules message keys
      */
     public static final class RULE {
-        public static final String ARQUIVO_MUITO_GRANDE = "attachment.rule.arquivo.muito.grande";
-        public static final String TIPO_NAO_PERMITADO = "attachment.rule.tipo.nao.permitado";
-        public static final String LIMITE_EXCEDIDO = "attachment.rule.limite.excedido";
+        public static final String ARQUIVO_MUITO_GRANDE = "attachment.rules.arquivo.muito.grande";
+        public static final String TIPO_NAO_PERMITADO = "attachment.rules.tipo.nao.permitado";
+        public static final String LIMITE_EXCEDIDO = "attachment.rules.limite.excedido";
     }
 
     /**

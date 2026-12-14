@@ -42,7 +42,7 @@ class PiiMaskingConverterTest {
     void rendersAMaskedMessageInTheLogOutput() {
         LoggerContext context = (LoggerContext) LoggerFactory.getILoggerFactory();
 
-        // Register the %piimsg conversion rule the same way <conversionRule> does in XML:
+        // Register the %piimsg conversion rules the same way <conversionRule> does in XML:
         // a String->converterClass map in the context object store under PATTERN_RULE_REGISTRY.
         Map<String, String> ruleRegistry =
                 (Map<String, String>) context.getObject(CoreConstants.PATTERN_RULE_REGISTRY);

@@ -60,7 +60,7 @@ public class AgenteIdentificadorUnicoRule implements BusinessRule<AgenteDTO> {
         }
 
         // Validation is handled by database constraint (UNIQUE)
-        // This rule is for documentation and future extensibility
+        // This rules is for documentation and future extensibility
         log.debug("Regra {} verificada para identificador: {}",
             getCode(), dto.getIdentificador());
     }

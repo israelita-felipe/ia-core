@@ -19,7 +19,7 @@ import lombok.Getter;
  * <p>
  * Emite um aviso ({@link Severity#WARNING}) quando
  * {@code timeoutSeconds} ou {@code retryAttempts} não estão configurados
- * no {@link LlmConfig}. A rule injeta o {@code LlmConfig} para avaliar
+ * no {@link LlmConfig}. A rules injeta o {@code LlmConfig} para avaliar
  * a configuração global do módulo LLM dentro de uma regra de {@code AgenteDTO}.
  * </p>
  *

@@ -38,8 +38,8 @@ class AttachmentTranslatorTest {
   @Test
   @DisplayName("RULE deve ter constantes definidas")
   void testRuleConstants() {
-    assertThat(AttachmentTranslator.RULE.ARQUIVO_MUITO_GRANDE).isEqualTo("attachment.rule.arquivo.muito.grande");
-    assertThat(AttachmentTranslator.RULE.LIMITE_EXCEDIDO).isEqualTo("attachment.rule.limite.excedido");
+    assertThat(AttachmentTranslator.RULE.ARQUIVO_MUITO_GRANDE).isEqualTo("attachment.rules.arquivo.muito.grande");
+    assertThat(AttachmentTranslator.RULE.LIMITE_EXCEDIDO).isEqualTo("attachment.rules.limite.excedido");
   }
 
   @Test
@@ -98,7 +98,7 @@ class AttachmentTranslatorTest {
   @Test
   @DisplayName("RULE deve ter todas as constantes definidas")
   void testAllRuleConstants() {
-    assertThat(AttachmentTranslator.RULE.TIPO_NAO_PERMITADO).isEqualTo("attachment.rule.tipo.nao.permitado");
+    assertThat(AttachmentTranslator.RULE.TIPO_NAO_PERMITADO).isEqualTo("attachment.rules.tipo.nao.permitado");
   }
 
   @Test

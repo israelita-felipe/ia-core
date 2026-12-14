@@ -10,7 +10,7 @@ tools:
   - Glob
   - List
 schema_version: "1"
-protocol: rule
+protocol: rules
 readonly: true
 metadata:
   version: "1.0.0"
@@ -28,7 +28,7 @@ Decisão arquitetural implícita identificada no código existente em /home/isra
 
 Código fonte:
 ```java
-public DefaultCrudSecuredBaseServiceConfig(BaseEntityRepository<T> repository, Mapper<T, D> mapper, 
+public DefaultCrudSecuredBaseServiceConfig(BaseEntityRepository<T> repository, Mapper<T, D> mapper,
 ```
 
 ## Decisão

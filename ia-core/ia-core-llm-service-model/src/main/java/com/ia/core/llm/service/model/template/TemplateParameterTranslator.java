@@ -50,7 +50,7 @@ public final class TemplateParameterTranslator {
     }
 
     /**
-     * Business rule message keys
+     * Business rules message keys
      */
     public static final class RULE {
         public static final String NOME_DUPLICADO = "template.parameter.rule.nome.duplicado";

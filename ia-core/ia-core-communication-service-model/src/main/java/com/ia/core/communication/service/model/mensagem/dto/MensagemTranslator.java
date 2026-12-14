@@ -50,7 +50,7 @@ public final class MensagemTranslator {
     }
 
     /**
-     * Business rule message keys
+     * Business rules message keys
      */
     public static final class RULE {
         public static final String CANAL_NAO_SUPORTADO = "mensagem.rule.canal.nao.suportado";

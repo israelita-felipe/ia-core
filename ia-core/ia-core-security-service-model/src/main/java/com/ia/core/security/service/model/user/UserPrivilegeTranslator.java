@@ -33,7 +33,7 @@ public final class UserPrivilegeTranslator {
     }
 
     /**
-     * Business rule message keys
+     * Business rules message keys
      */
     public static final class RULE {
         public static final String PERMISSAO_NEGADA = "user.privilege.rule.permissao.negada";
