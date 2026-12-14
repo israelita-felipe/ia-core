@@ -1,0 +1,11 @@
+name: token-storage-management
+version: 1.0.0
+description: Implementação de armazenamento de tokens JWT com revogação, renovação e validação offline
+status: proposed
+created: 2026-12-11
+author: israel
+dependencies:
+  - lgpd-logoperation-integration
+  - jwt-core
+specs:
+  - token-storage-management
