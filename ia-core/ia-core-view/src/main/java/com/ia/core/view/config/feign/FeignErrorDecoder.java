@@ -4,10 +4,14 @@ import com.ia.core.service.exception.ServiceException;
 import feign.Response;
 import feign.codec.ErrorDecoder;
 import io.jsonwebtoken.ExpiredJwtException;
+import java.io.BufferedReader;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 /**
  * Decodificador de erros do feign.
@@ -27,6 +31,15 @@ public class FeignErrorDecoder
     public Exception decode(String methodKey, Response response) {
         log.info(methodKey);
         log.info(response.headers().toString());
+
+        if (response.body() != null) {
+            try (var reader = new BufferedReader(new InputStreamReader(response.body().asInputStream(), StandardCharsets.UTF_8))) {
+                String body = reader.lines().collect(Collectors.joining(System.lineSeparator()));
+                log.info("Response body: {}", body);
+            } catch (Exception e) {
+                log.warn("Não foi possível ler o corpo da resposta", e);
+            }
+        }
 
         Collection<String> serviceErrors = new ArrayList<>();
         serviceErrors.addAll(Optional.ofNullable(response.headers().get(HEADER_SERVICE_ERROR)).orElse(Collections.emptyList()));

@@ -4,6 +4,7 @@ import com.ia.core.service.translator.Translator;
 import com.vaadin.flow.i18n.I18NProvider;
 import org.springframework.context.NoSuchMessageException;
 import org.springframework.context.support.ResourceBundleMessageSource;
+import org.springframework.stereotype.Component;
 
 import java.util.Arrays;
 import java.util.Collections;
