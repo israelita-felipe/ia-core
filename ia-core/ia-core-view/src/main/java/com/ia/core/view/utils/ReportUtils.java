@@ -50,12 +50,31 @@ public class ReportUtils {
     public void viewReport(AbstractJasperReport<?> report,
                            ExportType type) {
         try {
-            frameDialogViewFactory.show(report.getTitle(), "data:"
-                + type.getContentType() + ";base64,"
-                + Base64.getEncoder().encodeToString(type.export(report)));
+            String dataUrl = buildDataUrl(type.getContentType(), type.export(report));
+            frameDialogViewFactory.show(report.getTitle(), dataUrl);
         } catch (Exception e) {
             ExceptionViewFactory.handle(e);
         }
+    }
+
+    /**
+     * Monta a data URL base64 do relatório exportado.
+     *
+     * <p>Falha explicitamente quando não há conteúdo exportado, evitando que
+     * o diálogo de impressão seja aberto em branco (BUG-003 / TC-CDU085-011).
+     *
+     * @param contentType tipo MIME do conteúdo
+     * @param data        bytes do relatório exportado
+     * @return data URL no formato {@code data:<contentType>;base64,<conteudo>}
+     * @throws IllegalStateException se os dados estiverem vazios ou nulos
+     */
+    private String buildDataUrl(String contentType, byte[] data) {
+        if (data == null || data.length == 0) {
+            throw new IllegalStateException(
+                "Nenhum conteúdo gerado para o relatório; não é possível exibir o PDF");
+        }
+        return "data:" + contentType + ";base64,"
+            + Base64.getEncoder().encodeToString(data);
     }
 
     public void downloadReport(AbstractJasperReport<?> report,

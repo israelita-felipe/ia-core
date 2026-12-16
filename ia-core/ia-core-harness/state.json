@@ -857,7 +857,7 @@
   "change_tracking": {
     "schema_version": 2,
     "active_change": "2026-12-16-melhorias-visuais",
-    "updated_at": "2026-12-15T18:43:18Z",
+    "updated_at": "2026-12-16T18:33:27Z",
     "changes": {
       "2026-12-05-gate-codificacao-metodologia": {
         "tasks": {
@@ -1196,35 +1196,35 @@
       "2026-12-16-melhorias-visuais": {
         "tasks": {
           "T-010": {
-            "status": "pending",
+            "status": "done",
             "started_at": null,
-            "completed_at": null,
-            "updated_at": null,
-            "evidence": null,
+            "completed_at": "2026-12-16T18:33:27Z",
+            "updated_at": "2026-12-16T18:33:27Z",
+            "evidence": "Criado docs/design-system/cores.md com tokens de cor primária, secundária, estado, fundo e texto (RN VIW_001)",
             "markdown_sync": true
           },
           "T-011": {
-            "status": "pending",
+            "status": "done",
             "started_at": null,
-            "completed_at": null,
-            "updated_at": null,
-            "evidence": null,
+            "completed_at": "2026-12-16T18:33:27Z",
+            "updated_at": "2026-12-16T18:33:27Z",
+            "evidence": "Criado docs/design-system/tipografia.md com família, tamanhos, pesos e line-height (RN VIW_001)",
             "markdown_sync": true
           },
           "T-012": {
-            "status": "pending",
+            "status": "done",
             "started_at": null,
-            "completed_at": null,
-            "updated_at": null,
-            "evidence": null,
+            "completed_at": "2026-12-16T18:33:27Z",
+            "updated_at": "2026-12-16T18:33:27Z",
+            "evidence": "Criado docs/design-system/espacamento.md com escala de espaçamento (RN VIW_001)",
             "markdown_sync": true
           },
           "T-013": {
-            "status": "pending",
+            "status": "done",
             "started_at": null,
-            "completed_at": null,
-            "updated_at": null,
-            "evidence": null,
+            "completed_at": "2026-12-16T18:33:27Z",
+            "updated_at": "2026-12-16T18:33:27Z",
+            "evidence": "Criado docs/design-system/temas.md com tema padrão, alto contraste e movimento reduzido (RN VIW_001)",
             "markdown_sync": true
           },
           "T-020": {
@@ -1364,43 +1364,43 @@
             "markdown_sync": true
           },
           "T-070": {
-            "status": "pending",
+            "status": "done",
             "started_at": null,
-            "completed_at": null,
-            "updated_at": null,
-            "evidence": null,
+            "completed_at": "2026-12-16T18:33:27Z",
+            "updated_at": "2026-12-16T18:33:27Z",
+            "evidence": "BUG-001 corrigido: formatServiceExceptionMessage retorna texto simples com bullets em vez de HTML <ol><li>; testes ExceptionDialogViewFactoryTest passando (TC-CDU085-009)",
             "markdown_sync": true
           },
           "T-071": {
-            "status": "pending",
+            "status": "done",
             "started_at": null,
-            "completed_at": null,
-            "updated_at": null,
-            "evidence": null,
+            "completed_at": "2026-12-16T18:33:27Z",
+            "updated_at": "2026-12-16T18:33:27Z",
+            "evidence": "BUG-002 corrigido: formatErrorHeader exibe Código do erro e Trace-ID no diálogo; integrado em showDialogInternal com white-space pre-wrap; testes passando (TC-CDU085-010)",
             "markdown_sync": true
           },
           "T-072": {
-            "status": "pending",
+            "status": "done",
             "started_at": null,
-            "completed_at": null,
-            "updated_at": null,
-            "evidence": null,
+            "completed_at": "2026-12-16T18:33:27Z",
+            "updated_at": "2026-12-16T18:33:27Z",
+            "evidence": "BUG-003 corrigido: buildDataUrl valida conteúdo não vazio evitando diálogo em branco; FrameDialogViewFactory.isRenderableSource rejeita fonte nula/vazia; testes passando (TC-CDU085-011)",
             "markdown_sync": true
           },
           "T-073": {
-            "status": "pending",
+            "status": "done",
             "started_at": null,
-            "completed_at": null,
-            "updated_at": null,
-            "evidence": null,
+            "completed_at": "2026-12-16T18:33:27Z",
+            "updated_at": "2026-12-16T18:33:27Z",
+            "evidence": "BUG-004 corrigido: ViewFactory valida dependências obrigatórias com Objects.requireNonNull e fallback no-op para help(); PageView/FormView null safety em viewFactory.help(); testes passando (TC-CDU085-012)",
             "markdown_sync": true
           },
           "T-074": {
-            "status": "pending",
+            "status": "done",
             "started_at": null,
-            "completed_at": null,
-            "updated_at": null,
-            "evidence": null,
+            "completed_at": "2026-12-16T18:33:27Z",
+            "updated_at": "2026-12-16T18:33:27Z",
+            "evidence": "Testes de regressão executados para os 4 bugs; suíte completa do módulo ia-core-view passou (24 classes de teste, zero falhas)",
             "markdown_sync": true
           }
         },

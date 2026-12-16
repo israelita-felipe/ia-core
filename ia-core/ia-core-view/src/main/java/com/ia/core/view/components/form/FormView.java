@@ -62,7 +62,7 @@ public abstract class FormView<T extends Serializable>
         this.binder = createBinder(viewModel);
         setId(createId());
         this.viewFactory = viewFactory;
-        super.add(new HelpOnlineComponent(this, viewFactory.help()));
+        super.add(new HelpOnlineComponent(this, viewFactory != null ? viewFactory.help() : null));
         super.add(layout);
         setSizeFull();
         createLayout();

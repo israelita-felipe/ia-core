@@ -31,6 +31,9 @@ public class FrameDialogViewFactory
   public FrameDialogViewFactory() {
   }
 
+  private static final org.slf4j.Logger log =
+      org.slf4j.LoggerFactory.getLogger(FrameDialogViewFactory.class);
+
   /**
    * Cria um diálog de confirmação e abre o diálogo
    *
@@ -38,6 +41,10 @@ public class FrameDialogViewFactory
    * @param src   Conteúdo do frame
    */
   private void showFrame(String title, String src) {
+    if (!isRenderableSource(src)) {
+      log.warn("FrameDialogViewFactory.show ignorado: fonte nula ou vazia (evita diálogo em branco)");
+      return;
+    }
     IFrame iframe = new IFrame(src);
     iframe.getStyle().setBorder("0");
     iframe.setSizeFull();
@@ -47,5 +54,18 @@ public class FrameDialogViewFactory
     header.setMaximized(true);
     dialog.setHeaderTitle(title);
     dialog.open();
+  }
+
+  /**
+   * Indica se a fonte informada pode ser renderizada no frame.
+   *
+   * <p>Fonte nula ou em branco resultaria em um diálogo vazio, então deve ser
+   * rejeitada (BUG-003 / TC-CDU085-011).
+   *
+   * @param src conteúdo do frame
+   * @return {@code true} se a fonte é não nula e não em branco
+   */
+  boolean isRenderableSource(String src) {
+    return src != null && !src.isBlank();
   }
 }

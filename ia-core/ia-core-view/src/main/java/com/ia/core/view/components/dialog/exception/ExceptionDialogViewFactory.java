@@ -75,10 +75,11 @@ public class ExceptionDialogViewFactory
      */
     private void showDialog(Throwable throwable) {
         String errorCode = extractErrorCode(throwable);
+        String correlationId = extractCorrelationId(throwable);
         String message = extractMessage(throwable);
         String details = extractDetails(throwable);
 
-        showDialogInternal(errorCode, message, details);
+        showDialogInternal(errorCode, correlationId, message, details);
     }
 
     /**
@@ -89,9 +90,10 @@ public class ExceptionDialogViewFactory
      */
     private void showDialog(Throwable throwable, String message) {
         String errorCode = extractErrorCode(throwable);
+        String correlationId = extractCorrelationId(throwable);
         String details = extractDetails(throwable);
 
-        showDialogInternal(errorCode, message, details.isEmpty() ? message : details);
+        showDialogInternal(errorCode, correlationId, message, details.isEmpty() ? message : details);
     }
 
     /**
@@ -103,17 +105,19 @@ public class ExceptionDialogViewFactory
      */
     private void showDialog(Throwable throwable, String message, String details) {
         String errorCode = extractErrorCode(throwable);
-        showDialogInternal(errorCode, message, details);
+        String correlationId = extractCorrelationId(throwable);
+        showDialogInternal(errorCode, correlationId, message, details);
     }
 
     /**
      * Exibe o diálogo com os parâmetros informados.
      *
-     * @param errorCode código de erro a ser exibido
-     * @param message   mensagem curta a ser exibida
-     * @param details   detalhes a serem exibidos no accordion
+     * @param errorCode     código de erro a ser exibido
+     * @param correlationId correlation ID / trace-ID para rastreamento
+     * @param message       mensagem curta a ser exibida
+     * @param details       detalhes a serem exibidos no accordion
      */
-    private void showDialogInternal(String errorCode, String message, String details) {
+    private void showDialogInternal(String errorCode, String correlationId, String message, String details) {
         Dialog dialog = new Dialog();
         dialog.setCloseOnEsc(true);
 
@@ -128,12 +132,24 @@ public class ExceptionDialogViewFactory
         Div contentDiv = new Div();
         contentDiv.addClassName("error-dialog-content");
 
+        String errorHeader = formatErrorHeader(errorCode, correlationId);
+        if (!errorHeader.isEmpty()) {
+            Div headerDiv = new Div();
+            headerDiv.addClassName("error-dialog-header");
+            headerDiv.add(new Span(errorHeader));
+            headerDiv.getStyle().set("font-weight", "var(--lumo-font-weight-bold)");
+            headerDiv.getStyle().set("white-space", "pre-wrap");
+            headerDiv.getStyle().set("margin-bottom", "var(--lumo-space-s)");
+            contentDiv.add(headerDiv);
+        }
+
         if (message != null && !message.isEmpty()) {
             Div messageDiv = new Div();
             messageDiv.add(new Span(message));
             messageDiv.getStyle().set("color", "var(--lumo-error-text-color)");
             messageDiv.getStyle().set("margin-top", "var(--lumo-space-s)");
             messageDiv.getStyle().set("margin-bottom", "0");
+            messageDiv.getStyle().set("white-space", "pre-wrap");
             contentDiv.add(messageDiv);
         }
 
@@ -236,21 +252,56 @@ public class ExceptionDialogViewFactory
     }
 
     /**
-     * Formata a mensagem de {@link ServiceException} como lista HTML ordenada.
+     * Formata a mensagem de {@link ServiceException} como texto simples.
+     *
+     * <p>Cada erro de validacao e exibido em linha separada, sem tags HTML,
+     * para que o componente {@link Span} do Vaadin renderize o texto de forma
+     * legível para o usuario final (BUG-001 / TC-CDU085-009).
      *
      * @param serviceException exceção de serviço
-     * @return mensagem formatada como lista HTML
+     * @return mensagem formatada como texto simples, um erro por linha
      */
     private String formatServiceExceptionMessage(ServiceException serviceException) {
-        StringBuilder sb = new StringBuilder("<ol>");
+        StringBuilder sb = new StringBuilder();
 
+        boolean primeiro = true;
         for (String error : serviceException.getErrors().toArray(String[]::new)) {
             if (error != null && !error.isBlank()) {
-                sb.append("<li>").append(error.trim()).append("</li>");
+                if (!primeiro) {
+                    sb.append("\n");
+                }
+                sb.append("• ").append(error.trim());
+                primeiro = false;
             }
         }
 
-        sb.append("</ol>");
+        return sb.toString();
+    }
+
+    /**
+     * Formata o cabeçalho de erro com codigo de erro e correlation ID.
+     *
+     * <p>Exibe o {@code errorCode} e o {@code correlationId} de forma visível
+     * no diálogo de exceção, para que o usuário tenha informações suficientes
+     * para print de tela e investigação de suporte (BUG-002 / TC-CDU085-010).
+     *
+     * @param errorCode      código de erro da exceção
+     * @param correlationId  correlation ID / trace-ID para rastreamento
+     * @return texto formatado do cabeçalho de erro, ou string vazia se nenhum
+     */
+    private String formatErrorHeader(String errorCode, String correlationId) {
+        StringBuilder sb = new StringBuilder();
+
+        if (errorCode != null && !errorCode.isBlank()) {
+            sb.append("Código do erro: ").append(errorCode);
+        }
+        if (correlationId != null && !correlationId.isBlank()) {
+            if (sb.length() > 0) {
+                sb.append("\n");
+            }
+            sb.append("Trace-ID: ").append(correlationId);
+        }
+
         return sb.toString();
     }
 

@@ -531,7 +531,7 @@ public abstract class PageView<T extends Serializable>
         wrapper.setPadding(false);
         wrapper.setMargin(false);
         wrapper.setSizeFull();
-        add(new HelpOnlineComponent(this, viewFactory.help()));
+        add(new HelpOnlineComponent(this, viewFactory != null ? viewFactory.help() : null));
         add(wrapper);
     }
 

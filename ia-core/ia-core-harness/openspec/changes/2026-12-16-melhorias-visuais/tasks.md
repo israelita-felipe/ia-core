@@ -2,10 +2,10 @@
 
 ## Fase 1: Design System e Tokens
 
-- [ ] T-010 Criar `docs/design-system/cores.md` com tokens de cor primária, secundária e de estado [UC-085] [RN-VIEW-001-MelhoriasVisuais] [TC-CDU085-001] docs/use_cases/UC-085-melhorias-visuais.md docs/business-rules/RN-VIEW-001-MelhoriasVisuais.md docs/test_cases/TC-CDU085-melhorias-visuais.md
-- [ ] T-011 Criar `docs/design-system/tipografia.md` com escala tipográfica [UC-085] [RN-VIEW-001-MelhoriasVisuais] [TC-CDU085-001] docs/use_cases/UC-085-melhorias-visuais.md docs/business-rules/RN-VIEW-001-MelhoriasVisuais.md docs/test_cases/TC-CDU085-melhorias-visuais.md
-- [ ] T-012 Criar `docs/design-system/espacamento.md` com espaçamento padronizado [UC-085] [RN-VIEW-001-MelhoriasVisuais] [TC-CDU085-001] docs/use_cases/UC-085-melhorias-visuais.md docs/business-rules/RN-VIEW-001-MelhoriasVisuais.md docs/test_cases/TC-CDU085-melhorias-visuais.md
-- [ ] T-013 Criar `docs/design-system/temas.md` com temas Lumo/Aura e alternativos (alto contraste, movimento reduzido) [UC-085] [RN-VIEW-001-MelhoriasVisuais] [TC-CDU085-001] docs/use_cases/UC-085-melhorias-visuais.md docs/business-rules/RN-VIEW-001-MelhoriasVisuais.md docs/test_cases/TC-CDU085-melhorias-visuais.md
+- [x] T-010 Criar `docs/design-system/cores.md` com tokens de cor primária, secundária e de estado [UC-085] [RN-VIEW-001-MelhoriasVisuais] [TC-CDU085-001] docs/use_cases/UC-085-melhorias-visuais.md docs/business-rules/RN-VIEW-001-MelhoriasVisuais.md docs/test_cases/TC-CDU085-melhorias-visuais.md
+- [x] T-011 Criar `docs/design-system/tipografia.md` com escala tipográfica [UC-085] [RN-VIEW-001-MelhoriasVisuais] [TC-CDU085-001] docs/use_cases/UC-085-melhorias-visuais.md docs/business-rules/RN-VIEW-001-MelhoriasVisuais.md docs/test_cases/TC-CDU085-melhorias-visuais.md
+- [x] T-012 Criar `docs/design-system/espacamento.md` com espaçamento padronizado [UC-085] [RN-VIEW-001-MelhoriasVisuais] [TC-CDU085-001] docs/use_cases/UC-085-melhorias-visuais.md docs/business-rules/RN-VIEW-001-MelhoriasVisuais.md docs/test_cases/TC-CDU085-melhorias-visuais.md
+- [x] T-013 Criar `docs/design-system/temas.md` com temas Lumo/Aura e alternativos (alto contraste, movimento reduzido) [UC-085] [RN-VIEW-001-MelhoriasVisuais] [TC-CDU085-001] docs/use_cases/UC-085-melhorias-visuais.md docs/business-rules/RN-VIEW-001-MelhoriasVisuais.md docs/test_cases/TC-CDU085-melhorias-visuais.md
 
 **Gate 1:** Tokens de design documentados em docs/design-system/
 
@@ -53,11 +53,11 @@
 
 ## Fase 7: Correção de Bugs de Erro, Impressão e Null Safety
 
-- [ ] T-070 Corrigir BUG-001: Remover tags HTML de mensagens de erro em ExceptionDialogViewFactory.formatServiceExceptionMessage [UC-085] [RN-VIEW-001-MelhoriasVisuais] [TC-CDU085-009] docs/use_cases/UC-085-melhorias-visuais.md docs/business-rules/RN-VIEW-001-MelhoriasVisuais.md docs/test_cases/TC-CDU085-melhorias-visuais.md
-- [ ] T-071 Corrigir BUG-002: Exibir código de erro, trace-id e informações de suporte no diálogo de exceção [UC-085] [RN-VIEW-001-MelhoriasVisuais] [TC-CDU085-010] docs/use_cases/UC-085-melhorias-visuais.md docs/business-rules/RN-VIEW-001-MelhoriasVisuais.md docs/test_cases/TC-CDU085-melhorias-visuais.md
-- [ ] T-072 Corrigir BUG-003: Corrigir diálogo de impressão PDF em branco em FrameDialogViewFactory e ReportUtils [UC-085] [RN-VIEW-001-MelhoriasVisuais] [TC-CDU085-011] docs/use_cases/UC-085-melhorias-visuais.md docs/business-rules/RN-VIEW-001-MelhoriasVisuais.md docs/test_cases/TC-CDU085-melhorias-visuais.md
-- [ ] T-073 Corrigir BUG-004: Adicionar null safety no ViewFactory para evitar NullPointerException em viewFactory.help() [UC-085] [RN-VIEW-001-MelhoriasVisuais] [TC-CDU085-012] docs/use_cases/UC-085-melhorias-visuais.md docs/business-rules/RN-VIEW-001-MelhoriasVisuais.md docs/test_cases/TC-CDU085-melhorias-visuais.md
-- [ ] T-074 Executar testes de regressão para todos os 4 bugs corrigidos [UC-085] [RN-VIEW-001-MelhoriasVisuais] [TC-CDU085-009] docs/use_cases/UC-085-melhorias-visuais.md docs/business-rules/RN-VIEW-001-MelhoriasVisuais.md docs/test_cases/TC-CDU085-melhorias-visuais.md
+- [x] T-070 Corrigir BUG-001: Remover tags HTML de mensagens de erro em ExceptionDialogViewFactory.formatServiceExceptionMessage [UC-085] [RN-VIEW-001-MelhoriasVisuais] [TC-CDU085-009] docs/use_cases/UC-085-melhorias-visuais.md docs/business-rules/RN-VIEW-001-MelhoriasVisuais.md docs/test_cases/TC-CDU085-melhorias-visuais.md
+- [x] T-071 Corrigir BUG-002: Exibir código de erro, trace-id e informações de suporte no diálogo de exceção [UC-085] [RN-VIEW-001-MelhoriasVisuais] [TC-CDU085-010] docs/use_cases/UC-085-melhorias-visuais.md docs/business-rules/RN-VIEW-001-MelhoriasVisuais.md docs/test_cases/TC-CDU085-melhorias-visuais.md
+- [x] T-072 Corrigir BUG-003: Corrigir diálogo de impressão PDF em branco em FrameDialogViewFactory e ReportUtils [UC-085] [RN-VIEW-001-MelhoriasVisuais] [TC-CDU085-011] docs/use_cases/UC-085-melhorias-visuais.md docs/business-rules/RN-VIEW-001-MelhoriasVisuais.md docs/test_cases/TC-CDU085-melhorias-visuais.md
+- [x] T-073 Corrigir BUG-004: Adicionar null safety no ViewFactory para evitar NullPointerException em viewFactory.help() [UC-085] [RN-VIEW-001-MelhoriasVisuais] [TC-CDU085-012] docs/use_cases/UC-085-melhorias-visuais.md docs/business-rules/RN-VIEW-001-MelhoriasVisuais.md docs/test_cases/TC-CDU085-melhorias-visuais.md
+- [x] T-074 Executar testes de regressão para todos os 4 bugs corrigidos [UC-085] [RN-VIEW-001-MelhoriasVisuais] [TC-CDU085-009] docs/use_cases/UC-085-melhorias-visuais.md docs/business-rules/RN-VIEW-001-MelhoriasVisuais.md docs/test_cases/TC-CDU085-melhorias-visuais.md
 
 **Gate 7:** Todos os 4 bugs corrigidos e testes passando
 
