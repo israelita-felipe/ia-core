@@ -1,7 +1,7 @@
 package com.ia.core.security.view.authentication;
 
-import com.ia.core.security.model.authentication.JwtManager;
 import com.ia.core.security.service.model.authentication.JwtAuthenticationResponseDTO;
+import com.ia.core.security.service.model.authentication.JwtUtil;
 import com.ia.core.security.service.model.privilege.PrivilegeDTO;
 import com.ia.core.security.service.model.user.UserDTO;
 import com.ia.core.security.service.model.user.UserPrivilegeDTO;
@@ -14,26 +14,27 @@ import java.util.stream.Collectors;
  * <p>
  * Responsável por gerenciar as funcionalidades relacionadas a JwtUserProvider
  * dentro do sistema.
+ * <p>
+ * Utiliza {@link JwtUtil} estaticamente para extrair claims do token JWT,
+ * obtendo a chave de assinatura via {@link JwtUtil#getSigningKey()} (que lê
+ * o segredo da variável de ambiente {@code JWT_SECRET}).
  *
  * @since 1.0
  */
 public class JwtUserProvider
   implements UserProvider<JwtAuthenticationResponseDTO> {
 
-  private final JwtManager jwtManager;
-
-  public JwtUserProvider(JwtManager jwtManager) {
-    this.jwtManager = jwtManager;
+  public JwtUserProvider() {
   }
 
   @Override
   public UserDTO get(JwtAuthenticationResponseDTO response) {
     if (response != null) {
       String token = response.getToken();
-      String userCode = jwtManager.getUserCodeFromJWT(token);
-      String userName = jwtManager.getUserNameFromJWT(token);
-      Collection<String> functionalities = jwtManager
-          .getFunctionalitiesFromJWT(token);
+      String userCode = JwtUtil.extractSubject(token, JwtUtil.getSigningKey());
+      String userName = JwtUtil.extractClaim(token, JwtUtil.getSigningKey(), JwtUtil.CLAIM_USER_NAME_KEY, String.class);
+      Collection<String> functionalities = JwtUtil
+          .extractClaim(token, JwtUtil.getSigningKey(), JwtUtil.CLAIM_FUNCTIONALITIES_KEY, Collection.class);
       return UserDTO.builder().userCode(userCode).userName(userName)
           .password(token).privileges(getPrivileges(functionalities))
           .build();

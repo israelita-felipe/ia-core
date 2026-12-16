@@ -2,6 +2,7 @@ package com.ia.core.security.service.config;
 
 import com.ia.core.model.configuracao.TipoConfiguracao;
 import com.ia.core.security.model.SecurityModel;
+import com.ia.core.security.service.model.config.SecurityPropertiesConstants;
 import com.ia.core.service.configuracao.ConfigurationProvider;
 import com.ia.core.service.configuracao.ConfigPropertyUtils;
 import com.ia.core.service.configuracao.dto.ConfiguracaoSistemaDTO;
@@ -35,6 +36,7 @@ public class SecurityConfigurationProvider implements ConfigurationProvider {
         SecurityPropertiesConstants.AGENT_TOOL_SCAN_PACKAGES,
         SecurityPropertiesConstants.JWT_SECRET,
         SecurityPropertiesConstants.JWT_EXPIRATION,
+        SecurityPropertiesConstants.JWT_REFRESH_EXPIRATION,
         SecurityPropertiesConstants.JWT_ISSUER,
         SecurityPropertiesConstants.PASSWORD_MIN_LENGTH,
         SecurityPropertiesConstants.PASSWORD_REQUIRE_UPPERCASE,
@@ -102,6 +104,7 @@ public class SecurityConfigurationProvider implements ConfigurationProvider {
                 }
                 break;
             case SecurityPropertiesConstants.JWT_EXPIRATION:
+            case SecurityPropertiesConstants.JWT_REFRESH_EXPIRATION:
                 if (config.getValor() != null) {
                     try {
                         long expiration = Long.parseLong(config.getValor());
@@ -161,6 +164,7 @@ public class SecurityConfigurationProvider implements ConfigurationProvider {
         switch (chave) {
             case SecurityPropertiesConstants.JWT_SECRET -> securityProperties.getJwt().setSecret(valor);
             case SecurityPropertiesConstants.JWT_EXPIRATION -> securityProperties.getJwt().setExpiration(Long.parseLong(valor));
+            case SecurityPropertiesConstants.JWT_REFRESH_EXPIRATION -> securityProperties.getJwt().setRefreshExpiration(Long.parseLong(valor));
             case SecurityPropertiesConstants.JWT_ISSUER -> securityProperties.getJwt().setIssuer(valor);
             case SecurityPropertiesConstants.PASSWORD_MIN_LENGTH -> securityProperties.getPassword().setMinLength(Integer.parseInt(valor));
             case SecurityPropertiesConstants.PASSWORD_REQUIRE_UPPERCASE -> securityProperties.getPassword().setRequireUppercase(Boolean.parseBoolean(valor));
@@ -208,6 +212,7 @@ public class SecurityConfigurationProvider implements ConfigurationProvider {
         // JWT
         add(configs, SecurityPropertiesConstants.JWT_SECRET, securityProperties.getJwt().getSecret(), TipoConfiguracao.STRING, "JWT", "Secret JWT", false);
         add(configs, SecurityPropertiesConstants.JWT_EXPIRATION, securityProperties.getJwt().getExpiration(), TipoConfiguracao.INTEGER, "JWT", "Expiração JWT em ms", true);
+        add(configs, SecurityPropertiesConstants.JWT_REFRESH_EXPIRATION, securityProperties.getJwt().getRefreshExpiration(), TipoConfiguracao.INTEGER, "JWT", "Expiração do refresh JWT em ms", true);
         add(configs, SecurityPropertiesConstants.JWT_ISSUER, securityProperties.getJwt().getIssuer(), TipoConfiguracao.STRING, "JWT", "Emissor JWT", true);
 
         // Password
@@ -259,6 +264,7 @@ public class SecurityConfigurationProvider implements ConfigurationProvider {
 
         ConfigPropertyUtils.setProperty(properties, SecurityPropertiesConstants.JWT_SECRET, securityProperties.getJwt().getSecret());
         ConfigPropertyUtils.setProperty(properties, SecurityPropertiesConstants.JWT_EXPIRATION, String.valueOf(securityProperties.getJwt().getExpiration()));
+        ConfigPropertyUtils.setProperty(properties, SecurityPropertiesConstants.JWT_REFRESH_EXPIRATION, String.valueOf(securityProperties.getJwt().getRefreshExpiration()));
         ConfigPropertyUtils.setProperty(properties, SecurityPropertiesConstants.JWT_ISSUER, securityProperties.getJwt().getIssuer());
         ConfigPropertyUtils.setProperty(properties, SecurityPropertiesConstants.PASSWORD_MIN_LENGTH, String.valueOf(securityProperties.getPassword().getMinLength()));
         ConfigPropertyUtils.setBooleanProperty(properties, SecurityPropertiesConstants.PASSWORD_REQUIRE_UPPERCASE, securityProperties.getPassword().isRequireUppercase());

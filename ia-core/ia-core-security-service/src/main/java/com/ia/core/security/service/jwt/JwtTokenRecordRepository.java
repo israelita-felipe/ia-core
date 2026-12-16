@@ -1,11 +1,11 @@
-package com.ia.core.security.model.jwt;
+package com.ia.core.security.service.jwt;
 
+import com.ia.core.security.model.jwt.JwtTokenRecord;
 import com.ia.core.service.repository.BaseEntityRepository;
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
-import java.time.Instant;
 import java.util.List;
 import java.util.Optional;
 

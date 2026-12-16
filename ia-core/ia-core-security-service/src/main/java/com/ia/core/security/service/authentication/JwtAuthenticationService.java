@@ -2,7 +2,7 @@ package com.ia.core.security.service.authentication;
 
 import com.ia.core.security.model.authentication.AuthenticationRequest;
 import com.ia.core.security.model.authentication.AuthenticationResponse;
-import com.ia.core.security.model.authentication.JwtManager;
+import com.ia.core.security.service.model.authentication.JwtManager;
 import com.ia.core.security.service.exception.InvalidPasswordException;
 import com.ia.core.security.service.exception.UserNotFountException;
 import com.ia.core.security.service.model.authentication.JwtAuthenticationResponseDTO;

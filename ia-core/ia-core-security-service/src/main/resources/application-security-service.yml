@@ -23,6 +23,15 @@ spring:
 ia-core:
   security:
     enabled: true
+    # Segredo JWT (ia-core.security.jwt.secret, consumido por JwtCoreManager
+    # via SecurityConfigurationProvider). O default de SecurityProperties e ""
+    # e e rejeitado na construcao se nao sobrescrito.
+    # Valor abaixo SOMENTE para desenvolvimento (base64 de
+    # "change-in-production-ia-core-dev-only-secret-key-0123456789", 59 bytes).
+    # Cada aplicacao DEVE sobrescrever ia-core.security.jwt.secret no seu
+    # application.yml em producao.
+    jwt:
+      secret: ${JWT_SECRET:AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=}
     agent:
       tool-scan-packages:
         - com.ia.core.security.service.tool

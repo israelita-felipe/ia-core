@@ -1,4 +1,6 @@
-package com.ia.core.security.service.config;
+package com.ia.core.security.service.model.config;
+
+import org.springframework.boot.security.autoconfigure.SecurityProperties;
 
 /**
  * Constantes para as chaves de propriedades do módulo Security.
@@ -10,12 +12,26 @@ package com.ia.core.security.service.config;
  * @since 1.0.0
  */
 public final class SecurityPropertiesConstants {
-
+    /**
+     * Prefixo do core
+     */
+    public static String PREFIX = "ia-core";
     // =========================================================================
     // JWT Properties (ia-core.security.jwt.*)
     // =========================================================================
     /**
-     * Property key: ia-core.security.jwt.secret
+     * Property key: jwt.secret
+     * <p>
+     * Chave de configuração (persistida via {@code ConfigurationProvider}) do
+     * segredo JWT. O valor em runtime é exposto por
+     * {@code SecurityProperties.getJwt().getSecret()}
+     * ({@code ia-core.security.jwt.secret}) e consumido pelo
+     * {@code JwtCoreManager} do security-service através do
+     * {@code SecurityConfigurationProvider}; cada aplicação sobrescreve o
+     * valor via {@code ia-core.security.jwt.secret} no seu
+     * {@code application.yml} em produção, e o default de desenvolvimento
+     * está em {@code application-security-service.yml}.
+     * </p>
      */
     public static final String JWT_SECRET = "security.jwt.secret";
 
@@ -23,6 +39,11 @@ public final class SecurityPropertiesConstants {
      * Property key: ia-core.security.jwt.expiration
      */
     public static final String JWT_EXPIRATION = "security.jwt.expiration";
+
+    /**
+     * Property key: security.jwt.refresh-expiration
+     */
+    public static final String JWT_REFRESH_EXPIRATION = "security.jwt.refresh-expiration";
 
     /**
      * Property key: ia-core.security.jwt.issuer

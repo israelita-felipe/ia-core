@@ -1,12 +1,13 @@
 package com.ia.core.security.service.authentication;
 
 import com.ia.core.security.model.authentication.AuthenticationRequest;
-import com.ia.core.security.model.authentication.JwtCoreManager;
-import com.ia.core.security.model.authentication.JwtManager;
+import com.ia.core.security.service.authentication.JwtCoreManager;
+import com.ia.core.security.service.model.authentication.JwtManager;
 import com.ia.core.security.model.functionality.OperationEnum;
 import com.ia.core.security.model.privilege.PrivilegeOperation;
 import com.ia.core.security.model.user.User;
 import com.ia.core.security.model.user.UserPrivilege;
+import com.ia.core.security.service.config.SecurityConfigurationProvider;
 import com.ia.core.security.service.exception.UserNotFountException;
 import com.ia.core.security.service.model.user.UserDTO;
 import com.ia.core.security.service.privilege.PrivilegeRepository;
@@ -20,7 +21,6 @@ import lombok.RequiredArgsConstructor;
 import java.util.Objects;
 
 import java.util.Set;
-import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
@@ -44,8 +44,15 @@ import java.util.stream.Stream;
  * UserDTO user = authenticationService.getUser(request);
  * }
  *
+ * <p>Os tempos de expiração do token de acesso e do token de refresh são
+ * obtidos em runtime de {@link SecurityConfigurationProvider}
+ * ({@code getSecurityProperties().getJwt().getExpiration()} e
+ * {@code getSecurityProperties().getJwt().getRefreshExpiration()}),
+ * permitindo ajuste via configuração do sistema sem recompilação.</p>
+ *
  * @author Israel Araújo
  * @see JwtAuthenticationService
+ * @see SecurityConfigurationProvider
  * @see AuthenticationRequest
  * @since 1.0.0
  */
@@ -53,20 +60,11 @@ import java.util.stream.Stream;
 public class CoreJwtAuthenticationService
   implements JwtAuthenticationService {
 
-  /**
-   * Tempo de expiração do token de acesso em horas.
-   */
-  private static final int TOKEN_EXPIRATION_HOURS = 1;
-
-  /**
-   * Tempo de expiração do token de refresh em dias.
-   */
-  private static final int REFRESH_TOKEN_EXPIRATION_DAYS = 7;
-
   private final UserRepository userRepository;
   private final PrivilegeRepository privilegeRepository;
   private final BaseEntityMapper<User, UserDTO> mapper;
   private final JwtCoreManager jwtCoreManager;
+  private final SecurityConfigurationProvider securityConfigurationProvider;
 
   @Override
   public JwtManager getJwtManager() {
@@ -80,7 +78,7 @@ public class CoreJwtAuthenticationService
    */
   @Override
   public long getExpirationTime() {
-    return TimeUnit.HOURS.toMillis(TOKEN_EXPIRATION_HOURS);
+    return securityConfigurationProvider.getSecurityProperties().getJwt().getExpiration();
   }
 
   /**
@@ -93,7 +91,7 @@ public class CoreJwtAuthenticationService
    */
   @Override
   public long getRefreshExpirationTime() {
-    return TimeUnit.DAYS.toMillis(REFRESH_TOKEN_EXPIRATION_DAYS);
+    return securityConfigurationProvider.getSecurityProperties().getJwt().getRefreshExpiration();
   }
 
   /**

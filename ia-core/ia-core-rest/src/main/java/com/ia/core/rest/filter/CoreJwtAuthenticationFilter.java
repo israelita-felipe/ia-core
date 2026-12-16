@@ -1,6 +1,6 @@
 package com.ia.core.rest.filter;
 
-import com.ia.core.security.model.authentication.JwtCoreManager;
+import com.ia.core.security.service.authentication.JwtCoreManager;
 import com.ia.core.security.service.exception.UserNotFountException;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;

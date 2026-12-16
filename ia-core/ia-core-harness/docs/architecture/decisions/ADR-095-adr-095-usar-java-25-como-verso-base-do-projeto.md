@@ -150,7 +150,7 @@ SequencedCollection<Leitura> inversa = leituras.reversed();
 Adiciona algoritmos de troca de chave híbrida (`X25519MLKEM768`, `SecP256r1MLKEM768`, `SecP384r1MLKEM1024`) ao TLS 1.3, protegendo comunicações REST entre view, REST e service contra ataques futuros de computação quântica. Ativado por padrão; nenhuma mudança de código é requerida.
 
 ```yaml
-# application.yml — nenhum ajuste obrigatório; X25519MLKEM768 é o grupo preferido por padrão
+# security-view.yml — nenhum ajuste obrigatório; X25519MLKEM768 é o grupo preferido por padrão
 server:
   ssl:
     enabled: true

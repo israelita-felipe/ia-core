@@ -1,4 +1,4 @@
-# TC-CDU015 - CDU015-Manter-Security
+# TC-CDU015-cdu015-manter-security
 
 ## Fonte
 Este caso de teste é mantido no AI Unified Process (AUP). Baseado no CDU raiz:
@@ -11,7 +11,10 @@ Este caso de teste é mantido no AI Unified Process (AUP). Baseado no CDU raiz:
 | CDU vinculado | CDU015-Manter-Security |
 | Módulo | ia-core |
 | Versão | 1.0 |
-| Status | Proposed |
+| Status | Approved |
+| UC vinculado | UC-015 |
+| RN vinculada | RN-AutenticacaoJWT |
+| Identificador | TC-CDU015-cdu015-manter-security |
 
 ## Cenários de Teste
 
@@ -34,6 +37,13 @@ Este caso de teste é mantido no AI Unified Process (AUP). Baseado no CDU raiz:
 
 **Referência CDU:** CDU015-Manter-Security
 
+**Gherkin:**
+```
+Dado que o sistema está em execução
+Quando o administrador acessa as configurações de segurança
+Então o sistema exibe as configurações atuais de JWT, senha, CORS e CSRF
+```
+
 ### TC-CDU015-002: Fluxo de Exceção - CDU015-Manter-Security
 
 **Cenário:** Verificar o tratamento de exceções no caso de uso CDU015-Manter-Security.
@@ -50,3 +60,11 @@ Este caso de teste é mantido no AI Unified Process (AUP). Baseado no CDU raiz:
 - Sistema permanece em estado consistente
 
 **Referência CDU:** CDU015-Manter-Security
+
+**Gherkin:**
+```
+Dado que o sistema está em execução
+Quando o administrador insere valores inválidos nas configurações
+Então o sistema exibe erro de validação
+E o fluxo retorna para correção dos valores
+```

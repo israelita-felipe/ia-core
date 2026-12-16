@@ -4,6 +4,7 @@ import com.ia.core.security.model.lgpd.LgpdAuditAccess;
 import com.ia.core.security.service.log.operation.AuditRecord;
 import com.ia.core.security.service.log.operation.AuditSink;
 import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.context.annotation.Primary;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
@@ -27,6 +28,7 @@ import java.time.LocalDateTime;
  */
 @Component
 @Primary
+@ConditionalOnProperty(name = "ia-core.security.lgpd.enabled", havingValue = "true")
 public class LgpdAuditSinkDecorator implements AuditSink {
 
     private final AuditSink delegate;

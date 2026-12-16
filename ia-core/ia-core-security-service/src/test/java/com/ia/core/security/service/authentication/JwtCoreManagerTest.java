@@ -1,4 +1,4 @@
-package com.ia.core.security.model.authentication;
+package com.ia.core.security.service.authentication;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.DisplayName;

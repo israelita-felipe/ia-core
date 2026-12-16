@@ -1,6 +1,6 @@
 package com.ia.core.security.service.config;
 
-import com.ia.core.security.model.authentication.JwtCoreManager;
+import com.ia.core.security.service.authentication.JwtCoreManager;
 import com.ia.core.security.model.user.User;
 import com.ia.core.security.service.authentication.AuthenticationService;
 import com.ia.core.security.service.authentication.CoreJwtAuthenticationService;
@@ -52,10 +52,11 @@ public abstract class CoreSecurityServiceConfiguration {
     AuthenticationService<?> authenticationService(UserRepository userRepository,
                                                    PrivilegeRepository privilegeRepository,
                                                    BaseEntityMapper<User, UserDTO> mapper,
-                                                   JwtCoreManager jwtCoreManager) {
+                                                   JwtCoreManager jwtCoreManager,
+                                                   SecurityConfigurationProvider securityConfigurationProvider) {
         log.info("INICIALIZANDO AUTHENTICATION SERVICE");
         return new CoreJwtAuthenticationService(userRepository,
-            privilegeRepository, mapper, jwtCoreManager);
+            privilegeRepository, mapper, jwtCoreManager, securityConfigurationProvider);
     }
 
     @Bean

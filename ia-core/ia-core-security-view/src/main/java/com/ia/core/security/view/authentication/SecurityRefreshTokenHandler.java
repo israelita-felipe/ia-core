@@ -2,6 +2,7 @@ package com.ia.core.security.view.authentication;
 
 import com.ia.core.security.model.authentication.AuthenticationRequest;
 import com.ia.core.view.feign.RefreshTokenHandler;
+import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
@@ -12,6 +13,12 @@ import org.springframework.stereotype.Component;
  * Delegada a renovação real para o {@link TokenRefreshManager}, que
  * implementa controle de concorrência via {@code ReentrantLock}, garantindo
  * que apenas uma renovação de token seja executada por vez.
+ * <p>
+ * O {@link AuthenticationDetails} é resolvido via {@link ObjectProvider} para
+ * permitir que este handler seja um bean singleton enquanto o
+ * {@code BibliaAuthenticationDetails} tem escopo {@code @VaadinSessionScope}.
+ * A resolução ocorre apenas quando os métodos são invocados, ou seja, durante
+ * uma requisição real com sessão Vaadin ativa.
  *
  * @author Israel Araújo
  * @since 1.0.0
@@ -22,19 +29,20 @@ import org.springframework.stereotype.Component;
 @Component
 public class SecurityRefreshTokenHandler implements RefreshTokenHandler {
 
-    private final AuthenticationDetails authenticationDetails;
+    private final ObjectProvider<AuthenticationDetails> authenticationDetailsProvider;
     private final TokenRefreshManager tokenRefreshManager;
 
     /**
-     * Constrói o handler com os detalhes de autenticação e gerenciador de refresh.
+     * Constrói o handler com um provedor de detalhes de autenticação corrente
+     * e o gerenciador de refresh.
      *
-     * @param authenticationDetails detalhes da autenticação corrente
-     * @param tokenRefreshManager   gerenciador de refresh de token
+     * @param authenticationDetailsProvider provedor de detalhes da autenticação corrente
+     * @param tokenRefreshManager           gerenciador de refresh de token
      */
     @Autowired
-    public SecurityRefreshTokenHandler(AuthenticationDetails authenticationDetails,
+    public SecurityRefreshTokenHandler(ObjectProvider<AuthenticationDetails> authenticationDetailsProvider,
                                        TokenRefreshManager tokenRefreshManager) {
-        this.authenticationDetails = authenticationDetails;
+        this.authenticationDetailsProvider = authenticationDetailsProvider;
         this.tokenRefreshManager = tokenRefreshManager;
     }
 
@@ -48,7 +56,10 @@ public class SecurityRefreshTokenHandler implements RefreshTokenHandler {
      */
     @Override
     public void refreshAccessToken(AuthenticationRequest request) {
-        authenticationDetails.refreshAccessToken();
+        AuthenticationDetails authenticationDetails = authenticationDetailsProvider.getIfAvailable();
+        if (authenticationDetails != null) {
+            authenticationDetails.refreshAccessToken();
+        }
     }
 
     /**
@@ -58,7 +69,8 @@ public class SecurityRefreshTokenHandler implements RefreshTokenHandler {
      */
     @Override
     public boolean hasRefreshToken() {
-        return authenticationDetails.hasRefreshToken();
+        AuthenticationDetails authenticationDetails = authenticationDetailsProvider.getIfAvailable();
+        return authenticationDetails != null && authenticationDetails.hasRefreshToken();
     }
 
     /**
@@ -68,6 +80,7 @@ public class SecurityRefreshTokenHandler implements RefreshTokenHandler {
      */
     @Override
     public boolean isAuthenticated() {
-        return authenticationDetails.isAuthenticated();
+        AuthenticationDetails authenticationDetails = authenticationDetailsProvider.getIfAvailable();
+        return authenticationDetails != null && authenticationDetails.isAuthenticated();
     }
 }

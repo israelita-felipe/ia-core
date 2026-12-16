@@ -1,6 +1,6 @@
 package com.ia.core.security.view.authentication;
 
-import com.ia.core.security.model.authentication.JwtManager;
+import com.ia.core.security.service.model.authentication.JwtUtil;
 import com.ia.core.service.translator.Translator;
 import com.vaadin.flow.component.UI;
 import java.util.Date;
@@ -8,6 +8,9 @@ import java.util.Timer;
 import java.util.TimerTask;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.locks.ReentrantLock;
+import org.springframework.beans.factory.ObjectProvider;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
 
 /**
  * Gerenciador de refresh token para a camada view.
@@ -18,37 +21,55 @@ import java.util.concurrent.locks.ReentrantLock;
  * Implementa controle de concorrência para garantir que apenas uma renovação
  * de token seja executada por vez, evitando múltiplas chamadas concorrentes
  * ao endpoint de refresh.
+ * <p>
+ * O {@link AuthenticationDetails} é resolvido via {@link ObjectProvider} para
+ * permitir que este gerenciador seja um bean singleton enquanto o
+ * {@code BibliaAuthenticationDetails} tem escopo {@code @VaadinSessionScope}.
+ * <p>
+ * A chave de assinatura JWT é obtida via {@link JwtUtil#getSigningKey()},
+ * que lê o segredo da variável de ambiente {@code JWT_SECRET}.
  *
  * @author Israel Araújo
  */
+@Component
 public class TokenRefreshManager {
     private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(TokenRefreshManager.class);
 
     private static final long REFRESH_THRESHOLD_MINUTES = 5;
     private static final long REFRESH_CHECK_INTERVAL_MINUTES = 1;
 
-    private final AuthenticationDetails authenticationDetails;
-    private final JwtManager jwtManager;
+    private final ObjectProvider<AuthenticationDetails> authenticationDetailsProvider;
     private final Translator translator;
     private final Timer refreshTimer;
     private final ReentrantLock refreshLock = new ReentrantLock();
 
     private volatile long accessTokenExpirationMillis = -1;
 
-    public TokenRefreshManager(AuthenticationDetails authenticationDetails,
-                               JwtManager jwtManager,
+    /**
+     * Constrói o gerenciador com um provedor de detalhes de autenticação corrente
+     * e tradutor.
+     *
+     * @param authenticationDetailsProvider provedor de detalhes da autenticação corrente
+     * @param translator                    tradutor para mensagens internacionalizadas
+     */
+    @Autowired
+    public TokenRefreshManager(ObjectProvider<AuthenticationDetails> authenticationDetailsProvider,
                                Translator translator) {
-        this.authenticationDetails = authenticationDetails;
-        this.jwtManager = jwtManager;
+        this.authenticationDetailsProvider = authenticationDetailsProvider;
         this.translator = translator;
         this.refreshTimer = new Timer("TokenRefreshTimer", true);
+    }
+
+    private AuthenticationDetails getAuthenticationDetails() {
+        return authenticationDetailsProvider.getIfAvailable();
     }
 
     /**
      * Inicia o monitoramento proativo de refresh token.
      */
     public void startProactiveRefresh() {
-        if (!authenticationDetails.hasRefreshToken()) {
+        AuthenticationDetails authenticationDetails = getAuthenticationDetails();
+        if (authenticationDetails == null || !authenticationDetails.hasRefreshToken()) {
             log.warn("Refresh token não disponível, monitoramento proativo não iniciado");
             return;
         }
@@ -89,7 +110,8 @@ public class TokenRefreshManager {
      * @return true se o token deve ser renovado, false caso contrário
      */
     private boolean shouldRefreshToken() {
-        if (!authenticationDetails.isAuthenticated()) {
+        AuthenticationDetails authenticationDetails = getAuthenticationDetails();
+        if (authenticationDetails == null || !authenticationDetails.isAuthenticated()) {
             return false;
         }
 
@@ -98,7 +120,7 @@ public class TokenRefreshManager {
             return false;
         }
 
-        long expirationMillis = jwtManager.getExpirationFromToken(token);
+        long expirationMillis = JwtUtil.extractExpiration(token, JwtUtil.getSigningKey());
         if (expirationMillis <= 0) {
             // Não foi possível extrair a expiração, assume que não precisa renovar
             return false;
@@ -119,13 +141,16 @@ public class TokenRefreshManager {
     private void refreshAccessTokenWithLock() {
         if (refreshLock.tryLock()) {
             try {
-                authenticationDetails.refreshAccessToken();
-                // Atualiza a expiração do token após renovação bem-sucedida
-                String newToken = authenticationDetails.getToken();
-                if (newToken != null && !newToken.isEmpty()) {
-                    long expiration = jwtManager.getExpirationFromToken(newToken);
-                    if (expiration > 0) {
-                        accessTokenExpirationMillis = expiration;
+                AuthenticationDetails authenticationDetails = getAuthenticationDetails();
+                if (authenticationDetails != null) {
+                    authenticationDetails.refreshAccessToken();
+                    // Atualiza a expiração do token após renovação bem-sucedida
+                    String newToken = authenticationDetails.getToken();
+                    if (newToken != null && !newToken.isEmpty()) {
+                        long expiration = JwtUtil.extractExpiration(newToken, JwtUtil.getSigningKey());
+                        if (expiration > 0) {
+                            accessTokenExpirationMillis = expiration;
+                        }
                     }
                 }
             } catch (Exception e) {
@@ -152,7 +177,8 @@ public class TokenRefreshManager {
      * @return true se o refresh foi bem-sucedido, false caso contrário
      */
     public boolean tryReactiveRefresh() {
-        if (!authenticationDetails.hasRefreshToken()) {
+        AuthenticationDetails authenticationDetails = getAuthenticationDetails();
+        if (authenticationDetails == null || !authenticationDetails.hasRefreshToken()) {
             log.warn("Refresh token não disponível para refresh reativo");
             return false;
         }

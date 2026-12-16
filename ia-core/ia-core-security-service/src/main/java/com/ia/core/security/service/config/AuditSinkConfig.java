@@ -1,4 +1,4 @@
-package com.ia.core.security.config;
+package com.ia.core.security.service.config;
 
 import com.ia.core.security.service.log.operation.AuditSink;
 import com.ia.core.security.service.log.operation.JdbcLogOperationAuditSink;

@@ -1,7 +1,6 @@
 package com.ia.core.security.view.authentication;
 
 import com.ia.core.security.model.authentication.AuthenticationRequest;
-import com.ia.core.security.model.authentication.JwtManager;
 import com.ia.core.security.service.model.authentication.JwtAuthenticationResponseDTO;
 import com.ia.core.security.service.model.privilege.PrivilegeDTO;
 import com.ia.core.security.service.model.user.UserDTO;
@@ -32,8 +31,6 @@ public class AuthenticationDetails {
   private JwtAuthenticationResponseDTO authentication = null;
 
   private final AuthenticationManager service;
-
-  private final JwtManager jwtManager;
 
   private final TokenRefreshManager tokenRefreshManager;
 
@@ -71,7 +68,7 @@ public class AuthenticationDetails {
    * @return
    */
   protected UserDTO createUser() {
-      JwtUserProvider userProvider = new JwtUserProvider(jwtManager);
+      JwtUserProvider userProvider = new JwtUserProvider();
     UserDTO userDTO = userProvider.get(authentication);
     return userDTO;
   }

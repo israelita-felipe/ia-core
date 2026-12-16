@@ -20,6 +20,7 @@ import java.util.List;
  *     jwt:
  *       secret: ""
  *       expiration: 86400000
+ *       refresh-expiration: 604800000
  *       issuer: ia-core
  *     password:
  *       min-length: 8
@@ -79,6 +80,11 @@ public class SecurityProperties {
          * Expiração JWT em milissegundos.
          */
         private long expiration = 86400000L;
+
+        /**
+         * Expiração do token de refresh JWT em milissegundos. Padrão: 604800000 (7 dias).
+         */
+        private long refreshExpiration = 604800000L;
 
         /**
          * Emissor JWT.

@@ -9,6 +9,7 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.beans.factory.ObjectProvider;
 
 /**
  * Testes unitários para {@link SecurityRefreshTokenHandler}.
@@ -27,7 +28,11 @@ class SecurityRefreshTokenHandlerTest {
         // Arrange
         AuthenticationDetails details = mock(AuthenticationDetails.class);
         TokenRefreshManager tokenRefreshManager = mock(TokenRefreshManager.class);
-        SecurityRefreshTokenHandler handler = new SecurityRefreshTokenHandler(details, tokenRefreshManager);
+
+        ObjectProvider<AuthenticationDetails> provider = mock(ObjectProvider.class);
+        when(provider.getIfAvailable()).thenReturn(details);
+
+        SecurityRefreshTokenHandler handler = new SecurityRefreshTokenHandler(provider, tokenRefreshManager);
         AuthenticationRequest request = new AuthenticationRequest("refresh-token");
 
         // Act
@@ -44,7 +49,11 @@ class SecurityRefreshTokenHandlerTest {
         AuthenticationDetails details = mock(AuthenticationDetails.class);
         TokenRefreshManager tokenRefreshManager = mock(TokenRefreshManager.class);
         when(details.hasRefreshToken()).thenReturn(true);
-        SecurityRefreshTokenHandler handler = new SecurityRefreshTokenHandler(details, tokenRefreshManager);
+
+        ObjectProvider<AuthenticationDetails> provider = mock(ObjectProvider.class);
+        when(provider.getIfAvailable()).thenReturn(details);
+
+        SecurityRefreshTokenHandler handler = new SecurityRefreshTokenHandler(provider, tokenRefreshManager);
 
         // Act
         boolean result = handler.hasRefreshToken();
@@ -60,12 +69,34 @@ class SecurityRefreshTokenHandlerTest {
         AuthenticationDetails details = mock(AuthenticationDetails.class);
         TokenRefreshManager tokenRefreshManager = mock(TokenRefreshManager.class);
         when(details.isAuthenticated()).thenReturn(true);
-        SecurityRefreshTokenHandler handler = new SecurityRefreshTokenHandler(details, tokenRefreshManager);
+
+        ObjectProvider<AuthenticationDetails> provider = mock(ObjectProvider.class);
+        when(provider.getIfAvailable()).thenReturn(details);
+
+        SecurityRefreshTokenHandler handler = new SecurityRefreshTokenHandler(provider, tokenRefreshManager);
 
         // Act
         boolean result = handler.isAuthenticated();
 
         // Assert
         assertThat(result).isTrue();
+    }
+
+    @Test
+    @DisplayName("refreshAccessToken não deve falhar quando provider está vazio")
+    void refreshAccessTokenNaoDeveFalharQuandoProviderVazio() {
+        // Arrange
+        TokenRefreshManager tokenRefreshManager = mock(TokenRefreshManager.class);
+
+        ObjectProvider<AuthenticationDetails> provider = mock(ObjectProvider.class);
+        when(provider.getIfAvailable()).thenReturn(null);
+
+        SecurityRefreshTokenHandler handler = new SecurityRefreshTokenHandler(provider, tokenRefreshManager);
+        AuthenticationRequest request = new AuthenticationRequest("refresh-token");
+
+        // Act (não deve lançar exceção)
+        handler.refreshAccessToken(request);
+
+        // Assert - apenas verifica que não lançou exceção
     }
 }

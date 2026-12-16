@@ -2,7 +2,7 @@ package com.ia.core.rest.security;
 
 import com.ia.core.rest.filter.CoreJwtAuthenticationFilter;
 import com.ia.core.rest.filter.OncePerRequestAuthenticationFilter;
-import com.ia.core.security.model.authentication.JwtCoreManager;
+import com.ia.core.security.service.authentication.JwtCoreManager;
 import com.ia.core.security.service.authentication.JwtAuthenticationService;
 import com.ia.core.security.service.authorization.CoreAuthorizationManager;
 import com.ia.core.security.service.config.CoreSecurityServiceConfiguration;
@@ -10,6 +10,7 @@ import com.ia.core.security.service.config.SecurityConfigurationProvider;
 import com.ia.core.security.service.config.SecurityProperties;
 import com.ia.core.security.service.context.ContextRegistry;
 import com.ia.core.security.service.log.operation.LogOperationService;
+import com.ia.core.security.service.model.authentication.JwtUtil;
 import com.ia.core.security.service.model.user.UserPasswordEncoder;
 import com.ia.core.security.service.privilege.PrivilegeRepository;
 import com.ia.core.security.service.user.UserRepository;
@@ -148,6 +149,29 @@ public abstract class CoreRestSecurityConfig
                                   JwtCoreManager jwtCoreManager) {
         super(configurationProvider);
         this.jwtCoreManager = jwtCoreManager;
+        configureJwtSecretProviders();
+    }
+
+    /**
+     * Configura a chain de {@link JwtUtil.SecretProvider} adicionando o provedor
+     * do Spring Environment ({@code ia-core.security.jwt.secret} via
+     * {@link SecurityConfigurationProvider}).
+     * <p>
+     * Os provedores de variável de ambiente ({@link JwtUtil#environment_provider})
+     * e propriedade de sistema ({@link JwtUtil#system_property_provider}) são
+     * adicionados automaticamente pelo bloco estático de {@link JwtUtil}, não
+     * sendo necessário adicioná-los novamente aqui.
+     *
+     * @since 2.0
+     */
+    protected void configureJwtSecretProviders() {
+        // Provedor 3: Spring Environment (application.yml via SecurityConfigurationProvider)
+        JwtUtil.addSecretProvider(() ->
+            getSecurityConfigurationProvider()
+                .getSecurityProperties()
+                .getJwt()
+                .getSecret()
+        );
     }
 
     /**

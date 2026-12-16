@@ -3,6 +3,7 @@ package com.ia.core.security.view.authentication;
 import com.ia.core.security.view.authentication.AuthenticationDetails;
 import feign.RequestInterceptor;
 import feign.RequestTemplate;
+import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
@@ -13,6 +14,12 @@ import org.springframework.stereotype.Component;
  * Este interceptor trabalha em conjunto com {@link SecurityRefreshTokenHandler}
  * e {@link SecurityTokenExpiredHandler} para fornecer renovação automática de
  * token com controle de concorrência e fallback de logout quando o refresh falha.
+ * <p>
+ * O {@link AuthenticationDetails} é resolvido via {@link ObjectProvider} para
+ * permitir que este interceptor seja um bean singleton enquanto o
+ * {@code BibliaAuthenticationDetails} tem escopo {@code @VaadinSessionScope}.
+ * A resolução ocorre apenas quando {@link #apply(RequestTemplate)} é executado,
+ * ou seja, durante uma requisição real com sessão Vaadin ativa.
  *
  * @author Israel Araújo
  * @since 1.0.0
@@ -26,16 +33,18 @@ public class JwtRefreshRequestInterceptor implements RequestInterceptor {
     private static final String AUTHORIZATION_HEADER = "Authorization";
     private static final String BEARER_PREFIX = "Bearer ";
 
-    private final AuthenticationDetails authenticationDetails;
+    private final ObjectProvider<AuthenticationDetails> authenticationDetailsProvider;
 
     /**
-     * Constrói o interceptor com os detalhes de autenticação corrente.
+     * Constrói o interceptor com um provedor de detalhes de autenticação corrente.
+     * O uso de {@link ObjectProvider} permite injeção lazy de um bean com escopo
+     * de sessão Vaadin a partir de um bean singleton.
      *
-     * @param authenticationDetails detalhes da autenticação corrente
+     * @param authenticationDetailsProvider provedor de detalhes da autenticação corrente
      */
     @Autowired
-    public JwtRefreshRequestInterceptor(AuthenticationDetails authenticationDetails) {
-        this.authenticationDetails = authenticationDetails;
+    public JwtRefreshRequestInterceptor(ObjectProvider<AuthenticationDetails> authenticationDetailsProvider) {
+        this.authenticationDetailsProvider = authenticationDetailsProvider;
     }
 
     /**
@@ -46,7 +55,8 @@ public class JwtRefreshRequestInterceptor implements RequestInterceptor {
      */
     @Override
     public void apply(RequestTemplate template) {
-        if (authenticationDetails.isAuthenticated()) {
+        AuthenticationDetails authenticationDetails = authenticationDetailsProvider.getIfAvailable();
+        if (authenticationDetails != null && authenticationDetails.isAuthenticated()) {
             String token = authenticationDetails.getToken();
             if (token != null && !token.isEmpty()) {
                 template.header(AUTHORIZATION_HEADER, BEARER_PREFIX + token);

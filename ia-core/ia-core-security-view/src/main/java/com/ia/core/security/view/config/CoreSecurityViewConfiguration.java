@@ -1,5 +1,7 @@
 package com.ia.core.security.view.config;
 
+import com.ia.core.security.service.model.authentication.JwtUtil;
+import com.ia.core.security.service.model.config.SecurityPropertiesConstants;
 import com.ia.core.security.service.model.functionality.FunctionalityManager;
 import com.ia.core.security.service.model.functionality.FunctionalityMapper;
 import com.ia.core.security.service.model.functionality.HasFunctionality;
@@ -22,6 +24,7 @@ import com.vaadin.flow.spring.security.VaadinSecurityConfigurer;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Import;
+import org.springframework.core.env.Environment;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -70,6 +73,12 @@ public abstract class CoreSecurityViewConfiguration {
      * {@link PasswordEncoder}
      */
     private final PasswordEncoder passwordEncoder;
+    /**
+     * {@link Environment} do Spring para leitura de propriedades (security-view.yml).
+     *
+     * @since 2.0
+     */
+    private final Environment environment;
 
     /**
      * * Configura a página de acesso negado
@@ -196,6 +205,26 @@ public abstract class CoreSecurityViewConfiguration {
     }
 
     /**
+     * Configura a chain de {@link JwtUtil.SecretProvider} adicionando o provedor
+     * do Spring Environment ({@code ia-core.security.jwt.secret} via
+     * {@link Environment}).
+     * <p>
+     * Os provedores de variável de ambiente ({@link JwtUtil#environment_provider})
+     * e propriedade de sistema ({@link JwtUtil#system_property_provider}) são
+     * adicionados automaticamente pelo bloco estático de {@link JwtUtil}, não
+     * sendo necessário adicioná-los novamente aqui.
+     *
+     * @since 2.0
+     */
+    protected void configureJwtSecretProviders() {
+        // Provedor 3: Spring Environment (security-view.yml via Environment)
+        JwtUtil.addSecretProvider(() -> {
+            String secret = environment.getProperty(String.format("%s.%s", SecurityPropertiesConstants.PREFIX, SecurityPropertiesConstants.JWT_SECRET));
+            return secret == null || secret.isBlank() ? null : secret;
+        });
+    }
+
+    /**
      * @return Path de login {@link #LOGIN_PATH}
      */
     protected String loginPath() {
@@ -213,6 +242,8 @@ public abstract class CoreSecurityViewConfiguration {
     @Bean
     SecurityFilterChain securityFilterChain(HttpSecurity http)
         throws Exception {
+
+        configureJwtSecretProviders();
 
         return http.with(VaadinSecurityConfigurer.vaadin(), configurer -> {
             configurer.loginView(getLoginClass(), loginPath());
