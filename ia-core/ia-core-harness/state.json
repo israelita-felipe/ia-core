@@ -857,7 +857,7 @@
   "change_tracking": {
     "schema_version": 2,
     "active_change": "2026-12-16-melhorias-visuais",
-    "updated_at": "2026-12-16T18:33:27Z",
+    "updated_at": "2026-12-16T18:47:49Z",
     "changes": {
       "2026-12-05-gate-codificacao-metodologia": {
         "tasks": {
@@ -1228,27 +1228,27 @@
             "markdown_sync": true
           },
           "T-020": {
-            "status": "pending",
+            "status": "done",
             "started_at": null,
-            "completed_at": null,
-            "updated_at": null,
-            "evidence": null,
+            "completed_at": "2026-12-16T18:47:49Z",
+            "updated_at": "2026-12-16T18:47:49Z",
+            "evidence": "Identificadas views Vaadin sem specs de UI: PageView, FormView, ExceptionDialogViewFactory, FrameDialogViewFactory, HelpOnlineComponent (análise de código-fonte)",
             "markdown_sync": true
           },
           "T-021": {
-            "status": "pending",
+            "status": "done",
             "started_at": null,
-            "completed_at": null,
-            "updated_at": null,
-            "evidence": null,
+            "completed_at": "2026-12-16T18:47:49Z",
+            "updated_at": "2026-12-16T18:47:49Z",
+            "evidence": "Criadas 5 specs de UI em docs/ui/: UC-085-page-view.md, UC-085-form-view.md, UC-085-exception-dialog-view.md, UC-085-frame-dialog-view.md, UC-085-help-online-component.md",
             "markdown_sync": true
           },
           "T-022": {
-            "status": "pending",
+            "status": "done",
             "started_at": null,
-            "completed_at": null,
-            "updated_at": null,
-            "evidence": null,
+            "completed_at": "2026-12-16T18:47:49Z",
+            "updated_at": "2026-12-16T18:47:49Z",
+            "evidence": "Cada spec vinculada ao UC-085 com rastreabilidade para RN-VIEW-001 (VIW_001 a VIW_009) e TC-CDU085",
             "markdown_sync": true
           },
           "T-030": {

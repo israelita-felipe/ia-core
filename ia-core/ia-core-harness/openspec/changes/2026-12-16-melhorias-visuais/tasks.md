@@ -11,9 +11,9 @@
 
 ## Fase 2: Specs de UI para Views Sem Especificação
 
-- [ ] T-020 Identificar views Vaadin sem specs de UI correspondentes em docs/ui/ [UC-085] [RN-VIEW-001-MelhoriasVisuais] [TC-CDU085-001] docs/use_cases/UC-085-melhorias-visuais.md docs/business-rules/RN-VIEW-001-MelhoriasVisuais.md docs/test_cases/TC-CDU085-melhorias-visuais.md
-- [ ] T-021 Criar specs de UI em docs/ui/ para views identificadas (via Visor/screenshots) [UC-085] [RN-VIEW-001-MelhoriasVisuais] [TC-CDU085-001] docs/use_cases/UC-085-melhorias-visuais.md docs/business-rules/RN-VIEW-001-MelhoriasVisuais.md docs/test_cases/TC-CDU085-melhorias-visuais.md
-- [ ] T-022 Vincular cada spec ao UC correspondente em docs/use_cases/ [UC-085] [RN-VIEW-001-MelhoriasVisuais] [TC-CDU085-001] docs/use_cases/UC-085-melhorias-visuais.md docs/business-rules/RN-VIEW-001-MelhoriasVisuais.md docs/test_cases/TC-CDU085-melhorias-visuais.md
+- [x] T-020 Identificar views Vaadin sem specs de UI correspondentes em docs/ui/ [UC-085] [RN-VIEW-001-MelhoriasVisuais] [TC-CDU085-001] docs/use_cases/UC-085-melhorias-visuais.md docs/business-rules/RN-VIEW-001-MelhoriasVisuais.md docs/test_cases/TC-CDU085-melhorias-visuais.md
+- [x] T-021 Criar specs de UI em docs/ui/ para views identificadas (via Visor/screenshots) [UC-085] [RN-VIEW-001-MelhoriasVisuais] [TC-CDU085-001] docs/use_cases/UC-085-melhorias-visuais.md docs/business-rules/RN-VIEW-001-MelhoriasVisuais.md docs/test_cases/TC-CDU085-melhorias-visuais.md
+- [x] T-022 Vincular cada spec ao UC correspondente em docs/use_cases/ [UC-085] [RN-VIEW-001-MelhoriasVisuais] [TC-CDU085-001] docs/use_cases/UC-085-melhorias-visuais.md docs/business-rules/RN-VIEW-001-MelhoriasVisuais.md docs/test_cases/TC-CDU085-melhorias-visuais.md
 
 **Gate 2:** Specs de UI criadas para todas as views sem especificação
 
