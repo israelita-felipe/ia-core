@@ -1,0 +1,156 @@
+{
+  "version": "1.0",
+  "updated_at": "2026-12-09T20:51:20Z",
+  "links": [
+    {
+      "spec_element_type": "use_case",
+      "spec_element_id": "UC-075",
+      "artifact_path": "",
+      "artifact_hash": "",
+      "confidence": "GAP",
+      "validated_by": "V_test",
+      "test_case_id": null,
+      "timestamp": "2026-12-09T20:51:20Z"
+    },
+    {
+      "spec_element_type": "business_rule",
+      "spec_element_id": "RN-HARNESS-004",
+      "artifact_path": "",
+      "artifact_hash": "",
+      "confidence": "GAP",
+      "validated_by": "V_test",
+      "test_case_id": null,
+      "timestamp": "2026-12-09T20:51:20Z"
+    },
+    {
+      "spec_element_type": "business_rule",
+      "spec_element_id": "RN-HARNESS-004-",
+      "artifact_path": "",
+      "artifact_hash": "",
+      "confidence": "GAP",
+      "validated_by": "V_test",
+      "test_case_id": null,
+      "timestamp": "2026-12-09T20:51:20Z"
+    },
+    {
+      "spec_element_type": "test_case",
+      "spec_element_id": "TC-CDU075",
+      "artifact_path": "",
+      "artifact_hash": "",
+      "confidence": "GAP",
+      "validated_by": "V_test",
+      "test_case_id": null,
+      "timestamp": "2026-12-09T20:51:20Z"
+    },
+    {
+      "spec_element_type": "test_case",
+      "spec_element_id": "TC-CDU075-",
+      "artifact_path": "",
+      "artifact_hash": "",
+      "confidence": "GAP",
+      "validated_by": "V_test",
+      "test_case_id": null,
+      "timestamp": "2026-12-09T20:51:20Z"
+    },
+    {
+      "spec_element_type": "requirement",
+      "spec_element_id": "RF-001",
+      "artifact_path": "",
+      "artifact_hash": "",
+      "confidence": "GAP",
+      "validated_by": "V_test",
+      "test_case_id": null,
+      "timestamp": "2026-12-09T20:51:20Z"
+    },
+    {
+      "spec_element_type": "requirement",
+      "spec_element_id": "RF-010",
+      "artifact_path": "",
+      "artifact_hash": "",
+      "confidence": "GAP",
+      "validated_by": "V_test",
+      "test_case_id": null,
+      "timestamp": "2026-12-09T20:51:20Z"
+    },
+    {
+      "spec_element_type": "requirement",
+      "spec_element_id": "RF-005",
+      "artifact_path": "",
+      "artifact_hash": "",
+      "confidence": "GAP",
+      "validated_by": "V_test",
+      "test_case_id": null,
+      "timestamp": "2026-12-09T20:51:20Z"
+    },
+    {
+      "spec_element_type": "requirement",
+      "spec_element_id": "RF-004",
+      "artifact_path": "",
+      "artifact_hash": "",
+      "confidence": "GAP",
+      "validated_by": "V_test",
+      "test_case_id": null,
+      "timestamp": "2026-12-09T20:51:20Z"
+    },
+    {
+      "spec_element_type": "requirement",
+      "spec_element_id": "RF-009",
+      "artifact_path": "",
+      "artifact_hash": "",
+      "confidence": "GAP",
+      "validated_by": "V_test",
+      "test_case_id": null,
+      "timestamp": "2026-12-09T20:51:20Z"
+    },
+    {
+      "spec_element_type": "requirement",
+      "spec_element_id": "RF-006",
+      "artifact_path": "",
+      "artifact_hash": "",
+      "confidence": "GAP",
+      "validated_by": "V_test",
+      "test_case_id": null,
+      "timestamp": "2026-12-09T20:51:20Z"
+    },
+    {
+      "spec_element_type": "requirement",
+      "spec_element_id": "RF-008",
+      "artifact_path": "",
+      "artifact_hash": "",
+      "confidence": "GAP",
+      "validated_by": "V_test",
+      "test_case_id": null,
+      "timestamp": "2026-12-09T20:51:20Z"
+    },
+    {
+      "spec_element_type": "requirement",
+      "spec_element_id": "RF-003",
+      "artifact_path": "",
+      "artifact_hash": "",
+      "confidence": "GAP",
+      "validated_by": "V_test",
+      "test_case_id": null,
+      "timestamp": "2026-12-09T20:51:20Z"
+    },
+    {
+      "spec_element_type": "requirement",
+      "spec_element_id": "RF-002",
+      "artifact_path": "",
+      "artifact_hash": "",
+      "confidence": "GAP",
+      "validated_by": "V_test",
+      "test_case_id": null,
+      "timestamp": "2026-12-09T20:51:20Z"
+    },
+    {
+      "spec_element_type": "requirement",
+      "spec_element_id": "RF-007",
+      "artifact_path": "",
+      "artifact_hash": "",
+      "confidence": "GAP",
+      "validated_by": "V_test",
+      "test_case_id": null,
+      "timestamp": "2026-12-09T20:51:20Z"
+    }
+  ]
+}

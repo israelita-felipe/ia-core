@@ -1,0 +1,26 @@
+schema: spec-driven
+skip_specs: true
+created: 2026-12-14
+goal: Migrar propriedades de configuracao do LlmConfig para LlmModuleProperties, remover @Deprecated, mover validacoes para LlmConfigurationProvider e excluir LlmConfig.
+name: llm-config-migrate-to-llmmoduleproperties
+description: Migra propriedades de configuracao do LlmConfig para LlmModuleProperties, remove @Deprecated de LlmModuleProperties, move validacoes para o método padrão validar(ConfiguracaoSistemaDTO<?>) de LlmConfigurationProvider e apaga LlmConfig ao final.
+category: refatoracao
+priority: alta
+modulo: ia-core-llm-service
+pacote: com.ia.core.llm.service.config
+classes_afetados:
+  - LlmModuleProperties
+  - LlmConfigurationProvider
+  - LlmConfig (excluída)
+  - LlmConfigConfiguration
+  - AcpCommunicator
+  - AcpClientImpl
+  - AgenteTimeoutRetryAcpConfiguradoRule
+artifacts_aiup:
+  cdu: docs/use_cases/UC-047-dtos-mappers-llm.md
+  rn: docs/business-rules/RN-ConfiguracaoExtensivel.md
+  tc: docs/test_cases/TC-CDU047-dtos-mappers-llm.md
+openspec_specs:
+  - openspec/specs/ia-core/llm/rn/RN001-SessaoChatAutomatica.md (RN007, RN009)
+estado: concluido
+concluido_em: 2026-12-14

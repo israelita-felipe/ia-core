@@ -1,0 +1,4 @@
+ia-core:
+  security:
+    jwt:
+      secret: ${JWT_SECRET:AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=}

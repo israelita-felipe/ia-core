@@ -1,0 +1,44 @@
+{
+  "task_id": "T-013",
+  "budget": 2,
+  "iterations_used": 2,
+  "spec_elements": [
+    "SPEC-T-013"
+  ],
+  "attempts": [
+    {
+      "iteration": 1,
+      "candidate_code": "# Iteration 1 candidate for T-013",
+      "files_modified": [],
+      "timestamp": "2026-12-09T20:39:46Z"
+    },
+    {
+      "iteration": 2,
+      "candidate_code": "# Iteration 2 candidate for T-013",
+      "files_modified": [],
+      "timestamp": "2026-12-09T20:39:52Z"
+    }
+  ],
+  "diagnostics_history": [
+    [
+      {
+        "component": "VALIDATOR",
+        "rule": "VALIDATOR_EXCEPTION",
+        "location": "scripts/validator.py",
+        "message": "Validator exception: Expecting value: line 1 column 2 (char 1)",
+        "severity": "ERROR"
+      }
+    ],
+    [
+      {
+        "component": "VALIDATOR",
+        "rule": "VALIDATOR_EXCEPTION",
+        "location": "scripts/validator.py",
+        "message": "Validator exception: Expecting value: line 1 column 2 (char 1)",
+        "severity": "ERROR"
+      }
+    ]
+  ],
+  "escalation_reason": "budget_exhausted",
+  "timestamp": "2026-12-09T20:39:52Z"
+}

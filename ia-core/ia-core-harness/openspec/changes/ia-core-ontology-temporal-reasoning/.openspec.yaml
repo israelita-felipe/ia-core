@@ -1,0 +1,32 @@
+changeId: ia-core-ontology-temporal-reasoning
+version: 1.0.0
+status: proposed
+title: Ontologia de Raciocínio Temporal para Auditoria
+description: |
+  Ontologia OWL 2 DL para raciocínio temporal sobre eventos de auditoria no ia-core.
+  Define intervalos temporais, sequência de eventos, duração, precedência e
+  relacionamentos de Allen's Algebra entre eventos de LogOperation e LgpdAuditAccess.
+  Permite consultas como "quais eventos ocorreram entre X e Y?", "qual evento
+  precedeu a operação Z?", "qual é a duração média entre criação e atualização?".
+createdAt: "2026-12-15"
+updatedAt: "2026-12-15"
+author: DevAssist
+dependencies:
+  - sparql-client-integration
+  - owl-audit-model
+  - owl-audit-logoperation
+  - owl-audit-lgpdaudit
+modules:
+  - ia-core-security-service
+  - ia-core-security-model
+  - ia-core-harness
+tags:
+  - ontology
+  - temporal
+  - reasoning
+  - owl
+  - dl
+  - sparql
+  - allen-algebra
+  - audit
+  - timeline

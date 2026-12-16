@@ -19,7 +19,7 @@ labels: bug
 ```
 
 ```yaml
-# minimal application.yml or relevant config
+# minimal security-view.yml or relevant config
 ```
 
 ```sql

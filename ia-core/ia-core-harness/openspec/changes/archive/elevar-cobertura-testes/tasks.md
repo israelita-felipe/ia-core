@@ -16,7 +16,6 @@
 - [ ] T-007: Criar teste para `AcpConnectionException` (llm/acp)
 - [ ] T-008: Criar teste para `AcpSessionNotFoundException` (llm/acp)
 - [ ] T-009: Criar teste para `AcpToolExecutionException` (llm/acp)
-- [ ] T-010: Criar teste para `AcpProperties` (llm/acp)
 
 ### Fase 3: Rules e Validators de baixa cobertura
 

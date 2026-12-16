@@ -33,3 +33,13 @@ A configuração extensível é implementada no pacote `configuracao` do ia-core
 - ADR-062: Padronizao de ModuleProperties e ModulePropertiesConstants
 - Pacote: `com.ia.core.service.configuracao`
 - Nível de confiança: 🟢 CONFIRMED (extraído de código existente)
+
+## Metadados
+| Campo | Valor |
+|-------|-------|
+| Status | Approved |
+| Identificador | RN-ConfiguracaoExtensivel |
+| Regra de negocio | RN-CONFIG |
+| CDU vinculado | UC-047 |
+| Caso de teste vinculado | TC-CDU047-dtos-mappers-llm |
+| Modulo | ia-core-llm-service |

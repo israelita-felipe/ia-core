@@ -1,0 +1,32 @@
+changeId: ia-core-ontology-agent-orchestration
+version: 1.0.0
+status: proposed
+title: Ontologia de Orquestração de Agentes Autônomos
+description: |
+  Ontologia OWL 2 DL para orquestração de agentes autônomos no ia-core. Define
+  agentes, capacidades, ferramentas, tarefas, decisões, planos de execução e
+  regras de transição de estado. Permite que agentes consultem a ontologia para
+  decidir qual ferramenta usar, quais tarefas podem executar e quando delegar
+  para outro agente.
+createdAt: "2026-12-15"
+updatedAt: "2026-12-15"
+author: DevAssist
+dependencies:
+  - sparql-client-integration
+  - owl-audit-model
+  - dl-business-rules-validation
+  - ia-core-ontology-harness-governance
+modules:
+  - ia-core-llm-service
+  - ia-core-security-service
+  - ia-core-harness
+  - ia-core-service
+tags:
+  - ontology
+  - agents
+  - orchestration
+  - owl
+  - dl
+  - sparql
+  - autonomous
+  - multi-agent

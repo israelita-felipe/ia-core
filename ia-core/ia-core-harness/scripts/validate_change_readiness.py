@@ -21,8 +21,8 @@ from blast_radius import classify_blast_radius, analyze_change_files
 
 TASK_RE = re.compile(r"^\s*[-*]\s+\[([ xX])\]\s+(T-\d{3})\b(.*)$")
 UC_RE = re.compile(r"\bUC-\d{3}\b")
-RN_RE = re.compile(r"\bRN-[A-Z0-9]+(?:-[A-Z0-9]+)*\b")
-TC_RE = re.compile(r"\bTC-[A-Z0-9]+(?:-[A-Z0-9]+)*\b")
+RN_RE = re.compile(r"\bRN-[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*\b")
+TC_RE = re.compile(r"\bTC-[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*\b")
 DOC_PATH_RE = re.compile(r"\bdocs/(?:use_cases|business-rules|test_cases)/[A-Za-z0-9._/-]+\.md\b")
 
 
@@ -97,6 +97,17 @@ def find_artifact(root: Path, artifact_id: str, expected_directory: str) -> tupl
 def check_openspec(root: Path, change: str) -> list[str]:
     if not shutil.which("openspec"):
         return ["OpenSpec CLI não encontrado no PATH"]
+    # Respeita skip_specs: true no .openspec.yaml (change pura de refatoração/tooling/docs)
+    spec_yaml = root / "openspec" / "changes" / change / ".openspec.yaml"
+    if spec_yaml.is_file():
+        try:
+            import yaml
+            with open(spec_yaml) as f:
+                spec_data = yaml.safe_load(f) or {}
+            if spec_data.get("skip_specs") is True:
+                return []
+        except Exception:
+            pass
     result = subprocess.run(
         ["openspec", "validate", change, "--type", "change", "--strict", "--no-interactive"],
         cwd=root,

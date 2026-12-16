@@ -19,7 +19,7 @@ Verificar que os métodos de `AcpClientImpl` são exercitados por testes, inclui
 - Framework JUnit 5 + Mockito + AssertJ disponível
 
 ## Passos
-1. Instanciar `AcpClientImpl` com `AcpProperties` mockado
+1. Instanciar `AcpClientImpl` com `LlmModuleProperties.Acp` mockado
 2. Testar método `configure()` com `enabled = true` (falha esperada: binário `kilo` não existe)
 3. Testar método `configure()` com `enabled = false` (caminho sem exceção)
 4. Testar método `sendRequest()` com request válido
@@ -33,7 +33,7 @@ Verificar que os métodos de `AcpClientImpl` são exercitados por testes, inclui
 - Teste passa sem falhas
 
 ## Dados de Teste
-- `AcpProperties` com `enabled = true` e `enabled = false`
+- `LlmModuleProperties.Acp` com `enabled = true` e `enabled = false`
 - Mocks para dependências de Process e ProcessBuilder
 
 ## Rastreabilidade

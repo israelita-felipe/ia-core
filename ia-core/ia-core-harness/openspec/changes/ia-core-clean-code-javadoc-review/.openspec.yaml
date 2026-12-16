@@ -1,0 +1,59 @@
+changeId: ia-core-clean-code-javadoc-review
+version: 1.0.0
+status: proposed
+title: Revisão de Clean Code e Javadoc em todos os módulos ia-core-*
+description: |
+  Aplica padrões de clean code, javadoc padronizado,命名 convenções, remoção de código morto,
+  imports organizados, e documentação de classes públicas em todos os módulos do ecossistema
+  ia-core-*. Inclui checklist de revisão, regras de命名, e métricas de qualidade de código.
+createdAt: "2026-12-15"
+updatedAt: "2026-12-15"
+author: DevAssist
+dependencies: []
+modules:
+  - ia-core-model
+  - ia-core-service
+  - ia-core-service-model
+  - ia-core-rest
+  - ia-core-view
+  - ia-core-security-model
+  - ia-core-security-service
+  - ia-core-security-service-model
+  - ia-core-security-view
+  - ia-core-llm-model
+  - ia-core-llm-service
+  - ia-core-llm-service-model
+  - ia-core-llm-rest
+  - ia-core-llm-view
+  - ia-core-quartz-model
+  - ia-core-quartz-service
+  - ia-core-quartz-service-model
+  - ia-core-quartz-view
+  - ia-core-communication-model
+  - ia-core-communication-service
+  - ia-core-communication-service-model
+  - ia-core-communication-rest
+  - ia-core-communication-view
+  - ia-core-flyway-model
+  - ia-core-flyway-service
+  - ia-core-flyway-service-model
+  - ia-core-flyway-view
+  - ia-core-report
+  - ia-core-grammar
+  - ia-core-nlp
+  - ia-core-resilience4j
+  - ia-core-harness
+  - ia-core-test
+  - ia-core-service-test
+  - ia-core-model-test
+  - ia-core-service-model-test
+  - ia-core-view-test
+tags:
+  - clean-code
+  - javadoc
+  - code-review
+  - naming-convention
+  - dead-code
+  - imports
+  - documentation
+  - all-modules

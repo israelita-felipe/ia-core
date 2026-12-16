@@ -21,8 +21,8 @@ Verificar que a classe de configuração Spring `AcpAutoConfiguration` pode ser 
 ## Passos
 1. Instanciar `AcpAutoConfiguration` com `new AcpAutoConfiguration()`
 2. Chamar método `init()` e verificar execução sem exceção
-3. Chamar método `acpClient(AcpProperties)` com mock de `AcpProperties`
-4. Chamar método `acpSessionManager(AcpClient, AcpProperties)` com mocks
+3. Chamar método `acpClient(LlmConfigurationProvider)` com mock de `LlmConfigurationProvider`
+4. Chamar método `acpSessionManager(AcpClient, LlmConfigurationProvider)` com mocks
 5. Chamar método `shutdown()` e verificar execução sem exceção
 
 ## Resultado Esperado
@@ -32,7 +32,7 @@ Verificar que a classe de configuração Spring `AcpAutoConfiguration` pode ser 
 - Teste passa sem falhas
 
 ## Dados de Teste
-- `AcpProperties` mockado com valores padrão
+- `LlmConfigurationProvider` mockado com valores padrão
 - `AcpClient` mockado
 
 ## Rastreabilidade

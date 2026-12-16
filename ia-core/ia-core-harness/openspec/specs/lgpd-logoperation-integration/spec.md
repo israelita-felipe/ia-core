@@ -1,10 +1,10 @@
-# Spec Delta: lgpd-logoperation-integration
+# lgpd-logoperation-integration Specification
 
 ## Purpose
 
 Implementar a integração real entre LGPD e LogOperation no fluxo de CRUD seguro por Chain of Responsibility (`AuditHandlerChain`), sucedendo a especificação arquivada em `2026-12-14-reconciliacao-lgpd-logoperation`. A trilha técnica genérica (`LogOperation`) e a trilha de conformidade LGPD (`LgpdAuditAccess`) coexistem, correlacionadas por `logOperationId`.
 
-## ADDED Requirements
+## Requirements
 
 ### Requirement: Cadeia de responsabilidade de auditoria no CRUD seguro
 

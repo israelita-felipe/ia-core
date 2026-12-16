@@ -1,0 +1,31 @@
+changeId: owl-audit-lgpdaudit
+version: 1.0.0
+status: proposed
+title: Auditoria LGPD (LgpdAuditAccess) Baseada em Ontologia (OWL 2 DL)
+description: |
+  Substitui/estende a persistência relacional de LgpdAuditAccess por representação ontológica.
+  Cada evento de tratamento de dados pessoais gera axiomas OWL 2 DL representando
+  o evento LGPD, permitindo geração automática de ROPA (Art. 30), validação de base legal,
+  rastreabilidade de consentimento e compliance automatizado.
+createdAt: "2026-12-14"
+updatedAt: "2026-12-14"
+author: DevAssist
+dependencies:
+  - sparql-client-integration
+  - owl-audit-model
+  - dl-business-rules-validation
+  - owl-audit-logoperation
+modules:
+  - ia-core-security-service
+  - ia-core-security-model
+  - ia-core-harness
+tags:
+  - audit
+  - lgpd
+  - lgpdauditaccess
+  - ontology
+  - owl
+  - dl
+  - sparql
+  - compliance
+  - ropa

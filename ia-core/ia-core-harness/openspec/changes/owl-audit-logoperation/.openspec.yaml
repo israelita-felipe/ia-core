@@ -1,0 +1,26 @@
+changeId: owl-audit-logoperation
+version: 1.0.0
+status: proposed
+title: Auditoria LogOperation Baseada em Ontologia (OWL 2 DL)
+description: |
+  Substitui/estende a persistência relacional de LogOperation por representação ontológica.
+  Cada operação de CRUD gera axiomas OWL 2 DL (Manchester Syntax) representando
+  o evento de auditoria, permitindo queries semânticas, linhagem completa e raciocínio temporal.
+createdAt: "2026-12-14"
+updatedAt: "2026-12-14"
+author: DevAssist
+dependencies:
+  - sparql-client-integration
+  - owl-audit-model
+  - dl-business-rules-validation
+modules:
+  - ia-core-security-service
+  - ia-core-security-model
+  - ia-core-harness
+tags:
+  - audit
+  - logoperation
+  - ontology
+  - owl
+  - dl
+  - sparql

@@ -725,7 +725,7 @@ public @interface AuditLog {
 ### 5.6 Log Sampling Configuration
 
 ```yaml
-# application.yml
+# security-view.yml
 logging:
   sampling:
     head:

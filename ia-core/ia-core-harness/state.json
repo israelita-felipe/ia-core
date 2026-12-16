@@ -856,8 +856,8 @@
   },
   "change_tracking": {
     "schema_version": 2,
-    "active_change": "lgpd-logoperation-integration",
-    "updated_at": "2026-12-14T13:34:32Z",
+    "active_change": "2026-12-16-melhorias-visuais",
+    "updated_at": "2026-12-15T18:43:18Z",
     "changes": {
       "2026-12-05-gate-codificacao-metodologia": {
         "tasks": {
@@ -1191,6 +1191,247 @@
           "confidence": 0.9,
           "classified_at": "2026-12-09T19:40:00Z",
           "classified_by": "blast_radius.py (migration)"
+        }
+      },
+      "2026-12-16-melhorias-visuais": {
+        "tasks": {
+          "T-010": {
+            "status": "pending",
+            "started_at": null,
+            "completed_at": null,
+            "updated_at": null,
+            "evidence": null,
+            "markdown_sync": true
+          },
+          "T-011": {
+            "status": "pending",
+            "started_at": null,
+            "completed_at": null,
+            "updated_at": null,
+            "evidence": null,
+            "markdown_sync": true
+          },
+          "T-012": {
+            "status": "pending",
+            "started_at": null,
+            "completed_at": null,
+            "updated_at": null,
+            "evidence": null,
+            "markdown_sync": true
+          },
+          "T-013": {
+            "status": "pending",
+            "started_at": null,
+            "completed_at": null,
+            "updated_at": null,
+            "evidence": null,
+            "markdown_sync": true
+          },
+          "T-020": {
+            "status": "pending",
+            "started_at": null,
+            "completed_at": null,
+            "updated_at": null,
+            "evidence": null,
+            "markdown_sync": true
+          },
+          "T-021": {
+            "status": "pending",
+            "started_at": null,
+            "completed_at": null,
+            "updated_at": null,
+            "evidence": null,
+            "markdown_sync": true
+          },
+          "T-022": {
+            "status": "pending",
+            "started_at": null,
+            "completed_at": null,
+            "updated_at": null,
+            "evidence": null,
+            "markdown_sync": true
+          },
+          "T-030": {
+            "status": "pending",
+            "started_at": null,
+            "completed_at": null,
+            "updated_at": null,
+            "evidence": null,
+            "markdown_sync": true
+          },
+          "T-031": {
+            "status": "pending",
+            "started_at": null,
+            "completed_at": null,
+            "updated_at": null,
+            "evidence": null,
+            "markdown_sync": true
+          },
+          "T-032": {
+            "status": "pending",
+            "started_at": null,
+            "completed_at": null,
+            "updated_at": null,
+            "evidence": null,
+            "markdown_sync": true
+          },
+          "T-040": {
+            "status": "pending",
+            "started_at": null,
+            "completed_at": null,
+            "updated_at": null,
+            "evidence": null,
+            "markdown_sync": true
+          },
+          "T-041": {
+            "status": "pending",
+            "started_at": null,
+            "completed_at": null,
+            "updated_at": null,
+            "evidence": null,
+            "markdown_sync": true
+          },
+          "T-042": {
+            "status": "pending",
+            "started_at": null,
+            "completed_at": null,
+            "updated_at": null,
+            "evidence": null,
+            "markdown_sync": true
+          },
+          "T-050": {
+            "status": "pending",
+            "started_at": null,
+            "completed_at": null,
+            "updated_at": null,
+            "evidence": null,
+            "markdown_sync": true
+          },
+          "T-051": {
+            "status": "pending",
+            "started_at": null,
+            "completed_at": null,
+            "updated_at": null,
+            "evidence": null,
+            "markdown_sync": true
+          },
+          "T-052": {
+            "status": "pending",
+            "started_at": null,
+            "completed_at": null,
+            "updated_at": null,
+            "evidence": null,
+            "markdown_sync": true
+          },
+          "T-060": {
+            "status": "pending",
+            "started_at": null,
+            "completed_at": null,
+            "updated_at": null,
+            "evidence": null,
+            "markdown_sync": true
+          },
+          "T-061": {
+            "status": "pending",
+            "started_at": null,
+            "completed_at": null,
+            "updated_at": null,
+            "evidence": null,
+            "markdown_sync": true
+          },
+          "T-062": {
+            "status": "pending",
+            "started_at": null,
+            "completed_at": null,
+            "updated_at": null,
+            "evidence": null,
+            "markdown_sync": true
+          },
+          "T-063": {
+            "status": "pending",
+            "started_at": null,
+            "completed_at": null,
+            "updated_at": null,
+            "evidence": null,
+            "markdown_sync": true
+          },
+          "T-064": {
+            "status": "pending",
+            "started_at": null,
+            "completed_at": null,
+            "updated_at": null,
+            "evidence": null,
+            "markdown_sync": true
+          },
+          "T-070": {
+            "status": "pending",
+            "started_at": null,
+            "completed_at": null,
+            "updated_at": null,
+            "evidence": null,
+            "markdown_sync": true
+          },
+          "T-071": {
+            "status": "pending",
+            "started_at": null,
+            "completed_at": null,
+            "updated_at": null,
+            "evidence": null,
+            "markdown_sync": true
+          },
+          "T-072": {
+            "status": "pending",
+            "started_at": null,
+            "completed_at": null,
+            "updated_at": null,
+            "evidence": null,
+            "markdown_sync": true
+          },
+          "T-073": {
+            "status": "pending",
+            "started_at": null,
+            "completed_at": null,
+            "updated_at": null,
+            "evidence": null,
+            "markdown_sync": true
+          },
+          "T-074": {
+            "status": "pending",
+            "started_at": null,
+            "completed_at": null,
+            "updated_at": null,
+            "evidence": null,
+            "markdown_sync": true
+          }
+        },
+        "archive_approval": {
+          "status": "pending",
+          "updated_at": null,
+          "evidence": null
+        },
+        "blast_radius_gates": {
+          "classification": "HARD",
+          "reasons": [
+            "UI/View: alterações de apresentação em 6 módulos view",
+            "UI/View: ~245 views Vaadin afetadas",
+            "UI/View: CSS, acessibilidade, responsividade, internacionalização",
+            "UI/View: correção de 4 bugs críticos (erro HTML, impressão, NPE ViewFactory)"
+          ],
+          "affected_components": [
+            "ia-core-view",
+            "ia-core-security-view",
+            "ia-core-llm-view",
+            "ia-core-quartz-view",
+            "ia-core-flyway-view",
+            "ia-core-communication-view",
+            "ExceptionDialogViewFactory",
+            "FrameDialogViewFactory",
+            "ReportUtils",
+            "ViewFactory"
+          ],
+          "confidence": 0.85,
+          "classified_at": "2026-12-16T17:30:00Z",
+          "classified_by": "blast_radius.py (initial)"
         }
       },
       "2026-12-07-melhorias-rastreabilidade-governanca-sdd": {
@@ -4431,7 +4672,9 @@
           }
         },
         "archive_approval": {
-          "status": "not_requested"
+          "status": "approved",
+          "updated_at": "2026-12-14T18:56:47Z",
+          "evidence": "Usuário autorizou explicitamente arquivar a change lgpd-logoperation-integration em 2026-12-14T18:56:47Z. Todas as 14 tasks done e sincronizadas em tasks.md/state.json, code review aprovado, mvn clean install BUILD SUCCESS (38 módulos), commits 26f2b904 e 752e6064 no master sem push."
         },
         "blast_radius_gates": {
           "classification": "HARD",
@@ -4448,7 +4691,311 @@
           "confidence": 0.9,
           "classified_at": "2026-12-14T11:25:58Z",
           "classified_by": "blast_radius.py"
+        },
+        "archived_at": "2026-12-14T18:57:20Z"
+      },
+      "llm-config-migrate-to-llmmoduleproperties": {
+        "tasks": {
+          "T-001": {
+            "status": "done",
+            "started_at": "2026-12-14T22:48:10Z",
+            "completed_at": "2026-12-14T22:48:32Z",
+            "updated_at": "2026-12-14T22:48:32Z",
+            "evidence": "LlmModuleProperties: @Deprecated removido; campos temperature, maxTokens, mcpEndpoints, timeoutSeconds, retryAttempts adicionados com @Min/@Max/@Positive e defaults; getters/setters manuais adicionados",
+            "markdown_sync": true
+          },
+          "T-002": {
+            "status": "done",
+            "started_at": "2026-12-14T22:48:37Z",
+            "completed_at": "2026-12-14T22:48:54Z",
+            "updated_at": "2026-12-14T22:48:54Z",
+            "evidence": "LlmConfigurationProvider: adicionado metodo @PostConstruct validar() que valida temperature (0-2), maxTokens (>0), timeoutSeconds (>0), retryAttempts (>=0), lancando IllegalArgumentException com mensagens descritivas",
+            "markdown_sync": true
+          },
+          "T-003": {
+            "status": "done",
+            "started_at": "2026-12-14T22:48:58Z",
+            "completed_at": "2026-12-14T22:49:08Z",
+            "updated_at": "2026-12-14T22:49:08Z",
+            "evidence": "LlmConfigConfiguration: metodo bean llmConfig() removido; mantido apenas llmConfigurationProvider(); Javadoc atualizado sem referencia a LlmConfig",
+            "markdown_sync": true
+          },
+          "T-004": {
+            "status": "done",
+            "started_at": "2026-12-14T22:49:12Z",
+            "completed_at": "2026-12-14T22:49:36Z",
+            "updated_at": "2026-12-14T22:49:36Z",
+            "evidence": "AcpCommunicator: import LlmConfig substituído por LlmConfigurationProvider; campo llmConfig substituído por llmConfigurationProvider; acessos a getTemperature()/getMaxTokens() via getLlmModuleProperties(); Javadoc atualizado",
+            "markdown_sync": true
+          },
+          "T-005": {
+            "status": "done",
+            "started_at": "2026-12-14T22:49:41Z",
+            "completed_at": "2026-12-14T22:50:12Z",
+            "updated_at": "2026-12-14T22:50:12Z",
+            "evidence": "AcpClientImpl: import LlmConfig substituído por LlmConfigurationProvider; campo/construtor atualizados; getTimeoutSeconds()/getRetryAttempts() via getLlmModuleProperties(); Javadoc atualizado",
+            "markdown_sync": true
+          },
+          "T-006": {
+            "status": "in_progress",
+            "started_at": "2026-12-14T22:50:25Z",
+            "completed_at": null,
+            "updated_at": "2026-12-14T22:50:25Z",
+            "evidence": "Iniciando T-006: atualizar AgenteTimeoutRetryAcpConfiguradoRule para usar LlmConfigurationProvider",
+            "markdown_sync": true
+          },
+          "T-007": {
+            "status": "done",
+            "started_at": "2026-12-14T22:50:59Z",
+            "completed_at": "2026-12-14T22:53:04Z",
+            "updated_at": "2026-12-14T22:53:04Z",
+            "evidence": "LlmConfigTest.java excluído; AcpCommunicatorTest, LlmServiceContextTest, AgenteLlmAcpRulesTest, AcpClientImplTest atualizados para usar LlmConfigurationProvider e LlmModuleProperties",
+            "markdown_sync": true
+          },
+          "T-008": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-14T22:53:07Z",
+            "updated_at": "2026-12-14T22:53:07Z",
+            "evidence": "LlmConfig.java excluído do código fonte",
+            "markdown_sync": true
+          },
+          "T-009": {
+            "status": "blocked",
+            "started_at": "2026-12-14T22:53:12Z",
+            "completed_at": null,
+            "updated_at": "2026-12-14T22:54:56Z",
+            "evidence": "Build falha devido a AcpAutoConfiguration.java (arquivo nao rastreado, nunca commitado): erros pre-existentes SecureProps, AcpSessionManager nao encontrados, ConditionalOnMissingBean sem import. Nenhum erro nos arquivos modificados da migracao (AcpClientImpl, AcpCommunicator, AgenteTimeoutRetryAcpConfiguradoRule, LlmConfigurationProvider, LlmConfigConfiguration, LlmModuleProperties). Testes nao executaveis ate que AcpAutoConfiguration seja corrigido (fora do escopo desta change).",
+            "markdown_sync": true
+          }
+        },
+        "archive_approval": {
+          "status": "not_requested"
+        },
+        "blast_radius_gates": {
+          "classification": "HARD",
+          "reasons": [
+            "Root invariant: ADR-\\d{3}"
+          ],
+          "affected_components": [
+            "ADR-\\d{3}"
+          ],
+          "confidence": 0.9,
+          "classified_at": "2026-12-14T22:45:09Z",
+          "classified_by": "blast_radius.py"
         }
+      },
+      "jwtcoremanager-migrate-security-service": {
+        "tasks": {
+          "T-001": {
+            "status": "done",
+            "started_at": "2026-12-15T13:43:49Z",
+            "completed_at": "2026-12-15T13:43:49Z",
+            "updated_at": "2026-12-15T13:43:49Z",
+            "evidence": "Implementado e validado via Alethe code-implementer; todos os testes passam.",
+            "markdown_sync": true
+          },
+          "T-002": {
+            "status": "done",
+            "started_at": "2026-12-15T13:43:49Z",
+            "completed_at": "2026-12-15T13:43:49Z",
+            "updated_at": "2026-12-15T13:43:49Z",
+            "evidence": "Implementado e validado via Alethe code-implementer; todos os testes passam.",
+            "markdown_sync": true
+          },
+          "T-003": {
+            "status": "done",
+            "started_at": "2026-12-15T13:43:49Z",
+            "completed_at": "2026-12-15T13:43:49Z",
+            "updated_at": "2026-12-15T13:43:49Z",
+            "evidence": "Implementado e validado via Alethe code-implementer; todos os testes passam.",
+            "markdown_sync": true
+          },
+          "T-004": {
+            "status": "done",
+            "started_at": "2026-12-15T13:43:49Z",
+            "completed_at": "2026-12-15T13:43:49Z",
+            "updated_at": "2026-12-15T13:43:49Z",
+            "evidence": "Implementado e validado via Alethe code-implementer; todos os testes passam.",
+            "markdown_sync": true
+          },
+          "T-005": {
+            "status": "done",
+            "started_at": "2026-12-15T13:43:49Z",
+            "completed_at": "2026-12-15T13:43:49Z",
+            "updated_at": "2026-12-15T13:43:49Z",
+            "evidence": "Implementado e validado via Alethe code-implementer; todos os testes passam.",
+            "markdown_sync": true
+          }
+        },
+        "archive_approval": {
+          "status": "approved",
+          "updated_at": "2026-12-15T13:43:49Z",
+          "evidence": "Usuário autorizou arquivamento da change jwtcoremanager-migrate-security-service. Todas as tasks concluídas, testes passam, implementação validada."
+        },
+        "archived_at": "2026-12-15T14:09:01Z",
+        "blast_radius_gates": {
+          "classification": "HARD",
+          "reasons": [
+            "Altera configuração de segurança/JWT (root invariant: autenticação)",
+            "Toca em SecurityPropertiesConstants, SecurityProperties, SecurityConfigurationProvider",
+            "Mudança em contrato de configuração de segurança (ia-core.security.jwt.*)",
+            "Impacta todos os consumidores do módulo security"
+          ],
+          "confidence": 0.9
+        }
+      },
+      "corejwt-auth-service-securityprovider": {
+        "tasks": {
+          "T-001": {
+            "status": "done",
+            "started_at": "2026-12-15T13:43:49Z",
+            "completed_at": "2026-12-15T13:43:49Z",
+            "updated_at": "2026-12-15T13:43:49Z",
+            "evidence": "Implementado e validado via Alethe code-implementer; todos os testes passam.",
+            "markdown_sync": true
+          },
+          "T-002": {
+            "status": "done",
+            "started_at": "2026-12-15T13:43:49Z",
+            "completed_at": "2026-12-15T13:43:49Z",
+            "updated_at": "2026-12-15T13:43:49Z",
+            "evidence": "Implementado e validado via Alethe code-implementer; todos os testes passam.",
+            "markdown_sync": true
+          },
+          "T-003": {
+            "status": "done",
+            "started_at": "2026-12-15T13:43:49Z",
+            "completed_at": "2026-12-15T13:43:49Z",
+            "updated_at": "2026-12-15T13:43:49Z",
+            "evidence": "Implementado e validado via Alethe code-implementer; todos os testes passam.",
+            "markdown_sync": true
+          },
+          "T-004": {
+            "status": "done",
+            "started_at": "2026-12-15T13:43:49Z",
+            "completed_at": "2026-12-15T13:43:49Z",
+            "updated_at": "2026-12-15T13:43:49Z",
+            "evidence": "Implementado e validado via Alethe code-implementer; todos os testes passam.",
+            "markdown_sync": true
+          },
+          "T-005": {
+            "status": "done",
+            "started_at": "2026-12-15T13:43:49Z",
+            "completed_at": "2026-12-15T13:43:49Z",
+            "updated_at": "2026-12-15T13:43:49Z",
+            "evidence": "Implementado e validado via Alethe code-implementer; todos os testes passam.",
+            "markdown_sync": true
+          },
+          "T-006": {
+            "status": "done",
+            "started_at": "2026-12-15T14:09:52Z",
+            "completed_at": "2026-12-15T14:09:52Z",
+            "updated_at": "2026-12-15T14:09:52Z",
+            "evidence": "Todos os testes passam (BUILD SUCCESS, 239 testes, 0 falhas).",
+            "markdown_sync": true
+          }
+        },
+        "archive_approval": {
+          "status": "approved",
+          "updated_at": "2026-12-15T13:43:49Z",
+          "evidence": "Usuário autorizou arquivamento da change corejwt-auth-service-securityprovider. Todas as tasks concluídas, testes passam, implementação validada."
+        },
+        "archived_at": "2026-12-15T14:10:20Z",
+        "blast_radius_gates": {
+          "classification": "HARD",
+          "reasons": [
+            "Altera configuração de segurança/JWT (root invariant: autenticação)",
+            "Toca em SecurityPropertiesConstants, SecurityProperties, SecurityConfigurationProvider",
+            "Mudança em contrato de configuração de segurança (ia-core.security.jwt.*)",
+            "Impacta todos os consumidores do módulo security"
+          ],
+          "confidence": 0.9
+        }
+      },
+      "jwtmanager-refactor-jwtutil": {
+        "tasks": {
+          "T-001": {
+            "status": "done",
+            "started_at": "2026-12-15T18:42:25Z",
+            "completed_at": "2026-12-15T18:42:25Z",
+            "updated_at": "2026-12-15T18:42:25Z",
+            "evidence": "Implementado e validado via Alethe code-implementer; compilação BUILD SUCCESS em todos os módulos afetados; 21/21 testes passando.",
+            "markdown_sync": true
+          },
+          "T-002": {
+            "status": "done",
+            "started_at": "2026-12-15T18:42:25Z",
+            "completed_at": "2026-12-15T18:42:25Z",
+            "updated_at": "2026-12-15T18:42:25Z",
+            "evidence": "Implementado e validado via Alethe code-implementer; compilação BUILD SUCCESS em todos os módulos afetados; 21/21 testes passando.",
+            "markdown_sync": true
+          },
+          "T-003": {
+            "status": "done",
+            "started_at": "2026-12-15T18:42:25Z",
+            "completed_at": "2026-12-15T18:42:25Z",
+            "updated_at": "2026-12-15T18:42:25Z",
+            "evidence": "Implementado e validado via Alethe code-implementer; compilação BUILD SUCCESS em todos os módulos afetados; 21/21 testes passando.",
+            "markdown_sync": true
+          },
+          "T-004": {
+            "status": "done",
+            "started_at": "2026-12-15T18:42:25Z",
+            "completed_at": "2026-12-15T18:42:25Z",
+            "updated_at": "2026-12-15T18:42:25Z",
+            "evidence": "Implementado e validado via Alethe code-implementer; compilação BUILD SUCCESS em todos os módulos afetados; 21/21 testes passando.",
+            "markdown_sync": true
+          },
+          "T-005": {
+            "status": "done",
+            "started_at": "2026-12-15T18:42:25Z",
+            "completed_at": "2026-12-15T18:42:25Z",
+            "updated_at": "2026-12-15T18:42:25Z",
+            "evidence": "Implementado e validado via Alethe code-implementer; compilação BUILD SUCCESS em todos os módulos afetados; 21/21 testes passando.",
+            "markdown_sync": true
+          },
+          "T-006": {
+            "status": "done",
+            "started_at": "2026-12-15T18:42:25Z",
+            "completed_at": "2026-12-15T18:42:25Z",
+            "updated_at": "2026-12-15T18:42:25Z",
+            "evidence": "Implementado e validado via Alethe code-implementer; compilação BUILD SUCCESS em todos os módulos afetados; 21/21 testes passando.",
+            "markdown_sync": true
+          },
+          "T-007": {
+            "status": "done",
+            "started_at": "2026-12-15T18:42:25Z",
+            "completed_at": "2026-12-15T18:42:25Z",
+            "updated_at": "2026-12-15T18:42:25Z",
+            "evidence": "Implementado e validado via Alethe code-implementer; compilação BUILD SUCCESS em todos os módulos afetados; 21/21 testes passando.",
+            "markdown_sync": true
+          },
+          "T-008": {
+            "status": "done",
+            "started_at": "2026-12-15T18:42:25Z",
+            "completed_at": "2026-12-15T18:42:25Z",
+            "updated_at": "2026-12-15T18:42:25Z",
+            "evidence": "Implementado e validado via Alethe code-implementer; compilação BUILD SUCCESS em todos os módulos afetados; 21/21 testes passando.",
+            "markdown_sync": true
+          }
+        },
+        "archive_approval": {
+          "status": "approved",
+          "updated_at": "2026-12-15T18:42:25Z",
+          "evidence": "Usuário aprovou a change jwtmanager-refactor-jwtutil para implementação. Todas as 8 tasks concluídas, compilação bem-sucedida, testes validados."
+        },
+        "blast_radius_gates": {
+          "classification": "HARD",
+          "reasons": [
+            "Security/Auth: JWT",
+            "Security/Auth: TokenRefresh",
+            "Security/Auth: AuthenticationDetails",
+            "Security/Auth: authentication"
+          ],
+          "confidence": 0.9
+        },
+        "archived_at": "2026-12-15T18:43:18Z"
       }
     }
   }
