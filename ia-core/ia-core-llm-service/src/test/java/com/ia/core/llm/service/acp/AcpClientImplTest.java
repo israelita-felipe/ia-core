@@ -1,7 +1,7 @@
 package com.ia.core.llm.service.acp;
 
-import com.ia.core.llm.service.config.LlmConfig;
 import com.ia.core.llm.service.config.LlmConfigurationProvider;
+import com.ia.core.llm.service.config.LlmModuleProperties;
 import com.ia.core.llm.service.exception.AcpCommunicationException;
 import com.ia.core.llm.service.model.acp.AcpChatRequest;
 import com.ia.core.llm.service.model.acp.AcpChatResponse;
@@ -21,6 +21,7 @@ import java.util.Locale;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.when;
 import static org.springframework.test.web.client.match.MockRestRequestMatchers.*;
 import static org.springframework.test.web.client.response.MockRestResponseCreators.*;
 
@@ -44,7 +45,7 @@ class AcpClientImplTest {
 
     private MockRestServiceServer mockServer;
     private RestClient restClient;
-    private LlmConfig llmConfig;
+    private LlmConfigurationProvider llmConfigurationProvider;
     private Translator testTranslator;
     private AcpClientImpl acpClient;
 
@@ -55,24 +56,25 @@ class AcpClientImplTest {
         mockServer = MockRestServiceServer.bindTo(builder).build();
         restClient = builder.build();
 
-        llmConfig = createLlmConfig("timeoutSeconds", 30, "retryAttempts", 3);
+        llmConfigurationProvider = createLlmConfigurationProvider("timeoutSeconds", 30, "retryAttempts", 3);
 
         testTranslator = new TestTranslator();
 
-        acpClient = new AcpClientImpl(restClient, llmConfig, testTranslator, BASE_URL, API_KEY);
+        acpClient = new AcpClientImpl(restClient, llmConfigurationProvider, testTranslator, BASE_URL, API_KEY);
     }
 
-    private LlmConfig createLlmConfig(Object... fieldValues) throws Exception {
+    private LlmConfigurationProvider createLlmConfigurationProvider(Object... fieldValues) throws Exception {
         LlmConfigurationProvider provider = mock(LlmConfigurationProvider.class);
-        LlmConfig config = new LlmConfig(provider);
+        LlmModuleProperties properties = new LlmModuleProperties();
+        when(provider.getLlmModuleProperties()).thenReturn(properties);
         for (int i = 0; i < fieldValues.length; i += 2) {
             String fieldName = (String) fieldValues[i];
             Object value = fieldValues[i + 1];
-            Field field = LlmConfig.class.getDeclaredField(fieldName);
+            Field field = LlmModuleProperties.class.getDeclaredField(fieldName);
             field.setAccessible(true);
-            field.set(config, value);
+            field.set(properties, value);
         }
-        return config;
+        return provider;
     }
 
     @Test
@@ -125,7 +127,7 @@ class AcpClientImplTest {
         MockRestServiceServer mockServerComChat = MockRestServiceServer.bindTo(builderComChat).build();
         RestClient restClientComChat = builderComChat.build();
 
-        AcpClientImpl clientComChat = new AcpClientImpl(restClientComChat, llmConfig, testTranslator, baseUrlComChat, API_KEY);
+        AcpClientImpl clientComChat = new AcpClientImpl(restClientComChat, llmConfigurationProvider, testTranslator, baseUrlComChat, API_KEY);
 
         String responseJson = """
                 {
@@ -251,7 +253,7 @@ class AcpClientImplTest {
     @DisplayName("Deve usar timeout configurado no LlmConfig")
     void sendUsaTimeoutConfigurado() throws Exception {
         // Given
-        llmConfig = createLlmConfig("timeoutSeconds", 60, "retryAttempts", 3);
+        llmConfigurationProvider = createLlmConfigurationProvider("timeoutSeconds", 60, "retryAttempts", 3);
 
         String responseJson = """
                 {
@@ -284,7 +286,7 @@ class AcpClientImplTest {
     @DisplayName("Deve usar retry configurado no LlmConfig")
     void sendUsaRetryConfigurado() throws Exception {
         // Given
-        llmConfig = createLlmConfig("timeoutSeconds", 30, "retryAttempts", 5);
+        llmConfigurationProvider = createLlmConfigurationProvider("timeoutSeconds", 30, "retryAttempts", 5);
 
         String responseJson = """
                 {
@@ -353,7 +355,7 @@ class AcpClientImplTest {
     @DisplayName("Deve usar valores padrão quando timeoutSeconds e retryAttempts são null")
     void sendComValoresPadrao() throws Exception {
         // Given
-        LlmConfig configSemValores = createLlmConfig();
+        LlmConfigurationProvider configSemValores = createLlmConfigurationProvider();
 
         RestClient.Builder builderDefault = RestClient.builder().baseUrl(BASE_URL);
         MockRestServiceServer mockServerDefault = MockRestServiceServer.bindTo(builderDefault).build();

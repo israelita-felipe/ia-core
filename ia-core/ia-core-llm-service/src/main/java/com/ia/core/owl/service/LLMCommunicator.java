@@ -11,6 +11,8 @@ import org.springframework.ai.chat.model.ChatModel;
 import org.springframework.ai.chat.prompt.ChatOptions;
 import org.springframework.ai.chat.prompt.Prompt;
 import org.springframework.ai.content.Media;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.stereotype.Component;
 
 import java.util.List;
 
@@ -28,21 +30,22 @@ import java.util.List;
  * @since 1.0.0
  */
 
+@Component
 public class LLMCommunicator {
     private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(LLMCommunicator.class);
 
 
-  private final ChatModel chatModel;
-  private final ChatMemory chatMemory;
-  private final VectorStoreOperations vectorStoreOperations;
-  private final String ollamaBaseUrl;
-  private final String modelName;
+    private final ChatModel chatModel;
+    private final ChatMemory chatMemory;
+    private final VectorStoreOperations vectorStoreOperations;
+    private final String ollamaBaseUrl;
+    private final String modelName;
 
-  public LLMCommunicator(ChatModel chatModel,
-                         ChatMemory chatMemory,
-                         VectorStoreOperations vectorStoreOperations,
-                         String ollamaBaseUrl,
-                         String modelName) {
+    public LLMCommunicator(ChatModel chatModel,
+                           ChatMemory chatMemory,
+                           VectorStoreOperations vectorStoreOperations,
+                           @Value("${ia-core.llm.ollama.base-url:http://localhost:11434}") String ollamaBaseUrl,
+                           @Value("${ia-core.llm.ollama.model:llama3}") String modelName) {
     this.chatModel = chatModel;
     this.chatMemory = chatMemory;
     this.vectorStoreOperations = vectorStoreOperations;

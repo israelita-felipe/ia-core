@@ -1,6 +1,6 @@
 package com.ia.core.llm.service.acp;
 
-import com.ia.core.llm.service.config.LlmConfig;
+import com.ia.core.llm.service.config.LlmConfigurationProvider;
 import com.ia.core.llm.service.exception.AcpCommunicationException;
 import com.ia.core.llm.service.model.acp.AcpChatRequest;
 import com.ia.core.llm.service.model.acp.AcpChatResponse;
@@ -20,14 +20,14 @@ import java.time.Duration;
  * do Spring Boot.
  * <p>
  * Esta classe fornece comunicação HTTP síncrona com agentes via protocolo ACP,
- * utilizando configurações centralizadas em {@link LlmConfig} para timeout, retry
+ * utilizando configurações centralizadas em {@link LlmConfigurationProvider} para timeout, retry
  * e outros parâmetros de conexão.
  * </p>
  *
  * <p><b>Características principais:</b></p>
  * <ul>
  *   <li>Usa {@link RestClient} (não Spring AI nem Ollama) para desacoplamento de provedores</li>
- *   <li>Injeta {@link LlmConfig} para configurações de timeout e retry</li>
+ *   <li>Injeta {@link LlmConfigurationProvider} para configurações de timeout e retry</li>
  *   <li>Mascaramento automático da API Key em logs e mensagens de erro</li>
  *   <li>Serialização JSON via Jackson (padrão do Spring Boot)</li>
  *   <li>Tratamento padronizado de erros via {@link AcpCommunicationException}</li>
@@ -47,7 +47,7 @@ import java.time.Duration;
  *       .baseUrl("http://agente-acp:8080")
  *       .build();
  *
- *   AcpClient client = new AcpClientImpl(restClient, llmConfig, translator,
+ *   AcpClient client = new AcpClientImpl(restClient, llmConfigurationProvider,
  *       "http://agente-acp:8080", "minha-api-key");
  *
  *   AcpChatRequest request = AcpChatRequest.builder()
@@ -65,7 +65,7 @@ import java.time.Duration;
  * @see AcpChatRequest
  * @see AcpChatResponse
  * @see AcpCommunicationException
- * @see LlmConfig
+ * @see LlmConfigurationProvider
  */
 public class AcpClientImpl implements AcpClient {
 
@@ -88,7 +88,7 @@ public class AcpClientImpl implements AcpClient {
     private static final String MASKED_API_KEY = "****";
 
     private final RestClient restClient;
-    private final LlmConfig llmConfig;
+    private final LlmConfigurationProvider llmConfigurationProvider;
     private final Translator translator;
     private final String baseUrl;
     private final String apiKey;
@@ -98,19 +98,19 @@ public class AcpClientImpl implements AcpClient {
      * Constrói uma nova instância de AcpClientImpl.
      *
      * @param restClient  cliente REST configurado com URL base; não pode ser {@code null}
-     * @param llmConfig   configuração do módulo LLM (timeout, retry); não pode ser {@code null}
+     * @param llmConfigurationProvider provedor de configuração do módulo LLM (timeout, retry); não pode ser {@code null}
      * @param translator  tradutor para mensagens de erro; não pode ser {@code null}
      * @param baseUrl     URL base do agente ACP; não pode ser {@code null} ou vazio
-     * @param apiKey      chave de API para autenticação; não pode ser {@code null} ou vazio
-     * @throws IllegalArgumentException se qualquer parâmetro for {@code null} ou vazio
+     * @param apiKey      chave de API para autenticação; pode ser {@code null} ou vazio quando o ACP não usa autenticação
+     * @throws IllegalArgumentException se qualquer parâmetro obrigatório for {@code null}
      */
-    public AcpClientImpl(RestClient restClient, LlmConfig llmConfig, Translator translator,
+    public AcpClientImpl(RestClient restClient, LlmConfigurationProvider llmConfigurationProvider, Translator translator,
                          String baseUrl, String apiKey) {
         if (restClient == null) {
             throw new IllegalArgumentException("restClient não pode ser null");
         }
-        if (llmConfig == null) {
-            throw new IllegalArgumentException("llmConfig não pode ser null");
+        if (llmConfigurationProvider == null) {
+            throw new IllegalArgumentException("llmConfigurationProvider não pode ser null");
         }
         if (translator == null) {
             throw new IllegalArgumentException("translator não pode ser null");
@@ -118,12 +118,12 @@ public class AcpClientImpl implements AcpClient {
         if (baseUrl == null || baseUrl.isBlank()) {
             throw new IllegalArgumentException("baseUrl não pode ser null ou vazio");
         }
-        if (apiKey == null || apiKey.isBlank()) {
-            throw new IllegalArgumentException("apiKey não pode ser null ou vazio");
+        if (apiKey == null) {
+            throw new IllegalArgumentException("apiKey não pode ser null");
         }
 
         this.restClient = restClient;
-        this.llmConfig = llmConfig;
+        this.llmConfigurationProvider = llmConfigurationProvider;
         this.translator = translator;
         this.baseUrl = baseUrl.endsWith(CHAT_ENDPOINT) ? baseUrl : baseUrl + CHAT_ENDPOINT;
         this.apiKey = apiKey;
@@ -229,7 +229,9 @@ public class AcpClientImpl implements AcpClient {
      * @return timeout em segundos (padrão: 30)
      */
     private int getTimeoutSeconds() {
-        return llmConfig.getTimeoutSeconds() != null ? llmConfig.getTimeoutSeconds() : DEFAULT_TIMEOUT_SECONDS;
+        return llmConfigurationProvider.getLlmModuleProperties().getTimeoutSeconds() != null
+            ? llmConfigurationProvider.getLlmModuleProperties().getTimeoutSeconds()
+            : DEFAULT_TIMEOUT_SECONDS;
     }
 
     /**
@@ -238,6 +240,8 @@ public class AcpClientImpl implements AcpClient {
      * @return número de tentativas de retry (padrão: 3)
      */
     private int getRetryAttempts() {
-        return llmConfig.getRetryAttempts() != null ? llmConfig.getRetryAttempts() : DEFAULT_RETRY_ATTEMPTS;
+        return llmConfigurationProvider.getLlmModuleProperties().getRetryAttempts() != null
+            ? llmConfigurationProvider.getLlmModuleProperties().getRetryAttempts()
+            : DEFAULT_RETRY_ATTEMPTS;
     }
 }

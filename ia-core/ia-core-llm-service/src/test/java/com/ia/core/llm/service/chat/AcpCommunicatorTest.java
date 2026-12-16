@@ -1,7 +1,8 @@
 package com.ia.core.llm.service.chat;
 
 import com.ia.core.llm.service.acp.AcpClient;
-import com.ia.core.llm.service.config.LlmConfig;
+import com.ia.core.llm.service.config.LlmConfigurationProvider;
+import com.ia.core.llm.service.config.LlmModuleProperties;
 import com.ia.core.llm.service.model.acp.AcpChatRequest;
 import com.ia.core.llm.service.model.acp.AcpChatResponse;
 import org.junit.jupiter.api.DisplayName;
@@ -29,7 +30,8 @@ import static org.mockito.Mockito.when;
  * @since 1.0.0
  * @see AcpCommunicator
  * @see AcpClient
- * @see LlmConfig
+ * @see LlmConfigurationProvider
+ * @see LlmModuleProperties
  */
 @ExtendWith(MockitoExtension.class)
 class AcpCommunicatorTest {
@@ -38,7 +40,7 @@ class AcpCommunicatorTest {
     private AcpClient acpClient;
 
     @Mock
-    private LlmConfig llmConfig;
+    private LlmConfigurationProvider llmConfigurationProvider;
 
     @InjectMocks
     private AcpCommunicator communicator;
@@ -71,11 +73,13 @@ class AcpCommunicatorTest {
     }
 
     @Test
-    @DisplayName("sendChat deve construir AcpChatRequest com valores padrão do LlmConfig e delegar")
+    @DisplayName("sendChat deve construir AcpChatRequest com valores padrão do LlmModuleProperties e delegar")
     void sendChat_constroiRequestComValoresPadraoEDelega() {
         // Given
-        when(llmConfig.getTemperature()).thenReturn(0.7);
-        when(llmConfig.getMaxTokens()).thenReturn(2048);
+        LlmModuleProperties properties = new LlmModuleProperties();
+        properties.setTemperature(0.7);
+        properties.setMaxTokens(2048);
+        when(llmConfigurationProvider.getLlmModuleProperties()).thenReturn(properties);
         AcpChatResponse respostaEsperada = AcpChatResponse.builder()
             .resposta("Resposta do agente")
             .sessionId("sid")

@@ -1,5 +1,8 @@
 package com.ia.core.llm.service.config;
 
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.Positive;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 
 import java.util.ArrayList;
@@ -9,14 +12,18 @@ import java.util.List;
  * Propriedades de configuração do módulo LLM.
  * <p>
  * Define as propriedades configuráveis para o módulo de Large Language Model,
- * incluindo segurança, agentes, skills, ferramentas e auditoria.
+ * incluindo segurança, agentes, skills, ferramentas, auditoria, HTTP e os
+ * parâmetros de geração (temperatura, max tokens, endpoints MCP, timeout e retry).
+ * <p>
+ * Esta classe é a fonte única de configuração do módulo LLM, seguindo o padrão
+ * {@code *ModuleProperties} adotado pelos demais módulos do ia-core. É envolvida
+ * por {@link LlmConfigurationProvider}, que implementa {@code ConfigurationProvider}
+ * e expõe essas propriedades de forma tipada.
  *
  * @author Israel Araújo
  * @since 1.0.0
- * @deprecated Use {@link com.ia.core.llm.service.config.LlmConfig} instead.
- * This class will be removed in a future version.
+ * @see LlmConfigurationProvider
  */
-@Deprecated(forRemoval = false, since = "2.0.0")
 @ConfigurationProperties(prefix = "ia-core.llm")
 public class LlmModuleProperties {
 
@@ -26,6 +33,22 @@ public class LlmModuleProperties {
   private Ferramenta ferramenta = new Ferramenta();
   private Audit audit = new Audit();
   private HttpConfig http = new HttpConfig();
+  private Acp acp = new Acp();
+
+  @Min(value = 0, message = "A temperatura deve estar entre 0 e 2")
+  @Max(value = 2, message = "A temperatura deve estar entre 0 e 2")
+  private Double temperature = 0.7;
+
+  @Positive(message = "O maxTokens deve ser um valor positivo")
+  private Integer maxTokens = 2048;
+
+  private List<String> mcpEndpoints = new ArrayList<>();
+
+  @Positive(message = "O timeoutSeconds deve ser um valor positivo")
+  private Integer timeoutSeconds = 30;
+
+  @Min(value = 0, message = "O retryAttempts deve ser um valor não negativo")
+  private Integer retryAttempts = 3;
 
   public boolean isEnabled() {
     return enabled;
@@ -73,6 +96,54 @@ public class LlmModuleProperties {
 
   public void setHttp(HttpConfig http) {
     this.http = http;
+  }
+
+  public Acp getAcp() {
+    return acp;
+  }
+
+  public void setAcp(Acp acp) {
+    this.acp = acp;
+  }
+
+  public Double getTemperature() {
+    return temperature;
+  }
+
+  public void setTemperature(Double temperature) {
+    this.temperature = temperature;
+  }
+
+  public Integer getMaxTokens() {
+    return maxTokens;
+  }
+
+  public void setMaxTokens(Integer maxTokens) {
+    this.maxTokens = maxTokens;
+  }
+
+  public List<String> getMcpEndpoints() {
+    return mcpEndpoints;
+  }
+
+  public void setMcpEndpoints(List<String> mcpEndpoints) {
+    this.mcpEndpoints = mcpEndpoints;
+  }
+
+  public Integer getTimeoutSeconds() {
+    return timeoutSeconds;
+  }
+
+  public void setTimeoutSeconds(Integer timeoutSeconds) {
+    this.timeoutSeconds = timeoutSeconds;
+  }
+
+  public Integer getRetryAttempts() {
+    return retryAttempts;
+  }
+
+  public void setRetryAttempts(Integer retryAttempts) {
+    this.retryAttempts = retryAttempts;
   }
 
   public static class Security {
@@ -348,6 +419,63 @@ public class LlmModuleProperties {
 
     public void setConnectTimeout(int connectTimeout) {
       this.connectTimeout = connectTimeout;
+    }
+  }
+
+  public static class Acp {
+    private String kilocodeCliPath = "kilo";
+    private String workingDirectory;
+    private String defaultModel;
+    private boolean enabled = true;
+    private int sessionTimeoutMinutes = 60;
+    private int maxSessionsPerIntegration = 1;
+
+    public String getKilocodeCliPath() {
+      return kilocodeCliPath;
+    }
+
+    public void setKilocodeCliPath(String kilocodeCliPath) {
+      this.kilocodeCliPath = kilocodeCliPath;
+    }
+
+    public String getWorkingDirectory() {
+      return workingDirectory;
+    }
+
+    public void setWorkingDirectory(String workingDirectory) {
+      this.workingDirectory = workingDirectory;
+    }
+
+    public String getDefaultModel() {
+      return defaultModel;
+    }
+
+    public void setDefaultModel(String defaultModel) {
+      this.defaultModel = defaultModel;
+    }
+
+    public boolean isEnabled() {
+      return enabled;
+    }
+
+    public void setEnabled(boolean enabled) {
+      this.enabled = enabled;
+    }
+
+    public int getSessionTimeoutMinutes() {
+      return sessionTimeoutMinutes;
+    }
+
+    public void setSessionTimeoutMinutes(int sessionTimeoutMinutes) {
+      this.sessionTimeoutMinutes = sessionTimeoutMinutes;
+    }
+
+    public int getMaxSessionsPerIntegration() {
+      return maxSessionsPerIntegration;
+    }
+
+    public void setMaxSessionsPerIntegration(int maxSessionsPerIntegration) {
+      this.maxSessionsPerIntegration = maxSessionsPerIntegration;
     }
   }
 }

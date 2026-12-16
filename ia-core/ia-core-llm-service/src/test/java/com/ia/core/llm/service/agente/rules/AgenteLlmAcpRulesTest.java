@@ -1,7 +1,7 @@
 package com.ia.core.llm.service.agente.rules;
 
-import com.ia.core.llm.service.config.LlmConfig;
 import com.ia.core.llm.service.config.LlmConfigurationProvider;
+import com.ia.core.llm.service.config.LlmModuleProperties;
 import com.ia.core.llm.service.model.agente.AgenteDTO;
 import com.ia.core.service.translator.Translator;
 import com.ia.core.service.validators.ValidationResult;
@@ -42,17 +42,18 @@ class AgenteLlmAcpRulesTest {
         .build();
   }
 
-  private LlmConfig createLlmConfig(Object... fieldValues) throws Exception {
+  private LlmConfigurationProvider createLlmConfigurationProvider(Object... fieldValues) throws Exception {
     LlmConfigurationProvider provider = mock(LlmConfigurationProvider.class);
-    LlmConfig config = new LlmConfig(provider);
+    LlmModuleProperties properties = new LlmModuleProperties();
+    when(provider.getLlmModuleProperties()).thenReturn(properties);
     for (int i = 0; i < fieldValues.length; i += 2) {
       String fieldName = (String) fieldValues[i];
       Object value = fieldValues[i + 1];
-      Field field = LlmConfig.class.getDeclaredField(fieldName);
+      Field field = LlmModuleProperties.class.getDeclaredField(fieldName);
       field.setAccessible(true);
-      field.set(config, value);
+      field.set(properties, value);
     }
-    return config;
+    return provider;
   }
 
   // ========================================================================
@@ -114,7 +115,7 @@ class AgenteLlmAcpRulesTest {
   @Test
   @DisplayName("LLM_ACP_005 - should pass when LlmConfig has timeout and retry configured")
   void llmAcp005PassesWhenLlmConfigConfigured() throws Exception {
-    LlmConfig llmConfig = createLlmConfig("timeoutSeconds", 30, "retryAttempts", 3);
+    LlmConfigurationProvider llmConfig = createLlmConfigurationProvider("timeoutSeconds", 30, "retryAttempts", 3);
 
     AgenteTimeoutRetryAcpConfiguradoRule rule = new AgenteTimeoutRetryAcpConfiguradoRule(translator, llmConfig);
     AgenteDTO dto = dto("agente.qualquer", "Agente Qualquer", true,
@@ -127,7 +128,7 @@ class AgenteLlmAcpRulesTest {
   @Test
   @DisplayName("LLM_ACP_005 - should warn when LlmConfig timeoutSeconds is not configured")
   void llmAcp005WarnsWhenTimeoutNotConfigured() throws Exception {
-    LlmConfig llmConfig = createLlmConfig("timeoutSeconds", null, "retryAttempts", 3);
+    LlmConfigurationProvider llmConfig = createLlmConfigurationProvider("timeoutSeconds", null, "retryAttempts", 3);
 
     AgenteTimeoutRetryAcpConfiguradoRule rule = new AgenteTimeoutRetryAcpConfiguradoRule(translator, llmConfig);
     AgenteDTO dto = dto("agente.qualquer", "Agente Qualquer", true,
@@ -142,7 +143,7 @@ class AgenteLlmAcpRulesTest {
   @Test
   @DisplayName("LLM_ACP_005 - should warn when LlmConfig retryAttempts is not configured")
   void llmAcp005WarnsWhenRetryNotConfigured() throws Exception {
-    LlmConfig llmConfig = createLlmConfig("timeoutSeconds", 30, "retryAttempts", null);
+    LlmConfigurationProvider llmConfig = createLlmConfigurationProvider("timeoutSeconds", 30, "retryAttempts", null);
 
     AgenteTimeoutRetryAcpConfiguradoRule rule = new AgenteTimeoutRetryAcpConfiguradoRule(translator, llmConfig);
     AgenteDTO dto = dto("agente.qualquer", "Agente Qualquer", true,
@@ -157,7 +158,7 @@ class AgenteLlmAcpRulesTest {
   @Test
   @DisplayName("LLM_ACP_005 - should warn when both timeoutSeconds and retryAttempts are not configured")
   void llmAcp005WarnsWhenBothNotConfigured() throws Exception {
-    LlmConfig llmConfig = createLlmConfig("timeoutSeconds", null, "retryAttempts", null);
+    LlmConfigurationProvider llmConfig = createLlmConfigurationProvider("timeoutSeconds", null, "retryAttempts", null);
 
     AgenteTimeoutRetryAcpConfiguradoRule rule = new AgenteTimeoutRetryAcpConfiguradoRule(translator, llmConfig);
     AgenteDTO dto = dto("agente.qualquer", "Agente Qualquer", true,

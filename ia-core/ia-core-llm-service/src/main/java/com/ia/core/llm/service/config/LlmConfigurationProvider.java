@@ -33,28 +33,39 @@ public class LlmConfigurationProvider implements ConfigurationProvider {
     private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(LlmConfigurationProvider.class);
 
     private static final Set<String> ALLOWED_CHAVES = Set.of(
-        "ia-core.llm.enabled",
-        "ia-core.llm.security.protected-paths",
-        "ia-core.llm.agent.orchestrator-id",
-        "ia-core.llm.agent.tool-scan-packages",
-        "ia-core.llm.agent.enabled",
-        "ia-core.llm.agent.max-sub-agent-turns",
-        "ia-core.llm.agent.subagent-resolver.enabled",
-        "ia-core.llm.agent.subagent-resolver.type",
-        "ia-core.llm.agent.built-in-tools.web-search.enabled",
-        "ia-core.llm.agent.a2a.enabled",
-        "ia-core.llm.agent.a2a.server-url",
-        "ia-core.llm.agent.a2a.agent-id",
-        "ia-core.llm.agent.multi-model.enabled",
-        "ia-core.llm.agent.multi-model.default-model",
-        "ia-core.llm.ferramenta.progressive-disclosure",
-        "ia-core.llm.ferramenta.discovery.enabled",
-        "ia-core.llm.ferramenta.discovery.scan-packages",
-        "ia-core.llm.ferramenta.discovery.refresh-on-startup",
-        "ia-core.llm.audit.enabled",
-        "ia-core.llm.audit.table",
-        "ia-core.llm.http.read-timeout",
-        "ia-core.llm.http.connect-timeout"
+        LlmPropertiesConstants.ENABLED,
+        LlmPropertiesConstants.TEMPERATURE,
+        LlmPropertiesConstants.MAX_TOKENS,
+        LlmPropertiesConstants.MCP_ENDPOINTS,
+        LlmPropertiesConstants.TIMEOUT_SECONDS,
+        LlmPropertiesConstants.RETRY_ATTEMPTS,
+        LlmPropertiesConstants.SECURITY_PROTECTED_PATHS,
+        LlmPropertiesConstants.AGENT_ORCHESTRATOR_ID,
+        LlmPropertiesConstants.AGENT_TOOL_SCAN_PACKAGES,
+        LlmPropertiesConstants.AGENT_ENABLED,
+        LlmPropertiesConstants.AGENT_MAX_SUB_AGENT_TURNS,
+        LlmPropertiesConstants.AGENT_SUBAGENT_RESOLVER_ENABLED,
+        LlmPropertiesConstants.AGENT_SUBAGENT_RESOLVER_TYPE,
+        LlmPropertiesConstants.AGENT_BUILT_IN_TOOLS_WEB_SEARCH_ENABLED,
+        LlmPropertiesConstants.AGENT_A2A_ENABLED,
+        LlmPropertiesConstants.AGENT_A2A_SERVER_URL,
+        LlmPropertiesConstants.AGENT_A2A_AGENT_ID,
+        LlmPropertiesConstants.AGENT_MULTI_MODEL_ENABLED,
+        LlmPropertiesConstants.AGENT_MULTI_MODEL_DEFAULT_MODEL,
+        LlmPropertiesConstants.FERRAMENTA_PROGRESSIVE_DISCLOSURE,
+        LlmPropertiesConstants.FERRAMENTA_DISCOVERY_ENABLED,
+        LlmPropertiesConstants.FERRAMENTA_DISCOVERY_SCAN_PACKAGES,
+        LlmPropertiesConstants.FERRAMENTA_DISCOVERY_REFRESH_ON_STARTUP,
+        LlmPropertiesConstants.AUDIT_ENABLED,
+        LlmPropertiesConstants.AUDIT_TABLE,
+        LlmPropertiesConstants.HTTP_READ_TIMEOUT,
+        LlmPropertiesConstants.HTTP_CONNECT_TIMEOUT,
+        LlmPropertiesConstants.ACP_KILOCODE_CLI_PATH,
+        LlmPropertiesConstants.ACP_WORKING_DIRECTORY,
+        LlmPropertiesConstants.ACP_DEFAULT_MODEL,
+        LlmPropertiesConstants.ACP_ENABLED,
+        LlmPropertiesConstants.ACP_SESSION_TIMEOUT_MINUTES,
+        LlmPropertiesConstants.ACP_MAX_SESSIONS_PER_INTEGRATION
     );
 
     @Getter
@@ -71,6 +82,7 @@ public class LlmConfigurationProvider implements ConfigurationProvider {
         this.properties = createProperties();
         this.configurations = buildConfigurations();
     }
+
 
     @Override
     public List<ConfiguracaoSistemaDTO<?>> getConfigurations() {
@@ -90,8 +102,8 @@ public class LlmConfigurationProvider implements ConfigurationProvider {
         }
 
         switch (config.getChave()) {
-            case "ia-core.llm.http.read-timeout",
-                 "ia-core.llm.http.connect-timeout":
+            case LlmPropertiesConstants.HTTP_READ_TIMEOUT,
+                 LlmPropertiesConstants.HTTP_CONNECT_TIMEOUT:
                 if (config.getValor() != null) {
                     try {
                         int value = Integer.parseInt(config.getValor());
@@ -104,22 +116,23 @@ public class LlmConfigurationProvider implements ConfigurationProvider {
                     }
                 }
                 break;
-            case "ia-core.llm.enabled",
-                 "ia-core.llm.security.protected-paths",
-                 "ia-core.llm.agent.enabled",
-                 "ia-core.llm.agent.subagent-resolver.enabled",
-                 "ia-core.llm.agent.built-in-tools.web-search.enabled",
-                 "ia-core.llm.agent.a2a.enabled",
-                 "ia-core.llm.agent.multi-model.enabled",
-                 "ia-core.llm.ferramenta.progressive-disclosure",
-                 "ia-core.llm.ferramenta.discovery.enabled",
-                 "ia-core.llm.ferramenta.discovery.refresh-on-startup",
-                 "ia-core.llm.audit.enabled":
+            case LlmPropertiesConstants.ENABLED,
+                 LlmPropertiesConstants.SECURITY_PROTECTED_PATHS,
+                 LlmPropertiesConstants.AGENT_ENABLED,
+                 LlmPropertiesConstants.AGENT_SUBAGENT_RESOLVER_ENABLED,
+                 LlmPropertiesConstants.AGENT_BUILT_IN_TOOLS_WEB_SEARCH_ENABLED,
+                 LlmPropertiesConstants.AGENT_A2A_ENABLED,
+                 LlmPropertiesConstants.AGENT_MULTI_MODEL_ENABLED,
+                 LlmPropertiesConstants.FERRAMENTA_PROGRESSIVE_DISCLOSURE,
+                 LlmPropertiesConstants.FERRAMENTA_DISCOVERY_ENABLED,
+                 LlmPropertiesConstants.FERRAMENTA_DISCOVERY_REFRESH_ON_STARTUP,
+                 LlmPropertiesConstants.AUDIT_ENABLED,
+                 LlmPropertiesConstants.ACP_ENABLED:
                 if (config.getValor() != null) {
                     Boolean.parseBoolean(config.getValor());
                 }
                 break;
-            case "ia-core.llm.agent.max-sub-agent-turns":
+            case LlmPropertiesConstants.AGENT_MAX_SUB_AGENT_TURNS:
                 if (config.getValor() != null) {
                     try {
                         int value = Integer.parseInt(config.getValor());
@@ -131,6 +144,87 @@ public class LlmConfigurationProvider implements ConfigurationProvider {
                         throw new IllegalArgumentException("Valor inválido: " + config.getValor());
                     }
                 }
+                break;
+            case LlmPropertiesConstants.TEMPERATURE:
+                if (config.getValor() != null) {
+                    try {
+                        double value = Double.parseDouble(config.getValor());
+                        if (value < 0 || value > 2) {
+                            throw new IllegalArgumentException(
+                                "A temperatura deve estar entre 0 e 2. Valor atual: " + value);
+                        }
+                    } catch (NumberFormatException e) {
+                        throw new IllegalArgumentException("Valor inválido para temperatura: " + config.getValor());
+                    }
+                }
+                break;
+            case LlmPropertiesConstants.MAX_TOKENS:
+                if (config.getValor() != null) {
+                    try {
+                        int value = Integer.parseInt(config.getValor());
+                        if (value <= 0) {
+                            throw new IllegalArgumentException(
+                                "O maxTokens deve ser um valor positivo. Valor atual: " + value);
+                        }
+                    } catch (NumberFormatException e) {
+                        throw new IllegalArgumentException("Valor inválido para maxTokens: " + config.getValor());
+                    }
+                }
+                break;
+            case LlmPropertiesConstants.TIMEOUT_SECONDS:
+                if (config.getValor() != null) {
+                    try {
+                        int value = Integer.parseInt(config.getValor());
+                        if (value <= 0) {
+                            throw new IllegalArgumentException(
+                                "O timeoutSeconds deve ser um valor positivo. Valor atual: " + value);
+                        }
+                    } catch (NumberFormatException e) {
+                        throw new IllegalArgumentException("Valor inválido para timeoutSeconds: " + config.getValor());
+                    }
+                }
+                break;
+            case LlmPropertiesConstants.RETRY_ATTEMPTS:
+                if (config.getValor() != null) {
+                    try {
+                        int value = Integer.parseInt(config.getValor());
+                        if (value < 0) {
+                            throw new IllegalArgumentException(
+                                "O retryAttempts deve ser um valor não negativo. Valor atual: " + value);
+                        }
+                    } catch (NumberFormatException e) {
+                        throw new IllegalArgumentException("Valor inválido para retryAttempts: " + config.getValor());
+                    }
+                }
+                break;
+            case LlmPropertiesConstants.ACP_SESSION_TIMEOUT_MINUTES:
+                if (config.getValor() != null) {
+                    try {
+                        int value = Integer.parseInt(config.getValor());
+                        if (value < 1) {
+                            throw new IllegalArgumentException(
+                                "O session timeout deve ser um valor positivo. Valor atual: " + value);
+                        }
+                    } catch (NumberFormatException e) {
+                        throw new IllegalArgumentException("Valor inválido para session timeout: " + config.getValor());
+                    }
+                }
+                break;
+            case LlmPropertiesConstants.ACP_MAX_SESSIONS_PER_INTEGRATION:
+                if (config.getValor() != null) {
+                    try {
+                        int value = Integer.parseInt(config.getValor());
+                        if (value < 1) {
+                            throw new IllegalArgumentException(
+                                "O max sessions deve ser um valor positivo. Valor atual: " + value);
+                        }
+                    } catch (NumberFormatException e) {
+                        throw new IllegalArgumentException("Valor inválido para max sessions: " + config.getValor());
+                    }
+                }
+                break;
+            case LlmPropertiesConstants.MCP_ENDPOINTS:
+                // Lista de strings, não requer validação numérica
                 break;
             default:
                 break;
@@ -152,39 +246,46 @@ public class LlmConfigurationProvider implements ConfigurationProvider {
         LlmModuleProperties.Ferramenta ferramenta = llmModuleProperties.getFerramenta();
         LlmModuleProperties.Audit audit = llmModuleProperties.getAudit();
         LlmModuleProperties.HttpConfig http = llmModuleProperties.getHttp();
+        LlmModuleProperties.Acp acp = llmModuleProperties.getAcp();
 
         switch (chave) {
-            case "ia-core.llm.enabled" -> llmModuleProperties.setEnabled(Boolean.parseBoolean(valor));
-            case "ia-core.llm.security.protected-paths" -> security.setProtectedPaths(
+            case LlmPropertiesConstants.ENABLED -> llmModuleProperties.setEnabled(Boolean.parseBoolean(valor));
+            case LlmPropertiesConstants.SECURITY_PROTECTED_PATHS -> security.setProtectedPaths(
                 valor == null ? List.of() : List.of(valor.split(",")));
-            case "ia-core.llm.agent.orchestrator-id" -> agent.setOrchestratorId(valor);
-            case "ia-core.llm.agent.tool-scan-packages" -> agent.setToolScanPackages(
+            case LlmPropertiesConstants.AGENT_ORCHESTRATOR_ID -> agent.setOrchestratorId(valor);
+            case LlmPropertiesConstants.AGENT_TOOL_SCAN_PACKAGES -> agent.setToolScanPackages(
                 valor == null ? new ArrayList<>() : new ArrayList<>(List.of(valor.split(","))));
-            case "ia-core.llm.agent.enabled" -> agent.setEnabled(Boolean.parseBoolean(valor));
-            case "ia-core.llm.agent.max-sub-agent-turns" -> agent.setMaxSubAgentTurns(Integer.parseInt(valor));
-            case "ia-core.llm.agent.subagent-resolver.enabled" ->
+            case LlmPropertiesConstants.AGENT_ENABLED -> agent.setEnabled(Boolean.parseBoolean(valor));
+            case LlmPropertiesConstants.AGENT_MAX_SUB_AGENT_TURNS -> agent.setMaxSubAgentTurns(Integer.parseInt(valor));
+            case LlmPropertiesConstants.AGENT_SUBAGENT_RESOLVER_ENABLED ->
                 agent.getSubagentResolver().setEnabled(Boolean.parseBoolean(valor));
-            case "ia-core.llm.agent.subagent-resolver.type" -> agent.getSubagentResolver().setType(valor);
-            case "ia-core.llm.agent.built-in-tools.web-search.enabled" ->
+            case LlmPropertiesConstants.AGENT_SUBAGENT_RESOLVER_TYPE -> agent.getSubagentResolver().setType(valor);
+            case LlmPropertiesConstants.AGENT_BUILT_IN_TOOLS_WEB_SEARCH_ENABLED ->
                 agent.getBuiltInTools().getWebSearch().setEnabled(Boolean.parseBoolean(valor));
-            case "ia-core.llm.agent.a2a.enabled" -> agent.getA2a().setEnabled(Boolean.parseBoolean(valor));
-            case "ia-core.llm.agent.a2a.server-url" -> agent.getA2a().setServerUrl(valor);
-            case "ia-core.llm.agent.a2a.agent-id" -> agent.getA2a().setAgentId(valor);
-            case "ia-core.llm.agent.multi-model.enabled" -> agent.getMultiModel().setEnabled(Boolean.parseBoolean(valor));
-            case "ia-core.llm.agent.multi-model.default-model" -> agent.getMultiModel().setDefaultModel(valor);
-            case "ia-core.llm.ferramenta.progressive-disclosure" ->
+            case LlmPropertiesConstants.AGENT_A2A_ENABLED -> agent.getA2a().setEnabled(Boolean.parseBoolean(valor));
+            case LlmPropertiesConstants.AGENT_A2A_SERVER_URL -> agent.getA2a().setServerUrl(valor);
+            case LlmPropertiesConstants.AGENT_A2A_AGENT_ID -> agent.getA2a().setAgentId(valor);
+            case LlmPropertiesConstants.AGENT_MULTI_MODEL_ENABLED -> agent.getMultiModel().setEnabled(Boolean.parseBoolean(valor));
+            case LlmPropertiesConstants.AGENT_MULTI_MODEL_DEFAULT_MODEL -> agent.getMultiModel().setDefaultModel(valor);
+            case LlmPropertiesConstants.FERRAMENTA_PROGRESSIVE_DISCLOSURE ->
                 ferramenta.setProgressiveDisclosure(Boolean.parseBoolean(valor));
-            case "ia-core.llm.ferramenta.discovery.enabled" ->
+            case LlmPropertiesConstants.FERRAMENTA_DISCOVERY_ENABLED ->
                 ferramenta.getDiscovery().setEnabled(Boolean.parseBoolean(valor));
-            case "ia-core.llm.ferramenta.discovery.scan-packages" ->
+            case LlmPropertiesConstants.FERRAMENTA_DISCOVERY_SCAN_PACKAGES ->
                 ferramenta.getDiscovery().setScanPackages(
                     valor == null ? new ArrayList<>() : new ArrayList<>(List.of(valor.split(","))));
-            case "ia-core.llm.ferramenta.discovery.refresh-on-startup" ->
+            case LlmPropertiesConstants.FERRAMENTA_DISCOVERY_REFRESH_ON_STARTUP ->
                 ferramenta.getDiscovery().setRefreshOnStartup(Boolean.parseBoolean(valor));
-            case "ia-core.llm.audit.enabled" -> audit.setEnabled(Boolean.parseBoolean(valor));
-            case "ia-core.llm.audit.table" -> audit.setTable(valor);
-            case "ia-core.llm.http.read-timeout" -> http.setReadTimeout(Integer.parseInt(valor));
-            case "ia-core.llm.http.connect-timeout" -> http.setConnectTimeout(Integer.parseInt(valor));
+            case LlmPropertiesConstants.AUDIT_ENABLED -> audit.setEnabled(Boolean.parseBoolean(valor));
+            case LlmPropertiesConstants.AUDIT_TABLE -> audit.setTable(valor);
+            case LlmPropertiesConstants.HTTP_READ_TIMEOUT -> http.setReadTimeout(Integer.parseInt(valor));
+            case LlmPropertiesConstants.HTTP_CONNECT_TIMEOUT -> http.setConnectTimeout(Integer.parseInt(valor));
+            case LlmPropertiesConstants.ACP_KILOCODE_CLI_PATH -> acp.setKilocodeCliPath(valor);
+            case LlmPropertiesConstants.ACP_WORKING_DIRECTORY -> acp.setWorkingDirectory(valor);
+            case LlmPropertiesConstants.ACP_DEFAULT_MODEL -> acp.setDefaultModel(valor);
+            case LlmPropertiesConstants.ACP_ENABLED -> acp.setEnabled(Boolean.parseBoolean(valor));
+            case LlmPropertiesConstants.ACP_SESSION_TIMEOUT_MINUTES -> acp.setSessionTimeoutMinutes(Integer.parseInt(valor));
+            case LlmPropertiesConstants.ACP_MAX_SESSIONS_PER_INTEGRATION -> acp.setMaxSessionsPerIntegration(Integer.parseInt(valor));
             default -> {
                 log.debug("Chave de configuração LLM não mapeada para aplicação: {}", chave);
                 return;
@@ -205,71 +306,86 @@ public class LlmConfigurationProvider implements ConfigurationProvider {
         LlmModuleProperties.Ferramenta ferramenta = llmModuleProperties.getFerramenta();
         LlmModuleProperties.Audit audit = llmModuleProperties.getAudit();
         LlmModuleProperties.HttpConfig http = llmModuleProperties.getHttp();
+        LlmModuleProperties.Acp acp = llmModuleProperties.getAcp();
 
         // Core
-        add(configs, "ia-core.llm.enabled", llmModuleProperties.isEnabled(), TipoConfiguracao.BOOLEAN,
+        add(configs, LlmPropertiesConstants.ENABLED, llmModuleProperties.isEnabled(), TipoConfiguracao.BOOLEAN,
             "LLM", "Habilitar módulo LLM", false);
 
         // Security
-        add(configs, "ia-core.llm.security.protected-paths",
+        add(configs, LlmPropertiesConstants.SECURITY_PROTECTED_PATHS,
             String.join(",", security.getProtectedPaths()), TipoConfiguracao.STRING,
             "Security", "Caminhos protegidos", true);
 
         // Agent
-        add(configs, "ia-core.llm.agent.orchestrator-id", agent.getOrchestratorId(), TipoConfiguracao.STRING,
+        add(configs, LlmPropertiesConstants.AGENT_ORCHESTRATOR_ID, agent.getOrchestratorId(), TipoConfiguracao.STRING,
             "Agent", "ID do orquestrador", true);
-        add(configs, "ia-core.llm.agent.tool-scan-packages",
+        add(configs, LlmPropertiesConstants.AGENT_TOOL_SCAN_PACKAGES,
             String.join(",", agent.getToolScanPackages()), TipoConfiguracao.STRING,
             "Agent", "Pacotes para escaneamento de ferramentas", true);
-        add(configs, "ia-core.llm.agent.enabled", agent.isEnabled(), TipoConfiguracao.BOOLEAN,
+        add(configs, LlmPropertiesConstants.AGENT_ENABLED, agent.isEnabled(), TipoConfiguracao.BOOLEAN,
             "Agent", "Habilitar agentes", false);
-        add(configs, "ia-core.llm.agent.max-sub-agent-turns", agent.getMaxSubAgentTurns(), TipoConfiguracao.INTEGER,
+        add(configs, LlmPropertiesConstants.AGENT_MAX_SUB_AGENT_TURNS, agent.getMaxSubAgentTurns(), TipoConfiguracao.INTEGER,
             "Agent", "Máximo de turnos de sub-agente", false);
-        add(configs, "ia-core.llm.agent.subagent-resolver.enabled",
+        add(configs, LlmPropertiesConstants.AGENT_SUBAGENT_RESOLVER_ENABLED,
             agent.getSubagentResolver().isEnabled(), TipoConfiguracao.BOOLEAN,
             "Agent", "Habilitar resolvedor de sub-agentes", false);
-        add(configs, "ia-core.llm.agent.subagent-resolver.type",
+        add(configs, LlmPropertiesConstants.AGENT_SUBAGENT_RESOLVER_TYPE,
             agent.getSubagentResolver().getType(), TipoConfiguracao.STRING,
             "Agent", "Tipo do resolvedor de sub-agentes", true);
-        add(configs, "ia-core.llm.agent.built-in-tools.web-search.enabled",
+        add(configs, LlmPropertiesConstants.AGENT_BUILT_IN_TOOLS_WEB_SEARCH_ENABLED,
             agent.getBuiltInTools().getWebSearch().isEnabled(), TipoConfiguracao.BOOLEAN,
             "Agent", "Habilitar busca web integrada", false);
-        add(configs, "ia-core.llm.agent.a2a.enabled", agent.getA2a().isEnabled(), TipoConfiguracao.BOOLEAN,
+        add(configs, LlmPropertiesConstants.AGENT_A2A_ENABLED, agent.getA2a().isEnabled(), TipoConfiguracao.BOOLEAN,
             "Agent", "Habilitar A2A", false);
-        add(configs, "ia-core.llm.agent.a2a.server-url", agent.getA2a().getServerUrl(), TipoConfiguracao.STRING,
+        add(configs, LlmPropertiesConstants.AGENT_A2A_SERVER_URL, agent.getA2a().getServerUrl(), TipoConfiguracao.STRING,
             "Agent", "URL do servidor A2A", true);
-        add(configs, "ia-core.llm.agent.a2a.agent-id", agent.getA2a().getAgentId(), TipoConfiguracao.STRING,
+        add(configs, LlmPropertiesConstants.AGENT_A2A_AGENT_ID, agent.getA2a().getAgentId(), TipoConfiguracao.STRING,
             "Agent", "ID do agente A2A", true);
-        add(configs, "ia-core.llm.agent.multi-model.enabled", agent.getMultiModel().isEnabled(), TipoConfiguracao.BOOLEAN,
+        add(configs, LlmPropertiesConstants.AGENT_MULTI_MODEL_ENABLED, agent.getMultiModel().isEnabled(), TipoConfiguracao.BOOLEAN,
             "Agent", "Habilitar multi-modelo", false);
-        add(configs, "ia-core.llm.agent.multi-model.default-model", agent.getMultiModel().getDefaultModel(),
+        add(configs, LlmPropertiesConstants.AGENT_MULTI_MODEL_DEFAULT_MODEL, agent.getMultiModel().getDefaultModel(),
             TipoConfiguracao.STRING, "Agent", "Modelo padrão", true);
 
         // Ferramenta
-        add(configs, "ia-core.llm.ferramenta.progressive-disclosure",
+        add(configs, LlmPropertiesConstants.FERRAMENTA_PROGRESSIVE_DISCLOSURE,
             ferramenta.isProgressiveDisclosure(), TipoConfiguracao.BOOLEAN,
             "Ferramenta", "Divulgação progressiva", false);
-        add(configs, "ia-core.llm.ferramenta.discovery.enabled",
+        add(configs, LlmPropertiesConstants.FERRAMENTA_DISCOVERY_ENABLED,
             ferramenta.getDiscovery().isEnabled(), TipoConfiguracao.BOOLEAN,
             "Ferramenta", "Habilitar descoberta de ferramentas", false);
-        add(configs, "ia-core.llm.ferramenta.discovery.scan-packages",
+        add(configs, LlmPropertiesConstants.FERRAMENTA_DISCOVERY_SCAN_PACKAGES,
             String.join(",", ferramenta.getDiscovery().getScanPackages()), TipoConfiguracao.STRING,
             "Ferramenta", "Pacotes para escaneamento de ferramentas", true);
-        add(configs, "ia-core.llm.ferramenta.discovery.refresh-on-startup",
+        add(configs, LlmPropertiesConstants.FERRAMENTA_DISCOVERY_REFRESH_ON_STARTUP,
             ferramenta.getDiscovery().isRefreshOnStartup(), TipoConfiguracao.BOOLEAN,
             "Ferramenta", "Atualizar na inicialização", false);
 
         // Audit
-        add(configs, "ia-core.llm.audit.enabled", audit.isEnabled(), TipoConfiguracao.BOOLEAN,
+        add(configs, LlmPropertiesConstants.AUDIT_ENABLED, audit.isEnabled(), TipoConfiguracao.BOOLEAN,
             "Audit", "Habilitar auditoria LLM", false);
-        add(configs, "ia-core.llm.audit.table", audit.getTable(), TipoConfiguracao.STRING,
+        add(configs, LlmPropertiesConstants.AUDIT_TABLE, audit.getTable(), TipoConfiguracao.STRING,
             "Audit", "Tabela de auditoria", true);
 
         // HTTP
-        add(configs, "ia-core.llm.http.read-timeout", http.getReadTimeout(), TipoConfiguracao.INTEGER,
+        add(configs, LlmPropertiesConstants.HTTP_READ_TIMEOUT, http.getReadTimeout(), TipoConfiguracao.INTEGER,
             "HTTP", "Timeout de leitura em ms", false);
-        add(configs, "ia-core.llm.http.connect-timeout", http.getConnectTimeout(), TipoConfiguracao.INTEGER,
+        add(configs, LlmPropertiesConstants.HTTP_CONNECT_TIMEOUT, http.getConnectTimeout(), TipoConfiguracao.INTEGER,
             "HTTP", "Timeout de conexão em ms", false);
+
+        // ACP
+        add(configs, LlmPropertiesConstants.ACP_KILOCODE_CLI_PATH, acp.getKilocodeCliPath(), TipoConfiguracao.STRING,
+            "ACP", "Caminho do CLI KiloCode", true);
+        add(configs, LlmPropertiesConstants.ACP_WORKING_DIRECTORY, acp.getWorkingDirectory(), TipoConfiguracao.STRING,
+            "ACP", "Diretório de trabalho", true);
+        add(configs, LlmPropertiesConstants.ACP_DEFAULT_MODEL, acp.getDefaultModel(), TipoConfiguracao.STRING,
+            "ACP", "Modelo padrão", true);
+        add(configs, LlmPropertiesConstants.ACP_ENABLED, acp.isEnabled(), TipoConfiguracao.BOOLEAN,
+            "ACP", "Habilitar ACP", false);
+        add(configs, LlmPropertiesConstants.ACP_SESSION_TIMEOUT_MINUTES, acp.getSessionTimeoutMinutes(), TipoConfiguracao.INTEGER,
+            "ACP", "Timeout de sessão em minutos", false);
+        add(configs, LlmPropertiesConstants.ACP_MAX_SESSIONS_PER_INTEGRATION, acp.getMaxSessionsPerIntegration(), TipoConfiguracao.INTEGER,
+            "ACP", "Máximo de sessões por integração", false);
 
         return configs;
     }
@@ -288,43 +404,52 @@ public class LlmConfigurationProvider implements ConfigurationProvider {
         LlmModuleProperties.Ferramenta ferramenta = llmModuleProperties.getFerramenta();
         LlmModuleProperties.Audit audit = llmModuleProperties.getAudit();
         LlmModuleProperties.HttpConfig http = llmModuleProperties.getHttp();
+        LlmModuleProperties.Acp acp = llmModuleProperties.getAcp();
 
-        ConfigPropertyUtils.setBooleanProperty(properties, "ia-core.llm.enabled", llmModuleProperties.isEnabled());
-        ConfigPropertyUtils.setProperty(properties, "ia-core.llm.security.protected-paths",
+        ConfigPropertyUtils.setBooleanProperty(properties, LlmPropertiesConstants.ENABLED, llmModuleProperties.isEnabled());
+        ConfigPropertyUtils.setProperty(properties, LlmPropertiesConstants.SECURITY_PROTECTED_PATHS,
             String.join(",", security.getProtectedPaths()));
-        ConfigPropertyUtils.setProperty(properties, "ia-core.llm.agent.orchestrator-id", agent.getOrchestratorId());
-        ConfigPropertyUtils.setProperty(properties, "ia-core.llm.agent.tool-scan-packages",
+        ConfigPropertyUtils.setProperty(properties, LlmPropertiesConstants.AGENT_ORCHESTRATOR_ID, agent.getOrchestratorId());
+        ConfigPropertyUtils.setProperty(properties, LlmPropertiesConstants.AGENT_TOOL_SCAN_PACKAGES,
             String.join(",", agent.getToolScanPackages()));
-        ConfigPropertyUtils.setBooleanProperty(properties, "ia-core.llm.agent.enabled", agent.isEnabled());
-        ConfigPropertyUtils.setProperty(properties, "ia-core.llm.agent.max-sub-agent-turns",
+        ConfigPropertyUtils.setBooleanProperty(properties, LlmPropertiesConstants.AGENT_ENABLED, agent.isEnabled());
+        ConfigPropertyUtils.setProperty(properties, LlmPropertiesConstants.AGENT_MAX_SUB_AGENT_TURNS,
             String.valueOf(agent.getMaxSubAgentTurns()));
-        ConfigPropertyUtils.setBooleanProperty(properties, "ia-core.llm.agent.subagent-resolver.enabled",
+        ConfigPropertyUtils.setBooleanProperty(properties, LlmPropertiesConstants.AGENT_SUBAGENT_RESOLVER_ENABLED,
             agent.getSubagentResolver().isEnabled());
-        ConfigPropertyUtils.setProperty(properties, "ia-core.llm.agent.subagent-resolver.type",
+        ConfigPropertyUtils.setProperty(properties, LlmPropertiesConstants.AGENT_SUBAGENT_RESOLVER_TYPE,
             agent.getSubagentResolver().getType());
-        ConfigPropertyUtils.setBooleanProperty(properties, "ia-core.llm.agent.built-in-tools.web-search.enabled",
+        ConfigPropertyUtils.setBooleanProperty(properties, LlmPropertiesConstants.AGENT_BUILT_IN_TOOLS_WEB_SEARCH_ENABLED,
             agent.getBuiltInTools().getWebSearch().isEnabled());
-        ConfigPropertyUtils.setBooleanProperty(properties, "ia-core.llm.agent.a2a.enabled",
+        ConfigPropertyUtils.setBooleanProperty(properties, LlmPropertiesConstants.AGENT_A2A_ENABLED,
             agent.getA2a().isEnabled());
-        ConfigPropertyUtils.setProperty(properties, "ia-core.llm.agent.a2a.server-url", agent.getA2a().getServerUrl());
-        ConfigPropertyUtils.setProperty(properties, "ia-core.llm.agent.a2a.agent-id", agent.getA2a().getAgentId());
-        ConfigPropertyUtils.setBooleanProperty(properties, "ia-core.llm.agent.multi-model.enabled",
+        ConfigPropertyUtils.setProperty(properties, LlmPropertiesConstants.AGENT_A2A_SERVER_URL, agent.getA2a().getServerUrl());
+        ConfigPropertyUtils.setProperty(properties, LlmPropertiesConstants.AGENT_A2A_AGENT_ID, agent.getA2a().getAgentId());
+        ConfigPropertyUtils.setBooleanProperty(properties, LlmPropertiesConstants.AGENT_MULTI_MODEL_ENABLED,
             agent.getMultiModel().isEnabled());
-        ConfigPropertyUtils.setProperty(properties, "ia-core.llm.agent.multi-model.default-model",
+        ConfigPropertyUtils.setProperty(properties, LlmPropertiesConstants.AGENT_MULTI_MODEL_DEFAULT_MODEL,
             agent.getMultiModel().getDefaultModel());
-        ConfigPropertyUtils.setBooleanProperty(properties, "ia-core.llm.ferramenta.progressive-disclosure",
+        ConfigPropertyUtils.setBooleanProperty(properties, LlmPropertiesConstants.FERRAMENTA_PROGRESSIVE_DISCLOSURE,
             ferramenta.isProgressiveDisclosure());
-        ConfigPropertyUtils.setBooleanProperty(properties, "ia-core.llm.ferramenta.discovery.enabled",
+        ConfigPropertyUtils.setBooleanProperty(properties, LlmPropertiesConstants.FERRAMENTA_DISCOVERY_ENABLED,
             ferramenta.getDiscovery().isEnabled());
-        ConfigPropertyUtils.setProperty(properties, "ia-core.llm.ferramenta.discovery.scan-packages",
+        ConfigPropertyUtils.setProperty(properties, LlmPropertiesConstants.FERRAMENTA_DISCOVERY_SCAN_PACKAGES,
             String.join(",", ferramenta.getDiscovery().getScanPackages()));
-        ConfigPropertyUtils.setBooleanProperty(properties, "ia-core.llm.ferramenta.discovery.refresh-on-startup",
+        ConfigPropertyUtils.setBooleanProperty(properties, LlmPropertiesConstants.FERRAMENTA_DISCOVERY_REFRESH_ON_STARTUP,
             ferramenta.getDiscovery().isRefreshOnStartup());
-        ConfigPropertyUtils.setBooleanProperty(properties, "ia-core.llm.audit.enabled", audit.isEnabled());
-        ConfigPropertyUtils.setProperty(properties, "ia-core.llm.audit.table", audit.getTable());
-        ConfigPropertyUtils.setProperty(properties, "ia-core.llm.http.read-timeout", String.valueOf(http.getReadTimeout()));
-        ConfigPropertyUtils.setProperty(properties, "ia-core.llm.http.connect-timeout",
+        ConfigPropertyUtils.setBooleanProperty(properties, LlmPropertiesConstants.AUDIT_ENABLED, audit.isEnabled());
+        ConfigPropertyUtils.setProperty(properties, LlmPropertiesConstants.AUDIT_TABLE, audit.getTable());
+        ConfigPropertyUtils.setProperty(properties, LlmPropertiesConstants.HTTP_READ_TIMEOUT, String.valueOf(http.getReadTimeout()));
+        ConfigPropertyUtils.setProperty(properties, LlmPropertiesConstants.HTTP_CONNECT_TIMEOUT,
             String.valueOf(http.getConnectTimeout()));
+        ConfigPropertyUtils.setProperty(properties, LlmPropertiesConstants.ACP_KILOCODE_CLI_PATH, acp.getKilocodeCliPath());
+        ConfigPropertyUtils.setProperty(properties, LlmPropertiesConstants.ACP_WORKING_DIRECTORY, acp.getWorkingDirectory());
+        ConfigPropertyUtils.setProperty(properties, LlmPropertiesConstants.ACP_DEFAULT_MODEL, acp.getDefaultModel());
+        ConfigPropertyUtils.setBooleanProperty(properties, LlmPropertiesConstants.ACP_ENABLED, acp.isEnabled());
+        ConfigPropertyUtils.setProperty(properties, LlmPropertiesConstants.ACP_SESSION_TIMEOUT_MINUTES,
+            String.valueOf(acp.getSessionTimeoutMinutes()));
+        ConfigPropertyUtils.setProperty(properties, LlmPropertiesConstants.ACP_MAX_SESSIONS_PER_INTEGRATION,
+            String.valueOf(acp.getMaxSessionsPerIntegration()));
 
         return properties;
     }

@@ -1,7 +1,7 @@
 package com.ia.core.llm.service.chat;
 
 import com.ia.core.llm.service.acp.AcpClient;
-import com.ia.core.llm.service.config.LlmConfig;
+import com.ia.core.llm.service.config.LlmConfigurationProvider;
 import com.ia.core.llm.service.exception.AcpCommunicationException;
 import com.ia.core.llm.service.model.acp.AcpChatRequest;
 import com.ia.core.llm.service.model.acp.AcpChatResponse;
@@ -20,13 +20,13 @@ import java.util.Objects;
  * e delega a comunicação ao {@link AcpClient}, desacoplando o serviço de
  * chat de qualquer provedor específico de LLM.
  * <p>
- * Utiliza {@link LlmConfig} para valores padrão de temperatura e número
+ * Utiliza {@link LlmConfigurationProvider} para valores padrão de temperatura e número
  * máximo de tokens quando não informados na requisição.
  *
  * @author Israel Araújo
  * @since 1.0.0
  * @see AcpClient
- * @see LlmConfig
+ * @see LlmConfigurationProvider
  * @see AcpChatRequest
  * @see AcpChatResponse
  * @see AcpCommunicationException
@@ -38,7 +38,7 @@ import java.util.Objects;
 public class AcpCommunicator {
 
     private final AcpClient acpClient;
-    private final LlmConfig llmConfig;
+    private final LlmConfigurationProvider llmConfigurationProvider;
 
     /**
      * Envia uma requisição de chat via ACP para o agente.
@@ -64,7 +64,7 @@ public class AcpCommunicator {
      * Constrói e envia uma requisição de chat simples via ACP.
      * <p>
      * Monta um {@link AcpChatRequest} a partir dos parâmetros informados,
-     * usando valores padrão de {@link LlmConfig} para temperatura e
+     * usando valores padrão de {@link LlmConfigurationProvider} para temperatura e
      * maxTokens quando não informados, e delega o envio ao
      * {@link AcpClient}.
      *
@@ -72,15 +72,14 @@ public class AcpCommunicator {
      * @param sessionId  identificador da sessão de chat (não pode ser null ou em branco)
      * @param modelo     modelo LLM a ser utilizado (opcional; se null, usa o padrão do agente)
      * @param temperatura temperatura para geração (opcional; se null, usa
-     *                    {@link LlmConfig#getTemperature()})
+     *                    {@link LlmConfigurationProvider#getLlmModuleProperties()})
      * @param maxTokens  número máximo de tokens na resposta (opcional; se null, usa
-     *                   {@link LlmConfig#getMaxTokens()})
+     *                   {@link LlmConfigurationProvider#getLlmModuleProperties()})
      * @return resposta gerada pelo agente
      * @throws AcpCommunicationException em caso de falha de comunicação
      * @throws NullPointerException      se texto ou sessionId for null
      * @see #send(AcpChatRequest)
-     * @see LlmConfig#getTemperature()
-     * @see LlmConfig#getMaxTokens()
+     * @see LlmConfigurationProvider#getLlmModuleProperties()
      */
     public AcpChatResponse sendChat(String texto, String sessionId,
                                     String modelo, Double temperatura, Integer maxTokens) {
@@ -91,8 +90,8 @@ public class AcpCommunicator {
             .texto(texto)
             .sessionId(sessionId)
             .modelo(modelo)
-            .temperatura(temperatura != null ? temperatura : llmConfig.getTemperature())
-            .maxTokens(maxTokens != null ? maxTokens : llmConfig.getMaxTokens())
+            .temperatura(temperatura != null ? temperatura : llmConfigurationProvider.getLlmModuleProperties().getTemperature())
+            .maxTokens(maxTokens != null ? maxTokens : llmConfigurationProvider.getLlmModuleProperties().getMaxTokens())
             .build();
 
         return send(request);

@@ -2,6 +2,7 @@ package com.ia.core.llm.service.vector;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.ai.chat.client.advisor.vectorstore.QuestionAnswerAdvisor;
+import org.springframework.stereotype.Component;
 
 /**
  * Implementação de VectorStoreOperations.
@@ -11,6 +12,7 @@ import org.springframework.ai.chat.client.advisor.vectorstore.QuestionAnswerAdvi
  * @author Israel Araújo
  * @since 1.0.0
  */
+@Component
 @RequiredArgsConstructor
 public class VectorStoreOperationsImpl implements VectorStoreOperations {
 
