@@ -21,6 +21,7 @@ import com.ia.core.view.components.list.ListView;
 import com.ia.core.view.components.page.viewModel.IPageViewModel;
 import com.ia.core.view.components.page.viewModel.IPageViewModel.PageAction;
 import com.ia.core.view.components.properties.HasHelp;
+import com.ia.core.view.theme.DesignSystemApplier;
 import com.ia.core.view.help.HelpOnlineComponent;
 import com.ia.core.view.properties.HasTabSheetCreator;
 import com.ia.core.view.utils.DataProviderFactory;
@@ -524,8 +525,11 @@ public abstract class PageView<T extends Serializable>
      */
     protected void createLayout() {
         setSizeFull();
+        // Aplica design system (MD3 / Lumo) à página sem alterar a estrutura existente
+        DesignSystemApplier.applyToPage(this);
         addActions(createDefaultPageActions());
         HorizontalLayout wrapper = new HorizontalLayout();
+        DesignSystemApplier.applyToPage(wrapper);
         createDataWrapper(wrapper);
         createFilter(wrapper);
         wrapper.setPadding(false);
@@ -857,10 +861,15 @@ public abstract class PageView<T extends Serializable>
     }
 
     /**
-     * Visualiza o objeto selecionado
+     * Imprime o conteúdo da lista atual.
+     * <p>
+     * Delega para {@link #printAction(IListView)} que é o método responsável
+     * por gerar o relatório PDF via {@code ReportUtils}. Isso corrige o bug em
+     * que {@code print(listView)} dependia da resolução de método default da
+     * interface {@code HasPrintAction} e não acionava a geração do PDF.
      */
     protected void print() {
-        print(listView);
+        printAction(listView);
     }
 
     @Override
@@ -870,7 +879,17 @@ public abstract class PageView<T extends Serializable>
             handleError(new IllegalStateException("View model não disponível"));
             return;
         }
+        if (viewFactory == null) {
+            handleError(new IllegalStateException("ViewFactory não disponível"));
+            return;
+        }
+        if (item == null) {
+            handleError(new IllegalStateException("Lista de dados não disponível para impressão"));
+            return;
+        }
         Class<T> type = vm.getType();
+        // IListView é implementado por ListView (que estende Grid), então o cast é seguro
+        // em tempo de execução, já que createListView() retorna instâncias de ListView.
         viewFactory.reportUtils().openObjectArrayReport(getTranslator(), type,
             $(type.getName()), (ListView<?>) item,
             ExportType.PDF);

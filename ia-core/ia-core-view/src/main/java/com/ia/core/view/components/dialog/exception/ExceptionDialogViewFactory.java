@@ -20,10 +20,9 @@ import org.springframework.stereotype.Component;
  * <p>Este diálogo exibe:
  * <ul>
  *   <li>Título "Erro" no cabeçalho nativo do diálogo</li>
- *   <li>Código do erro (quando disponível via {@link DomainException#getErrorCode()}) - exibido acima do conteúdo</li>
  *   <li>Mensagem curta no corpo do diálogo</li>
  *   <li>Lista de erros quando a exceção contém múltiplas mensagens</li>
- *   <li>Seção colapsável de detalhes técnicos (correlation ID, stack trace) - sem repetir o corpo</li>
+ *   <li>Seção colapsável de detalhes técnicos (código do erro, correlation ID, tipo da exceção, stack trace)</li>
  *   <li>Botão OK com estilo de erro (vermelho)</li>
  * </ul>
  *
@@ -78,26 +77,28 @@ public class ExceptionDialogViewFactory
         String correlationId = extractCorrelationId(throwable);
         String message = extractMessage(throwable);
         String details = extractDetails(throwable);
+        String translatedExceptionType = getTranslatedExceptionType(throwable);
 
-        showDialogInternal(errorCode, correlationId, message, details);
+        showDialogInternal(errorCode, correlationId, message, details, translatedExceptionType);
     }
 
     /**
      * Cria e exibe o diálogo de exceção com mensagem personalizada.
      *
      * @param throwable exceção original
-     * @param message   mensagem personalizada
+     * @param message   mensagem personalizada a ser exibida
      */
     private void showDialog(Throwable throwable, String message) {
         String errorCode = extractErrorCode(throwable);
         String correlationId = extractCorrelationId(throwable);
         String details = extractDetails(throwable);
+        String translatedExceptionType = getTranslatedExceptionType(throwable);
 
-        showDialogInternal(errorCode, correlationId, message, details.isEmpty() ? message : details);
+        showDialogInternal(errorCode, correlationId, message, details.isEmpty() ? message : details, translatedExceptionType);
     }
 
     /**
-     * Cria e exibe o diálogo de exceção com mensagem e detalhes.
+     * Cria e exibe o diálogo de exceção com mensagem e detalhes personalizados.
      *
      * @param throwable exceção original
      * @param message   mensagem curta
@@ -106,18 +107,21 @@ public class ExceptionDialogViewFactory
     private void showDialog(Throwable throwable, String message, String details) {
         String errorCode = extractErrorCode(throwable);
         String correlationId = extractCorrelationId(throwable);
-        showDialogInternal(errorCode, correlationId, message, details);
+        String translatedExceptionType = getTranslatedExceptionType(throwable);
+
+        showDialogInternal(errorCode, correlationId, message, details, translatedExceptionType);
     }
 
     /**
      * Exibe o diálogo com os parâmetros informados.
      *
-     * @param errorCode     código de erro a ser exibido
-     * @param correlationId correlation ID / trace-ID para rastreamento
-     * @param message       mensagem curta a ser exibida
-     * @param details       detalhes a serem exibidos no accordion
+     * @param errorCode           código de erro a ser exibido
+     * @param correlationId       correlation ID / trace-ID para rastreamento
+     * @param message             mensagem curta a ser exibida
+     * @param details             detalhes a serem exibidos no accordion
+     * @param translatedExceptionType tipo de exceção traduzido
      */
-    private void showDialogInternal(String errorCode, String correlationId, String message, String details) {
+    private void showDialogInternal(String errorCode, String correlationId, String message, String details, String translatedExceptionType) {
         Dialog dialog = new Dialog();
         dialog.setCloseOnEsc(true);
 
@@ -131,17 +135,6 @@ public class ExceptionDialogViewFactory
 
         Div contentDiv = new Div();
         contentDiv.addClassName("error-dialog-content");
-
-        String errorHeader = formatErrorHeader(errorCode, correlationId);
-        if (!errorHeader.isEmpty()) {
-            Div headerDiv = new Div();
-            headerDiv.addClassName("error-dialog-header");
-            headerDiv.add(new Span(errorHeader));
-            headerDiv.getStyle().set("font-weight", "var(--lumo-font-weight-bold)");
-            headerDiv.getStyle().set("white-space", "pre-wrap");
-            headerDiv.getStyle().set("margin-bottom", "var(--lumo-space-s)");
-            contentDiv.add(headerDiv);
-        }
 
         if (message != null && !message.isEmpty()) {
             Div messageDiv = new Div();
@@ -164,7 +157,31 @@ public class ExceptionDialogViewFactory
             detailsContent.getStyle().set("max-height", "200px");
             detailsContent.getStyle().set("overflow", "auto");
 
-            detailsContent.add(new Span(details));
+            // Adiciona o cabeçalho do erro (código + correlation ID) nos detalhes
+            String errorHeader = formatErrorHeader(errorCode, correlationId);
+            if (!errorHeader.isEmpty()) {
+                Div headerDiv = new Div();
+                headerDiv.addClassName("error-dialog-header");
+                headerDiv.add(new Span(errorHeader));
+                headerDiv.getStyle().set("font-weight", "var(--lumo-font-weight-bold)");
+                headerDiv.getStyle().set("white-space", "pre-wrap");
+                headerDiv.getStyle().set("margin-bottom", "var(--lumo-space-s)");
+                detailsContent.add(headerDiv);
+            }
+
+            // Adiciona o tipo de exceção traduzido
+            if (translatedExceptionType != null && !translatedExceptionType.isEmpty()) {
+                Div typeDiv = new Div();
+                typeDiv.add(new Span("Tipo: " + translatedExceptionType));
+                typeDiv.getStyle().set("font-weight", "var(--lumo-font-weight-bold)");
+                typeDiv.getStyle().set("margin-top", "var(--lumo-space-s)");
+                typeDiv.getStyle().set("margin-bottom", "var(--lumo-space-xs)");
+                detailsContent.add(typeDiv);
+            }
+
+            if (details != null && !details.isEmpty()) {
+                detailsContent.add(new Span(details));
+            }
 
             Details detailsComponent = new Details($(CoreApplicationTranslator.LABEL.DETALHAR), detailsContent);
             detailsComponent.setOpened(false);
@@ -254,9 +271,9 @@ public class ExceptionDialogViewFactory
     /**
      * Formata a mensagem de {@link ServiceException} como texto simples.
      *
-     * <p>Cada erro de validacao e exibido em linha separada, sem tags HTML,
+     * <p>Cada erro de validação é exibido em linha separada, sem tags HTML,
      * para que o componente {@link Span} do Vaadin renderize o texto de forma
-     * legível para o usuario final (BUG-001 / TC-CDU085-009).
+     * legível para o usuário final (BUG-001 / TC-CDU085-009).
      *
      * @param serviceException exceção de serviço
      * @return mensagem formatada como texto simples, um erro por linha
@@ -311,7 +328,6 @@ public class ExceptionDialogViewFactory
      * <p>Não repete a mensagem do corpo. Inclui apenas informações técnicas:
      * <ul>
      *   <li>Correlation ID para suporte (se disponível)</li>
-     *   <li>Tipo/classificação do erro para suporte</li>
      *   <li>Stack trace resumida</li>
      *   <li>Causas encadeadas</li>
      * </ul>
@@ -333,10 +349,34 @@ public class ExceptionDialogViewFactory
             sb.append("Correlation ID: ").append(correlationId).append("\n\n");
         }
 
-        // Tipo do erro para suporte
-        sb.append("Tipo: ").append(current.getClass().getName()).append("\n\n");
-
         return sb.toString();
+    }
+
+    /**
+     * Traduz o nome da classe da exceção para um termo amigável.
+     *
+     * @param throwable exceção
+     * @return tipo de exceção traduzido ou nome da classe se não houver tradução
+     */
+    private String getTranslatedExceptionType(Throwable throwable) {
+        if (throwable == null) {
+            return "";
+        }
+
+        Throwable current = unwrapCompletionException(throwable);
+        String className = current.getClass().getName();
+
+        // Mapeamento de exceções conhecidas para nomes amigáveis
+        return switch (className) {
+            case "com.ia.core.view.exception.ValidationException" -> "Validação";
+            case "com.ia.core.service.exception.ServiceException" -> "Erro de Serviço";
+            case "com.ia.core.model.exception.DomainException" -> "Regra de Negócio";
+            case "com.ia.core.view.exception.BusinessException" -> "Regra de Negócio";
+            case "java.lang.IllegalArgumentException" -> "Argumento Inválido";
+            case "java.lang.IllegalStateException" -> "Estado Inválido";
+            case "java.lang.NullPointerException" -> "Referência Nula";
+            default -> className.substring(className.lastIndexOf('.') + 1);
+        };
     }
 
     /**

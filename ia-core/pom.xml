@@ -21,7 +21,7 @@
     <lombok.version>1.18.38</lombok.version>
 		<mapstruct.version>1.6.3</mapstruct.version>
 		<mapstruct-lombok.version>0.2.0</mapstruct-lombok.version>
-    <vaadin.version>25.3.4</vaadin.version>
+    <vaadin.version>25.4.0</vaadin.version>
 		<spring-cloud.version>2025.1.1</spring-cloud.version>
 		<antlr.version>4.13.2</antlr.version>
 		<jjwt.version>0.13.0</jjwt.version>

@@ -1,6 +1,7 @@
 package com.ia.core.view.components.list;
 
 import com.ia.core.view.components.list.viewModel.IListViewModel;
+import com.ia.core.view.theme.DesignSystemApplier;
 import com.vaadin.flow.component.grid.Grid;
 import com.vaadin.flow.component.grid.GridVariant;
 import lombok.Getter;
@@ -28,13 +29,15 @@ public abstract class ListView<T extends Serializable>
    *
    * @param viewModel ViewModel da lista
    */
-  public ListView(IListViewModel<T> viewModel) {
+    public ListView(IListViewModel<T> viewModel) {
     super(viewModel.getType(), false);
     setId(createId());
     this.viewModel = viewModel;
     createColumns();
     configureColumns();
-  }
+    // Aplica design system (MD3 / Lumo) à lista sem alterar a estrutura existente
+    DesignSystemApplier.applyToList(this);
+    }
 
   /**
    * Configura as colunas

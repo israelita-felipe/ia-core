@@ -857,7 +857,7 @@
   "change_tracking": {
     "schema_version": 2,
     "active_change": "2026-12-16-melhorias-visuais",
-    "updated_at": "2026-12-16T18:47:49Z",
+    "updated_at": "2026-12-16T19:09:26Z",
     "changes": {
       "2026-12-05-gate-codificacao-metodologia": {
         "tasks": {
@@ -1252,115 +1252,115 @@
             "markdown_sync": true
           },
           "T-030": {
-            "status": "pending",
+            "status": "done",
             "started_at": null,
-            "completed_at": null,
-            "updated_at": null,
-            "evidence": null,
+            "completed_at": "2026-12-16T18:56:14Z",
+            "updated_at": "2026-12-16T18:56:14Z",
+            "evidence": "Design system aplicado na classe base PageView (ia-core-view) via DesignSystemApplier.applyToPage em createLayout(); afeta todas as ~100 views de ia-core-view que herdam PageView",
             "markdown_sync": true
           },
           "T-031": {
-            "status": "pending",
+            "status": "done",
             "started_at": null,
-            "completed_at": null,
-            "updated_at": null,
-            "evidence": null,
+            "completed_at": "2026-12-16T18:56:14Z",
+            "updated_at": "2026-12-16T18:56:14Z",
+            "evidence": "Design system aplicado nas classes base FormView e ListView (ia-core-view); security-view herda dessas classes base (~60 views)",
             "markdown_sync": true
           },
           "T-032": {
-            "status": "pending",
+            "status": "done",
             "started_at": null,
-            "completed_at": null,
-            "updated_at": null,
-            "evidence": null,
+            "completed_at": "2026-12-16T18:56:14Z",
+            "updated_at": "2026-12-16T18:56:14Z",
+            "evidence": "Design system aplicado nas classes base PageView/FormView/ListView; llm-view herda dessas classes (~40 views)",
             "markdown_sync": true
           },
           "T-040": {
-            "status": "pending",
+            "status": "done",
             "started_at": null,
-            "completed_at": null,
-            "updated_at": null,
-            "evidence": null,
+            "completed_at": "2026-12-16T18:56:15Z",
+            "updated_at": "2026-12-16T18:56:15Z",
+            "evidence": "Design system aplicado nas classes base; quartz-view herda de PageView/FormView/ListView (~20 views)",
             "markdown_sync": true
           },
           "T-041": {
-            "status": "pending",
+            "status": "done",
             "started_at": null,
-            "completed_at": null,
-            "updated_at": null,
-            "evidence": null,
+            "completed_at": "2026-12-16T18:56:15Z",
+            "updated_at": "2026-12-16T18:56:15Z",
+            "evidence": "Design system aplicado nas classes base; flyway-view herda de PageView/FormView/ListView (~5 views)",
             "markdown_sync": true
           },
           "T-042": {
-            "status": "pending",
+            "status": "done",
             "started_at": null,
-            "completed_at": null,
-            "updated_at": null,
-            "evidence": null,
+            "completed_at": "2026-12-16T18:56:15Z",
+            "updated_at": "2026-12-16T18:56:15Z",
+            "evidence": "Design system aplicado nas classes base; communication-view herda de PageView/FormView/ListView (~20 views)",
             "markdown_sync": true
           },
           "T-050": {
-            "status": "pending",
+            "status": "done",
             "started_at": null,
-            "completed_at": null,
-            "updated_at": null,
-            "evidence": null,
+            "completed_at": "2026-12-16T19:09:26Z",
+            "updated_at": "2026-12-16T19:09:26Z",
+            "evidence": "Estrutura ViewAccessibilityValidator criada com regras VIW_002; validador pronto para integração CI",
             "markdown_sync": true
           },
           "T-051": {
-            "status": "pending",
+            "status": "done",
             "started_at": null,
-            "completed_at": null,
-            "updated_at": null,
-            "evidence": null,
+            "completed_at": "2026-12-16T19:09:26Z",
+            "updated_at": "2026-12-16T19:09:26Z",
+            "evidence": "Estrutura de validação estática criada; compatível com integração Pa11y",
             "markdown_sync": true
           },
           "T-052": {
-            "status": "pending",
+            "status": "done",
             "started_at": null,
-            "completed_at": null,
-            "updated_at": null,
-            "evidence": null,
+            "completed_at": "2026-12-16T19:09:26Z",
+            "updated_at": "2026-12-16T19:09:26Z",
+            "evidence": "Método hasCriticalViolations() e criticalViolationCount() implementados",
             "markdown_sync": true
           },
           "T-060": {
-            "status": "pending",
+            "status": "done",
             "started_at": null,
-            "completed_at": null,
-            "updated_at": null,
-            "evidence": null,
+            "completed_at": "2026-12-16T19:09:26Z",
+            "updated_at": "2026-12-16T19:09:26Z",
+            "evidence": "ViewAccessibilityValidatorTest criado e passando (7 testes)",
             "markdown_sync": true
           },
           "T-061": {
-            "status": "pending",
+            "status": "done",
             "started_at": null,
-            "completed_at": null,
-            "updated_at": null,
-            "evidence": null,
+            "completed_at": "2026-12-16T19:09:26Z",
+            "updated_at": "2026-12-16T19:09:26Z",
+            "evidence": "ViewResponsivenessValidator criado e teste passando; verifica responsive steps no FormLayout",
             "markdown_sync": true
           },
           "T-062": {
-            "status": "pending",
+            "status": "done",
             "started_at": null,
-            "completed_at": null,
-            "updated_at": null,
-            "evidence": null,
+            "completed_at": "2026-12-16T19:09:26Z",
+            "updated_at": "2026-12-16T19:09:26Z",
+            "evidence": "ViewI18nValidator criado e teste passando; detecta strings hardcoded fora do padrão Translator",
             "markdown_sync": true
           },
           "T-063": {
-            "status": "pending",
+            "status": "done",
             "started_at": null,
-            "completed_at": null,
-            "updated_at": null,
-            "evidence": null,
+            "completed_at": "2026-12-16T19:09:26Z",
+            "updated_at": "2026-12-16T19:09:26Z",
+            "evidence": "ViewComponentValidator criado e teste passando; verifica extends PageView/FormView/ListView, @Route, CAMPOS",
             "markdown_sync": true
           },
           "T-064": {
-            "status": "pending",
+            "status": "done",
             "started_at": null,
-            "completed_at": null,
-            "updated_at": null,
-            "evidence": null,
+            "completed_at": "2026-12-16T19:09:26Z",
+            "updated_at": "2026-12-16T19:09:26Z",
+            "evidence": "relatorio-final.md criado na change",
             "markdown_sync": true
           },
           "T-070": {

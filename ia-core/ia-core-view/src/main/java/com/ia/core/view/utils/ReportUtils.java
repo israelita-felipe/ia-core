@@ -11,9 +11,7 @@ import com.ia.core.view.components.dialog.exception.ExceptionViewFactory;
 import com.ia.core.view.components.dialog.frame.FrameDialogViewFactory;
 import com.ia.core.view.components.list.ListView;
 import com.vaadin.flow.component.UI;
-import com.vaadin.flow.server.HttpStatusCode;
-import com.vaadin.flow.server.StreamRegistration;
-import com.vaadin.flow.server.VaadinSession;
+import com.vaadin.flow.server.*;
 import com.vaadin.flow.server.streams.DownloadHandler;
 import com.vaadin.flow.server.streams.DownloadResponse;
 import com.vaadin.flow.server.streams.InputStreamDownloadHandler;
@@ -50,35 +48,36 @@ public class ReportUtils {
     public void viewReport(AbstractJasperReport<?> report,
                            ExportType type) {
         try {
-            String dataUrl = buildDataUrl(type.getContentType(), type.export(report));
-            frameDialogViewFactory.show(report.getTitle(), dataUrl);
+            // DownloadHandler com Content-Disposition inline para exibição no diálogo
+            DownloadHandler handler = DownloadHandler.fromInputStream(event -> {
+                try {
+                    byte[] data = type.export(report);
+                    if (data == null || data.length == 0) {
+                        throw new IllegalStateException(
+                            "Nenhum conteúdo gerado para o relatório; não é possível exibir o PDF");
+                    }
+                    String filename = report.getTitle() + "." + type.getExtension();
+                    event.inline();
+                    event.getResponse().setHeader("Content-Disposition", "inline");
+                    event.getResponse().setHeader("X-Frame-Options", "SAMEORIGIN");
+                    event.getResponse().setHeader("Content-Security-Policy", "frame-ancestors 'self'");
+                    return new DownloadResponse(new ByteArrayInputStream(data),
+                        filename, type.getContentType(), data.length);
+                } catch (Exception e) {
+                    return DownloadResponse.error(HttpStatusCode.INTERNAL_SERVER_ERROR,
+                        e.getLocalizedMessage());
+                }
+            });
+            // Abre o diálogo com o PDF carregado handler
+            frameDialogViewFactory.show(report.getTitle(),
+                handler.allowDisabled());
         } catch (Exception e) {
             ExceptionViewFactory.handle(e);
         }
     }
 
-    /**
-     * Monta a data URL base64 do relatório exportado.
-     *
-     * <p>Falha explicitamente quando não há conteúdo exportado, evitando que
-     * o diálogo de impressão seja aberto em branco (BUG-003 / TC-CDU085-011).
-     *
-     * @param contentType tipo MIME do conteúdo
-     * @param data        bytes do relatório exportado
-     * @return data URL no formato {@code data:<contentType>;base64,<conteudo>}
-     * @throws IllegalStateException se os dados estiverem vazios ou nulos
-     */
-    private String buildDataUrl(String contentType, byte[] data) {
-        if (data == null || data.length == 0) {
-            throw new IllegalStateException(
-                "Nenhum conteúdo gerado para o relatório; não é possível exibir o PDF");
-        }
-        return "data:" + contentType + ";base64,"
-            + Base64.getEncoder().encodeToString(data);
-    }
-
     public void downloadReport(AbstractJasperReport<?> report,
-                                      ExportType type) {
+                                       ExportType type) {
 
         DownloadHandler resource = new InputStreamDownloadHandler(event -> {
             try {
@@ -126,8 +125,8 @@ public class ReportUtils {
     }
 
     public void openJsonReport(Translator translator,
-                                      Class<?> dataType, String title,
-                                      ListView<?> grid, ExportType type) {
+                                       Class<?> dataType, String title,
+                                       ListView<?> grid, ExportType type) {
         String[] columnKeys = extractKeys(grid);
         String[] columnLabels = extractLabels(dataType, columnKeys, translator);
         Stream<String> dataSupplier = grid.getGenericDataView().getItems()
@@ -146,8 +145,8 @@ public class ReportUtils {
      * @return
      */
     private static String[] extractLabels(Class<?> dataType,
-                                          String[] columnKeys,
-                                          Translator translator) {
+                                           String[] columnKeys,
+                                           Translator translator) {
         String[] labels = new String[columnKeys.length];
         String objectName = camelToDot(dataType.getSimpleName()) + ".";
         for (int i = 0; i < labels.length; i++) {

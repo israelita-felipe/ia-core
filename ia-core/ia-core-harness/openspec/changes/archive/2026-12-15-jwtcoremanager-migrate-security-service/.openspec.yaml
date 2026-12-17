@@ -1,0 +1,31 @@
+schema: spec-driven
+skip_specs: true
+created: 2026-12-15
+goal: Migrar JwtCoreManager do módulo security-model para security-service/authentication, injetando SecurityConfigurationProvider via construtor para obter o JWT secret, em vez de @Value("${jwt.secret}"). Atualizar todas as referências e excluir a classe antiga do model.
+name: jwtcoremanager-migrate-security-service
+description: Migra JwtCoreManager de ia-core-security-model para ia-core-security-service/authentication, substitui injeção via @Value por injeção de SecurityConfigurationProvider, obtém o secret através de securityConfigurationProvider.getSecurityProperties().getJwt().getSecret(), atualiza todas as referências e exclui a classe antiga.
+category: refatoracao
+priority: alta
+modulo: ia-core-security-service, ia-core-security-model, ia-core-rest
+pacote: com.ia.core.security.service.authentication
+classes_afetados:
+  - JwtCoreManager (movido de model para service/authentication)
+  - JwtCoreManager (excluído do model)
+  - SecurityConfigurationProvider (injetado via construtor)
+  - CoreRestSecurityConfig (import + construtor atualizado)
+  - CoreJwtAuthenticationFilter (import atualizado)
+  - CoreJwtAuthenticationService (import atualizado)
+  - CoreSecurityServiceConfiguration (import + @Bean atualizado)
+  - JwtCoreManagerTest (movido/atualizado)
+  - JwtCoreManagerSecurityBugTest (movido/atualizado)
+x-artifacts_aiup:
+  cdu: docs/use_cases/UC-015-manter-security.md
+  rn: docs/business-rules/RN-AutenticacaoJWT.md
+  tc: null
+x-openspec_specs: []
+x-estado: concluido
+x-criado_em: 2026-12-15
+affected_areas:
+  - ia-core-security-service
+  - ia-core-security-model
+  - ia-core-rest

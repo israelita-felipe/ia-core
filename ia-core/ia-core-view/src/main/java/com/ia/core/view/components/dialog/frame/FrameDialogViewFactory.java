@@ -5,6 +5,7 @@ import com.ia.core.view.components.properties.HasTranslator;
 import com.vaadin.flow.component.dialog.Dialog;
 import com.vaadin.flow.component.dialog.DialogVariant;
 import com.vaadin.flow.component.html.IFrame;
+import com.vaadin.flow.server.streams.DownloadHandler;
 import org.springframework.stereotype.Component;
 
 /**
@@ -21,7 +22,7 @@ public class FrameDialogViewFactory
    * @param title Título da ação
    * @param src   Conteúdo
    */
-  public void show(String title, String src) {
+  public void show(String title, DownloadHandler src) {
     showFrame(title, src);
   }
 
@@ -40,7 +41,7 @@ public class FrameDialogViewFactory
    * @param title Título do diálogo
    * @param src   Conteúdo do frame
    */
-  private void showFrame(String title, String src) {
+  private void showFrame(String title, DownloadHandler src) {
     if (!isRenderableSource(src)) {
       log.warn("FrameDialogViewFactory.show ignorado: fonte nula ou vazia (evita diálogo em branco)");
       return;
@@ -65,7 +66,7 @@ public class FrameDialogViewFactory
    * @param src conteúdo do frame
    * @return {@code true} se a fonte é não nula e não em branco
    */
-  boolean isRenderableSource(String src) {
-    return src != null && !src.isBlank();
+  boolean isRenderableSource(DownloadHandler src) {
+    return src != null;
   }
 }

@@ -5,6 +5,7 @@ import com.ia.core.view.components.dialog.factory.ViewFactory;
 import com.ia.core.view.components.form.viewModel.IFormViewModel;
 import com.ia.core.view.components.properties.HasColorPickerCreator;
 import com.ia.core.view.components.properties.HasHelp;
+import com.ia.core.view.theme.DesignSystemApplier;
 import com.ia.core.view.help.HelpOnlineComponent;
 import com.vaadin.flow.component.Component;
 import com.vaadin.flow.component.HasComponents;
@@ -65,6 +66,9 @@ public abstract class FormView<T extends Serializable>
         super.add(new HelpOnlineComponent(this, viewFactory != null ? viewFactory.help() : null));
         super.add(layout);
         setSizeFull();
+        // Aplica design system (MD3 / Lumo) ao formulário sem alterar a estrutura existente
+        DesignSystemApplier.applyToForm(this);
+        DesignSystemApplier.applyToForm(layout);
         createLayout();
         viewModel.addPropertyChangeListener(onChange -> {
             refreshFields();

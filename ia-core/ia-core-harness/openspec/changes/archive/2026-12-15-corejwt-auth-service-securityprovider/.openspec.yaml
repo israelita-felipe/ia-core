@@ -1,0 +1,25 @@
+schema: spec-driven
+skip_specs: true
+created: 2026-12-15
+goal: Modificar CoreJwtAuthenticationService para receber SecurityConfigurationProvider via construtor (Lombok) e usar propriedades de SecurityConfigurationProvider para getExpirationTime e getRefreshExpirationTime. Adicionar propriedade refreshExpiration a SecurityProperties e SecurityPropertiesConstants se não existir.
+name: corejwt-auth-service-securityprovider
+description: CoreJwtAuthenticationService recebe SecurityConfigurationProvider via construtor (@RequiredArgsConstructor). getExpirationTime() retorna securityConfigurationProvider.getSecurityProperties().getJwt().getExpiration(). getRefreshExpirationTime() retorna nova propriedade jwt.refreshExpiration de SecurityProperties. SecurityPropertiesConstants ganha JWT_REFRESH_EXPIRATION. SecurityConfigurationProvider valida e aplica a nova propriedade.
+category: refatoracao
+priority: alta
+modulo: ia-core-security-service
+pacote: com.ia.core.security.service.authentication
+classes_afetados:
+  - CoreJwtAuthenticationService (construtor com SecurityConfigurationProvider, métodos usam provedor)
+  - SecurityProperties (JwtConfig ganha refreshExpiration)
+  - SecurityPropertiesConstants (ganha JWT_REFRESH_EXPIRATION)
+  - SecurityConfigurationProvider (validar/aplicar para refreshExpiration)
+  - CoreSecurityServiceConfiguration (@Bean authenticationService atualizado)
+x-artifacts_aiup:
+  cdu: docs/use_cases/UC-015-manter-security.md
+  rn: docs/business-rules/RN-AutenticacaoJWT.md
+  tc: null
+x-openspec_specs: []
+x-estado: concluido
+x-criado_em: 2026-12-15
+affected_areas:
+  - ia-core-security-service
