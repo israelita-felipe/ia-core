@@ -1,4 +1,4 @@
-# TC-CDU047 - DTOs e Mappers LLM
+# TC-CDU047-dtos-mappers-llm
 
 ## Fonte
 Este caso de teste é mantido no AI Unified Process (AUP). Baseado no CDU raiz:

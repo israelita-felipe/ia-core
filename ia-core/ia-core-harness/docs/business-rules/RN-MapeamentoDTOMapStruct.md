@@ -1,4 +1,4 @@
-# RN: MapeamentoDTOMapStruct
+# RN-MapeamentoDTOMapStruct
 
 ## Visão Geral
 Define a regra de negócio para mapeamento bidirecional entre DTOs e entidades de domínio utilizando MapStruct com `componentModel=spring`, garantindo conversões consistentes e tipadas.

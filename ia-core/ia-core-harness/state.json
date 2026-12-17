@@ -857,7 +857,7 @@
   "change_tracking": {
     "schema_version": 2,
     "active_change": "",
-    "updated_at": "2026-12-17T18:00:13Z",
+    "updated_at": "2026-12-17T18:16:02Z",
     "changes": {
       "2026-12-05-gate-codificacao-metodologia": {
         "tasks": {
@@ -4738,11 +4738,11 @@
             "markdown_sync": true
           },
           "T-006": {
-            "status": "in_progress",
+            "status": "done",
             "started_at": "2026-12-14T22:50:25Z",
-            "completed_at": null,
-            "updated_at": "2026-12-14T22:50:25Z",
-            "evidence": "Iniciando T-006: atualizar AgenteTimeoutRetryAcpConfiguradoRule para usar LlmConfigurationProvider",
+            "completed_at": "2026-12-17T18:13:01Z",
+            "updated_at": "2026-12-17T18:13:01Z",
+            "evidence": "AgenteTimeoutRetryAcpConfiguradoRule atualizado para usar LlmConfigurationProvider.getLlmModuleProperties(); build OK",
             "markdown_sync": true
           },
           "T-007": {
@@ -4762,16 +4762,18 @@
             "markdown_sync": true
           },
           "T-009": {
-            "status": "blocked",
+            "status": "done",
             "started_at": "2026-12-14T22:53:12Z",
-            "completed_at": null,
-            "updated_at": "2026-12-14T22:54:56Z",
-            "evidence": "Build falha devido a AcpAutoConfiguration.java (arquivo nao rastreado, nunca commitado): erros pre-existentes SecureProps, AcpSessionManager nao encontrados, ConditionalOnMissingBean sem import. Nenhum erro nos arquivos modificados da migracao (AcpClientImpl, AcpCommunicator, AgenteTimeoutRetryAcpConfiguradoRule, LlmConfigurationProvider, LlmConfigConfiguration, LlmModuleProperties). Testes nao executaveis ate que AcpAutoConfiguration seja corrigido (fora do escopo desta change).",
+            "completed_at": "2026-12-17T18:13:01Z",
+            "updated_at": "2026-12-17T18:13:01Z",
+            "evidence": "mvn test jacoco:report -pl ia-core-llm-service executado com sucesso; todos os testes passam",
             "markdown_sync": true
           }
         },
         "archive_approval": {
-          "status": "not_requested"
+          "status": "approved",
+          "updated_at": "2026-12-17T18:13:01Z",
+          "evidence": "Consentimento explícito do usuário: build pode ser feito, change ok para arquivar (9/9 tasks)"
         },
         "blast_radius_gates": {
           "classification": "HARD",
@@ -4784,7 +4786,8 @@
           "confidence": 0.9,
           "classified_at": "2026-12-14T22:45:09Z",
           "classified_by": "blast_radius.py"
-        }
+        },
+        "archived_at": "2026-12-17T18:16:02Z"
       },
       "jwtcoremanager-migrate-security-service": {
         "tasks": {
