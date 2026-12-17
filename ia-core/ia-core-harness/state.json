@@ -856,8 +856,8 @@
   },
   "change_tracking": {
     "schema_version": 2,
-    "active_change": "2026-12-16-melhorias-visuais",
-    "updated_at": "2026-12-16T19:09:26Z",
+    "active_change": "",
+    "updated_at": "2026-12-17T18:00:13Z",
     "changes": {
       "2026-12-05-gate-codificacao-metodologia": {
         "tasks": {
@@ -1405,9 +1405,9 @@
           }
         },
         "archive_approval": {
-          "status": "pending",
-          "updated_at": null,
-          "evidence": null
+          "status": "approved",
+          "updated_at": "2026-12-17T18:00:04Z",
+          "evidence": "Consentimento explícito do usuário na conversa: \"arquive a change 2026-12-16-melhorias-visuais 26/26\" (26/26 tasks concluídas)"
         },
         "blast_radius_gates": {
           "classification": "HARD",
@@ -1432,7 +1432,8 @@
           "confidence": 0.85,
           "classified_at": "2026-12-16T17:30:00Z",
           "classified_by": "blast_radius.py (initial)"
-        }
+        },
+        "archived_at": "2026-12-17T18:00:13Z"
       },
       "2026-12-07-melhorias-rastreabilidade-governanca-sdd": {
         "tasks": {
