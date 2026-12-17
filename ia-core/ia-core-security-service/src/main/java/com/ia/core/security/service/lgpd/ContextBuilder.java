@@ -1,7 +1,7 @@
 package com.ia.core.security.service.lgpd;
 
 import com.ia.core.service.event.CrudOperationType;
-import com.ia.core.security.service.log.operation.LogOperationService;
+import com.ia.core.security.service.log.operation.UserDetailsConsumer;
 import com.ia.core.service.dto.DTO;
 
 /**
@@ -84,7 +84,7 @@ public interface ContextBuilder {
      *
      * @param userDetailsConsumer consumidor que popula o mapa de detalhes do usuário
      */
-    default void setUserDetails(LogOperationService.UserDetailsConsumer userDetailsConsumer) {
+    default void setUserDetails(UserDetailsConsumer userDetailsConsumer) {
         // sem resolvedor: mantém o fallback de SecurityContextHolder
     }
 

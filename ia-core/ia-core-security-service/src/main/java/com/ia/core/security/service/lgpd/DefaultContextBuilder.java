@@ -1,6 +1,7 @@
 package com.ia.core.security.service.lgpd;
 
 import com.ia.core.security.service.log.operation.LogOperationService;
+import com.ia.core.security.service.log.operation.UserDetailsConsumer;
 import com.ia.core.service.event.CrudOperationType;
 
 import java.time.LocalDateTime;
@@ -11,8 +12,8 @@ import java.util.concurrent.ConcurrentHashMap;
  * Implementação padrão de {@link ContextBuilder}.
  * <p>
  * Popula o {@link AuditContext} com as informações do usuário autenticado.
- * Quando um {@link LogOperationService.UserDetailsConsumer} é registrado via
- * {@link #setUserDetails(LogOperationService.UserDetailsConsumer)} (feito pela
+ * Quando um {@link UserDetailsConsumer} é registrado via
+ * {@link #setUserDetails(UserDetailsConsumer)} (feito pela
  * configuração do mecanismo de autenticação — ex.: {@code CoreRestSecurityConfig}
  * para REST/JWT), o consumidor preenche o mapa {@link AuditContext#getUserDetails()}
  * no mesmo padrão do mapa de contexto do {@code LogOperationService} e os valores
@@ -25,10 +26,10 @@ import java.util.concurrent.ConcurrentHashMap;
  */
 public class DefaultContextBuilder implements ContextBuilder {
 
-    private volatile LogOperationService.UserDetailsConsumer userDetailsConsumer;
+    private volatile UserDetailsConsumer userDetailsConsumer;
 
     @Override
-    public void setUserDetails(LogOperationService.UserDetailsConsumer userDetailsConsumer) {
+    public void setUserDetails(UserDetailsConsumer userDetailsConsumer) {
         this.userDetailsConsumer = userDetailsConsumer;
     }
 
@@ -93,7 +94,7 @@ public class DefaultContextBuilder implements ContextBuilder {
 
     private Map<String, Object> populateUserDetails() {
         Map<String, Object> userDetails = new ConcurrentHashMap<>();
-        LogOperationService.UserDetailsConsumer consumer = this.userDetailsConsumer;
+        UserDetailsConsumer consumer = this.userDetailsConsumer;
         if (consumer != null) {
             consumer.accept(LogOperationService.USER_CODE_PARAMETER,
                             LogOperationService.USER_NAME_PARAMETER,

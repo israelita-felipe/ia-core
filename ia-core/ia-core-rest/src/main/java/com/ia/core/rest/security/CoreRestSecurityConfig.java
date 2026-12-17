@@ -10,6 +10,7 @@ import com.ia.core.security.service.config.SecurityConfigurationProvider;
 import com.ia.core.security.service.config.SecurityProperties;
 import com.ia.core.security.service.context.ContextRegistry;
 import com.ia.core.security.service.log.operation.LogOperationService;
+import com.ia.core.security.service.log.operation.UserDetailsConsumer;
 import com.ia.core.security.service.model.authentication.JwtUtil;
 import com.ia.core.security.service.model.user.UserPasswordEncoder;
 import com.ia.core.security.service.privilege.PrivilegeRepository;
@@ -473,7 +474,7 @@ public abstract class CoreRestSecurityConfig
      * @return resolvedor de detalhes do usuário para o {@code AuditContext}
      */
     @Override
-    protected LogOperationService.UserDetailsConsumer userDetailsConsumer() {
+    protected UserDetailsConsumer userDetailsConsumer() {
         return this::configureUserDetails;
     }
 

@@ -19,6 +19,7 @@ import com.ia.core.security.service.privilege.PrivilegeRepository;
 import com.ia.core.security.service.user.UserRepository;
 import com.ia.core.service.mapper.BaseEntityMapper;
 import com.ia.core.security.service.log.operation.LogOperationService;
+import com.ia.core.security.service.log.operation.UserDetailsConsumer;
 import com.ia.core.security.service.log.port.LogOperationRepositoryPort;
 import com.ia.core.security.service.lgpd.LgpdAuditAccessRepository;
 import lombok.Getter;
@@ -76,11 +77,11 @@ public abstract class CoreSecurityServiceConfiguration {
     }
 
     @Bean
-    LogOperationHandler logOperationHandler(LogOperationRepositoryPort logOperationRepository,
+    LogOperationHandler logOperationHandler(LogOperationService logOperationService,
                                             AuditHandlerChain auditHandlerChain) {
         log.info("INICIALIZANDO LOG OPERATION HANDLER");
         // Auto-registra-se na cadeia ao ser construído (ver LogOperationHandler)
-        return new LogOperationHandler(logOperationRepository, auditHandlerChain);
+        return new LogOperationHandler(logOperationService, auditHandlerChain);
     }
 
     @Bean
@@ -110,7 +111,5 @@ public abstract class CoreSecurityServiceConfiguration {
      * @return resolvedor de detalhes do usuário, ou {@code null} para manter o
      *         fallback baseado em {@code SecurityContextHolder}
      */
-    protected LogOperationService.UserDetailsConsumer userDetailsConsumer() {
-        return null;
-    }
+    protected abstract UserDetailsConsumer userDetailsConsumer();
 }
