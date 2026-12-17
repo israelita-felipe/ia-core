@@ -11,7 +11,7 @@ Substituir a dependência da interface `JwtManager` pela classe utilitária est�
 - Artefato OpenSpec: change `2026-12-15-substituicao-jwtmanager-por-jwtutil-security-view`, tasks T-001 a T-009
 - Documento AUP: este arquivo
 - RN vinculados: RN-VIEW-SEC-006
-- TC vinculados: TC-CDU084
+- TC vinculados: TC-CDU084-cdu084-substituicao-jwtutil-view
 
 ## Atores
 - Desenvolvedor da camada view (ia-core-security-view)

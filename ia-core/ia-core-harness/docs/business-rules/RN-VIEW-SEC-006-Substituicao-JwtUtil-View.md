@@ -1,4 +1,4 @@
-# RN-VIEW-SEC-006
+# RN-VIEW-SEC-006-Substituicao-JwtUtil-View
 
 ## Visão Geral
 Define a regra de negócio para substituição da interface `JwtManager` pela classe utilitária estática `JwtUtil` na camada `ia-core-security-view`, obtendo o segredo JWT da variável de ambiente `JWT_SECRET`.

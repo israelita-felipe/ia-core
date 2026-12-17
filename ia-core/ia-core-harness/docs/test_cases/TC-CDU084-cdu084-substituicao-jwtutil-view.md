@@ -1,4 +1,4 @@
-# TC-CDU084 - CDU084-Substituicao-JwtManager-por-JwtUtil-View
+# TC-CDU084-cdu084-substituicao-jwtutil-view
 
 ## Fonte
 Este caso de teste é mantido no AI Unified Process (AUP). Baseado no CDU raiz:
@@ -14,7 +14,7 @@ Este caso de teste é mantido no AI Unified Process (AUP). Baseado no CDU raiz:
 | Status | Approved |
 | RN vinculados | RN-VIEW-SEC-006 |
 
-## Cenarios de Teste
+## Cenários de Teste
 
 ### TC-CDU084-001: JwtUtil fornece getJwtSecret() lendo variavel de ambiente JWT_SECRET
 
@@ -24,7 +24,7 @@ Este caso de teste é mantido no AI Unified Process (AUP). Baseado no CDU raiz:
 
 **Quando** o metodo `JwtUtil.getJwtSecret()` é invocado
 
-**Entao** o metodo retorna o valor exato da variavel de ambiente JWT_SECRET
+**Então** o metodo retorna o valor exato da variavel de ambiente JWT_SECRET
 
 **Referencia CDU:** UC-084-Substituicao-JwtManager-por-JwtUtil-View
 **Referencia RN:** RN-VIEW-SEC-006
@@ -39,7 +39,7 @@ Este caso de teste é mantido no AI Unified Process (AUP). Baseado no CDU raiz:
 
 **Quando** o metodo `JwtUtil.getSigningKey()` é invocado
 
-**Entao** o metodo retorna uma `SecretKey` nao nula construída via `buildSecretKey(getJwtSecret())`
+**Então** o metodo retorna uma `SecretKey` nao nula construída via `buildSecretKey(getJwtSecret())`
 
 **Referencia CDU:** UC-084-Substituicao-JwtManager-por-JwtUtil-View
 **Referencia RN:** RN-VIEW-SEC-006
@@ -54,7 +54,7 @@ Este caso de teste é mantido no AI Unified Process (AUP). Baseado no CDU raiz:
 
 **Quando** busca-se a classe `JwtCoreViewManager` no pacote `com.ia.core.security.view.authentication`
 
-**Entao** a classe nao e encontrada (arquivo excluido)
+**Então** a classe nao e encontrada (arquivo excluido)
 
 **Referencia CDU:** UC-084-Substituicao-JwtManager-por-JwtUtil-View
 **Referencia RN:** RN-VIEW-SEC-006
@@ -69,7 +69,7 @@ Este caso de teste é mantido no AI Unified Process (AUP). Baseado no CDU raiz:
 
 **Quando** o construtor de JwtUserProvider é inspecionado
 
-**Entao** nao há parametro do tipo `JwtManager`
+**Então** nao há parametro do tipo `JwtManager`
 **E** os métodos `getUserCodeFromJWT`, `getUserNameFromJWT` e `getFunctionalitiesFromJWT` usam `JwtUtil.getSigningKey()` e metodos estaticos de `JwtUtil`
 
 **Referencia CDU:** UC-084-Substituicao-JwtManager-por-JwtUtil-View
@@ -85,7 +85,7 @@ Este caso de teste é mantido no AI Unified Process (AUP). Baseado no CDU raiz:
 
 **Quando** o construtor de AuthenticationDetails e o metodo createUser() sao inspecionados
 
-**Entao** nao há campo `jwtManager`
+**Então** nao há campo `jwtManager`
 **E** `createUser()` instancia `new JwtUserProvider()` sem argumentos
 
 **Referencia CDU:** UC-084-Substituicao-JwtManager-por-JwtUtil-View
@@ -101,7 +101,7 @@ Este caso de teste é mantido no AI Unified Process (AUP). Baseado no CDU raiz:
 
 **Quando** os metodos `shouldRefreshToken()` e `refreshAccessTokenWithLock()` sao inspecionados
 
-**Entao** nao há campo `jwtManager`
+**Então** nao há campo `jwtManager`
 **E** a expiracao e obtida via `JwtUtil.extractExpiration(token, JwtUtil.getSigningKey())`
 
 **Referencia CDU:** UC-084-Substituicao-JwtManager-por-JwtUtil-View
@@ -117,7 +117,7 @@ Este caso de teste é mantido no AI Unified Process (AUP). Baseado no CDU raiz:
 
 **Quando** os arquivos de teste sao inspecionados
 
-**Entao** nao há import de `com.ia.core.security.service.model.authentication.JwtManager`
+**Então** nao há import de `com.ia.core.security.service.model.authentication.JwtManager`
 **E** nao há mock de `JwtManager.class`
 
 **Referencia CDU:** UC-084-Substituicao-JwtManager-por-JwtUtil-View
@@ -133,7 +133,7 @@ Este caso de teste é mantido no AI Unified Process (AUP). Baseado no CDU raiz:
 
 **Quando** o arquivo pom.xml e inspecionado
 
-**Entao** existe uma property `ia.core.security.jwt.secret` (ou similar) que pode ser sobrescrito por aplicacoes consumidoras
+**Então** existe uma property `ia.core.security.jwt.secret` (ou similar) que pode ser sobrescrito por aplicacoes consumidoras
 
 **Referencia CDU:** UC-084-Substituicao-JwtManager-por-JwtUtil-View
 **Referencia RN:** RN-VIEW-SEC-006
@@ -148,7 +148,7 @@ Este caso de teste é mantido no AI Unified Process (AUP). Baseado no CDU raiz:
 
 **Quando** o arquivo application.yml e inspecionado
 
-**Entao** contem `ia-core.security.jwt.secret: \${JWT_SECRET}`
+**Então** contem `ia-core.security.jwt.secret: \${JWT_SECRET}`
 
 **Referencia CDU:** UC-084-Substituicao-JwtManager-por-JwtUtil-View
 **Referencia RN:** RN-VIEW-SEC-006
@@ -163,7 +163,7 @@ Este caso de teste é mantido no AI Unified Process (AUP). Baseado no CDU raiz:
 
 **Quando** `mvn test -pl ia-core-security-view` e executado
 
-**Entao** o modulo compila sem erros
+**Então** o modulo compila sem erros
 **E** todos os testes unitarios passam
 **E** a cobertura de testes e >= 85%
 

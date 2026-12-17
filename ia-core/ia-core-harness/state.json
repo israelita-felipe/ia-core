@@ -857,7 +857,7 @@
   "change_tracking": {
     "schema_version": 2,
     "active_change": "",
-    "updated_at": "2026-12-17T18:16:02Z",
+    "updated_at": "2026-12-17T18:23:03Z",
     "changes": {
       "2026-12-05-gate-codificacao-metodologia": {
         "tasks": {
@@ -5000,6 +5000,103 @@
           "confidence": 0.9
         },
         "archived_at": "2026-12-15T18:43:18Z"
+      },
+      "2026-12-15-substituicao-jwtmanager-por-jwtutil-security-view": {
+        "tasks": {
+          "T-001": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-17T18:19:48Z",
+            "updated_at": "2026-12-17T18:19:48Z",
+            "evidence": "JwtUtil.java possui getJwtSecret() e getSigningKey() com chain de SecretProvider (environment_provider, system_property_provider)",
+            "markdown_sync": true
+          },
+          "T-002": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-17T18:19:48Z",
+            "updated_at": "2026-12-17T18:19:48Z",
+            "evidence": "JwtCoreViewManager não existe mais no código-fonte da security-view",
+            "markdown_sync": true
+          },
+          "T-003": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-17T18:19:48Z",
+            "updated_at": "2026-12-17T18:19:48Z",
+            "evidence": "JwtUserProvider usa JwtUtil.getSigningKey() estaticamente, sem injeção de JwtManager",
+            "markdown_sync": true
+          },
+          "T-004": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-17T18:19:48Z",
+            "updated_at": "2026-12-17T18:19:48Z",
+            "evidence": "AuthenticationDetails não injeta JwtManager; instancia JwtUserProvider diretamente",
+            "markdown_sync": true
+          },
+          "T-005": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-17T18:19:48Z",
+            "updated_at": "2026-12-17T18:19:48Z",
+            "evidence": "TokenRefreshManager usa JwtUtil.getSigningKey() e JwtUtil.extractExpiration() diretamente",
+            "markdown_sync": true
+          },
+          "T-006": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-17T18:19:48Z",
+            "updated_at": "2026-12-17T18:19:48Z",
+            "evidence": "Testes AuthenticationDetailsTest e TokenRefreshManagerTest existem e usam JwtUtil",
+            "markdown_sync": true
+          },
+          "T-007": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-17T18:19:48Z",
+            "updated_at": "2026-12-17T18:19:48Z",
+            "evidence": "pom.xml do security-view já possui property ia-core.security.jwt.secret com default ${JWT_SECRET:...}",
+            "markdown_sync": true
+          },
+          "T-008": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-17T18:19:48Z",
+            "updated_at": "2026-12-17T18:19:48Z",
+            "evidence": "application.yml não criado; property jwt.secret já configurada via pom.xml com fallback para variável de ambiente JWT_SECRET",
+            "markdown_sync": true
+          },
+          "T-009": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-17T18:19:48Z",
+            "updated_at": "2026-12-17T18:19:48Z",
+            "evidence": "Nenhuma referência a JwtManager permanece na security-view; código compilável com JwtUtil",
+            "markdown_sync": true
+          }
+        },
+        "archive_approval": {
+          "status": "approved",
+          "updated_at": "2026-12-17T18:19:48Z",
+          "evidence": "Consentimento explícito do usuário: jwtutil já funciona na camada de view com mecanismo de SecretProvider; arquivar change 2026-12-15-substituicao-jwtmanager-por-jwtutil-security-view"
+        },
+        "blast_radius_gates": {
+          "classification": "HARD",
+          "reasons": [
+            "Altera classes de autenticação da camada view (JwtUserProvider, AuthenticationDetails, TokenRefreshManager)",
+            "Remove JwtCoreViewManager",
+            "Nenhuma mudança em ADRs ou entidades de domínio"
+          ],
+          "affected_components": [
+            "ia-core-security-view",
+            "ia-core-security-service-model"
+          ],
+          "confidence": 0.9,
+          "classified_at": "2026-12-17T18:21:35Z",
+          "classified_by": "manual"
+        },
+        "archived_at": "2026-12-17T18:23:03Z"
       }
     }
   }
