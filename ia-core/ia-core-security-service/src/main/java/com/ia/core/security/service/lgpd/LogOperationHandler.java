@@ -1,10 +1,10 @@
 package com.ia.core.security.service.lgpd;
 
+import com.ia.core.model.operation.OperationType;
 import com.ia.core.security.model.log.operation.LogOperation;
 import com.ia.core.security.service.log.operation.LogOperationService;
 import com.ia.core.security.service.log.port.LogOperationRepositoryPort;
 import com.ia.core.service.dto.entity.BaseEntityDTO;
-import com.ia.core.service.event.CrudOperationType;
 import org.springframework.core.Ordered;
 import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
@@ -65,19 +65,18 @@ public class LogOperationHandler implements AuditHandler {
      */
     @Override
     public boolean handle(AuditContext context) {
-        CrudOperationType operation = context.getOperationType();
+        OperationType operation = context.getOperationType();
         if (operation != null && context.getDto() instanceof BaseEntityDTO<?>) {
             Map<String, Object> param = context.getUserDetails();
             BaseEntityDTO<?> dto = (BaseEntityDTO<?>) context.getDto();
-            if (operation.isCreated()) {
+            String opValue = operation.value();
+            if (OperationType.INSERT.equals(opValue) || "CREATE".equals(opValue) || "CREATED".equals(opValue)) {
                 this.logOperationService.logInsert(param, dto);
-            } else if (operation.isUpdated()) {
+            } else if (OperationType.UPDATE.equals(opValue) || "UPDATED".equals(opValue)) {
                 this.logOperationService.logUpdate(param, dto);
-            } else if (operation.isDeleted()) {
+            } else if (OperationType.DELETE.equals(opValue) || "DELETED".equals(opValue)) {
                 this.logOperationService.logDelete(param, dto);
             }
-        }else{
-            return false;
         }
         return true;
     }

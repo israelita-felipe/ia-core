@@ -3,6 +3,7 @@ package com.ia.core.security.service;
 import com.ia.core.model.BaseEntity;
 import com.ia.core.model.filter.FieldType;
 import com.ia.core.model.filter.SearchRequest;
+import com.ia.core.model.operation.OperationType;
 import com.ia.core.model.specification.SearchSpecification;
 import com.ia.core.security.model.functionality.Functionality;
 import com.ia.core.security.service.authorization.CoreAuthorizationManager;
@@ -18,6 +19,7 @@ import com.ia.core.service.dto.filter.OperatorDTO;
 import com.ia.core.service.dto.request.SearchRequestDTO;
 import com.ia.core.service.event.CrudOperationType;
 import com.ia.core.service.exception.ServiceException;
+
 import com.ia.core.service.repository.BaseEntityRepository;
 import com.ia.core.service.util.JsonUtil;
 import org.springframework.data.domain.Pageable;
@@ -111,7 +113,7 @@ public interface DeleteSecuredBaseService<T extends BaseEntity, D extends DTO<?>
                             dto,
                             dto.getClass().getSimpleName(),
                             id,
-                            com.ia.core.service.event.CrudOperationType.DELETED
+                            CrudOperationType.DELETED
                         );
                         context.setDto(dto);
                         context.setOldValue(JsonUtil.toJson(dto));

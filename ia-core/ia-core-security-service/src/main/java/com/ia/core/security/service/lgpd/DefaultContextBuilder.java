@@ -1,8 +1,8 @@
 package com.ia.core.security.service.lgpd;
 
+import com.ia.core.model.operation.OperationType;
 import com.ia.core.security.service.log.operation.LogOperationService;
 import com.ia.core.security.service.log.operation.UserDetailsConsumer;
-import com.ia.core.service.event.CrudOperationType;
 
 import java.time.LocalDateTime;
 import java.util.Map;
@@ -36,7 +36,7 @@ public class DefaultContextBuilder implements ContextBuilder {
     @Override
     public <D extends com.ia.core.service.dto.DTO> AuditContext<D> newContext(
             D dto, String entityType, Long entityId,
-            CrudOperationType operation) {
+            OperationType operation) {
         AuditContext<D> context = new AuditContext<>();
         context.setDto(dto);
         context.setEntityType(entityType != null ? entityType : (dto != null ? dto.getClass().getSimpleName() : "Unknown"));
@@ -60,7 +60,7 @@ public class DefaultContextBuilder implements ContextBuilder {
             D dto,
             String entityType,
             Long entityId,
-            CrudOperationType crudOperation,
+            OperationType crudOperation,
             String userName,
             String userCode,
             String userId,

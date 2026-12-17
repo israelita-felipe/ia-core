@@ -1,6 +1,6 @@
 package com.ia.core.security.service.lgpd;
 
-import com.ia.core.service.event.CrudOperationType;
+import com.ia.core.model.operation.OperationType;
 import com.ia.core.security.service.log.operation.LogOperationService;
 import com.ia.core.service.dto.DTO;
 
@@ -25,7 +25,7 @@ public class AuditContext<D extends com.ia.core.service.dto.DTO> {
     private String userId;
     private Object entity;
     private D dto;
-    private com.ia.core.service.event.CrudOperationType operationType;
+    private OperationType operationType;
     private Long logOperationId;
     private boolean personalDataProcessing;
     private boolean lgpdProcessed;
@@ -114,11 +114,11 @@ public class AuditContext<D extends com.ia.core.service.dto.DTO> {
         this.dto = dto;
     }
 
-    public CrudOperationType getOperationType() {
+    public OperationType getOperationType() {
         return operationType;
     }
 
-    public void setOperationType(CrudOperationType operationType) {
+    public void setOperationType(OperationType operationType) {
         this.operationType = operationType;
     }
 

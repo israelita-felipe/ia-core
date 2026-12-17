@@ -1,15 +1,18 @@
 package com.ia.core.service.event;
 
+import com.ia.core.model.operation.OperationType;
+
 /**
  * Enum representando os tipos de operação CRUD padrão para eventos de domínio.
  * <p>
  * Este enum é usado como {@link EventType} para publicação de eventos
  * nas operações de Create, Update e Delete.
+ * Implementa {@link OperationType} para permitir uso unificado em handlers de auditoria.
  * </p>
  *
  * @author Israel Araújo
  */
-public enum CrudOperationType implements EventType {
+public enum CrudOperationType implements EventType, OperationType {
 
   /** Entidade foi criada */
   CREATED,
@@ -45,5 +48,10 @@ public enum CrudOperationType implements EventType {
    */
   public boolean isDeleted() {
     return this == DELETED;
+  }
+
+  @Override
+  public String value() {
+    return name();
   }
 }

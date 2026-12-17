@@ -1,6 +1,6 @@
 package com.ia.core.security.service.lgpd;
 
-import com.ia.core.service.event.CrudOperationType;
+import com.ia.core.model.operation.OperationType;
 import com.ia.core.security.service.log.operation.UserDetailsConsumer;
 import com.ia.core.service.dto.DTO;
 
@@ -30,11 +30,11 @@ public interface ContextBuilder {
      * @param operation  tipo de operação CRUD
      * @return instância de {@link AuditContext} pré-preenchida
      */
-    <D extends com.ia.core.service.dto.DTO> AuditContext<D> newContext(
+     <D extends com.ia.core.service.dto.DTO> AuditContext<D> newContext(
             D dto,
             String entityType,
             Long entityId,
-            CrudOperationType operation);
+            OperationType operation);
 
     /**
      * Cria um {@link AuditContext} com todos os campos explícitos.
@@ -54,11 +54,11 @@ public interface ContextBuilder {
      * @param sourceIp         IP de origem
      * @return instância de {@link AuditContext} totalmente preenchida
      */
-    <D extends com.ia.core.service.dto.DTO> AuditContext<D> newContext(
+     <D extends com.ia.core.service.dto.DTO> AuditContext<D> newContext(
             D dto,
             String entityType,
             Long entityId,
-            CrudOperationType crudOperation,
+            OperationType crudOperation,
             String userName,
             String userCode,
             String userId,

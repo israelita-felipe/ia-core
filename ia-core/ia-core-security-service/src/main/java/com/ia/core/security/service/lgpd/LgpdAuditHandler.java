@@ -1,7 +1,7 @@
 package com.ia.core.security.service.lgpd;
 
+import com.ia.core.model.operation.OperationType;
 import com.ia.core.security.model.lgpd.LgpdAuditAccess;
-import com.ia.core.security.model.lgpd.LgpdAuditAccess.OperationType;
 import com.ia.core.security.model.lgpd.annotations.LgpdPersonalData;
 import com.ia.core.security.model.lgpd.annotations.LgpdLegalBasis;
 import org.springframework.core.Ordered;
@@ -89,7 +89,7 @@ public class LgpdAuditHandler implements AuditHandler {
         context.setLgpdProcessed(true);
 
         // Mapear operação CRUD para OperationType LGPD
-        OperationType lgpdOperation = mapOperationType(context.getOperationType());
+        com.ia.core.security.model.lgpd.LgpdAuditAccess.OperationType lgpdOperation = mapOperationType(context.getOperationType());
 
         // Usar dados do contexto ou valores padrão
         String legalBasis = context.getLegalBasis();
@@ -169,9 +169,11 @@ public class LgpdAuditHandler implements AuditHandler {
             return null;
         }
 
+        com.ia.core.security.model.lgpd.LgpdAuditAccess.OperationType lgpdOperation = mapOperationType(operationType);
+
         LgpdAuditAccess lgpdRecord = LgpdAuditAccess.builder()
             .userId(null)
-            .operacao(operationType)
+            .operacao(lgpdOperation)
             .dataAffected(dataAffected)
             .legalBasis(legalBasis)
             .executionContext(executionContext)
@@ -185,15 +187,17 @@ public class LgpdAuditHandler implements AuditHandler {
     }
 
     /**
-     * Mapeia operação CRUD para OperationType LGPD.
+     * Mapeia operação CRUD unificada para OperationType LGPD.
      */
-    private OperationType mapOperationType(com.ia.core.service.event.CrudOperationType type) {
-        if (type == null) return OperationType.CREATE;
-        return switch (type) {
-            case CREATED -> OperationType.CREATE;
-            case UPDATED -> OperationType.UPDATE;
-            case DELETED -> OperationType.DELETE;
-            default -> OperationType.CREATE;
+    private com.ia.core.security.model.lgpd.LgpdAuditAccess.OperationType mapOperationType(OperationType type) {
+        if (type == null) return com.ia.core.security.model.lgpd.LgpdAuditAccess.OperationType.CREATE;
+        String value = type.value();
+        return switch (value) {
+            case OperationType.INSERT, "CREATE", "CREATED" -> com.ia.core.security.model.lgpd.LgpdAuditAccess.OperationType.CREATE;
+            case OperationType.UPDATE, "UPDATED" -> com.ia.core.security.model.lgpd.LgpdAuditAccess.OperationType.UPDATE;
+            case OperationType.DELETE, "DELETED" -> com.ia.core.security.model.lgpd.LgpdAuditAccess.OperationType.DELETE;
+            case OperationType.READ -> com.ia.core.security.model.lgpd.LgpdAuditAccess.OperationType.READ;
+            default -> com.ia.core.security.model.lgpd.LgpdAuditAccess.OperationType.CREATE;
         };
     }
 

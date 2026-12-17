@@ -2,6 +2,7 @@ package com.ia.core.security.service;
 
 import com.ia.core.model.BaseEntity;
 import com.ia.core.model.filter.FieldType;
+import com.ia.core.model.operation.OperationType;
 import com.ia.core.security.model.functionality.Functionality;
 import com.ia.core.security.service.model.functionality.FunctionalityManager;
 import com.ia.core.security.service.lgpd.AuditContext;
@@ -19,7 +20,7 @@ import com.ia.core.service.repository.BaseEntityRepository;
 import com.ia.core.service.util.JsonUtil;
 
 import java.util.Collections;
-import java.util.Set;
+import java.util.Set;;
 
 /**
  * Interface que salva um {@link BaseEntity} por meio de um
@@ -137,12 +138,12 @@ public interface SaveSecuredBaseService<T extends BaseEntity, D extends DTO<?>>
       if (auditChain != null && saved != null && getContextBuilder() != null) {
         T model = toModel(saved);
         Long entityId = model != null ? model.getId() : null;
+        OperationType operationType = isCreate ? CrudOperationType.CREATED : CrudOperationType.UPDATED;
         AuditContext<D> context = getContextBuilder().newContext(
             saved,
             model != null ? model.getClass().getSimpleName() : saved.getClass().getSimpleName(),
             entityId,
-            isCreate ? com.ia.core.service.event.CrudOperationType.CREATED
-                    : com.ia.core.service.event.CrudOperationType.UPDATED
+            operationType
         );
         context.setDto(saved);
         context.setOldValue(oldValue);
