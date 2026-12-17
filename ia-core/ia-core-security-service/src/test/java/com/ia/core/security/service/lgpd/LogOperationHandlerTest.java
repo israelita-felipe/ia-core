@@ -1,9 +1,8 @@
 package com.ia.core.security.service.lgpd;
 
-import com.ia.core.security.model.functionality.OperationEnum;
-import com.ia.core.security.model.log.operation.LogOperation;
 import com.ia.core.security.service.log.operation.LogOperationService;
 import com.ia.core.security.service.log.port.LogOperationRepositoryPort;
+import com.ia.core.service.dto.entity.BaseEntityDTO;
 import com.ia.core.service.event.CrudOperationType;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -12,110 +11,105 @@ import org.mockito.ArgumentCaptor;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
+import java.util.Map;
+
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 /**
- * Testes unitários para {@link LogOperationHandler}: gravação de
- * old/newValue vindos do contexto (R1-B), precedência do mapa de detalhes do
- * usuário (R2) e mapeamento de operação.
+ * Testes unitários para {@link LogOperationHandler}: delegação para o
+ * {@link LogOperationService} quando o tipo de operação está definido no
+ * contexto (R1-B).
  */
 @ExtendWith(MockitoExtension.class)
 class LogOperationHandlerTest {
 
     @Mock
-    private LogOperationRepositoryPort logOperationRepository;
+    private LogOperationService logOperationService;
+
+    @Mock
+    private BaseEntityDTO<?> dto;
 
     private LogOperationHandler handler;
 
     @BeforeEach
     void setUp() {
         // chain null: exercita handle() isoladamente, sem auto-registro
-        handler = new LogOperationHandler(logOperationRepository, null);
-        LogOperation persisted = new LogOperation();
-        persisted.setId(99L);
-        when(logOperationRepository.save(any(LogOperation.class))).thenReturn(persisted);
+        handler = new LogOperationHandler(logOperationService, null);
     }
 
     @SuppressWarnings("rawtypes")
-    private AuditContext contexto(CrudOperationType operation) {
+    private AuditContext contexto() {
         AuditContext context = new AuditContext<>();
         context.setEntityType("Pessoa");
         context.setEntityId(7L);
-        context.setOperationType(operation);
+        context.setOperationType(null);
         context.setUserName("nome-do-campo");
         context.setUserCode("codigo-do-campo");
+        context.setDto(dto);
         return context;
     }
 
-    private LogOperation capturarSalvo() {
-        ArgumentCaptor<LogOperation> captor = ArgumentCaptor.forClass(LogOperation.class);
-        verify(logOperationRepository).save(captor.capture());
-        return captor.getValue();
-    }
-
     @Test
-    void handle_update_deveGravarOldENewValueDoContextoESetarLogOperationId() {
-        AuditContext context = contexto(CrudOperationType.UPDATED);
-        context.setOldValue("{\"nome\":\"antigo\"}");
-        context.setNewValue("{\"nome\":\"novo\"}");
-
-        boolean result = handler.handle(context);
-
-        LogOperation saved = capturarSalvo();
-        assertThat(result).isTrue();
-        assertThat(saved.getOldValue()).isEqualTo("{\"nome\":\"antigo\"}");
-        assertThat(saved.getNewValue()).isEqualTo("{\"nome\":\"novo\"}");
-        assertThat(saved.getOperation()).isEqualTo(OperationEnum.UPDATE);
-        assertThat(saved.getValueId()).isEqualTo(7L);
-        assertThat(context.getLogOperationId()).isEqualTo(99L);
-    }
-
-    @Test
-    void handle_delete_deveGravarSomenteOldValueEOperationDelete() {
-        AuditContext context = contexto(CrudOperationType.DELETED);
-        context.setOldValue("{\"nome\":\"excluido\"}");
-        context.setNewValue(null);
+    void handle_comOperacaoCriada_deveDelegarLogInsertParaLogOperationService() {
+        AuditContext context = contexto();
+        context.setOperationType(CrudOperationType.CREATED);
 
         handler.handle(context);
 
-        LogOperation saved = capturarSalvo();
-        assertThat(saved.getOldValue()).isEqualTo("{\"nome\":\"excluido\"}");
-        assertThat(saved.getNewValue()).isNull();
-        assertThat(saved.getOperation()).isEqualTo(OperationEnum.DELETE);
+        verify(logOperationService).logInsert(any(Map.class), eq(dto));
     }
 
     @Test
-    void handle_create_deveMapearOperationCreate() {
-        handler.handle(contexto(CrudOperationType.CREATED));
+    void handle_comOperacaoAtualizada_deveDelegarLogUpdateParaLogOperationService() {
+        AuditContext context = contexto();
+        context.setOperationType(CrudOperationType.UPDATED);
 
-        assertThat(capturarSalvo().getOperation()).isEqualTo(OperationEnum.CREATE);
+        handler.handle(context);
+
+        verify(logOperationService).logUpdate(any(Map.class), eq(dto));
     }
 
     @Test
-    void handle_mapaDeDetalhes_devePrevalecerSobreCamposDoContexto() {
-        AuditContext context = contexto(CrudOperationType.CREATED);
+    void handle_comOperacaoDeletada_deveDelegarLogDeleteParaLogOperationService() {
+        AuditContext context = contexto();
+        context.setOperationType(CrudOperationType.DELETED);
+
+        handler.handle(context);
+
+        verify(logOperationService).logDelete(any(Map.class), eq(dto));
+    }
+
+    @Test
+    void handle_semOperacaoDefinida_naoDelegaParaLogOperationService() {
+        AuditContext context = contexto();
+        context.setOperationType(null);
+
+        boolean result = handler.handle(context);
+
+        assertThat(result).isTrue();
+        verify(logOperationService, never()).logInsert(any(Map.class), any(BaseEntityDTO.class));
+        verify(logOperationService, never()).logUpdate(any(Map.class), any(BaseEntityDTO.class));
+        verify(logOperationService, never()).logDelete(any(Map.class), any(BaseEntityDTO.class));
+    }
+
+    @Test
+    void handle_mapaDeDetalhes_deveSerPassadoParaLogOperationService() {
+        AuditContext context = contexto();
+        context.setOperationType(CrudOperationType.CREATED);
         context.getUserDetails().put(LogOperationService.USER_NAME_PARAMETER, "Nome Mapa");
         context.getUserDetails().put(LogOperationService.USER_CODE_PARAMETER, "COD-MAPA");
 
         handler.handle(context);
 
-        LogOperation saved = capturarSalvo();
-        assertThat(saved.getUserName()).isEqualTo("Nome Mapa");
-        assertThat(saved.getUserCode()).isEqualTo("COD-MAPA");
-    }
-
-    @Test
-    void handle_semUsuario_deveUsarAnonymous() {
-        AuditContext context = new AuditContext<>();
-        context.setOperationType(CrudOperationType.CREATED);
-
-        handler.handle(context);
-
-        LogOperation saved = capturarSalvo();
-        assertThat(saved.getUserName()).isEqualTo("anonymous");
-        assertThat(saved.getUserCode()).isEqualTo("anonymous");
+        ArgumentCaptor<Map<String, Object>> captor = ArgumentCaptor.forClass(Map.class);
+        verify(logOperationService).logInsert(captor.capture(), eq(dto));
+        Map<String, Object> param = captor.getValue();
+        assertThat(param.get(LogOperationService.USER_NAME_PARAMETER)).isEqualTo("Nome Mapa");
+        assertThat(param.get(LogOperationService.USER_CODE_PARAMETER)).isEqualTo("COD-MAPA");
     }
 }

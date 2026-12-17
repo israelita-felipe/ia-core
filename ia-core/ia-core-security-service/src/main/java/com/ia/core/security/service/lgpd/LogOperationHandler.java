@@ -1,14 +1,15 @@
 package com.ia.core.security.service.lgpd;
 
-import com.ia.core.security.model.functionality.OperationEnum;
 import com.ia.core.security.model.log.operation.LogOperation;
+import com.ia.core.security.service.log.operation.LogOperationService;
 import com.ia.core.security.service.log.port.LogOperationRepositoryPort;
+import com.ia.core.service.dto.entity.BaseEntityDTO;
 import com.ia.core.service.event.CrudOperationType;
 import org.springframework.core.Ordered;
 import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 
-import java.time.LocalDateTime;
+import java.util.Map;
 
 /**
  * Handler genérico da cadeia de responsabilidade de auditoria.
@@ -46,19 +47,11 @@ import java.time.LocalDateTime;
 @Order(Ordered.HIGHEST_PRECEDENCE)
 public class LogOperationHandler implements AuditHandler {
 
-    private final LogOperationRepositoryPort logOperationRepository;
+    private final LogOperationService logOperationService;
 
-    /**
-     * Construtor. Auto-registra este handler na cadeia recebida (quando não nula).
-     *
-     * @param logOperationRepository porta de persistência de {@link LogOperation}
-     * @param auditHandlerChain      cadeia na qual este handler se registra;
-     *                               {@code null} em testes unitários que exercem
-     *                               {@link #handle(AuditContext)} isoladamente
-     */
-    public LogOperationHandler(LogOperationRepositoryPort logOperationRepository,
+    public LogOperationHandler(LogOperationService logOperationService,
                                AuditHandlerChain auditHandlerChain) {
-        this.logOperationRepository = logOperationRepository;
+        this.logOperationService = logOperationService;
         if (auditHandlerChain != null) {
             auditHandlerChain.addHandler(this);
         }
@@ -72,40 +65,20 @@ public class LogOperationHandler implements AuditHandler {
      */
     @Override
     public boolean handle(AuditContext context) {
-        LogOperation entity = new LogOperation();
-        entity.setUserName(firstNonBlank(context.getUserNameFromDetails(), context.getUserName(), "anonymous"));
-        entity.setUserCode(firstNonBlank(context.getUserCodeFromDetails(), context.getUserCode(), "anonymous"));
-        entity.setValueId(context.getEntityId());
-        entity.setType(context.getEntityType() != null ? context.getEntityType() : "Unknown");
-        entity.setOldValue(context.getOldValue());
-        entity.setNewValue(context.getNewValue());
-        entity.setDateTimeOperation(
-            context.getTimestamp() != null ? context.getTimestamp() : LocalDateTime.now());
-        entity.setOperation(mapOperation(context.getOperationType()));
-
-        LogOperation saved = logOperationRepository.save(entity);
-        context.setLogOperationId(saved.getId());
-
-        return true;
-    }
-
-    private OperationEnum mapOperation(CrudOperationType type) {
-        if (type == null) {
-            return OperationEnum.CREATE;
-        }
-        return switch (type) {
-            case CREATED -> OperationEnum.CREATE;
-            case UPDATED -> OperationEnum.UPDATE;
-            case DELETED -> OperationEnum.DELETE;
-        };
-    }
-
-    private static String firstNonBlank(String... values) {
-        for (String value : values) {
-            if (value != null && !value.isBlank()) {
-                return value;
+        CrudOperationType operation = context.getOperationType();
+        if (operation != null && context.getDto() instanceof BaseEntityDTO<?>) {
+            Map<String, Object> param = context.getUserDetails();
+            BaseEntityDTO<?> dto = (BaseEntityDTO<?>) context.getDto();
+            if (operation.isCreated()) {
+                this.logOperationService.logInsert(param, dto);
+            } else if (operation.isUpdated()) {
+                this.logOperationService.logUpdate(param, dto);
+            } else if (operation.isDeleted()) {
+                this.logOperationService.logDelete(param, dto);
             }
+        }else{
+            return false;
         }
-        return null;
+        return true;
     }
 }
