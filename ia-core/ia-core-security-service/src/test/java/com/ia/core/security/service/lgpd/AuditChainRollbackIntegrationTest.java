@@ -4,8 +4,19 @@ import com.ia.core.security.model.lgpd.LgpdAuditAccess;
 import com.ia.core.security.model.lgpd.annotations.LgpdLegalBasis;
 import com.ia.core.security.model.lgpd.annotations.LgpdPersonalData;
 import com.ia.core.security.model.log.operation.LogOperation;
+import com.ia.core.security.model.privilege.Privilege;
+import com.ia.core.security.model.privilege.PrivilegeType;
+import com.ia.core.security.service.authorization.CoreAuthorizationManager;
+import com.ia.core.security.service.model.privilege.PrivilegeDTO;
+import com.ia.core.security.service.privilege.PrivilegeMapper;
+import com.ia.core.security.service.privilege.PrivilegeRepository;
+import com.ia.core.security.service.privilege.PrivilegeService;
+import com.ia.core.security.service.privilege.PrivilegeServiceConfig;
+import com.ia.core.security.service.user.UserPrivilegeMapper;
 import com.ia.core.security.service.log.adapter.LogOperationJpaRepositoryAdapter;
+import com.ia.core.security.service.log.operation.LogOperationMapper;
 import com.ia.core.security.service.log.operation.LogOperationRepository;
+import com.ia.core.security.service.log.operation.LogOperationServiceConfig;
 import com.ia.core.security.service.log.operation.LogOperationService;
 import com.ia.core.security.service.log.port.LogOperationRepositoryPort;
 import com.ia.core.service.dto.DTO;
@@ -34,14 +45,14 @@ import org.springframework.transaction.support.TransactionTemplate;
 import org.mapstruct.factory.Mappers;
 
 import java.io.Serializable;
+import java.util.Comparator;
 import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
 
 /**
  * Teste de integração (R7): entidade modificada + {@link LogOperation} +
@@ -78,13 +89,13 @@ class AuditChainRollbackIntegrationTest {
         TransactionAutoConfiguration.class
     })
     @EntityScan(basePackages = {
-        "com.ia.core.security.model.log.operation",
-        "com.ia.core.security.model.lgpd",
+        "com.ia.core.security.model",
         "com.ia.core.security.service.lgpd"
     })
     @EnableJpaRepositories(basePackages = {
         "com.ia.core.security.service.lgpd",
-        "com.ia.core.security.service.log.operation"
+        "com.ia.core.security.service.log.operation",
+        "com.ia.core.security.service.privilege"
     })
     static class TestConfig {
 
@@ -99,8 +110,13 @@ class AuditChainRollbackIntegrationTest {
         }
 
         @Bean
-        LogOperationService logOperationService() {
-            return mock(LogOperationService.class);
+        LogOperationService logOperationService(LogOperationRepository repository) {
+            return new LogOperationService(new LogOperationServiceConfig(
+                repository,
+                Mappers.getMapper(LogOperationMapper.class),
+                mock(SearchRequestMapper.class),
+                mock(Translator.class),
+                List.of()));
         }
 
         @Bean
@@ -123,6 +139,36 @@ class AuditChainRollbackIntegrationTest {
         LgpdAuditHandler lgpdAuditHandler(LgpdAuditService lgpdAuditService,
                                           AuditHandlerChain chain) {
             return new LgpdAuditHandler(lgpdAuditService, chain);
+        }
+
+        @Bean
+        CoreAuthorizationManager authorizationManager() {
+            CoreAuthorizationManager manager = mock(CoreAuthorizationManager.class);
+            when(manager.canCreate(any(), any())).thenReturn(true);
+            when(manager.canUpdate(any(), any())).thenReturn(true);
+            return manager;
+        }
+
+        @Bean
+        PrivilegeService privilegeService(PrivilegeRepository repository,
+                                          LogOperationService logOperationService,
+                                          LgpdAuditHandler lgpdAuditHandler,
+                                          AuditHandlerChain chain,
+                                          ContextBuilder contextBuilder,
+                                          CoreAuthorizationManager authorizationManager) {
+            return new PrivilegeService(new PrivilegeServiceConfig(
+                repository,
+                Mappers.getMapper(PrivilegeMapper.class),
+                mock(SearchRequestMapper.class),
+                mock(Translator.class),
+                authorizationManager,
+                logOperationService,
+                lgpdAuditHandler,
+                chain,
+                contextBuilder,
+                List.of(),
+                null,
+                mock(UserPrivilegeMapper.class)));
         }
 
         @Bean
@@ -202,6 +248,12 @@ class AuditChainRollbackIntegrationTest {
     private LgpdAuditService lgpdAuditService;
 
     @Autowired
+    private PrivilegeService privilegeService;
+
+    @Autowired
+    private PrivilegeRepository privilegeRepository;
+
+    @Autowired
     private PlatformTransactionManager transactionManager;
 
     private TransactionTemplate tx() {
@@ -225,6 +277,7 @@ class AuditChainRollbackIntegrationTest {
             return entity.getId();
         });
 
+        long logsAntes = logOperationRepositoryPort.count();
         long lgpdAntes = lgpdAuditAccessRepository.count();
 
         tx().executeWithoutResult(status -> {
@@ -233,13 +286,44 @@ class AuditChainRollbackIntegrationTest {
             chain.execute(context);
         });
 
-        // Verifica que o LogOperationHandler delegou para o LogOperationService
-        verify(logOperationService).log(any(AuditContext.class));
+        // O LogOperationHandler grava de verdade via LogOperationService até o banco
+        assertThat(logOperationRepositoryPort.count()).isEqualTo(logsAntes + 1);
+        LogOperation savedLog = logOperationRepositoryPort.findAll().stream()
+            .max(Comparator.comparing(LogOperation::getId)).orElseThrow();
+        assertThat(savedLog.getUserName()).isEqualTo("Usuário IT");
+        assertThat(savedLog.getUserCode()).isEqualTo("COD-IT");
+        assertThat(savedLog.getOperation()).isEqualTo(OperationEnum.CREATE);
+        assertThat(savedLog.getType()).isEqualTo("TestEntity");
+        assertThat(savedLog.getDateTimeOperation()).isNotNull();
 
-        List<LogOperation> logs = logOperationRepositoryPort.findAll();
-        assertThat(logs).isEmpty(); // LogOperationService é mock: não grava no banco
+        // O LgpdAuditHandler grava de verdade via LgpdAuditService, correlacionado ao log genérico
         assertThat(lgpdAuditAccessRepository.count()).isEqualTo(lgpdAntes + 1);
+        LgpdAuditAccess savedLgpd = lgpdAuditAccessRepository.findAll().stream()
+            .max(Comparator.comparing(LgpdAuditAccess::getId)).orElseThrow();
+        assertThat(savedLgpd.getLogOperationId()).isEqualTo(savedLog.getId());
+        assertThat(savedLgpd.getUserId()).isEqualTo("COD-IT");
         assertThat(contarEntidades("Maria")).isEqualTo(1L);
+    }
+
+    @Test
+    void saveSecured_devePersistirEntidadeELogOperationNoBanco() {
+        long logsAntes = logOperationRepositoryPort.count();
+        PrivilegeDTO dto = PrivilegeDTO.builder()
+            .name("FUNCAO_AUDITADA_" + System.nanoTime())
+            .type(PrivilegeType.SYSTEM)
+            .build();
+
+        // Serviço seguro real: abre a própria transação (@TransactionalWrite)
+        privilegeService.save(dto);
+
+        assertThat(privilegeRepository.existsByName(dto.getName())).isTrue();
+        assertThat(logOperationRepositoryPort.count()).isEqualTo(logsAntes + 1);
+        LogOperation savedLog = logOperationRepositoryPort.findAll().stream()
+            .max(Comparator.comparing(LogOperation::getId)).orElseThrow();
+        assertThat(savedLog.getType()).isEqualTo(PrivilegeDTO.class.getCanonicalName());
+        assertThat(savedLog.getOperation()).isEqualTo(OperationEnum.CREATE);
+        assertThat(savedLog.getUserName()).isNotNull();
+        assertThat(savedLog.getUserCode()).isNotNull();
     }
 
     @Test

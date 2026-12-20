@@ -112,7 +112,8 @@ public interface DeleteSecuredBaseService<T extends BaseEntity, D extends DTO<?>
                         AuditContext<D> context = getContextBuilder().newContext(
                             dto,  // oldValue = entidade excluída
                             null, // newValue = null em DELETE
-                            dto.getClass().getSimpleName(),
+                            // O histórico da view filtra pelo tipo do DTO
+                            dto.getClass().getCanonicalName(),
                             id,
                             () -> OperationType.DELETE
                         );

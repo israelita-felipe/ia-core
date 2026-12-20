@@ -143,7 +143,9 @@ public interface SaveSecuredBaseService<T extends BaseEntity, D extends DTO<?>>
         AuditContext<D> context = getContextBuilder().newContext(
             oldDto,  // oldValue = entidade antiga (null em INSERT)
             saved,   // newValue = entidade salva/atualizada
-            model != null ? model.getClass().getSimpleName() : saved.getClass().getSimpleName(),
+            // O histórico da view (LogOperationListViewModel) filtra pelo tipo do
+            // DTO; mantém o mesmo valor usado pela trilha legada de logInsert.
+            saved.getClass().getCanonicalName(),
             entityId,
             operation
         );
