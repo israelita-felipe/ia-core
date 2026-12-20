@@ -7,7 +7,7 @@ import com.ia.core.quartz.service.model.job.dto.QuartzJobTriggerDTO;
 import com.ia.core.service.dto.request.SearchRequestDTO;
 import com.ia.core.service.dto.filter.FilterRequestDTO;
 import com.ia.core.service.dto.filter.OperatorDTO;
-import com.ia.core.service.dto.sort.SortDirectionDTO;
+import com.ia.core.service.dto.sort.SortDirection;
 import com.ia.core.service.dto.sort.SortRequestDTO;
 import lombok.RequiredArgsConstructor;
 import org.quartz.*;
@@ -592,7 +592,7 @@ public class SchedulerJobControlService implements QuartzJobUseCase {
               }
           };
 
-          if (sort.getDirection() == SortDirectionDTO.DESC) {
+          if (sort.getDirection() == SortDirection.DESC) {
               fieldComparator = fieldComparator.reversed();
           }
 

@@ -4,6 +4,7 @@ import com.ia.core.model.BaseEntity;
 import com.ia.core.model.filter.FieldType;
 import com.ia.core.model.operation.OperationType;
 import com.ia.core.security.model.functionality.Functionality;
+import com.ia.core.security.model.functionality.OperationEnum;
 import com.ia.core.security.service.model.functionality.FunctionalityManager;
 import com.ia.core.security.service.lgpd.AuditContext;
 import com.ia.core.security.service.lgpd.AuditHandlerChain;
@@ -14,11 +15,11 @@ import com.ia.core.service.dto.entity.AbstractBaseEntityDTO;
 import com.ia.core.service.dto.filter.FilterRequestDTO;
 import com.ia.core.service.dto.filter.OperatorDTO;
 import com.ia.core.service.dto.request.SearchRequestDTO;
-import com.ia.core.service.event.CrudOperationType;
 import com.ia.core.service.exception.ServiceException;
 import com.ia.core.service.repository.BaseEntityRepository;
 import com.ia.core.service.util.JsonUtil;
 
+import java.io.Serializable;
 import java.util.Collections;
 import java.util.Set;;
 
@@ -28,7 +29,7 @@ import java.util.Set;;
  *
  * @author Israel Araújo
  * @param <T> {@link BaseEntity}
- * @param <D> {@link DTO}
+ * @param <D> {@link DTO} ou tipo serializável
  */
 public interface SaveSecuredBaseService<T extends BaseEntity, D extends DTO<?>>
   extends BaseSecuredService<T, D>, SaveBaseService<T, D> {
@@ -99,32 +100,32 @@ public interface SaveSecuredBaseService<T extends BaseEntity, D extends DTO<?>>
       Long id = toModel(toSave).getId();
       if (id == null) {
           if (canCreate(saveSearchRequest)) {
-              return performSave(toSave, true);
+              return performSave(toSave, OperationEnum.CREATE);
           }
       } else {
           if (canUpdate(saveSearchRequest)) {
-              return performSave(toSave, false);
+              return performSave(toSave, OperationEnum.UPDATE);
           }
       }
       return null;
   }
 
-    private D performSave(D toSave, boolean isCreate) throws ServiceException {
+    private D performSave(D toSave, OperationType operation) throws ServiceException {
     ServiceException ex = new ServiceException();
     D saved = null;
     try {
       var auditChain = getAuditHandlerChain();
       boolean willAudit = auditChain != null && getContextBuilder() != null;
 
-      // Captura do valor anterior (mesma captura do antigo logBeforeSave do
+      // Captura do DTO anterior (mesma captura do antigo logBeforeSave do
       // LogOperationService) ANTES da modificação, somente em update e somente
       // quando a cadeia de auditoria será executada.
-      String oldValue = null;
-      if (!isCreate && willAudit) {
+      D oldDto = null;
+      if (operation == OperationEnum.UPDATE && willAudit) {
         Long id = toModel(toSave).getId();
         T oldModel = getRepository().findById(id)
             .orElseThrow(() -> new IllegalArgumentException("Entity not found with id: " + id));
-        oldValue = JsonUtil.toJson(getMapper().toDTO(oldModel));
+        oldDto = getMapper().toDTO(oldModel);
       }
 
       saved = SaveBaseService.super.save(toSave);
@@ -138,21 +139,20 @@ public interface SaveSecuredBaseService<T extends BaseEntity, D extends DTO<?>>
       if (auditChain != null && saved != null && getContextBuilder() != null) {
         T model = toModel(saved);
         Long entityId = model != null ? model.getId() : null;
-        OperationType operationType = isCreate ? CrudOperationType.CREATED : CrudOperationType.UPDATED;
+
         AuditContext<D> context = getContextBuilder().newContext(
-            saved,
+            oldDto,  // oldValue = entidade antiga (null em INSERT)
+            saved,   // newValue = entidade salva/atualizada
             model != null ? model.getClass().getSimpleName() : saved.getClass().getSimpleName(),
             entityId,
-            operationType
+            operation
         );
-        context.setDto(saved);
-        context.setOldValue(oldValue);
-        context.setNewValue(JsonUtil.toJson(saved));
+        context.setOldValue(oldDto);
+        context.setNewValue(saved);
         context.setDataAffected(null);
         context.setLegalBasis(null);
-        context.setExecutionContext("CrudSecuredBaseService.performSave");
+        context.setExecutionContext(getClass().getCanonicalName());
         context.setSourceIp(null);
-
         auditChain.execute(context);
       }
     } catch (Exception e) {

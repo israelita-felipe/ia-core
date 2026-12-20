@@ -6,7 +6,7 @@ import com.ia.core.security.view.log.operation.form.LogOperationFormViewModel;
 import com.ia.core.service.dto.filter.FilterRequestDTO;
 import com.ia.core.service.dto.filter.OperatorDTO;
 import com.ia.core.service.dto.request.SearchRequestDTO;
-import com.ia.core.service.dto.sort.SortDirectionDTO;
+import com.ia.core.service.dto.sort.SortDirection;
 import com.ia.core.service.dto.sort.SortRequestDTO;
 import com.ia.core.view.components.form.viewModel.FormViewModelConfig;
 import com.ia.core.view.components.list.viewModel.ListViewModel;
@@ -63,7 +63,7 @@ public class AuditOperationListViewModel
     List<FilterRequestDTO> filters = Arrays.asList(userFilter);
     var dateTimeDesc = SortRequestDTO.builder()
         .key(LogOperationDTO.CAMPOS.DATE_TIME_OPERATION)
-        .direction(SortDirectionDTO.DESC).build();
+        .direction(SortDirection.DESC).build();
     return SearchRequestDTO.builder().filters(filters)
         .sorts(Arrays.asList(dateTimeDesc)).build();
   }

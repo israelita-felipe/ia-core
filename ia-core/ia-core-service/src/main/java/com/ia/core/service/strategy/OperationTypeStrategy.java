@@ -1,7 +1,7 @@
 package com.ia.core.service.strategy;
 
 import com.ia.core.service.dto.entity.AbstractBaseEntityDTO;
-import com.ia.core.service.event.CrudOperationType;
+import com.ia.core.model.operation.OperationType;
 
 /**
  * Strategy interface para determinar o tipo de operação CRUD.
@@ -13,7 +13,7 @@ import com.ia.core.service.event.CrudOperationType;
  * <h2>Uso</h2>
  * <pre>
  * OperationTypeStrategy<MeuDTO> strategy = new DefaultOperationTypeStrategy<>();
- * CrudOperationType type = strategy.determine(dtoOriginal, dtoSalvo);
+ * OperationType type = strategy.determine(dtoOriginal, dtoSalvo);
  * </pre>
  *
  * @param <D> Tipo do DTO que extende {@link AbstractBaseEntityDTO}
@@ -34,10 +34,10 @@ public interface OperationTypeStrategy<D extends AbstractBaseEntityDTO<?>> {
    *
    * @param original DTO original antes da operação de save
    * @param saved DTO após a operação de save
-   * @return {@link CrudOperationType#CREATED} se for uma nova entidade,
-   *         ou {@link CrudOperationType#UPDATED} se for uma atualização
+   * @return {@link OperationType#INSERT} se for uma nova entidade,
+   *         ou {@link OperationType#UPDATE} se for uma atualização
    */
-  CrudOperationType determine(D original, D saved);
+  OperationType determine(D original, D saved);
 
   /**
    * Implementação padrão que verifica se o DTO salvo tem ID.
@@ -52,12 +52,12 @@ public interface OperationTypeStrategy<D extends AbstractBaseEntityDTO<?>> {
    * @param <D> Tipo do DTO que extende {@link AbstractBaseEntityDTO}
    * @return Strategy padrão
    */
-  static <D extends AbstractBaseEntityDTO<?>> OperationTypeStrategy<D> defaultStrategy() {
+    static <D extends AbstractBaseEntityDTO<?>> OperationTypeStrategy<D> defaultStrategy() {
     return (original, saved) -> {
       if (saved != null && saved.getId() != null) {
-        return CrudOperationType.UPDATED;
+        return () -> OperationType.UPDATE;
       }
-      return CrudOperationType.CREATED;
+      return () -> OperationType.INSERT;
     };
   }
 }

@@ -1,5 +1,7 @@
 package com.ia.core.security.service.lgpd;
 
+import java.io.Serializable;
+
 /**
  * Interface para handlers da cadeia de responsabilidade de auditoria.
  * <p>
@@ -17,5 +19,5 @@ public interface AuditHandler {
      * @param context contexto de auditoria com informações da operação
      * @return true se o handler processou e deve continuar para o próximo, false para interromper a cadeia
      */
-    boolean handle(AuditContext context);
+    <D extends Serializable> boolean handle(AuditContext<D> context);
 }

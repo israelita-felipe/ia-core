@@ -4,24 +4,27 @@ import com.ia.core.model.operation.OperationType;
 import com.ia.core.security.model.lgpd.LgpdAuditAccess;
 import com.ia.core.security.model.lgpd.annotations.LgpdPersonalData;
 import com.ia.core.security.model.lgpd.annotations.LgpdLegalBasis;
+import com.ia.core.security.service.model.lgpd.LgpdAuditAccessDTO;
 import org.springframework.core.Ordered;
 import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 
-import java.time.LocalDateTime;
+import java.io.Serializable;
 
 /**
- * Handler LGPD que detecta automaticamente dados pessoais via anotações em DTOs
- * e dispara a gravação de {@link LgpdAuditAccess} correlacionado ao
- * {@code logOperationId} já presente no {@link AuditContext} (gravado pelo
- * {@link LogOperationHandler} na mesma transação/sessão da modificação da
- * entidade), através de {@link LgpdAuditAccessRepository}.
+ * Handler LGPD da cadeia de responsabilidade de auditoria.
+ * <p>
+ * Delega o processamento e a armazenagem do registro de conformidade
+ * ({@link LgpdAuditAccess}) para {@link LgpdAuditService#log(AuditContext)},
+ * que grava, na mesma transação/sessão da modificação da entidade, o registro
+ * correlacionado ao {@code logOperationId} produzido pelo
+ * {@link LogOperationHandler}.
  * <p>
  * Este handler é usado pelo fluxo de CRUD seguro ({@link com.ia.core.security.service.CrudSecuredBaseService})
- * para verificar, após cada operação de salvar/atualizar/deletar, se o DTO
- * contém campos marcados com {@link LgpdPersonalData} ou {@link LgpdLegalBasis}.
- * Quando positivo, grava automaticamente o registro de conformidade LGPD
- * (Artigo 37/ROPA).
+ * para verificar, após cada operação de salvar/atualizar/deletar, se o valor
+ * auditado contém campos marcados com {@link LgpdPersonalData} ou
+ * {@link LgpdLegalBasis}. Quando positivo, o serviço grava automaticamente o
+ * registro de conformidade LGPD (Artigo 37/ROPA).
  * <p>
  * Estratégia de detecção:
  * <ul>
@@ -32,9 +35,8 @@ import java.time.LocalDateTime;
  *
  * @author Israel Araújo
  * @since 1.0.0
- * @see LgpdAuditAccessRepository
+ * @see LgpdAuditService
  * @see LgpdAuditAccess
- * @see LgpdAuditSinkDecorator
  * @see LgpdPersonalData
  * @see LgpdLegalBasis
  */
@@ -42,21 +44,21 @@ import java.time.LocalDateTime;
 @Order(Ordered.HIGHEST_PRECEDENCE + 1)
 public class LgpdAuditHandler implements AuditHandler {
 
-    private final LgpdAuditAccessRepository lgpdAuditAccessRepository;
+    private final LgpdAuditService lgpdAuditService;
 
     /**
      * Construtor. Auto-registra este handler na cadeia recebida (quando não nula),
      * executando logo após o {@link LogOperationHandler} que gera o
      * {@code logOperationId} de correlação.
      *
-     * @param lgpdAuditAccessRepository repositório de registros LGPD
-     * @param auditHandlerChain        cadeia na qual este handler se registra;
-     *                                 {@code null} em testes unitários que exercem
-     *                                 {@link #handle(AuditContext)} isoladamente
+     * @param lgpdAuditService  serviço que processa e grava os registros LGPD
+     * @param auditHandlerChain cadeia na qual este handler se registra;
+     *                          {@code null} em testes unitários que exercem
+     *                          {@link #handle(AuditContext)} isoladamente
      */
-    public LgpdAuditHandler(LgpdAuditAccessRepository lgpdAuditAccessRepository,
+    public LgpdAuditHandler(LgpdAuditService lgpdAuditService,
                             AuditHandlerChain auditHandlerChain) {
-        this.lgpdAuditAccessRepository = lgpdAuditAccessRepository;
+        this.lgpdAuditService = lgpdAuditService;
         if (auditHandlerChain != null) {
             auditHandlerChain.addHandler(this);
         }
@@ -64,92 +66,42 @@ public class LgpdAuditHandler implements AuditHandler {
 
     /**
      * Processa o contexto de auditoria na cadeia de responsabilidade.
-     * Verifica se o DTO possui anotações LGPD e, se positivo, grava o registro
-     * de conformidade LGPD diretamente via {@link LgpdAuditAccessRepository},
-     * sem criar um novo log genérico (a correlação {@code logOperationId} fica
-     * null neste ponto de entrada legado, sem contexto de cadeia).
+     * <p>
+     * Delega para {@link LgpdAuditService#log(AuditContext)} a detecção de dados
+     * pessoais e a gravação do registro de conformidade. Quando um registro é
+     * gravado, marca o contexto como contendo tratamento de dado pessoal e como
+     * já processado pela LGPD.
      *
-     * @param context contexto de auditoria com DTO, operação, IDs, etc.
-     * @return true para continuar a cadeia, false para interromper
+     * @param context contexto de auditoria com os valores antes/depois, operação, IDs, etc.
+     * @return {@code true} para continuar a cadeia
      */
     @Override
-    public boolean handle(AuditContext context) {
-        Object dto = context.getDto();
-        if (dto == null) {
-            return true;
+    public <D extends Serializable> boolean handle(AuditContext<D> context) {
+        LgpdAuditAccessDTO record = lgpdAuditService.log(context);
+        if (record != null) {
+            context.setPersonalDataProcessing(true);
+            context.markLgpdProcessed();
         }
-
-        LgpdAnnotationScanner.ScanResult scan = LgpdAnnotationScanner.scan(dto.getClass());
-
-        if (!scan.personalData() && !scan.legalBasis()) {
-            return true;
-        }
-
-        context.setPersonalDataProcessing(true);
-        context.setLgpdProcessed(true);
-
-        // Mapear operação CRUD para OperationType LGPD
-        com.ia.core.security.model.lgpd.LgpdAuditAccess.OperationType lgpdOperation = mapOperationType(context.getOperationType());
-
-        // Usar dados do contexto ou valores padrão
-        String legalBasis = context.getLegalBasis();
-        if (legalBasis == null || legalBasis.isBlank()) {
-            legalBasis = inferLegalBasis(dto);
-        }
-
-        String dataAffected = context.getDataAffected();
-        if (dataAffected == null || dataAffected.isBlank()) {
-            dataAffected = inferDataAffected(dto);
-        }
-
-        String executionContext = context.getExecutionContext();
-        if (executionContext == null || executionContext.isBlank()) {
-            executionContext = "CrudSecuredBaseService";
-        }
-
-        String sourceIp = context.getSourceIp();
-        LocalDateTime timestamp = context.getTimestamp() != null ? context.getTimestamp() : LocalDateTime.now();
-
-        // Grava somente o registro LGPD, correlacionado ao LogOperation já gravado
-        // pelo LogOperationHandler na mesma transação/sessão da modificação da entidade
-        // (save/delete @TransactionalWrite REQUIRED). Nenhum novo LogOperation é criado
-        // aqui: evita log genérico duplicado e garante atomicidade — se esta escrita
-        // falhar, a exceção propaga e a transação inteira (entidade + logs) é desfeita.
-        LgpdAuditAccess lgpdRecord = LgpdAuditAccess.builder()
-            .userId(resolveUserId(context))
-            .operacao(lgpdOperation)
-            .dataAffected(dataAffected)
-            .legalBasis(legalBasis)
-            .executionContext(executionContext)
-            .sourceIp(sourceIp)
-            .operationTimestamp(timestamp)
-            .logOperationId(context.getLogOperationId())
-            .build();
-        lgpdAuditAccessRepository.save(lgpdRecord);
-
-        context.markLgpdProcessed();
-
         return true;
     }
 
     /**
-     * Verifica se o DTO fornecido contém dados pessoais anotados e, se positivo,
-     * grava o registro de conformidade LGPD através da porta {@link AuditSink}.
+     * Ponto de entrada legado, mantido para compatibilidade com código existente
+     * que o chama diretamente.
      * <p>
-     * Este método é mantido para compatibilidade com código existente que o chama
-     * diretamente (ex.: LgpdAuditService).
+     * Monta um {@link AuditContext} a partir dos parâmetros e delega o
+     * processamento/armazenagem para {@link LgpdAuditService#log(AuditContext)}.
      *
-     * @param dto               DTO da entidade que está sendo tratada
-     * @param entityType        tipo/nome da entidade afetada (ex.: "Pessoa", "User")
-     * @param valueId           identificador do registro afetado (PK)
-     * @param operationType     tipo de operação CRUD (CREATE/UPDATE/DELETE)
-     * @param dataAffected      descrição dos dados afetados
-     * @param legalBasis        base legal LGPD para a operação
-     * @param executionContext  contexto de execução (módulo, funcionalidade)
-     * @param sourceIp          IP de origem da operação
-     * @return {@code null} — nenhum log genérico é criado por este ponto de entrada
-     *         legado (sem {@link AuditContext}); o registro LGPD correlacionado é
-     *         gravado apenas no fluxo de cadeia ({@link #handle(AuditContext)})
+     * @param dto              DTO da entidade que está sendo tratada
+     * @param entityType       tipo/nome da entidade afetada (ex.: "Pessoa", "User")
+     * @param valueId          identificador do registro afetado (PK)
+     * @param operationType    tipo de operação CRUD (CREATE/UPDATE/DELETE)
+     * @param dataAffected     descrição dos dados afetados
+     * @param legalBasis       base legal LGPD para a operação
+     * @param executionContext contexto de execução (módulo, funcionalidade)
+     * @param sourceIp         IP de origem da operação
+     * @return {@code null} — nenhum log genérico é criado por este ponto de
+     *         entrada legado (sem {@code logOperationId} de correlação)
      */
     public Long handleIfPersonalData(Object dto,
                                      String entityType,
@@ -159,78 +111,21 @@ public class LgpdAuditHandler implements AuditHandler {
                                      String legalBasis,
                                      String executionContext,
                                      String sourceIp) {
-        if (dto == null) {
+        if (!(dto instanceof Serializable serializable)) {
             return null;
         }
 
-        LgpdAnnotationScanner.ScanResult scan = LgpdAnnotationScanner.scan(dto.getClass());
-
-        if (!scan.personalData() && !scan.legalBasis()) {
-            return null;
-        }
-
-        com.ia.core.security.model.lgpd.LgpdAuditAccess.OperationType lgpdOperation = mapOperationType(operationType);
-
-        LgpdAuditAccess lgpdRecord = LgpdAuditAccess.builder()
-            .userId(null)
-            .operacao(lgpdOperation)
-            .dataAffected(dataAffected)
-            .legalBasis(legalBasis)
-            .executionContext(executionContext)
-            .sourceIp(sourceIp)
-            .operationTimestamp(LocalDateTime.now())
-            .logOperationId(null)
-            .build();
-        lgpdAuditAccessRepository.save(lgpdRecord);
+        AuditContext<Serializable> context = new AuditContext<>();
+        context.setNewValue(serializable);
+        context.setEntityType(entityType);
+        context.setEntityId(valueId);
+        context.setOperationType(operationType);
+        context.setDataAffected(dataAffected);
+        context.setLegalBasis(legalBasis);
+        context.setExecutionContext(executionContext);
+        context.setSourceIp(sourceIp);
+        lgpdAuditService.log(context);
 
         return null;
     }
-
-    /**
-     * Mapeia operação CRUD unificada para OperationType LGPD.
-     */
-    private com.ia.core.security.model.lgpd.LgpdAuditAccess.OperationType mapOperationType(OperationType type) {
-        if (type == null) return com.ia.core.security.model.lgpd.LgpdAuditAccess.OperationType.CREATE;
-        String value = type.value();
-        return switch (value) {
-            case OperationType.INSERT, "CREATE", "CREATED" -> com.ia.core.security.model.lgpd.LgpdAuditAccess.OperationType.CREATE;
-            case OperationType.UPDATE, "UPDATED" -> com.ia.core.security.model.lgpd.LgpdAuditAccess.OperationType.UPDATE;
-            case OperationType.DELETE, "DELETED" -> com.ia.core.security.model.lgpd.LgpdAuditAccess.OperationType.DELETE;
-            case OperationType.READ -> com.ia.core.security.model.lgpd.LgpdAuditAccess.OperationType.READ;
-            default -> com.ia.core.security.model.lgpd.LgpdAuditAccess.OperationType.CREATE;
-        };
-    }
-
-    /**
-     * Infere a base legal LGPD a partir da anotação {@code @LgpdLegalBasis} do DTO
-     * (campo, tipo ou superclasse, via {@link LgpdAnnotationScanner}); quando
-     * ausente, usa o padrão {@code LEGITIMATE_INTEREST}.
-     */
-    private String inferLegalBasis(Object dto) {
-        return LgpdAnnotationScanner.findLegalBasis(dto.getClass())
-            .orElse("LEGITIMATE_INTEREST");
-    }
-
-    /**
-     * Resolve o {@code userId} do registro LGPD: o do contexto quando informado;
-     * caso contrário, o código do usuário resolvido (mapa de detalhes ou campo).
-     */
-    private String resolveUserId(AuditContext<?> context) {
-        if (context.getUserId() != null && !context.getUserId().isBlank()) {
-            return context.getUserId();
-        }
-        String fromDetails = context.getUserCodeFromDetails();
-        if (fromDetails != null && !fromDetails.isBlank()) {
-            return fromDetails;
-        }
-        return context.getUserCode();
-    }
-
-    /**
-     * Infere descrição dos dados afetados baseada no DTO.
-     */
-    private String inferDataAffected(Object dto) {
-        return dto.getClass().getSimpleName();
-    }
-
 }

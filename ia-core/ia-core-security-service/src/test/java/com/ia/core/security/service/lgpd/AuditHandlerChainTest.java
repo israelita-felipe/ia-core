@@ -4,6 +4,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -16,19 +17,26 @@ import static org.assertj.core.api.Assertions.assertThat;
  */
 class AuditHandlerChainTest {
 
+    private static AuditHandler handler(java.util.function.Consumer<AuditContext<?>> action,
+                                        boolean result) {
+        return new AuditHandler() {
+            @Override
+            public <D extends Serializable> boolean handle(AuditContext<D> context) {
+                action.accept(context);
+                return result;
+            }
+        };
+    }
+
     @Test
     void execute_handlersNaOrdem_deveExecutarTodos() {
         List<String> ordem = new ArrayList<>();
         AuditHandlerChain chain = new AuditHandlerChain();
-        chain.addHandler(ctx -> {
+        chain.addHandler(handler(ctx -> {
             ordem.add("log");
             ctx.setLogOperationId(42L);
-            return true;
-        });
-        chain.addHandler(ctx -> {
-            ordem.add("lgpd:" + ctx.getLogOperationId());
-            return true;
-        });
+        }, true));
+        chain.addHandler(handler(ctx -> ordem.add("lgpd:" + ctx.getLogOperationId()), true));
 
         boolean result = chain.execute(new AuditContext<>());
 
@@ -40,11 +48,8 @@ class AuditHandlerChainTest {
     void execute_handlerRetornaFalse_deveInterromperCadeia() {
         List<String> ordem = new ArrayList<>();
         AuditHandlerChain chain = new AuditHandlerChain();
-        chain.addHandler(ctx -> false);
-        chain.addHandler(ctx -> {
-            ordem.add("nao-deve-executar");
-            return true;
-        });
+        chain.addHandler(handler(ctx -> { }, false));
+        chain.addHandler(handler(ctx -> ordem.add("nao-deve-executar"), true));
 
         boolean result = chain.execute(new AuditContext<>());
 
@@ -66,7 +71,7 @@ class AuditHandlerChainTest {
         }
 
         @Override
-        public boolean handle(AuditContext context) {
+        public <D extends Serializable> boolean handle(AuditContext<D> context) {
             ordem.add("segundo");
             return true;
         }
@@ -84,7 +89,7 @@ class AuditHandlerChainTest {
         }
 
         @Override
-        public boolean handle(AuditContext context) {
+        public <D extends Serializable> boolean handle(AuditContext<D> context) {
             ordem.add("primeiro");
             return true;
         }
@@ -123,7 +128,7 @@ class AuditHandlerChainTest {
         }
 
         @Override
-        public boolean handle(AuditContext context) {
+        public <D extends Serializable> boolean handle(AuditContext<D> context) {
             return true;
         }
     }
@@ -142,14 +147,14 @@ class AuditHandlerChainTest {
     void execute_registroConcorrenteDuranteExecucao_naoDeveFalharNemAfetarSnapshot() {
         AuditHandlerChain chain = new AuditHandlerChain();
         List<String> ordem = new ArrayList<>();
-        chain.addHandler(ctx -> {
-            ordem.add("registrador");
-            // Registro durante a execução não pode lançar ConcurrentModificationException
-            chain.addHandler(new_ctx -> {
-                ordem.add("tardio");
+        chain.addHandler(new AuditHandler() {
+            @Override
+            public <D extends Serializable> boolean handle(AuditContext<D> context) {
+                ordem.add("registrador");
+                // Registro durante a execução não pode lançar ConcurrentModificationException
+                chain.addHandler(handler(new_ctx -> ordem.add("tardio"), true));
                 return true;
-            });
-            return true;
+            }
         });
 
         boolean result = chain.execute(new AuditContext<>());

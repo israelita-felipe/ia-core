@@ -1,0 +1,21 @@
+schema: spec-driven
+created: "2026-12-18"
+goal: Consolidar a auditoria LGPD na cadeia de handlers e remover AuditSink/AuditRecord.
+affected_areas:
+  - ia-core-security-service
+  - ia-core-security-service-model
+  - ia-core-security-model
+  - ia-core-communication-service
+  - ia-core-quartz-service
+  - ia-core-flyway-service
+  - ia-core-harness
+x-change-id: consolidacao-auditoria-lgpd
+x-version: 1.0.0
+x-status: implemented
+x-title: Consolidação da auditoria LGPD na cadeia de handlers
+x-author: Israel Araújo
+x-tags:
+  - audit
+  - lgpd
+  - refactor
+  - handler-chain

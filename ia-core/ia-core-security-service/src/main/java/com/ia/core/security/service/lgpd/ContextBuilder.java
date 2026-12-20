@@ -4,6 +4,8 @@ import com.ia.core.model.operation.OperationType;
 import com.ia.core.security.service.log.operation.UserDetailsConsumer;
 import com.ia.core.service.dto.DTO;
 
+import java.io.Serializable;
+
 /**
  * Builder para criar instâncias de {@link AuditContext} com informações de usuário
  * extraídas do contexto de segurança (Spring Security + JWT).
@@ -11,6 +13,13 @@ import com.ia.core.service.dto.DTO;
  * Desacopla a criação do contexto de auditoria da lógica de negócio,
  * permitindo que a extração de informações do usuário (nome, código, IP, etc.)
  * seja centralizada e reutilizável.
+ * <p>
+ * A semântica dos valores segue o padrão:
+ * <ul>
+ *   <li>INSERT: {@code newValue} = entidade inserida, {@code oldValue} = null</li>
+ *   <li>UPDATE: {@code oldValue} = entidade antiga, {@code newValue} = entidade nova</li>
+ *   <li>DELETE: {@code oldValue} = entidade excluída, {@code newValue} = null</li>
+ * </ul>
  *
  * @author Israel Araújo
  * @since 1.0.0
@@ -24,14 +33,16 @@ public interface ContextBuilder {
      * autenticado extraídas do contexto de segurança (Spring Security + JWT).
      *
      * @param <D>        tipo do DTO
-     * @param dto        DTO da entidade sendo tratada
+     * @param oldValue   DTO da entidade antes da operação (null em INSERT)
+     * @param newValue   DTO da entidade após a operação (null em DELETE)
      * @param entityType tipo/nome da entidade afetada
      * @param entityId   identificador do registro afetado (PK)
      * @param operation  tipo de operação CRUD
      * @return instância de {@link AuditContext} pré-preenchida
      */
-     <D extends com.ia.core.service.dto.DTO> AuditContext<D> newContext(
-            D dto,
+     <D extends Serializable> AuditContext<D> newContext(
+            D oldValue,
+            D newValue,
             String entityType,
             Long entityId,
             OperationType operation);
@@ -40,7 +51,8 @@ public interface ContextBuilder {
      * Cria um {@link AuditContext} com todos os campos explícitos.
      *
      * @param <D>              tipo do DTO
-     * @param dto              DTO da entidade
+     * @param oldValue         DTO da entidade antes da operação (null em INSERT)
+     * @param newValue         DTO da entidade após a operação (null em DELETE)
      * @param entityType       tipo/nome da entidade
      * @param entityId         ID da entidade
      * @param operationType    tipo de operação CRUD
@@ -54,8 +66,9 @@ public interface ContextBuilder {
      * @param sourceIp         IP de origem
      * @return instância de {@link AuditContext} totalmente preenchida
      */
-     <D extends com.ia.core.service.dto.DTO> AuditContext<D> newContext(
-            D dto,
+     <D extends Serializable> AuditContext<D> newContext(
+            D oldValue,
+            D newValue,
             String entityType,
             Long entityId,
             OperationType crudOperation,

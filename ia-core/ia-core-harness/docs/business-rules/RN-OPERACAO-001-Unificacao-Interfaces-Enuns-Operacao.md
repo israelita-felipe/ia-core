@@ -17,7 +17,7 @@ Define a regra de negocio para unificar interfaces e enuns de operacao em uma in
 - **Severidade**: ALTA
 - **Referencia CDU**: UC-086-Unificacao-Interfaces-Enuns-Operacao
 
-## Criterios
+## Critérios
 - Interface `OperationType` existe em `ia-core-model/src/main/java/com/ia/core/model/operation/OperationType.java`
 - Interface declara metodo `String value()`
 - Operacoes padronizadas: `READ`, `INSERT`, `DELETE`, `UPDATE`

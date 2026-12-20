@@ -7,7 +7,6 @@ import com.ia.core.security.service.CrudSecuredBaseService.CrudSecuredBaseServic
 import com.ia.core.security.service.lgpd.AuditHandlerChain;
 import com.ia.core.security.service.lgpd.ContextBuilder;
 import com.ia.core.security.service.lgpd.LgpdAuditHandler;
-import com.ia.core.security.service.log.operation.AuditSink;
 import com.ia.core.security.service.log.operation.LogOperationService;
 import com.ia.core.security.service.authorization.CoreAuthorizationManager;
 import com.ia.core.service.mapper.SearchRequestMapper;
@@ -46,7 +45,6 @@ public class FlywayExecutionServiceConfig<T extends FlywayExecution, D extends F
      * @param authorizationManager   gerenciador de autorização
      * @param securityContextService contexto de segurança
      * @param logOperationService    serviço de operações de log
-     * @param auditSink              porta de escrita de auditoria (pode ser decorada com LGPD)
      * @param lgpdAuditHandler       handler LGPD para detecção de dados pessoais em DTOs
      * @param auditHandlerChain      cadeia de handlers de auditoria
      * @param contextBuilder         builder para criar contextos de auditoria
@@ -60,7 +58,6 @@ public class FlywayExecutionServiceConfig<T extends FlywayExecution, D extends F
                                         CoreAuthorizationManager authorizationManager,
 
                                         LogOperationService logOperationService,
-                                        AuditSink auditSink,
                                         LgpdAuditHandler lgpdAuditHandler,
                                         AuditHandlerChain auditHandlerChain,
                                         ContextBuilder contextBuilder,
@@ -68,7 +65,7 @@ public class FlywayExecutionServiceConfig<T extends FlywayExecution, D extends F
                                         ApplicationEventPublisher eventPublisher, FlywayConfiguration flywayConfiguration) {
         super(repository, mapper, searchRequestMapper, translator,
             authorizationManager, logOperationService,
-            auditSink, lgpdAuditHandler, auditHandlerChain, contextBuilder,
+            lgpdAuditHandler, auditHandlerChain, contextBuilder,
             validators, eventPublisher);
         this.flywayConfiguration = flywayConfiguration;
     }

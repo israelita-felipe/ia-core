@@ -10,13 +10,11 @@ package com.ia.core.model.operation;
  * Implementações conhecidas:
  * <ul>
  *   <li>{@link com.ia.core.security.model.functionality.OperationEnum} - em ia-core-security-model</li>
- *   <li>{@link com.ia.core.service.event.CrudOperationType} - em ia-core-service</li>
  * </ul>
  *
  * @author Israel Araújo
  * @since 1.0
  * @see com.ia.core.security.model.functionality.OperationEnum
- * @see com.ia.core.service.event.CrudOperationType
  */
 public interface OperationType {
 

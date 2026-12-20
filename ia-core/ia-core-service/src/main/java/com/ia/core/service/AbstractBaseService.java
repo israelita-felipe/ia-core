@@ -7,7 +7,7 @@ import com.ia.core.service.contract.HasSearchRequestMapper;
 import com.ia.core.service.contract.HasTranslator;
 import com.ia.core.service.dto.DTO;
 import com.ia.core.service.event.BaseServiceEvent;
-import com.ia.core.service.event.EventType;
+import com.ia.core.model.operation.OperationType;
 import com.ia.core.service.mapper.Mapper;
 import com.ia.core.service.mapper.SearchRequestMapper;
 import com.ia.core.service.repository.BaseEntityRepository;
@@ -201,11 +201,11 @@ public abstract class AbstractBaseService<T extends BaseEntity, D extends DTO<?>
      * </p>
      *
      * @param dto       DTO afetado pela operação
-     * @param eventType Tipo de evento conforme {@link EventType}
+     * @param eventType Tipo de evento conforme {@link OperationType}
      * @see BaseServiceEvent
-     * @see EventType
+     * @see OperationType
      */
-    protected void publishEvent(D dto, EventType eventType) {
+    protected void publishEvent(D dto, OperationType eventType) {
         if (config.getEventPublisher() != null) {
             config.getEventPublisher()
                 .publishEvent(new BaseServiceEvent<>(this, dto, eventType));
@@ -219,7 +219,7 @@ public abstract class AbstractBaseService<T extends BaseEntity, D extends DTO<?>
      * @param eventType Tipo de evento
      * @param data      Dados adicionais do evento
      */
-    protected void publishEvent(D dto, EventType eventType, Object data) {
+    protected void publishEvent(D dto, OperationType eventType, Object data) {
         if (config.getEventPublisher() != null) {
             config.getEventPublisher()
                 .publishEvent(new BaseServiceEvent<>(this, dto, eventType, data));

@@ -2,7 +2,7 @@ package com.ia.core.service;
 
 import com.ia.core.model.BaseEntity;
 import com.ia.core.service.dto.DTO;
-import com.ia.core.service.event.CrudOperationType;
+import com.ia.core.model.operation.OperationType;
 import com.ia.core.service.exception.ServiceException;
 import com.ia.core.service.mapper.BaseEntityMapper;
 import com.ia.core.service.mapper.Mapper;
@@ -178,7 +178,7 @@ class CrudBaseServiceTest {
             saved.setId(1L);
 
             // Quando
-            service.callAfterSave(original, saved, CrudOperationType.CREATED);
+            service.callAfterSave(original, saved, () -> OperationType.INSERT);
 
             // Então - não deve lançar exceção
         }
@@ -191,7 +191,7 @@ class CrudBaseServiceTest {
             original.setId(1L);
 
             // Quando
-            service.callAfterSave(original, null, CrudOperationType.CREATED);
+            service.callAfterSave(original, null, () -> OperationType.INSERT);
 
             // Então - não deve lançar exceção
         }
@@ -200,7 +200,7 @@ class CrudBaseServiceTest {
         @DisplayName("Não deve publicar evento quando DTO original for null")
         void naoDevePublicarEventoQuandoDTOOriginalForNull() throws ServiceException {
             // Quando
-            service.callAfterSave(null, new TestDTO(), CrudOperationType.CREATED);
+            service.callAfterSave(null, new TestDTO(), () -> OperationType.INSERT);
 
             // Então - não deve lançar exceção
         }
@@ -245,7 +245,7 @@ class CrudBaseServiceTest {
             dto.setId(1L);
 
             // Quando
-            service.callPublishEventIfDtoNotNull(dto, CrudOperationType.UPDATED);
+            service.callPublishEventIfDtoNotNull(dto, () -> OperationType.UPDATE);
 
             // Então - não deve lançar exceção
         }
@@ -254,7 +254,7 @@ class CrudBaseServiceTest {
         @DisplayName("Não deve chamar publishEvent quando DTO for null")
         void naoDeveChamarPublishEventQuandoDTOForNull() throws ServiceException {
             // Quando
-            service.callPublishEventIfDtoNotNull(null, CrudOperationType.DELETED);
+            service.callPublishEventIfDtoNotNull(null, () -> OperationType.DELETE);
 
             // Então - não deve lançar exceção
         }
@@ -348,7 +348,7 @@ class CrudBaseServiceTest {
             dto.setId(1L);
 
             // Quando / Então - não deve lançar exceção
-            service.callPublishEvent(dto, CrudOperationType.CREATED);
+            service.callPublishEvent(dto, () -> OperationType.INSERT);
         }
     }
 
@@ -385,7 +385,7 @@ class CrudBaseServiceTest {
         }
 
         // Expor métodos protegidos para teste
-        void callAfterSave(TestDTO original, TestDTO saved, CrudOperationType operationType) throws ServiceException {
+        void callAfterSave(TestDTO original, TestDTO saved, OperationType operationType) throws ServiceException {
             afterSave(original, saved, operationType);
         }
 
@@ -393,11 +393,11 @@ class CrudBaseServiceTest {
             afterDelete(id, dto);
         }
 
-        void callPublishEventIfDtoNotNull(TestDTO dto, CrudOperationType operationType) throws ServiceException {
+        void callPublishEventIfDtoNotNull(TestDTO dto, OperationType operationType) throws ServiceException {
             publishEventIfDtoNotNull(dto, operationType);
         }
 
-        void callPublishEvent(TestDTO dto, CrudOperationType operationType) throws ServiceException {
+        void callPublishEvent(TestDTO dto, OperationType operationType) throws ServiceException {
             publishEvent(dto, operationType);
         }
     }

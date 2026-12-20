@@ -258,7 +258,7 @@ class SearchRequestDTOTestCore extends CoreDTOUnitTest<SearchRequestDTO> {
                 .build();
             com.ia.core.service.dto.sort.SortRequestDTO sort = com.ia.core.service.dto.sort.SortRequestDTO.builder()
                 .key("nome")
-                .direction(com.ia.core.service.dto.sort.SortDirectionDTO.ASC)
+                .direction(com.ia.core.service.dto.sort.SortDirection.ASC)
                 .build();
             SearchRequestDTO original = SearchRequestDTO.builder()
                 .filters(List.of(filtro))

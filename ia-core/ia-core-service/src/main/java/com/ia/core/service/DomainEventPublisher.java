@@ -1,8 +1,8 @@
 package com.ia.core.service;
 
+import com.ia.core.model.operation.OperationType;
 import com.ia.core.service.dto.DTO;
 import com.ia.core.service.event.BaseServiceEvent;
-import com.ia.core.service.event.EventType;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.ApplicationEventPublisher;
 
@@ -30,9 +30,9 @@ public class DomainEventPublisher<D extends DTO<?>> {
    *
    * @param source     Origem do evento (normalmente o serviço)
    * @param dto        DTO afetado pela operação
-   * @param eventType  Tipo de evento
+   * @param eventType  Tipo de evento conforme {@link OperationType}
    */
-  public void publishEvent(Object source, D dto, EventType eventType) {
+  public void publishEvent(Object source, D dto, OperationType eventType) {
     if (eventPublisher != null && dto != null) {
       eventPublisher.publishEvent(new BaseServiceEvent<>(source, dto, eventType));
     }
@@ -43,10 +43,10 @@ public class DomainEventPublisher<D extends DTO<?>> {
    *
    * @param source     Origem do evento
    * @param dto        DTO afetado
-   * @param eventType  Tipo de evento
+   * @param eventType  Tipo de evento conforme {@link OperationType}
    * @param data       Dados adicionais do evento
    */
-  public void publishEvent(Object source, D dto, EventType eventType, Object data) {
+  public void publishEvent(Object source, D dto, OperationType eventType, Object data) {
     if (eventPublisher != null && dto != null) {
       eventPublisher.publishEvent(new BaseServiceEvent<>(source, dto, eventType, data));
     }

@@ -11,7 +11,7 @@ import com.ia.core.model.operation.OperationType;
  * @since 1.0
  */
 
-public enum OperationEnum implements Operation, OperationType {
+public enum OperationEnum implements OperationType {
     CREATE {
         @Override
         public String value() {

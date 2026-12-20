@@ -5,7 +5,7 @@ import com.ia.core.model.filter.SortRequest;
 import com.ia.core.service.dto.filter.FilterRequestDTO;
 import com.ia.core.service.dto.filter.OperatorDTO;
 import com.ia.core.service.dto.request.SearchRequestDTO;
-import com.ia.core.service.dto.sort.SortDirectionDTO;
+import com.ia.core.service.dto.sort.SortDirection;
 import com.ia.core.service.dto.sort.SortRequestDTO;
 import com.ia.core.view.components.dialog.exception.ExceptionViewFactory;
 import com.ia.core.view.manager.CountBaseManager;
@@ -316,10 +316,10 @@ public class DataProviderFactory {
         }
         return sortOrders.stream().map(order -> {
                 return SortRequestDTO.builder().key(order.getSorted())
-                    .direction(SortDirection.ASCENDING.equals(order
-                        .getDirection()) ? SortDirectionDTO.ASC
-                        : SortDirection.DESCENDING.equals(order
-                        .getDirection()) ? SortDirectionDTO.DESC
+                    .direction(com.vaadin.flow.data.provider.SortDirection.ASCENDING.equals(order
+                        .getDirection()) ? SortDirection.ASC
+                        : com.vaadin.flow.data.provider.SortDirection.DESCENDING.equals(order
+                        .getDirection()) ? SortDirection.DESC
                         : null)
                     .build();
             }).filter(order -> order.getDirection() != null)

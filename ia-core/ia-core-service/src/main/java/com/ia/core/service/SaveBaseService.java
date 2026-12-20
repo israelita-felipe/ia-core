@@ -4,7 +4,7 @@ import com.ia.core.model.BaseEntity;
 import com.ia.core.service.annotations.TransactionalWrite;
 import com.ia.core.service.dto.DTO;
 import com.ia.core.service.dto.entity.AbstractBaseEntityDTO;
-import com.ia.core.service.event.CrudOperationType;
+import com.ia.core.model.operation.OperationType;
 import com.ia.core.service.exception.ServiceException;
 import com.ia.core.service.repository.BaseEntityRepository;
 import com.ia.core.service.strategy.OperationTypeStrategy;
@@ -19,7 +19,7 @@ import com.ia.core.resilience4j.profile.ResilienceProfile;
  * </p>
  * <ul>
  * <li>{@link #beforeSave(DTO)} - Chamado antes de salvar</li>
- * <li>{@link #afterSave(DTO, DTO, CrudOperationType)} - Chamado após
+ * <li>{@link #afterSave(DTO, DTO, OperationType)} - Chamado após
  * salvar</li>
  * </ul>
  *
@@ -54,11 +54,11 @@ public interface SaveBaseService<T extends BaseEntity, D extends DTO<?>>
    *
    * @param original      DTO original (antes do save)
    * @param saved         DTO salvo (após o save)
-   * @param operationType Tipo de operação (CREATED ou UPDATED)
+   * @param operationType Tipo de operação (INSERT ou UPDATE)
    * @throws ServiceException em caso de erro
    */
   default void afterSave(D original, D saved,
-                         CrudOperationType operationType)
+                         OperationType operationType)
     throws ServiceException {
     // Default: sem ação
   }
@@ -104,8 +104,8 @@ public interface SaveBaseService<T extends BaseEntity, D extends DTO<?>>
     try {
       saved = validateAndPrepareOperation(toSave, ex);
       if (saved != null) {
-        CrudOperationType operationType = determineOperationType(toSave,
-                                                                 saved);
+        OperationType operationType = determineOperationType(toSave,
+                                                             saved);
         afterSave(toSave, saved, operationType);
       }
     } catch (Exception e) {
@@ -153,7 +153,7 @@ public interface SaveBaseService<T extends BaseEntity, D extends DTO<?>>
    * @param saved    DTO salvo após o save
    * @return Tipo de operação determinado
    */
-  default CrudOperationType determineOperationType(D original, D saved) {
+  default OperationType determineOperationType(D original, D saved) {
     return createOperationTypeStrategy()
         .determine((AbstractBaseEntityDTO<?>) original,
                    (AbstractBaseEntityDTO<?>) saved);
@@ -167,8 +167,8 @@ public interface SaveBaseService<T extends BaseEntity, D extends DTO<?>>
    * </p>
    *
    * <pre>
-   * OperationTypeStrategy&lt;MeuDTO&gt; strategy = createOperationTypeStrategy();
-   * CrudOperationType type = strategy.determine(dtoOriginal, dtoSalvo);
+   * OperationTypeStrategy<MeuDTO> strategy = createOperationTypeStrategy();
+   * OperationType type = strategy.determine(dtoOriginal, dtoSalvo);
    * </pre>
    *
    * @param <E> Tipo do DTO

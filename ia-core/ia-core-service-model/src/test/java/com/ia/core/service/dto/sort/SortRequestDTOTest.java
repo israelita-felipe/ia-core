@@ -28,11 +28,11 @@ class SortRequestDTOTest extends CoreDTOUnitTest<SortRequestDTO> {
     void testBuilder() {
       SortRequestDTO sortRequestDTO = SortRequestDTO.builder()
         .key("name")
-        .direction(SortDirectionDTO.ASC)
+        .direction(SortDirection.ASC)
         .build();
 
       assertThat(sortRequestDTO.getKey()).isEqualTo("name");
-      assertThat(sortRequestDTO.getDirection()).isEqualTo(SortDirectionDTO.ASC);
+      assertThat(sortRequestDTO.getDirection()).isEqualTo(SortDirection.ASC);
     }
 
     @Test
@@ -43,7 +43,7 @@ class SortRequestDTOTest extends CoreDTOUnitTest<SortRequestDTO> {
         .build();
 
       assertThat(sortRequestDTO.getKey()).isEqualTo("name");
-      assertThat(sortRequestDTO.getDirection()).isEqualTo(SortDirectionDTO.ASC);
+      assertThat(sortRequestDTO.getDirection()).isEqualTo(SortDirection.ASC);
     }
 
     @Test
@@ -51,11 +51,11 @@ class SortRequestDTOTest extends CoreDTOUnitTest<SortRequestDTO> {
     void testBuilderWithDescDirection() {
       SortRequestDTO sortRequestDTO = SortRequestDTO.builder()
         .key("name")
-        .direction(SortDirectionDTO.DESC)
+        .direction(SortDirection.DESC)
         .build();
 
       assertThat(sortRequestDTO.getKey()).isEqualTo("name");
-      assertThat(sortRequestDTO.getDirection()).isEqualTo(SortDirectionDTO.DESC);
+      assertThat(sortRequestDTO.getDirection()).isEqualTo(SortDirection.DESC);
     }
   }
 
@@ -68,7 +68,7 @@ class SortRequestDTOTest extends CoreDTOUnitTest<SortRequestDTO> {
     void testDefaultConstructor() {
       SortRequestDTO sortRequestDTO = new SortRequestDTO();
 
-      assertThat(sortRequestDTO.getDirection()).isEqualTo(SortDirectionDTO.ASC);
+      assertThat(sortRequestDTO.getDirection()).isEqualTo(SortDirection.ASC);
     }
   }
 
@@ -79,10 +79,10 @@ class SortRequestDTOTest extends CoreDTOUnitTest<SortRequestDTO> {
     @Test
     @DisplayName("deve criar instância com construtor completo")
     void testAllArgsConstructor() {
-      SortRequestDTO sortRequestDTO = new SortRequestDTO("name", SortDirectionDTO.DESC);
+      SortRequestDTO sortRequestDTO = new SortRequestDTO("name", SortDirection.DESC);
 
       assertThat(sortRequestDTO.getKey()).isEqualTo("name");
-      assertThat(sortRequestDTO.getDirection()).isEqualTo(SortDirectionDTO.DESC);
+      assertThat(sortRequestDTO.getDirection()).isEqualTo(SortDirection.DESC);
     }
 
     @Test
@@ -104,7 +104,7 @@ class SortRequestDTOTest extends CoreDTOUnitTest<SortRequestDTO> {
     void testCloneObject() {
       SortRequestDTO original = SortRequestDTO.builder()
         .key("name")
-        .direction(SortDirectionDTO.ASC)
+        .direction(SortDirection.ASC)
         .build();
 
       SortRequestDTO cloned = original.cloneObject();
@@ -118,7 +118,7 @@ class SortRequestDTOTest extends CoreDTOUnitTest<SortRequestDTO> {
     void testCloneObjectCreatesDifferentInstance() {
       SortRequestDTO original = SortRequestDTO.builder()
         .key("name")
-        .direction(SortDirectionDTO.ASC)
+        .direction(SortDirection.ASC)
         .build();
 
       SortRequestDTO cloned = original.cloneObject();
@@ -149,17 +149,17 @@ class SortRequestDTOTest extends CoreDTOUnitTest<SortRequestDTO> {
       // Arrange
       SortRequestDTO original = SortRequestDTO.builder()
         .key("nome")
-        .direction(SortDirectionDTO.ASC)
+        .direction(SortDirection.ASC)
         .build();
 
       // Act
       SortRequestDTO modified = original.toBuilder()
-        .direction(SortDirectionDTO.DESC)
+        .direction(SortDirection.DESC)
         .build();
 
       // Assert
       assertThat(modified.getKey()).isEqualTo("nome");
-      assertThat(modified.getDirection()).isEqualTo(SortDirectionDTO.DESC);
+      assertThat(modified.getDirection()).isEqualTo(SortDirection.DESC);
     }
 
     @Test
@@ -168,7 +168,7 @@ class SortRequestDTOTest extends CoreDTOUnitTest<SortRequestDTO> {
       // Arrange
       SortRequestDTO original = SortRequestDTO.builder()
         .key("nome")
-        .direction(SortDirectionDTO.ASC)
+        .direction(SortDirection.ASC)
         .build();
 
       // Act
@@ -178,7 +178,7 @@ class SortRequestDTOTest extends CoreDTOUnitTest<SortRequestDTO> {
 
       // Assert
       assertThat(modified.getKey()).isEqualTo("sobrenome");
-      assertThat(modified.getDirection()).isEqualTo(SortDirectionDTO.ASC);
+      assertThat(modified.getDirection()).isEqualTo(SortDirection.ASC);
     }
   }
 }

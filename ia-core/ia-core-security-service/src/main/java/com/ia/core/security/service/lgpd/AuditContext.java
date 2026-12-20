@@ -1,9 +1,9 @@
 package com.ia.core.security.service.lgpd;
 
 import com.ia.core.model.operation.OperationType;
-import com.ia.core.security.service.log.operation.LogOperationService;
-import com.ia.core.service.dto.DTO;
+import com.ia.core.security.service.log.operation.UserDetailsKeys;
 
+import java.io.Serializable;
 import java.time.LocalDateTime;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
@@ -12,19 +12,25 @@ import java.util.concurrent.ConcurrentHashMap;
  * Contexto de auditoria que carrega os dados necessários para a cadeia de
  * responsabilidade de auditoria.
  * <p>
- * Carrega informações sobre a entidade, DTO, operação CRUD, IDs e metadados
+ * Carrega informações sobre a entidade, operação CRUD, IDs e metadados
  * necessários para que os handlers possam processar a auditoria LGPD e genérica.
+ * <p>
+ * A semântica dos valores segue o padrão:
+ * <ul>
+ *   <li>INSERT: {@code newValue} = entidade inserida, {@code oldValue} = null</li>
+ *   <li>UPDATE: {@code oldValue} = entidade antiga, {@code newValue} = entidade nova</li>
+ *   <li>DELETE: {@code oldValue} = entidade excluída, {@code newValue} = null</li>
+ * </ul>
  *
  * @author Israel Araújo
  * @since 1.0.0
  */
-public class AuditContext<D extends com.ia.core.service.dto.DTO> {
+public class AuditContext<D extends Serializable> {
 
     private String userName;
     private String userCode;
     private String userId;
     private Object entity;
-    private D dto;
     private OperationType operationType;
     private Long logOperationId;
     private boolean personalDataProcessing;
@@ -36,39 +42,43 @@ public class AuditContext<D extends com.ia.core.service.dto.DTO> {
     private String executionContext;
     private String sourceIp;
     private LocalDateTime timestamp;
-    private String oldValue;
-    private String newValue;
+    private D oldValue;
+    private D newValue;
     private Map<String, Object> userDetails = new ConcurrentHashMap<>();
 
     /**
      * Verifica se o DTO possui campos (ou o tipo) anotados com {@code @LgpdPersonalData}
      * ou {@code @LgpdLegalBasis}, delegando ao {@link LgpdAnnotationScanner}.
+     * <p>
+     * Usa {@code newValue} como referência (entidade inserida/atualizada) ou
+     * {@code oldValue} (entidade excluída) para determinar se há dados pessoais.
      */
     public boolean hasPersonalDataAnnotations() {
-        return dto != null && LgpdAnnotationScanner.hasAny(dto.getClass());
+        D reference = newValue != null ? newValue : oldValue;
+        return reference != null && LgpdAnnotationScanner.hasAny(reference.getClass());
     }
 
     /**
      * Lê o código do usuário do mapa de detalhes populado pela configuração de
      * segurança (mesmo mecanismo do {@code LogOperationService}: chave
-     * {@link LogOperationService#USER_CODE_PARAMETER}).
+     * {@link UserDetailsKeys#USER_CODE_PARAMETER}).
      *
      * @return código do usuário registrado no mapa, ou {@code null} quando ausente
      */
     public String getUserCodeFromDetails() {
-        Object value = userDetails != null ? userDetails.get(LogOperationService.USER_CODE_PARAMETER) : null;
+        Object value = userDetails != null ? userDetails.get(UserDetailsKeys.USER_CODE_PARAMETER) : null;
         return value instanceof String s ? s : null;
     }
 
     /**
      * Lê o nome do usuário do mapa de detalhes populado pela configuração de
      * segurança (mesmo mecanismo do {@code LogOperationService}: chave
-     * {@link LogOperationService#USER_NAME_PARAMETER}).
+     * {@link UserDetailsKeys#USER_NAME_PARAMETER}).
      *
      * @return nome do usuário registrado no mapa, ou {@code null} quando ausente
      */
     public String getUserNameFromDetails() {
-        Object value = userDetails != null ? userDetails.get(LogOperationService.USER_NAME_PARAMETER) : null;
+        Object value = userDetails != null ? userDetails.get(UserDetailsKeys.USER_NAME_PARAMETER) : null;
         return value instanceof String s ? s : null;
     }
 
@@ -104,14 +114,6 @@ public class AuditContext<D extends com.ia.core.service.dto.DTO> {
 
     public void setEntity(Object entity) {
         this.entity = entity;
-    }
-
-    public D getDto() {
-        return dto;
-    }
-
-    public void setDto(D dto) {
-        this.dto = dto;
     }
 
     public OperationType getOperationType() {
@@ -207,34 +209,36 @@ public class AuditContext<D extends com.ia.core.service.dto.DTO> {
     }
 
     /**
-     * Valor serializado (JSON) do DTO antes da modificação, capturado pelo
-     * serviço de CRUD seguro antes do save/update/delete (substitui a captura
-     * legada do {@code LogOperationService}).
+     * Valor do DTO antes da modificação (entidade antiga em UPDATE, entidade excluída em DELETE).
+     * <p>
+     * Em operações de INSERT, este valor é {@code null}.
      */
-    public String getOldValue() {
+    public D getOldValue() {
         return oldValue;
     }
 
-    public void setOldValue(String oldValue) {
+    public void setOldValue(D oldValue) {
         this.oldValue = oldValue;
     }
 
     /**
-     * Valor serializado (JSON) do DTO após a modificação (somente em create/update).
+     * Valor do DTO após a modificação (entidade inserida em INSERT, entidade atualizada em UPDATE).
+     * <p>
+     * Em operações de DELETE, este valor é {@code null}.
      */
-    public String getNewValue() {
+    public D getNewValue() {
         return newValue;
     }
 
-    public void setNewValue(String newValue) {
+    public void setNewValue(D newValue) {
         this.newValue = newValue;
     }
 
     /**
      * Mapa de detalhes do usuário resolvidos pela configuração de segurança,
      * no mesmo padrão do mapa de contexto do {@code LogOperationService}
-     * (chaves {@link LogOperationService#USER_CODE_PARAMETER} e
-     * {@link LogOperationService#USER_NAME_PARAMETER}).
+     * (chaves {@link UserDetailsKeys#USER_CODE_PARAMETER} e
+     * {@link UserDetailsKeys#USER_NAME_PARAMETER}).
      */
     public Map<String, Object> getUserDetails() {
         return userDetails;

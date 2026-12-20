@@ -17,13 +17,13 @@ import com.ia.core.service.dto.entity.AbstractBaseEntityDTO;
 import com.ia.core.service.dto.filter.FilterRequestDTO;
 import com.ia.core.service.dto.filter.OperatorDTO;
 import com.ia.core.service.dto.request.SearchRequestDTO;
-import com.ia.core.service.event.CrudOperationType;
 import com.ia.core.service.exception.ServiceException;
 
 import com.ia.core.service.repository.BaseEntityRepository;
 import com.ia.core.service.util.JsonUtil;
 import org.springframework.data.domain.Pageable;
 
+import java.io.Serializable;
 import java.util.Collections;
 import java.util.Set;
 
@@ -32,7 +32,7 @@ import java.util.Set;
  * {@link BaseEntityRepository}
  *
  * @param <T> {@link BaseEntity}
- * @param <D> {@link DTO}
+ * @param <D> {@link DTO} ou tipo serializável
  * @author Israel Araújo
  */
 public interface DeleteSecuredBaseService<T extends BaseEntity, D extends DTO<?>>
@@ -110,13 +110,13 @@ public interface DeleteSecuredBaseService<T extends BaseEntity, D extends DTO<?>
                     var auditChain = getAuditHandlerChain();
                     if (auditChain != null && dto != null && getContextBuilder() != null) {
                         AuditContext<D> context = getContextBuilder().newContext(
-                            dto,
+                            dto,  // oldValue = entidade excluída
+                            null, // newValue = null em DELETE
                             dto.getClass().getSimpleName(),
                             id,
-                            CrudOperationType.DELETED
+                            () -> OperationType.DELETE
                         );
-                        context.setDto(dto);
-                        context.setOldValue(JsonUtil.toJson(dto));
+                        context.setOldValue(dto);
                         context.setNewValue(null);
                         context.setDataAffected(null);
                         context.setLegalBasis(null);

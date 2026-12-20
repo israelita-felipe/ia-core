@@ -1,8 +1,8 @@
 package com.ia.core.service;
 
 import com.ia.core.model.BaseEntity;
+import com.ia.core.model.operation.OperationType;
 import com.ia.core.service.dto.DTO;
-import com.ia.core.service.event.CrudOperationType;
 import com.ia.core.service.exception.ServiceException;
 import com.ia.core.service.mapper.BaseEntityMapper;
 import com.ia.core.service.mapper.SearchRequestMapper;
@@ -18,7 +18,7 @@ import java.util.List;
  * Classe base de um serviço com todas as funcionalidades de um CRUD.
  * <p>
  * Publica automaticamente eventos de domínio nas operações CRUD através dos
- * métodos {@link #afterSave(D, D, CrudOperationType)} e
+ * métodos {@link #afterSave(D, D, OperationType)} e
  * {@link #afterDelete(Long, D)}.
  * </p>
  *
@@ -59,7 +59,7 @@ public abstract class CrudBaseService<T extends BaseEntity, D extends DTO<T>>
 
     @Override
     public void afterSave(D original, D saved,
-                          CrudOperationType operationType)
+                          OperationType operationType)
         throws ServiceException {
         publishEventIfDtoNotNull(saved, operationType);
     }
@@ -67,11 +67,11 @@ public abstract class CrudBaseService<T extends BaseEntity, D extends DTO<T>>
     @Override
     public void afterDelete(Long id, D dto)
         throws ServiceException {
-        publishEventIfDtoNotNull(dto, CrudOperationType.DELETED);
+        publishEventIfDtoNotNull(dto, () -> OperationType.DELETE);
     }
 
     public void publishEventIfDtoNotNull(D dto,
-                                         CrudOperationType operationType) {
+                                         OperationType operationType) {
         if (dto != null) {
             publishEvent(dto, operationType);
         }

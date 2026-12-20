@@ -50,12 +50,4 @@ public interface LgpdAuditAccessRepository extends BaseEntityRepository<LgpdAudi
     List<LgpdAuditAccess> findByOperationTimestampBetween(
         @Param("start") java.time.LocalDateTime start,
         @Param("end") java.time.LocalDateTime end);
-
-    /**
-     * Busca registro de auditoria pelo ID do log genérico correlacionado.
-     *
-     * @param logOperationId ID do log genérico (LOG_OPERATION)
-     * @return registro LGPD correlacionado, ou vazio se não houver correlação
-     */
-    java.util.Optional<LgpdAuditAccess> findByLogOperationId(@Param("logOperationId") Long logOperationId);
 }

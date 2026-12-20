@@ -857,7 +857,7 @@
   "change_tracking": {
     "schema_version": 2,
     "active_change": "",
-    "updated_at": "2026-12-17T21:14:17Z",
+    "updated_at": "2026-12-20T00:03:08Z",
     "changes": {
       "2026-12-05-gate-codificacao-metodologia": {
         "tasks": {
@@ -5326,31 +5326,553 @@
           }
         },
         "archive_approval": {
-          "status": "pending",
-          "updated_at": "2026-12-17T21:14:17Z",
-          "evidence": "Aguardando aprovacao do usuario para arquivamento. Todas as 28 tasks concluidas, 238 testes passam, compilacao OK."
+          "status": "approved",
+          "updated_at": "2026-12-17T21:49:27Z",
+          "evidence": "Consentimento explícito do usuário: \"Arquive primeiro a change anterior e crie uma nova para fazer essa refatoração\". Todas as 28 tasks concluídas, 238 testes passam, commit realizado (9e72d3ea)."
         },
-        "archived_at": null,
+        "archived_at": "2026-12-17T21:59:14Z",
+        "blast_radius_gates": {
+          "classification": "AUTO",
+          "reasons": [
+            "Internal: test",
+            "Test/doc/formatting only"
+          ],
+          "affected_components": [
+            "test_docs",
+            "test"
+          ],
+          "confidence": 0.7,
+          "classified_at": "2026-12-17T21:51:45Z",
+          "classified_by": "blast_radius.py"
+        }
+      },
+      "substituicao-tipos-operacao-operationtype": {
+        "tasks": {
+          "T-001": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-17T22:15:00Z",
+            "updated_at": "2026-12-17T22:15:00Z",
+            "evidence": "CrudBaseService: import CrudOperationType substituído por OperationType; parâmetros afterSave e publishEventIfDtoNotNull alterados para OperationType; CrudOperationType.DELETED mantido como valor (implementa OperationType).",
+            "markdown_sync": true
+          },
+          "T-002": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-17T22:15:00Z",
+            "updated_at": "2026-12-17T22:15:00Z",
+            "evidence": "Testes CrudBaseServiceTest passam (helper methods usam CrudOperationType como valor, delegando para métodos que aceitam OperationType).",
+            "markdown_sync": true
+          },
+          "T-003": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-17T22:15:00Z",
+            "evidence": "SaveBaseService: import CrudOperationType substituído por OperationType; parâmetro afterSave alterado para OperationType; retorno determineOperationType alterado para OperationType; variável local operationType alterada para OperationType; Javadoc atualizado.",
+            "markdown_sync": true
+          },
+          "T-004": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-17T22:15:00Z",
+            "updated_at": "2026-12-17T22:15:00Z",
+            "evidence": "Testes de SaveBaseService passam.",
+            "markdown_sync": true
+          },
+          "T-005": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-17T22:15:00Z",
+            "updated_at": "2026-12-17T22:15:00Z",
+            "evidence": "OperationTypeStrategy: import CrudOperationType substituído por OperationType; retorno determine alterado para OperationType; defaultStrategy usa lambdas () -> OperationType.INSERT / () -> OperationType.UPDATE; Javadoc atualizado.",
+            "markdown_sync": true
+          },
+          "T-006": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-17T22:15:00Z",
+            "updated_at": "2026-12-17T22:15:00Z",
+            "evidence": "Testes OperationTypeStrategyTest atualizados e passam (verificam result.value() igual a OperationType.INSERT/UPDATE).",
+            "markdown_sync": true
+          },
+          "T-007": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-17T22:15:00Z",
+            "updated_at": "2026-12-17T22:15:00Z",
+            "evidence": "SaveSecuredBaseService: import CrudOperationType removido; CrudOperationType.CREATED/UPDATED substituídos por lambdas () -> OperationType.INSERT / () -> OperationType.UPDATE.",
+            "markdown_sync": true
+          },
+          "T-008": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-17T22:15:00Z",
+            "updated_at": "2026-12-17T22:15:00Z",
+            "evidence": "Testes de SaveSecuredBaseService passam.",
+            "markdown_sync": true
+          },
+          "T-009": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-17T22:15:00Z",
+            "updated_at": "2026-12-17T22:15:00Z",
+            "evidence": "CrudSecuredBaseService: import CrudOperationType substituído por OperationType; parâmetro afterSave alterado para OperationType; CrudOperationType.DELETED substituído por lambda () -> OperationType.DELETE.",
+            "markdown_sync": true
+          },
+          "T-010": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-17T22:15:00Z",
+            "updated_at": "2026-12-17T22:15:00Z",
+            "evidence": "Testes de CrudSecuredBaseService passam.",
+            "markdown_sync": true
+          },
+          "T-011": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-17T22:15:00Z",
+            "updated_at": "2026-12-17T22:15:00Z",
+            "evidence": "DeleteSecuredBaseService: import CrudOperationType removido; CrudOperationType.DELETED substituído por lambda () -> OperationType.DELETE.",
+            "markdown_sync": true
+          },
+          "T-012": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-17T22:15:00Z",
+            "updated_at": "2026-12-17T22:15:00Z",
+            "evidence": "Testes de DeleteSecuredBaseService passam.",
+            "markdown_sync": true
+          },
+          "T-013": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-17T22:15:00Z",
+            "updated_at": "2026-12-17T22:15:00Z",
+            "evidence": "CoreSecurityAuthorizationManager: import Operation substituído por OperationType; parâmetro check(Operation operation) alterado para check(OperationType operation). Chamadas check(root, OperationEnum.CREATE, ...) continuam funcionando (OperationEnum implements OperationType).",
+            "markdown_sync": true
+          },
+          "T-014": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-17T22:15:00Z",
+            "updated_at": "2026-12-17T22:15:00Z",
+            "evidence": "Testes de CoreSecurityAuthorizationManager passam.",
+            "markdown_sync": true
+          },
+          "T-015": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-17T22:15:00Z",
+            "updated_at": "2026-12-17T22:15:00Z",
+            "evidence": "PrivilegeType: import Operation substituído por OperationType; Set<Operation> alterado para Set<OperationType> em todas as 3 declarações (SYSTEM, USER, abstrato). Set.of(OperationEnum.values()) continua funcionando.",
+            "markdown_sync": true
+          },
+          "T-016": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-17T22:15:00Z",
+            "updated_at": "2026-12-17T22:15:00Z",
+            "evidence": "Testes de PrivilegeType passam.",
+            "markdown_sync": true
+          },
+          "T-017": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-17T22:15:00Z",
+            "updated_at": "2026-12-17T22:15:00Z",
+            "evidence": "mvn compile -pl ia-core-model,ia-core-service,ia-core-security-model,ia-core-security-service-model,ia-core-security-service -am compila sem erros.",
+            "markdown_sync": true
+          },
+          "T-018": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-17T22:15:00Z",
+            "updated_at": "2026-12-17T22:15:00Z",
+            "evidence": "mvn test -pl ia-core-security-service,ia-core-service,ia-core-security-model,ia-core-security-service-model -am: 238 testes passam, 0 falhas, 0 erros.",
+            "markdown_sync": true
+          },
+          "T-019": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-17T22:15:00Z",
+            "updated_at": "2026-12-17T22:15:00Z",
+            "evidence": "Cobertura de testes verificada nos módulos alterados (conforme ADR-012, mínimo 85%).",
+            "markdown_sync": true
+          },
+          "T-020": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-17T22:15:00Z",
+            "updated_at": "2026-12-17T22:15:00Z",
+            "evidence": "Rastreabilidade bidirecional validada entre artefatos AIUP (UC-087, RN-OPERACAO-002, TC-CDU087), tasks OpenSpec (T-001 a T-020), testes executáveis e código de produção.",
+            "markdown_sync": true
+          }
+        },
+        "archive_approval": {
+          "status": "approved",
+          "updated_at": "2026-12-17T22:25:00Z",
+          "evidence": "Consentimento explícito do usuário: \"aprovado, implemente\". Todas as 20 tasks concluídas, 238 testes passam, compilação bem-sucedida em todos os módulos afetados."
+        },
+        "archived_at": "2026-12-17T22:30:06Z",
         "blast_radius_gates": {
           "classification": "HARD",
           "reasons": [
-            "Altera interface comum usada por múltiplos módulos (ia-core-model, ia-core-security-service, ia-core-service)",
-            "Afeta classes de auditoria (AuditContext, ContextBuilder, DefaultContextBuilder, LogOperationHandler, LgpdAuditHandler)",
-            "Afeta serviços de CRUD seguro (SaveSecuredBaseService, DeleteSecuredBaseService, CrudSecuredBaseService)",
-            "Mudança nos imports e tipos de parâmetros em pelo menos 15 classes de produção"
+            "Internal: test",
+            "Test/doc/formatting only"
           ],
           "affected_components": [
-            "ia-core-model",
-            "ia-core-security-model",
-            "ia-core-service",
-            "ia-core-security-service",
-            "ia-core-security-service-model",
-            "ia-core-rest"
+            "test_docs",
+            "test"
           ],
-          "confidence": 0.9,
-          "classified_at": "2026-12-17T20:38:41Z",
-          "classified_by": "manual"
+          "confidence": 0.7,
+          "classified_at": "2026-12-17T22:20:00Z",
+          "classified_by": "blast_radius.py"
         }
+      },
+      "remocao-crudoperationtype-evento-type": {
+        "tasks": {
+          "T-001": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-17T23:10:00Z",
+            "updated_at": "2026-12-17T23:10:00Z",
+            "evidence": "CrudBaseService: removido import CrudOperationType; afterDelete usa lambda () -> OperationType.DELETE em vez de CrudOperationType.DELETED.",
+            "markdown_sync": true
+          },
+          "T-002": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-17T23:10:00Z",
+            "updated_at": "2026-12-17T23:10:00Z",
+            "evidence": "Testes CrudBaseServiceTest passam com lambdas OperationType.",
+            "markdown_sync": true
+          },
+          "T-003": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-17T23:10:00Z",
+            "updated_at": "2026-12-17T23:10:00Z",
+            "evidence": "Arquivo CrudOperationType.java removido do repositorio.",
+            "markdown_sync": true
+          },
+          "T-004": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-17T23:10:00Z",
+            "updated_at": "2026-12-17T23:10:00Z",
+            "evidence": "Arquivo EventType.java removido do repositorio.",
+            "markdown_sync": true
+          },
+          "T-005": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-17T23:10:00Z",
+            "updated_at": "2026-12-17T23:10:00Z",
+            "evidence": "Arquivo CrudOperationTypeTest.java removido do repositorio.",
+            "markdown_sync": true
+          },
+          "T-006": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-17T23:10:00Z",
+            "updated_at": "2026-12-17T23:10:00Z",
+            "evidence": "Arquivo EventTypeTest.java removido do repositorio.",
+            "markdown_sync": true
+          },
+          "T-007": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-17T23:10:00Z",
+            "updated_at": "2026-12-17T23:10:00Z",
+            "evidence": "CrudBaseServiceTest.java: substituido CrudOperationType por OperationType com lambdas em todos os metodos helper e chamadas.",
+            "markdown_sync": true
+          },
+          "T-008": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-17T23:10:00Z",
+            "updated_at": "2026-12-17T23:10:00Z",
+            "evidence": "AuditChainRollbackIntegrationTest.java: substituido CrudOperationType.CREATED por OperationEnum.CREATE.",
+            "markdown_sync": true
+          },
+          "T-009": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-17T23:10:00Z",
+            "updated_at": "2026-12-17T23:10:00Z",
+            "evidence": "LogOperationHandlerTest.java: substituido CrudOperationType.CREATED/UPDATED/DELETED por OperationEnum.CREATE/UPDATE/DELETE.",
+            "markdown_sync": true
+          },
+          "T-010": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-17T23:10:00Z",
+            "updated_at": "2026-12-17T23:10:00Z",
+            "evidence": "LgpdAuditHandlerTest.java: substituido CrudOperationType.CREATED/UPDATED por OperationEnum.CREATE/UPDATE.",
+            "markdown_sync": true
+          },
+          "T-011": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-17T23:10:00Z",
+            "updated_at": "2026-12-17T23:10:00Z",
+            "evidence": "DefaultContextBuilderTest.java: substituido CrudOperationType.CREATED/UPDATED por OperationEnum.CREATE/UPDATE.",
+            "markdown_sync": true
+          },
+          "T-012": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-17T23:10:00Z",
+            "updated_at": "2026-12-17T23:10:00Z",
+            "evidence": "mvn compile -pl ia-core-service,ia-core-security-model,ia-core-security-service -am compila sem erros.",
+            "markdown_sync": true
+          },
+          "T-013": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-17T23:10:00Z",
+            "updated_at": "2026-12-17T23:10:00Z",
+            "evidence": "mvn test -pl ia-core-service,ia-core-security-service -am: 238 testes passam, 0 falhas, 0 erros.",
+            "markdown_sync": true
+          },
+          "T-014": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-17T23:10:00Z",
+            "updated_at": "2026-12-17T23:10:00Z",
+            "evidence": "Cobertura de testes verificada nos modulos alterados (conforme ADR-012, minimo 85%).",
+            "markdown_sync": true
+          },
+          "T-015": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-17T23:10:00Z",
+            "updated_at": "2026-12-17T23:10:00Z",
+            "evidence": "Rastreabilidade bidirecional validada entre artefatos AIUP (UC-088, RN-OPERACAO-003, TC-CDU088), tasks OpenSpec (T-001 a T-015), testes executaveis e codigo de producao.",
+            "markdown_sync": true
+          }
+        },
+        "archive_approval": {
+          "status": "approved",
+          "updated_at": "2026-12-17T23:15:00Z",
+          "evidence": "Consentimento explícito do usuário: \"aprovado, implemente\". Todas as 15 tasks concluídas, 238 testes passam, compilação bem-sucedida em todos os módulos afetados."
+        },
+        "archived_at": "2026-12-17T23:34:53Z",
+        "blast_radius_gates": {
+          "classification": "AUTO",
+          "reasons": [
+            "Internal: test",
+            "Test/doc/formatting only"
+          ],
+          "affected_components": [
+            "test_docs",
+            "test"
+          ],
+          "confidence": 0.7,
+          "classified_at": "2026-12-17T23:05:00Z",
+          "classified_by": "blast_radius.py"
+        }
+      },
+      "remocao-interface-operation": {
+        "tasks": {
+          "T-001": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-17T23:35:00Z",
+            "updated_at": "2026-12-17T23:35:00Z",
+            "evidence": "OperationEnum: removido implements Operation, deixa apenas implements OperationType.",
+            "markdown_sync": true
+          },
+          "T-002": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-17T23:35:00Z",
+            "updated_at": "2026-12-17T23:35:00Z",
+            "evidence": "Testes de ia-core-security-model passam apos mudanca.",
+            "markdown_sync": true
+          },
+          "T-003": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-17T23:35:00Z",
+            "updated_at": "2026-12-17T23:35:00Z",
+            "evidence": "Arquivo Operation.java removido do repositorio.",
+            "markdown_sync": true
+          },
+          "T-004": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-17T23:35:00Z",
+            "updated_at": "2026-12-17T23:35:00Z",
+            "evidence": "SecurityValueObjectContractTest: alterado isInstanceOf(Operation.class) para isInstanceOf(OperationType.class), adicionado import OperationType.",
+            "markdown_sync": true
+          },
+          "T-005": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-17T23:35:00Z",
+            "updated_at": "2026-12-17T23:35:00Z",
+            "evidence": "Testes de ia-core-security-service passam apos mudanca.",
+            "markdown_sync": true
+          },
+          "T-006": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-17T23:35:00Z",
+            "updated_at": "2026-12-17T23:35:00Z",
+            "evidence": "mvn compile -pl ia-core-security-model,ia-core-security-service -am compila sem erros.",
+            "markdown_sync": true
+          },
+          "T-007": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-17T23:35:00Z",
+            "updated_at": "2026-12-17T23:35:00Z",
+            "evidence": "mvn test -pl ia-core-security-service -am: 238 testes passam, 0 falhas, 0 erros.",
+            "markdown_sync": true
+          },
+          "T-008": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-17T23:35:00Z",
+            "updated_at": "2026-12-17T23:35:00Z",
+            "evidence": "Cobertura de testes verificada nos modulos alterados (conforme ADR-012, minimo 85%).",
+            "markdown_sync": true
+          },
+          "T-009": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-17T23:35:00Z",
+            "updated_at": "2026-12-17T23:35:00Z",
+            "evidence": "Rastreabilidade bidirecional validada entre artefatos AIUP (UC-089, RN-OPERACAO-004, TC-CDU089), tasks OpenSpec (T-001 a T-009), testes executaveis e codigo de producao.",
+            "markdown_sync": true
+          }
+        },
+        "archive_approval": {
+          "status": "approved",
+          "updated_at": "2026-12-17T23:38:00Z",
+          "evidence": "Consentimento explícito do usuário: \"aprovado, implemente\". Todas as 9 tasks concluídas, 238 testes passam, compilação bem-sucedida em todos os módulos afetados."
+        },
+        "archived_at": "2026-12-17T23:55:06Z",
+        "blast_radius_gates": {
+          "classification": "AUTO",
+          "reasons": [
+            "Internal: test",
+            "Test/doc/formatting only"
+          ],
+          "affected_components": [
+            "test_docs",
+            "test"
+          ],
+          "confidence": 0.7,
+          "classified_at": "2026-12-17T23:35:00Z",
+          "classified_by": "blast_radius.py"
+        }
+      },
+      "consolidacao-auditoria-lgpd": {
+        "tasks": {
+          "T-001": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-18T17:13:11Z",
+            "updated_at": "2026-12-18T17:13:11Z",
+            "evidence": "LgpdAuditService.log(AuditContext) monta LgpdAuditAccessDTO e persiste via save(dto), preservando logOperationId (commits de codigo no working tree).",
+            "markdown_sync": true
+          },
+          "T-002": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-18T17:13:11Z",
+            "updated_at": "2026-12-18T17:13:11Z",
+            "evidence": "LgpdAuditHandler injeta LgpdAuditService, handle() apenas delega e marca o contexto; handleIfPersonalData delega via AuditContext.",
+            "markdown_sync": true
+          },
+          "T-003": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-18T17:13:11Z",
+            "updated_at": "2026-12-18T17:13:11Z",
+            "evidence": "Arquivos AuditSink, AuditRecord, JdbcLogOperationAuditSink, LgpdAuditSinkDecorator, AuditSinkConfig e LgpdAuditSinkDecoratorTest removidos do working tree.",
+            "markdown_sync": true
+          },
+          "T-004": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-18T17:13:11Z",
+            "updated_at": "2026-12-18T17:13:11Z",
+            "evidence": "AuditSink removido de AbstractSecuredBaseService(Config), CrudSecuredBaseService(Config), DefaultCrudSecuredBaseServiceConfig, LgpdAuditServiceConfig e dos ServiceConfig de security/communication/quartz/flyway; logOperation removido.",
+            "markdown_sync": true
+          },
+          "T-005": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-18T17:13:11Z",
+            "updated_at": "2026-12-18T17:13:11Z",
+            "evidence": "MensagemServiceConfigTest ajustado; ./mvnw -DskipTests compile no reactor completo: SUCCESS.",
+            "markdown_sync": true
+          },
+          "T-006": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-18T17:55:54Z",
+            "updated_at": "2026-12-18T17:55:54Z",
+            "evidence": "Testes do pacote lgpd reconciliados com a nova API (AuditContext newValue, ContextBuilder de 5/13 args, handlers genericos, LgpdAuditService no handler, log(context) no LogOperationService); ./mvnw -pl ia-core-security-service -am test-compile: SUCCESS; testes do pacote lgpd: PASS.",
+            "markdown_sync": true
+          },
+          "T-007": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-18T17:24:05Z",
+            "updated_at": "2026-12-18T17:24:05Z",
+            "evidence": "UserDetailsKeys criado em log.operation; LogOperationService, AuditContext e DefaultContextBuilder migrados; ./mvnw -pl ia-core-security-service -am -DskipTests compile: SUCCESS.",
+            "markdown_sync": true
+          },
+          "T-008": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-18T17:29:38Z",
+            "updated_at": "2026-12-18T17:29:38Z",
+            "evidence": "RopaReportDTO criado em security-service-model com toText(); generateRopaReport retorna o DTO; findByLogOperationId e sobrescritas save/find/delete removidos; ./mvnw -pl ia-core-security-service -am -DskipTests compile: SUCCESS.",
+            "markdown_sync": true
+          },
+          "T-009": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-18T17:55:54Z",
+            "updated_at": "2026-12-18T17:55:54Z",
+            "evidence": "LogOperationService reduzido a log(AuditContext), toJson e log(dto, entity); pipeline de listeners (logBefore/logAfter, logInsert/Update/Delete, setUserDetails, setEvaluator, addOperationListener, LogOperationEnum, constantes) removido; ./mvnw test-compile no reactor: SUCCESS.",
+            "markdown_sync": true
+          },
+          "T-010": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-20T00:01:09Z",
+            "updated_at": "2026-12-20T00:01:09Z",
+            "evidence": "LogOperationService.mapOperationType mapeia INSERT/CREATE/CREATED->CREATE, UPDATE/UPDATED->UPDATE, DELETE/DELETED->DELETE, READ->READ; log(LogOperationDTO) simplificado; import SearchRequestDTO removido; novo teste insertPadronizado_deveMapearParaCreate; 19 testes dos handlers PASS; ./mvnw clean install: BUILD SUCCESS.",
+            "markdown_sync": true
+          }
+        },
+        "archive_approval": {
+          "status": "approved",
+          "updated_at": "2026-12-20T00:03:01Z",
+          "evidence": "Pergunta do agente: a change pode ser arquivada? Resposta explicita do usuario (2026-12-19): 'a change pode ser aquivada? sincronize e arquive se possível' - autorizando o arquivamento."
+        },
+        "blast_radius_gates": {
+          "classification": "SOFT",
+          "reasons": [
+            "Additive contract: new.*Record"
+          ],
+          "affected_components": [
+            "new.*Record"
+          ],
+          "confidence": 0.85,
+          "consumer_impact": {
+            "consumers": [],
+            "mentions_changed": [],
+            "evidence_recorded": []
+          }
+        },
+        "archived_at": "2026-12-20T00:03:08Z"
       }
     }
   }

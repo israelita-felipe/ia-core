@@ -10,7 +10,9 @@ import com.ia.core.security.service.log.operation.LogOperationService;
 import com.ia.core.security.service.log.port.LogOperationRepositoryPort;
 import com.ia.core.service.dto.DTO;
 import com.ia.core.service.dto.entity.BaseEntityDTO;
-import com.ia.core.service.event.CrudOperationType;
+import com.ia.core.service.mapper.SearchRequestMapper;
+import com.ia.core.service.translator.Translator;
+import com.ia.core.security.model.functionality.OperationEnum;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 import org.junit.jupiter.api.Test;
@@ -29,9 +31,10 @@ import org.springframework.data.jpa.repository.config.EnableJpaRepositories;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.transaction.PlatformTransactionManager;
 import org.springframework.transaction.support.TransactionTemplate;
+import org.mapstruct.factory.Mappers;
 
+import java.io.Serializable;
 import java.util.List;
-import java.util.Map;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
@@ -107,9 +110,19 @@ class AuditChainRollbackIntegrationTest {
         }
 
         @Bean
-        LgpdAuditHandler lgpdAuditHandler(LgpdAuditAccessRepository repository,
+        LgpdAuditService lgpdAuditService(LgpdAuditAccessRepository repository) {
+            return new LgpdAuditService(new LgpdAuditServiceConfig(
+                repository,
+                Mappers.getMapper(LgpdAuditAccessMapper.class),
+                mock(SearchRequestMapper.class),
+                mock(Translator.class),
+                List.of()));
+        }
+
+        @Bean
+        LgpdAuditHandler lgpdAuditHandler(LgpdAuditService lgpdAuditService,
                                           AuditHandlerChain chain) {
-            return new LgpdAuditHandler(repository, chain);
+            return new LgpdAuditHandler(lgpdAuditService, chain);
         }
 
         @Bean
@@ -162,7 +175,7 @@ class AuditChainRollbackIntegrationTest {
         }
 
         @Override
-        public boolean handle(AuditContext context) {
+        public <D extends Serializable> boolean handle(AuditContext<D> context) {
             throw new IllegalStateException("falha simulada pós-escrita LGPD");
         }
     }
@@ -184,6 +197,9 @@ class AuditChainRollbackIntegrationTest {
 
     @Autowired
     private LgpdAuditAccessRepository lgpdAuditAccessRepository;
+
+    @Autowired
+    private LgpdAuditService lgpdAuditService;
 
     @Autowired
     private PlatformTransactionManager transactionManager;
@@ -209,19 +225,20 @@ class AuditChainRollbackIntegrationTest {
             return entity.getId();
         });
 
+        long lgpdAntes = lgpdAuditAccessRepository.count();
+
         tx().executeWithoutResult(status -> {
             AuditContext<TestEntityDTO> context = contextBuilder.newContext(
-                new TestEntityDTO(), "TestEntity", entityId, CrudOperationType.CREATED);
-            context.setOldValue(null);
-            context.setNewValue("{\"nome\":\"Maria\"}");
+                null, new TestEntityDTO(), "TestEntity", entityId, OperationEnum.CREATE);
             chain.execute(context);
         });
 
         // Verifica que o LogOperationHandler delegou para o LogOperationService
-        verify(logOperationService).logInsert(any(Map.class), any(BaseEntityDTO.class));
+        verify(logOperationService).log(any(AuditContext.class));
 
         List<LogOperation> logs = logOperationRepositoryPort.findAll();
         assertThat(logs).isEmpty(); // LogOperationService é mock: não grava no banco
+        assertThat(lgpdAuditAccessRepository.count()).isEqualTo(lgpdAntes + 1);
         assertThat(contarEntidades("Maria")).isEqualTo(1L);
     }
 
@@ -238,12 +255,11 @@ class AuditChainRollbackIntegrationTest {
 
             AuditHandlerChain failingChain = new AuditHandlerChain();
             new LogOperationHandler(logOperationService, failingChain);
-            new LgpdAuditHandler(lgpdAuditAccessRepository, failingChain);
+            new LgpdAuditHandler(lgpdAuditService, failingChain);
             new FailingHandler(failingChain);
 
             AuditContext<TestEntityDTO> context = contextBuilder.newContext(
-                new TestEntityDTO(), "TestEntity", entity.getId(), CrudOperationType.CREATED);
-            context.setNewValue("{\"nome\":\"Rollback\"}");
+                null, new TestEntityDTO(), "TestEntity", entity.getId(), OperationEnum.CREATE);
             failingChain.execute(context);
         })).isInstanceOf(IllegalStateException.class)
             .hasMessageContaining("falha simulada");

@@ -47,7 +47,7 @@ class AuditContextTest {
     @Test
     void hasPersonalDataAnnotations_hierarquiaSemAnotacao_deveRetornarFalseETerminar() {
         AuditContext<FolhaDTO> context = new AuditContext<>();
-        context.setDto(new FolhaDTO());
+        context.setNewValue(new FolhaDTO());
 
         assertThat(context.hasPersonalDataAnnotations()).isFalse();
     }
@@ -55,7 +55,7 @@ class AuditContextTest {
     @Test
     void hasPersonalDataAnnotations_anotacaoNaSuperclasse_deveRetornarTrue() {
         AuditContext<FolhaComHerancaDTO> context = new AuditContext<>();
-        context.setDto(new FolhaComHerancaDTO());
+        context.setNewValue(new FolhaComHerancaDTO());
 
         assertThat(context.hasPersonalDataAnnotations()).isTrue();
     }

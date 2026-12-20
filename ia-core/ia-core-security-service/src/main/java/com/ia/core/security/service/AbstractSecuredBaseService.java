@@ -5,7 +5,6 @@ import com.ia.core.security.service.authorization.CoreAuthorizationManager;
 import com.ia.core.security.service.lgpd.LgpdAuditHandler;
 import com.ia.core.security.service.lgpd.AuditHandlerChain;
 import com.ia.core.security.service.lgpd.ContextBuilder;
-import com.ia.core.security.service.log.operation.AuditSink;
 import com.ia.core.security.service.log.operation.LogOperationService;
 import com.ia.core.service.AbstractBaseService;
 import com.ia.core.service.dto.DTO;
@@ -71,15 +70,6 @@ public abstract class AbstractSecuredBaseService<T extends BaseEntity, D extends
     }
 
     /**
-     * Obtém a porta de escrita de auditoria (pode ser decorada com LGPD).
-     *
-     * @return {@link AuditSink}
-     */
-    public AuditSink getAuditSink() {
-        return getConfig().getAuditSink();
-    }
-
-    /**
      * Obtém o handler LGPD para detecção automática de dados pessoais em DTOs.
      *
      * @return {@link LgpdAuditHandler}
@@ -131,14 +121,6 @@ public abstract class AbstractSecuredBaseService<T extends BaseEntity, D extends
         private final LogOperationService logOperationService;
 
         /**
-         * Porta de escrita de auditoria (porta de desacoplamento LGPD).
-         * Usada pelo {@link com.ia.core.security.service.lgpd.LgpdAuditSinkDecorator}
-         * quando LGPD está habilitado.
-         */
-        @Getter
-        private final AuditSink auditSink;
-
-        /**
          * Handler LGPD para detecção automática de dados pessoais via anotações
          * {@link com.ia.core.security.model.lgpd.annotations.LgpdPersonalData} e
          * {@link com.ia.core.security.model.lgpd.annotations.LgpdLegalBasis} em DTOs.
@@ -171,7 +153,6 @@ public abstract class AbstractSecuredBaseService<T extends BaseEntity, D extends
          * @param translator           Tradutor de mensagens
          * @param authorizationManager Gerenciador de autorização
          * @param logOperationService  Serviço de log de operações
-         * @param auditSink            Porta de escrita de auditoria (pode ser decorada com LGPD)
          * @param lgpdAuditHandler     Handler LGPD para detecção de dados pessoais em DTOs
          * @param auditHandlerChain    Cadeia de handlers de auditoria
          * @param contextBuilder       Builder para criar contextos de auditoria
@@ -183,7 +164,6 @@ public abstract class AbstractSecuredBaseService<T extends BaseEntity, D extends
                                                 Translator translator,
                                                 CoreAuthorizationManager authorizationManager,
                                                 LogOperationService logOperationService,
-                                                AuditSink auditSink,
                                                 LgpdAuditHandler lgpdAuditHandler,
                                                 AuditHandlerChain auditHandlerChain,
                                                 ContextBuilder contextBuilder,
@@ -200,7 +180,6 @@ public abstract class AbstractSecuredBaseService<T extends BaseEntity, D extends
             }
             this.authorizationManager = authorizationManager;
             this.logOperationService = logOperationService;
-            this.auditSink = auditSink;
             this.lgpdAuditHandler = lgpdAuditHandler;
             this.auditHandlerChain = auditHandlerChain;
             this.contextBuilder = contextBuilder;

@@ -1,8 +1,8 @@
 package com.ia.core.security.service.lgpd;
 
-import com.ia.core.security.service.log.operation.LogOperationService;
+import com.ia.core.security.service.log.operation.UserDetailsKeys;
 import com.ia.core.service.dto.DTO;
-import com.ia.core.service.event.CrudOperationType;
+import com.ia.core.security.model.functionality.OperationEnum;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -40,11 +40,11 @@ class DefaultContextBuilderTest {
         });
 
         AuditContext<PessoaDTO> context = builder.newContext(
-            new PessoaDTO(), "Pessoa", 7L, CrudOperationType.CREATED);
+            null, new PessoaDTO(), "Pessoa", 7L, OperationEnum.CREATE);
 
         assertThat(context.getUserDetails())
-            .containsEntry(LogOperationService.USER_CODE_PARAMETER, "COD-REST")
-            .containsEntry(LogOperationService.USER_NAME_PARAMETER, "Nome REST");
+            .containsEntry(UserDetailsKeys.USER_CODE_PARAMETER, "COD-REST")
+            .containsEntry(UserDetailsKeys.USER_NAME_PARAMETER, "Nome REST");
         assertThat(context.getUserName()).isEqualTo("Nome REST");
         assertThat(context.getUserCode()).isEqualTo("COD-REST");
         assertThat(context.getUserId()).isEqualTo("COD-REST");
@@ -56,7 +56,7 @@ class DefaultContextBuilderTest {
         DefaultContextBuilder builder = new DefaultContextBuilder();
 
         AuditContext<PessoaDTO> context = builder.newContext(
-            new PessoaDTO(), "Pessoa", 7L, CrudOperationType.CREATED);
+            null, new PessoaDTO(), "Pessoa", 7L, OperationEnum.CREATE);
 
         assertThat(context.getUserDetails()).isEmpty();
         assertThat(context.getUserName()).isEqualTo("anonymous");
@@ -72,7 +72,7 @@ class DefaultContextBuilderTest {
         });
 
         AuditContext<PessoaDTO> context = builder.newContext(
-            new PessoaDTO(), "Pessoa", 7L, CrudOperationType.UPDATED,
+            null, new PessoaDTO(), "Pessoa", 7L, OperationEnum.UPDATE,
             "Nome Explícito", "COD-EXP", "user-explicito", null, null, null, null, null);
 
         assertThat(context.getUserName()).isEqualTo("Nome Explícito");

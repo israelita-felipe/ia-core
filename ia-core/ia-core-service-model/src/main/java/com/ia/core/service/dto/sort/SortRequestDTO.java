@@ -37,7 +37,7 @@ public class SortRequestDTO
    * Direção da ordenação (ascendente ou descendente)
    */
   @Default
-  private SortDirectionDTO direction = SortDirectionDTO.ASC;
+  private SortDirection direction = SortDirection.ASC;
 
   /**
    * Cria uma cópia deste DTO.

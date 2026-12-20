@@ -24,6 +24,32 @@ Verificar que a interface comum `OperationType` existe em `ia-core-model`, que `
 - Classe: `com.ia.core.security.service.lgpd.DefaultContextBuilder`
 - Classe: `com.ia.core.security.service.lgpd.LogOperationHandler`
 
+## Cenários de Teste
+
+### Cenário TC-CDU086-001: Interface OperationType existe
+
+**Dado** que o módulo `ia-core-model` está compilado  
+**Quando** verificamos a existência da interface `com.ia.core.model.operation.OperationType`  
+**Então** a interface existe e declara o método `String value()`
+
+### Cenário TC-CDU086-002: OperationEnum implementa OperationType
+
+**Dado** que `OperationEnum` está no classpath de `ia-core-security-model`  
+**Quando** compilamos o módulo `ia-core-security-model`  
+**Então** `OperationEnum` implementa `OperationType` sem erro de compilação
+
+### Cenário TC-CDU086-003: CrudOperationType implementa OperationType
+
+**Dado** que `CrudOperationType` está no classpath de `ia-core-service`  
+**Quando** compilamos o módulo `ia-core-service`  
+**Então** `CrudOperationType` implementa `OperationType` sem erro de compilação
+
+### Cenário TC-CDU086-004: Classes de auditoria usam OperationType
+
+**Dado** que `AuditContext`, `ContextBuilder`, `DefaultContextBuilder` e `LogOperationHandler` estão no classpath  
+**Quando** verificamos os tipos de parâmetro e campos dessas classes  
+**Então** elas dependem de `OperationType` em vez de `CrudOperationType` ou `OperationEnum`
+
 ## Fluxo de teste
 
 | Passo | Acao | Resultado esperado |

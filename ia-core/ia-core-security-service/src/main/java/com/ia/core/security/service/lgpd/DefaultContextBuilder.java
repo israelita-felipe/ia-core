@@ -1,9 +1,10 @@
 package com.ia.core.security.service.lgpd;
 
 import com.ia.core.model.operation.OperationType;
-import com.ia.core.security.service.log.operation.LogOperationService;
 import com.ia.core.security.service.log.operation.UserDetailsConsumer;
+import com.ia.core.security.service.log.operation.UserDetailsKeys;
 
+import java.io.Serializable;
 import java.time.LocalDateTime;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
@@ -34,20 +35,24 @@ public class DefaultContextBuilder implements ContextBuilder {
     }
 
     @Override
-    public <D extends com.ia.core.service.dto.DTO> AuditContext<D> newContext(
-            D dto, String entityType, Long entityId,
+    public <D extends Serializable> AuditContext<D> newContext(
+            D oldValue, D newValue, String entityType, Long entityId,
             OperationType operation) {
         AuditContext<D> context = new AuditContext<>();
-        context.setDto(dto);
-        context.setEntityType(entityType != null ? entityType : (dto != null ? dto.getClass().getSimpleName() : "Unknown"));
+        context.setOldValue(oldValue);
+        context.setNewValue(newValue);
+        
+        // Usa newValue como referência principal, ou oldValue para operações de DELETE
+        D reference = newValue != null ? newValue : oldValue;
+        context.setEntityType(entityType != null ? entityType : (reference != null ? reference.getClass().getSimpleName() : "Unknown"));
         context.setEntityId(entityId);
         context.setOperationType(operation);
         context.setTimestamp(LocalDateTime.now());
 
         Map<String, Object> userDetails = populateUserDetails();
         context.setUserDetails(userDetails);
-        String userName = stringValue(userDetails.get(LogOperationService.USER_NAME_PARAMETER));
-        String userCode = stringValue(userDetails.get(LogOperationService.USER_CODE_PARAMETER));
+        String userName = stringValue(userDetails.get(UserDetailsKeys.USER_NAME_PARAMETER));
+        String userCode = stringValue(userDetails.get(UserDetailsKeys.USER_CODE_PARAMETER));
         context.setUserName(userName != null ? userName : resolveUserName());
         context.setUserCode(userCode != null ? userCode : resolveUserCode());
         // userId do domínio LGPD: derivado do código resolvido quando não informado
@@ -56,8 +61,9 @@ public class DefaultContextBuilder implements ContextBuilder {
     }
 
     @Override
-    public <D extends com.ia.core.service.dto.DTO> AuditContext<D> newContext(
-            D dto,
+    public <D extends Serializable> AuditContext<D> newContext(
+            D oldValue,
+            D newValue,
             String entityType,
             Long entityId,
             OperationType crudOperation,
@@ -70,17 +76,21 @@ public class DefaultContextBuilder implements ContextBuilder {
             String executionContext,
             String sourceIp) {
         AuditContext<D> context = new AuditContext<>();
-        context.setDto(dto);
-        context.setEntityType(entityType);
+        context.setOldValue(oldValue);
+        context.setNewValue(newValue);
+        
+        // Usa newValue como referência principal, ou oldValue para operações de DELETE
+        D reference = newValue != null ? newValue : oldValue;
+        context.setEntityType(entityType != null ? entityType : (reference != null ? reference.getClass().getSimpleName() : "Unknown"));
         context.setEntityId(entityId);
         context.setOperationType(crudOperation);
 
         Map<String, Object> userDetails = populateUserDetails();
         context.setUserDetails(userDetails);
         String resolvedName = userName != null ? userName
-            : firstNonNull(stringValue(userDetails.get(LogOperationService.USER_NAME_PARAMETER)), resolveUserName());
+            : firstNonNull(stringValue(userDetails.get(UserDetailsKeys.USER_NAME_PARAMETER)), resolveUserName());
         String resolvedCode = userCode != null ? userCode
-            : firstNonNull(stringValue(userDetails.get(LogOperationService.USER_CODE_PARAMETER)), resolveUserCode());
+            : firstNonNull(stringValue(userDetails.get(UserDetailsKeys.USER_CODE_PARAMETER)), resolveUserCode());
         context.setUserName(resolvedName);
         context.setUserCode(resolvedCode);
         context.setUserId(userId != null ? userId : resolvedCode);
@@ -96,8 +106,8 @@ public class DefaultContextBuilder implements ContextBuilder {
         Map<String, Object> userDetails = new ConcurrentHashMap<>();
         UserDetailsConsumer consumer = this.userDetailsConsumer;
         if (consumer != null) {
-            consumer.accept(LogOperationService.USER_CODE_PARAMETER,
-                            LogOperationService.USER_NAME_PARAMETER,
+            consumer.accept(UserDetailsKeys.USER_CODE_PARAMETER,
+                            UserDetailsKeys.USER_NAME_PARAMETER,
                             userDetails);
         }
         return userDetails;

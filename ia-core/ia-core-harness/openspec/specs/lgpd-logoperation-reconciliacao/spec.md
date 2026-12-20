@@ -27,28 +27,9 @@ O sistema SHALL modelar `LgpdAuditAccess` como entidade independente (`extends B
 - **THEN** comportamento e contrato permanecem inalterados
 - **AND** nenhum arquivo de `LogOperationService`, mapper, DTOs, `OperationEnum`, `CrudSecuredBaseService`, `SaveSecuredBaseService`, `DeleteSecuredBaseService` ou views de log é modificado por esta capability
 
-### Requirement: Porta AuditSink com sink genérico e decorator LGPD
-
-O sistema SHALL expor a porta `AuditSink.record(AuditRecord)` com implementação genérica `JdbcLogOperationAuditSink` (persiste `LogOperation` via repositório atual, comportamento idêntico ao atual) e decorator `LgpdAuditSinkDecorator` que delega sempre ao sink genérico e persiste adicionalmente o `LgpdAuditAccess` quando o registro é tratamento de dado pessoal.
-
-#### Scenario: Escrita genérica pura
-- **WHEN** um `AuditRecord` sem marcação de tratamento pessoal é gravado pelo sink genérico
-- **THEN** existe uma linha equivalente à atual em `LOG_OPERATION`
-- **AND** nenhuma linha é criada em `LGPD_AUDIT_ACCESS`
-
-#### Scenario: Escrita dupla via decorator
-- **WHEN** um `AuditRecord` de tratamento pessoal (com `operacao`, `legalBasis`) passa pelo decorator LGPD
-- **THEN** o delegate persiste a trilha genérica e retorna seu id
-- **AND** o decorator persiste o `LgpdAuditAccess` com esse `logOperationId`, `operacao`, `legalBasis`, `dataAffected`, `executionContext`, `sourceIp` e `operationTimestamp`
-
-#### Scenario: Falha sinalizada, sem perda silenciosa
-- **WHEN** a persistência LGPD falha após o delegate ter persistido
-- **THEN** a falha é propagada/sinalizada (rollback na TX única do decorator)
-- **AND** nenhum dos dois lados é dado como concluído silenciosamente
-
 ### Requirement: Enums separados por domínio
 
-O sistema SHALL manter `OperationEnum` (genérico, CREATE/READ/UPDATE/DELETE) apenas em `LogOperation` e `OperationType` (CREATE/READ/UPDATE/DELETE/EXPORT/ANONYMIZE) apenas em `LgpdAuditAccess`. `AuditRecord` SHALL carregar cada enum de forma independente e nullable conforme o tipo de escrita.
+O sistema SHALL manter `OperationEnum` (genérico, CREATE/READ/UPDATE/DELETE) apenas em `LogOperation` e `OperationType` (CREATE/READ/UPDATE/DELETE/EXPORT/ANONYMIZE) apenas em `LgpdAuditAccess`. O mapeamento entre a operação do contexto (`com.ia.core.model.operation.OperationType`) e o domínio LGPD SHALL ser feito por `LgpdAuditService.mapOperationType(...)`, sem tipo intermediário de escrita.
 
 #### Scenario: Operação exclusiva LGPD
 - **WHEN** uma operação `EXPORT` ou `ANONYMIZE` é registrada
@@ -105,18 +86,17 @@ Esta capability SHALL NOT modificar `OperationEnum`, `PrivilegeOperation`, `Priv
 
 ### Requirement: Detecção de dados pessoais via anotação (v4)
 
-O sistema SHALL determinar `personalDataProcessing=true` para um `AuditRecord` quando:
-1. O flag explícito `personalDataProcessing=true` estiver presente no `AuditRecord` (via factory `lgpd(...)`); **OU**
-2. O DTO/Record correspondente ao tipo de operação (`record.type()`) carregar anotação `@LgpdPersonalData` em pelo menos um campo (detecção via reflexão em DTOs/Records de serviço).
+O sistema SHALL determinar `personalDataProcessing=true` para um `AuditContext` quando o valor auditado (`newValue` ou, em exclusão, `oldValue`) corresponder a um tipo que carregue `@LgpdPersonalData` ou `@LgpdLegalBasis` em pelo menos um campo, via `LgpdAnnotationScanner`. O flag explícito antes carregado por `AuditRecord` deixa de existir com a remoção da porta.
 
 #### Scenario: Flag explícita
-- **WHEN** `AuditRecord.lgpd(...)` é usado (seta `personalDataProcessing=true`)
-- **THEN** o decorator persiste `LgpdAuditAccess` com `logOperationId` retornado pelo delegate
+- **WHEN** o contexto traz `operacao` LGPD e `legalBasis` explícitas
+- **THEN** `LgpdAuditService` persiste `LgpdAuditAccess` com o `logOperationId` do contexto
+- **AND** não infere base legal nem operação
 
 #### Scenario: Detecção via anotação LGPD (v4)
-- **WHEN** um `AuditRecord` genérico (sem flag explícita) corresponde a um tipo de DTO que carrega `@LgpdPersonalData` em algum campo
-- **THEN** o decorator/`LgpdAuditHandler` detecta via reflexão (`field.getAnnotation(LgpdPersonalData.class)`) e trata como `personalDataProcessing=true`
-- **AND** mapeia `operacao` (LGPD) e `legalBasis` do record para `LgpdAuditAccess`
+- **WHEN** o valor auditado de um `AuditContext` corresponde a um tipo de DTO que carrega `@LgpdPersonalData` em algum campo
+- **THEN** `LgpdAuditService.log(AuditContext)` detecta via `LgpdAnnotationScanner` e trata como `personalDataProcessing=true`
+- **AND** mapeia `operacao` (LGPD) e `legalBasis` do contexto (ou da anotação) para `LgpdAuditAccessDTO`
 
 #### Scenario: Anotações LGPD suportadas (v4)
 - **WHEN** o sistema processa um registro de auditoria
@@ -129,18 +109,18 @@ O sistema SHALL determinar `personalDataProcessing=true` para um `AuditRecord` q
   - `@LgpdDataSubjects` — categorias de titulares (CUSTOMER, EMPLOYEE, SUPPLIER, etc.)
   - `@LgpdInternationalTransfer` — transferência internacional Art. 33 (destinationCountry, hypothesis, safeguards)
   - `@LgpdAutomatedDecision` — decisão automatizada Art. 20 (description, criteria, affectsInterests)
-  - `@LgpdConsentAnnotation` — registra consentimento (purpose, version, granular, revocable, withdrawalMethod)
 
 #### Scenario: Estratégia DTOs-primeiro (Preferido)
 - **WHEN** detecção via anotação é usada
-- **THEN** prioriza anotações em DTOs/Records de serviço (`ia-core-security-service-model`: `LogOperationDTO`, `LogOperationDetailsDTO`, `ConsentRequestDTO`, `ConsentResponseDTO`, `ErasureRequestDTO`, `TransferRequestDTO`, `AccessRequestDTO`, `ConsentSearchRequestDTO`, `LogOperationDetailsDTO.OperationItemDetailsDTO`)
+- **THEN** prioriza anotações em DTOs/Records de serviço (`ia-core-security-service-model`)
 - **AND** entidades JPA recebem anotações apenas como **fallback** quando o dado pessoal não é exposto por DTO
 
 #### Scenario: Detecção via reflexão (LgpdAuditHandler / LgpdAuditSinkDecorator)
-- **WHEN** `personalDataProcessing` não está explícito no `AuditRecord`
-- **THEN** o handler resolve a classe do DTO via `record.type()` → `resolveDtoClass()`
-- **AND** percorre `dtoClass.getDeclaredFields()` verificando `field.isAnnotationPresent(LgpdPersonalData.class)`
+- **WHEN** `personalDataProcessing` não está explícito no contexto
+- **THEN** o serviço resolve a classe do valor auditado (`newValue` ou `oldValue`)
+- **AND** verifica campos anotados com `@LgpdPersonalData`/`@LgpdLegalBasis` via `LgpdAnnotationScanner`
 - **AND** se qualquer campo anotado, define `personalDataProcessing=true` e mapeia `operacao`/`legalBasis`
+- **AND** o `LgpdAuditSinkDecorator` citado no nome histórico não existe mais; a verificação está em `LgpdAuditService`
 
 ### Requirement: Estratégia DTOs-primeiro (D-07)
 
@@ -210,13 +190,26 @@ boolean hasLgpdPersonalDataAnnotation(Class<?> dtoClass) {
 
 ### Requirement: Integração do LgpdAuditService ao fluxo de CRUD seguro (coexistência com LogOperationService)
 
-O sistema SHALL fazer o `LgpdAuditService` participar do fluxo de CRUD seguro (`CrudSecuredBaseService`, `SaveSecuredBaseService`, `DeleteSecuredBaseService`) **sem substituir** o `LogOperationService`. A trilha técnica genérica continua sendo gravada por `LogOperationService.logInsert/logUpdate/logDelete` (intocada); o registro de conformidade LGPD (`LgpdAuditAccess`) é gravado adicionalmente quando o dado envolvido for pessoal.
+O sistema SHALL fazer o `LgpdAuditService` participar do fluxo de CRUD seguro **sem substituir** o `LogOperationService`: a trilha técnica continua sendo gravada por `LogOperationService.log(AuditContext)` e o `LgpdAuditHandler` delega a `LgpdAuditService.log(AuditContext)` a gravação adicional do registro LGPD quando o dado envolvido for pessoal.
 
 #### Scenario: Duas trilhas coexistem
 - **WHEN** uma operação de CRUD seguro (save/delete) é executada sobre entidade com dado pessoal
-- **THEN** `LogOperationService` grava a trilha genérica em `LOG_OPERATION` (via `CrudSecuredBaseService` inalterado)
-- **AND** `LgpdAuditService`, via `AuditSink` decorado (`LgpdAuditSinkDecorator`), grava adicionalmente `LgpdAuditAccess` com `logOperationId` apontando para o `LogOperation` correspondente
+- **THEN** `LogOperationHandler`/`LogOperationService` grava a trilha genérica em `LOG_OPERATION` e produz o `logOperationId`
+- **AND** `LgpdAuditHandler` delega a `LgpdAuditService`, que grava adicionalmente `LgpdAuditAccess` com `logOperationId` apontando para o `LogOperation` correspondente
 
 #### Scenario: Operação sem dado pessoal
 - **WHEN** uma operação de CRUD seguro não trata dado pessoal (sem anotação `@LgpdPersonalData` no DTO/entidade envolvido)
 - **THEN** somente `LogOperation` é gravado; nenhuma linha é criada em `LGPD_AUDIT_ACCESS`
+
+### Requirement: Ponto único de escrita da trilha técnica no LogOperationService
+
+O `LogOperationService` SHALL expor apenas o processamento a partir do `AuditContext` (`log(AuditContext)`), que serializa `oldValue`/`newValue` e persiste o `LogOperation`. O pipeline legado de listeners (`logBeforeSave`, `logAfterSave`, `logBeforeDelete`, `logAfterDelete`, `logInsert`, `logUpdate`, `logDelete`, `setUserDetails`, `setEvaluator`, `addOperationListener`, `LogOperationEnum` e constantes de parâmetros) SHALL NOT existir.
+
+#### Scenario: Escrita via contexto
+- **WHEN** o `LogOperationHandler` chama `log(AuditContext)` com a entidade auditada
+- **THEN** um `LogOperationDTO` é montado com operação, tipo, `valueId`, `oldValue`/`newValue` em JSON e usuário do contexto
+- **AND** é persistido pelo fluxo padrão do serviço, retornando o DTO salvo
+
+#### Scenario: Pipeline legado ausente
+- **WHEN** se procura por `logBeforeSave`, `logAfterSave`, `logBeforeDelete`, `logAfterDelete` ou `LogOperationEnum`
+- **THEN** nenhuma declaração ou chamador existe no código

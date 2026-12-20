@@ -21,12 +21,12 @@ Unificar os contratos de operacao CRUD espalhados em `Operation`/`OperationEnum`
 - Engenheiro de Software (implementa a unificacao e adapta classes de auditoria)
 - Arquiteto (valida a decisao de localizacao da interface em ia-core-model)
 
-## Pre-condicoes
+## Pré-condições
 - Modulo `ia-core-model` existe e e dependencia de `ia-core-security-model`, `ia-core-service` e `ia-core-security-service`
 - Interfaces `Operation`, `OperationEnum`, `EventType`, `CrudOperationType` ja existem no codigo
 - Classes `AuditHandler`, `AuditContext`, `ContextBuilder`, `DefaultContextBuilder`, `LogOperationHandler` ja existem e usam tipos concretos
 
-## Pos-condicoes
+## Pós-condições
 - Interface `OperationType` existe em `ia-core-model` (`com.ia.core.model.operation.OperationType`) com metodo `String value()`
 - Operacoes padronizadas: `READ`, `INSERT`, `DELETE`, `UPDATE`
 - `OperationEnum` implementa `OperationType`

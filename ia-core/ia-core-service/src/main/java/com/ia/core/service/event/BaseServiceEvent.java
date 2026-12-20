@@ -1,8 +1,8 @@
 package com.ia.core.service.event;
 
+import com.ia.core.model.operation.OperationType;
 import com.ia.core.service.dto.DTO;
 import org.springframework.context.ApplicationEvent;
-
 /**
  * Evento de domínio genérico para serviços.
  * <p>
@@ -19,7 +19,7 @@ public class BaseServiceEvent<D extends DTO<?>> extends ApplicationEvent {
   private static final long serialVersionUID = 1L;
 
   private final D dto;
-  private final EventType eventType;
+  private final OperationType eventType;
   private final Object data;
 
   /**
@@ -27,9 +27,9 @@ public class BaseServiceEvent<D extends DTO<?>> extends ApplicationEvent {
    *
    * @param source    Origem do evento (normalmente o serviço)
    * @param dto       DTO afetado pela operação
-   * @param eventType Tipo de evento
+   * @param eventType Tipo de evento conforme {@link OperationType}
    */
-  public BaseServiceEvent(Object source, D dto, EventType eventType) {
+  public BaseServiceEvent(Object source, D dto, OperationType eventType) {
     super(source);
     this.dto = dto;
     this.eventType = eventType;
@@ -41,10 +41,10 @@ public class BaseServiceEvent<D extends DTO<?>> extends ApplicationEvent {
    *
    * @param source    Origem do evento
    * @param dto       DTO afetado
-   * @param eventType Tipo de evento
+   * @param eventType Tipo de evento conforme {@link OperationType}
    * @param data      Dados adicionais do evento
    */
-  public BaseServiceEvent(Object source, D dto, EventType eventType, Object data) {
+  public BaseServiceEvent(Object source, D dto, OperationType eventType, Object data) {
     super(source);
     this.dto = dto;
     this.eventType = eventType;
@@ -63,9 +63,9 @@ public class BaseServiceEvent<D extends DTO<?>> extends ApplicationEvent {
   /**
    * Retorna o tipo do evento.
    *
-   * @return Tipo do evento
+   * @return Tipo do evento conforme {@link OperationType}
    */
-  public EventType getEventType() {
+  public OperationType getEventType() {
     return eventType;
   }
 

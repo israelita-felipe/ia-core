@@ -1,5 +1,6 @@
 package com.ia.core.service.event;
 
+import com.ia.core.model.operation.OperationType;
 import com.ia.core.service.dto.DTO;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
@@ -36,7 +37,7 @@ class BaseServiceEventTest {
             // Dado
             Object source = new Object();
             TestDTO dto = new TestDTO();
-            EventType eventType = EventType.CRIADA;
+            OperationType eventType = () -> "CRIADA";
 
             // Quando
             BaseServiceEvent<TestDTO> event = new BaseServiceEvent<>(source, dto, eventType);
@@ -60,7 +61,7 @@ class BaseServiceEventTest {
             // Dado
             Object source = new Object();
             TestDTO dto = new TestDTO();
-            EventType eventType = EventType.ATUALIZADA;
+            OperationType eventType = () -> "ATUALIZADA";
             Object data = "dados adicionais";
 
             // Quando
@@ -84,7 +85,7 @@ class BaseServiceEventTest {
         void deveRetornarODTO() {
             // Dado
             TestDTO dto = new TestDTO();
-            BaseServiceEvent<TestDTO> event = new BaseServiceEvent<>(new Object(), dto, EventType.CRIADA);
+            BaseServiceEvent<TestDTO> event = new BaseServiceEvent<>(new Object(), dto, () -> "CRIADA");
 
             // Quando
             TestDTO result = event.getDto();
@@ -102,11 +103,11 @@ class BaseServiceEventTest {
         @DisplayName("Deve retornar o tipo do evento")
         void deveRetornarOTipoDoEvento() {
             // Dado
-            EventType eventType = EventType.EXCLUIDA;
+            OperationType eventType = () -> "EXCLUIDA";
             BaseServiceEvent<TestDTO> event = new BaseServiceEvent<>(new Object(), new TestDTO(), eventType);
 
             // Quando
-            EventType result = event.getEventType();
+            OperationType result = event.getEventType();
 
             // Então
             assertThat(result).isEqualTo(eventType);
@@ -121,7 +122,7 @@ class BaseServiceEventTest {
         @DisplayName("Deve retornar true quando tem dados")
         void deveRetornarTrueQuandoTemDados() {
             // Dado
-            BaseServiceEvent<TestDTO> event = new BaseServiceEvent<>(new Object(), new TestDTO(), EventType.CRIADA, "data");
+            BaseServiceEvent<TestDTO> event = new BaseServiceEvent<>(new Object(), new TestDTO(), () -> "CRIADA", "data");
 
             // Quando
             boolean result = event.hasData();
@@ -134,7 +135,7 @@ class BaseServiceEventTest {
         @DisplayName("Deve retornar false quando não tem dados")
         void deveRetornarFalseQuandoNaoTemDados() {
             // Dado
-            BaseServiceEvent<TestDTO> event = new BaseServiceEvent<>(new Object(), new TestDTO(), EventType.CRIADA);
+            BaseServiceEvent<TestDTO> event = new BaseServiceEvent<>(new Object(), new TestDTO(), () -> "CRIADA");
 
             // Quando
             boolean result = event.hasData();
@@ -154,7 +155,7 @@ class BaseServiceEventTest {
             // Dado
             Object source = new Object();
             TestDTO dto = new TestDTO();
-            BaseServiceEvent<TestDTO> event = new BaseServiceEvent<>(source, dto, EventType.CRIADA, "data");
+            BaseServiceEvent<TestDTO> event = new BaseServiceEvent<>(source, dto, () -> "CRIADA", "data");
 
             // Quando
             String result = event.toString();

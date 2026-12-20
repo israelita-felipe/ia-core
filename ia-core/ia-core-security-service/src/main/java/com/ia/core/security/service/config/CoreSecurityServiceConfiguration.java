@@ -9,6 +9,7 @@ import com.ia.core.security.service.model.functionality.FunctionalityManager;
 import com.ia.core.security.service.model.functionality.FunctionalityMapper;
 import com.ia.core.security.service.model.functionality.HasFunctionality;
 import com.ia.core.security.service.lgpd.LgpdAuditHandler;
+import com.ia.core.security.service.lgpd.LgpdAuditService;
 import com.ia.core.security.service.lgpd.AuditHandlerChain;
 import com.ia.core.security.service.lgpd.ContextBuilder;
 import com.ia.core.security.service.lgpd.DefaultContextBuilder;
@@ -21,7 +22,6 @@ import com.ia.core.service.mapper.BaseEntityMapper;
 import com.ia.core.security.service.log.operation.LogOperationService;
 import com.ia.core.security.service.log.operation.UserDetailsConsumer;
 import com.ia.core.security.service.log.port.LogOperationRepositoryPort;
-import com.ia.core.security.service.lgpd.LgpdAuditAccessRepository;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Bean;
@@ -69,11 +69,11 @@ public abstract class CoreSecurityServiceConfiguration {
     }
 
     @Bean
-    LgpdAuditHandler lgpdAuditHandler(LgpdAuditAccessRepository lgpdAuditAccessRepository,
+    LgpdAuditHandler lgpdAuditHandler(LgpdAuditService lgpdAuditService,
                                       AuditHandlerChain auditHandlerChain) {
         log.info("INICIALIZANDO LGPD AUDIT HANDLER");
         // Auto-registra-se na cadeia ao ser construído (ver LgpdAuditHandler)
-        return new LgpdAuditHandler(lgpdAuditAccessRepository, auditHandlerChain);
+        return new LgpdAuditHandler(lgpdAuditService, auditHandlerChain);
     }
 
     @Bean

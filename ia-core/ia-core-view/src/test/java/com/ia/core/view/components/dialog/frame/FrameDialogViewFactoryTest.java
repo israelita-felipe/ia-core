@@ -15,10 +15,12 @@ class FrameDialogViewFactoryTest {
   @DisplayName("Deve mockar FrameDialogViewFactory e verificar chamada a show()")
   void deveMockarFrameDialogViewFactory() {
     FrameDialogViewFactory factory = mock(FrameDialogViewFactory.class);
+    // Method reference cria uma nova lambda a cada uso; reutiliza a mesma instância
+    DownloadHandler handler = DownloadEvent::inline;
 
-    factory.show("Título", DownloadEvent::inline);
+    factory.show("Título", handler);
 
-    verify(factory, times(1)).show("Título", DownloadEvent::inline);
+    verify(factory, times(1)).show("Título", handler);
     verify(factory, times(1)).show(anyString(), any(DownloadHandler.class));
 
     assertNotNull(factory);

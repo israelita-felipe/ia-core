@@ -1,5 +1,6 @@
 package com.ia.core.security.model;
 
+import com.ia.core.model.operation.OperationType;
 import com.ia.core.security.model.authentication.JwtToken;
 import com.ia.core.security.model.authentication.TokenValidationResult;
 import com.ia.core.security.model.functionality.OperationEnum;
@@ -126,7 +127,7 @@ class SecurityValueObjectContractTest {
     @Test
     @DisplayName("Deve implementar Operation")
     void deveImplementarOperation() {
-      assertThat(OperationEnum.CREATE).isInstanceOf(com.ia.core.security.model.functionality.Operation.class);
+      assertThat(OperationEnum.CREATE).isInstanceOf(OperationType.class);
     }
   }
 

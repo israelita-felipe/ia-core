@@ -1,6 +1,6 @@
 package com.ia.core.security.model.privilege;
 
-import com.ia.core.security.model.functionality.Operation;
+import com.ia.core.model.operation.OperationType;
 import com.ia.core.security.model.functionality.OperationEnum;
 
 import java.util.Arrays;
@@ -38,7 +38,7 @@ public enum PrivilegeType {
      */
     SYSTEM(1) {
         @Override
-        public Set<Operation> getOperations() {
+        public Set<OperationType> getOperations() {
             return Set.of(OperationEnum.values());
         }
     },
@@ -55,7 +55,7 @@ public enum PrivilegeType {
      */
     USER(2) {
         @Override
-        public Set<Operation> getOperations() {
+        public Set<OperationType> getOperations() {
             return Set.of();
         }
     };
@@ -147,5 +147,5 @@ public enum PrivilegeType {
      * @return conjunto de operações permitidas, nunca null. Pode ser um conjunto vazio
      * se nenhuma operação específica estiver associada a este tipo
      */
-    public abstract Set<Operation> getOperations();
+    public abstract Set<OperationType> getOperations();
 }

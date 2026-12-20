@@ -1,14 +1,17 @@
 package com.ia.core.security.service.lgpd;
 
 import com.ia.core.model.operation.OperationType;
+import com.ia.core.security.model.functionality.OperationEnum;
 import com.ia.core.security.model.log.operation.LogOperation;
 import com.ia.core.security.service.log.operation.LogOperationService;
 import com.ia.core.security.service.log.port.LogOperationRepositoryPort;
+import com.ia.core.security.service.model.log.operation.LogOperationDTO;
 import com.ia.core.service.dto.entity.BaseEntityDTO;
 import org.springframework.core.Ordered;
 import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 
+import java.io.Serializable;
 import java.util.Map;
 
 /**
@@ -59,24 +62,29 @@ public class LogOperationHandler implements AuditHandler {
 
     /**
      * Processa o contexto de auditoria gravando a trilha técnica genérica.
+     * <p>
+     * Delega para {@link LogOperationService#log(AuditContext)} que constrói
+     * o {@link LogOperationDTO} a partir do contexto (usando oldValue/newValue
+     * com a semântica: INSERT=newValue, UPDATE=oldValue+newValue, DELETE=oldValue)
+     * e persiste na mesma transação.
      *
      * @param context contexto de auditoria com dados da operação
      * @return {@code true} para continuar a cadeia
      */
     @Override
-    public boolean handle(AuditContext context) {
-        OperationType operation = context.getOperationType();
-        if (operation != null && context.getDto() instanceof BaseEntityDTO<?>) {
-            Map<String, Object> param = context.getUserDetails();
-            BaseEntityDTO<?> dto = (BaseEntityDTO<?>) context.getDto();
-            String opValue = operation.value();
-            if (OperationType.INSERT.equals(opValue) || "CREATE".equals(opValue) || "CREATED".equals(opValue)) {
-                this.logOperationService.logInsert(param, dto);
-            } else if (OperationType.UPDATE.equals(opValue) || "UPDATED".equals(opValue)) {
-                this.logOperationService.logUpdate(param, dto);
-            } else if (OperationType.DELETE.equals(opValue) || "DELETED".equals(opValue)) {
-                this.logOperationService.logDelete(param, dto);
-            }
+    public <D extends Serializable> boolean handle(AuditContext<D> context) {
+        // Usa newValue como referência principal (entidade inserida/atualizada)
+        // ou oldValue (entidade excluída) para determinar se há entidade a logar
+        Object reference = context.getNewValue() != null ? context.getNewValue() : context.getOldValue();
+        if (reference == null) {
+            return false;
+        }
+
+        // Delega para o LogOperationService que serializa oldValue/newValue
+        // para JSON e persiste o LogOperation
+        LogOperationDTO log = logOperationService.log(context);
+        if (log != null) {
+            context.setLogOperationId(log.getId());
         }
         return true;
     }

@@ -1,6 +1,6 @@
 package com.ia.core.security.service.model.authorization;
 
-import com.ia.core.security.model.functionality.Operation;
+import com.ia.core.model.operation.OperationType;
 import com.ia.core.security.model.functionality.OperationEnum;
 import com.ia.core.security.service.model.functionality.HasFunctionality;
 import com.ia.core.service.dto.request.SearchRequestDTO;
@@ -55,7 +55,7 @@ public interface CoreSecurityAuthorizationManager {
     /**
      * Verifica permissão baseado em funcionalidade.
      */
-    default boolean check(HasFunctionality root, Operation operation,
+    default boolean check(HasFunctionality root, OperationType operation,
                           Object object) {
         if (isEnabledAll()) {
             return true;
