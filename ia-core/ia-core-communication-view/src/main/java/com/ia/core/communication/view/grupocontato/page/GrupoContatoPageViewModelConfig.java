@@ -34,6 +34,9 @@ public class GrupoContatoPageViewModelConfig extends PageViewModelConfig<GrupoCo
     return new GrupoContatoFormViewModelConfig(readOnly, grupoContatoManager);
   }
 
+  /**
+   * @return grupo contato gerenciador
+   */
   public GrupoContatoManager getGrupoContatoManager() {
     return grupoContatoManager;
   }

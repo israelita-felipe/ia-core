@@ -10,7 +10,6 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.ai.tool.annotation.Tool;
 import org.springframework.ai.tool.annotation.ToolParam;
-import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.stereotype.Component;
 
 import java.util.HashMap;
@@ -82,6 +81,12 @@ public class TelegramService implements MensagemProvider {
     return credenciais;
   }
 
+  /**
+   * Envia uma mensagem de texto pelo Telegram.
+   *
+   * @param mensagem dados da mensagem
+   * @return resultado do envio
+   */
   @Tool(description = "Envia uma mensagem de texto via Telegram Bot API para um destinatário específico. " +
              "Utiliza o campo telefoneDestinatario como chat_id do Telegram e corpoMensagem como conteúdo da mensagem. " +
              "Suporta modo de parseamento configurável (texto ou HTML). " +
@@ -133,6 +138,12 @@ public class TelegramService implements MensagemProvider {
     }
   }
 
+  /**
+   * Envia uma mensagem HTML pelo Telegram.
+   *
+   * @param mensagem dados da mensagem
+   * @return resultado do envio
+   */
   @Tool(description = "Envia uma mensagem em formato HTML via Telegram Bot API para um destinatário específico. " +
              "Suporta formatação HTML rica no corpo da mensagem (negrito, itálico, links, etc.). " +
              "Utiliza o campo telefoneDestinatario como chat_id do Telegram e corpoMensagem como conteúdo HTML. " +
@@ -215,6 +226,12 @@ public class TelegramService implements MensagemProvider {
    * Envia mensagem usando o chat padrão configurado.
    *
    * @param mensagem mensagem a ser enviada
+   * @return resultado do envio
+   */
+  /**
+   * Envia uma mensagem para o chat padrão do Telegram.
+   *
+   * @param mensagem dados da mensagem
    * @return resultado do envio
    */
   @Tool(description = "Envia uma mensagem via Telegram para o chat padrão configurado no sistema. " +

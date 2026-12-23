@@ -1,6 +1,5 @@
 package com.ia.core.communication.service.modelomensagem.adapter;
 
-import com.ia.core.service.port.RepositoryPort;
 import com.ia.core.communication.model.mensagem.ModeloMensagem;
 import com.ia.core.communication.service.modelomensagem.ModeloMensagemRepository;
 import com.ia.core.communication.service.modelomensagem.port.ModeloMensagemRepositoryPort;
@@ -68,4 +67,14 @@ public class ModeloMensagemJpaRepositoryAdapter implements ModeloMensagemReposit
     public ModeloMensagemRepository getJpaRepository() {
         return jpaRepository;
     }
+
+  @Override
+  public Optional<ModeloMensagem> findByNome(String nome) {
+    return jpaRepository.findByNome(nome);
+  }
+
+  @Override
+  public List<ModeloMensagem> findAtivos() {
+    return jpaRepository.findByAtivoTrue();
+  }
 }

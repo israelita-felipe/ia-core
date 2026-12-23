@@ -26,6 +26,12 @@ public class ResultadoEnvio {
   private String erro;
   private LocalDateTime timestamp;
 
+  /**
+   * Executa sucesso.
+   *
+   * @param messageId parâmetro messageId
+   * @return sucesso
+   */
   public static ResultadoEnvio sucesso(String messageId) {
     return ResultadoEnvio.builder()
         .sucesso(true)
@@ -34,6 +40,12 @@ public class ResultadoEnvio {
         .build();
   }
 
+  /**
+   * Cria um resultado de falha.
+   *
+   * @param erro descrição do erro
+   * @return resultado de falha
+   */
   public static ResultadoEnvio falha(String erro) {
     return ResultadoEnvio.builder()
         .sucesso(false)

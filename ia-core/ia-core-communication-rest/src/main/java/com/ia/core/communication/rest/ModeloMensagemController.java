@@ -2,9 +2,7 @@ package com.ia.core.communication.rest;
 
 import com.ia.core.communication.model.mensagem.ModeloMensagem;
 import com.ia.core.communication.service.model.modelomensagem.dto.ModeloMensagemDTO;
-import com.ia.core.communication.service.modelomensagem.ModeloMensagemService;
-import com.ia.core.resilience4j.annotation.Resilient;
-import com.ia.core.resilience4j.profile.ResilienceProfile;
+
 import com.ia.core.rest.control.DefaultBaseController;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
@@ -17,9 +15,14 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
 
 import java.util.Map;
+import com.ia.core.communication.service.model.modelomensagem.ModeloMensagemUseCase;
 
 // Usando a constante do BaseController para o nome do esquema de segurança JWT
 
@@ -37,13 +40,13 @@ public class ModeloMensagemController
     private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(ModeloMensagemController.class);
 
 
-  public ModeloMensagemController(ModeloMensagemService modeloMensagemService) {
+  public ModeloMensagemController(ModeloMensagemUseCase modeloMensagemService) {
     super(modeloMensagemService);
   }
 
   @Override
-  public ModeloMensagemService getService() {
-    return (ModeloMensagemService) super.getService();
+  public ModeloMensagemUseCase getService() {
+    return (ModeloMensagemUseCase) super.getService();
   }
 
    /**
@@ -53,6 +56,14 @@ public class ModeloMensagemController
     * @param parametros mapa de parâmetros para substituição no template
     * @param request    requisição HTTP
     * @return corpo da mensagem com os parâmetros aplicados
+    */
+   /**
+    * Executa aplicar template.
+    *
+    * @param id identificador
+    * @param parametros parâmetro parametros
+    * @param request requisição
+    * @return aplicar template
     */
    @Operation(
        summary = "Aplica template de mensagem",

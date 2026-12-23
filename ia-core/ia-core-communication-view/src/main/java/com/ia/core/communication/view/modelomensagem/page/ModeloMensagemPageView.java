@@ -9,16 +9,13 @@ import com.ia.core.communication.view.grupocontato.GrupoContatoManager;
 import com.ia.core.communication.view.modelomensagem.ModeloMensagemManager;
 import com.ia.core.communication.view.modelomensagem.form.ModeloMensagemFormView;
 import com.ia.core.communication.view.modelomensagem.list.ModeloMensagemListView;
-import com.ia.core.view.components.dialog.confirm.ConfirmDialogViewFactory;
 import com.ia.core.view.components.form.IFormView;
 import com.ia.core.view.components.form.viewModel.IFormViewModel;
 import com.ia.core.view.components.list.IListView;
 import com.ia.core.view.components.list.viewModel.IListViewModel;
 import com.ia.core.view.components.page.PageView;
 import com.ia.core.view.components.page.viewModel.IPageViewModel.PageAction;
-import com.ia.core.view.help.dialog.HelpDialogViewFactory;
 import com.ia.core.view.utils.DataProviderFactory;
-import com.ia.core.view.utils.ReportUtils;
 import com.vaadin.flow.component.combobox.ComboBox;
 import com.vaadin.flow.component.confirmdialog.ConfirmDialog;
 import com.vaadin.flow.component.icon.VaadinIcon;
@@ -209,14 +206,23 @@ public class ModeloMensagemPageView extends PageView<ModeloMensagemDTO> {
     return super.getViewModel().cast();
   }
 
+  /**
+   * @return modelo mensagem gerenciador
+   */
   protected ModeloMensagemManager getModeloMensagemManager() {
     return getViewModel().getConfig().getModeloMensagemManager();
   }
 
+  /**
+   * @return gerenciador de grupos de contato
+   */
   protected GrupoContatoManager getGrupoContatoManager() {
     return getViewModel().getConfig().getGrupoContatoManager();
   }
 
+  /**
+   * @return gerenciador de contato/mensagem
+   */
   protected ContatoMensagemManager getContatoMensagemManager() {
     return getViewModel().getConfig().getContatoMensagemManager();
   }

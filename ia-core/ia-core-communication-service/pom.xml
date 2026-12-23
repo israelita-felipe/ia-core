@@ -8,11 +8,21 @@
 		<artifactId>ia-core</artifactId>
 		<version>0.0.1-SNAPSHOT</version>
 	</parent>
+	<properties>
+		<coverage.minimum>0.85</coverage.minimum>
+	</properties>
   <groupId>com.ia.core</groupId>
 	<artifactId>ia-core-communication-service</artifactId>
 	<name>ia-core-communication-service</name>
 	<description>Serviços do módulo de comunicação</description>
 	<dependencies>
+		<dependency>
+			<groupId>com.tngtech.archunit</groupId>
+			<artifactId>archunit-junit5</artifactId>
+			<version>1.4.1</version>
+			<scope>test</scope>
+		</dependency>
+
 		<dependency>
 			<groupId>com.ia.core</groupId>
 			<artifactId>ia-core-communication-model</artifactId>

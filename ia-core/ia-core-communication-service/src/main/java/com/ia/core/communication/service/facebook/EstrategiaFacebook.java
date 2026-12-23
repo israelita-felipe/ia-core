@@ -9,6 +9,12 @@ import org.springframework.stereotype.Component;
 
 import java.time.LocalDateTime;
 
+/**
+ * Estratégia de envio pelo Facebook.
+ *
+ * @author Israel Araújo
+ * @since 1.0.0
+ */
 @Component
 public class EstrategiaFacebook extends EstrategiaEnvio {
     private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(EstrategiaFacebook.class);

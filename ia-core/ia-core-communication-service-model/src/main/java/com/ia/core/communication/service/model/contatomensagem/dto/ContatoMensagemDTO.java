@@ -7,6 +7,7 @@ import com.ia.core.communication.service.model.modelomensagem.dto.Variavel;
 import com.ia.core.communication.service.model.modelomensagem.dto.VariavelTemplate;
 import com.ia.core.service.dto.entity.AbstractBaseEntityDTO;
 import com.ia.core.service.dto.request.SearchRequestDTO;
+import com.ia.core.security.model.lgpd.annotations.LgpdPersonalData;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
@@ -59,9 +60,11 @@ public class ContatoMensagemDTO extends AbstractBaseEntityDTO<ContatoMensagem> i
 
     @NotBlank(message = ContatoMensagemTranslator.VALIDATION.TELEFONE_NOT_BLANK)
     @Size(max = 20, message = ContatoMensagemTranslator.VALIDATION.TELEFONE_SIZE)
+    @LgpdPersonalData(description = "Telefone do contato", category = LgpdPersonalData.Category.CONTACT)
     private String telefone;
 
     @Size(max = 100, message = ContatoMensagemTranslator.VALIDATION.NOME_SIZE)
+    @LgpdPersonalData(description = "Nome do contato", category = LgpdPersonalData.Category.IDENTIFICATION)
     private String nome;
 
     @Override
@@ -93,6 +96,9 @@ public class ContatoMensagemDTO extends AbstractBaseEntityDTO<ContatoMensagem> i
         public static final String TELEFONE = "telefone";
         public static final String NOME = "nome";
 
+        /**
+         * @return todos os nomes de campos deste DTO
+         */
         public static Set<String> values() {
             var baseValues = AbstractBaseEntityDTO.CAMPOS.values();
             var currentValues = Set.of(GRUPO_CONTATO, TELEFONE, NOME);

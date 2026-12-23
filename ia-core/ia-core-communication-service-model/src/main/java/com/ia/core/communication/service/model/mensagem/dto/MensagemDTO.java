@@ -8,10 +8,12 @@ import com.ia.core.communication.service.model.modelomensagem.dto.Variavel;
 import com.ia.core.communication.service.model.modelomensagem.dto.VariavelTemplate;
 import com.ia.core.service.dto.entity.AbstractBaseEntityDTO;
 import com.ia.core.service.dto.request.SearchRequestDTO;
+import com.ia.core.security.model.lgpd.annotations.LgpdPersonalData;
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
+import com.ia.core.service.dto.TextLimits;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -70,6 +72,7 @@ public class MensagemDTO
     @Schema(description = "Telefone do destinatário",
             example = "+5511999999999",
             required = true)
+    @LgpdPersonalData(description = "Telefone do destinatario", category = LgpdPersonalData.Category.CONTACT)
     private String telefoneDestinatario;
 
     /**
@@ -81,6 +84,7 @@ public class MensagemDTO
      */
     @Size(max = 200, message = MensagemTranslator.VALIDATION.NOME_DESTINATARIO_SIZE)
     @Schema(description = "Nome do destinatário", example = "João Silva")
+    @LgpdPersonalData(description = "Nome do destinatario", category = LgpdPersonalData.Category.IDENTIFICATION)
     private String nomeDestinatario;
 
     /**
@@ -103,6 +107,7 @@ public class MensagemDTO
     @Schema(description = "Corpo da mensagem",
             example = "Olá, esta é uma mensagem de teste",
             required = true)
+    @Size(max = TextLimits.MESSAGE_BODY)
     private String corpoMensagem;
 
     /**
@@ -203,6 +208,7 @@ public class MensagemDTO
     @Size(max = 2000, message = MensagemTranslator.VALIDATION.CREDENCIAIS_SIZE)
     @Schema(description = "Credenciais dinâmicas da plataforma (JSON opcional)",
             example = "{\"accessToken\":\"...\",\"phoneNumberId\":\"...\"}")
+    @LgpdPersonalData(description = "Credenciais de envio", category = LgpdPersonalData.Category.ONLINE)
     private String credenciais;
 
     /**
@@ -303,13 +309,13 @@ public class MensagemDTO
      */
     @Override
     public Map<Variavel, Object> getContext() {
-        return Map.of(
-            VariavelTemplate.TELEFONE, telefoneDestinatario,
-            VariavelTemplate.NOME, nomeDestinatario,
-            VariavelTemplate.CORPO_MENSAGEM, corpoMensagem,
-            VariavelTemplate.DATA_ENVIO, dataEnvio,
-            VariavelTemplate.STATUS, statusMensagem
-        );
+        Map<Variavel, Object> contexto = new java.util.LinkedHashMap<>();
+        contexto.put(VariavelTemplate.TELEFONE, telefoneDestinatario);
+        contexto.put(VariavelTemplate.NOME, nomeDestinatario);
+        contexto.put(VariavelTemplate.CORPO_MENSAGEM, corpoMensagem);
+        contexto.put(VariavelTemplate.DATA_ENVIO, dataEnvio);
+        contexto.put(VariavelTemplate.STATUS, statusMensagem);
+        return java.util.Collections.unmodifiableMap(contexto);
     }
 
     /**

@@ -42,6 +42,12 @@ public class SmsService
    * @param mensagem mensagem a ser enviada
    * @return resultado do envio
    */
+  /**
+   * Envia um SMS.
+   *
+   * @param mensagem dados da mensagem
+   * @return resultado do envio
+   */
   @Tool(description = "Envia uma mensagem SMS para um destinatário usando o provedor configurado (ex: Twilio). " +
              "Utiliza o campo telefoneDestinatario como número de telefone e corpoMensagem como conteúdo da mensagem. " +
              "Suporta múltiplos providers de SMS configurados no sistema. " +

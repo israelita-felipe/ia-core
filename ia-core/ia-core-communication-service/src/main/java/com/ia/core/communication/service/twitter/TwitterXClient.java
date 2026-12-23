@@ -9,6 +9,12 @@ import org.springframework.web.bind.annotation.RequestHeader;
 
 import java.util.Map;
 
+/**
+ * Cliente Feign da API do X (Twitter).
+ *
+ * @author Israel Araújo
+ * @since 1.0.0
+ */
 @FeignClient(name = "twitterXClient", url = "${twitter-x.api-url:https://api.twitter.com}")
 public interface TwitterXClient {
 

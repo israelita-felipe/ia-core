@@ -2,6 +2,8 @@ package com.ia.core.communication.service.grupocontato.port;
 
 import com.ia.core.communication.model.contato.GrupoContato;
 import com.ia.core.service.port.RepositoryPort;
+import java.util.List;
+import java.util.Optional;
 
 /**
  * Porta de persistência para GrupoContato.
@@ -15,4 +17,7 @@ import com.ia.core.service.port.RepositoryPort;
  */
 public interface GrupoContatoRepositoryPort extends RepositoryPort<GrupoContato, Long> {
 
+
+  Optional<GrupoContato> findByNome(String nome);
+  List<GrupoContato> findAtivos();
 }

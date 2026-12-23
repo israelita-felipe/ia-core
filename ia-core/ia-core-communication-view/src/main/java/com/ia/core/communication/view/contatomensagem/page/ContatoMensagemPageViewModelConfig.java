@@ -36,6 +36,9 @@ public class ContatoMensagemPageViewModelConfig
     return new ContatoMensagemFormViewModelConfig(readOnly, contatoMensagemManager);
   }
 
+  /**
+   * @return contato mensagem gerenciador
+   */
   public ContatoMensagemManager getContatoMensagemManager() {
     return contatoMensagemManager;
   }

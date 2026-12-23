@@ -3,9 +3,9 @@ package com.ia.core.communication.service.mensagem;
 import com.ia.core.communication.model.mensagem.Mensagem;
 import com.ia.core.communication.service.model.mensagem.dto.MensagemDTO;
 import com.ia.core.communication.service.estrategia.EstrategiaEnvioFactory;
-import com.ia.core.communication.service.grupocontato.GrupoContatoRepository;
-import com.ia.core.communication.service.contatomensagem.ContatoMensagemRepository;
-import com.ia.core.communication.service.modelomensagem.ModeloMensagemRepository;
+import com.ia.core.communication.service.grupocontato.port.GrupoContatoRepositoryPort;
+import com.ia.core.communication.service.contatomensagem.port.ContatoMensagemRepositoryPort;
+import com.ia.core.communication.service.modelomensagem.port.ModeloMensagemRepositoryPort;
 import com.ia.core.communication.service.model.modelomensagem.dto.ProcessadorVariaveis;
 import com.ia.core.communication.service.contatomensagem.ContatoMensagemMapper;
 import com.ia.core.security.service.authorization.CoreAuthorizationManager;
@@ -15,7 +15,7 @@ import com.ia.core.security.service.lgpd.LgpdAuditHandler;
 import com.ia.core.security.service.log.operation.LogOperationService;
 import com.ia.core.service.mapper.Mapper;
 import com.ia.core.service.mapper.SearchRequestMapper;
-import com.ia.core.service.repository.BaseEntityRepository;
+import com.ia.core.communication.service.mensagem.port.MensagemRepositoryPort;
 import com.ia.core.service.translator.Translator;
 import com.ia.core.service.validators.IServiceValidator;
 import org.junit.jupiter.api.BeforeEach;
@@ -41,7 +41,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 @DisplayName("MensagemService - Configuração e Métodos Básicos")
 class MensagemServiceConfigTest {
 
-    private BaseEntityRepository<Mensagem> repository;
+    private MensagemRepositoryPort repository;
     private Mapper<Mensagem, MensagemDTO> mapper;
     private SearchRequestMapper searchRequestMapper;
     private Translator translator;
@@ -53,9 +53,9 @@ class MensagemServiceConfigTest {
     private ApplicationEventPublisher eventPublisher;
     private IServiceValidator<MensagemDTO> validator;
     private EstrategiaEnvioFactory estrategiaEnvioFactory;
-    private GrupoContatoRepository grupoContatoRepository;
-    private ContatoMensagemRepository contatoMensagemRepository;
-    private ModeloMensagemRepository modeloMensagemRepository;
+    private GrupoContatoRepositoryPort grupoContatoRepository;
+    private ContatoMensagemRepositoryPort contatoMensagemRepository;
+    private ModeloMensagemRepositoryPort modeloMensagemRepository;
     private ProcessadorVariaveis processadorVariaveis;
     private ContatoMensagemMapper contatoMensagemMapper;
 
@@ -63,7 +63,7 @@ class MensagemServiceConfigTest {
 
     @BeforeEach
     void setUp() {
-        repository = (BaseEntityRepository<Mensagem>) Mockito.mock(BaseEntityRepository.class);
+        repository = Mockito.mock(MensagemRepositoryPort.class);
         mapper = (Mapper<Mensagem, MensagemDTO>) Mockito.mock(Mapper.class);
         searchRequestMapper = Mockito.mock(SearchRequestMapper.class);
         translator = Mockito.mock(Translator.class);
@@ -75,9 +75,9 @@ class MensagemServiceConfigTest {
         eventPublisher = Mockito.mock(ApplicationEventPublisher.class);
         validator = (IServiceValidator<MensagemDTO>) Mockito.mock(IServiceValidator.class);
         estrategiaEnvioFactory = Mockito.mock(EstrategiaEnvioFactory.class);
-        grupoContatoRepository = Mockito.mock(GrupoContatoRepository.class);
-        contatoMensagemRepository = Mockito.mock(ContatoMensagemRepository.class);
-        modeloMensagemRepository = Mockito.mock(ModeloMensagemRepository.class);
+        grupoContatoRepository = Mockito.mock(GrupoContatoRepositoryPort.class);
+        contatoMensagemRepository = Mockito.mock(ContatoMensagemRepositoryPort.class);
+        modeloMensagemRepository = Mockito.mock(ModeloMensagemRepositoryPort.class);
         processadorVariaveis = Mockito.mock(ProcessadorVariaveis.class);
         contatoMensagemMapper = Mockito.mock(ContatoMensagemMapper.class);
 
@@ -153,7 +153,7 @@ class MensagemServiceConfigTest {
         @DisplayName("Deve retornar grupoContatoRepository")
         void deveRetornarGrupoContatoRepository() {
             // Quando
-            GrupoContatoRepository result = service.getGrupoContatoRepository();
+            GrupoContatoRepositoryPort result = service.getGrupoContatoRepository();
 
             // Então
             assertThat(result).isEqualTo(grupoContatoRepository);
@@ -163,7 +163,7 @@ class MensagemServiceConfigTest {
         @DisplayName("Deve retornar contatoMensagemRepository")
         void deveRetornarContatoMensagemRepository() {
             // Quando
-            ContatoMensagemRepository result = service.getContatoMensagemRepository();
+            ContatoMensagemRepositoryPort result = service.getContatoMensagemRepository();
 
             // Então
             assertThat(result).isEqualTo(contatoMensagemRepository);
@@ -173,7 +173,7 @@ class MensagemServiceConfigTest {
         @DisplayName("Deve retornar modeloMensagemRepository")
         void deveRetornarModeloMensagemRepository() {
             // Quando
-            ModeloMensagemRepository result = service.getModeloMensagemRepository();
+            ModeloMensagemRepositoryPort result = service.getModeloMensagemRepository();
 
             // Então
             assertThat(result).isEqualTo(modeloMensagemRepository);
@@ -260,15 +260,15 @@ class MensagemServiceConfigTest {
         }
 
         // Expor métodos protegidos para teste
-        protected GrupoContatoRepository getGrupoContatoRepository() {
+        protected GrupoContatoRepositoryPort getGrupoContatoRepository() {
             return super.getGrupoContatoRepository();
         }
 
-        protected ContatoMensagemRepository getContatoMensagemRepository() {
+        protected ContatoMensagemRepositoryPort getContatoMensagemRepository() {
             return super.getContatoMensagemRepository();
         }
 
-        protected ModeloMensagemRepository getModeloMensagemRepository() {
+        protected ModeloMensagemRepositoryPort getModeloMensagemRepository() {
             return super.getModeloMensagemRepository();
         }
 

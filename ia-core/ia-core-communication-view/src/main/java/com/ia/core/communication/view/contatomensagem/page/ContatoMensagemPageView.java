@@ -4,15 +4,12 @@ import com.ia.core.communication.service.model.contatomensagem.dto.ContatoMensag
 import com.ia.core.communication.view.contatomensagem.ContatoMensagemManager;
 import com.ia.core.communication.view.contatomensagem.form.ContatoMensagemFormView;
 import com.ia.core.communication.view.contatomensagem.list.ContatoMensagemListView;
-import com.ia.core.view.components.dialog.confirm.ConfirmDialogViewFactory;
 import com.ia.core.view.components.form.IFormView;
 import com.ia.core.view.components.form.viewModel.IFormViewModel;
 import com.ia.core.view.components.list.IListView;
 import com.ia.core.view.components.list.viewModel.IListViewModel;
 import com.ia.core.view.components.page.PageView;
 import com.ia.core.view.components.page.viewModel.IPageViewModel.PageAction;
-import com.ia.core.view.help.dialog.HelpDialogViewFactory;
-import com.ia.core.view.utils.ReportUtils;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -60,6 +57,9 @@ public class ContatoMensagemPageView
     return super.getViewModel().cast();
   }
 
+  /**
+   * @return contato mensagem gerenciador
+   */
   protected ContatoMensagemManager getContatoMensagemManager() {
     return getViewModel().getConfig().getContatoMensagemManager();
   }

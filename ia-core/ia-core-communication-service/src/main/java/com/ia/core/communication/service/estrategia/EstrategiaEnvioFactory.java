@@ -11,6 +11,12 @@ import com.ia.core.communication.service.whatsapp.EstrategiaWhatsApp;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
+/**
+ * Fábrica de estratégias de envio por canal.
+ *
+ * @author Israel Araújo
+ * @since 1.0.0
+ */
 @RequiredArgsConstructor
 @Component
 public class EstrategiaEnvioFactory {
@@ -32,6 +38,12 @@ public class EstrategiaEnvioFactory {
   /** Estratégia de envio para Instagram */
   private final EstrategiaInstagram estrategiaInstagram;
 
+  /**
+   * Cria a estratégia do canal informado.
+   *
+   * @param tipoCanal canal de envio
+   * @return estratégia correspondente
+   */
   public EstrategiaEnvio criarEstrategia(TipoCanal tipoCanal) {
     log.debug("Criando estratégia para o canal: {}", tipoCanal);
 
@@ -51,6 +63,12 @@ public class EstrategiaEnvioFactory {
     };
   }
 
+  /**
+   * Verifica se o canal é suportado.
+   *
+   * @param tipoCanal canal de envio
+   * @return {@code true} se suportado
+   */
   public boolean isCanalSuportado(TipoCanal tipoCanal) {
     return tipoCanal != null && tipoCanal != TipoCanal.WEBHOOK;
   }

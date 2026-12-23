@@ -1,6 +1,5 @@
 package com.ia.core.communication.view.grupocontato;
 
-import com.ia.core.communication.service.model.grupocontato.GrupoContatoUseCase;
 import com.ia.core.communication.service.model.grupocontato.dto.GrupoContatoDTO;
 import com.ia.core.communication.service.model.grupocontato.dto.GrupoContatoTranslator;
 import com.ia.core.security.view.manager.DefaultSecuredViewBaseManager;
@@ -20,8 +19,7 @@ import org.springframework.stereotype.Service;
 
 @Service
 public class GrupoContatoManager
-  extends DefaultSecuredViewBaseManager<GrupoContatoDTO>
-  implements GrupoContatoUseCase {
+  extends DefaultSecuredViewBaseManager<GrupoContatoDTO> {
 
   public GrupoContatoManager(GrupoContatoManagerConfig config) {
     super(config);
@@ -30,11 +28,6 @@ public class GrupoContatoManager
   @Override
   public GrupoContatoManagerConfig getConfig() {
     return (GrupoContatoManagerConfig) super.getConfig();
-  }
-
-  @Override
-  public GrupoContatoClient getClient() {
-    return getConfig().getClient();
   }
 
   @Override

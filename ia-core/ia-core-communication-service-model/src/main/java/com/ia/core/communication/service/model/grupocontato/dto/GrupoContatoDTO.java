@@ -96,6 +96,9 @@ public class GrupoContatoDTO extends AbstractBaseEntityDTO<GrupoContato> impleme
         public static final String DESCRICAO = "descricao";
         public static final String ATIVO = "ativo";
 
+        /**
+         * @return todos os nomes de campos deste DTO
+         */
         public static Set<String> values() {
             var baseValues = AbstractBaseEntityDTO.CAMPOS.values();
             var currentValues = Set.of(NOME, DESCRICAO, ATIVO);

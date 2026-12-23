@@ -1,15 +1,15 @@
 package com.ia.core.communication.service.mensagem;
 
 import com.ia.core.communication.model.mensagem.Mensagem;
-import com.ia.core.resilience4j.annotation.Resilient;
-import com.ia.core.resilience4j.profile.ResilienceProfile;
 import com.ia.core.service.repository.BaseEntityRepository;
 import org.springframework.data.jpa.repository.Query;
-import org.springframework.data.repository.NoRepositoryBean;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import java.util.Optional;
+import java.util.List;
+import com.ia.core.communication.model.mensagem.TipoCanal;
+import com.ia.core.communication.model.mensagem.StatusMensagem;
 
 /**
  * Repository para Mensagem.
@@ -32,4 +32,7 @@ public interface MensagemRepository
     */
    @Query("SELECT m FROM Mensagem m WHERE m.idExterno = :idExterno")
    Optional<Mensagem> findByIdExterno(@Param("idExterno") String idExterno);
+
+  List<Mensagem> findByTipoCanal(TipoCanal tipoCanal);
+  List<Mensagem> findByStatusMensagem(StatusMensagem status);
 }

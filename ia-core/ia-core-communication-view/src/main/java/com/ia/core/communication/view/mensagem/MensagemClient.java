@@ -6,6 +6,7 @@ import com.ia.core.communication.service.model.mensagem.dto.MensagemDTO;
 import com.ia.core.view.client.DefaultBaseClient;
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RequestBody;
 
 /**
@@ -48,4 +49,14 @@ public interface MensagemClient extends DefaultBaseClient<MensagemDTO> {
     */
    @PostMapping("/enviar-massa")
    EnvioMensagemResponseDTO enviarEmMassa(@RequestBody EnvioMensagemRequestDTO request);
+
+   /**
+    * Envia mensagens em lote para um grupo usando um modelo.
+    *
+    * @param modeloId identificador do modelo
+    * @param grupoId  identificador do grupo de contatos
+    * @return resumo do envio
+    */
+   @PostMapping("/batch-send")
+   String enviarBatch(@RequestParam Long modeloId, @RequestParam Long grupoId);
 }

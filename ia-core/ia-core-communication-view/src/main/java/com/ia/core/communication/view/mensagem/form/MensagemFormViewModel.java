@@ -10,6 +10,7 @@ import org.jetbrains.annotations.NotNull;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 /**
  * ViewModel para o formulário de Mensagens.
@@ -37,6 +38,9 @@ public class MensagemFormViewModel
     return super.getConfig().cast();
   }
 
+  /**
+   * @return mensagem gerenciador
+   */
   public MensagemManager getMensagemManager() {
     return getConfig().getMensagemManager();
   }
@@ -54,12 +58,21 @@ public class MensagemFormViewModel
         }
         return Collections.emptyList();
     }
+    /**
+     * Processa as variáveis do template na mensagem.
+     *
+     * @param value texto com variáveis
+     * @return texto processado
+     */
     public String processarVariaveis(String value){
         return getConfig().getProcessadorVariaveis().processar(value, getContextoMensagem());
     }
 
     @NotNull
-    private HashMap<Variavel, Object> getContextoMensagem() {
+    private Map<Variavel, Object> getContextoMensagem() {
+        if (getModel() instanceof HasVariavel hasVariavel) {
+            return hasVariavel.getContext();
+        }
         return new HashMap<>();
     }
 }

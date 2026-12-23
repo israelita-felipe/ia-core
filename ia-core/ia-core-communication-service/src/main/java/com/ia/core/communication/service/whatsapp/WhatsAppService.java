@@ -91,6 +91,12 @@ public class WhatsAppService implements MensagemProvider {
    * @param mensagem Entidade Mensagem a ser enviada
    * @return Mensagem atualizada com o status
    */
+  /**
+   * Envia uma mensagem pelo WhatsApp.
+   *
+   * @param mensagem dados da mensagem
+   * @return mensagem enviada
+   */
   @Tool(description = "Envia uma mensagem de texto via WhatsApp Business API para um destinatário específico. " +
              "Utiliza o campo telefoneDestinatario como número de WhatsApp e corpoMensagem como conteúdo da mensagem. " +
              "Integra-se com a API do WhatsApp Business através de Feign Client com resiliência. " +

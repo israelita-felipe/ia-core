@@ -7,14 +7,18 @@ import com.ia.core.communication.service.mensagem.ResultadoEnvio;
 import com.ia.core.communication.service.model.mensagem.dto.MensagemDTO;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.RequiredArgsConstructor;
-import org.springframework.ai.tool.annotation.Tool;
-import org.springframework.ai.tool.annotation.ToolParam;
 import org.springframework.stereotype.Component;
 
 import java.time.LocalDateTime;
 import java.util.HashMap;
 import java.util.Map;
 
+/**
+ * Serviço de integração com o Facebook.
+ *
+ * @author Israel Araújo
+ * @since 1.0.0
+ */
 @Component
 @RequiredArgsConstructor
 public class FacebookService implements MensagemProvider {

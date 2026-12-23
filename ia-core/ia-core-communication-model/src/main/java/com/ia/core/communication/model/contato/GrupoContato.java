@@ -2,7 +2,11 @@ package com.ia.core.communication.model.contato;
 
 import com.ia.core.communication.model.CommunicationModel;
 import com.ia.core.model.BaseEntity;
-import jakarta.persistence.*;
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.Table;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.EqualsAndHashCode;

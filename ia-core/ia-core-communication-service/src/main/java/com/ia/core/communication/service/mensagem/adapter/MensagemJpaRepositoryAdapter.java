@@ -1,6 +1,5 @@
 package com.ia.core.communication.service.mensagem.adapter;
 
-import com.ia.core.service.port.RepositoryPort;
 import com.ia.core.communication.model.mensagem.Mensagem;
 import com.ia.core.communication.service.mensagem.MensagemRepository;
 import com.ia.core.communication.service.mensagem.port.MensagemRepositoryPort;
@@ -10,6 +9,8 @@ import org.springframework.stereotype.Component;
 
 import java.util.List;
 import java.util.Optional;
+import com.ia.core.communication.model.mensagem.TipoCanal;
+import com.ia.core.communication.model.mensagem.StatusMensagem;
 
 /**
  * Adaptador JPA para MensagemRepositoryPort.
@@ -68,4 +69,19 @@ public class MensagemJpaRepositoryAdapter implements MensagemRepositoryPort {
     public MensagemRepository getJpaRepository() {
         return jpaRepository;
     }
+
+  @Override
+  public List<Mensagem> findByTipoCanal(TipoCanal tipoCanal) {
+    return jpaRepository.findByTipoCanal(tipoCanal);
+  }
+
+  @Override
+  public List<Mensagem> findByStatus(StatusMensagem status) {
+    return jpaRepository.findByStatusMensagem(status);
+  }
+
+  @Override
+  public Optional<Mensagem> findByIdExterno(String idExterno) {
+    return jpaRepository.findByIdExterno(idExterno);
+  }
 }

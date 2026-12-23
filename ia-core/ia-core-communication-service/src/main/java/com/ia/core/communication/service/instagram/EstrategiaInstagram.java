@@ -9,6 +9,12 @@ import org.springframework.stereotype.Component;
 
 import java.time.LocalDateTime;
 
+/**
+ * Estratégia de envio pelo Instagram.
+ *
+ * @author Israel Araújo
+ * @since 1.0.0
+ */
 @Component
 public class EstrategiaInstagram extends EstrategiaEnvio {
     private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(EstrategiaInstagram.class);

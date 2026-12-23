@@ -2,6 +2,7 @@ package com.ia.core.communication.service.contatomensagem.port;
 
 import com.ia.core.communication.model.contato.ContatoMensagem;
 import com.ia.core.service.port.RepositoryPort;
+import java.util.List;
 
 /**
  * Porta de persistência para ContatoMensagem.
@@ -15,4 +16,6 @@ import com.ia.core.service.port.RepositoryPort;
  */
 public interface ContatoMensagemRepositoryPort extends RepositoryPort<ContatoMensagem, Long> {
 
+
+  List<ContatoMensagem> findByGrupoContato(Long grupoContatoId);
 }

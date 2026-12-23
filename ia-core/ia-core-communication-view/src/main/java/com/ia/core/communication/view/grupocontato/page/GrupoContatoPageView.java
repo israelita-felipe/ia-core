@@ -4,15 +4,12 @@ import com.ia.core.communication.service.model.grupocontato.dto.GrupoContatoDTO;
 import com.ia.core.communication.view.grupocontato.GrupoContatoManager;
 import com.ia.core.communication.view.grupocontato.form.GrupoContatoFormView;
 import com.ia.core.communication.view.grupocontato.list.GrupoContatoListView;
-import com.ia.core.view.components.dialog.confirm.ConfirmDialogViewFactory;
 import com.ia.core.view.components.form.IFormView;
 import com.ia.core.view.components.form.viewModel.IFormViewModel;
 import com.ia.core.view.components.list.IListView;
 import com.ia.core.view.components.list.viewModel.IListViewModel;
 import com.ia.core.view.components.page.PageView;
 import com.ia.core.view.components.page.viewModel.IPageViewModel.PageAction;
-import com.ia.core.view.help.dialog.HelpDialogViewFactory;
-import com.ia.core.view.utils.ReportUtils;
 
 import java.util.Collection;
 import java.util.List;
@@ -58,6 +55,9 @@ public class GrupoContatoPageView extends PageView<GrupoContatoDTO> {
     return super.getViewModel().cast();
   }
 
+  /**
+   * @return grupo contato gerenciador
+   */
   protected GrupoContatoManager getGrupoContatoManager() {
     return getViewModel().getConfig().getGrupoContatoManager();
   }

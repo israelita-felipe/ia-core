@@ -2,6 +2,7 @@ package com.ia.core.communication.service.model.grupocontato;
 
 import com.ia.core.communication.service.model.grupocontato.dto.GrupoContatoDTO;
 import com.ia.core.service.usecase.CrudUseCase;
+import com.ia.core.communication.model.contato.GrupoContato;
 
 /**
  * Interface de Use Case para GrupoContato.

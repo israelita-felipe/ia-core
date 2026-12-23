@@ -21,8 +21,7 @@ import org.springframework.stereotype.Service;
 
 @Service
 public class MensagemManager
-  extends DefaultSecuredViewBaseManager<MensagemDTO>
-  implements MensagemUseCase {
+  extends DefaultSecuredViewBaseManager<MensagemDTO> {
 
   /**
    * Construtor com configuração.
@@ -39,8 +38,8 @@ public class MensagemManager
   }
 
   @Override
-  public MensagemClient getClient() {
-    return getConfig().getClient();
+  public MensagemUseCase getUseCase() {
+    return (MensagemUseCase) super.getUseCase();
   }
 
   @Override
@@ -48,14 +47,16 @@ public class MensagemManager
     return MensagemTranslator.MENSAGEM;
   }
 
-  @Override
   public MensagemDTO enviar(MensagemDTO dto) {
-    return getClient().enviar(dto);
+    return getUseCase().enviar(dto);
   }
 
-  @Override
   public EnvioMensagemResponseDTO enviarEmMassa(EnvioMensagemRequestDTO request) {
-    return getClient().enviarEmMassa(request);
+    return getUseCase().enviarEmMassa(request);
+  }
+
+  public String enviarBatch(Long modeloId, Long grupoId) {
+    return getUseCase().enviarBatch(modeloId, grupoId);
   }
 
 }

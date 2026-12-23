@@ -5,9 +5,14 @@ import com.ia.core.communication.service.model.modelomensagem.dto.HasVariavel;
 import com.ia.core.communication.service.model.modelomensagem.dto.Variavel;
 import com.ia.core.communication.service.model.modelomensagem.dto.VariavelTemplate;
 import com.ia.core.service.dto.DTO;
+import com.ia.core.security.model.lgpd.annotations.LgpdPersonalData;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
-import lombok.*;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.EqualsAndHashCode;
+import lombok.NoArgsConstructor;
 
 import java.io.Serializable;
 import java.time.LocalDateTime;
@@ -78,6 +83,7 @@ public class EnvioMensagemRequestDTO implements HasVariavel, DTO<Serializable> {
      * Números de telefone para envio individual. Alternativa a gruposContatoIds.
      * </p>
      */
+    @LgpdPersonalData(description = "Telefones de destino", category = LgpdPersonalData.Category.CONTACT)
     private List<String> telefones;
 
     /**
@@ -118,6 +124,11 @@ public class EnvioMensagemRequestDTO implements HasVariavel, DTO<Serializable> {
         );
     }
 
+    /**
+     * Executa clone objeto.
+     *
+     * @return clone objeto
+     */
     public EnvioMensagemRequestDTO cloneObject() {
         return toBuilder().build();
     }

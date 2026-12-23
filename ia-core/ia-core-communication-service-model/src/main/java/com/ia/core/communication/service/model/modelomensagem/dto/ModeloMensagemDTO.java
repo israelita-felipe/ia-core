@@ -8,6 +8,7 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
+import com.ia.core.service.dto.TextLimits;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -80,6 +81,7 @@ public class ModeloMensagemDTO extends AbstractBaseEntityDTO<ModeloMensagem> imp
      */
     @NotBlank(message = ModeloMensagemTranslator.VALIDATION.CORPO_MODELO_NOT_BLANK)
     @Schema(description = "Corpo do modelo com variáveis", example = "Olá {{nome}}, seja bem-vindo!", required = true)
+    @Size(max = TextLimits.MESSAGE_BODY)
     private String corpoModelo;
 
     /**
@@ -117,13 +119,13 @@ public class ModeloMensagemDTO extends AbstractBaseEntityDTO<ModeloMensagem> imp
      */
     @Override
     public Map<Variavel, Object> getContext() {
-        return Map.of(
-            VariavelTemplate.NOME_MODELO, nome,
-            VariavelTemplate.DESCRICAO_MODELO, descricao,
-            VariavelTemplate.CORPO_MODELO, corpoModelo,
-            VariavelTemplate.TIPO_CANAL, tipoCanal,
-            VariavelTemplate.ATIVO_MODELO, ativo
-        );
+        Map<Variavel, Object> contexto = new java.util.LinkedHashMap<>();
+        contexto.put(VariavelTemplate.NOME_MODELO, nome);
+        contexto.put(VariavelTemplate.DESCRICAO_MODELO, descricao);
+        contexto.put(VariavelTemplate.CORPO_MODELO, corpoModelo);
+        contexto.put(VariavelTemplate.TIPO_CANAL, tipoCanal);
+        contexto.put(VariavelTemplate.ATIVO_MODELO, ativo);
+        return Collections.unmodifiableMap(contexto);
     }
 
     /**

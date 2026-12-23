@@ -2,16 +2,11 @@ package com.ia.core.communication.service.mensagem;
 
 import com.ia.core.communication.model.contato.ContatoMensagem;
 import com.ia.core.communication.model.contato.GrupoContato;
-import com.ia.core.communication.model.mensagem.Mensagem;
 import com.ia.core.communication.model.mensagem.ModeloMensagem;
-import com.ia.core.communication.model.mensagem.StatusMensagem;
 import com.ia.core.communication.service.contatomensagem.ContatoMensagemMapper;
-import com.ia.core.communication.service.contatomensagem.ContatoMensagemRepository;
-import com.ia.core.communication.service.grupocontato.GrupoContatoRepository;
 import com.ia.core.communication.service.model.contatomensagem.dto.ContatoMensagemDTO;
 import com.ia.core.communication.service.model.mensagem.dto.MensagemDTO;
 import com.ia.core.communication.service.model.modelomensagem.dto.ProcessadorVariaveis;
-import com.ia.core.communication.service.modelomensagem.ModeloMensagemRepository;
 import com.ia.core.resilience4j.annotation.Resilient;
 import com.ia.core.resilience4j.profile.ResilienceProfile;
 import com.ia.core.service.exception.ServiceException;
@@ -20,7 +15,8 @@ import org.springframework.stereotype.Component;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
-import java.util.Optional;
+import com.ia.core.communication.service.grupocontato.port.GrupoContatoRepositoryPort;
+import com.ia.core.communication.service.modelomensagem.port.ModeloMensagemRepositoryPort;
 
 /**
  * Processador de envio de mensagens em lote (batch).
@@ -37,14 +33,14 @@ public class MensagemBatchProcessor {
     private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(MensagemBatchProcessor.class);
 
 
-    private final GrupoContatoRepository grupoContatoRepository;
-    private final ModeloMensagemRepository modeloMensagemRepository;
+    private final GrupoContatoRepositoryPort grupoContatoRepository;
+    private final ModeloMensagemRepositoryPort modeloMensagemRepository;
     private final ContatoMensagemMapper contatoMensagemMapper;
     private final ProcessadorVariaveis processadorVariaveis;
     private final MensagemService mensagemService;
 
-    public MensagemBatchProcessor(GrupoContatoRepository grupoContatoRepository,
-                                  ModeloMensagemRepository modeloMensagemRepository,
+    public MensagemBatchProcessor(GrupoContatoRepositoryPort grupoContatoRepository,
+                                  ModeloMensagemRepositoryPort modeloMensagemRepository,
                                   ContatoMensagemMapper contatoMensagemMapper,
                                   ProcessadorVariaveis processadorVariaveis,
                                   MensagemService mensagemService) {

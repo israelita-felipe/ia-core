@@ -42,6 +42,12 @@ public class EnvioMensagemResponseDTO implements DTO<Serializable> {
 
     private String statusGeral;
 
+    /**
+     * Cria uma resposta de sucesso total.
+     *
+     * @param total total de mensagens enviadas
+     * @return resposta com sucesso
+     */
     public static EnvioMensagemResponseDTO sucesso(int total) {
         return EnvioMensagemResponseDTO.builder()
             .totalEnviados(total)
@@ -51,6 +57,14 @@ public class EnvioMensagemResponseDTO implements DTO<Serializable> {
             .build();
     }
 
+    /**
+     * Cria uma resposta parcial.
+     *
+     * @param enviados   mensagens enviadas
+     * @param falhas     quantidade de falhas
+     * @param falhasList descrições das falhas
+     * @return resposta parcial
+     */
     public static EnvioMensagemResponseDTO parcial(int enviados, int falhas, List<String> falhasList) {
         return EnvioMensagemResponseDTO.builder()
             .totalEnviados(enviados)
@@ -61,6 +75,13 @@ public class EnvioMensagemResponseDTO implements DTO<Serializable> {
             .build();
     }
 
+    /**
+     * Cria uma resposta com falhas.
+     *
+     * @param enviados   mensagens enviadas
+     * @param falhasList descrições das falhas
+     * @return resposta com falhas
+     */
     public static EnvioMensagemResponseDTO comFalhas(int enviados, List<String> falhasList) {
         return EnvioMensagemResponseDTO.builder()
             .totalEnviados(enviados)
@@ -89,6 +110,9 @@ public class EnvioMensagemResponseDTO implements DTO<Serializable> {
         public static final String DATA_ENVIO = "dataEnvio";
         public static final String STATUS_GERAL = "statusGeral";
 
+        /**
+         * @return todos os nomes de campos deste DTO
+         */
         public static Set<String> values() {
             return Collections.unmodifiableSet(Set.of(TOTAL_ENVIADOS, TOTAL_FALHAS, MENSAGENS_FALHAS, DATA_ENVIO, STATUS_GERAL));
         }

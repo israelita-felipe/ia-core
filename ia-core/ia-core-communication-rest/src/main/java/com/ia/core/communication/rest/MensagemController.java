@@ -1,7 +1,7 @@
 package com.ia.core.communication.rest;
 
 import com.ia.core.communication.model.mensagem.Mensagem;
-import com.ia.core.communication.service.mensagem.MensagemService;
+
 import com.ia.core.communication.service.model.enviomensagem.dto.EnvioMensagemRequestDTO;
 import com.ia.core.communication.service.model.mensagem.dto.MensagemDTO;
 import com.ia.core.rest.control.DefaultBaseController;
@@ -18,7 +18,12 @@ import jakarta.validation.Valid;
 import org.springframework.dao.DataAccessException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
+import com.ia.core.communication.service.model.mensagem.MensagemUseCase;
 
 // Usando a constante do BaseController para o nome do esquema de segurança JWT
 
@@ -53,13 +58,13 @@ public class MensagemController
    *
    * @param mensagemService serviço de mensagens (não pode ser nulo)
    */
-  public MensagemController(MensagemService mensagemService) {
+  public MensagemController(MensagemUseCase mensagemService) {
     super(mensagemService);
   }
 
   @Override
-  public MensagemService getService() {
-    return (MensagemService) super.getService();
+  public MensagemUseCase getService() {
+    return (MensagemUseCase) super.getService();
   }
 
     /**
@@ -71,6 +76,13 @@ public class MensagemController
      * @param dto dados da mensagem (não pode ser nulo)
      * @param request requisição HTTP
      * @return mensagem enviada com status
+     */
+    /**
+     * Executa enviar.
+     *
+     * @param dto DTO
+     * @param request requisição
+     * @return enviar
      */
     @Operation(
         summary = "Envia uma mensagem individual",
@@ -113,6 +125,13 @@ public class MensagemController
      * @param request requisição HTTP
      * @return resposta vazia indicando sucesso
      */
+    /**
+     * Executa enviar em massa.
+     *
+     * @param dto DTO
+     * @param request requisição
+     * @return enviar em massa
+     */
     @Operation(
         summary = "Envia mensagens em massa",
         description = "Envia múltiplas mensagens de uma só vez"
@@ -147,6 +166,13 @@ public class MensagemController
      * @param grupoId ID do grupo de contatos (não pode ser nulo)
      * @return resposta indicando sucesso ou falhas parciais
      * @throws DataAccessException em caso de erro de acesso aos dados
+     */
+    /**
+     * Executa enviar batch.
+     *
+     * @param modeloId parâmetro modeloId
+     * @param grupoId parâmetro grupoId
+     * @return enviar batch
      */
     @Operation(
         summary = "Envia mensagens em lote",

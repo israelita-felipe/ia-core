@@ -6,10 +6,15 @@ import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestHeader;
-import org.springframework.web.bind.annotation.RequestParam;
 
 import java.util.Map;
 
+/**
+ * Cliente Feign da API do Instagram.
+ *
+ * @author Israel Araújo
+ * @since 1.0.0
+ */
 @FeignClient(name = "instagramClient", url = "${instagram.api-url:https://graph.facebook.com/v26.0}")
 public interface InstagramClient {
 

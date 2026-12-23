@@ -4,15 +4,12 @@ import com.ia.core.communication.service.model.mensagem.dto.MensagemDTO;
 import com.ia.core.communication.view.mensagem.MensagemManager;
 import com.ia.core.communication.view.mensagem.form.MensagemFormView;
 import com.ia.core.communication.view.mensagem.list.MensagemListView;
-import com.ia.core.view.components.dialog.confirm.ConfirmDialogViewFactory;
 import com.ia.core.view.components.form.IFormView;
 import com.ia.core.view.components.form.viewModel.IFormViewModel;
 import com.ia.core.view.components.list.IListView;
 import com.ia.core.view.components.list.viewModel.IListViewModel;
 import com.ia.core.view.components.page.PageView;
 import com.ia.core.view.components.page.viewModel.IPageViewModel.PageAction;
-import com.ia.core.view.help.dialog.HelpDialogViewFactory;
-import com.ia.core.view.utils.ReportUtils;
 import com.vaadin.flow.component.icon.VaadinIcon;
 
 import java.util.Collection;
@@ -65,6 +62,10 @@ public class MensagemPageView
         return false;
     }
 
+    /**
+     * Cria enviar mensagem ação.
+     * @return enviar mensagem ação criado
+     */
     public PageAction<MensagemDTO> createEnviarMensagemAction() {
     return PageAction.<MensagemDTO> builder()
         .icon(VaadinIcon.PAPERPLANE)
@@ -73,10 +74,21 @@ public class MensagemPageView
         .build();
   }
 
+  /**
+   * Verifica se a mensagem pode ser enviada.
+   *
+   * @param mensagem mensagem a enviar
+   * @return {@code true} se puder enviar
+   */
   protected boolean canEnviar(MensagemDTO mensagem) {
     return mensagem != null;
   }
 
+  /**
+   * Envia a mensagem.
+   *
+   * @param mensagem mensagem a enviar
+   */
   protected void enviarMensagem(MensagemDTO mensagem) {
     if (mensagem != null) {
       getMensagemManager().enviar(mensagem);
@@ -89,6 +101,9 @@ public class MensagemPageView
     return super.getViewModel().cast();
   }
 
+  /**
+   * @return mensagem gerenciador
+   */
   protected MensagemManager getMensagemManager() {
     return getViewModel().getConfig().getMensagemManager();
   }

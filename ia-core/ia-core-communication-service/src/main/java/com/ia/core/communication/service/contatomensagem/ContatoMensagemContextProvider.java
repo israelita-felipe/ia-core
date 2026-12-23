@@ -15,6 +15,12 @@ import org.springframework.stereotype.Component;
 
 import java.util.List;
 
+/**
+ * Provider de contexto de autorização para {@code ContatoMensagem}.
+ *
+ * @author Israel Araújo
+ * @since 1.0.0
+ */
 @Component
 public class ContatoMensagemContextProvider extends AbstractContextProvider<ContatoMensagem, ContatoMensagemDTO> {
 

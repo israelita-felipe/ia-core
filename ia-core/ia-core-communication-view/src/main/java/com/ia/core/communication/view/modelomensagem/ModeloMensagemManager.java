@@ -22,8 +22,7 @@ import java.util.Map;
 
 @Service
 public class ModeloMensagemManager
-  extends DefaultSecuredViewBaseManager<ModeloMensagemDTO>
-  implements ModeloMensagemUseCase {
+  extends DefaultSecuredViewBaseManager<ModeloMensagemDTO> {
 
   public ModeloMensagemManager(ModeloMensagemManagerConfig config) {
     super(config);
@@ -35,8 +34,8 @@ public class ModeloMensagemManager
   }
 
   @Override
-  public ModeloMensagemClient getClient() {
-    return getConfig().getClient();
+  public ModeloMensagemUseCase getUseCase() {
+    return (ModeloMensagemUseCase) super.getUseCase();
   }
 
   @Override
@@ -44,23 +43,20 @@ public class ModeloMensagemManager
     return ModeloMensagemTranslator.MODELO_MENSAGEM;
   }
 
-  @Override
   public String aplicarTemplate(Long id,
                                 Map<String, String> parametros) {
-    return getClient().aplicarTemplate(id, parametros);
+    return getUseCase().aplicarTemplate(id, parametros);
   }
 
-  @Override
   public void enviarParaGrupo(Long modeloId, Long grupoId) {
     if (modeloId != null && grupoId != null) {
-      getClient().enviarParaGrupo(modeloId, grupoId);
+      getUseCase().enviarParaGrupo(modeloId, grupoId);
     }
   }
 
-  @Override
   public void enviarParaContato(Long modeloId, Long contatoId) {
     if (modeloId != null && contatoId != null) {
-      getClient().enviarParaContato(modeloId, contatoId);
+      getUseCase().enviarParaContato(modeloId, contatoId);
     }
   }
 

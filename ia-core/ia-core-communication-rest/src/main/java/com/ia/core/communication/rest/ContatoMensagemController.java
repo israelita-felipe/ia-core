@@ -1,14 +1,13 @@
 package com.ia.core.communication.rest;
 
 import com.ia.core.communication.model.contato.ContatoMensagem;
-import com.ia.core.communication.service.contatomensagem.ContatoMensagemService;
+
 import com.ia.core.communication.service.model.contatomensagem.dto.ContatoMensagemDTO;
-import com.ia.core.resilience4j.annotation.Resilient;
-import com.ia.core.resilience4j.profile.ResilienceProfile;
 import com.ia.core.rest.control.DefaultBaseController;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import com.ia.core.communication.service.model.contatomensagem.ContatoMensagemUseCase;
 
 /**
  * REST Controller para operações de contatos de mensagens.
@@ -40,7 +39,7 @@ public class ContatoMensagemController
    *
    * @param contatoMensagemService serviço de contatos de mensagem (não pode ser nulo)
    */
-  public ContatoMensagemController(ContatoMensagemService contatoMensagemService) {
+  public ContatoMensagemController(ContatoMensagemUseCase contatoMensagemService) {
     super(contatoMensagemService);
   }
 

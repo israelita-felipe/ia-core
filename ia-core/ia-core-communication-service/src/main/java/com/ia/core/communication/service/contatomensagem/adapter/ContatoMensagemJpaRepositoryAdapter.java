@@ -1,6 +1,5 @@
 package com.ia.core.communication.service.contatomensagem.adapter;
 
-import com.ia.core.service.port.RepositoryPort;
 import com.ia.core.communication.model.contato.ContatoMensagem;
 import com.ia.core.communication.service.contatomensagem.ContatoMensagemRepository;
 import com.ia.core.communication.service.contatomensagem.port.ContatoMensagemRepositoryPort;
@@ -68,4 +67,9 @@ public class ContatoMensagemJpaRepositoryAdapter implements ContatoMensagemRepos
     public ContatoMensagemRepository getJpaRepository() {
         return jpaRepository;
     }
+
+  @Override
+  public List<ContatoMensagem> findByGrupoContato(Long grupoContatoId) {
+    return jpaRepository.findByGrupoContatoId(grupoContatoId);
+  }
 }

@@ -52,6 +52,12 @@ public class EmailService
    *
    * @return resultado do envio
    */
+  /**
+   * Envia um e-mail simples.
+   *
+   * @param mensagem dados da mensagem
+   * @return resultado do envio
+   */
   @Tool(description = "Envia um e-mail simples em formato texto para um destinatário específico. " +
              "Utiliza o campo telefoneDestinatario como endereço de e-mail, nomeDestinatario como assunto " +
              "e corpoMensagem como conteúdo do e-mail. Útil para notificações simples, alertas e comunicações diretas. " +
@@ -91,6 +97,12 @@ public class EmailService
    * Envia um e-mail em formato HTML.
    *
    * @param mensagem mensagem a ser enviada
+   * @return resultado do envio
+   */
+  /**
+   * Envia um e-mail HTML.
+   *
+   * @param mensagem dados da mensagem
    * @return resultado do envio
    */
   @Tool(description = "Envia um e-mail em formato HTML para um destinatário específico. " +

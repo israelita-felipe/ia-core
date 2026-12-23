@@ -6,9 +6,7 @@ import com.ia.core.communication.model.mensagem.Mensagem;
 import com.ia.core.communication.model.mensagem.ModeloMensagem;
 import com.ia.core.communication.model.mensagem.StatusMensagem;
 import com.ia.core.communication.service.contatomensagem.ContatoMensagemMapper;
-import com.ia.core.communication.service.contatomensagem.ContatoMensagemRepository;
 import com.ia.core.communication.service.estrategia.EstrategiaEnvio;
-import com.ia.core.communication.service.grupocontato.GrupoContatoRepository;
 import com.ia.core.communication.service.model.contatomensagem.dto.ContatoMensagemDTO;
 import com.ia.core.communication.service.model.enviomensagem.dto.EnvioMensagemRequestDTO;
 import com.ia.core.communication.service.model.enviomensagem.dto.EnvioMensagemResponseDTO;
@@ -16,7 +14,6 @@ import com.ia.core.communication.service.model.mensagem.MensagemUseCase;
 import com.ia.core.communication.service.model.mensagem.dto.MensagemDTO;
 import com.ia.core.communication.service.model.mensagem.dto.MensagemTranslator;
 import com.ia.core.communication.service.model.modelomensagem.dto.ProcessadorVariaveis;
-import com.ia.core.communication.service.modelomensagem.ModeloMensagemRepository;
 import com.ia.core.resilience4j.annotation.Resilient;
 import com.ia.core.resilience4j.profile.ResilienceProfile;
 import com.ia.core.security.service.CrudSecuredBaseService;
@@ -29,6 +26,10 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
+import com.ia.core.communication.service.grupocontato.port.GrupoContatoRepositoryPort;
+import com.ia.core.communication.service.modelomensagem.port.ModeloMensagemRepositoryPort;
+import com.ia.core.communication.service.contatomensagem.port.ContatoMensagemRepositoryPort;
+import com.ia.core.communication.service.mensagem.port.MensagemRepositoryPort;
 
 /**
  * Serviço para gerenciamento de mensagens de comunicação.
@@ -54,22 +55,37 @@ public class MensagemService
         super(config);
     }
 
-    protected GrupoContatoRepository getGrupoContatoRepository() {
+    /**
+     * @return repositório de grupos de contato
+     */
+    protected GrupoContatoRepositoryPort getGrupoContatoRepository() {
         return getConfig().getGrupoContatoRepository();
     }
 
-    protected ContatoMensagemRepository getContatoMensagemRepository() {
+    /**
+     * @return repositório de contatos de mensagem
+     */
+    protected ContatoMensagemRepositoryPort getContatoMensagemRepository() {
         return getConfig().getContatoMensagemRepository();
     }
 
-    protected ModeloMensagemRepository getModeloMensagemRepository() {
+    /**
+     * @return repositório de modelos de mensagem
+     */
+    protected ModeloMensagemRepositoryPort getModeloMensagemRepository() {
         return getConfig().getModeloMensagemRepository();
     }
 
+    /**
+     * @return processador de variáveis de template
+     */
     protected ProcessadorVariaveis getProcessadorVariaveis() {
         return getConfig().getProcessadorVariaveis();
     }
 
+    /**
+     * @return mapper de contato/mensagem
+     */
     protected ContatoMensagemMapper getContatoMensagemMapper() {
         return getConfig().getContatoMensagemMapper();
     }
@@ -80,10 +96,16 @@ public class MensagemService
   }
 
   @Override
-  public MensagemRepository getRepository() {
+  public MensagemRepositoryPort getRepository() {
     return super.getRepository();
   }
 
+  /**
+   * Envia uma mensagem pelo canal informado.
+   *
+   * @param dto dados da mensagem
+   * @return mensagem enviada
+   */
 @Tool(description = "Envia uma mensagem através do canal especificado (Email, SMS, WhatsApp, Telegram). " +
              "Processa a mensagem através da estratégia de envio apropriada para o tipo de canal. " +
              "Salva a mensagem no banco de dados antes do envio e atualiza o status após o envio. " +
@@ -137,6 +159,12 @@ public class MensagemService
     return saved;
   }
 
+  /**
+   * Envia mensagens em massa.
+   *
+   * @param request dados do envio
+   * @return resumo do envio
+   */
   @Override
   @Tool(description = "Envia mensagens em massa para uma lista de destinatários através do canal especificado. " +
              "Processa cada mensagem individualmente e retorna um resumo do envio com total de mensagens e detalhes de falhas. " +
@@ -170,6 +198,12 @@ public class MensagemService
     }
   }
 
+  /**
+   * Executa find por identificador externo.
+   *
+   * @param idExterno parâmetro idExterno
+   * @return find por identificador externo
+   */
   public Optional<Mensagem> findByIdExterno(String idExterno) {
     return getRepository().findByIdExterno(idExterno);
   }
@@ -185,6 +219,13 @@ public class MensagemService
      * @param grupoId grupo contendo contatos e modelo de mensagem
      * @return mensagem de sucesso ou detalhes das falhas
      */
+  /**
+   * Envia um lote de mensagens a partir de um modelo.
+   *
+   * @param modeloId identificador do modelo
+   * @param grupoId  identificador do grupo
+   * @return identificador do lote
+   */
   @Tool(description = "Envia mensagens em lote para todos os contatos de um grupo usando um modelo de mensagem. " +
              "Processa variáveis do modelo para cada contato individualmente, permitindo personalização. " +
              "Útil para campanhas personalizadas, newsletters e comunicações direcionadas. " +

@@ -1,6 +1,5 @@
 package com.ia.core.communication.service.mensagem;
 
-import com.ia.core.communication.model.mensagem.Mensagem;
 import com.ia.core.communication.model.mensagem.StatusMensagem;
 import com.ia.core.communication.service.estrategia.EstrategiaEnvio;
 import com.ia.core.communication.service.estrategia.EstrategiaEnvioFactory;

@@ -1,6 +1,5 @@
 package com.ia.core.communication.service.grupocontato.adapter;
 
-import com.ia.core.service.port.RepositoryPort;
 import com.ia.core.communication.model.contato.GrupoContato;
 import com.ia.core.communication.service.grupocontato.GrupoContatoRepository;
 import com.ia.core.communication.service.grupocontato.port.GrupoContatoRepositoryPort;
@@ -68,4 +67,14 @@ public class GrupoContatoJpaRepositoryAdapter implements GrupoContatoRepositoryP
     public GrupoContatoRepository getJpaRepository() {
         return jpaRepository;
     }
+
+  @Override
+  public Optional<GrupoContato> findByNome(String nome) {
+    return jpaRepository.findByNome(nome);
+  }
+
+  @Override
+  public List<GrupoContato> findAtivos() {
+    return jpaRepository.findByAtivoTrue();
+  }
 }

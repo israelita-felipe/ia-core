@@ -9,6 +9,12 @@ import org.springframework.web.bind.annotation.RequestHeader;
 
 import java.util.Map;
 
+/**
+ * Cliente Feign da API do Facebook.
+ *
+ * @author Israel Araújo
+ * @since 1.0.0
+ */
 @FeignClient(name = "facebookClient", url = "${facebook.api-url:https://graph.facebook.com/v26.0}")
 public interface FacebookClient {
 

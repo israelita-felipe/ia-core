@@ -4,6 +4,7 @@ import com.ia.core.communication.service.model.enviomensagem.dto.EnvioMensagemRe
 import com.ia.core.communication.service.model.enviomensagem.dto.EnvioMensagemResponseDTO;
 import com.ia.core.communication.service.model.mensagem.dto.MensagemDTO;
 import com.ia.core.service.usecase.CrudUseCase;
+import com.ia.core.communication.model.mensagem.Mensagem;
 
 /**
  * Interface de Use Case para Mensagem.
@@ -33,4 +34,13 @@ public interface MensagemUseCase
    */
   EnvioMensagemResponseDTO enviarEmMassa(EnvioMensagemRequestDTO request);
 
+
+  /**
+   * Envia mensagens em lote para todos os contatos de um grupo usando um modelo.
+   *
+   * @param modeloId identificador do modelo de mensagem
+   * @param grupoId  identificador do grupo de contatos
+   * @return resumo textual do envio
+   */
+  String enviarBatch(Long modeloId, Long grupoId);
 }

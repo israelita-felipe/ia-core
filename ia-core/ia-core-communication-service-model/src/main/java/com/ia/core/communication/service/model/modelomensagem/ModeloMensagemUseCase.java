@@ -1,9 +1,10 @@
 package com.ia.core.communication.service.model.modelomensagem;
 
 import com.ia.core.communication.service.model.modelomensagem.dto.ModeloMensagemDTO;
-import com.ia.core.service.usecase.CrudUseCase;
 
 import java.util.Map;
+import com.ia.core.service.usecase.CrudUseCase;
+import com.ia.core.communication.model.mensagem.ModeloMensagem;
 
 /**
  * Interface de Use Case para ModeloMensagem.
