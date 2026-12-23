@@ -2,7 +2,6 @@ package com.ia.core.view.manager;
 
 import com.ia.core.service.dto.DTO;
 import com.ia.core.service.dto.request.SearchRequestDTO;
-import com.ia.core.view.client.CountBaseClient;
 
 import java.io.Serializable;
 
@@ -36,7 +35,7 @@ public interface CountBaseManager<D extends Serializable>
       if (searchRequest == null) {
         searchRequest = SearchRequestDTO.builder().build();
       }
-      return ((CountBaseClient<D>) getClient()).count(searchRequest);
+      return getUseCase().count(searchRequest);
     }
     return 0;
   }

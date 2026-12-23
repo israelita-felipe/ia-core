@@ -6,7 +6,6 @@ import org.springframework.beans.factory.ObjectProvider;
 
 import java.lang.reflect.InvocationHandler;
 import java.lang.reflect.Method;
-import java.util.Map;
 
 /**
  * InvocationHandler do Feign que trata exceções de token expirado quando o refresh

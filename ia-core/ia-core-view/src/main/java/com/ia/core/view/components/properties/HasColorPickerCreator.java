@@ -44,6 +44,11 @@ public interface HasColorPickerCreator
       add(textField);
     }
 
+      /**
+       * Executa conjunto placeholder.
+       *
+       * @param placeholder parâmetro placeholder
+       */
       public void setPlaceholder(String placeholder) {
       textField.setPlaceholder(placeholder);
     }

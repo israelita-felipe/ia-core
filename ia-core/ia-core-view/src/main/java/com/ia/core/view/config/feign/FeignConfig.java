@@ -32,6 +32,12 @@ import java.util.stream.Collectors;
  */
 public class FeignConfig {
 
+    /**
+     * Executa message converters.
+     *
+     * @param converters parâmetro converters
+     * @return message converters
+     */
     public List<HttpMessageConverter<?>> messageConverters(ObjectProvider<HttpMessageConverter<?>> converters) {
         return converters.orderedStream()
                 .collect(Collectors.toList());

@@ -58,7 +58,8 @@
 /* ============================================
    COLOR TOKENS (Dark Theme)
    ============================================ */
-[data-theme="dark"] {
+[data-theme="dark"],
+html[theme~="dark"] {
   /* Primary */
   --md-sys-color-primary: #D0BCFF;
   --md-sys-color-on-primary: #381E72;

@@ -5,7 +5,13 @@ import com.ia.core.resilience4j.annotation.Resilient;
 import com.ia.core.resilience4j.profile.ResilienceProfile;
 import com.ia.core.service.dto.request.SearchRequestDTO;
 import com.ia.core.service.specification.CollectionSearchSpecification;
-import com.ia.core.view.client.*;
+import com.ia.core.service.usecase.CrudUseCase;
+import com.ia.core.service.usecase.ValidationUseCase;
+import com.ia.core.view.client.CountBaseClient;
+import com.ia.core.view.client.DeleteBaseClient;
+import com.ia.core.view.client.FindBaseClient;
+import com.ia.core.view.client.ListBaseClient;
+import com.ia.core.view.client.SaveBaseClient;
 import com.ia.core.view.manager.ListBaseManager;
 import jakarta.validation.ValidationException;
 import org.springframework.data.domain.Page;
@@ -29,7 +35,8 @@ import java.util.Objects;
  */
 public interface DefaultCollectionBaseClient<D extends Serializable>
   extends CountBaseClient<D>, FindBaseClient<D>, DeleteBaseClient<D>,
-  ListBaseClient<D>, SaveBaseClient<D>, CollectionBaseClient<D> {
+  ListBaseClient<D>, SaveBaseClient<D>, CollectionBaseClient<D>,
+  CrudUseCase<D>, ValidationUseCase<D> {
 
   /**
    * Realiza o count.

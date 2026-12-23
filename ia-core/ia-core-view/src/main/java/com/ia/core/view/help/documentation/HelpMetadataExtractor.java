@@ -1,7 +1,11 @@
 package com.ia.core.view.help.documentation;
 
 import com.ia.core.view.components.properties.HasHelp;
-import com.vaadin.flow.component.*;
+import com.vaadin.flow.component.Component;
+import com.vaadin.flow.component.Focusable;
+import com.vaadin.flow.component.HasHelper;
+import com.vaadin.flow.component.HasLabel;
+import com.vaadin.flow.component.HasPlaceholder;
 import com.vaadin.flow.router.Route;
 
 import java.util.Map;

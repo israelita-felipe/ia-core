@@ -200,94 +200,181 @@ public class PageActionFactory<T extends Serializable> {
 
     // --- Visibility checks (delegated to viewModel) ---
 
+    /**
+     * @return novo botão visível
+     */
     public boolean isNewButtonVisible() {
         return !viewModel.isReadOnly();
     }
 
+    /**
+     * @return edição botão visível
+     */
     public boolean isEditButtonVisible() {
         return !viewModel.isReadOnly();
     }
 
+    /**
+     * @return cópia botão visível
+     */
     public boolean isCopyButtonVisible() {
         return !viewModel.isReadOnly();
     }
 
+    /**
+     * @return exclusão botão visível
+     */
     public boolean isDeleteButtonVisible() {
         return !viewModel.isReadOnly();
     }
 
+    /**
+     * @return visualização botão visível
+     */
     public boolean isViewButtonVisible() {
         return true;
     }
 
+    /**
+     * @return impressão botão visível
+     */
     public boolean isPrintButtonVisible() {
         return true;
     }
 
+    /**
+     * @return filtro botão visível
+     */
     public boolean isFilterButtonVisible() {
         return true;
     }
 
     // --- Permission checks (delegated to viewModel) ---
 
+    /**
+     * Executa can exclusão.
+     *
+     * @param object objeto
+     * @return can exclusão
+     */
     protected boolean canDelete(T object) {
         return viewModel.canDelete(object);
     }
 
+    /**
+     * Executa can cópia.
+     *
+     * @param object objeto
+     * @return can cópia
+     */
     protected boolean canCopy(T object) {
         return viewModel.canCopy(object);
     }
 
+    /**
+     * Executa can edição.
+     *
+     * @param object objeto
+     * @return can edição
+     */
     protected boolean canEdit(T object) {
         return viewModel.canEdit(object);
     }
 
+    /**
+     * Executa can insert.
+     *
+     * @return can insert
+     */
     protected boolean canInsert() {
         return viewModel.canInsert();
     }
 
+    /**
+     * Executa can salvar.
+     *
+     * @param object objeto
+     * @return can salvar
+     */
     protected boolean canSave(T object) {
         return viewModel.canSave(object);
     }
 
+    /**
+     * Executa can visualização.
+     *
+     * @param object objeto
+     * @return can visualização
+     */
     protected boolean canView(T object) {
         return viewModel.canView(object);
     }
 
+    /**
+     * Executa can impressão.
+     *
+     * @return can impressão
+     */
     protected boolean canPrint() {
         return viewModel.canPrint();
     }
 
     // --- Action executors (to be implemented by PageView) ---
 
+    /**
+     * Executa execute create ação.
+     */
     protected void executeCreateAction() {
         throw new UnsupportedOperationException("executeCreateAction must be implemented by PageView");
     }
 
+    /**
+     * Executa execute edição ação.
+     */
     protected void executeEditAction() {
         throw new UnsupportedOperationException("executeEditAction must be implemented by PageView");
     }
 
+    /**
+     * Executa execute cópia ação.
+     */
     protected void executeCopyAction() {
         throw new UnsupportedOperationException("executeCopyAction must be implemented by PageView");
     }
 
+    /**
+     * Executa execute exclusão ação.
+     */
     protected void executeDeleteAction() {
         throw new UnsupportedOperationException("executeDeleteAction must be implemented by PageView");
     }
 
+    /**
+     * Executa execute visualização ação.
+     */
     protected void executeViewAction() {
         throw new UnsupportedOperationException("executeViewAction must be implemented by PageView");
     }
 
+    /**
+     * Executa execute impressão ação.
+     */
     protected void executePrintAction() {
         throw new UnsupportedOperationException("executePrintAction must be implemented by PageView");
     }
 
+    /**
+     * Executa execute filtro ação.
+     */
     protected void executeFilterAction() {
         throw new UnsupportedOperationException("executeFilterAction must be implemented by PageView");
     }
 
+    /**
+     * Executa execute salvar ação.
+     *
+     * @param object objeto
+     */
     protected void executeSaveAction(T object) {
         throw new UnsupportedOperationException("executeSaveAction must be implemented by PageView");
     }

@@ -3,7 +3,12 @@ package com.ia.core.view.manager.collection;
 import com.ia.core.service.dto.DTO;
 import com.ia.core.view.client.collection.DefaultCollectionBaseClient;
 import com.ia.core.view.exception.ValidationException;
-import com.ia.core.view.manager.*;
+import com.ia.core.view.manager.CountBaseManager;
+import com.ia.core.view.manager.DefaultBaseManager;
+import com.ia.core.view.manager.DeleteBaseManager;
+import com.ia.core.view.manager.FindBaseManager;
+import com.ia.core.view.manager.ListBaseManager;
+import com.ia.core.view.manager.SaveBaseManager;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -25,10 +30,15 @@ public abstract class DefaultCollectionBaseManager<D extends Serializable>
 
 
   /**
-   * @param config {@link DefaultCollectionBaseClient}
+   * @param config {@link DefaultCollectionManagerConfig}
    */
   public DefaultCollectionBaseManager(DefaultCollectionManagerConfig<D> config) {
     super(config);
+  }
+
+  @Override
+  public DefaultCollectionManagerConfig<D> getConfig() {
+    return (DefaultCollectionManagerConfig<D>) super.getConfig();
   }
 
   /**
@@ -39,7 +49,7 @@ public abstract class DefaultCollectionBaseManager<D extends Serializable>
    *                            índice do objeto atual
    */
   public void down(D object, BiConsumer<D, Integer> changeIndexListener) {
-    Collection<D> data = getClient().getData();
+    Collection<D> data = getUseCase().getData();
     if (data.size() == 1) {
       return;
     }
@@ -55,17 +65,16 @@ public abstract class DefaultCollectionBaseManager<D extends Serializable>
     changeIndexListener.accept(list.get(index), newIndex);
   }
 
-  @SuppressWarnings("unchecked")
   @Override
-  public DefaultCollectionBaseClient<D> getClient() {
-    return (DefaultCollectionBaseClient<D>) getConfig().getClient();
+  public DefaultCollectionBaseClient<D> getUseCase() {
+    return getConfig().getCollectionClient();
   }
 
   /**
    * @return {@link DefaultCollectionBaseClient#getData()}
    */
   public Collection<D> getData() {
-    return getClient().getData();
+    return getUseCase().getData();
   }
 
   /**
@@ -76,7 +85,7 @@ public abstract class DefaultCollectionBaseManager<D extends Serializable>
    *         {@link DefaultCollectionBaseClient#getId(Serializable)}
    */
   public Long getId(D object) {
-    return getClient().getId(object);
+    return getUseCase().getId(object);
   }
 
   /**
@@ -87,7 +96,7 @@ public abstract class DefaultCollectionBaseManager<D extends Serializable>
    *                            índice do objeto atual
    */
   public void up(D object, BiConsumer<D, Integer> changeIndexListener) {
-    Collection<D> data = getClient().getData();
+    Collection<D> data = getUseCase().getData();
     if (data.size() == 1) {
       return;
     }
@@ -109,7 +118,7 @@ public abstract class DefaultCollectionBaseManager<D extends Serializable>
     if (old == null) {
       throw new ValidationException("Old object is null");
     }
-    Collection<D> data = getClient().getData();
+    Collection<D> data = getUseCase().getData();
     synchronized (data) {
       data.add(updated);
 

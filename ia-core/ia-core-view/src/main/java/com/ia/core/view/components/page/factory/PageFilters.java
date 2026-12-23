@@ -2,7 +2,6 @@ package com.ia.core.view.components.page.factory;
 
 import com.ia.core.model.filter.FieldType;
 import com.ia.core.service.dto.filter.FilterProperty;
-import com.ia.core.service.dto.request.SearchRequestDTO;
 import com.ia.core.view.components.filter.ISearchRequestView;
 import com.ia.core.view.components.filter.SearchRequestView;
 import com.ia.core.view.components.filter.viewModel.ISearchRequestViewModel;

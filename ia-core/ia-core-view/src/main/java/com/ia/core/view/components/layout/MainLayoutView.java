@@ -53,6 +53,9 @@ public abstract class MainLayoutView
     }
 
 
+    /**
+     * Executa init.
+     */
     protected void init() {
 
     }

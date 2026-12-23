@@ -70,6 +70,9 @@ public abstract class ConfigurationPageViewModel<T extends ConfiguracaoSistemaDT
         return tabViewModel;
     }
 
+    /**
+     * Executa salvar.
+     */
     protected void save() {
         ServiceException ex = new ServiceException();
         getModel().forEach(config -> {

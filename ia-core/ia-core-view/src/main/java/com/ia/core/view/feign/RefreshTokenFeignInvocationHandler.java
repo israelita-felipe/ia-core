@@ -1,14 +1,12 @@
 package com.ia.core.view.feign;
 
 import com.ia.core.security.model.authentication.AuthenticationRequest;
-import com.ia.core.view.feign.RefreshTokenHandler;
 import feign.InvocationHandlerFactory;
 import io.jsonwebtoken.ExpiredJwtException;
 import org.springframework.beans.factory.ObjectProvider;
 
 import java.lang.reflect.InvocationHandler;
 import java.lang.reflect.Method;
-import java.util.Map;
 
 /**
  * InvocationHandler do Feign que realiza refresh automático de token quando

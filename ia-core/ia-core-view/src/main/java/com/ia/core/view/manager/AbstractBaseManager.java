@@ -1,6 +1,6 @@
 package com.ia.core.view.manager;
 
-import com.ia.core.view.client.BaseClient;
+import com.ia.core.service.usecase.CrudUseCase;
 import jakarta.annotation.PostConstruct;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
@@ -29,13 +29,12 @@ public abstract class AbstractBaseManager<D extends Serializable>
    */
   @PostConstruct
   public void initBaseService() {
-    log.info("{} inicializado com client {}", this.getClass(),
-             config.getClient().getClass());
+    log.info("{} inicializado com use case {}", this.getClass(),
+             config.getUseCase().getClass());
   }
 
-  @SuppressWarnings("unchecked")
   @Override
-  public <C extends BaseClient<D>> C getClient() {
-    return (C) getConfig().getClient();
+  public CrudUseCase<D> getUseCase() {
+    return getConfig().getUseCase();
   }
 }

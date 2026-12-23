@@ -1,12 +1,36 @@
 package com.ia.core.view.theme;
 
+import com.vaadin.flow.component.UI;
+import com.vaadin.flow.component.page.Page;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.times;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
 
 class Md3SchemeFactoryTest {
 
     private static final int PURPLE_6750A4 = 0xFF6750A4;
+
+    @Test
+    void shouldReuseSingleDynamicStyleElement() {
+        UI ui = mock(UI.class);
+        Page page = mock(Page.class);
+        when(ui.getPage()).thenReturn(page);
+        ThemeStrategy strategy = Md3SchemeFactory.createDynamicStrategy("#6750A4", false);
+
+        strategy.loadStylesheets(ui);
+        strategy.loadStylesheets(ui);
+
+        verify(page, times(2)).executeJs(eq(ThemeAssetLoader.JS_UPSERT_STYLE),
+            eq(Md3SchemeFactory.DYNAMIC_STYLE_ID), anyString());
+        verify(page, never()).addStyleSheet(anyString());
+    }
 
     @Test
     void shouldGenerateTokensForLightTheme() {

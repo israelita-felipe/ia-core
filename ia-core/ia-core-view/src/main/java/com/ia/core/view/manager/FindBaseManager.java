@@ -1,7 +1,6 @@
 package com.ia.core.view.manager;
 
 import com.ia.core.service.dto.DTO;
-import com.ia.core.view.client.FindBaseClient;
 
 import java.io.Serializable;
 import java.util.UUID;
@@ -31,7 +30,7 @@ public interface FindBaseManager<D extends Serializable>
    */
   default D find(Long id) {
     if (canFind(id)) {
-      return ((FindBaseClient<D>) getClient()).find(id);
+      return getUseCase().find(id);
     }
     return null;
   }

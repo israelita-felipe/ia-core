@@ -1,6 +1,6 @@
 package com.ia.core.view.manager;
 
-import com.ia.core.view.client.BaseClient;
+import com.ia.core.service.usecase.CrudUseCase;
 import com.ia.core.view.properties.AutoCastable;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
@@ -20,5 +20,5 @@ import java.io.Serializable;
 public class AbstractBaseManagerConfig<D extends Serializable> implements AutoCastable {
     private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(AbstractBaseManagerConfig.class);
 
-    protected final BaseClient<D> client;
+    protected final CrudUseCase<D> useCase;
 }

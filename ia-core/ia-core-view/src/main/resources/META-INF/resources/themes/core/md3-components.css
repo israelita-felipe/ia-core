@@ -463,3 +463,62 @@ vaadin-button[theme~="md3-extended-fab"] {
   background: var(--md-sys-color-primary);
   color: var(--md-sys-color-on-primary);
 }
+
+/* ============================================
+   THEME SCOPE - .md3-theme
+   Aplicado por DesignSystemApplier nas views base.
+   Só tem efeito quando o tema MD3 está ativo no documento
+   (html[data-md3-theme="active"]), preservando o Lumo como padrão.
+   ============================================ */
+
+html[data-md3-theme="active"] .md3-theme {
+  color: var(--md-sys-color-on-surface);
+  background-color: var(--md-sys-color-surface);
+  font-family: var(--md-ref-typeface-plain, var(--lumo-font-family));
+}
+
+html[data-md3-theme="active"] .md3-theme vaadin-button {
+  border-radius: var(--md3-shape-small);
+  font-weight: var(--md-sys-typescale-label-large-weight, 500);
+}
+
+html[data-md3-theme="active"] .md3-theme vaadin-button[theme~="primary"] {
+  background-color: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+}
+
+html[data-md3-theme="active"] .md3-theme vaadin-text-field::part(input-field),
+html[data-md3-theme="active"] .md3-theme vaadin-text-area::part(input-field),
+html[data-md3-theme="active"] .md3-theme vaadin-password-field::part(input-field),
+html[data-md3-theme="active"] .md3-theme vaadin-combo-box::part(input-field) {
+  background-color: var(--md-sys-color-surface-container-lowest);
+  border: 1px solid var(--md-sys-color-outline);
+  border-radius: var(--md3-shape-extra-small) var(--md3-shape-extra-small) 0 0;
+}
+
+html[data-md3-theme="active"] .md3-theme vaadin-grid::part(header-cell) {
+  background-color: var(--md-sys-color-surface-container);
+  color: var(--md-sys-color-on-surface-variant);
+  font-weight: 500;
+}
+
+html[data-md3-theme="active"] .md3-theme vaadin-grid::part(cell) {
+  background-color: var(--md-sys-color-surface);
+  color: var(--md-sys-color-on-surface);
+}
+
+html[data-md3-theme="active"] .md3-theme vaadin-grid::part(row):hover {
+  background-color: var(--md-sys-color-surface-container-low);
+}
+
+html[data-md3-theme="active"] .md3-theme vaadin-dialog-overlay::part(overlay) {
+  border-radius: var(--md3-shape-medium);
+  background-color: var(--md-sys-color-surface-container-high);
+}
+
+html[data-md3-theme="active"] .md3-theme vaadin-button:focus-visible,
+html[data-md3-theme="active"] .md3-theme vaadin-text-field:focus-within,
+html[data-md3-theme="active"] .md3-theme vaadin-grid:focus-visible {
+  outline: 2px solid var(--md-sys-color-primary);
+  outline-offset: 2px;
+}

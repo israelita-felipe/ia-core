@@ -11,20 +11,42 @@ public class Md3TokenRegistry {
 
     private final Map<String, String> tokens = new LinkedHashMap<>();
 
+    /**
+     * Executa registrar.
+     *
+     * @param key chave
+     * @param value valor
+     */
     public void register(String key, String value) {
         if (key != null && value != null) {
             tokens.put(key, value);
         }
     }
 
+    /**
+     * Executa get.
+     *
+     * @param key chave
+     * @return get
+     */
     public String get(String key) {
         return tokens.get(key);
     }
 
+    /**
+     * Executa como mapa.
+     *
+     * @return como mapa
+     */
     public Map<String, String> asMap() {
         return Map.copyOf(tokens);
     }
 
+    /**
+     * Executa como css.
+     *
+     * @return como css
+     */
     public String asCss() {
         StringBuilder sb = new StringBuilder(":root {\n");
         for (Map.Entry<String, String> entry : tokens.entrySet()) {
@@ -38,6 +60,9 @@ public class Md3TokenRegistry {
         return sb.toString();
     }
 
+    /**
+     * Executa carregar padrões.
+     */
     public void loadDefaults() {
         // Color tokens
         register("--md-sys-color-primary", "#6750A4");

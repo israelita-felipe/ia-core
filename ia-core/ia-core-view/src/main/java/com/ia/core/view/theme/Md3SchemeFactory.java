@@ -1,6 +1,6 @@
 package com.ia.core.view.theme;
 
-import java.util.LinkedHashMap;
+import com.vaadin.flow.component.UI;
 import java.util.Map;
 
 /**
@@ -13,6 +13,9 @@ import java.util.Map;
  * <p>Implementa Factory Method (ADR-087) para criar esquemas de cor a partir de uma cor fonte.</p>
  */
 public final class Md3SchemeFactory {
+
+    /** Id do bloco de estilo dinâmico injetado no documento. */
+    public static final String DYNAMIC_STYLE_ID = "md3-dynamic";
 
     private Md3SchemeFactory() {
         // Utility class
@@ -165,19 +168,18 @@ public final class Md3SchemeFactory {
 
         return new ThemeStrategy() {
             @Override
-            public void loadStylesheets(com.vaadin.flow.component.UI ui) {
-                if (ui == null || ui.getPage() == null) {
-                    return;
-                }
-                // Injeta CSS dinâmico via JavaScript
-                String script = "var style = document.createElement('style');"
-                    + "style.textContent = arguments[0];"
-                    + "document.head.appendChild(style);";
-                ui.getPage().executeJs(script, css);
-
+            public void loadStylesheets(UI ui) {
+                ThemeAssetLoader.upsertStyle(ui, DYNAMIC_STYLE_ID, css);
                 // Carrega os estilos de componentes e utilitários estáticos
-                ui.getPage().addStyleSheet("themes/core/md3-components.css");
-                ui.getPage().addStyleSheet("themes/core/md3-utilities.css");
+                ThemeAssetLoader.upsertStylesheet(ui, Md3ThemeStrategy.COMPONENTS_ID,
+                    "themes/core/md3-components.css");
+                ThemeAssetLoader.upsertStylesheet(ui, Md3ThemeStrategy.UTILITIES_ID,
+                    "themes/core/md3-utilities.css");
+            }
+
+            @Override
+            public void unloadStylesheets(UI ui) {
+                ThemeAssetLoader.remove(ui, DYNAMIC_STYLE_ID);
             }
 
             @Override

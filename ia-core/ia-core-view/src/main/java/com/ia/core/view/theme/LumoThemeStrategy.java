@@ -10,12 +10,16 @@ import java.util.Map;
  */
 public class LumoThemeStrategy implements ThemeStrategy {
 
+    /** Id do stylesheet base Lumo carregado por esta estratégia. */
+    public static final String LUMO_ID = "ia-core-lumo-base";
+
     @Override
     public void loadStylesheets(UI ui) {
         if (ui == null || ui.getPage() == null) {
             return;
         }
-        ui.getPage().addStyleSheet(Lumo.STYLESHEET);
+        ThemeAssetLoader.upsertStylesheet(ui, LUMO_ID, Lumo.STYLESHEET);
+        ThemeAssetLoader.setDocumentAttribute(ui, Md3ThemeManager.DOCUMENT_THEME_ATTRIBUTE, "inactive");
     }
 
     @Override
@@ -28,4 +32,3 @@ public class LumoThemeStrategy implements ThemeStrategy {
         return Collections.emptyMap();
     }
 }
-

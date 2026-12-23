@@ -11,14 +11,19 @@ import com.ia.core.view.components.dialog.exception.ExceptionViewFactory;
 import com.ia.core.view.components.dialog.frame.FrameDialogViewFactory;
 import com.ia.core.view.components.list.ListView;
 import com.vaadin.flow.component.UI;
-import com.vaadin.flow.server.*;
+import com.vaadin.flow.server.HttpStatusCode;
+import com.vaadin.flow.server.StreamRegistration;
+import com.vaadin.flow.server.VaadinSession;
 import com.vaadin.flow.server.streams.DownloadHandler;
 import com.vaadin.flow.server.streams.DownloadResponse;
 import com.vaadin.flow.server.streams.InputStreamDownloadHandler;
 import org.springframework.stereotype.Component;
 
 import java.io.ByteArrayInputStream;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
 import java.util.function.Supplier;
 import java.util.stream.Stream;
 
@@ -76,6 +81,12 @@ public class ReportUtils {
         }
     }
 
+    /**
+     * Executa download relatório.
+     *
+     * @param report parâmetro report
+     * @param type parâmetro type
+     */
     public void downloadReport(AbstractJasperReport<?> report,
                                        ExportType type) {
 
@@ -99,6 +110,15 @@ public class ReportUtils {
 
     }
 
+    /**
+     * Executa abrir objeto array relatório.
+     *
+     * @param translator tradutor
+     * @param dataType parâmetro dataType
+     * @param title parâmetro title
+     * @param grid parâmetro grid
+     * @param type parâmetro type
+     */
     public void openObjectArrayReport(Translator translator,
                                              Class<?> dataType, String title,
                                              ListView<?> grid,
@@ -124,6 +144,15 @@ public class ReportUtils {
             type);
     }
 
+    /**
+     * Executa abrir json relatório.
+     *
+     * @param translator tradutor
+     * @param dataType parâmetro dataType
+     * @param title parâmetro title
+     * @param grid parâmetro grid
+     * @param type parâmetro type
+     */
     public void openJsonReport(Translator translator,
                                        Class<?> dataType, String title,
                                        ListView<?> grid, ExportType type) {
@@ -180,6 +209,12 @@ public class ReportUtils {
         return column.getKey();
     }
 
+    /**
+     * Executa camel para ponto.
+     *
+     * @param camelCase parâmetro camelCase
+     * @return camel para ponto
+     */
     public static String camelToDot(String camelCase) {
         // Adiciona um ponto antes de letras maiúsculas (exceto a primeira) e
         // converte para minúsculas

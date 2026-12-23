@@ -2,11 +2,8 @@ package com.ia.core.view.components.attachment;
 
 import com.ia.core.service.attachment.dto.AttachmentDTO;
 import com.ia.core.service.exception.ServiceException;
-import com.ia.core.view.client.BaseClient;
 import com.ia.core.view.manager.DefaultBaseManager;
 import com.ia.core.view.manager.DefaultBaseManagerConfig;
-import feign.Response;
-import java.io.InputStream;
 import java.util.Base64;
 import java.util.UUID;
 
@@ -22,10 +19,10 @@ public class AttachmentManager<T extends AttachmentDTO<?>>
 
 
     /**
-     * @param client {@link BaseClient}
+     * @param config {@link DefaultBaseManagerConfig}
      */
-    public AttachmentManager(DefaultBaseManagerConfig<T> client) {
-        super(client);
+    public AttachmentManager(DefaultBaseManagerConfig<T> config) {
+        super(config);
     }
 
     /**
@@ -37,21 +34,15 @@ public class AttachmentManager<T extends AttachmentDTO<?>>
      */
     public byte[] download(Long id)
         throws ServiceException {
-        ServiceException serviceException = new ServiceException();
-        try {
-            Response response = getClient().download(id.toString());
-            if (response.status() == 200) {
-                InputStream inputStream = response.body().asInputStream();
-                byte[] allBytes = inputStream.readAllBytes();
-                return allBytes;
-            }
-            serviceException.add("Não foi possível baixar o arquivo");
-        } catch (Exception e) {
-            serviceException.add(e);
-        }
-        throw serviceException;
+        return getUseCase().download(id);
     }
 
+    /**
+     * Executa carregar.
+     *
+     * @param object objeto
+     * @return carregar
+     */
     public T load(T object)
         throws ServiceException {
         try {
@@ -63,9 +54,8 @@ public class AttachmentManager<T extends AttachmentDTO<?>>
         return object;
     }
 
-    @SuppressWarnings("unchecked")
     @Override
-    public AttachmentClient<T> getClient() {
-        return (AttachmentClient<T>) getConfig().getClient();
+    public AttachmentUseCase<T> getUseCase() {
+        return (AttachmentUseCase<T>) super.getUseCase();
     }
 }

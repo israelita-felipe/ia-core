@@ -256,11 +256,19 @@ public class SearchRequestView
     createCancelButton(filterToolBar);
   }
 
+  /**
+   * Cria label.
+   *
+   * @param label rótulo
+   */
   public void createLabel(String label) {
     setLabel(label);
   }
 
 
+  /**
+   * Cria main layout.
+   */
   protected void createMainLayout() {
     add(createFilterToolBar());
     add(createFiltersBar());

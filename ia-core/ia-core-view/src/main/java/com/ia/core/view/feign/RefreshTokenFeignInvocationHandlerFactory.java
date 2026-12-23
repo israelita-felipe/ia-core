@@ -1,7 +1,6 @@
 package com.ia.core.view.feign;
 
 import feign.InvocationHandlerFactory;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.ObjectProvider;
 
 import java.lang.reflect.InvocationHandler;

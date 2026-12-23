@@ -2,11 +2,13 @@ package com.ia.core.view.manager;
 
 import com.ia.core.service.dto.DTO;
 import com.ia.core.service.exception.ServiceException;
-import com.ia.core.view.client.SaveBaseClient;
+import com.ia.core.service.usecase.CrudUseCase;
+import com.ia.core.service.usecase.ValidationUseCase;
 import com.ia.core.view.exception.ValidationException;
 
 import java.io.Serializable;
 import java.util.Collection;
+import java.util.Collections;
 import java.util.Objects;
 
 /**
@@ -42,7 +44,7 @@ public interface SaveBaseManager<D extends Serializable>
      * @param dto O objeto {@link Serializable} a ser salvo.
      * @return Objeto <D> do tipo {@link Serializable} salvo.
      * @throws ValidationException exceção de validação.
-     * @see SaveBaseClient#save(Serializable)
+     * @see CrudUseCase#save(Serializable)
      */
     default D save(D dto)
         throws ValidationException {
@@ -50,7 +52,7 @@ public interface SaveBaseManager<D extends Serializable>
         if (canInsert(dto)) {
             try {
                 validate(dto);
-                return ((SaveBaseClient<D>) getClient()).save(dto);
+                return getUseCase().save(dto);
             } catch (Exception e) {
                 if (e instanceof ServiceException) {
                     throw new ValidationException((ServiceException) e);
@@ -83,7 +85,7 @@ public interface SaveBaseManager<D extends Serializable>
         if (canEdit(old)) {
             try {
                 validate(updated);
-                return ((SaveBaseClient<D>) getClient()).save(updated);
+                return getUseCase().save(updated);
             } catch (Exception e) {
                 Throwable cause = e.getCause();
                 if (cause != null) {
@@ -101,8 +103,12 @@ public interface SaveBaseManager<D extends Serializable>
      * @param dto {@link DTO} a ser validado.
      * @return Coleção de erros apurados.
      */
+    @SuppressWarnings("unchecked")
     default Collection<String> validate(D dto) {
         Objects.requireNonNull(dto, "DTO não pode ser null");
-        return ((SaveBaseClient<D>) getClient()).validate(dto);
+        if (getUseCase() instanceof ValidationUseCase<?> validationUseCase) {
+            return ((ValidationUseCase<D>) validationUseCase).validate(dto);
+        }
+        return Collections.emptyList();
     }
 }

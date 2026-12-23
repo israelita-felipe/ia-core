@@ -12,12 +12,13 @@ import static org.mockito.Mockito.*;
 class Md3ThemeManagerTest {
 
     private UI mockUi;
+    private Page mockPage;
     private Md3ThemeManager themeManager;
 
     @BeforeEach
     void setUp() {
         mockUi = mock(UI.class);
-        Page mockPage = mock(Page.class);
+        mockPage = mock(Page.class);
         when(mockUi.getPage()).thenReturn(mockPage);
 
         // Mock VaadinSession and UI for static access
@@ -74,5 +75,33 @@ class Md3ThemeManagerTest {
         String token = themeManager.getToken("--non-existent-token");
 
         assertNull(token);
+    }
+
+    @Test
+    void shouldUseLumoStrategyByDefault() {
+        assertEquals("lumo", themeManager.getCurrentStrategy().getName());
+    }
+
+    @Test
+    void shouldKeepMd3Strategy_whenTogglingDarkMode() {
+        themeManager.setTheme("md3");
+        clearInvocations(mockPage);
+
+        themeManager.toggleDarkMode();
+
+        assertEquals("md3", themeManager.getCurrentStrategy().getName());
+        assertEquals(ThemeState.DARK, themeManager.getState());
+        verify(mockPage, never()).addStyleSheet(anyString());
+    }
+
+    @Test
+    void shouldRemoveMd3Assets_whenSwitchingBackToLumo() {
+        themeManager.setTheme("md3");
+        clearInvocations(mockPage);
+
+        themeManager.setTheme("lumo");
+
+        verify(mockPage).executeJs(eq(ThemeAssetLoader.JS_REMOVE), eq(Md3ThemeStrategy.TOKENS_ID));
+        assertEquals("lumo", themeManager.getCurrentStrategy().getName());
     }
 }

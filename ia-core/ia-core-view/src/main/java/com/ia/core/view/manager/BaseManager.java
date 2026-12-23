@@ -1,7 +1,7 @@
 package com.ia.core.view.manager;
 
 import com.ia.core.service.dto.DTO;
-import com.ia.core.view.client.BaseClient;
+import com.ia.core.service.usecase.CrudUseCase;
 import org.springframework.core.ParameterizedTypeReference;
 
 import java.io.Serializable;
@@ -17,12 +17,11 @@ import java.lang.reflect.Type;
 public interface BaseManager<D extends Serializable> {
 
   /**
-   * Captura o cliente ativo.
+   * Captura o caso de uso ativo.
    *
-   * @param <C> Tipo do cliente.
-   * @return {@link BaseClient}
+   * @return {@link CrudUseCase}
    */
-  <C extends BaseClient<D>> C getClient();
+  CrudUseCase<D> getUseCase();
 
   /**
    * Extrai o tipo genérico da classe concreta.

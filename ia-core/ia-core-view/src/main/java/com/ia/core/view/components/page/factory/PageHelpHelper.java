@@ -2,7 +2,6 @@ package com.ia.core.view.components.page.factory;
 
 import com.ia.core.service.translator.Translator;
 import com.ia.core.view.components.page.viewModel.IPageViewModel;
-import com.ia.core.view.components.page.factory.PageActionFactory;
 
 import java.io.Serializable;
 

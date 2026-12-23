@@ -6,7 +6,11 @@ import com.ia.core.service.dto.filter.FilterRequestDTO;
 import com.ia.core.service.dto.filter.FilterRequestTranslator;
 import com.ia.core.service.dto.filter.OperatorDTO;
 import com.ia.core.view.components.filter.viewModel.IFilterRequestViewModel;
-import com.vaadin.flow.component.*;
+import com.vaadin.flow.component.ClickEvent;
+import com.vaadin.flow.component.Component;
+import com.vaadin.flow.component.ComponentEventListener;
+import com.vaadin.flow.component.HasSize;
+import com.vaadin.flow.component.HasValue;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.checkbox.Checkbox;
 import com.vaadin.flow.component.combobox.ComboBox;
@@ -232,6 +236,14 @@ public class FilterRequestView
     this.operatorsWrapper.setWidthFull();
   }
 
+  /**
+   * Cria valor campo.
+   *
+   * @param key chave
+   * @param label rótulo
+   * @param type parâmetro type
+   * @return valor campo criado
+   */
   protected HasValue<?, ?> createValorField(FilterProperty key,
                                             String label, FieldType type) {
     if (this.valueField != null) {
@@ -370,6 +382,12 @@ public class FilterRequestView
     return bind(FilterRequestDTO.CAMPOS.VALOR, valorField);
   }
 
+  /**
+   * Executa valor campo converter.
+   *
+   * @param key chave
+   * @return valor campo converter
+   */
   public Converter<?, ?> valorFieldConverter(FilterProperty key) {
     return null;
   }

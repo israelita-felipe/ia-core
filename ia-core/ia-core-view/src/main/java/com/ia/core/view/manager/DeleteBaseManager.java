@@ -2,7 +2,6 @@ package com.ia.core.view.manager;
 
 import com.ia.core.model.exception.ValidationException;
 import com.ia.core.service.dto.DTO;
-import com.ia.core.view.client.DeleteBaseClient;
 
 import java.io.Serializable;
 import java.util.UUID;
@@ -32,7 +31,7 @@ public interface DeleteBaseManager<D extends Serializable>
   default void delete(Long id)
     throws ValidationException {
     if (canDelete(id)) {
-      ((DeleteBaseClient<D>) getClient()).delete(id);
+      getUseCase().delete(id);
     }
   }
 }

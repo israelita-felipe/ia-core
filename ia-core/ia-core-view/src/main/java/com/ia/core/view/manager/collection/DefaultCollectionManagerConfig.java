@@ -1,6 +1,6 @@
 package com.ia.core.view.manager.collection;
 
-import com.ia.core.view.client.BaseClient;
+import com.ia.core.view.client.collection.DefaultCollectionBaseClient;
 import com.ia.core.view.manager.DefaultBaseManagerConfig;
 
 import java.io.Serializable;
@@ -18,11 +18,21 @@ import java.io.Serializable;
 public class DefaultCollectionManagerConfig<D extends Serializable>
   extends DefaultBaseManagerConfig<D> {
 
+  private final DefaultCollectionBaseClient<D> collectionClient;
+
   /**
-   * @param client {@link CollectionClient} de comunicação
+   * @param client {@link DefaultCollectionBaseClient} de comunicação
    */
-  public DefaultCollectionManagerConfig(BaseClient<D> client) {
+  public DefaultCollectionManagerConfig(DefaultCollectionBaseClient<D> client) {
     super(client);
+    this.collectionClient = client;
+  }
+
+  /**
+   * @return cliente de coleção em memória
+   */
+  public DefaultCollectionBaseClient<D> getCollectionClient() {
+    return collectionClient;
   }
 
 }

@@ -16,7 +16,11 @@ import com.vaadin.flow.component.icon.VaadinIcon;
 import lombok.Getter;
 
 import java.io.Serializable;
-import java.util.*;
+import java.util.Arrays;
+import java.util.Collection;
+import java.util.HashMap;
+import java.util.Locale;
+import java.util.Map;
 
 /**
  * Implementação padrão de um editor

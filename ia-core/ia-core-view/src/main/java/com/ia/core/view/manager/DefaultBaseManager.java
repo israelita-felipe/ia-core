@@ -2,8 +2,6 @@ package com.ia.core.view.manager;
 
 import com.ia.core.service.dto.DTO;
 import com.ia.core.service.dto.request.SearchRequestDTO;
-import com.ia.core.service.usecase.CrudUseCase;
-import com.ia.core.view.client.BaseClient;
 import com.ia.core.view.exception.ValidationException;
 import org.springframework.data.domain.Page;
 
@@ -18,15 +16,15 @@ import java.io.Serializable;
 public abstract class DefaultBaseManager<D extends Serializable>
   extends AbstractBaseManager<D>
   implements CountBaseManager<D>, FindBaseManager<D>, DeleteBaseManager<D>,
-  ListBaseManager<D>, SaveBaseManager<D>, CrudUseCase<D> {
+  ListBaseManager<D>, SaveBaseManager<D> {
     private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(DefaultBaseManager.class);
 
 
   /**
-   * @param client {@link BaseClient} de comunicação
+   * @param config configuração do manager
    */
-  public DefaultBaseManager(DefaultBaseManagerConfig<D> client) {
-    super(client);
+  public DefaultBaseManager(DefaultBaseManagerConfig<D> config) {
+    super(config);
   }
 
   @Override

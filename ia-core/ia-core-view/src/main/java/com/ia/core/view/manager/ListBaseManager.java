@@ -3,7 +3,6 @@ package com.ia.core.view.manager;
 import com.ia.core.model.filter.SearchRequest;
 import com.ia.core.service.dto.DTO;
 import com.ia.core.service.dto.request.SearchRequestDTO;
-import com.ia.core.view.client.ListBaseClient;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 
@@ -42,7 +41,7 @@ public interface ListBaseManager<D extends Serializable>
       if (request == null) {
         request = SearchRequestDTO.builder().build();
       }
-      return ((ListBaseClient<D>) getClient()).findAll(request);
+      return getUseCase().findAll(request);
     }
     return new PageImpl<>(Collections.emptyList());
   }

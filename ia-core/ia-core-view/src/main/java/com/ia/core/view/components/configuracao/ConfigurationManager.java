@@ -1,7 +1,6 @@
 package com.ia.core.view.components.configuracao;
 
 import com.ia.core.service.configuracao.dto.ConfiguracaoSistemaDTO;
-import com.ia.core.view.client.BaseClient;
 import com.ia.core.view.manager.DefaultBaseManager;
 import com.ia.core.view.manager.DefaultBaseManagerConfig;
 import java.util.List;
@@ -18,17 +17,16 @@ public class ConfigurationManager<T extends ConfiguracaoSistemaDTO<?>>
 
 
     /**
-     * @param client {@link BaseClient}
+     * @param config {@link DefaultBaseManagerConfig}
      */
-    public ConfigurationManager(DefaultBaseManagerConfig<T> client) {
-        super(client);
+    public ConfigurationManager(DefaultBaseManagerConfig<T> config) {
+        super(config);
     }
 
 
-    @SuppressWarnings("unchecked")
     @Override
-    public ConfigurationClient<T> getClient() {
-        return (ConfigurationClient<T>) getConfig().getClient();
+    public ConfigurationUseCase<T> getUseCase() {
+        return (ConfigurationUseCase<T>) super.getUseCase();
     }
 
     /**
@@ -37,7 +35,7 @@ public class ConfigurationManager<T extends ConfiguracaoSistemaDTO<?>>
      * @return lista de nomes de módulos
      */
     public List<String> getModulosConfiguracao() {
-        return getClient().listModulos();
+        return getUseCase().listModulos();
     }
 
     /**
@@ -47,6 +45,6 @@ public class ConfigurationManager<T extends ConfiguracaoSistemaDTO<?>>
      * @return lista de configurações do módulo
      */
     public List<T> getConfiguracoesModulo(String modulo) {
-        return getClient().listByModulo(modulo);
+        return getUseCase().listByModulo(modulo);
     }
 }

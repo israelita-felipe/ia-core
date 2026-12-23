@@ -48,6 +48,9 @@ public abstract class ListView<T extends Serializable>
       column.setResizable(isColumnResizeable());
       column.setWidth(getDefaultColumnWidth());
     });
+    // UC-085 VIW_012: mascara colunas de propriedades anotadas com LGPD (o valor
+    // completo não vai ao DOM)
+    LgpdGridMaskingConfigurer.configure(this, viewModel.getType());
     setMultiSort(true);
     addThemeVariants(GridVariant.LUMO_WRAP_CELL_CONTENT);
   }

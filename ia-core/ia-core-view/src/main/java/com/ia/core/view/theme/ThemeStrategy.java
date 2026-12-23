@@ -19,6 +19,19 @@ public interface ThemeStrategy {
     void loadStylesheets(UI ui);
 
     /**
+     * Remove os assets carregados por este tema.
+     *
+     * <p>Implementação padrão vazia: temas que não devem ser removidos (ex.:
+     * base Lumo) não precisam implementar. Temas alternativos (MD3) removem
+     * seus stylesheets para não acumular ao trocar de tema.</p>
+     *
+     * @param ui UI de onde o tema será removido
+     */
+    default void unloadStylesheets(UI ui) {
+        // no-op por padrão
+    }
+
+    /**
      * Retorna o nome do tema.
      *
      * @return nome do tema

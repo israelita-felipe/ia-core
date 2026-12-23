@@ -1,13 +1,14 @@
 /* ============================================
    Material Design 3 - Lumo Bridge
-   Maps Lumo tokens to MD3 system tokens (Decorator Pattern)
+   Two directions, never active at the same time:
+   - MD3 inactive: Lumo is the source, MD3 mirrors Lumo (legacy behavior)
+   - MD3 active:   MD3 is the source, Lumo mirrors MD3
    ============================================ */
 
 /* ============================================
-   LUMO -> MD3 (Default Direction)
-   Existing Lumo customizations automatically apply to MD3 tokens
+   LUMO -> MD3 (only while MD3 is NOT the active theme)
    ============================================ */
-:root {
+html[data-md3-theme="inactive"] {
   /* Primary Color Bridge */
   --md-sys-color-primary: var(--lumo-primary-color, #6750A4);
   --md-sys-color-on-primary: var(--lumo-primary-contrast-color, #FFFFFF);
@@ -55,7 +56,6 @@
   --md3-shape-medium: var(--lumo-border-radius-l, 12px);
   --md3-shape-large: calc(var(--lumo-border-radius-l, 12px) + 4px);
   --md3-shape-extra-large: calc(var(--lumo-border-radius-l, 12px) * 2 + 4px);
-  --md3-shape-full: 9999px;
 
   /* Spacing Bridge */
   --md3-space-base: var(--lumo-space-xs, 0.25rem);
@@ -67,10 +67,10 @@
 }
 
 /* ============================================
-   DARK MODE BRIDGE
-   Lumo dark mode values propagate to MD3 dark tokens
+   LUMO -> MD3 (dark, only while MD3 is NOT active)
    ============================================ */
-[data-theme="dark"] {
+html[data-md3-theme="inactive"][data-theme="dark"],
+html[data-md3-theme="inactive"][theme~="dark"] {
   --md-sys-color-primary: var(--lumo-primary-color, #D0BCFF);
   --md-sys-color-on-primary: var(--lumo-primary-contrast-color, #381E72);
   --md-sys-color-primary-container: var(--lumo-primary-10pct, #4F378B);
@@ -102,10 +102,10 @@
 }
 
 /* ============================================
-   REVERSE BRIDGE (MD3 -> Lumo)
-   Opt-in: Add .md3-theme-source class to <html> or root element
-   Use when MD3 is the source of truth for colors
+   MD3 -> LUMO (while MD3 is the active theme,
+   or explicitly opted in with .md3-theme-source)
    ============================================ */
+html[data-md3-theme="active"],
 .md3-theme-source {
   --lumo-primary-color: var(--md-sys-color-primary);
   --lumo-primary-contrast-color: var(--md-sys-color-on-primary);
@@ -131,12 +131,6 @@
   --lumo-border-radius-s: var(--md3-shape-extra-small);
   --lumo-border-radius-m: var(--md3-shape-small);
   --lumo-border-radius-l: var(--md3-shape-medium);
-
-  --lumo-space-xs: var(--md3-space-base);
-  --lumo-space-s: var(--md3-space-xs);
-  --lumo-space-m: var(--md3-space-s);
-  --lumo-space-l: var(--md3-space-m);
-  --lumo-space-xl: var(--md3-space-l);
 }
 
 /* ============================================

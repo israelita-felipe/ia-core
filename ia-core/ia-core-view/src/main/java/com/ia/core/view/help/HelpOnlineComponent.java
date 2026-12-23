@@ -1,6 +1,5 @@
 package com.ia.core.view.help;
 
-import com.ia.core.view.components.dialog.factory.ViewFactory;
 import com.ia.core.view.components.properties.HasHelp;
 import com.ia.core.view.components.properties.HasTranslator;
 import com.ia.core.view.help.dialog.HelpDialogViewFactory;
@@ -14,7 +13,11 @@ import com.vaadin.flow.component.button.ButtonVariant;
 import com.vaadin.flow.component.icon.Icon;
 import com.vaadin.flow.component.icon.VaadinIcon;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
 import java.util.concurrent.atomic.AtomicInteger;
 
 /**
