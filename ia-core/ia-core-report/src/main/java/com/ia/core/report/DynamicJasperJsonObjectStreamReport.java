@@ -5,12 +5,22 @@ import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.JasperCompileManager;
 import net.sf.jasperreports.engine.JasperReport;
 import net.sf.jasperreports.engine.data.JRMapCollectionDataSource;
-import net.sf.jasperreports.engine.design.*;
-import net.sf.jasperreports.engine.type.*;
+import net.sf.jasperreports.engine.design.JRDesignBand;
+import net.sf.jasperreports.engine.design.JRDesignExpression;
+import net.sf.jasperreports.engine.design.JRDesignField;
+import net.sf.jasperreports.engine.design.JRDesignSection;
+import net.sf.jasperreports.engine.design.JRDesignStaticText;
+import net.sf.jasperreports.engine.design.JRDesignTextField;
+import net.sf.jasperreports.engine.design.JasperDesign;
+import net.sf.jasperreports.engine.type.HorizontalTextAlignEnum;
+import net.sf.jasperreports.engine.type.ModeEnum;
+import net.sf.jasperreports.engine.type.StretchTypeEnum;
+import net.sf.jasperreports.engine.type.TextAdjustEnum;
+import net.sf.jasperreports.engine.type.VerticalTextAlignEnum;
 import tools.jackson.core.type.TypeReference;
 import tools.jackson.databind.ObjectMapper;
 
-import java.awt.*;
+import java.awt.Color;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.HashMap;
@@ -132,14 +142,28 @@ public class DynamicJasperJsonObjectStreamReport
     createDetails(jasperDesign, cabecalhos, larguraColuna, posicaoX);
   }
 
+  /**
+   * @return espaçamento
+   */
   public int getSpacing() {
     return DEFAULT_SPACING;
   }
 
+  /**
+   * @return altura padrão
+   */
   public int getDefaultHeight() {
     return DEFAULT_HEIGHT;
   }
 
+  /**
+   * Cria a seção de detalhes.
+   *
+   * @param jasperDesign design do relatório
+   * @param cabecalhos   cabeçalhos das colunas
+   * @param columnWidth  largura da coluna
+   * @param x            posição horizontal
+   */
   public void createDetails(JasperDesign jasperDesign, String[] cabecalhos,
                             int columnWidth, int x) {
     JRDesignBand bandaCabecalho = createHeaderBand(jasperDesign);
@@ -152,6 +176,14 @@ public class DynamicJasperJsonObjectStreamReport
     }
   }
 
+  /**
+   * Cria o detalhe de uma coluna.
+   *
+   * @param band        banda de detalhes
+   * @param columnWidth largura da coluna
+   * @param x           posição horizontal
+   * @param index       índice da coluna
+   */
   public void createColumnDetail(JRDesignBand band, int columnWidth, int x,
                                  int index) {
     JRDesignTextField elementoDetalhe = new JRDesignTextField();
@@ -174,6 +206,15 @@ public class DynamicJasperJsonObjectStreamReport
     band.addElement(elementoDetalhe);
   }
 
+  /**
+   * Cria o título de uma coluna.
+   *
+   * @param band        banda de título
+   * @param cabecalhos   cabeçalhos das colunas
+   * @param columnWidth largura da coluna
+   * @param x           posição horizontal
+   * @param index       índice da coluna
+   */
   public void createColumnTitle(JRDesignBand band, String[] cabecalhos,
                                 int columnWidth, int x, int index) {
     JRDesignStaticText elementoCabecalho = new JRDesignStaticText();
@@ -193,12 +234,24 @@ public class DynamicJasperJsonObjectStreamReport
     band.addElement(elementoCabecalho);
   }
 
+  /**
+   * Cria o título do relatório.
+   *
+   * @param jasperDesign design do relatório
+   * @param x            posição horizontal
+   */
   public void createTitle(JasperDesign jasperDesign, int x) {
     JRDesignBand bandaTitulo = createTitleBand(getDefaultHeight());
     createTitleContent(bandaTitulo, x);
     jasperDesign.setTitle(bandaTitulo);
   }
 
+  /**
+   * Cria o conteúdo do título.
+   *
+   * @param band banda de título
+   * @param x    posição horizontal
+   */
   public void createTitleContent(JRDesignBand band, int x) {
     JRDesignStaticText elementoTitulo = new JRDesignStaticText();
     elementoTitulo.setHorizontalTextAlign(HorizontalTextAlignEnum.CENTER);
@@ -213,6 +266,12 @@ public class DynamicJasperJsonObjectStreamReport
     band.addElement(elementoTitulo);
   }
 
+  /**
+   * Cria a banda de detalhes.
+   *
+   * @param jasperDesign design do relatório
+   * @return banda criada
+   */
   public JRDesignBand createDetailsBand(JasperDesign jasperDesign) {
     JRDesignBand bandaDetalhe = new JRDesignBand();
     bandaDetalhe.setHeight(getDefaultHeight());
@@ -221,6 +280,12 @@ public class DynamicJasperJsonObjectStreamReport
     return bandaDetalhe;
   }
 
+  /**
+   * Cria a banda de cabeçalho.
+   *
+   * @param jasperDesign design do relatório
+   * @return banda criada
+   */
   public JRDesignBand createHeaderBand(JasperDesign jasperDesign) {
     JRDesignBand bandaCabecalho = new JRDesignBand();
     bandaCabecalho.setHeight(getDefaultHeight() + HEADER_HEIGHT_EXTRA);
@@ -228,6 +293,12 @@ public class DynamicJasperJsonObjectStreamReport
     return bandaCabecalho;
   }
 
+  /**
+   * Cria a banda de título.
+   *
+   * @param lineHeight altura da linha
+   * @return banda criada
+   */
   public JRDesignBand createTitleBand(final int lineHeight) {
     JRDesignBand bandaTitulo = new JRDesignBand();
     bandaTitulo.setHeight(lineHeight + HEADER_HEIGHT_EXTRA);
@@ -248,30 +319,51 @@ public class DynamicJasperJsonObjectStreamReport
     return jasperDesign;
   }
 
+  /**
+   * @return largura da coluna
+   */
   public int getColumnWidth() {
     return COLUMN_WIDTH;
   }
 
+  /**
+   * @return margem inferior
+   */
   public int getBottomMargin() {
     return BOTTOM_MARGIN;
   }
 
+  /**
+   * @return margem superior
+   */
   public int getTopMargin() {
     return TOP_MARGIN;
   }
 
+  /**
+   * @return margem direita
+   */
   public int getRightMargin() {
     return RIGHT_MARGIN;
   }
 
+  /**
+   * @return margem esquerda
+   */
   public int getLeftMargin() {
     return LEFT_MARGIN;
   }
 
+  /**
+   * @return altura da página
+   */
   public int getPageHeight() {
     return PAGE_HEIGHT;
   }
 
+  /**
+   * @return largura da página
+   */
   public int getPageWidth() {
     return PAGE_WIDTH;
   }

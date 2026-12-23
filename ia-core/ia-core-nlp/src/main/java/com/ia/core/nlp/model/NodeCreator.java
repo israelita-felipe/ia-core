@@ -155,10 +155,25 @@ public final class NodeCreator {
         return nodes.toArray(Node[]::new);
     }
 
+    /**
+     * Cria nós a partir do texto de implicação na dimensão informada.
+     *
+     * @param text      tokens de origem
+     * @param dimension dimensão dos nós
+     * @return nós criados
+     */
     public static Node[] fromTextImplication(String[] text, long dimension) {
         return reduce(fromTextImplication(text), dimension, dimension);
     }
 
+    /**
+     * Reduz a quantidade de nós ao limite informado.
+     *
+     * @param nodes     nós de origem
+     * @param limit     limite de nós
+     * @param dimension dimensão dos nós
+     * @return nós reduzidos
+     */
     public static Node[] reduce(Node[] nodes, long limit, long dimension) {
         if (limit == 0) {
             return nodes;
