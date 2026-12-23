@@ -70,6 +70,9 @@ public class FlywayExecutionServiceConfig<T extends FlywayExecution, D extends F
         this.flywayConfiguration = flywayConfiguration;
     }
 
+    /**
+     * @return instância do Flyway
+     */
     public Flyway getFlyway() {
         flywayConfiguration.refresh();
         return new Flyway(flywayConfiguration);

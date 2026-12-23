@@ -2,6 +2,8 @@ package com.ia.core.flyway.service.flywayexecution.port;
 
 import com.ia.core.flyway.model.FlywayExecution;
 import com.ia.core.service.port.RepositoryPort;
+import java.util.List;
+import java.util.Optional;
 
 /**
  * Porta de persistência para FlywayExecution.
@@ -15,4 +17,7 @@ import com.ia.core.service.port.RepositoryPort;
  */
 public interface FlywayExecutionRepositoryPort extends RepositoryPort<FlywayExecution, Long> {
 
+
+  Optional<FlywayExecution> findByMigrationVersion(String versao);
+  List<FlywayExecution> findBySuccessTrue();
 }

@@ -14,6 +14,12 @@
 	<description>View Vaadin do módulo de monitoramento do Flyway</description>
 	<dependencies>
 		<dependency>
+			<groupId>com.tngtech.archunit</groupId>
+			<artifactId>archunit-junit5</artifactId>
+			<version>1.4.1</version>
+			<scope>test</scope>
+		</dependency>
+		<dependency>
 			<groupId>com.ia.core</groupId>
 			<artifactId>ia-core-security-view</artifactId>
 			<version>${project.version}</version>

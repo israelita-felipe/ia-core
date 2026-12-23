@@ -25,6 +25,12 @@ import org.springframework.web.bind.annotation.RequestParam;
  */
 @FeignClient(name = FlywayExecutionClient.NOME,
     url = FlywayExecutionClient.URL)
+/**
+ * Cliente Feign da API de execução do Flyway.
+ *
+ * @author Israel Araújo
+ * @since 1.0.0
+ */
 public interface FlywayExecutionClient<T extends FlywayExecutionDTO<?>>
     extends DefaultBaseClient<T> {
 

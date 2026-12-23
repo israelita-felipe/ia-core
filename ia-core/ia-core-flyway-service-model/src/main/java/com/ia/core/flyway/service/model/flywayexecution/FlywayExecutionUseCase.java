@@ -4,7 +4,7 @@ import com.ia.core.flyway.model.FlywayExecution;
 import com.ia.core.flyway.service.model.flywayexecution.dto.FlywayExecutionDTO;
 import com.ia.core.flyway.service.model.flywayexecution.dto.FlywayMigrationResultDTO;
 import com.ia.core.service.dto.request.SearchRequestDTO;
-import com.ia.core.service.usecase.ReadOnlyUseCase;
+import com.ia.core.service.usecase.CrudUseCase;
 import org.springframework.data.domain.Page;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -18,7 +18,30 @@ import org.springframework.transaction.annotation.Transactional;
  * @author Israel Araújo
  * @since 1.0.0
  */
-public interface FlywayExecutionUseCase<T extends FlywayExecution, D extends FlywayExecutionDTO<T>> extends ReadOnlyUseCase<D> {
+public interface FlywayExecutionUseCase<T extends FlywayExecution, D extends FlywayExecutionDTO<T>> extends CrudUseCase<D> {
+
+  /**
+   * O histórico do Flyway é somente leitura: a operação de save não é
+   * suportada.
+   *
+   * @param toSave dados a serem salvos
+   * @return nunca retorna
+   */
+  @Override
+  default D save(D toSave) {
+    throw new UnsupportedOperationException("FlywayExecution é somente leitura");
+  }
+
+  /**
+   * O histórico do Flyway é somente leitura: a operação de delete não é
+   * suportada.
+   *
+   * @param id identificador do registro
+   */
+  @Override
+  default void delete(Long id) {
+    throw new UnsupportedOperationException("FlywayExecution é somente leitura");
+  }
 
   /**
    * Lista apenas as execuções bem-sucedidas.
@@ -119,4 +142,18 @@ public interface FlywayExecutionUseCase<T extends FlywayExecution, D extends Fly
   @Transactional
   FlywayMigrationResultDTO clean();
 
+
+  /**
+   * @param request busca
+   * @return execuções bem-sucedidas
+   */
+  org.springframework.data.domain.Page<D> findAllSuccessful(
+      com.ia.core.service.dto.request.SearchRequestDTO request);
+
+  /**
+   * @param request busca
+   * @return execuções com falha
+   */
+  org.springframework.data.domain.Page<D> findAllFailed(
+      com.ia.core.service.dto.request.SearchRequestDTO request);
 }

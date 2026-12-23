@@ -14,6 +14,12 @@ import com.ia.core.service.repository.BaseEntityRepository;
 
 import java.util.List;
 
+/**
+ * Provider de contexto de autorização para execuções do Flyway.
+ *
+ * @author Israel Araújo
+ * @since 1.0.0
+ */
 public class FlywayExecutionContextProvider<T extends FlywayExecution, D extends FlywayExecutionDTO<T>> extends AbstractContextProvider<T,D> {
 
     public FlywayExecutionContextProvider(BaseEntityRepository<T> repository, Mapper<T, D> mapper, SearchRequestMapper searchRequestMapper) {

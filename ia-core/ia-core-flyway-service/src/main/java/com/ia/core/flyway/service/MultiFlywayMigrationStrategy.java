@@ -16,7 +16,11 @@ import org.springframework.boot.flyway.autoconfigure.FlywayMigrationStrategy;
 
 import javax.sql.DataSource;
 import java.nio.charset.Charset;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**

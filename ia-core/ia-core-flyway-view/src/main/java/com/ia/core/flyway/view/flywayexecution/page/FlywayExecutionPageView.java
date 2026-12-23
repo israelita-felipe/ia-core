@@ -6,15 +6,12 @@ import com.ia.core.flyway.service.model.flywayexecution.dto.FlywayMigrationResul
 import com.ia.core.flyway.view.flywayexecution.FlywayExecutionManager;
 import com.ia.core.flyway.view.flywayexecution.list.FlywayExecutionListView;
 import com.ia.core.service.translator.CoreApplicationTranslator;
-import com.ia.core.view.components.dialog.confirm.ConfirmDialogViewFactory;
 import com.ia.core.view.components.form.IFormView;
 import com.ia.core.view.components.form.viewModel.IFormViewModel;
 import com.ia.core.view.components.list.IListView;
 import com.ia.core.view.components.list.viewModel.IListViewModel;
 import com.ia.core.view.components.page.PageView;
 import com.ia.core.view.components.page.viewModel.IPageViewModel.PageAction;
-import com.ia.core.view.help.dialog.HelpDialogViewFactory;
-import com.ia.core.view.utils.ReportUtils;
 import com.vaadin.flow.component.icon.VaadinIcon;
 
 import java.util.ArrayList;
@@ -76,6 +73,10 @@ public class FlywayExecutionPageView<T extends FlywayExecutionDTO<?>>
     // Acao: Migrate All
     // =========================================================================
 
+    /**
+     * Cria migrate ação.
+     * @return migrate ação criado
+     */
     public PageAction<T> createMigrateAction() {
         return PageAction.<T>builder().icon(VaadinIcon.PLAY)
             .enableFunction(object -> true)
@@ -84,6 +85,9 @@ public class FlywayExecutionPageView<T extends FlywayExecutionDTO<?>>
             .build();
     }
 
+    /**
+     * Executa a migração do Flyway.
+     */
     protected void migrate() {
         confirm(() -> {
                 try {
@@ -107,6 +111,9 @@ public class FlywayExecutionPageView<T extends FlywayExecutionDTO<?>>
     // Acao: Repair
     // =========================================================================
 
+    /**
+     * @return ação de reparar
+     */
     public PageAction<T> createRepairAction() {
         return PageAction.<T>builder().icon(VaadinIcon.WRENCH)
             .enableFunction(object -> true)
@@ -115,6 +122,9 @@ public class FlywayExecutionPageView<T extends FlywayExecutionDTO<?>>
             .build();
     }
 
+    /**
+     * Executa o repair do Flyway.
+     */
     protected void repair() {
         confirm(() -> {
                 try {
@@ -138,6 +148,9 @@ public class FlywayExecutionPageView<T extends FlywayExecutionDTO<?>>
     // Acao: Baseline
     // =========================================================================
 
+    /**
+     * @return ação de baseline
+     */
     public PageAction<T> createBaselineAction() {
         return PageAction.<T>builder().icon(VaadinIcon.STAR)
             .enableFunction(object -> true)
@@ -146,6 +159,9 @@ public class FlywayExecutionPageView<T extends FlywayExecutionDTO<?>>
             .build();
     }
 
+    /**
+     * Executa o baseline do Flyway.
+     */
     protected void baseline() {
         confirm(() -> {
                 try {
@@ -170,6 +186,9 @@ public class FlywayExecutionPageView<T extends FlywayExecutionDTO<?>>
     // Acao: Validate
     // =========================================================================
 
+    /**
+     * @return ação de validar
+     */
     public PageAction<T> createValidateAction() {
         return PageAction.<T>builder().icon(VaadinIcon.CHECK)
             .enableFunction(object -> true)
@@ -178,6 +197,9 @@ public class FlywayExecutionPageView<T extends FlywayExecutionDTO<?>>
             .build();
     }
 
+    /**
+     * Valida as migrações do Flyway.
+     */
     protected void validate() {
         confirm(() -> {
                 try {
@@ -201,6 +223,9 @@ public class FlywayExecutionPageView<T extends FlywayExecutionDTO<?>>
     // Acao: Migrate to Version (por script selecionado)
     // =========================================================================
 
+    /**
+     * @return ação de migrar para versão
+     */
     public PageAction<T> createMigrateToVersionAction() {
         return PageAction.<T>builder().icon(VaadinIcon.ARROW_FORWARD)
             .enableFunction(this::canMigrateToVersion)
@@ -209,10 +234,19 @@ public class FlywayExecutionPageView<T extends FlywayExecutionDTO<?>>
             .build();
     }
 
+    /**
+     * Verifica se é possível migrar para uma versão específica.
+     *
+     * @param execution execução selecionada
+     * @return {@code true} se possível
+     */
     protected boolean canMigrateToVersion(T execution) {
         return execution != null && execution.getMigrationVersion() != null;
     }
 
+    /**
+     * Migra para a versão informada.
+     */
     protected void migrateToVersion() {
         T selected = getViewModel().getSelected();
         if (selected == null || selected.getMigrationVersion() == null) {
@@ -241,6 +275,9 @@ public class FlywayExecutionPageView<T extends FlywayExecutionDTO<?>>
     // Acao: Clean
     // =========================================================================
 
+    /**
+     * @return ação de limpar
+     */
     public PageAction<T> createCleanAction() {
         return PageAction.<T>builder().icon(VaadinIcon.TRASH)
             .enableFunction(object -> true)
@@ -249,6 +286,9 @@ public class FlywayExecutionPageView<T extends FlywayExecutionDTO<?>>
             .build();
     }
 
+    /**
+     * Limpa o schema do Flyway.
+     */
     protected void clean() {
         confirm(() -> {
                 try {
@@ -272,6 +312,9 @@ public class FlywayExecutionPageView<T extends FlywayExecutionDTO<?>>
     // Utilitarios
     // =========================================================================
 
+    /**
+     * @return gerenciador de execuções do Flyway
+     */
     protected FlywayExecutionManager<?, T> getFlywayManager() {
         return (FlywayExecutionManager<?, T>) getViewModel().getConfig().getService();
     }

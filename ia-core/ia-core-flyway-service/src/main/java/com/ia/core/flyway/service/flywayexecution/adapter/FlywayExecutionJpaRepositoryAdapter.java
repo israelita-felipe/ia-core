@@ -86,4 +86,14 @@ public class FlywayExecutionJpaRepositoryAdapter<T extends FlywayExecution>
     public FlywayExecutionRepository<T> getJpaRepository() {
         return jpaRepository;
     }
+
+  @Override
+  public Optional<FlywayExecution> findByMigrationVersion(String versao) {
+    return jpaRepository.findByMigrationVersion(versao).map(FlywayExecution.class::cast);
+  }
+
+  @Override
+  public List<FlywayExecution> findBySuccessTrue() {
+    return jpaRepository.findBySuccessTrue().stream().map(FlywayExecution.class::cast).toList();
+  }
 }

@@ -1,6 +1,7 @@
 package com.ia.core.flyway.view.flywayexecution;
 
 import com.ia.core.flyway.model.FlywayExecution;
+import com.ia.core.flyway.service.model.flywayexecution.FlywayExecutionUseCase;
 import com.ia.core.flyway.service.model.flywayexecution.dto.FlywayExecutionDTO;
 import com.ia.core.security.service.model.authorization.CoreSecurityAuthorizationManager;
 import com.ia.core.security.view.manager.DefaultSecuredViewBaseMangerConfig;
@@ -20,16 +21,11 @@ public class FlywayExecutionManagerConfig<TModel extends FlywayExecution, T exte
     extends DefaultSecuredViewBaseMangerConfig<T> {
 
     /**
-     * @param client               {@link FlywayExecutionClient} de comunicação
+     * @param useCase              {@link FlywayExecutionUseCase} de comunicação
      * @param authorizationManager {@link CoreSecurityAuthorizationManager}
      */
-    public FlywayExecutionManagerConfig(FlywayExecutionClient<T> client,
+    public FlywayExecutionManagerConfig(FlywayExecutionUseCase<TModel, T> useCase,
                                         CoreSecurityAuthorizationManager authorizationManager) {
-        super(client, authorizationManager);
-    }
-
-    @Override
-    public FlywayExecutionClient<T> getClient() {
-        return (FlywayExecutionClient<T>) super.getClient();
+        super(useCase, authorizationManager);
     }
 }

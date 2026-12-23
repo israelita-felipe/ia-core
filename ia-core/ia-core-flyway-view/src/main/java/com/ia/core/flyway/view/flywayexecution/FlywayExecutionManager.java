@@ -16,9 +16,9 @@ import org.springframework.data.domain.Page;
 /**
  * Manager para operações de FlywayExecution.
  * <p>
- * Implementa o caso de uso para gerenciamento de execuções de migrations do
+ * Consome o caso de uso para gerenciamento de execuções de migrations do
  * Flyway na camada de visualização. Atua como proxy para as operações do
- * serviço, delegando chamadas ao cliente Feign.
+ * serviço, delegando chamadas ao {@link FlywayExecutionUseCase}.
  *
  * @author Israel Araújo
  * @see FlywayExecutionUseCase
@@ -28,7 +28,7 @@ public class FlywayExecutionManager<TModel extends FlywayExecution, T extends Fl
     extends DefaultBaseManager<T>
     implements CountSecuredViewBaseManager<T>,
     FindSecuredViewBaseManager<T>,
-    ListSecuredViewBaseManager<T>, FlywayExecutionUseCase<TModel, T> {
+    ListSecuredViewBaseManager<T> {
     private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(FlywayExecutionManager.class);
 
 
@@ -43,8 +43,9 @@ public class FlywayExecutionManager<TModel extends FlywayExecution, T extends Fl
     }
 
     @Override
-    public FlywayExecutionClient<T> getClient() {
-        return getConfig().getClient();
+    @SuppressWarnings("unchecked")
+    public FlywayExecutionUseCase<TModel, T> getUseCase() {
+        return (FlywayExecutionUseCase<TModel, T>) super.getUseCase();
     }
 
     @Override
@@ -58,48 +59,50 @@ public class FlywayExecutionManager<TModel extends FlywayExecution, T extends Fl
     }
 
 
-    @Override
     public Page<T> listSuccessful(SearchRequestDTO request) {
-        return getClient().findAllSuccessful(request);
+        return getUseCase().findAllSuccessful(request);
     }
 
     // =========================================================================
     // Operacoes de execucao do Flyway
     // =========================================================================
 
-    @Override
     public Page<T> listFailed(SearchRequestDTO request) {
-        return getClient().findAllFailed(request);
+        return getUseCase().findAllFailed(request);
     }
 
-    @Override
     public FlywayMigrationResultDTO migrate() {
-        return getClient().migrate();
+        return getUseCase().migrate();
     }
 
-    @Override
     public FlywayMigrationResultDTO migrateToVersion(String targetVersion) {
-        return getClient().migrateToVersion(targetVersion);
+        return getUseCase().migrateToVersion(targetVersion);
     }
 
-    @Override
     public FlywayMigrationResultDTO repair() {
-        return getClient().repair();
+        return getUseCase().repair();
     }
 
-    @Override
     public FlywayMigrationResultDTO baseline(String version, String description) {
-        return getClient().baseline(version, description);
+        return getUseCase().baseline(version, description);
     }
 
-    @Override
     public FlywayMigrationResultDTO validate() {
-        return getClient().validate();
+        return getUseCase().validate();
     }
 
-    @Override
     public FlywayMigrationResultDTO clean() {
-        return getClient().clean();
+        return getUseCase().clean();
     }
 
+
+  public org.springframework.data.domain.Page<T> findAllSuccessful(
+      com.ia.core.service.dto.request.SearchRequestDTO request) {
+    return getUseCase().findAllSuccessful(request);
+  }
+
+  public org.springframework.data.domain.Page<T> findAllFailed(
+      com.ia.core.service.dto.request.SearchRequestDTO request) {
+    return getUseCase().findAllFailed(request);
+  }
 }

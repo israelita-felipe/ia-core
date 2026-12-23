@@ -23,7 +23,6 @@ import com.ia.core.service.dto.request.SearchRequestDTO;
 import com.ia.core.service.exception.ServiceException;
 import com.ia.core.service.mapper.Mapper;
 import com.ia.core.service.mapper.SearchRequestMapper;
-import com.ia.core.service.repository.BaseEntityRepository;
 import com.ia.core.service.translator.Translator;
 import lombok.Getter;
 import org.flywaydb.core.api.output.MigrateResult;
@@ -86,7 +85,7 @@ public abstract class AbstractFlywayExecutionService<T extends FlywayExecution, 
 
     @SuppressWarnings("unchecked")
     @Override
-    public BaseEntityRepository<T> getRepository() {
+    public com.ia.core.service.port.RepositoryPort<T, Long> getRepository() {
         return getConfig().getRepository();
     }
 
@@ -202,6 +201,16 @@ public abstract class AbstractFlywayExecutionService<T extends FlywayExecution, 
                 .build());
         return findAll(request);
     }
+
+  @Override
+  public Page<D> findAllSuccessful(SearchRequestDTO request) {
+    return listSuccessful(request);
+  }
+
+  @Override
+  public Page<D> findAllFailed(SearchRequestDTO request) {
+    return listFailed(request);
+  }
 
     // =========================================================================
     // Operacoes de execucao do Flyway
