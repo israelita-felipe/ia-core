@@ -136,26 +136,44 @@ public final class TSIDConfig {
         return null;
     }
 
+    /**
+     * @return nó configurado
+     */
     public int getNode() {
         return node;
     }
 
+    /**
+     * @return bits reservados para o nó
+     */
     public int getNodeBits() {
         return nodeBits;
     }
 
+    /**
+     * @return bits reservados para o contador
+     */
     public int getCounterBits() {
         return RANDOM_BITS - nodeBits;
     }
 
+    /**
+     * @return época customizada em milissegundos
+     */
     public long getCustomEpoch() {
         return customEpoch;
     }
 
+    /**
+     * @return relógio usado na geração
+     */
     public Clock getClock() {
         return clock;
     }
 
+    /**
+     * @return fonte de entropia
+     */
     public TSIDRandom getRandom() {
         return random;
     }
@@ -170,11 +188,19 @@ public final class TSIDConfig {
         private Clock clock;
         private TSIDRandom random;
 
+        /**
+         * @param node nó do gerador
+         * @return este builder
+         */
         public Builder withNode(int node) {
             this.node = node;
             return this;
         }
 
+        /**
+         * @param nodeBits bits reservados para o nó
+         * @return este builder
+         */
         public Builder withNodeBits(int nodeBits) {
             if (nodeBits < 0 || nodeBits > MAX_NODE_BITS) {
                 throw new IllegalArgumentException("Node bits must be between 0 and " + MAX_NODE_BITS);
@@ -183,16 +209,28 @@ public final class TSIDConfig {
             return this;
         }
 
+        /**
+         * @param customEpoch época customizada
+         * @return este builder
+         */
         public Builder withCustomEpoch(Instant customEpoch) {
             this.customEpoch = customEpoch.toEpochMilli();
             return this;
         }
 
+        /**
+         * @param clock relógio usado na geração
+         * @return este builder
+         */
         public Builder withClock(Clock clock) {
             this.clock = clock;
             return this;
         }
 
+        /**
+         * @param random fonte de entropia
+         * @return este builder
+         */
         public Builder withRandom(java.util.Random random) {
             if (random instanceof java.security.SecureRandom) {
                 this.random = TSIDRandom.of((java.security.SecureRandom) random);
@@ -202,11 +240,18 @@ public final class TSIDConfig {
             return this;
         }
 
+        /**
+         * @param randomFunction fornecedor de inteiros aleatórios
+         * @return este builder
+         */
         public Builder withRandomFunction(java.util.function.IntSupplier randomFunction) {
             this.random = TSIDRandom.of(randomFunction);
             return this;
         }
 
+        /**
+         * @return configuração construída
+         */
         public TSIDConfig build() {
             return new TSIDConfig(this);
         }

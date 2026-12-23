@@ -1366,6 +1366,12 @@ public final class TSID
         return bytes;
       }
 
+      /**
+       * Executa novo random function.
+       *
+       * @param random parâmetro random
+       * @return novo random function
+       */
       protected static IntSupplier newRandomFunction(Random random) {
         final Random entropy = random != null ? random : new SecureRandom();
         return entropy::nextInt;
@@ -1405,6 +1411,12 @@ public final class TSID
         return this.randomFunction.apply(length);
       }
 
+      /**
+       * Executa novo random function.
+       *
+       * @param random parâmetro random
+       * @return novo random function
+       */
       protected static IntFunction<byte[]> newRandomFunction(Random random) {
         final Random entropy = random != null ? random : new SecureRandom();
         return (final int length) -> {
@@ -1423,10 +1435,20 @@ public final class TSID
       private Settings() {
       }
 
+      /**
+       * Lê o nó configurado na propriedade {@code tsid.node}.
+       *
+       * @return nó configurado, ou {@code null} quando ausente
+       */
       public static Integer getNode() {
         return getPropertyAsInteger(NODE);
       }
 
+      /**
+       * Lê a quantidade de nós configurada na propriedade {@code tsid.node.count}.
+       *
+       * @return quantidade de nós, ou {@code null} quando ausente
+       */
       public static Integer getNodeCount() {
         return getPropertyAsInteger(NODE_COUNT);
       }

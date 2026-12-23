@@ -5,6 +5,7 @@ import com.ia.core.model.util.EnumUtils;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
+import java.time.format.DateTimeParseException;
 import java.util.Optional;
 
 /**
@@ -70,7 +71,7 @@ public enum FieldType {
           return LocalDate.parse((String) value,
                                  DateTimeUtils.DATE_FORMATTER);
         }
-      } catch (Exception e) {
+      } catch (DateTimeParseException e) {
         logger.error("Erro ao fazer parse de DATE: {}",
                   e.getLocalizedMessage());
       }
@@ -90,7 +91,7 @@ public enum FieldType {
           return LocalTime.parse((String) value,
                                  DateTimeUtils.TIME_FORMATTER);
         }
-      } catch (Exception e) {
+      } catch (DateTimeParseException e) {
         logger.error("Erro ao fazer parse de TIME: {}",
                   e.getLocalizedMessage());
       }
@@ -111,7 +112,7 @@ public enum FieldType {
           return LocalDateTime.parse((String) value,
                                      DateTimeUtils.DATE_TIME_FORMATTER);
         }
-      } catch (Exception e) {
+      } catch (DateTimeParseException e) {
         logger.error("Erro ao fazer parse de DATETIME: {}",
                   e.getLocalizedMessage());
       }
