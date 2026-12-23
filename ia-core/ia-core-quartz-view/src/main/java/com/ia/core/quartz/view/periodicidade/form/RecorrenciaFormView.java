@@ -55,6 +55,13 @@ public class RecorrenciaFormView
   // Métodos de criação de campos - públicos para uso externo
   // ========================
 
+  /**
+   * Cria o campo frequência campo.
+   *
+   * @param label rótulo
+   * @param help texto de ajuda
+   * @return campo criado
+   */
   protected ComboBox<Frequencia> createFrequencyField(String label,
                                                       String help) {
     ComboBox<Frequencia> field = createComboBox(label, help);
@@ -63,16 +70,37 @@ public class RecorrenciaFormView
     return field;
   }
 
+  /**
+   * Cria o campo intervalo valor campo.
+   *
+   * @param label rótulo
+   * @param help texto de ajuda
+   * @return campo criado
+   */
   protected TextField createIntervalValueField(String label, String help) {
     return createInteiroTextField(label, help);
   }
 
+  /**
+   * Cria o campo por dia campo.
+   *
+   * @param label rótulo
+   * @param help texto de ajuda
+   * @return campo criado
+   */
   protected CheckboxGroup<DayOfWeek> createByDayField(String label,
                                                       String help) {
     return createEnumCheckBox(label, help, DayOfWeek.class,
                               dia -> $(dia.name()));
   }
 
+  /**
+   * Cria o campo por mês dia campo.
+   *
+   * @param label rótulo
+   * @param help texto de ajuda
+   * @return campo criado
+   */
   protected IntegerSetView createByMonthDayField(String label,
                                                  String help) {
     IntegerSetView field = new IntegerSetView();
@@ -82,12 +110,26 @@ public class RecorrenciaFormView
     return field;
   }
 
+  /**
+   * Cria o campo por mês campo.
+   *
+   * @param label rótulo
+   * @param help texto de ajuda
+   * @return campo criado
+   */
   protected CheckboxGroup<Month> createByMonthField(String label,
                                                     String help) {
     return createEnumCheckBox(label, help, Month.class,
                               mes -> $(mes.name()));
   }
 
+  /**
+   * Cria o campo por conjunto posição campo.
+   *
+   * @param label rótulo
+   * @param help texto de ajuda
+   * @return campo criado
+   */
   protected IntegerSetView createBySetPositionField(String label,
                                                     String help) {
     IntegerSetView field = new IntegerSetView();
@@ -96,6 +138,13 @@ public class RecorrenciaFormView
     return field;
   }
 
+  /**
+   * Cria o campo semana início dia campo.
+   *
+   * @param label rótulo
+   * @param help texto de ajuda
+   * @return campo criado
+   */
   protected ComboBox<DayOfWeek> createWeekStartDayField(String label,
                                                         String help) {
     ComboBox<DayOfWeek> field = createComboBox(label, help);
@@ -105,6 +154,13 @@ public class RecorrenciaFormView
     return field;
   }
 
+  /**
+   * Cria o campo por ano dia campo.
+   *
+   * @param label rótulo
+   * @param help texto de ajuda
+   * @return campo criado
+   */
   protected IntegerSetView createByYearDayField(String label, String help) {
     IntegerSetView field = new IntegerSetView();
     field.setLabel(label);
@@ -113,6 +169,13 @@ public class RecorrenciaFormView
     return field;
   }
 
+  /**
+   * Cria o campo por semana número campo.
+   *
+   * @param label rótulo
+   * @param help texto de ajuda
+   * @return campo criado
+   */
   protected IntegerSetView createByWeekNoField(String label, String help) {
     IntegerSetView field = new IntegerSetView();
     field.setLabel(label);
@@ -121,6 +184,13 @@ public class RecorrenciaFormView
     return field;
   }
 
+  /**
+   * Cria o campo por hora campo.
+   *
+   * @param label rótulo
+   * @param help texto de ajuda
+   * @return campo criado
+   */
   protected IntegerSetView createByHourField(String label, String help) {
     IntegerSetView field = new IntegerSetView();
     field.setLabel(label);
@@ -129,6 +199,13 @@ public class RecorrenciaFormView
     return field;
   }
 
+  /**
+   * Cria o campo por minuto campo.
+   *
+   * @param label rótulo
+   * @param help texto de ajuda
+   * @return campo criado
+   */
   protected IntegerSetView createByMinuteField(String label, String help) {
     IntegerSetView field = new IntegerSetView();
     field.setLabel(label);
@@ -137,6 +214,13 @@ public class RecorrenciaFormView
     return field;
   }
 
+  /**
+   * Cria o campo por segundo campo.
+   *
+   * @param label rótulo
+   * @param help texto de ajuda
+   * @return campo criado
+   */
   protected IntegerSetView createBySecondField(String label, String help) {
     IntegerSetView field = new IntegerSetView();
     field.setLabel(label);
@@ -145,10 +229,24 @@ public class RecorrenciaFormView
     return field;
   }
 
+  /**
+   * Cria o campo até data campo.
+   *
+   * @param label rótulo
+   * @param help texto de ajuda
+   * @return campo criado
+   */
   protected DatePicker createUntilDateField(String label, String help) {
     return createDateField(label, help);
   }
 
+  /**
+   * Cria o campo contagem limite campo.
+   *
+   * @param label rótulo
+   * @param help texto de ajuda
+   * @return campo criado
+   */
   protected TextField createCountLimitField(String label, String help) {
     return createInteiroTextField(label, help);
   }
@@ -272,40 +370,131 @@ public class RecorrenciaFormView
 
     // Seção: Frequência
     createFrequencyField(mainLayout);
+    /**
+     * Cria o campo de valor do intervalo.
+     *
+     * @param label rótulo
+     * @param help  texto de ajuda
+     * @return campo criado
+     */
     createIntervalValueField(mainLayout);
+    /**
+     * Cria o campo de posição no conjunto.
+     *
+     * @param label rótulo
+     * @param help  texto de ajuda
+     * @return campo criado
+     */
     createBySetPositionField(mainLayout);
 
     // Seção: Diária
+    /**
+     * Cria o campo de dias da semana.
+     *
+     * @param label rótulo
+     * @param help  texto de ajuda
+     * @return campo criado
+     */
     createByDayField(mainLayout);
 
     // Seção: Mensal
     mainLayout
         .add(new NativeLabel($(PeriodicidadeTranslator.RECORRENCIA.TAB.MONTHLY)),
              6);
+    /**
+     * Cria o campo de dias do mês.
+     *
+     * @param label rótulo
+     * @param help  texto de ajuda
+     * @return campo criado
+     */
     createByMonthDayField(mainLayout);
+    /**
+     * Cria o campo de meses.
+     *
+     * @param label rótulo
+     * @param help  texto de ajuda
+     * @return campo criado
+     */
     createByMonthField(mainLayout);
 
     // Seção: Avançado
     mainLayout
         .add(new NativeLabel($(PeriodicidadeTranslator.RECORRENCIA.TAB.ADVANCED)),
              6);
+    /**
+     * Cria o campo de dia inicial da semana.
+     *
+     * @param label rótulo
+     * @param help  texto de ajuda
+     * @return campo criado
+     */
     createWeekStartDayField(mainLayout);
+    /**
+     * Cria o campo de dias do ano.
+     *
+     * @param label rótulo
+     * @param help  texto de ajuda
+     * @return campo criado
+     */
     createByYearDayField(mainLayout);
+    /**
+     * Cria o campo de semanas do ano.
+     *
+     * @param label rótulo
+     * @param help  texto de ajuda
+     * @return campo criado
+     */
     createByWeekNoField(mainLayout);
 
     // Seção: Horário
     mainLayout
         .add(new NativeLabel($(PeriodicidadeTranslator.RECORRENCIA.TAB.TIME)),
              6);
+    /**
+     * Cria o campo de horas.
+     *
+     * @param label rótulo
+     * @param help  texto de ajuda
+     * @return campo criado
+     */
     createByHourField(mainLayout);
+    /**
+     * Cria o campo de minutos.
+     *
+     * @param label rótulo
+     * @param help  texto de ajuda
+     * @return campo criado
+     */
     createByMinuteField(mainLayout);
+    /**
+     * Cria o campo de segundos.
+     *
+     * @param label rótulo
+     * @param help  texto de ajuda
+     * @return campo criado
+     */
     createBySecondField(mainLayout);
 
     // Seção: Limites
     mainLayout
         .add(new NativeLabel($(PeriodicidadeTranslator.RECORRENCIA.TAB.LIMITS)),
              6);
+    /**
+     * Cria o campo de data limite.
+     *
+     * @param label rótulo
+     * @param help  texto de ajuda
+     * @return campo criado
+     */
     createUntilDateField(mainLayout);
+    /**
+     * Cria o campo de limite de ocorrências.
+     *
+     * @param label rótulo
+     * @param help  texto de ajuda
+     * @return campo criado
+     */
     createCountLimitField(mainLayout);
 
   }

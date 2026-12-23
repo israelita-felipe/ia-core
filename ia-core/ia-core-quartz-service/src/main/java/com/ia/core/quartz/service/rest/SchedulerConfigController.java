@@ -2,18 +2,13 @@ package com.ia.core.quartz.service.rest;
 
 import com.ia.core.quartz.service.model.scheduler.dto.SchedulerConfigDTO;
 import com.ia.core.quartz.service.SchedulerConfigService;
-import com.ia.core.resilience4j.annotation.Resilient;
-import com.ia.core.resilience4j.profile.ResilienceProfile;
-import com.ia.core.service.BaseService;
 import com.ia.core.service.annotations.TransactionalReadOnly;
 import com.ia.core.service.annotations.TransactionalWrite;
-import com.ia.core.service.exception.ServiceException;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.media.Content;
-import io.swagger.v3.oas.annotations.media.Schema;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -21,8 +16,8 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.PostMapping;
 
-import java.util.Map;
 
 /**
  * Controlador REST para configurações do Scheduler Quartz.
@@ -56,6 +51,9 @@ public class SchedulerConfigController {
      * @param id ID da configuração
      * @return DTO da configuração
      */
+    /**
+     * @return configuração
+     */
     @TransactionalReadOnly
     @Operation(
         summary = "Obtém configuração do scheduler",
@@ -82,6 +80,13 @@ public class SchedulerConfigController {
      * @return DTO da configuração atualizada
      * @throws ServiceException se ocorrer erro de validação
      */
+    /**
+     * Atualiza a configuração de agendamento.
+     *
+     * @param id                 identificador
+     * @param schedulerConfigDTO dados atualizados
+     * @return configuração atualizada
+     */
     @TransactionalWrite
     @Operation(
         summary = "Atualiza configuração do scheduler",
@@ -101,5 +106,33 @@ public class SchedulerConfigController {
                                                             @RequestBody SchedulerConfigDTO schedulerConfigDTO) {
         SchedulerConfigDTO updated = schedulerConfigService.save(schedulerConfigDTO);
         return ResponseEntity.ok(updated);
+    }
+
+    /**
+     * Lista as configurações de scheduler ativas.
+     *
+     * @return configurações ativas
+     */
+    @GetMapping("/ativos")
+    public ResponseEntity<java.util.List<SchedulerConfigDTO>> findAtivos() {
+        return ResponseEntity.ok(schedulerConfigService.findAtivos());
+    }
+
+    /**
+     * Verifica atualizações do scheduler.
+     */
+    @PostMapping("/verificar")
+    public ResponseEntity<Void> verificarAtualizacoes() {
+        schedulerConfigService.verificarAtualizacoes();
+        return ResponseEntity.noContent().build();
+    }
+
+    /**
+     * Inicia os jobs agendados.
+     */
+    @PostMapping("/iniciar")
+    public ResponseEntity<Void> iniciarJobs() {
+        schedulerConfigService.iniciarJobs();
+        return ResponseEntity.noContent().build();
     }
 }

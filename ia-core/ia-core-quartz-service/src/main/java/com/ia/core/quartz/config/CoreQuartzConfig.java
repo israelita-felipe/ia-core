@@ -50,6 +50,9 @@ public class CoreQuartzConfig {
         this.quartzProperties = quartzConfigurationProvider;
     }
 
+    /**
+     * @return provider de configuração do Quartz
+     */
     public QuartzConfigurationProvider getQuartzProperties() {
         return quartzProperties;
     }

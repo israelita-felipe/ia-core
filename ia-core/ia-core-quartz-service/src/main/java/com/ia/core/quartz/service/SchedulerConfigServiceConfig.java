@@ -10,7 +10,6 @@ import com.ia.core.security.service.lgpd.ContextBuilder;
 import com.ia.core.security.service.authorization.CoreAuthorizationManager;
 import com.ia.core.service.mapper.Mapper;
 import com.ia.core.service.mapper.SearchRequestMapper;
-import com.ia.core.service.repository.BaseEntityRepository;
 import com.ia.core.service.translator.Translator;
 import com.ia.core.service.validators.IServiceValidator;
 import lombok.Getter;
@@ -19,6 +18,7 @@ import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
+import com.ia.core.quartz.port.SchedulerConfigRepositoryPort;
 
 /**
  * Classe que representa as configurações para scheduler config service.
@@ -60,14 +60,14 @@ public class SchedulerConfigServiceConfig
      * @param eventPublisher       publicador de eventos de aplicação
      * @param quartzScheduler      scheduler Quartz
      */
-    public SchedulerConfigServiceConfig(BaseEntityRepository<SchedulerConfig> repository, Mapper<SchedulerConfig, SchedulerConfigDTO> mapper, SearchRequestMapper searchRequestMapper, Translator translator, CoreAuthorizationManager authorizationManager, LogOperationService logOperationService, LgpdAuditHandler lgpdAuditHandler, AuditHandlerChain auditHandlerChain, ContextBuilder contextBuilder, List<IServiceValidator<SchedulerConfigDTO>> iServiceValidators, ApplicationEventPublisher eventPublisher, Scheduler quartzScheduler) {
+    public SchedulerConfigServiceConfig(SchedulerConfigRepositoryPort repository, Mapper<SchedulerConfig, SchedulerConfigDTO> mapper, SearchRequestMapper searchRequestMapper, Translator translator, CoreAuthorizationManager authorizationManager, LogOperationService logOperationService, LgpdAuditHandler lgpdAuditHandler, AuditHandlerChain auditHandlerChain, ContextBuilder contextBuilder, List<IServiceValidator<SchedulerConfigDTO>> iServiceValidators, ApplicationEventPublisher eventPublisher, Scheduler quartzScheduler) {
         super(repository, mapper, searchRequestMapper, translator, authorizationManager, logOperationService, lgpdAuditHandler, auditHandlerChain, contextBuilder, iServiceValidators, eventPublisher);
         this.quartzScheduler = quartzScheduler;
     }
 
 
     @Override
-    public SchedulerConfigRepository getRepository() {
-        return (SchedulerConfigRepository) super.getRepository();
+    public SchedulerConfigRepositoryPort getRepository() {
+        return (SchedulerConfigRepositoryPort) super.getRepository();
     }
 }

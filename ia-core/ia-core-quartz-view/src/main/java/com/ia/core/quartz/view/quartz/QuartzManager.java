@@ -1,5 +1,6 @@
 package com.ia.core.quartz.view.quartz;
 
+import com.ia.core.quartz.service.model.scheduler.SchedulerUseCase;
 import com.ia.core.quartz.service.model.scheduler.dto.SchedulerConfigDTO;
 import com.ia.core.quartz.service.model.scheduler.dto.SchedulerConfigTranslator;
 import com.ia.core.security.view.manager.DefaultSecuredViewBaseManager;
@@ -30,14 +31,16 @@ public class QuartzManager
     return SchedulerConfigTranslator.SCHEDULER_CONFIG;
   }
 
-  @SuppressWarnings("unchecked")
   @Override
-  public QuartzClient getClient() {
-    return (QuartzClient) super.getClient();
+  public SchedulerUseCase getUseCase() {
+    return (SchedulerUseCase) super.getUseCase();
   }
 
+  /**
+   * @return avaliable job classes
+   */
   public Map<String, String> getAvaliableJobClasses() {
-    return getClient().getAvaliableJobClasses();
+    return getUseCase().getAvaliableJobClasses();
   }
 
 }

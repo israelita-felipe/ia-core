@@ -2,8 +2,8 @@ package com.ia.core.quartz.port;
 
 import com.ia.core.quartz.model.scheduler.SchedulerConfig;
 import com.ia.core.service.port.RepositoryPort;
-import java.util.List;
 import java.util.Optional;
+import java.util.List;
 
 /**
  * Porta de persistência para SchedulerConfig.
@@ -17,4 +17,8 @@ import java.util.Optional;
  */
 public interface SchedulerConfigRepositoryPort extends RepositoryPort<SchedulerConfig, Long> {
 
+
+  Optional<SchedulerConfig> findByJobClassName(String jobClassName);
+
+  List<SchedulerConfig> findAllActiveWithPeriodicidade(boolean ativo);
 }

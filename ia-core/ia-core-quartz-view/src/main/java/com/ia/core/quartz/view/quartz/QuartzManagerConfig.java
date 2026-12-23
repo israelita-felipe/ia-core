@@ -1,9 +1,9 @@
 package com.ia.core.quartz.view.quartz;
 
+import com.ia.core.quartz.service.model.scheduler.SchedulerUseCase;
 import com.ia.core.quartz.service.model.scheduler.dto.SchedulerConfigDTO;
 import com.ia.core.security.service.model.authorization.CoreSecurityAuthorizationManager;
 import com.ia.core.security.view.manager.DefaultSecuredViewBaseMangerConfig;
-import com.ia.core.view.client.BaseClient;
 import org.springframework.stereotype.Component;
 
 /**
@@ -20,12 +20,12 @@ public class QuartzManagerConfig
   extends DefaultSecuredViewBaseMangerConfig<SchedulerConfigDTO> {
 
   /**
-   * @param client
-   * @param authorizationManager
+   * @param useCase              caso de uso do scheduler
+   * @param authorizationManager gerenciador de autorização
    */
-  public QuartzManagerConfig(BaseClient<SchedulerConfigDTO> client,
+  public QuartzManagerConfig(SchedulerUseCase useCase,
                              CoreSecurityAuthorizationManager authorizationManager) {
-    super(client, authorizationManager);
+    super(useCase, authorizationManager);
   }
 
 }

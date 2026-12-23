@@ -84,4 +84,5 @@ public interface PeriodicidadeRepository
   List<Periodicidade> findAtivasBetweenDates(
       @Param("startDate") java.time.LocalDate startDate,
       @Param("endDate") java.time.LocalDate endDate);
+
 }

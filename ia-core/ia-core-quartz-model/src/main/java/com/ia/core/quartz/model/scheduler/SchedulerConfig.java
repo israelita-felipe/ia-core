@@ -3,10 +3,25 @@ package com.ia.core.quartz.model.scheduler;
 import com.ia.core.model.BaseEntity;
 import com.ia.core.quartz.model.QuartzModel;
 import com.ia.core.quartz.model.periodicidade.Periodicidade;
-import jakarta.persistence.*;
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.CollectionTable;
+import jakarta.persistence.Column;
+import jakarta.persistence.ElementCollection;
+import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.OneToOne;
+import jakarta.persistence.Table;
 import jakarta.persistence.PrePersist;
 import jakarta.persistence.PreUpdate;
-import lombok.*;
+import jakarta.persistence.MapKeyColumn;
+import jakarta.persistence.NamedAttributeNode;
+import jakarta.persistence.NamedEntityGraph;
+import lombok.AllArgsConstructor;
+import lombok.EqualsAndHashCode;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 import lombok.Builder.Default;
 import lombok.experimental.SuperBuilder;
 
@@ -30,6 +45,12 @@ import jakarta.validation.ConstraintViolationException;
     schema = SchedulerConfig.SCHEMA_NAME)
 @NamedEntityGraph(name = "SchedulerConfig.withPeriodicidade",
     attributeNodes = @NamedAttributeNode("periodicidade"))
+/**
+ * Entidade de configuração de agendamento do Quartz.
+ *
+ * @author Israel Araújo
+ * @since 1.0.0
+ */
 @Getter
 @Setter
 @SuperBuilder(toBuilder = true)

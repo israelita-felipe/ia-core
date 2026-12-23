@@ -9,6 +9,7 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
 import java.util.List;
+import java.util.Optional;
 
 /**
  * Repository para entidade SchedulerConfig. Implementa EntityGraph para evitar
@@ -47,4 +48,6 @@ public interface SchedulerConfigRepository
   @Query(value = "SELECT sc FROM SchedulerConfig sc",
          countQuery = "SELECT count(sc) FROM SchedulerConfig sc")
   Page<SchedulerConfig> findAllSummaries(Pageable pageable);
+
+  Optional<SchedulerConfig> findByJobClassName(String jobClassName);
 }

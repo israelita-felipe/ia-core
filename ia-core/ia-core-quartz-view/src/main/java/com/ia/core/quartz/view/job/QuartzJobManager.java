@@ -6,6 +6,7 @@ import com.ia.core.quartz.service.model.job.dto.QuartzJobInstanceDTO;
 import com.ia.core.quartz.service.model.job.dto.QuartzJobTriggerDTO;
 import com.ia.core.quartz.service.model.scheduler.dto.SchedulerConfigTranslator;
 import com.ia.core.security.view.manager.DefaultSecuredViewBaseManager;
+import org.quartz.SchedulerException;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -18,8 +19,7 @@ import java.util.List;
 
 @Service
 public class QuartzJobManager
-  extends DefaultSecuredViewBaseManager<QuartzJobDTO>
-  implements QuartzJobUseCase {
+  extends DefaultSecuredViewBaseManager<QuartzJobDTO> {
 
   /**
    * @param config Configuração do manager
@@ -33,10 +33,9 @@ public class QuartzJobManager
     return SchedulerConfigTranslator.SCHEDULER_CONFIG;
   }
 
-  @SuppressWarnings("unchecked")
   @Override
-  public QuartzJobClient getClient() {
-    return (QuartzJobClient) super.getClient();
+  public QuartzJobUseCase getUseCase() {
+    return (QuartzJobUseCase) super.getUseCase();
   }
 
   /**
@@ -44,9 +43,8 @@ public class QuartzJobManager
    *
    * @return Lista de jobs
    */
-  @Override
   public List<QuartzJobDTO> findAllJobs() {
-    return getClient().findAllJobs();
+    return getUseCase().findAllJobs();
   }
 
   /**
@@ -56,9 +54,8 @@ public class QuartzJobManager
    * @param jobGroup Grupo do job
    * @return Job encontrado
    */
-  @Override
   public QuartzJobDTO findJob(String jobName, String jobGroup) {
-    return getClient().findJob(jobName, jobGroup);
+    return getUseCase().findJob(jobName, jobGroup);
   }
 
   /**
@@ -68,9 +65,8 @@ public class QuartzJobManager
    * @param jobGroup Grupo do job
    * @return true se pausado com sucesso
    */
-  @Override
   public boolean pauseJob(String jobName, String jobGroup) {
-    return getClient().pauseJob(jobName, jobGroup);
+    return execute(() -> getUseCase().pauseJob(jobName, jobGroup));
   }
 
   /**
@@ -80,9 +76,8 @@ public class QuartzJobManager
    * @param jobGroup Grupo do job
    * @return true se resumido com sucesso
    */
-  @Override
   public boolean resumeJob(String jobName, String jobGroup) {
-    return getClient().resumeJob(jobName, jobGroup);
+    return execute(() -> getUseCase().resumeJob(jobName, jobGroup));
   }
 
   /**
@@ -92,9 +87,8 @@ public class QuartzJobManager
    * @param jobGroup Grupo do job
    * @return true se removido com sucesso
    */
-  @Override
   public boolean deleteJob(String jobName, String jobGroup) {
-    return getClient().deleteJob(jobName, jobGroup);
+    return execute(() -> getUseCase().deleteJob(jobName, jobGroup));
   }
 
   /**
@@ -104,9 +98,8 @@ public class QuartzJobManager
    * @param jobGroup Grupo do job
    * @return true se disparado com sucesso
    */
-  @Override
   public boolean triggerJob(String jobName, String jobGroup) {
-    return getClient().triggerJob(jobName, jobGroup);
+    return execute(() -> getUseCase().triggerJob(jobName, jobGroup));
   }
 
   /**
@@ -116,10 +109,9 @@ public class QuartzJobManager
    * @param jobGroup Grupo do job
    * @return Lista de triggers
    */
-  @Override
   public List<QuartzJobTriggerDTO> findTriggersOfJob(String jobName,
                                                      String jobGroup) {
-    return getClient().findTriggersOfJob(jobName, jobGroup);
+    return getUseCase().findTriggersOfJob(jobName, jobGroup);
   }
 
   /**
@@ -127,9 +119,8 @@ public class QuartzJobManager
    *
    * @return Lista de jobs em execução
    */
-  @Override
   public List<QuartzJobInstanceDTO> findCurrentlyExecutingJobs() {
-    return getClient().findCurrentlyExecutingJobs();
+    return getUseCase().findCurrentlyExecutingJobs();
   }
 
   /**
@@ -139,9 +130,8 @@ public class QuartzJobManager
    * @param triggerGroup Grupo do trigger
    * @return true se pausado com sucesso
    */
-  @Override
   public boolean pauseTrigger(String triggerName, String triggerGroup) {
-    return getClient().pauseTrigger(triggerName, triggerGroup);
+    return getUseCase().pauseTrigger(triggerName, triggerGroup);
   }
 
   /**
@@ -151,8 +141,34 @@ public class QuartzJobManager
    * @param triggerGroup Grupo do trigger
    * @return true se resumido com sucesso
    */
-  @Override
   public boolean resumeTrigger(String triggerName, String triggerGroup) {
-    return getClient().resumeTrigger(triggerName, triggerGroup);
+    return getUseCase().resumeTrigger(triggerName, triggerGroup);
+  }
+
+  /**
+   * Executa uma operação do scheduler convertendo a exceção marcada em erro de
+   * estado.
+   *
+   * @param operation operação a ser executada
+   * @return resultado da operação
+   */
+  private boolean execute(JobOperation operation) {
+    try {
+      return operation.execute();
+    } catch (SchedulerException e) {
+      throw new IllegalStateException("Erro ao operar o job do Quartz", e);
+    }
+  }
+
+  /**
+   * Operação do scheduler que pode lançar {@link SchedulerException}.
+   */
+  @FunctionalInterface
+  private interface JobOperation {
+    /**
+     * @return resultado da operação
+     * @throws SchedulerException em caso de erro do scheduler
+     */
+    boolean execute() throws SchedulerException;
   }
 }

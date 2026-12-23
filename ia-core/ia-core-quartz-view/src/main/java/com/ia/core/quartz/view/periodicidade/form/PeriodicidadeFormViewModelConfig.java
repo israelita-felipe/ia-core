@@ -22,6 +22,9 @@ public class PeriodicidadeFormViewModelConfig
     this.schedulerService = schedulerService;
   }
 
+  /**
+   * @return gerenciador do agendador Quartz
+   */
   public QuartzManager getSchedulerService() {
     return schedulerService;
   }

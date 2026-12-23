@@ -1,5 +1,6 @@
 package com.ia.core.quartz.view.job;
 
+import com.ia.core.quartz.service.model.job.QuartzJobUseCase;
 import com.ia.core.quartz.service.model.job.dto.QuartzJobDTO;
 import com.ia.core.security.service.model.authorization.CoreSecurityAuthorizationManager;
 import com.ia.core.security.view.manager.DefaultSecuredViewBaseMangerConfig;
@@ -18,11 +19,11 @@ public class QuartzJobManagerConfig
   /**
     * Construtor com as dependências necessárias.
     *
-    * @param client               Cliente
+    * @param useCase              Caso de uso de jobs
     * @param authorizationManager Gerenciador de autorização
     */
-  public QuartzJobManagerConfig(QuartzJobClient client,
+  public QuartzJobManagerConfig(QuartzJobUseCase useCase,
                                 CoreSecurityAuthorizationManager authorizationManager) {
-    super(client, authorizationManager);
+    super(useCase, authorizationManager);
   }
 }

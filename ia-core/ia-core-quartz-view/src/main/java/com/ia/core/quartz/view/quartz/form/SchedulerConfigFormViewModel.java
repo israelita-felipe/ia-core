@@ -31,9 +31,6 @@ public class SchedulerConfigFormViewModel
   @Getter
   private SchedulerConfigTriggerCollectionPageViewModel schedulerConfigTriggerCollectionPageViewModel;
 
-  /**
-   * @param config
-   */
   public SchedulerConfigFormViewModel(SchedulerConfigFormViewModelConfig config) {
     super(config);
     createPeriodicidadeFormViewModel(config);
@@ -90,6 +87,9 @@ public class SchedulerConfigFormViewModel
         .isReadOnly(), config.getSchedulerService()));
   }
 
+  /**
+   * @return nomes das classes de job disponíveis
+   */
   public Collection<String> getJobClassNames() {
     return getConfig().getSchedulerService().getAvaliableJobClasses()
         .keySet();

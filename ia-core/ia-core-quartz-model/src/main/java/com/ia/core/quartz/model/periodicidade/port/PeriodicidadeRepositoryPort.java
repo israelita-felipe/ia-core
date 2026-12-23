@@ -66,4 +66,6 @@ public interface PeriodicidadeRepositoryPort {
      * @return total
      */
     long count();
+
+  List<Periodicidade> findAtivos();
 }

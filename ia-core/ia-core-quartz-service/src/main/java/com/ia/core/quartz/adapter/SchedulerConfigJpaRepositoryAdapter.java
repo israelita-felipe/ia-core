@@ -7,8 +7,8 @@ import org.springframework.boot.autoconfigure.condition.ConditionalOnClass;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Component;
 
-import java.util.List;
 import java.util.Optional;
+import java.util.List;
 
 /**
  * Adaptador JPA para SchedulerConfigRepositoryPort.
@@ -67,4 +67,14 @@ public class SchedulerConfigJpaRepositoryAdapter implements SchedulerConfigRepos
     public SchedulerConfigRepository getJpaRepository() {
         return jpaRepository;
     }
+
+  @Override
+  public Optional<SchedulerConfig> findByJobClassName(String jobClassName) {
+    return jpaRepository.findByJobClassName(jobClassName);
+  }
+
+  @Override
+  public List<SchedulerConfig> findAllActiveWithPeriodicidade(boolean ativo) {
+    return jpaRepository.findAllActiveWithPeriodicidade(ativo);
+  }
 }

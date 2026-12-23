@@ -10,8 +10,14 @@ import com.ia.core.service.dto.filter.OperatorDTO;
 import com.ia.core.service.dto.sort.SortDirection;
 import com.ia.core.service.dto.sort.SortRequestDTO;
 import lombok.RequiredArgsConstructor;
-import org.quartz.*;
+import org.quartz.JobDetail;
+import org.quartz.Scheduler;
+import org.quartz.SchedulerException;
+import org.quartz.Trigger;
+import org.quartz.TriggerKey;
 import org.quartz.impl.matchers.GroupMatcher;
+import org.quartz.JobExecutionContext;
+import org.quartz.JobKey;
 import org.springframework.ai.tool.annotation.Tool;
 import org.springframework.ai.tool.annotation.ToolParam;
 import org.springframework.data.domain.Page;
@@ -59,6 +65,7 @@ public class SchedulerJobControlService implements QuartzJobUseCase {
              "classe do job, estado atual, próxima execução e dados do job. " +
              "Útil para auditoria, monitoramento e diagnóstico do sistema de agendamento. " +
              "Inclui jobs de todos os grupos configurados no scheduler.")
+  @Override
   public List<QuartzJobDTO> findAllJobs() {
     List<QuartzJobDTO> jobs = new ArrayList<>();
     try {
@@ -99,6 +106,7 @@ public class SchedulerJobControlService implements QuartzJobUseCase {
              "classe do job, durabilidade e dados associados. " +
              "Útil para inspecionar configurações específicas de agendamento e diagnosticar problemas. " +
              "Retorna null se o job não for encontrado.")
+  @Override
   public QuartzJobDTO findJob(
           @ToolParam(description = "Nome único do job a ser buscado no scheduler (String, obrigatório). " +
                           "Identifica o job dentro do grupo especificado.", required = true) String jobName,
@@ -129,6 +137,7 @@ public class SchedulerJobControlService implements QuartzJobUseCase {
              "O job permanece registrado no scheduler mas não será disparado até ser retomado. " +
              "Útil para manutenções ou quando necessário interromper temporariamente um processo automatizado. " +
              "Retorna true se o job foi pausado com sucesso, false se o job não foi encontrado.")
+  @Override
   public boolean pauseJob(
           @ToolParam(description = "Nome único do job a ser pausado no scheduler (String, obrigatório). " +
                           "Geralmente corresponde ao ID da configuração do scheduler.", required = true) String jobName,
@@ -162,6 +171,7 @@ public class SchedulerJobControlService implements QuartzJobUseCase {
              "Restaura o agendamento normal do job, permitindo que seja disparado novamente conforme sua periodicidade. " +
              "Útil para reativar processos automatizados após manutenção ou interrupção temporária. " +
              "Retorna true se o job foi retomado com sucesso, false se o job não foi encontrado.")
+  @Override
   public boolean resumeJob(
           @ToolParam(description = "Nome único do job a ser retomado no scheduler (String, obrigatório). " +
                           "Deve corresponder a um job previamente pausado.", required = true) String jobName,
@@ -195,6 +205,7 @@ public class SchedulerJobControlService implements QuartzJobUseCase {
              "Esta operação é irreversível e cancela todas as execuções futuras do job. " +
              "Útil para limpar jobs obsoletos ou incorretamente configurados. " +
              "Retorna true se o job foi removido com sucesso, false se o job não foi encontrado.")
+  @Override
   public boolean deleteJob(
           @ToolParam(description = "Nome único do job a ser removido do scheduler (String, obrigatório). " +
                           "Identifica o job que deve ser excluído permanentemente.", required = true) String jobName,
@@ -230,6 +241,7 @@ public class SchedulerJobControlService implements QuartzJobUseCase {
              "Força a execução única do job independentemente de sua periodicidade configurada. " +
              "Útil para testes, execuções manuais ou quando necessário antecipar uma tarefa. " +
              "Não afeta o agendamento futuro do job. Retorna true se o job foi disparado com sucesso, false se o job não foi encontrado.")
+  @Override
   public boolean triggerJob(
           @ToolParam(description = "Nome único do job a ser disparado no scheduler (String, obrigatório). " +
                           "Identifica o job que deve ser executado imediatamente.", required = true) String jobName,
@@ -264,6 +276,7 @@ public class SchedulerJobControlService implements QuartzJobUseCase {
              "próxima execução, execução anterior, prioridade e instruções de misfire. " +
              "Útil para entender o agendamento e histórico de execução de um job. " +
              "Um job pode ter múltiplos triggers com diferentes periodicidades.")
+  @Override
   public List<QuartzJobTriggerDTO> findTriggersOfJob(
           @ToolParam(description = "Nome único do job para buscar os triggers (String, obrigatório). " +
                           "Identifica o job cujos triggers devem ser listados.", required = true) String jobName,
@@ -297,6 +310,7 @@ public class SchedulerJobControlService implements QuartzJobUseCase {
              "tempo de disparo, tempo agendado, dados do job e se está em recuperação. " +
              "Útil para monitoramento em tempo real, diagnóstico de problemas de performance " +
              "e verificação se jobs estão travados ou demorando mais que o esperado.")
+  @Override
   public List<QuartzJobInstanceDTO> findCurrentlyExecutingJobs() {
     List<QuartzJobInstanceDTO> instances = new ArrayList<>();
     try {
@@ -326,6 +340,7 @@ public class SchedulerJobControlService implements QuartzJobUseCase {
              "O trigger permanece registrado mas não disparará o job até ser retomado. " +
              "Útil para interromper temporariamente um agendamento específico sem afetar outros triggers do mesmo job. " +
              "Retorna true se o trigger foi pausado com sucesso, false se o trigger não foi encontrado.")
+  @Override
   public boolean pauseTrigger(
           @ToolParam(description = "Nome único do trigger a ser pausado no scheduler (String, obrigatório). " +
                           "Identifica o trigger que deve ser interrompido temporariamente.", required = true) String triggerName,
@@ -357,6 +372,7 @@ public class SchedulerJobControlService implements QuartzJobUseCase {
              "Restaura o agendamento normal do trigger, permitindo que dispare o job novamente conforme sua periodicidade. " +
              "Útil para reativar um agendamento específico após manutenção ou interrupção temporária. " +
              "Retorna true se o trigger foi retomado com sucesso, false se o trigger não foi encontrado.")
+  @Override
   public boolean resumeTrigger(
           @ToolParam(description = "Nome único do trigger a ser retomado no scheduler (String, obrigatório). " +
                           "Deve corresponder a um trigger previamente pausado.", required = true) String triggerName,

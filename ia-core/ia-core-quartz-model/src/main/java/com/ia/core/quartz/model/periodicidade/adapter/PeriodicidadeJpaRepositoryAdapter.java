@@ -67,4 +67,9 @@ public class PeriodicidadeJpaRepositoryAdapter implements PeriodicidadeRepositor
     public PeriodicidadeRepository getJpaRepository() {
         return jpaRepository;
     }
+
+  @Override
+  public List<Periodicidade> findAtivos() {
+    return jpaRepository.findByAtivoTrue();
+  }
 }

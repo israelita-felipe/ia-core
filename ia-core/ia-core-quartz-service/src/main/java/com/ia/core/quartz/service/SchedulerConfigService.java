@@ -76,8 +76,11 @@ public class SchedulerConfigService
      *
      * @return Mapa onde a chave é a classe do job e o valor é sua tradução
      */
-    public Map<Class<? extends AbstractJob>, String> getAvaliableJobClasses() {
-        return jobDiscoveryService.getAvailableJobClasses();
+    public Map<String, String> getAvaliableJobClasses() {
+        return jobDiscoveryService.getAvailableJobClasses().entrySet().stream()
+            .collect(java.util.stream.Collectors.toMap(
+                entry -> entry.getKey().getName(),
+                java.util.Map.Entry::getValue));
     }
 
     /**

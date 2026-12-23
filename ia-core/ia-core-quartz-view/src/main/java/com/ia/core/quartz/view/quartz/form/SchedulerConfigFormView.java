@@ -58,6 +58,9 @@ public class SchedulerConfigFormView
   }
 
 
+  /**
+   * Cria main tab sheet.
+   */
   public void createMainTabSheet() {
     mainTabSheet = createTabSheet();
     createTab(mainTabSheet, VaadinIcon.PENCIL.create(),
@@ -73,6 +76,9 @@ public class SchedulerConfigFormView
   }
 
 
+  /**
+   * Cria a página de triggers do formulário.
+   */
   public void createTriggersPageView() {
     tarefasTabLayout
         .add(new SchedulerConfigTriggerCollectionPageView(getViewModel()
@@ -86,6 +92,12 @@ public class SchedulerConfigFormView
                 new ReportUtils(new FrameDialogViewFactory()))), 6);
   }
 
+  /**
+   * Cria o campo de periodicidade.
+   *
+   * @param viewModel view model do formulário
+   * @return view do campo
+   */
   public PeriodicidadeFormView createPeriodicidadeField(IFormViewModel<PeriodicidadeDTO> viewModel) {
     PeriodicidadeFormView field = new PeriodicidadeFormView(viewModel, viewFactory);
     periodicidadeTabLayout.add(field, 6);

@@ -3,8 +3,6 @@ package com.ia.core.quartz.view.job;
 import com.ia.core.quartz.service.model.job.dto.QuartzJobDTO;
 import com.ia.core.quartz.service.model.job.dto.QuartzJobInstanceDTO;
 import com.ia.core.quartz.service.model.job.dto.QuartzJobTriggerDTO;
-import com.ia.core.resilience4j.annotation.Resilient;
-import com.ia.core.resilience4j.profile.ResilienceProfile;
 import com.ia.core.view.client.DefaultBaseClient;
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.web.bind.annotation.DeleteMapping;

@@ -27,6 +27,12 @@ import java.util.UUID;
 @Entity
 @Table(name = SchedulerConfigTrigger.TABLE_NAME,
     schema = SchedulerConfigTrigger.SCHEMA_NAME)
+/**
+ * Entidade de trigger associada a uma configuração de agendamento.
+ *
+ * @author Israel Araújo
+ * @since 1.0.0
+ */
 @Getter
 @Setter
 @SuperBuilder(toBuilder = true)

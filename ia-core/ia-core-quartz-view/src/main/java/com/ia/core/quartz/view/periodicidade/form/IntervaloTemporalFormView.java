@@ -30,24 +30,52 @@ public class IntervaloTemporalFormView
     super(viewModel, viewFactory);
   }
 
+  /**
+   * Cria o campo de data inicial.
+   *
+   * @param label rótulo
+   * @param help  texto de ajuda
+   * @return campo criado
+   */
   public DatePicker createStartDateField(String label, String help) {
     startDateField = createDateField(label, help);
     add(startDateField, 3);
     return startDateField;
   }
 
+  /**
+   * Cria o campo de hora inicial.
+   *
+   * @param label rótulo
+   * @param help  texto de ajuda
+   * @return campo criado
+   */
   public TimePicker createStartTimeField(String label, String help) {
     startTimeField = createTimeField(label, help);
     add(startTimeField, 3);
     return startTimeField;
   }
 
+  /**
+   * Cria o campo de data final.
+   *
+   * @param label rótulo
+   * @param help  texto de ajuda
+   * @return campo criado
+   */
   public DatePicker createEndDateField(String label, String help) {
     endDateField = createDateField(label, help);
     add(endDateField, 3);
     return endDateField;
   }
 
+  /**
+   * Cria o campo de hora final.
+   *
+   * @param label rótulo
+   * @param help  texto de ajuda
+   * @return campo criado
+   */
   public TimePicker createEndTimeField(String label, String help) {
     endTimeField = createTimeField(label, help);
     add(endTimeField, 3);

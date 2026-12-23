@@ -1,11 +1,8 @@
 package com.ia.core.quartz.service.rules;
 
 import com.ia.core.quartz.service.model.scheduler.dto.SchedulerConfigDTO;
-import com.ia.core.quartz.service.model.scheduler.dto.SchedulerConfigTranslator;
 import com.ia.core.service.rules.BusinessRule;
 import com.ia.core.service.translator.Translator;
-import com.ia.core.service.validators.Severity;
-import com.ia.core.service.validators.ValidationError;
 import com.ia.core.service.validators.ValidationResult;
 import com.ia.core.service.validators.ValidatorScope;
 import lombok.Getter;

@@ -36,6 +36,9 @@ public class QuartzJobPageViewModelConfig
     return new QuartzJobFormViewModelConfig(readOnly, quartzJobManager);
   }
 
+  /**
+   * @return quartz job gerenciador
+   */
   public QuartzJobManager getQuartzJobManager() {
     return quartzJobManager;
   }

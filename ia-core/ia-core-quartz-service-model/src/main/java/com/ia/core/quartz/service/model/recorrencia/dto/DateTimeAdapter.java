@@ -3,7 +3,14 @@ package com.ia.core.quartz.service.model.recorrencia.dto;
 import com.ia.core.quartz.service.model.periodicidade.dto.IntervaloTemporalDTO;
 import org.dmfs.rfc5545.DateTime;
 
-import java.time.*;
+import java.time.Duration;
+import java.time.Instant;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.LocalTime;
+import java.time.ZoneId;
+import java.time.ZoneOffset;
+import java.time.ZonedDateTime;
 /**
  * Adaptador para conversão entre Java DateTime e RFC 5545 DateTime.
  * <p>

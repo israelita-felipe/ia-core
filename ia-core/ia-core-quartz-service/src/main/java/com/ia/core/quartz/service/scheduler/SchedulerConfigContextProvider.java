@@ -15,6 +15,12 @@ import org.springframework.stereotype.Component;
 
 import java.util.List;
 
+/**
+ * Provider de contexto de autorização para {@code SchedulerConfig}.
+ *
+ * @author Israel Araújo
+ * @since 1.0.0
+ */
 @Component
 public class SchedulerConfigContextProvider extends AbstractContextProvider<SchedulerConfig, SchedulerConfigDTO> {
 

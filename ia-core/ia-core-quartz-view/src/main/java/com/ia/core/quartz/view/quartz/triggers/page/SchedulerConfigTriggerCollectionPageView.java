@@ -3,15 +3,12 @@ package com.ia.core.quartz.view.quartz.triggers.page;
 import com.ia.core.quartz.service.model.scheduler.dto.triggers.SchedulerConfigTriggerDTO;
 import com.ia.core.quartz.view.quartz.triggers.form.SchedulerConfigTriggerFormView;
 import com.ia.core.quartz.view.quartz.triggers.list.SchedulerConfigTriggerListView;
-import com.ia.core.view.components.dialog.confirm.ConfirmDialogViewFactory;
 import com.ia.core.view.components.form.IFormView;
 import com.ia.core.view.components.form.viewModel.IFormViewModel;
 import com.ia.core.view.components.list.IListView;
 import com.ia.core.view.components.list.viewModel.IListViewModel;
 import com.ia.core.view.components.page.CollectionPageView;
 import com.ia.core.view.components.page.viewModel.ICollectionPageViewModel;
-import com.ia.core.view.help.dialog.HelpDialogViewFactory;
-import com.ia.core.view.utils.ReportUtils;
 import com.ia.core.view.components.dialog.factory.ViewFactory;
 
 

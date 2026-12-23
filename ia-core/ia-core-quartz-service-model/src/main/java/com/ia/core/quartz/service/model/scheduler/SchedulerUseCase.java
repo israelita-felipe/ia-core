@@ -37,4 +37,9 @@ public interface SchedulerUseCase extends CrudUseCase<SchedulerConfigDTO> {
      * @throws SchedulerException se ocorrer erro no scheduler
      */
     void iniciarJobs() throws SchedulerException;
+
+  /**
+   * @return classes de job disponíveis por nome
+   */
+  java.util.Map<String, String> getAvaliableJobClasses();
 }

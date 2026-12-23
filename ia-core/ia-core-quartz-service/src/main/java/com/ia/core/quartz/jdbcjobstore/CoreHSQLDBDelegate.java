@@ -1,17 +1,14 @@
 package com.ia.core.quartz.jdbcjobstore;
 
 import org.quartz.impl.jdbcjobstore.HSQLDBDelegate;
-import org.quartz.impl.jdbcjobstore.StdJDBCDelegate;
 
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.ObjectInputStream;
-import java.lang.reflect.Method;
 import java.sql.Blob;
 import java.sql.ResultSet;
 import java.sql.ResultSetMetaData;
 import java.sql.SQLException;
-import java.util.Arrays;
 
 /**
  * Custom HSQLDBDelegate to fix BLOB_DATA column not found issue.

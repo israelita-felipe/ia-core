@@ -3,6 +3,9 @@ package com.ia.core.quartz.service.model.job;
 import com.ia.core.quartz.service.model.job.dto.QuartzJobDTO;
 import com.ia.core.quartz.service.model.job.dto.QuartzJobInstanceDTO;
 import com.ia.core.quartz.service.model.job.dto.QuartzJobTriggerDTO;
+import com.ia.core.service.dto.request.SearchRequestDTO;
+import com.ia.core.service.usecase.CrudUseCase;
+import org.springframework.data.domain.Page;
 
 import java.util.List;
 import org.quartz.SchedulerException;
@@ -15,7 +18,66 @@ import org.quartz.SchedulerException;
  *
  * @author Israel Araújo
  */
-public interface QuartzJobUseCase {
+public interface QuartzJobUseCase extends CrudUseCase<QuartzJobDTO> {
+
+  /**
+   * Jobs do Quartz vivem no scheduler, não em um repositório: as operações
+   * CRUD do DTO não são suportadas por este port.
+   *
+   * @param toSave dados a serem salvos
+   * @return nunca retorna
+   */
+  @Override
+  default QuartzJobDTO save(QuartzJobDTO toSave) {
+    throw new UnsupportedOperationException("QuartzJob não é persistido");
+  }
+
+  /**
+   * Jobs do Quartz vivem no scheduler, não em um repositório: as operações
+   * CRUD do DTO não são suportadas por este port.
+   *
+   * @param id identificador do registro
+   */
+  @Override
+  default void delete(Long id) {
+    throw new UnsupportedOperationException("QuartzJob não é persistido");
+  }
+
+  /**
+   * Jobs do Quartz vivem no scheduler, não em um repositório: as operações
+   * CRUD do DTO não são suportadas por este port.
+   *
+   * @param id identificador do registro
+   * @return nunca retorna
+   */
+  @Override
+  default QuartzJobDTO find(Long id) {
+    throw new UnsupportedOperationException("QuartzJob não é persistido");
+  }
+
+  /**
+   * Jobs do Quartz vivem no scheduler, não em um repositório: as operações
+   * CRUD do DTO não são suportadas por este port.
+   *
+   * @param requestDTO requisição de busca
+   * @return nunca retorna
+   */
+  @Override
+  default Page<QuartzJobDTO> findAll(SearchRequestDTO requestDTO) {
+    throw new UnsupportedOperationException("QuartzJob não é persistido");
+  }
+
+  /**
+   * Jobs do Quartz vivem no scheduler, não em um repositório: as operações
+   * CRUD do DTO não são suportadas por este port.
+   *
+   * @param requestDTO requisição de busca
+   * @return nunca retorna
+   */
+  @Override
+  default int count(SearchRequestDTO requestDTO) {
+    throw new UnsupportedOperationException("QuartzJob não é persistido");
+  }
 
   /**
    * Lista todos os jobs do scheduler.

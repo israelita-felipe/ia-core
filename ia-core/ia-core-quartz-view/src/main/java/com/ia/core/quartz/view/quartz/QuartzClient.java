@@ -4,8 +4,6 @@ import com.ia.core.quartz.service.model.job.dto.QuartzJobDTO;
 import com.ia.core.quartz.service.model.job.dto.QuartzJobInstanceDTO;
 import com.ia.core.quartz.service.model.job.dto.QuartzJobTriggerDTO;
 import com.ia.core.quartz.service.model.scheduler.dto.SchedulerConfigDTO;
-import com.ia.core.resilience4j.annotation.Resilient;
-import com.ia.core.resilience4j.profile.ResilienceProfile;
 import com.ia.core.view.client.DefaultBaseClient;
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -157,4 +155,22 @@ public interface QuartzClient
   Boolean resumeTrigger(@PathVariable("triggerName") String triggerName,
                          @PathVariable("triggerGroup") String triggerGroup);
 
+
+  /**
+   * @return configurações de scheduler ativas
+   */
+  @GetMapping("/ativos")
+  List<SchedulerConfigDTO> findAtivos();
+
+  /**
+   * Verifica atualizações do scheduler.
+   */
+  @PostMapping("/verificar")
+  void verificarAtualizacoes();
+
+  /**
+   * Inicia os jobs agendados.
+   */
+  @PostMapping("/iniciar")
+  void iniciarJobs();
 }
