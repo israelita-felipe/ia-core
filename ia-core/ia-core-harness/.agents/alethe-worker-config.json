@@ -92,6 +92,39 @@
       "blast_radius_awareness": true,
       "constitutional_checks": false,
       "isolation": "testcontainers_docker"
+    },
+    "opencode": {
+      "description": "Opencode agent for autonomous task execution with built-in tooling",
+      "tools": [
+        "code_search",
+        "open_file",
+        "refactor_tools",
+        "tdd_runner",
+        "pattern_applier",
+        "constitutional_check",
+        "test_executor",
+        "static_analyzer",
+        "contract_checker",
+        "mutation_tester"
+      ],
+      "model_preference": "opencode",
+      "task_types": [
+        "implementation",
+        "code_generation",
+        "refactoring",
+        "tdd",
+        "validation",
+        "test_execution",
+        "static_analysis",
+        "contract_check",
+        "gate_verification",
+        "exploration",
+        "code_search",
+        "impact_analysis",
+        "spec_mapping"
+      ],
+      "blast_radius_awareness": true,
+      "constitutional_checks": true
     }
   },
   "routing_rules": {
@@ -113,7 +146,8 @@
       "execution": "executor",
       "test_execution_in_sandbox": "executor",
       "mutation_testing": "executor",
-      "integration_testing": "executor"
+      "integration_testing": "executor",
+      "opencode_task": "opencode"
     }
   },
   "blast_radius_gates": {
