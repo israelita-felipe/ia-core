@@ -5,7 +5,11 @@ import tools.jackson.core.JsonGenerator;
 import tools.jackson.core.JsonParser;
 import tools.jackson.core.JsonToken;
 import tools.jackson.core.Version;
-import tools.jackson.databind.*;
+import tools.jackson.databind.DeserializationContext;
+import tools.jackson.databind.JacksonModule;
+import tools.jackson.databind.SerializationContext;
+import tools.jackson.databind.ValueDeserializer;
+import tools.jackson.databind.ValueSerializer;
 import tools.jackson.databind.module.SimpleDeserializers;
 import tools.jackson.databind.module.SimpleSerializers;
 
@@ -91,7 +95,7 @@ public class EnumModule extends JacksonModule {
       if (p.hasToken(JsonToken.VALUE_STRING)) {
         try {
           return EnumUtils.deserialize(p.getText());
-        } catch (Exception e) {
+        } catch (ClassNotFoundException | IllegalArgumentException e) {
           return null;
         }
       }

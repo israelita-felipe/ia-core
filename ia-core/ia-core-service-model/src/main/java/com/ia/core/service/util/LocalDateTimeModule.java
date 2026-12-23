@@ -4,7 +4,11 @@ import com.ia.core.model.util.DateTimeUtils;
 import tools.jackson.core.JsonGenerator;
 import tools.jackson.core.JsonParser;
 import tools.jackson.core.Version;
-import tools.jackson.databind.*;
+import tools.jackson.databind.DeserializationContext;
+import tools.jackson.databind.JacksonModule;
+import tools.jackson.databind.SerializationContext;
+import tools.jackson.databind.ValueDeserializer;
+import tools.jackson.databind.ValueSerializer;
 import tools.jackson.databind.module.SimpleDeserializers;
 import tools.jackson.databind.module.SimpleSerializers;
 
@@ -111,7 +115,7 @@ public class LocalDateTimeModule extends JacksonModule {
       }
       try {
         return LocalDateTime.parse(text, dateTimeFormatter);
-      } catch (Exception e) {
+      } catch (java.time.format.DateTimeParseException e) {
         // Tenta formato ISO padrão
         return LocalDateTime.parse(text);
       }
@@ -132,7 +136,7 @@ public class LocalDateTimeModule extends JacksonModule {
       }
       try {
         return LocalDate.parse(text, dateFormatter);
-      } catch (Exception e) {
+      } catch (java.time.format.DateTimeParseException e) {
         // Tenta formato ISO padrão
         return LocalDate.parse(text);
       }
@@ -155,7 +159,7 @@ public class LocalDateTimeModule extends JacksonModule {
       String cleanText = text.replace("'Z'", "").replace("Z", "");
       try {
         return LocalTime.parse(cleanText, timeFormatter);
-      } catch (Exception e) {
+      } catch (java.time.format.DateTimeParseException e) {
         // Tenta formato ISO padrão
         return LocalTime.parse(cleanText);
       }

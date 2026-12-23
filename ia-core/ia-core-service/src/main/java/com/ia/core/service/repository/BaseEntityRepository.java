@@ -1,6 +1,5 @@
 package com.ia.core.service.repository;
 
-import com.ia.core.model.projection.EntityProjection;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 import org.springframework.data.repository.NoRepositoryBean;
@@ -33,7 +32,8 @@ import java.io.Serializable;
  */
 @NoRepositoryBean
 public interface BaseEntityRepository<T extends Serializable>
-    extends JpaRepository<T, Long>, JpaSpecificationExecutor<T> {
+    extends JpaRepository<T, Long>, JpaSpecificationExecutor<T>,
+    com.ia.core.service.port.RepositoryPort<T, Long> {
 
     /**
      * Registra uma sincronização de transação que será executada após o commit.
@@ -60,4 +60,27 @@ public interface BaseEntityRepository<T extends Serializable>
         });
     }
 
+
+  /**
+   * Executa a busca paginada segundo a requisição.
+   *
+   * @param request filtros, paginação e ordenação
+   * @return página com os registros encontrados
+   */
+  default org.springframework.data.domain.Page<T> findAll(
+      com.ia.core.model.filter.SearchRequest request) {
+    var specification = new com.ia.core.model.specification.SearchSpecification<T>(request);
+    return findAll(specification, com.ia.core.model.specification.SearchSpecification
+        .getPageable(request.getPage(), request.getSize()));
+  }
+
+  /**
+   * Conta os registros segundo a requisição.
+   *
+   * @param request filtros da busca
+   * @return total de registros
+   */
+  default int count(com.ia.core.model.filter.SearchRequest request) {
+    return (int) count(new com.ia.core.model.specification.SearchSpecification<T>(request));
+  }
 }

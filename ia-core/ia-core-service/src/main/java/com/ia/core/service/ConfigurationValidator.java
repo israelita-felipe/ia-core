@@ -1,12 +1,7 @@
 package com.ia.core.service;
 
 import com.ia.core.service.dto.DTO;
-import com.ia.core.service.mapper.Mapper;
-import com.ia.core.service.mapper.SearchRequestMapper;
-import com.ia.core.service.repository.BaseEntityRepository;
-import com.ia.core.service.translator.Translator;
 import lombok.RequiredArgsConstructor;
-import org.springframework.context.ApplicationEventPublisher;
 
 import java.io.Serializable;
 

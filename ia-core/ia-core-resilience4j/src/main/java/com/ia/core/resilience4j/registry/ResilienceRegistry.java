@@ -1,7 +1,6 @@
 package com.ia.core.resilience4j.registry;
 
 import com.ia.core.resilience4j.config.ResilienceProperties;
-import com.ia.core.resilience4j.profile.ResilienceProfile;
 import io.github.resilience4j.bulkhead.Bulkhead;
 import io.github.resilience4j.bulkhead.BulkheadConfig;
 import io.github.resilience4j.bulkhead.ThreadPoolBulkhead;
@@ -55,6 +54,9 @@ public class ResilienceRegistry {
     private final Map<String, RateLimiter> rateLimiterCache = new ConcurrentHashMap<>();
     private final Map<String, TimeLimiter> timeLimiterCache = new ConcurrentHashMap<>();
 
+    /**
+     * Executa init.
+     */
     @PostConstruct
     public void init() {
         log.info("Initializing ResilienceRegistry with profiles: {}",

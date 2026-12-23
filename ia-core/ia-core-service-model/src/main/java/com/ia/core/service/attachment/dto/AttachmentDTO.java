@@ -116,26 +116,51 @@ public class AttachmentDTO<T extends Attachment>
     return builder.toString();
   }
 
+  /**
+   * Executa conjunto descrição.
+   *
+   * @param description descrição
+   */
   public void setDescription(String description) {
       firePropertyChange(CAMPOS.DESCRIPTION, this.description, description);
       this.description = description;
   }
 
+  /**
+   * Define filename do anexo.
+   *
+   * @param filename valor de filename
+   */
   public void setFilename(String filename) {
       firePropertyChange(CAMPOS.FILE_NAME, this.filename, filename);
       this.filename = filename;
   }
 
+  /**
+   * Define content do anexo.
+   *
+   * @param content valor de content
+   */
   public void setContent(String content) {
       firePropertyChange(CAMPOS.CONTENT, this.content, content);
       this.content = content;
   }
 
+  /**
+   * Define size do anexo.
+   *
+   * @param size valor de size
+   */
   public void setSize(Long size) {
       firePropertyChange(CAMPOS.SIZE, this.size, size);
       this.size = size;
   }
 
+  /**
+   * Define mediaType do anexo.
+   *
+   * @param mediaType valor de mediaType
+   */
   public void setMediaType(String mediaType) {
       firePropertyChange(CAMPOS.MEDIA_TYPE, this.mediaType, mediaType);
       this.mediaType = mediaType;
@@ -150,6 +175,9 @@ public class AttachmentDTO<T extends Attachment>
     public static final String SIZE = "size";
     public static final String MEDIA_TYPE = "mediaType";
 
+    /**
+     * @return todos os nomes de campos deste DTO
+     */
     public static Set<String> values() {
         return Set.of(DESCRIPTION, FILE_NAME, CONTENT, SIZE, MEDIA_TYPE);
     }

@@ -6,7 +6,6 @@ import com.ia.core.service.event.BaseServiceEvent;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.ApplicationEventPublisher;
 
-import java.io.Serializable;
 
 /**
  * Publicador de eventos de domínio.

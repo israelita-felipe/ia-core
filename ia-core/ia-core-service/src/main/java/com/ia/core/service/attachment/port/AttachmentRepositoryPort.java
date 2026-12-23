@@ -3,7 +3,6 @@ package com.ia.core.service.attachment.port;
 import com.ia.core.model.attachment.Attachment;
 import com.ia.core.service.port.RepositoryPort;
 import java.util.List;
-import java.util.Optional;
 
 /**
  * Porta de persistência para Attachment.
@@ -17,4 +16,6 @@ import java.util.Optional;
  */
 public interface AttachmentRepositoryPort extends RepositoryPort<Attachment, Long> {
 
+
+  List<Attachment> findByMediaType(String mediaType);
 }

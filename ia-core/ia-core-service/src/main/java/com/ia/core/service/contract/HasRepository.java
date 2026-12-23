@@ -20,5 +20,5 @@ public interface HasRepository<T extends BaseEntity> {
    * @param <R> Tipo do repositório, deve estender {@link BaseEntityRepository}
    * @return Repositório da entidade
    */
-  <R extends BaseEntityRepository<T>> R getRepository();
+  <R extends com.ia.core.service.port.RepositoryPort<T, Long>> R getRepository();
 }

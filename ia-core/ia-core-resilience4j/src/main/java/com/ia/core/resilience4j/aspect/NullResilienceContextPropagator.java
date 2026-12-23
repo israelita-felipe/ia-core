@@ -1,7 +1,5 @@
 package com.ia.core.resilience4j.aspect;
 
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 
 /**
  * Implementação padrão de {@link ResilienceAspect.ResilienceAspectContext}.

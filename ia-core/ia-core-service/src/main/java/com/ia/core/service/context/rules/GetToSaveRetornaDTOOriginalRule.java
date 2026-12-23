@@ -1,7 +1,6 @@
 package com.ia.core.service.context.rules;
 
 import com.ia.core.service.context.ServiceExecutionContext;
-import com.ia.core.service.dto.DTO;
 import com.ia.core.service.rules.BusinessRule;
 import com.ia.core.service.translator.Translator;
 import com.ia.core.service.validators.Severity;

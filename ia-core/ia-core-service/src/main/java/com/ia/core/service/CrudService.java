@@ -11,6 +11,7 @@ import com.ia.core.service.dto.DTO;
 import com.ia.core.service.dto.request.SearchRequestDTO;
 import com.ia.core.service.exception.ServiceException;
 import com.ia.core.service.usecase.CrudUseCase;
+import com.ia.core.service.usecase.CrudUseCase;
 import org.springframework.data.domain.Page;
 
 /**

@@ -37,7 +37,7 @@ public enum OperatorDTO implements DTO<Operator> {
           field.setAccessible(true);
           Object value = field.get(object);
           return Objects.equals(value, request.getValue());
-        } catch (Exception e) {
+        } catch (ReflectiveOperationException | SecurityException | NullPointerException | ClassCastException e) {
           return false;
         }
       };
@@ -66,7 +66,7 @@ public enum OperatorDTO implements DTO<Operator> {
           field.setAccessible(true);
           Object value = field.get(object);
           return !Objects.equals(value, request.getValue());
-        } catch (Exception e) {
+        } catch (ReflectiveOperationException | SecurityException | NullPointerException | ClassCastException e) {
           return false;
         }
       };
@@ -96,7 +96,7 @@ public enum OperatorDTO implements DTO<Operator> {
           Object value = field.get(object);
           return value.toString().toUpperCase()
               .contains(request.getValue().toString().toUpperCase());
-        } catch (Exception e) {
+        } catch (ReflectiveOperationException | SecurityException | NullPointerException | ClassCastException e) {
           return false;
         }
       };
@@ -139,7 +139,7 @@ public enum OperatorDTO implements DTO<Operator> {
                 .anyMatch(in -> Objects.equals(in, request.getValue()));
           }
           return false;
-        } catch (Exception e) {
+        } catch (ReflectiveOperationException | SecurityException | NullPointerException | ClassCastException e) {
           return false;
         }
       };
@@ -174,7 +174,7 @@ public enum OperatorDTO implements DTO<Operator> {
           }
           return Objects.toString(value)
               .compareTo(Objects.toString(request.getValue())) > 0;
-        } catch (Exception e) {
+        } catch (ReflectiveOperationException | SecurityException | NullPointerException | ClassCastException e) {
           return false;
         }
       };
@@ -209,7 +209,7 @@ public enum OperatorDTO implements DTO<Operator> {
           }
           return Objects.toString(value)
               .compareTo(Objects.toString(request.getValue())) >= 0;
-        } catch (Exception e) {
+        } catch (ReflectiveOperationException | SecurityException | NullPointerException | ClassCastException e) {
           return false;
         }
       };
@@ -244,7 +244,7 @@ public enum OperatorDTO implements DTO<Operator> {
           }
           return Objects.toString(value)
               .compareTo(Objects.toString(request.getValue())) < 0;
-        } catch (Exception e) {
+        } catch (ReflectiveOperationException | SecurityException | NullPointerException | ClassCastException e) {
           return false;
         }
       };
@@ -278,7 +278,7 @@ public enum OperatorDTO implements DTO<Operator> {
           }
           return Objects.toString(value)
               .compareTo(Objects.toString(request.getValue())) <= 0;
-        } catch (Exception e) {
+        } catch (ReflectiveOperationException | SecurityException | NullPointerException | ClassCastException e) {
           return false;
         }
       };

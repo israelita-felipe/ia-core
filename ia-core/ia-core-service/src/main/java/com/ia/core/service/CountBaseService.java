@@ -2,7 +2,6 @@ package com.ia.core.service;
 
 import com.ia.core.model.BaseEntity;
 import com.ia.core.model.filter.SearchRequest;
-import com.ia.core.model.specification.SearchSpecification;
 import com.ia.core.resilience4j.annotation.Resilient;
 import com.ia.core.resilience4j.profile.ResilienceProfile;
 import com.ia.core.service.annotations.TransactionalReadOnly;
@@ -53,10 +52,8 @@ public interface CountBaseService<T extends Serializable, D extends DTO<?>>
                     .collect(Collectors.toList())
                     : null
             );
-            // cria a especificação
-            SearchSpecification<T> specification = new SearchSpecification<>(request);
-            // realiza o count
-            return (int) getRepository().count(specification);
+            // realiza o count pela porta neutra
+            return getRepository().count(request);
         }
         return 0;
     }

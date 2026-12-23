@@ -35,7 +35,7 @@ public interface BaseService<T extends Serializable, D extends DTO<?>> {
      * @param <R> Tipo do Repositório.
      * @return {@link BaseEntityRepository}
      */
-    <R extends BaseEntityRepository<T>> R getRepository();
+    <R extends com.ia.core.service.port.RepositoryPort<T, Long>> R getRepository();
 
     /**
      * @return {@link SearchRequestMapper}

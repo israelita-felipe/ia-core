@@ -3,13 +3,13 @@ package com.ia.core.service;
 import com.ia.core.service.dto.DTO;
 import com.ia.core.service.mapper.Mapper;
 import com.ia.core.service.mapper.SearchRequestMapper;
-import com.ia.core.service.repository.BaseEntityRepository;
 import com.ia.core.service.translator.Translator;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.ApplicationEventPublisher;
 
 import java.io.Serializable;
+import com.ia.core.service.port.RepositoryPort;
 
 /**
  * Configuração do serviço base. Responsabilidade: Encapsular todas
@@ -26,7 +26,7 @@ public class AbstractBaseServiceConfig<T extends Serializable, D extends DTO<?>>
      * Repositório para operações de persistência.
      */
     @Getter
-    private final BaseEntityRepository<T> repository;
+    private final RepositoryPort<T, Long> repository;
 
     /**
      * Mapper para transformação entidade-DTO.

@@ -1,6 +1,8 @@
 package com.ia.core.service.port;
 
-import java.io.Serializable;
+import com.ia.core.model.filter.SearchRequest;
+import org.springframework.data.domain.Page;
+
 import java.util.List;
 import java.util.Optional;
 
@@ -16,7 +18,7 @@ import java.util.Optional;
  * @author Israel Araújo
  * @since 1.0.0
  */
-public interface RepositoryPort<T, ID extends Serializable> {
+public interface RepositoryPort<T, ID> {
 
     /**
      * Retorna todas as entidades.
@@ -36,10 +38,11 @@ public interface RepositoryPort<T, ID extends Serializable> {
     /**
      * Salva ou atualiza uma entidade.
      *
+     * @param <S>    tipo da entidade
      * @param entity entidade a salvar
      * @return entidade salva
      */
-    T save(T entity);
+    <S extends T> S save(S entity);
 
     /**
      * Remove entidade por ID.
@@ -62,4 +65,51 @@ public interface RepositoryPort<T, ID extends Serializable> {
      * @return total
      */
     long count();
+
+    /**
+     * Registra uma ação para execução após o commit da transação corrente.
+     * <p>
+     * Implementação genérica independente de JPA, permitindo que adaptadores
+     * de qualquer tecnologia a reutilizem.
+     *
+     * @param afterCommit ação a executar após o commit
+     */
+    default void registerTransactionSynchronization(Runnable afterCommit) {
+        if (!org.springframework.transaction.support.TransactionSynchronizationManager
+                .isSynchronizationActive()) {
+            afterCommit.run();
+            return;
+        }
+        org.springframework.transaction.support.TransactionSynchronizationManager
+            .registerSynchronization(
+                new org.springframework.transaction.support.TransactionSynchronization() {
+                    @Override
+                    public void afterCommit() {
+                        afterCommit.run();
+                    }
+                });
+    }
+
+    /**
+     * Executa a busca paginada segundo a requisição.
+     * <p>
+     * Operação neutra de tecnologia: adaptadores traduzem a requisição para
+     * o mecanismo de persistência. A implementação padrão não é suportada.
+     *
+     * @param request filtros, paginação e ordenação
+     * @return página com os registros encontrados
+     */
+    default Page<T> findAll(SearchRequest request) {
+        throw new UnsupportedOperationException("findAll(SearchRequest) nao implementado");
+    }
+
+    /**
+     * Conta os registros segundo a requisição.
+     *
+     * @param request filtros da busca
+     * @return total de registros
+     */
+    default int count(SearchRequest request) {
+        throw new UnsupportedOperationException("count(SearchRequest) nao implementado");
+    }
 }

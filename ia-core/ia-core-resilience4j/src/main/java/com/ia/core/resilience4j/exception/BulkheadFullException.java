@@ -25,6 +25,9 @@ public class BulkheadFullException extends ResilienceException {
         this.bulkheadName = bulkheadName;
     }
 
+    /**
+     * @return nome do bulkhead
+     */
     public String getBulkheadName() {
         return bulkheadName;
     }

@@ -106,6 +106,9 @@ public abstract class AbstractBaseEntityDTO<T extends Serializable>
         public static final String ID = "id";
         public static final String VERSION = "version";
 
+        /**
+         * @return todos os nomes de campos deste DTO
+         */
         public static Set<String> values() {
             return Set.of(ID, VERSION);
         }

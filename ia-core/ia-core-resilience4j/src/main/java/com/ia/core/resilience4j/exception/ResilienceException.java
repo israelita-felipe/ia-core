@@ -40,10 +40,16 @@ public class ResilienceException extends RuntimeException {
         this.retryable = retryable;
     }
 
+    /**
+     * @return código do erro
+     */
     public String getErrorCode() {
         return errorCode;
     }
 
+    /**
+     * @return {@code true} se a falha é recuperável
+     */
     public boolean isRetryable() {
         return retryable;
     }

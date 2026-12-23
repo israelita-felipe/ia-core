@@ -35,6 +35,13 @@
       <groupId>org.mockito</groupId>
       <artifactId>mockito-core</artifactId>
     </dependency>
+
+    <!-- ArchUnit for architecture tests (ADR-104, literature review arXiv:2512.04273) -->
+    <dependency>
+      <groupId>com.tngtech.archunit</groupId>
+      <artifactId>archunit-junit5</artifactId>
+      <version>1.4.1</version>
+    </dependency>
 	</dependencies>
 	<build>
     	<plugins>

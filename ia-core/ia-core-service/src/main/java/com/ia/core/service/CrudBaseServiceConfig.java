@@ -4,13 +4,13 @@ import com.ia.core.model.BaseEntity;
 import com.ia.core.service.dto.DTO;
 import com.ia.core.service.mapper.BaseEntityMapper;
 import com.ia.core.service.mapper.SearchRequestMapper;
-import com.ia.core.service.repository.BaseEntityRepository;
 import com.ia.core.service.translator.Translator;
 import com.ia.core.service.validators.IServiceValidator;
 import lombok.Getter;
 import org.springframework.context.ApplicationEventPublisher;
 
 import java.util.List;
+import com.ia.core.service.port.RepositoryPort;
 
 /**
  * Configuração do serviço CRUD base. Estende {@link AbstractBaseServiceConfig}
@@ -39,7 +39,7 @@ public class CrudBaseServiceConfig<T extends BaseEntity, D extends DTO<T>>
      * @param validators          Validadores de negócio
      * @param eventPublisher      Publicador de eventos (opcional)
      */
-    public CrudBaseServiceConfig(BaseEntityRepository<T> repository,
+    public CrudBaseServiceConfig(RepositoryPort<T, Long> repository,
                                  BaseEntityMapper<T, D> mapper,
                                  SearchRequestMapper searchRequestMapper,
                                  Translator translator,
@@ -53,7 +53,7 @@ public class CrudBaseServiceConfig<T extends BaseEntity, D extends DTO<T>>
     /**
      * Construtor simplificado sem eventPublisher.
      */
-    public CrudBaseServiceConfig(BaseEntityRepository<T> repository,
+    public CrudBaseServiceConfig(RepositoryPort<T, Long> repository,
                                  BaseEntityMapper<T, D> mapper,
                                  SearchRequestMapper searchRequestMapper,
                                  Translator translator,

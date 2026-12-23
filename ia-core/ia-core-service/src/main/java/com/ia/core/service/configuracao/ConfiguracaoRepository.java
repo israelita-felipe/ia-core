@@ -34,4 +34,5 @@ public interface ConfiguracaoRepository<T extends ConfiguracaoSistema> extends B
     List<String> findAllModulos();
 
     List<T> findByChave(String chave);
+
 }

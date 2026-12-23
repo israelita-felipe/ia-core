@@ -7,6 +7,9 @@
 		<artifactId>ia-core</artifactId>
 		<version>0.0.1-SNAPSHOT</version>
 	</parent>
+	<properties>
+		<coverage.minimum>0.85</coverage.minimum>
+	</properties>
 	<groupId>com.ia.core</groupId>
 	<artifactId>ia-core-service</artifactId>
 	<name>ia-core-service</name>

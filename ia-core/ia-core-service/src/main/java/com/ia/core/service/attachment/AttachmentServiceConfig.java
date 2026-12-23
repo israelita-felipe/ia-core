@@ -5,11 +5,11 @@ import com.ia.core.service.CrudBaseService.CrudBaseServiceConfig;
 import com.ia.core.service.attachment.dto.AttachmentDTO;
 import com.ia.core.service.mapper.BaseEntityMapper;
 import com.ia.core.service.mapper.SearchRequestMapper;
-import com.ia.core.service.repository.BaseEntityRepository;
 import com.ia.core.service.translator.Translator;
 import com.ia.core.service.validators.IServiceValidator;
 
 import java.util.List;
+import com.ia.core.service.port.RepositoryPort;
 
 /**
  * Configuração para o serviço de anexos.
@@ -43,7 +43,7 @@ public class AttachmentServiceConfig<T extends Attachment, D extends AttachmentD
    * @param translator          tradutor para i18n
    * @param validators          lista de validadores do serviço
    */
-  public AttachmentServiceConfig(BaseEntityRepository<T> repository,
+  public AttachmentServiceConfig(RepositoryPort<T, Long> repository,
                                  BaseEntityMapper<T, D> mapper,
                                  SearchRequestMapper searchRequestMapper,
                                  Translator translator,

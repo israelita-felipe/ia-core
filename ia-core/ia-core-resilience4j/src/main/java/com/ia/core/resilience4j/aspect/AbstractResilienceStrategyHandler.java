@@ -6,7 +6,6 @@ import com.ia.core.resilience4j.profile.ResilienceProfile;
 import org.springframework.stereotype.Component;
 
 import java.util.Objects;
-import java.util.function.Supplier;
 
 /**
  * Classe abstrata base para handlers de estratégias de resiliência.

@@ -14,9 +14,15 @@ import lombok.NoArgsConstructor;
 import lombok.experimental.SuperBuilder;
 
 import java.beans.Transient;
-import java.util.*;
-import java.util.stream.Collectors;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
+import java.util.Set;
 import java.util.stream.Stream;
+import java.util.stream.Collectors;
 
 /**
  * {@link DTO} para requisição de busca
@@ -58,11 +64,13 @@ public class SearchRequestDTO
   @Builder.Default
   private Integer page = 0;
 
+  public static final int DEFAULT_PAGE_SIZE = 100;
+
   /**
    * Tamanho da página.
    */
   @Builder.Default
-  private Integer size = 100;
+  private Integer size = DEFAULT_PAGE_SIZE;
   /**
    * Indicativo de disjunção
    */

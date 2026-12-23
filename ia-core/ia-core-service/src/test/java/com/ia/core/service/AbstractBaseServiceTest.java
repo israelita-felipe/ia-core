@@ -17,6 +17,9 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.context.ApplicationEventPublisher;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
@@ -78,6 +81,102 @@ class AbstractBaseServiceTest {
 
       // Então
       assertThat(result).isNotNull();
+    }
+
+    @Test
+    @DisplayName("Deve falhar quando configuração for null")
+    void deveFalharQuandoConfiguracaoNull() {
+      assertThatThrownBy(() -> new TestAbstractBaseService(null))
+          .isInstanceOf(IllegalStateException.class)
+          .hasMessageContaining("Configuração");
+    }
+
+    @Test
+    @DisplayName("Deve falhar quando repositório for null")
+    void deveFalharQuandoRepositorioNull() {
+      AbstractBaseService.AbstractBaseServiceConfig<TestEntity, TestDTO> config =
+          new AbstractBaseService.AbstractBaseServiceConfig<>(null, mapper,
+              searchRequestMapper, translator, eventPublisher);
+
+      assertThatThrownBy(() -> new TestAbstractBaseService(config))
+          .isInstanceOf(IllegalStateException.class)
+          .hasMessageContaining("Repository");
+    }
+
+    @Test
+    @DisplayName("Deve falhar quando mapper for null")
+    void deveFalharQuandoMapperNull() {
+      AbstractBaseService.AbstractBaseServiceConfig<TestEntity, TestDTO> config =
+          new AbstractBaseService.AbstractBaseServiceConfig<>(repository, null,
+              searchRequestMapper, translator, eventPublisher);
+
+      assertThatThrownBy(() -> new TestAbstractBaseService(config))
+          .isInstanceOf(IllegalStateException.class)
+          .hasMessageContaining("Mapper");
+    }
+
+    @Test
+    @DisplayName("Deve falhar quando tradutor for null")
+    void deveFalharQuandoTradutorNull() {
+      AbstractBaseService.AbstractBaseServiceConfig<TestEntity, TestDTO> config =
+          new AbstractBaseService.AbstractBaseServiceConfig<>(repository, mapper,
+              searchRequestMapper, null, eventPublisher);
+
+      assertThatThrownBy(() -> new TestAbstractBaseService(config))
+          .isInstanceOf(IllegalStateException.class)
+          .hasMessageContaining("Translator");
+    }
+  }
+
+  @Nested
+  @DisplayName("publishEvent")
+  class TestesPublishEvent {
+
+    @Test
+    @DisplayName("Deve publicar evento quando publisher estiver configurado")
+    void devePublicarEvento() {
+      // Dado
+      TestDTO dto = new TestDTO();
+      dto.setId(1L);
+
+      // Quando
+      service.callPublishEvent(dto, () -> com.ia.core.model.operation.OperationType.INSERT);
+
+      // Então
+      verify(eventPublisher).publishEvent(any(com.ia.core.service.event.BaseServiceEvent.class));
+    }
+
+    @Test
+    @DisplayName("Deve publicar evento com dados adicionais")
+    void devePublicarEventoComDados() {
+      // Dado
+      TestDTO dto = new TestDTO();
+      dto.setId(1L);
+
+      // Quando
+      service.callPublishEvent(dto, () -> com.ia.core.model.operation.OperationType.UPDATE, "dados");
+
+      // Então
+      verify(eventPublisher).publishEvent(any(com.ia.core.service.event.BaseServiceEvent.class));
+    }
+
+    @Test
+    @DisplayName("Não deve publicar evento quando publisher for null")
+    void naoDevePublicarEventoSemPublisher() {
+      // Dado
+      AbstractBaseService.AbstractBaseServiceConfig<TestEntity, TestDTO> config =
+          new AbstractBaseService.AbstractBaseServiceConfig<>(repository, mapper,
+              searchRequestMapper, translator, null);
+      TestAbstractBaseService semPublisher = new TestAbstractBaseService(config);
+      TestDTO dto = new TestDTO();
+      dto.setId(1L);
+
+      // Quando
+      semPublisher.callPublishEvent(dto, () -> com.ia.core.model.operation.OperationType.INSERT);
+      semPublisher.callPublishEvent(dto, () -> com.ia.core.model.operation.OperationType.UPDATE, "dados");
+
+      // Então
+      verify(eventPublisher, never()).publishEvent(any());
     }
   }
 
@@ -212,6 +311,15 @@ class AbstractBaseServiceTest {
     extends AbstractBaseService<TestEntity, TestDTO> {
     TestAbstractBaseService(AbstractBaseService.AbstractBaseServiceConfig<TestEntity, TestDTO> config) {
       super(config);
+    }
+
+    void callPublishEvent(TestDTO dto, com.ia.core.model.operation.OperationType eventType) {
+      publishEvent(dto, eventType);
+    }
+
+    void callPublishEvent(TestDTO dto, com.ia.core.model.operation.OperationType eventType,
+                          Object data) {
+      publishEvent(dto, eventType, data);
     }
   }
 

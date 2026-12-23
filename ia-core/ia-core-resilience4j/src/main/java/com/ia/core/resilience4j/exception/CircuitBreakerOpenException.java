@@ -20,6 +20,9 @@ public class CircuitBreakerOpenException extends ResilienceException {
         this.circuitBreakerName = circuitBreakerName;
     }
 
+    /**
+     * @return nome do circuit breaker
+     */
     public String getCircuitBreakerName() {
         return circuitBreakerName;
     }

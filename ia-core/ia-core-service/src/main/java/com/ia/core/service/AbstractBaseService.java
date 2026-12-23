@@ -18,6 +18,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.context.ApplicationEventPublisher;
 
 import java.io.Serializable;
+import com.ia.core.service.port.RepositoryPort;
 
 /**
  * Classe base abstrata para serviços de entidades. Responsabilidade Única:
@@ -136,8 +137,8 @@ public abstract class AbstractBaseService<T extends BaseEntity, D extends DTO<?>
      * @return {@link BaseEntityRepository}
      */
     @Override
-    public <R extends BaseEntityRepository<T>> R getRepository() {
-        BaseEntityRepository<T> repository = config.getRepository();
+    public <R extends com.ia.core.service.port.RepositoryPort<T, Long>> R getRepository() {
+        RepositoryPort<T, Long> repository = config.getRepository();
         if (repository == null) {
             throw new IllegalStateException("Repository não pode ser nulo em "
                 + this.getClass().getSimpleName());
@@ -241,7 +242,7 @@ public abstract class AbstractBaseService<T extends BaseEntity, D extends DTO<?>
          * Repositório para operações de persistência.
          */
         @Getter
-        private final BaseEntityRepository<T> repository;
+        private final RepositoryPort<T, Long> repository;
 
         /**
          * Mapper para transformação entidade-DTO.
@@ -276,7 +277,7 @@ public abstract class AbstractBaseService<T extends BaseEntity, D extends DTO<?>
          * @param translator          tradutor de mensagens
          * @param eventPublisher      publicador de eventos (opcional)
          */
-        public AbstractBaseServiceConfig(BaseEntityRepository<T> repository,
+        public AbstractBaseServiceConfig(RepositoryPort<T, Long> repository,
                                          Mapper<T, D> mapper,
                                          SearchRequestMapper searchRequestMapper,
                                          Translator translator,

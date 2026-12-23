@@ -2,7 +2,6 @@ package com.ia.core.service;
 
 import com.ia.core.model.BaseEntity;
 import com.ia.core.model.filter.SearchRequest;
-import com.ia.core.model.specification.SearchSpecification;
 import com.ia.core.resilience4j.annotation.Resilient;
 import com.ia.core.resilience4j.profile.ResilienceProfile;
 import com.ia.core.service.annotations.TransactionalReadOnly;
@@ -10,7 +9,6 @@ import com.ia.core.service.dto.DTO;
 import com.ia.core.service.dto.request.SearchRequestDTO;
 import com.ia.core.service.repository.BaseEntityRepository;
 import org.springframework.data.domain.Page;
-import org.springframework.data.domain.Pageable;
 
 import java.io.Serializable;
 import java.util.stream.Collectors;
@@ -55,13 +53,8 @@ public interface ListBaseService<T extends Serializable, D extends DTO<?>>
                     .collect(Collectors.toList())
                     : null
             );
-            // cria a especificação
-            SearchSpecification<T> specification = new SearchSpecification<>(request);
-            // cria a paginação
-            Pageable pageable = SearchSpecification
-                .getPageable(request.getPage(), request.getSize());
-            // realiza a busca convertendo para o dto.
-            return getRepository().findAll(specification, pageable)
+            // realiza a busca convertendo para o dto (porta neutra).
+            return getRepository().findAll(request)
                 .map(this::toDTO);
         }
         return Page.empty();

@@ -42,11 +42,6 @@ import static java.lang.annotation.RetentionPolicy.RUNTIME;
  * @see Isolation#DEFAULT
  */
 
-@Documented
-@Retention(RUNTIME)
-@Target(METHOD)
-@Transactional(readOnly = true, propagation = Propagation.SUPPORTS,
-               isolation = Isolation.DEFAULT)
 /**
  * Classe que representa os serviços de negócio para transactional read only optional.
  * <p>
@@ -55,6 +50,11 @@ import static java.lang.annotation.RetentionPolicy.RUNTIME;
  *
  * @since 1.0
  */
+@Documented
+@Retention(RUNTIME)
+@Target(METHOD)
+@Transactional(readOnly = true, propagation = Propagation.SUPPORTS,
+               isolation = Isolation.DEFAULT)
 public @interface TransactionalReadOnlyOptional {
 
 }

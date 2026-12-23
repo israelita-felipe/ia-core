@@ -3,11 +3,11 @@ package com.ia.core.service;
 import com.ia.core.service.dto.DTO;
 import com.ia.core.service.mapper.Mapper;
 import com.ia.core.service.mapper.SearchRequestMapper;
-import com.ia.core.service.repository.BaseEntityRepository;
 import com.ia.core.service.translator.Translator;
 import lombok.RequiredArgsConstructor;
 
 import java.io.Serializable;
+import com.ia.core.service.port.RepositoryPort;
 
 /**
  * Acessor de componentes do serviço base.
@@ -55,8 +55,8 @@ public class ComponentAccessor<T extends Serializable, D extends DTO<?>> {
    * @throws IllegalStateException se repository for nulo ou incompatível
    */
   @SuppressWarnings("unchecked")
-  public <R extends BaseEntityRepository<T>> R getRepository() {
-    BaseEntityRepository<T> repository = config.getRepository();
+  public <R extends com.ia.core.service.port.RepositoryPort<T, Long>> R getRepository() {
+    RepositoryPort<T, Long> repository = config.getRepository();
     if (repository == null) {
       throw new IllegalStateException("Repository não pode ser nulo");
     }

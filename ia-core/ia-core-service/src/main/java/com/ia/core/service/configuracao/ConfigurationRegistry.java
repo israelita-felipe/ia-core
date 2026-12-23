@@ -33,6 +33,10 @@ public abstract class ConfigurationRegistry<T extends ConfiguracaoSistema, D ext
     private final ConfiguracaoRepository<T> repository;
     private final ConfiguracaoMapper<T, D> mapper;
 
+    /**
+     * Inicializa as configurações padrão dos módulos registrados e limpa
+     * configurações órfãs. Executado após a injeção das dependências.
+     */
     @PostConstruct
     public void registry() {
         log.debug("Inicializando configurações padrão dos módulos");

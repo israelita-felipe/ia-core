@@ -4,11 +4,11 @@ import com.ia.core.model.BaseEntity;
 import com.ia.core.service.dto.DTO;
 import com.ia.core.service.mapper.BaseEntityMapper;
 import com.ia.core.service.mapper.SearchRequestMapper;
-import com.ia.core.service.repository.BaseEntityRepository;
 import com.ia.core.service.translator.Translator;
 import com.ia.core.service.validators.IServiceValidator;
 
 import java.util.List;
+import com.ia.core.service.port.RepositoryPort;
 
 /**
  * Configuração padrão reutilizável para serviços {@link CrudBaseService}.
@@ -25,7 +25,7 @@ import java.util.List;
 public class DefaultCrudBaseServiceConfig<T extends BaseEntity, D extends DTO<T>>
     extends CrudBaseService.CrudBaseServiceConfig<T, D> {
 
-  public DefaultCrudBaseServiceConfig(BaseEntityRepository<T> repository,
+  public DefaultCrudBaseServiceConfig(RepositoryPort<T, Long> repository,
                                       BaseEntityMapper<T, D> mapper,
                                       SearchRequestMapper searchRequestMapper,
                                       Translator translator,

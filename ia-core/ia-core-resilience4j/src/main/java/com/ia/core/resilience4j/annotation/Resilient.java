@@ -2,7 +2,12 @@ package com.ia.core.resilience4j.annotation;
 
 import com.ia.core.resilience4j.profile.ResilienceProfile;
 
-import java.lang.annotation.*;
+import java.lang.annotation.Documented;
+import java.lang.annotation.ElementType;
+import java.lang.annotation.Inherited;
+import java.lang.annotation.Retention;
+import java.lang.annotation.RetentionPolicy;
+import java.lang.annotation.Target;
 
 /**
  * Anotação que combina múltiplos padrões de resiliência do Resilience4j.

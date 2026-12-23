@@ -76,4 +76,11 @@ public class AttachmentJpaRepositoryAdapter<T extends Attachment>
     public AttachmentRepository<T> getJpaRepository() {
         return jpaRepository;
     }
+
+  @Override
+  public List<Attachment> findByMediaType(String mediaType) {
+    return jpaRepository.findByMediaType(mediaType).stream()
+        .map(Attachment.class::cast)
+        .toList();
+  }
 }

@@ -57,11 +57,6 @@ import static java.lang.annotation.RetentionPolicy.RUNTIME;
  * @see Transactional#timeout()
  */
 
-@Documented
-@Retention(RUNTIME)
-@Target(METHOD)
-@Transactional(readOnly = false, propagation = Propagation.NESTED,
-               isolation = Isolation.DEFAULT, timeout = 30)
 /**
  * Classe que representa os serviços de negócio para transactional nested.
  * <p>
@@ -70,6 +65,11 @@ import static java.lang.annotation.RetentionPolicy.RUNTIME;
  *
  * @since 1.0
  */
+@Documented
+@Retention(RUNTIME)
+@Target(METHOD)
+@Transactional(readOnly = false, propagation = Propagation.NESTED,
+               isolation = Isolation.DEFAULT, timeout = 30)
 public @interface TransactionalNested {
 
 }

@@ -6,6 +6,8 @@ import com.ia.core.service.dto.entity.AbstractBaseEntityDTO;
 import com.ia.core.service.dto.request.SearchRequestDTO;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
+import com.ia.core.service.dto.TextLimits;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -49,6 +51,7 @@ public class ConfiguracaoSistemaDTO<T extends ConfiguracaoSistema> extends Abstr
      * Valor da configuração.
      */
     @NotBlank(message = ConfiguracaoSistemaTranslator.VALIDATION.VALOR_NOT_BLANK)
+    @Size(max = TextLimits.CONFIG_VALUE)
     private String valor;
 
     /**

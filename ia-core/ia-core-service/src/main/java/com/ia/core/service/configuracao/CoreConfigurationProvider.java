@@ -1,7 +1,6 @@
 package com.ia.core.service.configuracao;
 import com.ia.core.model.CoreModel;
 
-import com.ia.core.model.CoreModel;
 import com.ia.core.model.configuracao.TipoConfiguracao;
 import com.ia.core.service.configuracao.dto.ConfiguracaoSistemaDTO;
 import lombok.Getter;
@@ -11,10 +10,7 @@ import org.springframework.stereotype.Component;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
 
-import static java.util.stream.Collectors.collectingAndThen;
-import static java.util.stream.Collectors.toList;
 
 /**
  * Provider de configuração para o módulo core.
@@ -54,51 +50,55 @@ public class CoreConfigurationProvider implements ConfigurationProvider {
             return;
         }
         switch (chave) {
-            case "attachment.storage.type" -> {
-                if (!valor.equals("filesystem") && !valor.equals("s3") && !valor.equals("http")) {
-                    throw new IllegalArgumentException("Tipo de storage inválido: " + valor);
-                }
-                // Quando type = s3, endpoint e bucket devem ser configurados no bootstrap
-                if ("s3".equals(valor)) {
-                    log.info("Tipo de storage definido como s3; endpoint e bucket devem ser fornecidos via variáveis de ambiente/perfil");
-                }
-            }
-            case "attachment.storage.path" -> {
-                if (valor.isBlank()) {
-                    throw new IllegalArgumentException("Path de storage não pode ser vazio");
-                }
-                if (valor.contains("..")) {
-                    throw new IllegalArgumentException("Path de storage não pode conter '..': " + valor);
-                }
-                if (!java.nio.file.Paths.get(valor).isAbsolute()) {
-                    throw new IllegalArgumentException("Path de storage deve ser absoluto: " + valor);
-                }
-            }
-            case "attachment.storage.url" -> {
-                // Validar que url está presente quando type = s3
-                String type = configurations.stream()
-                    .filter(c -> "attachment.storage.type".equals(c.getChave()))
-                    .findFirst()
-                    .map(ConfiguracaoSistemaDTO::getValor)
-                    .orElse("filesystem");
-                if ("s3".equals(type) && (valor == null || valor.isBlank())) {
-                    throw new IllegalArgumentException("Endpoint do object storage (url) é obrigatório quando type = s3");
-                }
-            }
-            case "attachment.storage.bucket" -> {
-                // Validar que bucket está presente quando type = s3
-                String type = configurations.stream()
-                    .filter(c -> "attachment.storage.type".equals(c.getChave()))
-                    .findFirst()
-                    .map(ConfiguracaoSistemaDTO::getValor)
-                    .orElse("filesystem");
-                if ("s3".equals(type) && (valor == null || valor.isBlank())) {
-                    throw new IllegalArgumentException("Nome do bucket (bucket) é obrigatório quando type = s3");
-                }
-            }
+            case "attachment.storage.type" -> validarStorageType(valor);
+            case "attachment.storage.path" -> validarStoragePath(valor);
+            case "attachment.storage.url" -> validarStorageUrl(valor);
+            case "attachment.storage.bucket" -> validarStorageBucket(valor);
             default -> log.debug("Chave de configuração core não mapeada: {}", chave);
         }
         log.debug("Validação concluída para configuração core: {}", chave);
+    }
+
+    private void validarStorageType(String valor) {
+        if (!"filesystem".equals(valor) && !"s3".equals(valor) && !"http".equals(valor)) {
+            throw new IllegalArgumentException("Tipo de storage inválido: " + valor);
+        }
+        // Quando type = s3, endpoint e bucket devem ser configurados no bootstrap
+        if ("s3".equals(valor)) {
+            log.info("Tipo de storage definido como s3; endpoint e bucket devem ser fornecidos via variáveis de ambiente/perfil");
+        }
+    }
+
+    private void validarStoragePath(String valor) {
+        if (valor.isBlank()) {
+            throw new IllegalArgumentException("Path de storage não pode ser vazio");
+        }
+        if (valor.contains("..")) {
+            throw new IllegalArgumentException("Path de storage não pode conter '..': " + valor);
+        }
+        if (!java.nio.file.Paths.get(valor).isAbsolute()) {
+            throw new IllegalArgumentException("Path de storage deve ser absoluto: " + valor);
+        }
+    }
+
+    private void validarStorageUrl(String valor) {
+        if ("s3".equals(storageTypeConfigurado()) && valor.isBlank()) {
+            throw new IllegalArgumentException("Endpoint do object storage (url) é obrigatório quando type = s3");
+        }
+    }
+
+    private void validarStorageBucket(String valor) {
+        if ("s3".equals(storageTypeConfigurado()) && valor.isBlank()) {
+            throw new IllegalArgumentException("Nome do bucket (bucket) é obrigatório quando type = s3");
+        }
+    }
+
+    private String storageTypeConfigurado() {
+        return configurations.stream()
+            .filter(c -> "attachment.storage.type".equals(c.getChave()))
+            .findFirst()
+            .map(ConfiguracaoSistemaDTO::getValor)
+            .orElse("filesystem");
     }
 
     @Override

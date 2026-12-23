@@ -6,13 +6,13 @@ import com.ia.core.service.dto.DTO;
 import com.ia.core.service.exception.ServiceException;
 import com.ia.core.service.mapper.BaseEntityMapper;
 import com.ia.core.service.mapper.SearchRequestMapper;
-import com.ia.core.service.repository.BaseEntityRepository;
 import com.ia.core.service.translator.Translator;
 import com.ia.core.service.validators.IServiceValidator;
 import lombok.Getter;
 import org.springframework.context.ApplicationEventPublisher;
 
 import java.util.List;
+import com.ia.core.service.port.RepositoryPort;
 
 /**
  * Classe base de um serviço com todas as funcionalidades de um CRUD.
@@ -70,6 +70,12 @@ public abstract class CrudBaseService<T extends BaseEntity, D extends DTO<T>>
         publishEventIfDtoNotNull(dto, () -> OperationType.DELETE);
     }
 
+    /**
+     * Publica o evento de domínio quando o DTO não é nulo.
+     *
+     * @param dto           DTO afetado
+     * @param operationType tipo da operação
+     */
     public void publishEventIfDtoNotNull(D dto,
                                          OperationType operationType) {
         if (dto != null) {
@@ -102,7 +108,7 @@ public abstract class CrudBaseService<T extends BaseEntity, D extends DTO<T>>
          * @param validators          validadores deste serviço
          * @param eventPublisher      publicador de eventos (opcional)
          */
-        public CrudBaseServiceConfig(BaseEntityRepository<T> repository,
+        public CrudBaseServiceConfig(RepositoryPort<T, Long> repository,
                                      BaseEntityMapper<T, D> mapper,
                                      SearchRequestMapper searchRequestMapper,
                                      Translator translator,
@@ -116,7 +122,7 @@ public abstract class CrudBaseService<T extends BaseEntity, D extends DTO<T>>
         /**
          * Construtor simplificado sem eventPublisher.
          */
-        public CrudBaseServiceConfig(BaseEntityRepository<T> repository,
+        public CrudBaseServiceConfig(RepositoryPort<T, Long> repository,
                                      BaseEntityMapper<T, D> mapper,
                                      SearchRequestMapper searchRequestMapper,
                                      Translator translator,

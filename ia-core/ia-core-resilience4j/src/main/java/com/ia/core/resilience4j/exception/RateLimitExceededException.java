@@ -25,6 +25,9 @@ public class RateLimitExceededException extends ResilienceException {
         this.rateLimiterName = rateLimiterName;
     }
 
+    /**
+     * @return nome do rate limiter
+     */
     public String getRateLimiterName() {
         return rateLimiterName;
     }

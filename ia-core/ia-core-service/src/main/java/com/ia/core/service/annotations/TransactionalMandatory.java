@@ -45,11 +45,6 @@ import static java.lang.annotation.RetentionPolicy.RUNTIME;
  * @see Propagation#MANDATORY
  */
 
-@Documented
-@Retention(RUNTIME)
-@Target(METHOD)
-@Transactional(propagation = Propagation.MANDATORY,
-               isolation = Isolation.DEFAULT)
 /**
  * Classe que representa os serviços de negócio para transactional mandatory.
  * <p>
@@ -58,6 +53,11 @@ import static java.lang.annotation.RetentionPolicy.RUNTIME;
  *
  * @since 1.0
  */
+@Documented
+@Retention(RUNTIME)
+@Target(METHOD)
+@Transactional(propagation = Propagation.MANDATORY,
+               isolation = Isolation.DEFAULT)
 public @interface TransactionalMandatory {
 
 }

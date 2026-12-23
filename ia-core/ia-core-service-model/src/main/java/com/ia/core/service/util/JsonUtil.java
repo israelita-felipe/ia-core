@@ -1,13 +1,28 @@
 package com.ia.core.service.util;
 
-import com.google.gson.*;
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
+import com.google.gson.JsonDeserializationContext;
+import com.google.gson.JsonDeserializer;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonIOException;
+import com.google.gson.JsonParseException;
+import com.google.gson.JsonPrimitive;
+import com.google.gson.JsonSerializationContext;
+import com.google.gson.JsonSerializer;
+import com.google.gson.JsonSyntaxException;
 
 import java.lang.reflect.Type;
+import java.time.format.DateTimeParseException;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
-import java.util.*;
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
 import java.util.stream.Collectors;
 
 /**
@@ -148,7 +163,7 @@ public class JsonUtil {
         // Valor primitivo ou simples - adiciona diretamente ao resultado
         result.put(key, value);
       }
-    } catch (Exception e) {
+    } catch (ClassCastException | IllegalArgumentException | NullPointerException e) {
       // Em caso de erro no processamento, adiciona o valor como string
       result.put(key, safeToString(value));
     }
@@ -256,7 +271,7 @@ public class JsonUtil {
       } else {
         return safeToString(object);
       }
-    } catch (Exception e) {
+    } catch (ClassCastException | IllegalArgumentException | NullPointerException e) {
       return "Erro na conversão: " + e.getMessage();
     }
   }
@@ -309,7 +324,30 @@ public class JsonUtil {
   public static String toJson(Object object) {
     try {
       return JSON.toJson(object);
-    } catch (Exception e) {
+    } catch (JsonIOException | JsonSyntaxException | IllegalArgumentException e) {
+      throw new IllegalArgumentException("Erro ao serializar objeto para JSON",
+                                         e);
+    }
+  }
+
+  /**
+   * Serializa um objeto para JSON usando uma instância {@link Gson} fornecida.
+   * <p>
+   * Permite que o chamador escolha os adaptadores aplicados à serialização
+   * (por exemplo, mascaramento de dados pessoais na trilha de auditoria) sem
+   * que este módulo conheça as regras de negócio envolvidas.
+   *
+   * @param object Objeto a ser serializado
+   * @param gson   Instância configurada de {@link Gson}
+   * @return String JSON representando o objeto
+   * @throws IllegalArgumentException se o gson for nulo ou ocorrer erro
+   *                                  durante a serialização
+   */
+  public static String toJson(Object object, Gson gson) {
+    Objects.requireNonNull(gson, "O gson não pode ser nulo");
+    try {
+      return gson.toJson(object);
+    } catch (JsonIOException | JsonSyntaxException | IllegalArgumentException e) {
       throw new IllegalArgumentException("Erro ao serializar objeto para JSON",
                                          e);
     }
@@ -333,7 +371,7 @@ public static class LocalDateTimeTypeAdapter
       throws JsonParseException {
       try {
         return LocalDateTime.parse(json.getAsString(), formatter);
-      } catch (Exception e) {
+      } catch (DateTimeParseException | UnsupportedOperationException e) {
         throw new JsonParseException("Erro ao desserializar LocalDateTime: "
             + json.getAsString(), e);
       }
@@ -363,7 +401,7 @@ public static class LocalDateTimeTypeAdapter
       throws JsonParseException {
       try {
         return LocalDate.parse(json.getAsString(), formatter);
-      } catch (Exception e) {
+      } catch (DateTimeParseException | UnsupportedOperationException e) {
         throw new JsonParseException("Erro ao desserializar LocalDate: "
             + json.getAsString(), e);
       }
@@ -393,7 +431,7 @@ public static class LocalDateTimeTypeAdapter
       throws JsonParseException {
       try {
         return LocalTime.parse(json.getAsString(), formatter);
-      } catch (Exception e) {
+      } catch (DateTimeParseException | UnsupportedOperationException e) {
         throw new JsonParseException("Erro ao desserializar LocalTime: "
             + json.getAsString(), e);
       }

@@ -56,12 +56,23 @@ public abstract class CoreAbstractRepositoryIT extends CoreBaseUnitTest {
   @Configuration
   public static abstract class AbstractTestConfig {
 
+    /**
+     * Executa data source.
+     *
+     * @return data source
+     */
     public DataSource dataSource() {
       return new EmbeddedDatabaseBuilder()
           .setType(EmbeddedDatabaseType.HSQL)
           .setName("testdb;DB_CLOSE_DELAY=-1;").build();
     }
 
+    /**
+     * Cria a fábrica de EntityManager dos testes de repositório.
+     *
+     * @param dataSource datasource dos testes
+     * @return fábrica configurada com Hibernate e DDL {@code create-drop}
+     */
     public LocalContainerEntityManagerFactoryBean entityManagerFactory(DataSource dataSource) {
       LocalContainerEntityManagerFactoryBean em = new LocalContainerEntityManagerFactoryBean();
       em.setDataSource(dataSource);
@@ -79,6 +90,12 @@ public abstract class CoreAbstractRepositoryIT extends CoreBaseUnitTest {
       return em;
     }
 
+    /**
+     * Cria o gerenciador de transações JPA dos testes.
+     *
+     * @param entityManagerFactory fábrica de EntityManager
+     * @return gerenciador de transações JPA
+     */
     public PlatformTransactionManager transactionManager(LocalContainerEntityManagerFactoryBean entityManagerFactory) {
       JpaTransactionManager transactionManager = new JpaTransactionManager();
       transactionManager

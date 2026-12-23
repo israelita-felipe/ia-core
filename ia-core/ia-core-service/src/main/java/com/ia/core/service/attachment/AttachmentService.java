@@ -177,7 +177,7 @@ public class AttachmentService<T extends Attachment, D extends AttachmentDTO<T>>
       } catch (IOException e) {
         try {
           getFile(id).delete();
-        } catch (Exception ex) {
+        } catch (ServiceException | SecurityException ex) {
           log.debug("Não foi possível deletar arquivo parcial, id: {}", id, ex);
         }
         log.error("Erro ao salvar anexo: {}", toSave.getFilename(), e);

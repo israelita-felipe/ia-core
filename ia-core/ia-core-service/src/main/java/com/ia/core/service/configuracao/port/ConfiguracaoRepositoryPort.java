@@ -3,7 +3,6 @@ package com.ia.core.service.configuracao.port;
 import com.ia.core.model.configuracao.ConfiguracaoSistema;
 import com.ia.core.service.port.RepositoryPort;
 import java.util.List;
-import java.util.Optional;
 
 /**
  * Porta de persistência para ConfiguracaoSistema.
@@ -39,4 +38,5 @@ public interface ConfiguracaoRepositoryPort extends RepositoryPort<ConfiguracaoS
      * @return lista de configurações com a chave
      */
     List<ConfiguracaoSistema> findByChave(String chave);
+
 }
