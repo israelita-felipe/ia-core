@@ -10,6 +10,7 @@ import org.springframework.context.ApplicationContext;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.util.ClassUtils;
+import org.springframework.util.ReflectionUtils;
 
 import java.lang.reflect.Method;
 import java.util.ArrayList;
@@ -55,25 +56,38 @@ public class McpServerConfiguration {
    */
   @Bean
   public ToolCallbackProvider mcpToolCallbackProvider() {
-    List<Object> toolObjects = new ArrayList<>();
+    List<ToolCallback> callbacks = new ArrayList<>();
     for (String name : applicationContext.getBeanDefinitionNames()) {
       Class<?> type = applicationContext.getType(name);
       if (type == null) {
         continue;
       }
       Class<?> userType = ClassUtils.getUserClass(type);
-      boolean hasTool = Arrays.stream(userType.getMethods())
-          .map(Method::getDeclaredAnnotations)
-          .flatMap(Arrays::stream)
-          .anyMatch(annotation -> annotation.annotationType() == Tool.class);
-      if (hasTool) {
-        toolObjects.add(applicationContext.getBean(name));
+      // Mesmo critério do MethodToolCallbackProvider do Spring AI:
+      // apenas métodos DECLARADOS na classe (métodos @Tool herdados não são expostos).
+      boolean hasTool;
+      try {
+        hasTool = Arrays.stream(ReflectionUtils.getDeclaredMethods(userType))
+            .map(Method::getDeclaredAnnotations)
+            .flatMap(Arrays::stream)
+            .anyMatch(annotation -> annotation.annotationType() == Tool.class);
+      } catch (LinkageError | RuntimeException ex) {
+        // Classe com dependências opcionais ausentes no classpath: não expõe tools.
+        hasTool = false;
+      }
+      if (!hasTool) {
+        continue;
+      }
+      try {
+        ToolCallbackProvider provider = MethodToolCallbackProvider.builder()
+            .toolObjects(applicationContext.getBean(name))
+            .build();
+        callbacks.addAll(Arrays.asList(provider.getToolCallbacks()));
+      } catch (RuntimeException ex) {
+        // Bean declara @Tool mas não expõe métodos utilizáveis: ignora.
       }
     }
-    ToolCallbackProvider delegate = MethodToolCallbackProvider.builder()
-        .toolObjects(toolObjects.toArray())
-        .build();
-    return () -> Arrays.stream(delegate.getToolCallbacks())
+    return () -> callbacks.stream()
         .map(callback -> (ToolCallback) new SecuredToolCallback(callback, authorization))
         .toArray(ToolCallback[]::new);
   }

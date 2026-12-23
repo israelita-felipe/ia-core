@@ -33,9 +33,14 @@ public class UserRoleManagerConfig
    * @return
    */
   public static DefaultCollectionBaseClient<UserRoleDTO> createUserRoleClient(RoleManager roleService) {
-    return ManagerFactory.createCollectionBaseClient(() -> roleService
-        .findAllUserRoles(RoleDTO.getSearchRequest()).getContent(),
-                                                     UserRoleDTO::getId);
+    return ManagerFactory.createCollectionBaseClient(
+        () -> {
+          var pagina = roleService.findAllUserRoles(RoleDTO.getSearchRequest());
+          return pagina == null || pagina.getContent() == null
+              ? java.util.List.of()
+              : pagina.getContent();
+        },
+        UserRoleDTO::getId);
   }
 
 }
