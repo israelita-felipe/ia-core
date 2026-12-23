@@ -7,10 +7,20 @@
 		<artifactId>ia-core</artifactId>
 		<version>0.0.1-SNAPSHOT</version>
 	</parent>
+	<properties>
+		<coverage.minimum>0.85</coverage.minimum>
+	</properties>
 	<artifactId>ia-core-llm-view</artifactId>
 	<name>ia-core-llm-view</name>
 	<description>Módulo de View para Modelos Largos de Linguagem</description>
 	<dependencies>
+		<dependency>
+			<groupId>com.tngtech.archunit</groupId>
+			<artifactId>archunit-junit5</artifactId>
+			<version>1.4.1</version>
+			<scope>test</scope>
+		</dependency>
+
 		<dependency>
 			<groupId>com.ia.core</groupId>
 			<artifactId>ia-core-view</artifactId>

@@ -40,6 +40,11 @@ public class ResultadoConstrucaoOntologiaDTO implements DTO<String> {
 
     private String errorMessage;
 
+    /**
+     * Mensagem conversacional devolvida pelo agente no turno.
+     */
+    private String mensagem;
+
     @Override
     public ResultadoConstrucaoOntologiaDTO cloneObject() {
         return toBuilder().build();
@@ -57,9 +62,13 @@ public class ResultadoConstrucaoOntologiaDTO implements DTO<String> {
         public static final String ONTOLOGY = "ontology";
         public static final String STATISTICS = "statistics";
         public static final String ERROR_MESSAGE = "errorMessage";
+        public static final String MENSAGEM = "mensagem";
 
+        /**
+         * @return todos os nomes de campos deste DTO
+         */
         public static Set<String> values() {
-            return Collections.unmodifiableSet(Set.of(JOB_ID, STATUS, ONTOLOGY, STATISTICS, ERROR_MESSAGE));
+            return Collections.unmodifiableSet(Set.of(JOB_ID, STATUS, ONTOLOGY, STATISTICS, ERROR_MESSAGE, MENSAGEM));
         }
     }
 }

@@ -15,7 +15,7 @@ import java.util.Set;
 /**
  * DTO para requisição de chat.
  * <p>
- * Contém o prompt opcional, texto da requisição e validações.
+ * Contém o texto da requisição, sessão e validações.
  *
  * @author Israel Araújo
  * @since 1.0.0
@@ -66,13 +66,15 @@ public class ChatRequestDTO implements DTO<String> {
      */
     @SuppressWarnings("javadoc")
     public static class CAMPOS {
-        public static final String PROMPT_ID = "promptId";
         public static final String REQUEST = "request";
         public static final String TEXT = "text";
         public static final String SESSION_ID = "sessionId";
 
+        /**
+         * @return todos os nomes de campos deste DTO
+         */
         public static Set<String> values() {
-            return Collections.unmodifiableSet(Set.of(PROMPT_ID, REQUEST, TEXT, SESSION_ID));
+            return Collections.unmodifiableSet(Set.of(REQUEST, TEXT, SESSION_ID));
         }
     }
 }

@@ -1,18 +1,13 @@
 package com.ia.core.llm.service.agente;
 
-import com.ia.core.llm.service.chat.ChatApplicationService;
+import com.ia.core.llm.service.chat.LlmChatService;
 import com.ia.core.llm.service.config.LlmConfigurationProvider;
-import com.ia.core.llm.service.model.chat.ChatRequestDTO;
-import com.ia.core.llm.service.model.ferramenta.FerramentaActivationDTO;
-import com.ia.core.llm.service.model.ferramenta.FerramentaMetadataDTO;
-import com.ia.core.llm.service.model.ferramenta.FerramentaUseCase;
 import com.ia.core.llm.service.model.session.AgentConfirmationDTO;
 import com.ia.core.llm.service.model.session.AgentSessionRequestDTO;
 import com.ia.core.llm.service.model.session.AgentSessionResponseDTO;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
-import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
@@ -23,10 +18,9 @@ import java.util.concurrent.ConcurrentHashMap;
  * Responsável por orquestrar a execução de sessões de agentes, gerenciando
  * confirmações pendentes e integração com ferramentas e chat.
  * <p>
- * **Padrão de encapsulamento:** Este serviço delega todas as operações de chat
- * ao {@link ChatApplicationService}, que encapsula a implementação do spring-ai-agent-utils.
- * Isso permite trocar por outra biblioteca/framework se necessário, sem afetar
- * a interface do AgentOrchestratorService.
+ * **Padrão de encapsulamento:** este serviço delega as operações de chat ao
+ * {@link LlmChatService}, que fala o protocolo ACP. Não há dependência de
+ * spring-ai-agent-utils.
  *
  * @author Israel Araújo
  * @since 1.0.0
@@ -35,20 +29,22 @@ import java.util.concurrent.ConcurrentHashMap;
 @RequiredArgsConstructor
 public class AgentOrchestratorService {
 
-  private final FerramentaUseCase ferramentaUseCase;
-  private final ChatApplicationService chatApplicationService;
+  private final LlmChatService llmChatService;
   private final LlmConfigurationProvider llmConfigurationProvider;
 
   private final Map<String, PendingSession> pendingSessions = new ConcurrentHashMap<>();
 
+  /**
+   * Executa executar.
+   *
+   * @param request requisição
+   * @return executar
+   */
   public AgentSessionResponseDTO run(AgentSessionRequestDTO request) {
     String sessionId = request.getSessionId() != null ? request.getSessionId() : UUID.randomUUID().toString();
-    String systemPrompt = buildSystemPrompt(request.getFerramentaId());
-    ChatRequestDTO chatRequest = ChatRequestDTO.builder()
-        .request(request.getUserMessage())
-        .text(request.getUserMessage())
-        .build();
-    String response = chatApplicationService.ask(chatRequest, systemPrompt);
+    String systemPrompt = buildSystemPrompt();
+    String response = llmChatService.askWithSystemPrompt(
+        request.getUserMessage(), systemPrompt, sessionId).getResposta();
     if (requiresConfirmation(response)) {
       pendingSessions.put(sessionId, new PendingSession(request, response));
       return AgentSessionResponseDTO.builder()
@@ -64,6 +60,12 @@ public class AgentOrchestratorService {
         .build();
   }
 
+  /**
+   * Confirma uma ação pendente do agente.
+   *
+   * @param confirmation confirmação do usuário
+   * @return resposta atualizada da sessão
+   */
   public AgentSessionResponseDTO confirm(AgentConfirmationDTO confirmation) {
     PendingSession pending = pendingSessions.remove(confirmation.getSessionId());
     if (pending == null) {
@@ -85,31 +87,14 @@ public class AgentOrchestratorService {
         .userMessage(confirmation.getUserMessage() != null
             ? confirmation.getUserMessage()
             : pending.request().getUserMessage())
-        .ferramentaId(pending.request().getFerramentaId())
         .build());
   }
 
-  public List<FerramentaMetadataDTO> listAvailableFerramentas() {
-    return ferramentaUseCase.listMetadata();
-  }
 
-  private String buildSystemPrompt(Long ferramentaId) {
-    if (ferramentaId == null) {
-      return "Você é o orquestrador " + llmConfigurationProvider.getLlmModuleProperties().getAgent().getOrchestratorId()
-          + ". Delegue tarefas às ferramentas disponíveis quando necessário.";
-    }
-    FerramentaActivationDTO ferramenta = ferramentaUseCase.loadForActivation(ferramentaId);
-    StringBuilder sb = new StringBuilder();
-    sb.append("# Ferramenta: ").append(ferramenta.getTitulo()).append("\n\n");
-    if (ferramenta.getInstrucoes() != null) {
-      sb.append(ferramenta.getInstrucoes()).append("\n\n");
-    }
-    if (ferramenta.getSubFerramentas() != null && !ferramenta.getSubFerramentas().isEmpty()) {
-      sb.append("Ferramentas autorizadas:\n");
-      ferramenta.getSubFerramentas().forEach(f ->
-          sb.append("- ").append(f.getIdentificador()).append(": ").append(f.getDescricao()).append("\n"));
-    }
-    return sb.toString();
+  private String buildSystemPrompt() {
+    return "Você é o orquestrador "
+        + llmConfigurationProvider.getLlmModuleProperties().getAgent().getOrchestratorId()
+        + ". Delegue tarefas às ferramentas disponíveis quando necessário.";
   }
 
   private boolean requiresConfirmation(String response) {

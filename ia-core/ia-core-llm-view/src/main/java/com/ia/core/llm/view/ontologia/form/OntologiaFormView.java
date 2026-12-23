@@ -8,6 +8,12 @@ import com.vaadin.flow.component.textfield.TextArea;
 import com.vaadin.flow.component.textfield.TextField;
 import com.ia.core.view.components.dialog.factory.ViewFactory;
 
+/**
+ * Formulário de ontologia.
+ *
+ * @author Israel Araújo
+ * @since 1.0.0
+ */
 public class OntologiaFormView extends FormView<OntologiaDTO> {
 
   public OntologiaFormView(IFormViewModel<OntologiaDTO> viewModel, ViewFactory viewFactory) {

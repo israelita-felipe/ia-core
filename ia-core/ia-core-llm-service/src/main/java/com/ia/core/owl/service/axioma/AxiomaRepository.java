@@ -2,6 +2,7 @@ package com.ia.core.owl.service.axioma;
 
 import com.ia.core.owl.model.axiom.Axioma;
 import com.ia.core.service.repository.BaseEntityRepository;
+import java.util.List;
 /**
  * Repositório para acesso a dados de axioma.
  * <p>
@@ -13,4 +14,5 @@ import com.ia.core.service.repository.BaseEntityRepository;
 public interface AxiomaRepository
   extends BaseEntityRepository<Axioma> {
 
+    List<Axioma> findByAtivoTrue();
 }

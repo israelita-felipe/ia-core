@@ -2,6 +2,7 @@ package com.ia.core.owl.service.axioma.port;
 
 import com.ia.core.owl.model.axiom.Axioma;
 import com.ia.core.service.port.RepositoryPort;
+import java.util.List;
 
 /**
  * Porta de persistência para Axioma.
@@ -15,4 +16,5 @@ import com.ia.core.service.port.RepositoryPort;
  */
 public interface AxiomaRepositoryPort extends RepositoryPort<Axioma, Long> {
 
+    List<Axioma> findAtivos();
 }

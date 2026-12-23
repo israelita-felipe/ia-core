@@ -1,15 +1,13 @@
 package com.ia.core.llm.service.agente;
 
 import com.ia.core.llm.model.agente.Agente;
-import com.ia.core.llm.model.ferramenta.Ferramenta;
 import com.ia.core.llm.model.skill.Skill;
 import com.ia.core.llm.service.chat.LlmChatService;
 import com.ia.core.llm.service.model.agente.LlmAgentDTO;
 import com.ia.core.llm.service.model.chat.LlmChatRequestDTO;
 import com.ia.core.llm.service.model.chat.LlmChatResponseDTO;
 import com.ia.core.llm.service.session.LlmSessionService;
-import com.ia.core.llm.service.ferramenta.FerramentaRepository;
-import com.ia.core.llm.service.skill.SkillRepository;
+import com.ia.core.llm.service.skill.port.SkillRepositoryPort;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -25,6 +23,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyList;
 import static org.mockito.Mockito.when;
+import com.ia.core.llm.service.agente.port.AgenteRepositoryPort;
 
 @ExtendWith(MockitoExtension.class)
 class LlmAgentServiceTest {
@@ -34,11 +33,9 @@ class LlmAgentServiceTest {
     @Mock
     private LlmSessionService llmSessionService;
     @Mock
-    private AgenteRepository agenteRepository;
+    private AgenteRepositoryPort agenteRepository;
     @Mock
-    private FerramentaRepository ferramentaRepository;
-    @Mock
-    private SkillRepository skillRepository;
+    private SkillRepositoryPort skillRepository;
 
     @InjectMocks
     private LlmAgentService service;
@@ -46,21 +43,21 @@ class LlmAgentServiceTest {
     @Test
     @DisplayName("createAgente com nome blank lança")
     void createAgenteBlank() {
-        assertThatThrownBy(() -> service.createAgente("", null, null, null, null, null))
+        assertThatThrownBy(() -> service.createAgente("", null, null, null, null))
             .isInstanceOf(Exception.class);
     }
 
     @Test
     @DisplayName("createAgente com nome null lança")
     void createAgenteNull() {
-        assertThatThrownBy(() -> service.createAgente(null, null, null, null, null, null))
+        assertThatThrownBy(() -> service.createAgente(null, null, null, null, null))
             .isInstanceOf(Exception.class);
     }
 
     @Test
     @DisplayName("createAgente com nome apenas espaços lança")
     void createAgenteApenasEspacos() {
-        assertThatThrownBy(() -> service.createAgente("   ", null, null, null, null, null))
+        assertThatThrownBy(() -> service.createAgente("   ", null, null, null, null))
             .isInstanceOf(Exception.class);
     }
 
@@ -68,7 +65,7 @@ class LlmAgentServiceTest {
     @DisplayName("createAgente com sucesso")
     void createAgente_sucesso() {
         when(agenteRepository.save(any())).thenAnswer(invocation -> invocation.getArgument(0));
-        LlmAgentDTO dto = service.createAgente("Meu Agente", "instrucoes", "gpt-4", true, null, null);
+        LlmAgentDTO dto = service.createAgente("Meu Agente", "instrucoes", "gpt-4", true, null);
 
         assertThat(dto).isNotNull();
         assertThat(dto.getNome()).isEqualTo("Meu Agente");
@@ -80,24 +77,17 @@ class LlmAgentServiceTest {
     @DisplayName("createAgente com ativo null assume true")
     void createAgenteAtivoNull() {
         when(agenteRepository.save(any())).thenAnswer(invocation -> invocation.getArgument(0));
-        LlmAgentDTO dto = service.createAgente("Meu Agente", "instrucoes", "gpt-4", null, null, null);
+        LlmAgentDTO dto = service.createAgente("Meu Agente", "instrucoes", "gpt-4", null, null);
 
         assertThat(dto.getAtivo()).isTrue();
     }
 
-    @Test
-    @DisplayName("createAgente com ferramenta não encontrada lança")
-    void createAgente_ferramentaNaoEncontrada() {
-        when(ferramentaRepository.findById(1L)).thenReturn(Optional.empty());
-        assertThatThrownBy(() -> service.createAgente("Agente", null, null, true, List.of(1L), null))
-            .isInstanceOf(Exception.class);
-    }
 
     @Test
     @DisplayName("createAgente com skill não encontrada lança")
     void createAgente_skillNaoEncontrada() {
         when(skillRepository.findById(1L)).thenReturn(Optional.empty());
-        assertThatThrownBy(() -> service.createAgente("Agente", null, null, true, null, List.of(1L)))
+        assertThatThrownBy(() -> service.createAgente("Agente", null, null, true, List.of(1L)))
             .isInstanceOf(Exception.class);
     }
 
@@ -137,7 +127,7 @@ class LlmAgentServiceTest {
     @Test
     @DisplayName("listAtivos retorna lista vazia quando não há agentes")
     void listAtivos_vazio() {
-        when(agenteRepository.findByAtivoTrue()).thenReturn(List.of());
+        when(agenteRepository.findAtivos()).thenReturn(List.of());
         assertThat(service.listAtivos()).isEmpty();
     }
 
@@ -151,7 +141,7 @@ class LlmAgentServiceTest {
             .modelo("gpt-4")
             .ativo(true)
             .build();
-        when(agenteRepository.findByAtivoTrue()).thenReturn(List.of(agente));
+        when(agenteRepository.findAtivos()).thenReturn(List.of(agente));
 
         List<LlmAgentDTO> result = service.listAtivos();
 
@@ -313,53 +303,8 @@ class LlmAgentServiceTest {
         assertThat(result.getResposta()).contains("expirada");
     }
 
-    @Test
-    @DisplayName("associarFerramentas com sucesso")
-    void associarFerramentas_sucesso() {
-        Agente agente = Agente.builder()
-            .id(1L)
-            .identificador("agente-1")
-            .titulo("Agente 1")
-            .ativo(true)
-            .build();
-        Ferramenta ferramenta = Ferramenta.builder()
-            .id(1L)
-            .identificador("ferr-1")
-            .titulo("Ferramenta 1")
-            .build();
-        when(agenteRepository.findById(1L)).thenReturn(Optional.of(agente));
-        when(ferramentaRepository.findById(1L)).thenReturn(Optional.of(ferramenta));
 
-        service.associarFerramentas(1L, List.of(1L));
-    }
 
-    @Test
-    @DisplayName("associarFerramentas com agente não encontrado lança")
-    void associarFerramentas_agenteNaoEncontrado() {
-        when(agenteRepository.findById(1L)).thenReturn(Optional.empty());
-        assertThatThrownBy(() -> service.associarFerramentas(1L, List.of(1L)))
-            .isInstanceOf(Exception.class);
-    }
-
-    @Test
-    @DisplayName("desassociarFerramentas com sucesso")
-    void desassociarFerramentas_sucesso() {
-        Agente agente = Agente.builder()
-            .id(1L)
-            .identificador("agente-1")
-            .titulo("Agente 1")
-            .ativo(true)
-            .build();
-        Ferramenta ferramenta = Ferramenta.builder()
-            .id(1L)
-            .identificador("ferr-1")
-            .titulo("Ferramenta 1")
-            .build();
-        when(agenteRepository.findById(1L)).thenReturn(Optional.of(agente));
-        when(ferramentaRepository.findById(1L)).thenReturn(Optional.of(ferramenta));
-
-        service.desassociarFerramentas(1L, List.of(1L));
-    }
 
     @Test
     @DisplayName("toDTO converte agente corretamente")

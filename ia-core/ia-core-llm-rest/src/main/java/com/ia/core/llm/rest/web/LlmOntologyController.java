@@ -85,6 +85,11 @@ public class LlmOntologyController {
      * @return {@link ResponseEntity} contendo a lista de {@link OntologiaDTO}
      *         com status {@code 200 OK}
      */
+    /**
+     * Executa listar ontologias.
+     *
+     * @return listar ontologias
+     */
     @Operation(summary = "Lista todas as ontologias",
         description = "Retorna a coleção de ontologias cadastradas no sistema")
     @GetMapping
@@ -112,6 +117,12 @@ public class LlmOntologyController {
      *                opcional da sessão
      * @return {@link ResponseEntity} contendo a {@link LlmChatResponseDTO}
      *         com a resposta enriquecida e status {@code 200 OK}
+     */
+    /**
+     * Executa extrair conceitos.
+     *
+     * @param request requisição
+     * @return extrair conceitos
      */
     @Operation(summary = "Extrai conceitos de uma mensagem",
         description = "Extrai conceitos e relações de uma mensagem em linguagem "
@@ -145,6 +156,12 @@ public class LlmOntologyController {
      *                  contexto terá as estatísticas consultadas
      * @return {@link ResponseEntity} contendo o
      *         {@link EstatisticasOntologiaDTO} e status {@code 200 OK}
+     */
+    /**
+     * Executa consultar estatisticas.
+     *
+     * @param sessionId identificador da sessão
+     * @return consultar estatisticas
      */
     @Operation(summary = "Consulta estatísticas da ontologia",
         description = "Retorna métricas consolidadas da ontologia, como "
@@ -192,11 +209,13 @@ public class LlmOntologyController {
     @AllArgsConstructor
     public static class ExtrairConceitosRequest {
 
+        public static final int MENSAGEM_MAX_LENGTH = 50000;
+
         /**
          * Mensagem em linguagem natural da qual os conceitos serão extraídos.
          */
         @NotBlank(message = "llm.ontology.validation.mensagem.required")
-        @Size(max = 50000, message = "llm.ontology.validation.mensagem.size")
+        @Size(max = MENSAGEM_MAX_LENGTH, message = "llm.ontology.validation.mensagem.size")
         private String mensagem;
 
         /**

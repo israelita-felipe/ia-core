@@ -3,8 +3,16 @@ package com.ia.core.llm.model.ontologia;
 import com.ia.core.llm.model.LLMModel;
 import com.ia.core.llm.model.ontologia.converters.OntologyFormatConverter;
 import com.ia.core.model.BaseEntity;
-import jakarta.persistence.*;
-import lombok.*;
+import jakarta.persistence.Column;
+import jakarta.persistence.Convert;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Lob;
+import jakarta.persistence.Table;
+import lombok.AllArgsConstructor;
+import lombok.EqualsAndHashCode;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 import lombok.Builder.Default;
 import lombok.experimental.SuperBuilder;
 
@@ -20,7 +28,7 @@ import java.time.LocalDateTime;
  * @since 1.0.0
  */
 @Entity
-@Table(name = "ONTOLOGIA", schema = LLMModel.SCHEMA)
+@Table(name = Ontologia.TABLE_NAME, schema = Ontologia.SCHEMA_NAME)
 @Getter
 @Setter
 @SuperBuilder(toBuilder = true)
@@ -30,6 +38,16 @@ import java.time.LocalDateTime;
 public class Ontologia extends BaseEntity {
 
   private static final long serialVersionUID = 1L;
+
+  /**
+   * Nome da tabela.
+   */
+  public static final String TABLE_NAME = LLMModel.TABLE_PREFIX + "ONTOLOGIA";
+
+  /**
+   * Nome do schema.
+   */
+  public static final String SCHEMA_NAME = LLMModel.SCHEMA;
 
   /**
    * IRI (Internationalized Resource Identifier) da ontologia.

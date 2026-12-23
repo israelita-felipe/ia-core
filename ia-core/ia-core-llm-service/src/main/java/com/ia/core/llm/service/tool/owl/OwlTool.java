@@ -3,7 +3,6 @@ package com.ia.core.llm.service.tool.owl;
 import com.ia.core.llm.model.tool.OwlToolType;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import org.semanticweb.owlapi.model.IRI;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
@@ -415,7 +414,7 @@ public class OwlTool {
       this.resultado = resultadoOwlApi;
       log.info("Opera\u00e7\u00e3o OWL '{}' executada com sucesso via OWL API para a ferramenta '{}'.", tipo, id);
       return resultadoOwlApi;
-    } catch (Throwable ex) {
+    } catch (ClassNotFoundException | RuntimeException ex) {
       log.warn("OWL API indispon\u00edvel ou falha na execu\u00e7\u00e3o da opera\u00e7\u00e3o '{}' (ferramenta '{}'). Retornando resultado simulado.", tipo, id, ex);
       Map<String, Object> resultadoSimulado = resultadoSimulado(ex);
       this.resultado = resultadoSimulado;
@@ -450,9 +449,9 @@ public class OwlTool {
    *
    * @return um mapa descritivo contendo status, tipo, axioma gerado, par\u2011metros e
    *         timestamp da execu��o
-   * @throws Throwable se a OWL API n\u00e3o estiver dispon\u00edvel no classpath
+   * @throws ClassNotFoundException se a OWL API n\u00e3o estiver no classpath
    */
-  private Map<String, Object> executarComOwlApi() throws Throwable {
+  private Map<String, Object> executarComOwlApi() throws ClassNotFoundException {
     // Verifica disponibilidade da OWL API antes de utilizar suas classes.
     Class.forName("org.semanticweb.owlapi.apibinding.OWLManager");
 
@@ -478,116 +477,94 @@ public class OwlTool {
    * @return a representa\u00e7\u00e3o textual do axioma gerado
    */
   private String montarAxioma(org.semanticweb.owlapi.model.OWLDataFactory factory) {
-    org.semanticweb.owlapi.model.IRI iriSub;
-    org.semanticweb.owlapi.model.IRI iriSup;
-    org.semanticweb.owlapi.model.IRI iriProp;
-    org.semanticweb.owlapi.model.IRI ind1;
-    org.semanticweb.owlapi.model.IRI ind2;
-    StringBuilder sb = new StringBuilder();
+    return switch (tipo) {
+      case SUBCLASS_OF ->
+          axioma("SubClassOf", classe(factory, "subClass"), classe(factory, "superClass"));
+      case EQUIVALENT_CLASSES ->
+          axioma("EquivalentClasses", classe(factory, "class1"), classe(factory, "class2"));
+      case OBJECT_PROPERTY_DOMAIN ->
+          axioma("ObjectPropertyDomain", propriedade(factory, "property"), classe(factory, "domain"));
+      case OBJECT_PROPERTY_RANGE ->
+          axioma("ObjectPropertyRange", propriedade(factory, "property"), classe(factory, "range"));
+      case SUB_OBJECT_PROPERTY ->
+          axioma("SubObjectPropertyOf", propriedade(factory, "subProperty"), propriedade(factory, "superProperty"));
+      case EQUIVALENT_PROPERTIES ->
+          axioma("EquivalentObjectProperties", propriedade(factory, "prop1"), propriedade(factory, "prop2"));
+      case INVERSE_PROPERTIES ->
+          axioma("InverseObjectProperties", propriedade(factory, "prop1"), propriedade(factory, "prop2"));
+      case TRANSITIVE_PROPERTY -> axioma("TransitiveObjectProperty", propriedade(factory, "property"));
+      case SYMMETRIC_PROPERTY -> axioma("SymmetricObjectProperty", propriedade(factory, "property"));
+      case ASYMMETRIC_PROPERTY -> axioma("AsymmetricObjectProperty", propriedade(factory, "property"));
+      case REFLEXIVE_PROPERTY -> axioma("ReflexiveObjectProperty", propriedade(factory, "property"));
+      case IRREFLEXIVE_PROPERTY -> axioma("IrreflexiveObjectProperty", propriedade(factory, "property"));
+      case FUNCTIONAL_PROPERTY -> axioma("FunctionalObjectProperty", propriedade(factory, "property"));
+      case INVERSE_FUNCTIONAL_PROPERTY ->
+          axioma("InverseFunctionalObjectProperty", propriedade(factory, "property"));
+      case HAS_KEY -> "HasKey(" + classe(factory, "className") + " " + obterLista("keys") + ")";
+      case SAME_INDIVIDUAL ->
+          axioma("SameIndividual", individuo(factory, "ind1"), individuo(factory, "ind2"));
+      case DIFFERENT_INDIVIDUAL ->
+          axioma("DifferentIndividuals", individuo(factory, "ind1"), individuo(factory, "ind2"));
+      case CLASS_ASSERTION ->
+          axioma("ClassAssertion", classe(factory, "className"), individuo(factory, "individual"));
+      case PROPERTY_ASSERTION ->
+          axioma("ObjectPropertyAssertion", propriedade(factory, "property"),
+              individuo(factory, "individual"), obterValor("value"));
+      case NEGATIVE_PROPERTY_ASSERTION ->
+          axioma("NegativeObjectPropertyAssertion", propriedade(factory, "property"),
+              individuo(factory, "individual"), obterValor("value"));
+      default -> "Axioma OWL n\u00e3o mapeado para o tipo " + tipo;
+    };
+  }
 
-    switch (tipo) {
-      case SUBCLASS_OF:
-        iriSub = factory.getOWLClass(IRI.create(obterString("subClass"))).getIRI();
-        iriSup = factory.getOWLClass(IRI.create(obterString("superClass"))).getIRI();
-        sb.append("SubClassOf(").append(iriSub).append(" ").append(iriSup).append(")");
-        break;
-      case EQUIVALENT_CLASSES:
-        iriSub = factory.getOWLClass(IRI.create(obterString("class1"))).getIRI();
-        iriSup = factory.getOWLClass(IRI.create(obterString("class2"))).getIRI();
-        sb.append("EquivalentClasses(").append(iriSub).append(" ").append(iriSup).append(")");
-        break;
-      case OBJECT_PROPERTY_DOMAIN:
-        iriProp = factory.getOWLObjectProperty(IRI.create(obterString("property"))).getIRI();
-        iriSub = factory.getOWLClass(IRI.create(obterString("domain"))).getIRI();
-        sb.append("ObjectPropertyDomain(").append(iriProp).append(" ").append(iriSub).append(")");
-        break;
-      case OBJECT_PROPERTY_RANGE:
-        iriProp = factory.getOWLObjectProperty(IRI.create(obterString("property"))).getIRI();
-        iriSup = factory.getOWLClass(IRI.create(obterString("range"))).getIRI();
-        sb.append("ObjectPropertyRange(").append(iriProp).append(" ").append(iriSup).append(")");
-        break;
-      case SUB_OBJECT_PROPERTY:
-        iriProp = factory.getOWLObjectProperty(IRI.create(obterString("subProperty"))).getIRI();
-        iriSup = factory.getOWLObjectProperty(IRI.create(obterString("superProperty"))).getIRI();
-        sb.append("SubObjectPropertyOf(").append(iriProp).append(" ").append(iriSup).append(")");
-        break;
-      case EQUIVALENT_PROPERTIES:
-        iriProp = factory.getOWLObjectProperty(IRI.create(obterString("prop1"))).getIRI();
-        org.semanticweb.owlapi.model.IRI iriProp2 =
-            factory.getOWLObjectProperty(IRI.create(obterString("prop2"))).getIRI();
-        sb.append("EquivalentObjectProperties(").append(iriProp).append(" ").append(iriProp2).append(")");
-        break;
-      case INVERSE_PROPERTIES:
-        iriProp = factory.getOWLObjectProperty(IRI.create(obterString("prop1"))).getIRI();
-        org.semanticweb.owlapi.model.IRI iriPropInv =
-            factory.getOWLObjectProperty(IRI.create(obterString("prop2"))).getIRI();
-        sb.append("InverseObjectProperties(").append(iriProp).append(" ").append(iriPropInv).append(")");
-        break;
-      case TRANSITIVE_PROPERTY:
-        iriProp = factory.getOWLObjectProperty(IRI.create(obterString("property"))).getIRI();
-        sb.append("TransitiveObjectProperty(").append(iriProp).append(")");
-        break;
-      case SYMMETRIC_PROPERTY:
-        iriProp = factory.getOWLObjectProperty(IRI.create(obterString("property"))).getIRI();
-        sb.append("SymmetricObjectProperty(").append(iriProp).append(")");
-        break;
-      case ASYMMETRIC_PROPERTY:
-        iriProp = factory.getOWLObjectProperty(IRI.create(obterString("property"))).getIRI();
-        sb.append("AsymmetricObjectProperty(").append(iriProp).append(")");
-        break;
-      case REFLEXIVE_PROPERTY:
-        iriProp = factory.getOWLObjectProperty(IRI.create(obterString("property"))).getIRI();
-        sb.append("ReflexiveObjectProperty(").append(iriProp).append(")");
-        break;
-      case IRREFLEXIVE_PROPERTY:
-        iriProp = factory.getOWLObjectProperty(IRI.create(obterString("property"))).getIRI();
-        sb.append("IrreflexiveObjectProperty(").append(iriProp).append(")");
-        break;
-      case FUNCTIONAL_PROPERTY:
-        iriProp = factory.getOWLObjectProperty(IRI.create(obterString("property"))).getIRI();
-        sb.append("FunctionalObjectProperty(").append(iriProp).append(")");
-        break;
-      case INVERSE_FUNCTIONAL_PROPERTY:
-        iriProp = factory.getOWLObjectProperty(IRI.create(obterString("property"))).getIRI();
-        sb.append("InverseFunctionalObjectProperty(").append(iriProp).append(")");
-        break;
-      case HAS_KEY:
-        iriSub = factory.getOWLClass(IRI.create(obterString("className"))).getIRI();
-        sb.append("HasKey(").append(iriSub).append(" ").append(obterLista("keys")).append(")");
-        break;
-      case SAME_INDIVIDUAL:
-        ind1 = factory.getOWLNamedIndividual(IRI.create(obterString("ind1"))).getIRI();
-        ind2 = factory.getOWLNamedIndividual(IRI.create(obterString("ind2"))).getIRI();
-        sb.append("SameIndividual(").append(ind1).append(" ").append(ind2).append(")");
-        break;
-      case DIFFERENT_INDIVIDUAL:
-        ind1 = factory.getOWLNamedIndividual(IRI.create(obterString("ind1"))).getIRI();
-        ind2 = factory.getOWLNamedIndividual(IRI.create(obterString("ind2"))).getIRI();
-        sb.append("DifferentIndividuals(").append(ind1).append(" ").append(ind2).append(")");
-        break;
-      case CLASS_ASSERTION:
-        ind1 = factory.getOWLNamedIndividual(IRI.create(obterString("individual"))).getIRI();
-        iriSub = factory.getOWLClass(IRI.create(obterString("className"))).getIRI();
-        sb.append("ClassAssertion(").append(iriSub).append(" ").append(ind1).append(")");
-        break;
-      case PROPERTY_ASSERTION:
-        ind1 = factory.getOWLNamedIndividual(IRI.create(obterString("individual"))).getIRI();
-        iriProp = factory.getOWLObjectProperty(IRI.create(obterString("property"))).getIRI();
-        Object valor = obterValor("value");
-        sb.append("ObjectPropertyAssertion(").append(iriProp).append(" ").append(ind1).append(" ")
-            .append(valor).append(")");
-        break;
-      case NEGATIVE_PROPERTY_ASSERTION:
-        ind1 = factory.getOWLNamedIndividual(IRI.create(obterString("individual"))).getIRI();
-        iriProp = factory.getOWLObjectProperty(IRI.create(obterString("property"))).getIRI();
-        Object valorNeg = obterValor("value");
-        sb.append("NegativeObjectPropertyAssertion(").append(iriProp).append(" ").append(ind1).append(" ")
-            .append(valorNeg).append(")");
-        break;
-      default:
-        sb.append("Axioma OWL n\u00e3o mapeado para o tipo ").append(tipo);
+  /**
+   * Monta o texto de um axioma no formato {@code Nome(parte1 parte2 ...)}.
+   *
+   * @param nome   nome do axioma
+   * @param partes partes do axioma
+   * @return texto do axioma
+   */
+  private static String axioma(String nome, Object... partes) {
+    StringBuilder sb = new StringBuilder(nome).append('(');
+    for (int i = 0; i < partes.length; i++) {
+      if (i > 0) {
+        sb.append(' ');
+      }
+      sb.append(partes[i]);
     }
-    return sb.toString();
+    return sb.append(')').toString();
+  }
+
+  /**
+   * @param factory f\u00e1brica OWL
+   * @param chave   chave do par\u00e2metro com o nome da classe
+   * @return IRI da classe
+   */
+  private org.semanticweb.owlapi.model.IRI classe(
+      org.semanticweb.owlapi.model.OWLDataFactory factory, String chave) {
+    return factory.getOWLClass(org.semanticweb.owlapi.model.IRI.create(obterString(chave))).getIRI();
+  }
+
+  /**
+   * @param factory f\u00e1brica OWL
+   * @param chave   chave do par\u00e2metro com o nome da propriedade
+   * @return IRI da propriedade de objeto
+   */
+  private org.semanticweb.owlapi.model.IRI propriedade(
+      org.semanticweb.owlapi.model.OWLDataFactory factory, String chave) {
+    return factory.getOWLObjectProperty(
+        org.semanticweb.owlapi.model.IRI.create(obterString(chave))).getIRI();
+  }
+
+  /**
+   * @param factory f\u00e1brica OWL
+   * @param chave   chave do par\u00e2metro com o nome do indiv\u00edduo
+   * @return IRI do indiv\u00edduo
+   */
+  private org.semanticweb.owlapi.model.IRI individuo(
+      org.semanticweb.owlapi.model.OWLDataFactory factory, String chave) {
+    return factory.getOWLNamedIndividual(
+        org.semanticweb.owlapi.model.IRI.create(obterString(chave))).getIRI();
   }
 
   /**

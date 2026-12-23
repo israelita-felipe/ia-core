@@ -13,7 +13,6 @@ import org.springframework.http.MediaType;
 import org.springframework.web.client.RestClient;
 import org.springframework.web.client.RestClientException;
 
-import java.time.Duration;
 
 /**
  * Implementação do cliente ACP (Agent Communication Protocol) baseada em {@link RestClient}
@@ -148,45 +147,9 @@ public class AcpClientImpl implements AcpClient {
                     .header(HEADER_ACP_API_TYPE, API_TYPE_CHAT)
                     .header(HEADER_ACP_SESSION_MODE, SESSION_MODE_STATELESS)
                     .body(request)
-                    .exchange((req, res) -> {
-                        HttpStatus status = HttpStatus.valueOf(res.getStatusCode().value());
-
-                        // Ler o corpo da resposta
-                        String responseBody = res.getBody() != null
-                                ? new String(res.getBody().readAllBytes())
-                                : "";
-
-                        // Verificar erros HTTP 4xx/5xx
-                        if (status.is4xxClientError()) {
-                            throw new AcpCommunicationException(
-                                    AcpCommunicationException.ERROR_CODE,
-                                    translator.getTranslation("acp.client.http.client.error",
-                                            res.getStatusCode().value(), responseBody));
-                        }
-                        if (status.is5xxServerError()) {
-                            throw new AcpCommunicationException(
-                                    AcpCommunicationException.ERROR_CODE,
-                                    translator.getTranslation("acp.client.http.server.error",
-                                            res.getStatusCode().value(), responseBody));
-                        }
-
-                        // Tentar parsear JSON
-                        try {
-                            AcpChatResponse response = objectMapper.readValue(responseBody, AcpChatResponse.class);
-
-                            log.debug("Resposta ACP recebida: sessionId={}, modelo={}, tempoExecucao={}ms",
-                                    response.getSessionId(), response.getModelo(), response.getTempoExecucao());
-
-                            return response;
-                        } catch (Exception ex) {
-                            log.error("Erro ao parsear resposta ACP como JSON: {}", maskApiKey(responseBody));
-                            throw new AcpCommunicationException(
-                                    AcpCommunicationException.ERROR_CODE,
-                                    translator.getTranslation("acp.client.response.parse.error",
-                                            maskApiKey(ex.getMessage())),
-                                    ex);
-                        }
-                    });
+                    .exchange((req, res) -> processarResposta(
+                            HttpStatus.valueOf(res.getStatusCode().value()),
+                            res.getBody() != null ? new String(res.getBody().readAllBytes()) : ""));
 
         } catch (RestClientException ex) {
             log.error("Erro de comunicação com agente ACP: {}", maskApiKey(ex.getMessage()));
@@ -243,5 +206,40 @@ public class AcpClientImpl implements AcpClient {
         return llmConfigurationProvider.getLlmModuleProperties().getRetryAttempts() != null
             ? llmConfigurationProvider.getLlmModuleProperties().getRetryAttempts()
             : DEFAULT_RETRY_ATTEMPTS;
+    }
+
+    /**
+     * Valida o status HTTP e converte o corpo em resposta ACP.
+     *
+     * @param status       status HTTP
+     * @param responseBody corpo da resposta
+     * @return resposta ACP
+     */
+    private AcpChatResponse processarResposta(HttpStatus status, String responseBody) {
+        if (status.is4xxClientError()) {
+            throw new AcpCommunicationException(
+                    AcpCommunicationException.ERROR_CODE,
+                    translator.getTranslation("acp.client.http.client.error",
+                            status.value(), responseBody));
+        }
+        if (status.is5xxServerError()) {
+            throw new AcpCommunicationException(
+                    AcpCommunicationException.ERROR_CODE,
+                    translator.getTranslation("acp.client.http.server.error",
+                            status.value(), responseBody));
+        }
+        try {
+            AcpChatResponse response = objectMapper.readValue(responseBody, AcpChatResponse.class);
+            log.debug("Resposta ACP recebida: sessionId={}, modelo={}, tempoExecucao={}ms",
+                    response.getSessionId(), response.getModelo(), response.getTempoExecucao());
+            return response;
+        } catch (com.fasterxml.jackson.core.JsonProcessingException | IllegalArgumentException ex) {
+            log.error("Erro ao parsear resposta ACP como JSON: {}", maskApiKey(responseBody));
+            throw new AcpCommunicationException(
+                    AcpCommunicationException.ERROR_CODE,
+                    translator.getTranslation("acp.client.response.parse.error",
+                            maskApiKey(ex.getMessage())),
+                    ex);
+        }
     }
 }

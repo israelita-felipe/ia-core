@@ -6,6 +6,7 @@ import com.ia.core.service.dto.entity.AbstractBaseEntityDTO;
 import jakarta.persistence.Lob;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
+import com.ia.core.service.dto.TextLimits;
 import lombok.AllArgsConstructor;
 import lombok.Builder.Default;
 import lombok.Data;
@@ -85,6 +86,7 @@ public class OntologiaDTO extends AbstractBaseEntityDTO<Ontologia> {
      * Conteúdo da ontologia em formato serializado.
      */
     @Lob
+    @Size(max = TextLimits.ONTOLOGY_CONTENT)
     private String conteudo;
 
     /**
@@ -146,6 +148,9 @@ public class OntologiaDTO extends AbstractBaseEntityDTO<Ontologia> {
         public static final String DATA_CRIACAO = "dataCriacao";
         public static final String ESTATISTICAS = "estatisticas";
 
+        /**
+         * @return todos os nomes de campos deste DTO
+         */
         public static Set<String> values() {
             var baseValues = AbstractBaseEntityDTO.CAMPOS.values();
             var currentValues = Set.of(IRI, NOME, DESCRICAO, VERSAO, PREFIXO, NAMESPACE, FORMATO,

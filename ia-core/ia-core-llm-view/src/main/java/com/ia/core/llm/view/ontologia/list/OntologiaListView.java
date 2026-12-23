@@ -4,8 +4,13 @@ import com.ia.core.llm.service.model.ontologia.OntologiaDTO;
 import com.ia.core.llm.service.model.ontologia.OntologiaTranslator;
 import com.ia.core.view.components.list.ListView;
 import com.ia.core.view.components.list.viewModel.IListViewModel;
-import com.ia.core.view.components.dialog.factory.ViewFactory;
 
+/**
+ * Lista de ontologias.
+ *
+ * @author Israel Araújo
+ * @since 1.0.0
+ */
 public class OntologiaListView extends ListView<OntologiaDTO> {
 
   public OntologiaListView(IListViewModel<OntologiaDTO> viewModel) {

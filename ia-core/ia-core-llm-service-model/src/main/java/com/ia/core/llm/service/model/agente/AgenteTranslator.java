@@ -50,6 +50,7 @@ public final class AgenteTranslator {
         public static final String MODELO = "agente.help.modelo";
         public static final String ACP_MODEL = "agente.help.acp_model";
         public static final String ACP_SESSION_MODE = "agente.help.acp_session_mode";
+        public static final String TIPO_AGENTE = "agente.help.tipo_agente";
         public static final String ACP_PROVIDER = "agente.help.acp_provider";
         public static final String ACP_API_TYPE = "agente.help.acp_api_type";
         public static final String ACP_BASE_URL = "agente.help.acp_base_url";
@@ -100,6 +101,7 @@ public final class AgenteTranslator {
     public static final String MODELO = "agente.modelo";
     public static final String ACP_MODEL = "agente.acpModel";
     public static final String ACP_SESSION_MODE = "agente.acpSessionMode";
+    public static final String TIPO_AGENTE = "agente.tipoAgente";
     public static final String ACP_PROVIDER = "agente.acpProvider";
     public static final String ACP_API_TYPE = "agente.acpApiType";
     public static final String ACP_BASE_URL = "agente.acpBaseUrl";

@@ -1,9 +1,5 @@
 package com.ia.core.llm.service.model.session;
 
-import com.ia.core.llm.service.model.ferramenta.FerramentaMetadataDTO;
-
-import java.util.List;
-
 /**
  * Interface de Use Case para sessões de agente.
  * <p>
@@ -17,6 +13,4 @@ public interface AgentSessionUseCase {
   AgentSessionResponseDTO run(AgentSessionRequestDTO request);
 
   AgentSessionResponseDTO confirm(AgentConfirmationDTO confirmation);
-
-  List<FerramentaMetadataDTO> listAvailableFerramentas();
 }

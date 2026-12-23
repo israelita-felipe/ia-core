@@ -126,6 +126,9 @@ public class RequisicaoConstrucaoOntologiaDTO implements DTO<String> {
         public static final String USE_ALL_CONSTRUCTORS = "useAllConstructors";
         public static final String LANGUAGE = "language";
 
+        /**
+         * @return todos os nomes de campos deste DTO
+         */
         public static Set<String> values() {
             return Collections.unmodifiableSet(Set.of(
                 DOMAIN, CORPUS, TARGET_IRI, TARGET_NAME, DESIRED_CONSTRUCTORS,

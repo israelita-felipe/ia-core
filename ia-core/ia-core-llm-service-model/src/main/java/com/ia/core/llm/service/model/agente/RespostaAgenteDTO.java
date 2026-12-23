@@ -65,6 +65,9 @@ public class RespostaAgenteDTO implements DTO<String> {
         public static final String INCONSISTENCIA_CORRIGIDA = "inconsistenciaCorrigida";
         public static final String EXPLICACAO_CORRECAO = "explicacaoCorrecao";
 
+        /**
+         * @return todos os nomes de campos deste DTO
+         */
         public static Set<String> values() {
             return Collections.unmodifiableSet(Set.of(
                 AGENT_RESPONSE, EXTRACTED_AXIOMS, ONTOLOGY_STATUS,

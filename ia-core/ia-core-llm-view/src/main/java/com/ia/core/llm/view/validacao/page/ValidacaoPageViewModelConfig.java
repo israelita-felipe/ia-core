@@ -14,6 +14,12 @@ import org.springframework.stereotype.Component;
 @Component
 public class ValidacaoPageViewModelConfig {
 
+  /**
+   * Executa validacao página visualização model.
+   *
+   * @param manager gerenciador
+   * @return validacao página visualização model
+   */
   public ValidacaoPageViewModel validacaoPageViewModel(ValidacaoManager manager) {
     return new ValidacaoPageViewModel(manager);
   }

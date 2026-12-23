@@ -95,6 +95,9 @@ public class ExplicacaoInconsistenciaDTO implements DTO<String> {
         public static final String SUGESTOES_CORRECAO = "sugestoesCorrecao";
         public static final String GRAVIDADE = "gravidade";
 
+        /**
+         * @return todos os nomes de campos deste DTO
+         */
         public static Set<String> values() {
             return Collections.unmodifiableSet(Set.of(MENSAGEM_TECNICA, EXPLICACAO_NATURAL, AXIOMAS_CAUSADORES,
                 TIPO_INCONSISTENCIA, SUGESTOES_CORRECAO, GRAVIDADE));

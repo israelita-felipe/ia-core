@@ -2,7 +2,6 @@ package com.ia.core.llm.service.model.acp;
 
 import com.ia.core.service.dto.entity.AbstractBaseEntityDTO;
 import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.PositiveOrZero;
 import jakarta.validation.constraints.Size;
 import lombok.AllArgsConstructor;

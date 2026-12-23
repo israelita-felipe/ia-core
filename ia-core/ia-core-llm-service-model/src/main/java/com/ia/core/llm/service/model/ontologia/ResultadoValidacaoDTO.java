@@ -94,6 +94,9 @@ public class ResultadoValidacaoDTO implements DTO<String> {
     public static final String ITERACOES_USADAS = "iteracoesUsadas";
     public static final String TEMPO_PROCESSAMENTO_MS = "tempoProcessamentoMs";
 
+    /**
+     * @return todos os nomes de campos deste DTO
+     */
     public static Set<String> values() {
       return Collections.unmodifiableSet(Set.of(CONSISTENTE, CLASSES_INSATISFATIVEIS, AXIOMAS_CONFLITANTES,
           EXPLICACAO, SUGESTOES, ITERACOES_USADAS, TEMPO_PROCESSAMENTO_MS));

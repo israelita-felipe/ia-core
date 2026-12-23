@@ -3,16 +3,21 @@ package com.ia.core.llm.view.agente.session;
 import com.ia.core.llm.service.model.session.AgentConfirmationDTO;
 import com.ia.core.llm.service.model.session.AgentSessionRequestDTO;
 import com.ia.core.llm.service.model.session.AgentSessionResponseDTO;
-import com.ia.core.llm.service.model.ferramenta.FerramentaMetadataDTO;
 import com.ia.core.resilience4j.annotation.Resilient;
 import com.ia.core.resilience4j.profile.ResilienceProfile;
 import jakarta.validation.Valid;
-import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 
-import java.util.List;
 
+/**
+ * Cliente Feign da API de sessões do agente.
+ *
+ * @author Israel Araújo
+ * @since 1.0.0
+ */
+@FeignClient(name = AgentSessionClient.NOME, url = AgentSessionClient.URL)
 public interface AgentSessionClient {
 
   String NOME = "agent-session";
@@ -25,8 +30,4 @@ public interface AgentSessionClient {
   @PostMapping("/confirm")
   @Resilient(ResilienceProfile.LLM_SERVICE)
   AgentSessionResponseDTO confirm(@RequestBody @Valid AgentConfirmationDTO confirmation);
-
-  @GetMapping("/ferramentas")
-  @Resilient(ResilienceProfile.LLM_SERVICE)
-  List<FerramentaMetadataDTO> listAvailableFerramentas();
 }

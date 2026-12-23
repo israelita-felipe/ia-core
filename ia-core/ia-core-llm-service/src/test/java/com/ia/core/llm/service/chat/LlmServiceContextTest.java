@@ -19,21 +19,16 @@ import static org.assertj.core.api.Assertions.assertThat;
  * Teste de inicialização do contexto Spring para o módulo LLM.
  * <p>
  * Verifica que não há {@code NoSuchBeanDefinitionException} para os beans
- * {@link LlmConfigurationProvider} e {@link AcpCommunicator}
- * no contexto da aplicação, confirmando que a substituição de
- * {@code LLMCommunicator} (que não era bean Spring) por {@code AcpCommunicator}
- * (bean Spring) foi corretamente configurada.
+ * {@link LlmConfigurationProvider} e {@link AcpClient} no contexto.
  *
  * @author Israel Araújo
  * @since 1.0.0
  * @see LlmConfigurationProvider
  * @see AcpClient
- * @see AcpCommunicator
  */
 @ExtendWith(SpringExtension.class)
 @ContextConfiguration(classes = {
     TestLlmModulePropertiesConfig.class,
-    AcpCommunicator.class,
     LlmServiceContextTest.TestAcpClientConfig.class
 })
 class LlmServiceContextTest {
@@ -50,19 +45,12 @@ class LlmServiceContextTest {
     private LlmConfigurationProvider llmConfigurationProvider;
 
     @Autowired
-    private AcpCommunicator acpCommunicator;
+    private AcpClient acpClient;
 
     @Test
-    @DisplayName("contexto inicializa com beans LlmConfigurationProvider e AcpCommunicator sem NoSuchBeanDefinitionException")
+    @DisplayName("contexto inicializa com LlmConfigurationProvider e AcpClient sem NoSuchBeanDefinitionException")
     void contextoInicializaComBeansObrigatorios() {
         assertThat(llmConfigurationProvider).isNotNull();
-        assertThat(acpCommunicator).isNotNull();
-    }
-
-    @Test
-    @DisplayName("AcpCommunicator está configurado com LlmConfigurationProvider injetado")
-    void acpCommunicatorTemDependenciasInjetadas() {
-        assertThat(acpCommunicator).isNotNull();
-        assertThat(llmConfigurationProvider).isNotNull();
+        assertThat(acpClient).isNotNull();
     }
 }

@@ -3,8 +3,21 @@ package com.ia.core.llm.model.session;
 import com.ia.core.llm.model.LLMModel;
 import com.ia.core.llm.model.agente.Agente;
 import com.ia.core.model.BaseEntity;
-import jakarta.persistence.*;
-import lombok.*;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.Lob;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.Table;
+import lombok.AllArgsConstructor;
+import lombok.EqualsAndHashCode;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+import lombok.ToString;
 import lombok.Builder.Default;
 import lombok.experimental.SuperBuilder;
 
@@ -84,6 +97,16 @@ public class LlmSession
     @Lob
     @Column(name = "contexto_ontologia")
     private String contextoOntologia;
+
+    /**
+     * Ontologia de entendimento da conversa (contexto interno).
+     * <p>
+     * Nunca é devolvida como produto do diálogo; serve apenas para
+     * contextualizar os próximos turnos.
+     */
+    @Lob
+    @Column(name = "contexto_entendimento")
+    private String contextoEntendimento;
 
     /**
      * Domínio temático da sessão (ex: biologia, teologia, biblioteca).

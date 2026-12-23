@@ -1,7 +1,7 @@
 package com.ia.core.llm.service.session;
 
 import com.ia.core.llm.model.session.LlmSession;
-import com.ia.core.llm.model.session.LlmSessionRepository;
+import com.ia.core.llm.service.session.port.LlmSessionRepositoryPort;
 import com.ia.core.llm.model.session.LlmSessionStatus;
 import com.ia.core.llm.model.session.SessionType;
 import com.ia.core.llm.model.agente.Agente;
@@ -28,7 +28,7 @@ import static org.mockito.Mockito.*;
 class LlmSessionServiceTest {
 
     @Mock
-    private LlmSessionRepository llmSessionRepository;
+    private LlmSessionRepositoryPort llmSessionRepository;
     @Mock
     private AgenteRepository agenteRepository;
 
@@ -275,5 +275,49 @@ class LlmSessionServiceTest {
         LlmSessionDTO dto = service.ensureSessionExists("existe", "u");
         assertThat(dto).isNotNull();
         assertThat(dto.getTipoSessao()).isEqualTo("AGENTE");
+    }
+
+    @Test
+    @DisplayName("getContextoEntendimento retorna o contexto da sessão")
+    void getContextoEntendimento() {
+        LlmSession session = LlmSession.builder()
+            .sessionId("sid")
+            .tipoSessao(SessionType.CONVERSA_ONTOLOGIA)
+            .contextoEntendimento("contexto")
+            .build();
+        when(llmSessionRepository.findBySessionId("sid")).thenReturn(Optional.of(session));
+        assertThat(service.getContextoEntendimento("sid")).isEqualTo("contexto");
+    }
+
+    @Test
+    @DisplayName("getContextoEntendimento retorna null quando a sessão não existe")
+    void getContextoEntendimentoInexistente() {
+        when(llmSessionRepository.findBySessionId("x")).thenReturn(Optional.empty());
+        assertThat(service.getContextoEntendimento("x")).isNull();
+    }
+
+    @Test
+    @DisplayName("updateContextoEntendimento atualiza e salva a sessão")
+    void updateContextoEntendimento() {
+        LlmSession session = LlmSession.builder()
+            .id(1L)
+            .sessionId("sid")
+            .tipoSessao(SessionType.CONVERSA_ONTOLOGIA)
+            .build();
+        when(llmSessionRepository.findBySessionId("sid")).thenReturn(Optional.of(session));
+        when(llmSessionRepository.save(session)).thenReturn(session);
+
+        LlmSessionDTO dto = service.updateContextoEntendimento("sid", "novo contexto");
+
+        assertThat(dto.getContextoEntendimento()).isEqualTo("novo contexto");
+        assertThat(session.getUltimaAtividade()).isNotNull();
+    }
+
+    @Test
+    @DisplayName("updateContextoEntendimento lança quando a sessão não existe")
+    void updateContextoEntendimentoInexistente() {
+        when(llmSessionRepository.findBySessionId("x")).thenReturn(Optional.empty());
+        assertThatThrownBy(() -> service.updateContextoEntendimento("x", "contexto"))
+            .isInstanceOf(Exception.class);
     }
 }

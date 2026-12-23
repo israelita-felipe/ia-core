@@ -30,6 +30,20 @@ import java.util.Set;
 @Component
 @EnableConfigurationProperties(LlmModuleProperties.class)
 public class LlmConfigurationProvider implements ConfigurationProvider {
+    /** Chaves cujo valor é booleano. */
+    private static final java.util.Set<String> BOOLEAN_KEYS = java.util.Set.of(
+        LlmPropertiesConstants.ENABLED,
+        LlmPropertiesConstants.AGENT_ENABLED,
+        LlmPropertiesConstants.AGENT_SUBAGENT_RESOLVER_ENABLED,
+        LlmPropertiesConstants.AGENT_BUILT_IN_TOOLS_WEB_SEARCH_ENABLED,
+        LlmPropertiesConstants.AGENT_A2A_ENABLED,
+        LlmPropertiesConstants.AGENT_MULTI_MODEL_ENABLED,
+        LlmPropertiesConstants.FERRAMENTA_PROGRESSIVE_DISCLOSURE,
+        LlmPropertiesConstants.FERRAMENTA_DISCOVERY_ENABLED,
+        LlmPropertiesConstants.FERRAMENTA_DISCOVERY_REFRESH_ON_STARTUP,
+        LlmPropertiesConstants.AUDIT_ENABLED,
+        LlmPropertiesConstants.ACP_ENABLED);
+
     private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(LlmConfigurationProvider.class);
 
     private static final Set<String> ALLOWED_CHAVES = Set.of(
@@ -100,147 +114,115 @@ public class LlmConfigurationProvider implements ConfigurationProvider {
             log.debug("Chave de configuração ignorada: {}", config.getChave());
             return;
         }
-
-        switch (config.getChave()) {
-            case LlmPropertiesConstants.HTTP_READ_TIMEOUT,
-                 LlmPropertiesConstants.HTTP_CONNECT_TIMEOUT:
-                if (config.getValor() != null) {
-                    try {
-                        int value = Integer.parseInt(config.getValor());
-                        if (value < 0) {
-                            throw new IllegalArgumentException(
-                                "Valor deve ser não negativo: " + config.getValor());
-                        }
-                    } catch (NumberFormatException e) {
-                        throw new IllegalArgumentException("Valor inválido: " + config.getValor());
-                    }
-                }
-                break;
-            case LlmPropertiesConstants.ENABLED,
-                 LlmPropertiesConstants.SECURITY_PROTECTED_PATHS,
-                 LlmPropertiesConstants.AGENT_ENABLED,
-                 LlmPropertiesConstants.AGENT_SUBAGENT_RESOLVER_ENABLED,
-                 LlmPropertiesConstants.AGENT_BUILT_IN_TOOLS_WEB_SEARCH_ENABLED,
-                 LlmPropertiesConstants.AGENT_A2A_ENABLED,
-                 LlmPropertiesConstants.AGENT_MULTI_MODEL_ENABLED,
-                 LlmPropertiesConstants.FERRAMENTA_PROGRESSIVE_DISCLOSURE,
-                 LlmPropertiesConstants.FERRAMENTA_DISCOVERY_ENABLED,
-                 LlmPropertiesConstants.FERRAMENTA_DISCOVERY_REFRESH_ON_STARTUP,
-                 LlmPropertiesConstants.AUDIT_ENABLED,
-                 LlmPropertiesConstants.ACP_ENABLED:
-                if (config.getValor() != null) {
-                    Boolean.parseBoolean(config.getValor());
-                }
-                break;
-            case LlmPropertiesConstants.AGENT_MAX_SUB_AGENT_TURNS:
-                if (config.getValor() != null) {
-                    try {
-                        int value = Integer.parseInt(config.getValor());
-                        if (value < 1) {
-                            throw new IllegalArgumentException(
-                                "Valor deve ser positivo: " + config.getValor());
-                        }
-                    } catch (NumberFormatException e) {
-                        throw new IllegalArgumentException("Valor inválido: " + config.getValor());
-                    }
-                }
-                break;
-            case LlmPropertiesConstants.TEMPERATURE:
-                if (config.getValor() != null) {
-                    try {
-                        double value = Double.parseDouble(config.getValor());
-                        if (value < 0 || value > 2) {
-                            throw new IllegalArgumentException(
-                                "A temperatura deve estar entre 0 e 2. Valor atual: " + value);
-                        }
-                    } catch (NumberFormatException e) {
-                        throw new IllegalArgumentException("Valor inválido para temperatura: " + config.getValor());
-                    }
-                }
-                break;
-            case LlmPropertiesConstants.MAX_TOKENS:
-                if (config.getValor() != null) {
-                    try {
-                        int value = Integer.parseInt(config.getValor());
-                        if (value <= 0) {
-                            throw new IllegalArgumentException(
-                                "O maxTokens deve ser um valor positivo. Valor atual: " + value);
-                        }
-                    } catch (NumberFormatException e) {
-                        throw new IllegalArgumentException("Valor inválido para maxTokens: " + config.getValor());
-                    }
-                }
-                break;
-            case LlmPropertiesConstants.TIMEOUT_SECONDS:
-                if (config.getValor() != null) {
-                    try {
-                        int value = Integer.parseInt(config.getValor());
-                        if (value <= 0) {
-                            throw new IllegalArgumentException(
-                                "O timeoutSeconds deve ser um valor positivo. Valor atual: " + value);
-                        }
-                    } catch (NumberFormatException e) {
-                        throw new IllegalArgumentException("Valor inválido para timeoutSeconds: " + config.getValor());
-                    }
-                }
-                break;
-            case LlmPropertiesConstants.RETRY_ATTEMPTS:
-                if (config.getValor() != null) {
-                    try {
-                        int value = Integer.parseInt(config.getValor());
-                        if (value < 0) {
-                            throw new IllegalArgumentException(
-                                "O retryAttempts deve ser um valor não negativo. Valor atual: " + value);
-                        }
-                    } catch (NumberFormatException e) {
-                        throw new IllegalArgumentException("Valor inválido para retryAttempts: " + config.getValor());
-                    }
-                }
-                break;
-            case LlmPropertiesConstants.ACP_SESSION_TIMEOUT_MINUTES:
-                if (config.getValor() != null) {
-                    try {
-                        int value = Integer.parseInt(config.getValor());
-                        if (value < 1) {
-                            throw new IllegalArgumentException(
-                                "O session timeout deve ser um valor positivo. Valor atual: " + value);
-                        }
-                    } catch (NumberFormatException e) {
-                        throw new IllegalArgumentException("Valor inválido para session timeout: " + config.getValor());
-                    }
-                }
-                break;
-            case LlmPropertiesConstants.ACP_MAX_SESSIONS_PER_INTEGRATION:
-                if (config.getValor() != null) {
-                    try {
-                        int value = Integer.parseInt(config.getValor());
-                        if (value < 1) {
-                            throw new IllegalArgumentException(
-                                "O max sessions deve ser um valor positivo. Valor atual: " + value);
-                        }
-                    } catch (NumberFormatException e) {
-                        throw new IllegalArgumentException("Valor inválido para max sessions: " + config.getValor());
-                    }
-                }
-                break;
-            case LlmPropertiesConstants.MCP_ENDPOINTS:
-                // Lista de strings, não requer validação numérica
-                break;
-            default:
-                break;
+        if (BOOLEAN_KEYS.contains(config.getChave())) {
+            validarBooleano(config);
+        } else {
+            validarPorTipo(config);
         }
         log.debug("Validação concluída para configuração LLM: {}", config.getChave());
+    }
+
+    /**
+     * Valida chaves numéricas e demais chaves com regras específicas.
+     *
+     * @param config configuração a validar
+     */
+    private void validarPorTipo(ConfiguracaoSistemaDTO<?> config) {
+        switch (config.getChave()) {
+            case LlmPropertiesConstants.HTTP_READ_TIMEOUT,
+                 LlmPropertiesConstants.HTTP_CONNECT_TIMEOUT -> validarInteiro(config, 0, "timeout HTTP");
+            case LlmPropertiesConstants.AGENT_MAX_SUB_AGENT_TURNS ->
+                validarInteiro(config, 1, "maxSubAgentTurns");
+            case LlmPropertiesConstants.TEMPERATURE -> validarTemperatura(config);
+            case LlmPropertiesConstants.MAX_TOKENS -> validarInteiro(config, 1, "maxTokens");
+            case LlmPropertiesConstants.TIMEOUT_SECONDS -> validarInteiro(config, 1, "timeoutSeconds");
+            case LlmPropertiesConstants.RETRY_ATTEMPTS -> validarInteiro(config, 0, "retryAttempts");
+            case LlmPropertiesConstants.ACP_SESSION_TIMEOUT_MINUTES ->
+                validarInteiro(config, 1, "session timeout");
+            case LlmPropertiesConstants.ACP_MAX_SESSIONS_PER_INTEGRATION ->
+                validarInteiro(config, 1, "max sessions");
+            default -> {
+                // chave permitida sem validação específica
+            }
+        }
+    }
+
+    /**
+     * Valida um valor inteiro com mínimo definido.
+     *
+     * @param config configuração a validar
+     * @param minimo valor mínimo aceito
+     * @param nome   nome do parâmetro para a mensagem
+     */
+    private void validarInteiro(ConfiguracaoSistemaDTO<?> config, int minimo, String nome) {
+        if (config.getValor() == null) {
+            return;
+        }
+        try {
+            int valor = Integer.parseInt(config.getValor());
+            if (valor < minimo) {
+                throw new IllegalArgumentException(String.format(
+                    "%s deve ser >= %d. Valor atual: %d", nome, minimo, valor));
+            }
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("Valor inválido para " + nome + ": " + config.getValor());
+        }
+    }
+
+    /**
+     * Valida a temperatura (0 a 2).
+     *
+     * @param config configuração a validar
+     */
+    private void validarTemperatura(ConfiguracaoSistemaDTO<?> config) {
+        if (config.getValor() == null) {
+            return;
+        }
+        try {
+            double valor = Double.parseDouble(config.getValor());
+            if (valor < 0 || valor > 2) {
+                throw new IllegalArgumentException(
+                    "A temperatura deve estar entre 0 e 2. Valor atual: " + valor);
+            }
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException(
+                "Valor inválido para temperatura: " + config.getValor());
+        }
+    }
+
+    /**
+     * Valida um valor booleano.
+     *
+     * @param config configuração a validar
+     */
+    private void validarBooleano(ConfiguracaoSistemaDTO<?> config) {
+        String valor = config.getValor();
+        if (valor != null && !"true".equalsIgnoreCase(valor) && !"false".equalsIgnoreCase(valor)) {
+            throw new IllegalArgumentException("Valor booleano inválido: " + valor);
+        }
     }
 
     @Override
     public void aplicar(ConfiguracaoSistemaDTO<?> config) {
         validar(config);
-
-        String chave = config.getChave();
-        String valor = config.getValor();
-
         ConfigPropertyUtils.aplicarConfiguracao(configurations, config);
+        if (!aplicarChave(config.getChave(), config.getValor())) {
+            log.debug("Chave de configuração LLM não mapeada para aplicação: {}", config.getChave());
+            return;
+        }
+        this.properties.clear();
+        this.properties.putAll(createProperties());
+        log.info("Configuração LLM aplicada: chave={}, valor={}", config.getChave(), config.getValor());
+    }
 
+    /**
+     * Aplica uma chave de configuração ao objeto de propriedades.
+     *
+     * @param chave nome da propriedade
+     * @param valor valor textual
+     * @return {@code true} se a chave foi mapeada
+     */
+    private boolean aplicarChave(String chave, String valor) {
         LlmModuleProperties.Security security = llmModuleProperties.getSecurity();
         LlmModuleProperties.Agent agent = llmModuleProperties.getAgent();
         LlmModuleProperties.Ferramenta ferramenta = llmModuleProperties.getFerramenta();
@@ -287,15 +269,11 @@ public class LlmConfigurationProvider implements ConfigurationProvider {
             case LlmPropertiesConstants.ACP_SESSION_TIMEOUT_MINUTES -> acp.setSessionTimeoutMinutes(Integer.parseInt(valor));
             case LlmPropertiesConstants.ACP_MAX_SESSIONS_PER_INTEGRATION -> acp.setMaxSessionsPerIntegration(Integer.parseInt(valor));
             default -> {
-                log.debug("Chave de configuração LLM não mapeada para aplicação: {}", chave);
-                return;
+                return false;
             }
         }
 
-        this.properties.clear();
-        this.properties.putAll(createProperties());
-
-        log.info("Configuração LLM aplicada: chave={}, valor={}", chave, valor);
+        return true;
     }
 
     private List<ConfiguracaoSistemaDTO<?>> buildConfigurations() {

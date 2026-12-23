@@ -1,7 +1,8 @@
 package com.ia.core.owl.map;
 
 import com.ia.core.nlp.model.Node;
-import org.semanticweb.owlapi.model.*;
+import org.semanticweb.owlapi.model.OWLAxiom;
+import org.semanticweb.owlapi.model.OWLOntology;
 
 import java.util.Iterator;
 import java.util.NoSuchElementException;

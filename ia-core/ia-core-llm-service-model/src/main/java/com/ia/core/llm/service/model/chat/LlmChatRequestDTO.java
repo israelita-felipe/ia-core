@@ -11,9 +11,7 @@ import lombok.NoArgsConstructor;
 
 import java.io.Serializable;
 import java.util.Collections;
-import java.util.HashSet;
 import java.util.List;
-import java.util.Map;
 import java.util.Set;
 
 /**
@@ -63,11 +61,6 @@ public class LlmChatRequestDTO implements DTO<Serializable> {
     private String templateId;
 
     /**
-     * Parâmetros adicionais para geração (temperatura, topP, etc.).
-     */
-    private Map<String, Object> parametros;
-
-    /**
      * Sobrescrita do system prompt para esta requisição.
      */
     private String systemPromptOverride;
@@ -111,8 +104,6 @@ public class LlmChatRequestDTO implements DTO<Serializable> {
         public static final String TEXTO = "texto";
         public static final String SESSION_ID = "sessionId";
         public static final String AGENTE_ID = "agenteId";
-        public static final String TEMPLATE_ID = "templateId";
-        public static final String PARAMETROS = "parametros";
         public static final String SYSTEM_PROMPT_OVERRIDE = "systemPromptOverride";
         public static final String SKILLS = "skills";
         public static final String TOOLS = "tools";
@@ -124,7 +115,7 @@ public class LlmChatRequestDTO implements DTO<Serializable> {
          */
         public static Set<String> values() {
             return Collections.unmodifiableSet(Set.of(
-                TEXTO, SESSION_ID, AGENTE_ID, TEMPLATE_ID, PARAMETROS,
+                TEXTO, SESSION_ID, AGENTE_ID,
                 SYSTEM_PROMPT_OVERRIDE, SKILLS, TOOLS
             ));
         }

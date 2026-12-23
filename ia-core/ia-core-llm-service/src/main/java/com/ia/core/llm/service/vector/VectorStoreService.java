@@ -48,6 +48,11 @@ public class VectorStoreService {
     return DEFAULT_THREASHOLD;
   }
 
+  /**
+   * Indexa um texto no vector store.
+   *
+   * @param text texto a indexar
+   */
   public void learn(String text) {
     TextReader reader = new TextReader(new InputStreamResource(new ByteArrayInputStream(text
         .getBytes())));

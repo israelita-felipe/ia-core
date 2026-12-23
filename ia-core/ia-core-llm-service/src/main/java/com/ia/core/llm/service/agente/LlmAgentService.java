@@ -1,17 +1,14 @@
 package com.ia.core.llm.service.agente;
 
 import com.ia.core.llm.model.agente.Agente;
-import com.ia.core.llm.model.ferramenta.Ferramenta;
 import com.ia.core.llm.model.skill.Skill;
 import com.ia.core.llm.service.chat.LlmChatService;
-import com.ia.core.llm.service.ferramenta.FerramentaRepository;
 import com.ia.core.llm.service.model.agente.LlmAgentDTO;
 import com.ia.core.llm.service.model.chat.LlmChatRequestDTO;
 import com.ia.core.llm.service.model.chat.LlmChatResponseDTO;
 import com.ia.core.llm.service.model.skill.SkillDTO;
-import com.ia.core.llm.service.model.tool.LlmToolDTO;
 import com.ia.core.llm.service.session.LlmSessionService;
-import com.ia.core.llm.service.skill.SkillRepository;
+import com.ia.core.llm.service.skill.port.SkillRepositoryPort;
 import com.ia.core.service.annotations.TransactionalReadOnly;
 import com.ia.core.service.annotations.TransactionalWrite;
 import com.ia.core.service.exception.ServiceException;
@@ -27,6 +24,7 @@ import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.stream.Collectors;
+import com.ia.core.llm.service.agente.port.AgenteRepositoryPort;
 
 /**
  * Serviço unificado de agentes LLM.
@@ -72,9 +70,8 @@ public class LlmAgentService {
 
     private final LlmChatService llmChatService;
     private final LlmSessionService llmSessionService;
-    private final AgenteRepository agenteRepository;
-    private final FerramentaRepository ferramentaRepository;
-    private final SkillRepository skillRepository;
+    private final AgenteRepositoryPort agenteRepository;
+    private final SkillRepositoryPort skillRepository;
 
     /**
      * Execuções pendentes de confirmação, indexadas pelo identificador da sessão.
@@ -96,7 +93,6 @@ public class LlmAgentService {
      * @param modelo        modelo LLM preferido do agente
      * @param ativo         indica se o agente está ativo; {@code null} assume
      *                      {@code true}
-     * @param ferramentaIds IDs das ferramentas a associar ao agente (opcional)
      * @param skillIds      IDs das skills a associar ao agente (opcional)
      * @return DTO do agente persistido
      * @throws ServiceException se o nome for inválido ou alguma ferramenta/skill
@@ -104,8 +100,7 @@ public class LlmAgentService {
      */
     @TransactionalWrite
     public LlmAgentDTO createAgente(String nome, String instrucoes, String modelo,
-                                    Boolean ativo, List<Long> ferramentaIds,
-                                    List<Long> skillIds) {
+                                    Boolean ativo, List<Long> skillIds) {
         log.debug("Criando agente: nome={}, modelo={}, ativo={}", nome, modelo, ativo);
 
         if (nome == null || nome.isBlank()) {
@@ -114,7 +109,6 @@ public class LlmAgentService {
                 "Nome do agente é obrigatório");
         }
 
-        Set<Ferramenta> ferramentas = resolveFerramentas(ferramentaIds);
         Set<Skill> skills = resolveSkills(skillIds);
 
         Agente agente = Agente.builder()
@@ -123,7 +117,6 @@ public class LlmAgentService {
             .instrucoes(instrucoes)
             .modelo(modelo)
             .ativo(ativo != null ? ativo : Boolean.TRUE)
-            .ferramentas(ferramentas)
             .skills(skills)
             .build();
 
@@ -157,7 +150,7 @@ public class LlmAgentService {
     @TransactionalReadOnly
     public List<LlmAgentDTO> listAtivos() {
         log.debug("Listando agentes ativos");
-        return agenteRepository.findByAtivoTrue().stream()
+        return agenteRepository.findAtivos().stream()
             .map(this::toDTO)
             .collect(Collectors.toList());
     }
@@ -232,39 +225,7 @@ public class LlmAgentService {
         return execute(agente, pending.mensagem(), sessionId);
     }
 
-    /**
-     * Associa ferramentas a um agente, adicionando-as ao conjunto autorizado.
-     *
-     * @param agenteId      ID do agente
-     * @param ferramentaIds IDs das ferramentas a associar
-     * @throws ServiceException se o agente ou alguma ferramenta não for encontrado
-     */
-    @TransactionalWrite
-    public void associarFerramentas(Long agenteId, List<Long> ferramentaIds) {
-        log.debug("Associando ferramentas ao agente {}: {}", agenteId, ferramentaIds);
-        Agente agente = loadAgente(agenteId);
-        for (Ferramenta ferramenta : resolveFerramentas(ferramentaIds)) {
-            agente.adicionarFerramenta(ferramenta);
-        }
-        agenteRepository.save(agente);
-    }
 
-    /**
-     * Desassocia ferramentas de um agente, removendo-as do conjunto autorizado.
-     *
-     * @param agenteId      ID do agente
-     * @param ferramentaIds IDs das ferramentas a desassociar
-     * @throws ServiceException se o agente ou alguma ferramenta não for encontrado
-     */
-    @TransactionalWrite
-    public void desassociarFerramentas(Long agenteId, List<Long> ferramentaIds) {
-        log.debug("Desassociando ferramentas do agente {}: {}", agenteId, ferramentaIds);
-        Agente agente = loadAgente(agenteId);
-        for (Ferramenta ferramenta : resolveFerramentas(ferramentaIds)) {
-            agente.removerFerramenta(ferramenta);
-        }
-        agenteRepository.save(agente);
-    }
 
     // -------------------------------------------------------------------------
     // Métodos internos
@@ -279,17 +240,11 @@ public class LlmAgentService {
      * @return resposta do agente
      */
     private LlmChatResponseDTO execute(Agente agente, String mensagem, String sessionId) {
-        // RN004: apenas ferramentas explicitamente associadas ao agente.
-        List<LlmToolDTO> ferramentasAutorizadas = agente.getFerramentas().stream()
-            .map(this::toToolDTO)
-            .collect(Collectors.toList());
-
         LlmChatRequestDTO request = LlmChatRequestDTO.builder()
             .texto(mensagem)
             .sessionId(sessionId)
             .agenteId(agente.getId())
             .systemPromptOverride(agente.getInstrucoes())
-            .skills(ferramentasAutorizadas)
             .build();
 
         LlmChatResponseDTO response = llmChatService.ask(request);
@@ -365,27 +320,6 @@ public class LlmAgentService {
             && response.getResposta().contains(CONFIRM_MARKER);
     }
 
-    /**
-     * Resolve um conjunto de ferramentas a partir de seus IDs.
-     *
-     * @param ferramentaIds IDs das ferramentas
-     * @return conjunto de entidades {@link Ferramenta} encontradas
-     * @throws ServiceException se alguma ferramenta não for encontrada
-     */
-    private Set<Ferramenta> resolveFerramentas(List<Long> ferramentaIds) {
-        Set<Ferramenta> ferramentas = new HashSet<>();
-        if (ferramentaIds == null || ferramentaIds.isEmpty()) {
-            return ferramentas;
-        }
-        for (Long id : ferramentaIds) {
-            Ferramenta ferramenta = ferramentaRepository.findById(id)
-                .orElseThrow(() -> new ServiceException(
-                    "llm.agent.error.ferramenta.notFound",
-                    String.format("Ferramenta não encontrada com ID: %d", id)));
-            ferramentas.add(ferramenta);
-        }
-        return ferramentas;
-    }
 
     /**
      * Resolve um conjunto de skills a partir de seus IDs.
@@ -416,12 +350,6 @@ public class LlmAgentService {
      * @return DTO preenchido
      */
     private LlmAgentDTO toDTO(Agente agente) {
-        List<LlmToolDTO> ferramentas = agente.getFerramentas() != null
-            ? agente.getFerramentas().stream()
-                .map(this::toToolDTO)
-                .collect(Collectors.toList())
-            : List.of();
-
         List<SkillDTO> skills = agente.getSkills() != null
             ? agente.getSkills().stream()
                 .map(this::toSkillDTO)
@@ -434,25 +362,10 @@ public class LlmAgentService {
             .instrucoes(agente.getInstrucoes())
             .modelo(agente.getModelo())
             .ativo(agente.getAtivo())
-            .ferramentas(ferramentas)
             .skills(skills)
             .build();
     }
 
-    /**
-     * Converte a entidade {@link Ferramenta} para {@link LlmToolDTO}.
-     *
-     * @param ferramenta entidade a converter
-     * @return DTO da ferramenta
-     */
-    private LlmToolDTO toToolDTO(Ferramenta ferramenta) {
-        return LlmToolDTO.builder()
-            .id(ferramenta.getIdentificador())
-            .nome(ferramenta.getTitulo())
-            .descricao(ferramenta.getDescricao())
-            .tipo(ferramenta.getTipo() != null ? ferramenta.getTipo().name() : null)
-            .build();
-    }
 
     /**
      * Converte a entidade {@link Skill} para {@link SkillDTO}.

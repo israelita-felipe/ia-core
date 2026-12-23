@@ -2,7 +2,6 @@ package com.ia.core.llm.service.chat;
 
 import com.google.gson.Gson;
 import com.google.gson.JsonSyntaxException;
-import com.ia.core.llm.model.prompt.FinalidadePromptEnum;
 import com.ia.core.llm.service.acp.AcpClient;
 import com.ia.core.llm.service.model.acp.AcpChatRequest;
 import com.ia.core.llm.service.model.acp.AcpChatResponse;
@@ -12,7 +11,6 @@ import com.ia.core.llm.service.model.chat.ToolInvocationDTO;
 import com.ia.core.llm.service.model.session.LlmSessionDTO;
 import com.ia.core.llm.service.model.tool.LlmToolDTO;
 import com.ia.core.llm.service.session.LlmSessionService;
-import com.ia.core.llm.service.template.PromptTemplateService;
 import com.ia.core.resilience4j.annotation.Resilient;
 import com.ia.core.resilience4j.profile.ResilienceProfile;
 import com.ia.core.service.exception.ServiceException;
@@ -21,10 +19,8 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
 import java.time.Instant;
-import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-import java.util.Map;
 import java.util.Objects;
 import java.util.stream.Collectors;
 
@@ -36,8 +32,7 @@ import java.util.stream.Collectors;
  * {@code ChatResponseAdapter}, consolidando 6 camadas em 1 serviço unificado.
  * <p>
  * A comunicação com o modelo LLM é feita através do protocolo ACP
- * ({@link AcpClient}), substituindo a dependência anterior do
- * {@code LLMCommunicator} com Ollama.
+ * ({@link AcpClient}), sem dependência de provider específico.
  * <p>
  * Implementa as regras de negócio:
  * <ul>
@@ -55,7 +50,6 @@ import java.util.stream.Collectors;
  * @see PromptTemplateService
  * @see LlmChatRequestDTO
  * @see LlmChatResponseDTO
- * @see FinalidadePromptEnum
  * @see AcpChatRequest
  * @see AcpChatResponse
  */
@@ -72,7 +66,6 @@ public class LlmChatService {
 
     private final LlmSessionService llmSessionService;
     private final AcpClient acpClient;
-    private final PromptTemplateService promptTemplateService;
 
     /**
      * Realiza uma pergunta simples ao modelo LLM.
@@ -97,36 +90,6 @@ public class LlmChatService {
         LlmSessionDTO session = ensureSessionExists(sessionId, DEFAULT_USUARIO_ID);
 
         String resposta = call(texto, session.getSessionId(), null, null);
-
-        return buildResponse(session, resposta);
-    }
-
-    /**
-     * Realiza uma pergunta usando um template de prompt do banco de dados.
-     * <p>
-     * Processa o template com os parâmetros fornecidos e envia para o modelo.
-     *
-     * @param templateId identificador do template no banco de dados (não pode ser null ou em branco)
-     * @param params     mapa de parâmetros para substituição no template (opcional)
-     * @param sessionId  identificador da sessão de chat (não pode ser null ou em branco)
-     * @return resposta do modelo LLM encapsulada em {@link LlmChatResponseDTO}
-     * @throws ServiceException se templateId ou sessionId forem inválidos
-     */
-    @Resilient(ResilienceProfile.LLM_SERVICE)
-    public LlmChatResponseDTO askWithTemplate(String templateId,
-                                              Map<String, Object> params,
-                                              String sessionId) {
-        Objects.requireNonNull(templateId, "ID do template não pode ser null");
-        Objects.requireNonNull(sessionId, "ID da sessão não pode ser null");
-
-        validateNotBlank(templateId, "templateId");
-        validateNotBlank(sessionId, "sessionId");
-
-        LlmSessionDTO session = ensureSessionExists(sessionId, DEFAULT_USUARIO_ID);
-
-        Map<String, Object> effectiveParams = params != null ? params : Collections.emptyMap();
-        String promptText = promptTemplateService.processTemplate(templateId, effectiveParams);
-        String resposta = call(promptText, session.getSessionId(), null, null);
 
         return buildResponse(session, resposta);
     }
@@ -240,19 +203,6 @@ public class LlmChatService {
         String effectiveSystemPrompt = systemPromptOverride != null
             ? systemPromptOverride
             : dto.getSystemPromptOverride();
-
-        // Se há templateId, usar template do banco de dados
-        if (dto.getTemplateId() != null && !dto.getTemplateId().isBlank()) {
-            validateNotBlank(dto.getTemplateId(), "templateId");
-            Map<String, Object> params = dto.getParametros() != null
-                ? dto.getParametros()
-                : Collections.emptyMap();
-            String promptText = promptTemplateService.processTemplate(dto.getTemplateId(), params);
-            String resposta = call(promptText, session.getSessionId(),
-                dto.getSkills() != null ? dto.getSkills() : Collections.emptyList(),
-                dto.getTools() != null ? dto.getTools() : Collections.emptyList());
-            return buildResponse(session, resposta);
-        }
 
         // Se há system prompt override, pré-pender ao texto
         if (effectiveSystemPrompt != null && !effectiveSystemPrompt.isBlank()) {

@@ -35,11 +35,6 @@ public class AgentSessionRequestDTO implements DTO<Serializable> {
     private String userMessage;
 
     /**
-     * Identificador da ferramenta (opcional).
-     */
-    private Long ferramentaId;
-
-    /**
      * Identificador da sessão.
      */
     private String sessionId;
@@ -73,8 +68,7 @@ public class AgentSessionRequestDTO implements DTO<Serializable> {
         public static final String USER_MESSAGE = "userMessage";
 
         /** Identificador da ferramenta */
-        public static final String FERRAMENTA_ID = "ferramentaId";
-
+    
         /** Identificador da sessão */
         public static final String SESSION_ID = "sessionId";
 
@@ -84,7 +78,7 @@ public class AgentSessionRequestDTO implements DTO<Serializable> {
          * @return conjunto com os nomes dos campos
          */
         public static Set<String> values() {
-            return Set.of(USER_MESSAGE, FERRAMENTA_ID, SESSION_ID);
+            return Set.of(USER_MESSAGE, SESSION_ID);
         }
     }
 }

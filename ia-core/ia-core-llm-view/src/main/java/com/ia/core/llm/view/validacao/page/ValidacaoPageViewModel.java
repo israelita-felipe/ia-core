@@ -22,10 +22,16 @@ public class ValidacaoPageViewModel implements IViewModel {
     this.manager = manager;
   }
 
+  /**
+   * Valida a ontologia atual.
+   */
   public void validarOntologia() {
     // Na implementação completa, chamaria o serviço de validação
   }
 
+  /**
+   * @return último resultado da validação
+   */
   public ResultadoValidacaoDTO getResultadoAtual() {
     return resultadoAtual;
   }

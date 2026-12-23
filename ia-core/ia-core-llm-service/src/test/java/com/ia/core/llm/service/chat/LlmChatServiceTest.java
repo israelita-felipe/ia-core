@@ -1,6 +1,5 @@
 package com.ia.core.llm.service.chat;
 
-import com.ia.core.llm.model.prompt.FinalidadePromptEnum;
 import com.ia.core.llm.service.acp.AcpClient;
 import com.ia.core.llm.service.model.acp.AcpChatRequest;
 import com.ia.core.llm.service.model.acp.AcpChatResponse;
@@ -10,7 +9,6 @@ import com.ia.core.llm.service.model.chat.ToolInvocationDTO;
 import com.ia.core.llm.service.model.session.LlmSessionDTO;
 import com.ia.core.llm.service.model.tool.LlmToolDTO;
 import com.ia.core.llm.service.session.LlmSessionService;
-import com.ia.core.llm.service.template.PromptTemplateService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -32,8 +30,7 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 /**
- * Testes unitários para {@link LlmChatService} adaptados para usar
- * {@link AcpClient} em vez de {@code LLMCommunicator}.
+ * Testes unitários para {@link LlmChatService} usando {@link AcpClient}.
  * <p>
  * Verifica RN001 (sessão automática) e RN002 (formato de resposta texto/JSON).
  *
@@ -51,8 +48,6 @@ class LlmChatServiceTest {
     @Mock
     private AcpClient acpClient;
 
-    @Mock
-    private PromptTemplateService promptTemplateService;
 
     @InjectMocks
     private LlmChatService service;
@@ -121,32 +116,8 @@ class LlmChatServiceTest {
             .isInstanceOf(Exception.class);
     }
 
-    @Test
-    @DisplayName("askWithTemplate com sucesso")
-    void askWithTemplate_sucesso() {
-        when(llmSessionService.findBySessionId("sid")).thenReturn(Optional.of(sessionDTO));
-        when(llmSessionService.ensureSessionExists("sid", "sistema")).thenReturn(sessionDTO);
-        when(promptTemplateService.processTemplate(eq("tpl"), any(Map.class))).thenReturn("texto do template");
-        when(acpClient.send(any(AcpChatRequest.class))).thenReturn(resposta("resposta do LLM"));
 
-        LlmChatResponseDTO result = service.askWithTemplate("tpl", null, "sid");
 
-        assertThat(result).isNotNull();
-    }
-
-    @Test
-    @DisplayName("askWithTemplate com templateId null lança NPE")
-    void templateNull() {
-        assertThatThrownBy(() -> service.askWithTemplate(null, null, "sid"))
-            .isInstanceOf(NullPointerException.class);
-    }
-
-    @Test
-    @DisplayName("askWithTemplate com templateId em branco lança")
-    void templateEmBranco() {
-        assertThatThrownBy(() -> service.askWithTemplate("   ", null, "sid"))
-            .isInstanceOf(Exception.class);
-    }
 
     @Test
     @DisplayName("askWithSystemPrompt com sucesso")
@@ -158,9 +129,6 @@ class LlmChatServiceTest {
         LlmChatResponseDTO result = service.askWithSystemPrompt("texto", "system", "sid");
 
         assertThat(result).isNotNull();
-        // Verifica que PromptTemplateService não é mais chamado para system prompt
-        verify(promptTemplateService, never()).createSystemPrompt(
-            eq(""), eq("texto"), eq("system"), eq(FinalidadePromptEnum.RESPOSTA_TEXTUAL), any());
     }
 
     @Test
@@ -258,27 +226,8 @@ class LlmChatServiceTest {
         LlmChatResponseDTO result = service.ask(dto, "system");
 
         assertThat(result).isNotNull();
-        verify(promptTemplateService, never()).createSystemPrompt(
-            eq(""), eq("texto"), eq("system"), eq(FinalidadePromptEnum.RESPOSTA_TEXTUAL), any());
     }
 
-    @Test
-    @DisplayName("ask com DTO e templateId")
-    void askDto_comTemplateId() {
-        LlmChatRequestDTO dto = LlmChatRequestDTO.builder()
-            .texto("texto")
-            .sessionId("sid")
-            .templateId("tpl")
-            .build();
-        when(llmSessionService.findBySessionId("sid")).thenReturn(Optional.of(sessionDTO));
-        when(llmSessionService.ensureSessionExists("sid", "sistema")).thenReturn(sessionDTO);
-        when(promptTemplateService.processTemplate(eq("tpl"), any(Map.class))).thenReturn("texto do template");
-        when(acpClient.send(any(AcpChatRequest.class))).thenReturn(resposta("resposta do LLM"));
-
-        LlmChatResponseDTO result = service.ask(dto);
-
-        assertThat(result).isNotNull();
-    }
 
     @Test
     @DisplayName("formatResponse retorna JSON válido como está")

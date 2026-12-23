@@ -1,14 +1,36 @@
 package com.ia.core.owl.service;
 
 import openllet.owlapi.OpenlletReasonerFactory;
-import org.semanticweb.owlapi.model.*;
+import org.semanticweb.owlapi.model.OWLAxiom;
+import org.semanticweb.owlapi.model.OWLClass;
+import org.semanticweb.owlapi.model.OWLNamedIndividual;
+import org.semanticweb.owlapi.model.OWLOntology;
+import org.semanticweb.owlapi.model.OWLOntologyCreationException;
+import org.semanticweb.owlapi.model.OWLOntologyManager;
 import org.semanticweb.owlapi.reasoner.InferenceType;
 import org.semanticweb.owlapi.reasoner.NodeSet;
 import org.semanticweb.owlapi.reasoner.OWLReasoner;
-import org.semanticweb.owlapi.util.*;
+import org.semanticweb.owlapi.util.InferredAxiomGenerator;
+import org.semanticweb.owlapi.util.InferredClassAssertionAxiomGenerator;
+import org.semanticweb.owlapi.util.InferredDataPropertyCharacteristicAxiomGenerator;
+import org.semanticweb.owlapi.util.InferredDisjointClassesAxiomGenerator;
+import org.semanticweb.owlapi.util.InferredEquivalentClassAxiomGenerator;
+import org.semanticweb.owlapi.util.InferredEquivalentDataPropertiesAxiomGenerator;
+import org.semanticweb.owlapi.util.InferredInverseObjectPropertiesAxiomGenerator;
+import org.semanticweb.owlapi.util.InferredObjectPropertyCharacteristicAxiomGenerator;
+import org.semanticweb.owlapi.util.InferredOntologyGenerator;
+import org.semanticweb.owlapi.util.InferredPropertyAssertionGenerator;
+import org.semanticweb.owlapi.util.InferredSubClassAxiomGenerator;
+import org.semanticweb.owlapi.util.InferredSubDataPropertyAxiomGenerator;
+import org.semanticweb.owlapi.util.InferredSubObjectPropertyAxiomGenerator;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Objects;
+import java.util.Set;
 import java.util.stream.Collectors;
+import org.semanticweb.owlapi.model.OWLException;
 
 /**
  * Serviço para realização de inferências e verificação de consistência em
@@ -77,11 +99,6 @@ public class OpenlletReasonerService
     refreshReasonerWithOntology(ontology);
   }
 
-  /**
-   * Inicializa o reasoner Openllet com a ontologia OWL carregada e pré-computa
-   *
-   * @param ontology the OWL ontology to load into the reasoner
-   */
   private void refreshReasonerWithOntology(OWLOntology ontology) {
     Objects.requireNonNull(ontology, "ontology cannot be null");
     OpenlletReasonerFactory reasonerFactory = OpenlletReasonerFactory
@@ -95,9 +112,15 @@ public class OpenlletReasonerService
 
   /**
    * Pré-computa os tipos de inferências padrão para otimizar consultas futuras.
+   * <p>
+   * Não pré-computa quando a ontologia é inconsistente: o reasoner não consegue
+   * classificar uma ontologia inconsistente e lança exceção. A inconsistência é
+   * reportada pelos métodos de análise de consistência.
    */
   private void precomputeInferences() {
-    reasoner.precomputeInferences(getInferenceTypes());
+    if (reasoner.isConsistent()) {
+      reasoner.precomputeInferences(getInferenceTypes());
+    }
   }
 
   /**
@@ -156,7 +179,7 @@ public class OpenlletReasonerService
       validateConsistentOntology();
       OWLOntology inferredOntology = createInferredOntology(manager);
       return inferredOntology.getAxioms();
-    } catch (Exception e) {
+    } catch (OWLException | RuntimeException e) {
       throw new RuntimeException(e.getLocalizedMessage(), e);
     }
   }
@@ -209,38 +232,12 @@ public class OpenlletReasonerService
     validateReasonerLoaded();
 
     List<String> inconsistencies = new ArrayList<>();
-    checkGlobalConsistency(inconsistencies);
-    checkDisjointClassViolations(ontology, inconsistencies);
-
-    return inconsistencies;
-  }
-
-  /**
-   * Verifica a consistência global da ontologia e adiciona detalhes de
-   * inconsistências à lista fornecida.
-   *
-   * @param inconsistencies lista onde as mensagens de inconsistência serão
-   *                        adicionadas
-   */
-  private void checkGlobalConsistency(List<String> inconsistencies) {
     if (!isConsistent()) {
-      inconsistencies
-          .add("Ontologia inconsistente - existem contradições lógicas");
-      addUnsatisfiableClassesDetails(inconsistencies);
+      inconsistencies.add("Ontologia inconsistente - existem contradições lógicas");
+      return inconsistencies;
     }
-  }
-
-  /**
-   * Adiciona detalhes sobre classes insatisfatíveis à lista de inconsistências.
-   *
-   * @param inconsistencies lista onde as mensagens de inconsistência serão
-   *                        adicionadas
-   */
-  private void addUnsatisfiableClassesDetails(List<String> inconsistencies) {
-    Set<OWLClass> unsatisfiableClasses = getUnsatisfiableClasses();
-    for (OWLClass cls : unsatisfiableClasses) {
-      inconsistencies.add("Classe insatisfatível: " + cls.toString());
-    }
+    checkDisjointClassViolations(ontology, inconsistencies);
+    return inconsistencies;
   }
 
   /**

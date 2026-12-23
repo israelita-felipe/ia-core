@@ -3,6 +3,8 @@ package com.ia.core.llm.service.config;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.Positive;
+import lombok.Getter;
+import lombok.Setter;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 
 import java.util.ArrayList;
@@ -25,6 +27,8 @@ import java.util.List;
  * @see LlmConfigurationProvider
  */
 @ConfigurationProperties(prefix = "ia-core.llm")
+@Getter
+@Setter
 public class LlmModuleProperties {
 
   private boolean enabled = true;
@@ -50,114 +54,15 @@ public class LlmModuleProperties {
   @Min(value = 0, message = "O retryAttempts deve ser um valor não negativo")
   private Integer retryAttempts = 3;
 
-  public boolean isEnabled() {
-    return enabled;
-  }
-
-  public void setEnabled(boolean enabled) {
-    this.enabled = enabled;
-  }
-
-  public Security getSecurity() {
-    return security;
-  }
-
-  public void setSecurity(Security security) {
-    this.security = security;
-  }
-
-  public Agent getAgent() {
-    return agent;
-  }
-
-  public void setAgent(Agent agent) {
-    this.agent = agent;
-  }
-
-  public Ferramenta getFerramenta() {
-    return ferramenta;
-  }
-
-  public void setFerramenta(Ferramenta ferramenta) {
-    this.ferramenta = ferramenta;
-  }
-
-  public Audit getAudit() {
-    return audit;
-  }
-
-  public void setAudit(Audit audit) {
-    this.audit = audit;
-  }
-
-  public HttpConfig getHttp() {
-    return http;
-  }
-
-  public void setHttp(HttpConfig http) {
-    this.http = http;
-  }
-
-  public Acp getAcp() {
-    return acp;
-  }
-
-  public void setAcp(Acp acp) {
-    this.acp = acp;
-  }
-
-  public Double getTemperature() {
-    return temperature;
-  }
-
-  public void setTemperature(Double temperature) {
-    this.temperature = temperature;
-  }
-
-  public Integer getMaxTokens() {
-    return maxTokens;
-  }
-
-  public void setMaxTokens(Integer maxTokens) {
-    this.maxTokens = maxTokens;
-  }
-
-  public List<String> getMcpEndpoints() {
-    return mcpEndpoints;
-  }
-
-  public void setMcpEndpoints(List<String> mcpEndpoints) {
-    this.mcpEndpoints = mcpEndpoints;
-  }
-
-  public Integer getTimeoutSeconds() {
-    return timeoutSeconds;
-  }
-
-  public void setTimeoutSeconds(Integer timeoutSeconds) {
-    this.timeoutSeconds = timeoutSeconds;
-  }
-
-  public Integer getRetryAttempts() {
-    return retryAttempts;
-  }
-
-  public void setRetryAttempts(Integer retryAttempts) {
-    this.retryAttempts = retryAttempts;
-  }
-
+  @Getter
+  @Setter
   public static class Security {
     private List<String> protectedPaths = List.of("/mcp/**", "/.well-known/agent-card.json");
 
-    public List<String> getProtectedPaths() {
-      return protectedPaths;
-    }
-
-    public void setProtectedPaths(List<String> protectedPaths) {
-      this.protectedPaths = protectedPaths;
-    }
   }
 
+  @Getter
+  @Setter
   public static class Agent {
     private String orchestratorId = "ia-core-orchestrator";
     private List<String> toolScanPackages = new ArrayList<>(List.of("com.ia"));
@@ -168,314 +73,109 @@ public class LlmModuleProperties {
     private A2A a2a = new A2A();
     private MultiModel multiModel = new MultiModel();
 
-    public String getOrchestratorId() {
-      return orchestratorId;
-    }
-
-    public void setOrchestratorId(String orchestratorId) {
-      this.orchestratorId = orchestratorId;
-    }
-
-    public List<String> getToolScanPackages() {
-      return toolScanPackages;
-    }
-
-    public void setToolScanPackages(List<String> toolScanPackages) {
-      this.toolScanPackages = toolScanPackages;
-    }
-
-    public boolean isEnabled() {
-      return enabled;
-    }
-
-    public void setEnabled(boolean enabled) {
-      this.enabled = enabled;
-    }
-
-    public int getMaxSubAgentTurns() {
-      return maxSubAgentTurns;
-    }
-
-    public void setMaxSubAgentTurns(int maxSubAgentTurns) {
-      this.maxSubAgentTurns = maxSubAgentTurns;
-    }
-
-    public SubagentResolver getSubagentResolver() {
-      return subagentResolver;
-    }
-
-    public void setSubagentResolver(SubagentResolver subagentResolver) {
-      this.subagentResolver = subagentResolver;
-    }
-
-    public BuiltInTools getBuiltInTools() {
-      return builtInTools;
-    }
-
-    public void setBuiltInTools(BuiltInTools builtInTools) {
-      this.builtInTools = builtInTools;
-    }
-
-    public A2A getA2a() {
-      return a2a;
-    }
-
-    public void setA2a(A2A a2a) {
-      this.a2a = a2a;
-    }
-
-    public MultiModel getMultiModel() {
-      return multiModel;
-    }
-
-    public void setMultiModel(MultiModel multiModel) {
-      this.multiModel = multiModel;
-    }
-
+    @Getter
+    @Setter
     public static class SubagentResolver {
       private boolean enabled = true;
       private String type = "database";
 
-      public boolean isEnabled() {
-        return enabled;
-      }
-
-      public void setEnabled(boolean enabled) {
-        this.enabled = enabled;
-      }
-
-      public String getType() {
-        return type;
-      }
-
-      public void setType(String type) {
-        this.type = type;
-      }
     }
 
+    @Getter
+    @Setter
     public static class BuiltInTools {
       private WebSearch webSearch = new WebSearch();
 
-      public WebSearch getWebSearch() {
-        return webSearch;
-      }
-
-      public void setWebSearch(WebSearch webSearch) {
-        this.webSearch = webSearch;
-      }
-
+      @Getter
+      @Setter
       public static class WebSearch {
         private boolean enabled = true;
 
-        public boolean isEnabled() {
-          return enabled;
-        }
-
-        public void setEnabled(boolean enabled) {
-          this.enabled = enabled;
-        }
       }
     }
 
+    @Getter
+    @Setter
     public static class A2A {
       private boolean enabled = true;
       private String serverUrl = "http://localhost:8080";
       private String agentId = "ia-core-llm-agent";
 
-      public boolean isEnabled() {
-        return enabled;
-      }
-
-      public void setEnabled(boolean enabled) {
-        this.enabled = enabled;
-      }
-
-      public String getServerUrl() {
-        return serverUrl;
-      }
-
-      public void setServerUrl(String serverUrl) {
-        this.serverUrl = serverUrl;
-      }
-
-      public String getAgentId() {
-        return agentId;
-      }
-
-      public void setAgentId(String agentId) {
-        this.agentId = agentId;
-      }
     }
 
+    @Getter
+    @Setter
     public static class MultiModel {
       private boolean enabled = true;
       private String defaultModel = "llama3.2-vision";
 
-      public boolean isEnabled() {
-        return enabled;
-      }
-
-      public void setEnabled(boolean enabled) {
-        this.enabled = enabled;
-      }
-
-      public String getDefaultModel() {
-        return defaultModel;
-      }
-
-      public void setDefaultModel(String defaultModel) {
-        this.defaultModel = defaultModel;
-      }
     }
   }
 
+  @Getter
+  @Setter
   public static class Ferramenta {
     private boolean progressiveDisclosure = true;
     private Discovery discovery = new Discovery();
 
-    public boolean isProgressiveDisclosure() {
-      return progressiveDisclosure;
-    }
-
-    public void setProgressiveDisclosure(boolean progressiveDisclosure) {
-      this.progressiveDisclosure = progressiveDisclosure;
-    }
-
-    public Discovery getDiscovery() {
-      return discovery;
-    }
-
-    public void setDiscovery(Discovery discovery) {
-      this.discovery = discovery;
-    }
-
+    @Getter
+    @Setter
     public static class Discovery {
       private boolean enabled = true;
       private List<String> scanPackages = new ArrayList<>(List.of("com.ia"));
       private boolean refreshOnStartup = true;
 
-      public boolean isEnabled() {
-        return enabled;
-      }
-
-      public void setEnabled(boolean enabled) {
-        this.enabled = enabled;
-      }
-
-      public List<String> getScanPackages() {
-        return scanPackages;
-      }
-
-      public void setScanPackages(List<String> scanPackages) {
-        this.scanPackages = scanPackages;
-      }
-
-      public boolean isRefreshOnStartup() {
-        return refreshOnStartup;
-      }
-
-      public void setRefreshOnStartup(boolean refreshOnStartup) {
-        this.refreshOnStartup = refreshOnStartup;
-      }
     }
   }
 
+  @Getter
+  @Setter
   public static class Audit {
     private boolean enabled = true;
     private String table = "LLM_AI_INTERACTION_LOG";
 
-    public boolean isEnabled() {
-      return enabled;
-    }
-
-    public void setEnabled(boolean enabled) {
-      this.enabled = enabled;
-    }
-
-    public String getTable() {
-      return table;
-    }
-
-    public void setTable(String table) {
-      this.table = table;
-    }
   }
 
+  @Getter
+  @Setter
   public static class HttpConfig {
     private int readTimeout = 600000;
     private int connectTimeout = 600000;
 
-    public int getReadTimeout() {
-      return readTimeout;
-    }
-
-    public void setReadTimeout(int readTimeout) {
-      this.readTimeout = readTimeout;
-    }
-
-    public int getConnectTimeout() {
-      return connectTimeout;
-    }
-
-    public void setConnectTimeout(int connectTimeout) {
-      this.connectTimeout = connectTimeout;
-    }
   }
 
+  @Getter
+  @Setter
   public static class Acp {
     private String kilocodeCliPath = "kilo";
     private String workingDirectory;
+
+    /** URL base do endpoint ACP. */
+    private String baseUrl = "http://localhost:8080";
+
+    /** Token de API do provider (preferir ACP_API_KEY em ambiente). */
+    private String apiKey = "";
     private String defaultModel;
     private boolean enabled = true;
     private int sessionTimeoutMinutes = 60;
     private int maxSessionsPerIntegration = 1;
 
-    public String getKilocodeCliPath() {
-      return kilocodeCliPath;
-    }
-
-    public void setKilocodeCliPath(String kilocodeCliPath) {
-      this.kilocodeCliPath = kilocodeCliPath;
-    }
-
-    public String getWorkingDirectory() {
-      return workingDirectory;
-    }
-
-    public void setWorkingDirectory(String workingDirectory) {
-      this.workingDirectory = workingDirectory;
-    }
-
-    public String getDefaultModel() {
-      return defaultModel;
-    }
-
-    public void setDefaultModel(String defaultModel) {
-      this.defaultModel = defaultModel;
-    }
-
-    public boolean isEnabled() {
-      return enabled;
-    }
-
-    public void setEnabled(boolean enabled) {
-      this.enabled = enabled;
-    }
-
-    public int getSessionTimeoutMinutes() {
-      return sessionTimeoutMinutes;
-    }
-
-    public void setSessionTimeoutMinutes(int sessionTimeoutMinutes) {
-      this.sessionTimeoutMinutes = sessionTimeoutMinutes;
-    }
-
-    public int getMaxSessionsPerIntegration() {
-      return maxSessionsPerIntegration;
-    }
-
-    public void setMaxSessionsPerIntegration(int maxSessionsPerIntegration) {
-      this.maxSessionsPerIntegration = maxSessionsPerIntegration;
-    }
   }
+
+  /**
+   * Configuração do servidor MCP do harness.
+   */
+  @Getter
+  @Setter
+  public static class Mcp {
+
+    /** Tools permitidas (vazio permite todas as tools autenticadas). */
+    private List<String> allowedTools = new ArrayList<>();
+
+    /** Limite de chamadas por minuto por cliente (0 desabilita). */
+    private int rateLimitPerMinute = 60;
+  }
+
+  /** Configuração do MCP. */
+  private Mcp mcp = new Mcp();
 }

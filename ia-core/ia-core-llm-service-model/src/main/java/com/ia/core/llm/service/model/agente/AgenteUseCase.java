@@ -1,5 +1,6 @@
 package com.ia.core.llm.service.model.agente;
 
+import com.ia.core.llm.model.agente.Agente;
 import com.ia.core.service.usecase.CrudUseCase;
 
 import java.util.Optional;

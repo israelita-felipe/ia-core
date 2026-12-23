@@ -1,7 +1,7 @@
 package com.ia.core.llm.service.model.agente;
 
 import com.ia.core.llm.model.agente.Agente;
-import com.ia.core.llm.service.model.ferramenta.FerramentaDTO;
+import com.ia.core.llm.model.agente.TipoAgente;
 import com.ia.core.llm.service.model.skill.SkillDTO;
 import com.ia.core.model.HasVersion;
 import com.ia.core.service.dto.entity.AbstractBaseEntityDTO;
@@ -9,6 +9,7 @@ import com.ia.core.service.dto.request.SearchRequestDTO;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
+import com.ia.core.service.dto.TextLimits;
 import lombok.AllArgsConstructor;
 import lombok.Builder.Default;
 import lombok.Data;
@@ -39,10 +40,16 @@ public class AgenteDTO
   /** Serial UID */
   private static final long serialVersionUID = -828374920123456789L;
 
+  /**
+   * @return requisição de busca padrão
+   */
   public static SearchRequestDTO getSearchRequest() {
     return new AgenteSearchRequest();
   }
 
+  /**
+   * @return propriedades disponíveis para filtro
+   */
   public static Set<String> propertyFilters() {
     return getSearchRequest().propertyFilters();
   }
@@ -70,6 +77,7 @@ public class AgenteDTO
   /**
    * Instruções do sistema (prompt system).
    */
+  @Size(max = TextLimits.INSTRUCTIONS)
   private String instrucoes;
 
   /**
@@ -115,6 +123,11 @@ public class AgenteDTO
   private String acpApiKey;
 
   /**
+   * Tipo do agente, que determina o fluxo de diálogo aplicado.
+   */
+  private TipoAgente tipoAgente;
+
+  /**
    * Indica se o agente está disponível para uso.
    */
   @Default
@@ -141,8 +154,6 @@ public class AgenteDTO
   /**
    * Conjunto de ferramentas que o agente pode usar.
    */
-  @Default
-  private Set<FerramentaDTO> ferramentas = new HashSet<>();
 
   /**
    * Conjunto de habilidades especializadas que o agente pode ter.
@@ -153,7 +164,6 @@ public class AgenteDTO
   @Override
   public AgenteDTO cloneObject() {
     return toBuilder()
-        .ferramentas(new HashSet<>(ferramentas))
         .skills(new HashSet<>(skills))
         .build();
   }
@@ -192,19 +202,22 @@ public class AgenteDTO
     public static final String ACP_API_TYPE = "acpApiType";
     public static final String ACP_BASE_URL = "acpBaseUrl";
     public static final String ACP_API_KEY = "acpApiKey";
+    public static final String TIPO_AGENTE = "tipoAgente";
     public static final String ATIVO = "ativo";
     public static final String MODULO_ORIGEM = "moduloOrigem";
     public static final String TEMPERATURE = "temperature";
     public static final String MAX_TOKENS = "maxTokens";
-    public static final String FERRAMENTAS = "ferramentas";
     public static final String SKILLS = "skills";
     public static final String PROPERTY_CHANGE_SUPPORT = "propertyChangeSupport";
 
+    /**
+     * @return todos os nomes de campos deste DTO
+     */
     public static Set<String> values() {
       var baseValues = AbstractBaseEntityDTO.CAMPOS.values();
       var currentValues = Set.of(IDENTIFICADOR, TITULO, DESCRICAO, INSTRUCOES, MODELO,
-          ACP_MODEL, ACP_SESSION_MODE, ACP_PROVIDER, ACP_API_TYPE, ACP_BASE_URL, ACP_API_KEY,
-          ATIVO, MODULO_ORIGEM, TEMPERATURE, MAX_TOKENS, FERRAMENTAS, SKILLS);
+          ACP_MODEL, ACP_SESSION_MODE, ACP_PROVIDER, ACP_API_TYPE, ACP_BASE_URL, ACP_API_KEY, TIPO_AGENTE,
+          ATIVO, MODULO_ORIGEM, TEMPERATURE, MAX_TOKENS, SKILLS);
       var allValues = new HashSet<String>();
       allValues.addAll(baseValues);
       allValues.addAll(currentValues);

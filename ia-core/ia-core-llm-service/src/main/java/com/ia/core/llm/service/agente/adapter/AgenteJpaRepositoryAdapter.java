@@ -1,6 +1,5 @@
 package com.ia.core.llm.service.agente.adapter;
 
-import com.ia.core.service.port.RepositoryPort;
 import com.ia.core.llm.model.agente.Agente;
 import com.ia.core.llm.service.agente.AgenteRepository;
 import com.ia.core.llm.service.agente.port.AgenteRepositoryPort;
@@ -67,5 +66,15 @@ public class AgenteJpaRepositoryAdapter implements AgenteRepositoryPort {
      */
     public AgenteRepository getJpaRepository() {
         return jpaRepository;
+    }
+
+    @Override
+    public Optional<Agente> findByIdentificador(String identificador) {
+        return jpaRepository.findByIdentificador(identificador);
+    }
+
+    @Override
+    public List<Agente> findAtivos() {
+        return jpaRepository.findByAtivoTrue();
     }
 }

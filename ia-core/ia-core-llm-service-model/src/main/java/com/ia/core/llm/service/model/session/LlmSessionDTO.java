@@ -2,8 +2,10 @@ package com.ia.core.llm.service.model.session;
 
 import com.ia.core.llm.model.session.LlmSession;
 import com.ia.core.service.dto.DTO;
+import com.ia.core.security.model.lgpd.annotations.LgpdPersonalData;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
+import com.ia.core.service.dto.TextLimits;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -11,7 +13,6 @@ import lombok.NoArgsConstructor;
 
 import java.time.OffsetDateTime;
 import java.util.Collections;
-import java.util.HashSet;
 import java.util.Set;
 
 /**
@@ -63,6 +64,7 @@ public class LlmSessionDTO implements DTO<LlmSession> {
      * Identificador do usuário proprietário da sessão.
      */
     @Size(max = 100, message = "llm.session.validation.usuarioId.size")
+    @LgpdPersonalData(description = "Identificador do usuario", category = LgpdPersonalData.Category.IDENTIFICATION)
     private String usuarioId;
 
     /**
@@ -73,12 +75,23 @@ public class LlmSessionDTO implements DTO<LlmSession> {
     /**
      * Contexto inicial fornecido no início da sessão.
      */
+    @Size(max = TextLimits.ONTOLOGY_CONTENT)
+    @LgpdPersonalData(description = "Contexto inicial da sessão (pode conter dados pessoais).", category = LgpdPersonalData.Category.UNCATEGORISED)
     private String contextoInicial;
 
     /**
      * Contexto de ontologia associado à sessão para raciocínio simbólico.
      */
+    @Size(max = TextLimits.ONTOLOGY_CONTENT)
+    @LgpdPersonalData(description = "Ontologia de contexto mantida na sessão.", category = LgpdPersonalData.Category.UNCATEGORISED)
     private String contextoOntologia;
+
+    /**
+     * Ontologia de entendimento da conversa (contexto interno, não é produto).
+     */
+    @Size(max = TextLimits.ONTOLOGY_CONTENT)
+    @LgpdPersonalData(description = "Ontologia de entendimento da conversa.", category = LgpdPersonalData.Category.UNCATEGORISED)
+    private String contextoEntendimento;
 
     /**
      * Domínio temático da sessão (ex: "biblia", "teologia", "pastoral").
@@ -89,6 +102,8 @@ public class LlmSessionDTO implements DTO<LlmSession> {
     /**
      * Histórico serializado da conversação da sessão.
      */
+    @Size(max = TextLimits.SESSION_HISTORY)
+    @LgpdPersonalData(description = "Histórico da conversa da sessão.", category = LgpdPersonalData.Category.UNCATEGORISED)
     private String historico;
 
     /**
@@ -155,6 +170,7 @@ public class LlmSessionDTO implements DTO<LlmSession> {
         public static final String AGENTE_ID = "agenteId";
         public static final String CONTEXTO_INICIAL = "contextoInicial";
         public static final String CONTEXTO_ONTOLOGIA = "contextoOntologia";
+        public static final String CONTEXTO_ENTENDIMENTO = "contextoEntendimento";
         public static final String DOMINIO = "dominio";
         public static final String HISTORICO = "historico";
         public static final String DATA_INICIO = "dataInicio";
@@ -172,7 +188,7 @@ public class LlmSessionDTO implements DTO<LlmSession> {
         public static Set<String> values() {
             return Collections.unmodifiableSet(Set.of(
                 ID, SESSION_ID, TIPO_SESSAO, STATUS, USUARIO_ID, AGENTE_ID,
-                CONTEXTO_INICIAL, CONTEXTO_ONTOLOGIA, DOMINIO, HISTORICO,
+                CONTEXTO_INICIAL, CONTEXTO_ONTOLOGIA, CONTEXTO_ENTENDIMENTO, DOMINIO, HISTORICO,
                 DATA_INICIO, DATA_FIM, ULTIMA_ATIVIDADE,
                 TOTAL_AXIOMAS_EXTRAIDOS, ONTOLOGIA_CONSISTENTE, INCONSISTENCIAS_CORRIGIDAS
             ));

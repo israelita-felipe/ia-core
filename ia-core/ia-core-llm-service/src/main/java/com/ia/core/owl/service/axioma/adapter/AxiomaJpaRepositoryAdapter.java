@@ -1,6 +1,5 @@
 package com.ia.core.owl.service.axioma.adapter;
 
-import com.ia.core.service.port.RepositoryPort;
 import com.ia.core.owl.model.axiom.Axioma;
 import com.ia.core.owl.service.axioma.AxiomaRepository;
 import com.ia.core.owl.service.axioma.port.AxiomaRepositoryPort;
@@ -67,5 +66,10 @@ public class AxiomaJpaRepositoryAdapter implements AxiomaRepositoryPort {
      */
     public AxiomaRepository getJpaRepository() {
         return jpaRepository;
+    }
+
+    @Override
+    public List<Axioma> findAtivos() {
+        return jpaRepository.findByAtivoTrue();
     }
 }

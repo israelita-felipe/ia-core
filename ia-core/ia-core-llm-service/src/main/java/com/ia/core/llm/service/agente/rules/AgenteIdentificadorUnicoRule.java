@@ -5,8 +5,6 @@ import com.ia.core.llm.service.model.agente.AgenteTranslator;
 import com.ia.core.service.rules.BusinessRule;
 import com.ia.core.service.validators.ValidatorScope;
 import com.ia.core.service.translator.Translator;
-import com.ia.core.service.validators.Severity;
-import com.ia.core.service.validators.ValidationError;
 import com.ia.core.service.validators.ValidationResult;
 import lombok.Getter;
 /**

@@ -1,6 +1,5 @@
 package com.ia.core.llm.service.skill.adapter;
 
-import com.ia.core.service.port.RepositoryPort;
 import com.ia.core.llm.model.skill.Skill;
 import com.ia.core.llm.service.skill.SkillRepository;
 import com.ia.core.llm.service.skill.port.SkillRepositoryPort;
@@ -10,6 +9,7 @@ import org.springframework.stereotype.Component;
 
 import java.util.List;
 import java.util.Optional;
+import com.ia.core.llm.model.skill.SkillTipo;
 
 /**
  * Adaptador JPA para SkillRepositoryPort.
@@ -67,5 +67,15 @@ public class SkillJpaRepositoryAdapter implements SkillRepositoryPort {
      */
     public SkillRepository getJpaRepository() {
         return jpaRepository;
+    }
+
+    @Override
+    public List<Skill> findByTipo(SkillTipo tipo) {
+        return jpaRepository.findByTipo(tipo);
+    }
+
+    @Override
+    public List<Skill> findAtivos() {
+        return jpaRepository.findByAtivoTrue();
     }
 }

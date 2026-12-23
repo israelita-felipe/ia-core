@@ -6,7 +6,6 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Set;
 
@@ -101,6 +100,9 @@ public class FeedbackRaciocinadorDTO implements DTO<String> {
         public static final String ITERACAO_ATUAL = "iteracaoAtual";
         public static final String MAX_ITERACOES = "maxIteracoes";
 
+        /**
+         * @return todos os nomes de campos deste DTO
+         */
         public static Set<String> values() {
             return Collections.unmodifiableSet(Set.of(AXIOMA_VALIDO, ERRO_SINTAXE, ERRO_CONSISTENCIA,
                 EXPLICACAO, SUGESTAO_CORRECAO, AXIOMA_CORRIGIDO, ITERACAO_ATUAL, MAX_ITERACOES));

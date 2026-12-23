@@ -1,11 +1,22 @@
 package com.ia.core.llm.model.agente;
 
 import com.ia.core.llm.model.LLMModel;
-import com.ia.core.llm.model.ferramenta.Ferramenta;
 import com.ia.core.llm.model.skill.Skill;
 import com.ia.core.model.BaseEntity;
-import jakarta.persistence.*;
-import lombok.*;
+import jakarta.persistence.Column;
+import jakarta.persistence.Convert;
+import jakarta.persistence.Entity;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.JoinTable;
+import jakarta.persistence.Lob;
+import jakarta.persistence.PrePersist;
+import jakarta.persistence.Table;
+import lombok.AllArgsConstructor;
+import lombok.EqualsAndHashCode;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+import lombok.ToString;
 import lombok.Builder.Default;
 import lombok.experimental.SuperBuilder;
 import java.util.HashSet;
@@ -102,8 +113,9 @@ public class Agente
   private String acpBaseUrl;
 
   /**
-   * Chave de API ACP (dado sensível - não logar nem expôr).
+   * Chave de API ACP (dado sensível - não logar nem expôr, cifrada em repouso).
    */
+  @Convert(converter = ApiKeyEncryptionConverter.class)
   @Column(name = "acp_api_key", length = 1000)
   private String acpApiKey;
 
@@ -141,22 +153,9 @@ public class Agente
   private Integer maxTokens = 2048;
 
   /**
-   * Conjunto de ferramentas que o agente pode usar.
-   */
-  @Default
-  @ManyToMany(fetch = FetchType.LAZY)
-  @JoinTable(
-      name = Agente.FERRAMENTA_JOIN_TABLE,
-      schema = SCHEMA_NAME,
-      joinColumns = @JoinColumn(name = "agente_id"),
-      inverseJoinColumns = @JoinColumn(name = "ferramenta_id"))
-  private Set<Ferramenta> ferramentas = new HashSet<>();
-
-  /**
    * Conjunto de habilidades especializadas que o agente pode ter.
    */
   @Default
-  @ManyToMany(fetch = FetchType.LAZY)
   @JoinTable(
       name = Agente.SKILL_JOIN_TABLE,
       schema = SCHEMA_NAME,
@@ -167,30 +166,15 @@ public class Agente
   public static final String FERRAMENTA_JOIN_TABLE = LLMModel.TABLE_PREFIX + "AGENTE_FERRAMENTA";
   public static final String SKILL_JOIN_TABLE = LLMModel.TABLE_PREFIX + "AGENTE_SKILL";
 
+  /**
+   * Executa on create.
+   */
   @PrePersist
   protected void onCreate() {
     super.generateIdIfAbsent();
   }
 
-  /**
-   * Adiciona uma ferramenta ao conjunto de ferramentas autorizadas.
-   *
-   * @param ferramenta ferramenta a ser adicionada
-   */
-  public void adicionarFerramenta(Ferramenta ferramenta) {
-    log.debug("Adicionando ferramenta {} ao agente {}", ferramenta.getIdentificador(), this.identificador);
-    this.ferramentas.add(ferramenta);
-  }
 
-  /**
-   * Remove uma ferramenta do conjunto de ferramentas autorizadas.
-   *
-   * @param ferramenta ferramenta a ser removida
-   */
-  public void removerFerramenta(Ferramenta ferramenta) {
-    log.debug("Removendo ferramenta {} do agente {}", ferramenta.getIdentificador(), this.identificador);
-    this.ferramentas.remove(ferramenta);
-  }
 
   /**
    * Adiciona uma skill ao conjunto de habilidades.

@@ -22,10 +22,18 @@ public class OntologiaVisualizerViewModel implements IViewModel {
     this.manager = manager;
   }
 
+  /**
+   * Carrega a ontologia pelo identificador.
+   *
+   * @param id identificador da ontologia
+   */
   public void carregarOntologia(Long id) {
     this.ontologiaAtual = manager.find(id);
   }
 
+  /**
+   * @return ontologia carregada
+   */
   public OntologiaDTO getOntologiaAtual() {
     return ontologiaAtual;
   }

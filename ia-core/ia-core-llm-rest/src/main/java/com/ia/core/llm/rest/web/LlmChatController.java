@@ -16,11 +16,14 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
 import jakarta.validation.Valid;
 
 import java.util.List;
-import java.util.Map;
 
 /**
  * Controller REST unificado para chat com modelos LLM.
@@ -63,6 +66,12 @@ public class LlmChatController {
      * @param request DTO contendo o texto da pergunta, sessionId e agenteId opcional
      * @return resposta do modelo LLM encapsulada em {@link LlmChatResponseDTO}
      */
+    /**
+     * Executa ask.
+     *
+     * @param request requisição
+     * @return ask
+     */
     @PostMapping("/ask")
     @Operation(
         summary = "Pergunta simples ao LLM",
@@ -86,38 +95,6 @@ public class LlmChatController {
         return ResponseEntity.ok(response);
     }
 
-    /**
-     * Realiza uma pergunta usando um template de prompt armazenado no banco de dados.
-     * <p>
-     * O template é processado com os parâmetros fornecidos antes de ser enviado ao modelo.
-     * Permite reutilização de prompts complexos com variáveis dinâmicas.
-     *
-     * @param request DTO contendo templateId, parâmetros e sessionId
-     * @return resposta do modelo LLM encapsulada em {@link LlmChatResponseDTO}
-     */
-    @PostMapping("/template")
-    @Operation(
-        summary = "Pergunta com template de prompt",
-        description = "Processa um template de prompt do banco de dados com parâmetros dinâmicos e envia ao modelo"
-    )
-    @ApiResponses(value = {
-        @ApiResponse(responseCode = "200", description = "Resposta gerada com sucesso",
-            content = @Content(schema = @Schema(implementation = LlmChatResponseDTO.class))),
-        @ApiResponse(responseCode = "400", description = "Requisição inválida (templateId ou sessionId ausentes)"),
-        @ApiResponse(responseCode = "401", description = "Não autenticado"),
-        @ApiResponse(responseCode = "404", description = "Template não encontrado"),
-        @ApiResponse(responseCode = "500", description = "Erro interno no processamento")
-    })
-    public ResponseEntity<LlmChatResponseDTO> askWithTemplate(
-            @Parameter(description = "Requisição com templateId, parâmetros e sessionId", required = true)
-            @RequestBody LlmChatRequestDTO request) {
-
-        log.debug("Recebida pergunta com template: templateId={}, sessionId={}",
-            request.getTemplateId(), request.getSessionId());
-
-        LlmChatResponseDTO response = llmChatService.ask(request);
-        return ResponseEntity.ok(response);
-    }
 
     /**
      * Realiza uma pergunta com system prompt sobrescrito para esta requisição.
@@ -127,6 +104,12 @@ public class LlmChatController {
      *
      * @param request DTO contendo texto, systemPromptOverride e sessionId
      * @return resposta do modelo LLM encapsulada em {@link LlmChatResponseDTO}
+     */
+    /**
+     * Executa ask with system prompt.
+     *
+     * @param request requisição
+     * @return ask with system prompt
      */
     @PostMapping("/system-prompt")
     @Operation(
@@ -159,6 +142,12 @@ public class LlmChatController {
      *
      * @param request DTO contendo texto, sessionId, skills e tools
      * @return resposta do modelo LLM encapsulada em {@link LlmChatResponseDTO}
+     */
+    /**
+     * Executa ask with skills.
+     *
+     * @param request requisição
+     * @return ask with skills
      */
     @PostMapping("/skills")
     @Operation(
@@ -195,6 +184,14 @@ public class LlmChatController {
      * @param agenteId  identificador do agente responsável (opcional)
      * @return resposta do modelo LLM encapsulada em {@link LlmChatResponseDTO}
      */
+    /**
+     * Executa ask simple.
+     *
+     * @param texto parâmetro texto
+     * @param sessionId identificador da sessão
+     * @param agenteId parâmetro agenteId
+     * @return ask simple
+     */
     @PostMapping("/ask/simple")
     @Operation(
         summary = "Pergunta simples (parâmetros individuais)",
@@ -224,43 +221,6 @@ public class LlmChatController {
         return ResponseEntity.ok(response);
     }
 
-    /**
-     * Endpoint alternativo para pergunta com template usando parâmetros individuais.
-     *
-     * @param templateId identificador do template no banco de dados (obrigatório)
-     * @param sessionId  identificador da sessão de chat (obrigatório)
-     * @param params     parâmetros para o template (opcional, JSON)
-     * @return resposta do modelo LLM encapsulada em {@link LlmChatResponseDTO}
-     */
-    @PostMapping("/template/simple")
-    @Operation(
-        summary = "Pergunta com template (parâmetros individuais)",
-        description = "Endpoint alternativo para template usando parâmetros de query/form"
-    )
-    @ApiResponses(value = {
-        @ApiResponse(responseCode = "200", description = "Resposta gerada com sucesso",
-            content = @Content(schema = @Schema(implementation = LlmChatResponseDTO.class))),
-        @ApiResponse(responseCode = "400", description = "Parâmetros obrigatórios ausentes"),
-        @ApiResponse(responseCode = "401", description = "Não autenticado"),
-        @ApiResponse(responseCode = "404", description = "Template não encontrado"),
-        @ApiResponse(responseCode = "500", description = "Erro interno no processamento")
-    })
-    public ResponseEntity<LlmChatResponseDTO> askWithTemplateSimple(
-            @Parameter(description = "ID do template", required = true)
-            @RequestParam String templateId,
-
-            @Parameter(description = "ID da sessão de chat", required = true)
-            @RequestParam String sessionId,
-
-            @Parameter(description = "Parâmetros do template (JSON)", required = false)
-            @RequestParam(required = false) Map<String, Object> params) {
-
-        log.debug("Recebida pergunta com template (parâmetros): templateId={}, sessionId={}",
-            templateId, sessionId);
-
-        LlmChatResponseDTO response = llmChatService.askWithTemplate(templateId, params, sessionId);
-        return ResponseEntity.ok(response);
-    }
 
     /**
      * Endpoint alternativo para pergunta com system prompt override usando parâmetros individuais.
@@ -269,6 +229,14 @@ public class LlmChatController {
      * @param systemPrompt  system prompt a ser usado (obrigatório)
      * @param sessionId     identificador da sessão de chat (obrigatório)
      * @return resposta do modelo LLM encapsulada em {@link LlmChatResponseDTO}
+     */
+    /**
+     * Executa ask with system prompt simple.
+     *
+     * @param texto parâmetro texto
+     * @param systemPrompt parâmetro systemPrompt
+     * @param sessionId identificador da sessão
+     * @return ask with system prompt simple
      */
     @PostMapping("/system-prompt/simple")
     @Operation(
@@ -306,6 +274,15 @@ public class LlmChatController {
      * @param skills    lista de skills disponíveis (opcional, JSON array)
      * @param tools     lista de tools solicitadas (opcional, JSON array)
      * @return resposta do modelo LLM encapsulada em {@link LlmChatResponseDTO}
+     */
+    /**
+     * Executa ask with skills simple.
+     *
+     * @param texto parâmetro texto
+     * @param sessionId identificador da sessão
+     * @param skills skills
+     * @param tools ferramentas
+     * @return ask with skills simple
      */
     @PostMapping("/skills/simple")
     @Operation(

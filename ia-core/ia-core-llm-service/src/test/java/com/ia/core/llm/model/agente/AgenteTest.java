@@ -1,6 +1,5 @@
 package com.ia.core.llm.model.agente;
 
-import com.ia.core.llm.model.ferramenta.Ferramenta;
 import com.ia.core.llm.model.skill.Skill;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
@@ -59,41 +58,7 @@ class AgenteTest {
       assertThat(agenteDefaults.getAtivo()).isTrue();
       assertThat(agenteDefaults.getTemperature()).isEqualTo(0.7);
       assertThat(agenteDefaults.getMaxTokens()).isEqualTo(2048);
-      assertThat(agenteDefaults.getFerramentas()).isNotNull().isEmpty();
       assertThat(agenteDefaults.getSkills()).isNotNull().isEmpty();
-    }
-  }
-
-  @Nested
-  @DisplayName("Ferramenta Management")
-  class FerramentaManagementTests {
-
-    @Test
-    @DisplayName("Should add ferramenta to agente")
-    void shouldAddFerramentaToAgente() {
-      Ferramenta ferramenta = Ferramenta.builder()
-          .identificador("tool.search")
-          .titulo("Search Tool")
-          .build();
-
-      agente.adicionarFerramenta(ferramenta);
-
-      assertThat(agente.getFerramentas()).hasSize(1);
-      assertThat(agente.getFerramentas()).contains(ferramenta);
-    }
-
-    @Test
-    @DisplayName("Should remove ferramenta from agente")
-    void shouldRemoveFerramentaFromAgente() {
-      Ferramenta ferramenta = Ferramenta.builder()
-          .identificador("tool.search")
-          .titulo("Search Tool")
-          .build();
-
-      agente.adicionarFerramenta(ferramenta);
-      agente.removerFerramenta(ferramenta);
-
-      assertThat(agente.getFerramentas()).isEmpty();
     }
   }
 

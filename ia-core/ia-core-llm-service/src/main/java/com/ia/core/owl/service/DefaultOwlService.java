@@ -13,12 +13,28 @@ import org.semanticweb.owlapi.formats.OWLXMLDocumentFormat;
 import org.semanticweb.owlapi.formats.RDFXMLDocumentFormat;
 import org.semanticweb.owlapi.formats.TurtleDocumentFormat;
 import org.semanticweb.owlapi.io.StringDocumentSource;
-import org.semanticweb.owlapi.model.*;
+import org.semanticweb.owlapi.model.IRI;
+import org.semanticweb.owlapi.model.OWLAxiom;
+import org.semanticweb.owlapi.model.OWLDataFactory;
+import org.semanticweb.owlapi.model.OWLDocumentFormat;
+import org.semanticweb.owlapi.model.OWLOntology;
+import org.semanticweb.owlapi.model.OWLOntologyCreationException;
+import org.semanticweb.owlapi.model.OWLOntologyID;
+import org.semanticweb.owlapi.model.OWLOntologyManager;
+import org.semanticweb.owlapi.model.OWLOntologyStorageException;
+import org.semanticweb.owlapi.model.PrefixManager;
 import org.semanticweb.owlapi.util.DefaultPrefixManager;
+
+import org.springframework.stereotype.Service;
 
 import java.io.ByteArrayOutputStream;
 import java.time.LocalDateTime;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Objects;
+import java.util.Optional;
+import java.util.Set;
 
 /**
  * Serviço para manipulação de ontologias OWL.
@@ -30,6 +46,7 @@ import java.util.*;
  * @author Israel Araújo
  * @since 1.0.0
  */
+@Service
 public class DefaultOwlService implements CoreOWLService {
     private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(DefaultOwlService.class);
 
@@ -85,14 +102,31 @@ public class DefaultOwlService implements CoreOWLService {
     return prefixManager;
   }
 
+  /**
+   * @return novo gerenciador de ontologias OWL
+   */
   public OWLOntologyManager createOntologyManager() {
     return OWLManager.createConcurrentOWLOntologyManager();
   }
 
+  /**
+   * Cria a fábrica de dados OWL.
+   *
+   * @param manager gerenciador de ontologias
+   * @return fábrica de dados
+   */
   public OWLDataFactory createDataFactory(OWLOntologyManager manager) {
     return manager.getOWLDataFactory();
   }
 
+  /**
+   * Cria uma ontologia vazia.
+   *
+   * @param manager gerenciador de ontologias
+   * @param uri     IRI da ontologia
+   * @param version versão da ontologia
+   * @return ontologia criada
+   */
   public OWLOntology createOntology(OWLOntologyManager manager, String uri,
                                     String version)
     throws OWLOntologyCreationException {
@@ -100,6 +134,9 @@ public class DefaultOwlService implements CoreOWLService {
                                                     IRI.create(version)));
   }
 
+  /**
+   * @return serviço de raciocínio OWL
+   */
   public OWLReasoningService getReasoningService() {
     return this.reasonerService;
   }
@@ -125,6 +162,12 @@ public class DefaultOwlService implements CoreOWLService {
    *                                      ontologia
    * @throws IllegalArgumentException     se a coleção de axiomas for nula
    */
+  /**
+   * Adiciona os axiomas de uma ontologia.
+   *
+   * @param ontologiaDTO ontologia de origem
+   * @param hasAxiomas   fornecedor dos axiomas
+   */
   @Override
   public void addAxioms(OntologiaDTO ontologiaDTO, HasAxiomas hasAxiomas)
     throws OWLParserException, OWLOntologyCreationException {
@@ -141,15 +184,18 @@ public class DefaultOwlService implements CoreOWLService {
     );
     OWLOntologyManager manager = ontology.getOWLOntologyManager();
 
+    String cabecalho = cabecalhoAxioma(ontologiaDTO);
     for (AxiomaDTO axiom : hasAxiomas.getAxiomas()) {
-      StringDocumentSource source = new StringDocumentSource(axiom
-          .getExpressao()) {
+      StringDocumentSource source = new StringDocumentSource(cabecalho
+          + axiom.getExpressao()) {
         @Override
         public Optional<OWLDocumentFormat> getFormat() {
           return Optional.of(createDocumentFormat());
         }
       };
-      OWLOntology axiomsOntology = manager
+      // Um gerenciador temporário evita conflito de IRI com a ontologia de destino.
+      OWLOntologyManager axiomManager = OWLManager.createConcurrentOWLOntologyManager();
+      OWLOntology axiomsOntology = axiomManager
           .loadOntologyFromOntologyDocument(source);
       manager.addAxioms(ontology, axiomsOntology.getAxioms());
     }
@@ -159,6 +205,28 @@ public class DefaultOwlService implements CoreOWLService {
     ontologiaDTO.setConteudo(updatedContent);
     ontologiaDTO.setUltimaModificacao(LocalDateTime.now());
 
+  }
+
+  /**
+   * Monta o cabeçalho Manchester (prefixo e ontologia) usado ao carregar um
+   * axioma isolado como documento de ontologia.
+   *
+   * @param ontologiaDTO ontologia de origem do axioma
+   * @return cabeçalho Manchester terminado por linha em branco
+   */
+  private String cabecalhoAxioma(OntologiaDTO ontologiaDTO) {
+    StringBuilder cabecalho = new StringBuilder();
+    String prefixo = ontologiaDTO.getPrefixo();
+    String namespace = ontologiaDTO.getNamespace() != null && !ontologiaDTO.getNamespace().isBlank()
+        ? ontologiaDTO.getNamespace()
+        : ontologiaDTO.getIri();
+    if (prefixo != null && !prefixo.isBlank() && namespace != null && !namespace.isBlank()) {
+      cabecalho.append("Prefix: ").append(prefixo).append(": <").append(namespace).append(">\n");
+    }
+    if (ontologiaDTO.getIri() != null && !ontologiaDTO.getIri().isBlank()) {
+      cabecalho.append("Ontology: <").append(ontologiaDTO.getIri()).append(">\n");
+    }
+    return cabecalho.append('\n').toString();
   }
 
   @Override
@@ -338,6 +406,13 @@ public class DefaultOwlService implements CoreOWLService {
     }
   }
 
+  /**
+   * Adiciona um axioma em sintaxe Manchester.
+   *
+   * @param ontologiaDTO   ontologia de destino
+   * @param manchesterAxiom axioma em Manchester
+   * @return axioma persistido
+   */
   @Override
   public AxiomaDTO addAxiom(OntologiaDTO ontologiaDTO, String manchesterAxiom)
     throws OWLParserException, OWLOntologyCreationException {
@@ -364,11 +439,19 @@ public class DefaultOwlService implements CoreOWLService {
       addAxiom(ontologiaDTO, hasAxiomas, axiomaDTO);
 
       return axiomaDTO;
-    } catch (Exception e) {
+    } catch (RuntimeException e) {
       throw new OWLParserException("Failed to add Manchester axiom: " + e.getMessage(), e);
     }
   }
 
+  /**
+   * Executa add axiom.
+   *
+   * @param manager gerenciador
+   * @param ontology ontologia
+   * @param hasAxiomas fornecedor de axiomas
+   * @param axioma axioma
+   */
   public void addAxiom(OWLOntologyManager manager, OWLOntology ontology, HasAxiomas hasAxiomas, AxiomaDTO axioma) {
     // Convert OWL API objects to DTO and call DTO-based method
     try {
@@ -383,11 +466,18 @@ public class DefaultOwlService implements CoreOWLService {
           .build();
 
       addAxiom(ontologiaDTO, hasAxiomas, axioma);
-    } catch (Exception e) {
+    } catch (RuntimeException e) {
       throw new RuntimeException("Failed to add axiom using OWL API objects", e);
     }
   }
 
+  /**
+   * Adiciona os axiomas ao gerenciador/ontologia OWL.
+   *
+   * @param manager   gerenciador de ontologias
+   * @param ontology  ontologia de destino
+   * @param hasAxiomas fornecedor dos axiomas
+   */
   public void addAxioms(OWLOntologyManager manager, OWLOntology ontology, HasAxiomas hasAxiomas)
     throws OWLParserException, OWLOntologyCreationException {
     // Convert OWL API objects to DTO and call DTO-based method
@@ -404,6 +494,13 @@ public class DefaultOwlService implements CoreOWLService {
     addAxioms(ontologiaDTO, hasAxiomas);
   }
 
+  /**
+   * Realiza inferências sobre a ontologia OWL.
+   *
+   * @param manager  gerenciador de ontologias
+   * @param ontology ontologia a analisar
+   * @return análise das inferências
+   */
   public AnaliseInferenciaDTO checkInferrences(OWLOntologyManager manager, OWLOntology ontology) {
     // Convert OWL API objects to DTO and call DTO-based method
     String content = saveOntologyToString(ontology);
@@ -419,6 +516,13 @@ public class DefaultOwlService implements CoreOWLService {
     return checkInferrences(ontologiaDTO);
   }
 
+  /**
+   * Carrega uma ontologia a partir de um conjunto de axiomas.
+   *
+   * @param manager gerenciador de ontologias
+   * @param axiomas axiomas de origem
+   * @return ontologia carregada
+   */
   public OWLOntology loadOntologyFromAxioms(OWLOntologyManager manager, Set<OWLAxiom> axiomas)
     throws OWLOntologyCreationException {
     Objects.requireNonNull(manager, "manager cannot be null");
@@ -438,6 +542,15 @@ public class DefaultOwlService implements CoreOWLService {
     }
   }
 
+  /**
+   * Interpreta o conteúdo textual de uma ontologia.
+   *
+   * @param format formato do conteúdo
+   * @param content conteúdo da ontologia
+   * @param prefix prefixo do documento
+   * @param uri     IRI da ontologia
+   * @return ontologia interpretada
+   */
   public OWLOntology parseOntology(String format, String content, String prefix, String uri)
     throws OWLParserException, OWLOntologyCreationException {
     Objects.requireNonNull(format, "Format cannot be null");
@@ -492,67 +605,24 @@ public class DefaultOwlService implements CoreOWLService {
     }
   }
 
+
+
+
   /**
-   * Valida a consistência de um axioma individual.
+   * Valida a consistência de um axioma isolado.
    *
    * @param axiom axioma a validar
    * @return resultado da validação
    */
   public ResultadoValidacaoDTO validarAxioma(AxiomaDTO axiom) {
-    long startTime = System.currentTimeMillis();
+    long inicio = System.currentTimeMillis();
     log.debug("Validando axioma: {}", axiom);
-
     try {
-      // Create temporary OntologiaDTO for validation
-      String conteudo = "Prefix: ex: <http://example.com/>\n" +
-                       "Ontology: <http://example.com/>\n\n" +
-                       axiom.getExpressao();
-
-      OntologiaDTO ontologiaDTO = OntologiaDTO.builder()
-          .conteudo(conteudo)
-          .formato(OntologyFormat.MANCHESTER)
-          .iri("http://example.com/")
-          .prefixo("ex")
-          .dataCriacao(LocalDateTime.now())
-          .ultimaModificacao(LocalDateTime.now())
-          .build();
-
-      // Use checkInferrences to check consistency
-      var analise = checkInferrences(ontologiaDTO);
-      boolean consistente = analise.isConsistente();
-
-      long processingTime = System.currentTimeMillis() - startTime;
-
-      if (consistente) {
-        log.debug("Axioma consistente: {}", axiom);
-        return ResultadoValidacaoDTO.builder()
-            .consistente(true)
-            .explicacao("Axioma é consistente com a ontologia atual")
-            .iteracoesUsadas(1)
-            .tempoProcessamentoMs(processingTime)
-            .build();
-      } else {
-        log.warn("Axioma inconsistente: {}, inconsistências: {}",
-                 axiom, analise.getInconsistencias());
-
-        return ResultadoValidacaoDTO.builder()
-            .consistente(false)
-            .classesInsatisfativeis(analise.getInconsistencias())
-            .explicacao("Axioma causa inconsistência na ontologia")
-            .iteracoesUsadas(1)
-            .tempoProcessamentoMs(processingTime)
-            .build();
-      }
-    } catch (Exception e) {
-      long processingTime = System.currentTimeMillis() - startTime;
-      log.error("Erro ao validar axioma: {}", axiom, e);
-
-      return ResultadoValidacaoDTO.builder()
-          .consistente(false)
-          .explicacao("Erro na validação: " + e.getMessage())
-          .iteracoesUsadas(1)
-          .tempoProcessamentoMs(processingTime)
-          .build();
+      return validarOntologiaTemporaria(axiom.getExpressao(), inicio,
+          "Axioma é consistente com a ontologia atual",
+          "Axioma causa inconsistência na ontologia");
+    } catch (RuntimeException e) {
+      return resultadoErro(e, inicio);
     }
   }
 
@@ -563,111 +633,82 @@ public class DefaultOwlService implements CoreOWLService {
    * @return resultado da validação
    */
   public ResultadoValidacaoDTO validarAxiomas(List<AxiomaDTO> axioms) {
-    long startTime = System.currentTimeMillis();
+    long inicio = System.currentTimeMillis();
     log.debug("Validando {} axiomas", axioms.size());
-
     try {
-      // Create temporary OntologiaDTO for validation
       StringBuilder conteudo = new StringBuilder();
-      conteudo.append("Prefix: ex: <http://example.com/>\n");
-      conteudo.append("Ontology: <http://example.com/>\n\n");
       for (AxiomaDTO axiom : axioms) {
-        conteudo.append(axiom.getExpressao()).append("\n");
+        conteudo.append(axiom.getExpressao()).append('\n');
       }
-
-      OntologiaDTO ontologiaDTO = OntologiaDTO.builder()
-          .conteudo(conteudo.toString())
-          .formato(OntologyFormat.MANCHESTER)
-          .iri("http://example.com/")
-          .prefixo("ex")
-          .dataCriacao(LocalDateTime.now())
-          .ultimaModificacao(LocalDateTime.now())
-          .build();
-
-      // Use checkInferrences to check consistency
-      var analise = checkInferrences(ontologiaDTO);
-      boolean consistente = analise.isConsistente();
-
-      long processingTime = System.currentTimeMillis() - startTime;
-
-      if (consistente) {
-        log.debug("Axiomas consistentes: {}", axioms.size());
-        return ResultadoValidacaoDTO.builder()
-            .consistente(true)
-            .explicacao("Todos os axiomas são consistentes com a ontologia atual")
-            .iteracoesUsadas(1)
-            .tempoProcessamentoMs(processingTime)
-            .build();
-      } else {
-        log.warn("Axiomas inconsistentes, inconsistências: {}", analise.getInconsistencias());
-
-        return ResultadoValidacaoDTO.builder()
-            .consistente(false)
-            .classesInsatisfativeis(analise.getInconsistencias())
-            .explicacao("Axiomas causam inconsistência na ontologia")
-            .iteracoesUsadas(1)
-            .tempoProcessamentoMs(processingTime)
-            .build();
-      }
-    } catch (Exception e) {
-      long processingTime = System.currentTimeMillis() - startTime;
-      log.error("Erro ao validar axiomas", e);
-
-      return ResultadoValidacaoDTO.builder()
-          .consistente(false)
-          .explicacao("Erro na validação: " + e.getMessage())
-          .iteracoesUsadas(1)
-          .tempoProcessamentoMs(processingTime)
-          .build();
+      return validarOntologiaTemporaria(conteudo.toString(), inicio,
+          "Todos os axiomas são consistentes com a ontologia atual",
+          "Axiomas causam inconsistência na ontologia");
+    } catch (RuntimeException e) {
+      return resultadoErro(e, inicio);
     }
   }
 
   /**
    * Valida a consistência da ontologia atual.
-   * Nota: Este método requer uma ontologia para validar.
    *
-   * @param ontologiaDTO ontologia DTO a ser validada
+   * @param ontologiaDTO ontologia a validar
    * @return resultado da validação
    */
   public ResultadoValidacaoDTO validarOntologiaAtual(OntologiaDTO ontologiaDTO) {
-    long startTime = System.currentTimeMillis();
+    long inicio = System.currentTimeMillis();
     log.debug("Validando ontologia atual");
-
     try {
-      var analise = checkInferrences(ontologiaDTO);
-      boolean consistente = analise.isConsistente();
-      long processingTime = System.currentTimeMillis() - startTime;
-
-      if (consistente) {
-        log.debug("Ontologia atual é consistente");
-        return ResultadoValidacaoDTO.builder()
-            .consistente(true)
-            .explicacao("Ontologia é consistente")
-            .iteracoesUsadas(1)
-            .tempoProcessamentoMs(processingTime)
-            .build();
-      } else {
-        log.warn("Ontologia inconsistente, inconsistências: {}", analise.getInconsistencias());
-
-        return ResultadoValidacaoDTO.builder()
-            .consistente(false)
-            .classesInsatisfativeis(analise.getInconsistencias())
-            .explicacao("Ontologia contém inconsistências")
-            .iteracoesUsadas(1)
-            .tempoProcessamentoMs(processingTime)
-            .build();
-      }
-    } catch (Exception e) {
-      long processingTime = System.currentTimeMillis() - startTime;
-      log.error("Erro ao validar ontologia atual", e);
-
-      return ResultadoValidacaoDTO.builder()
-          .consistente(false)
-          .explicacao("Erro na validação: " + e.getMessage())
-          .iteracoesUsadas(1)
-          .tempoProcessamentoMs(processingTime)
-          .build();
+      return analisar(ontologiaDTO, inicio,
+          "Ontologia é consistente", "Ontologia contém inconsistências");
+    } catch (RuntimeException e) {
+      return resultadoErro(e, inicio);
     }
   }
 
+  private ResultadoValidacaoDTO validarOntologiaTemporaria(String expressao, long inicio,
+      String explicacaoConsistente, String explicacaoInconsistente) {
+    OntologiaDTO ontologiaDTO = OntologiaDTO.builder()
+        .conteudo("Prefix: ex: <http://example.com/>\nOntology: <http://example.com/>\n\n"
+            + expressao)
+        .formato(OntologyFormat.MANCHESTER)
+        .iri("http://example.com/")
+        .prefixo("ex")
+        .dataCriacao(LocalDateTime.now())
+        .ultimaModificacao(LocalDateTime.now())
+        .build();
+    return analisar(ontologiaDTO, inicio, explicacaoConsistente, explicacaoInconsistente);
+  }
+
+  private ResultadoValidacaoDTO analisar(OntologiaDTO ontologiaDTO, long inicio,
+      String explicacaoConsistente, String explicacaoInconsistente) {
+    var analise = checkInferrences(ontologiaDTO);
+    long tempo = System.currentTimeMillis() - inicio;
+    if (analise.isConsistente()) {
+      log.debug(explicacaoConsistente);
+      return ResultadoValidacaoDTO.builder()
+          .consistente(true)
+          .explicacao(explicacaoConsistente)
+          .iteracoesUsadas(1)
+          .tempoProcessamentoMs(tempo)
+          .build();
+    }
+    log.warn("{}: {}", explicacaoInconsistente, analise.getInconsistencias());
+    return ResultadoValidacaoDTO.builder()
+        .consistente(false)
+        .classesInsatisfativeis(analise.getInconsistencias())
+        .explicacao(explicacaoInconsistente)
+        .iteracoesUsadas(1)
+        .tempoProcessamentoMs(tempo)
+        .build();
+  }
+
+  private ResultadoValidacaoDTO resultadoErro(RuntimeException e, long inicio) {
+    log.error("Erro na validação de ontologia", e);
+    return ResultadoValidacaoDTO.builder()
+        .consistente(false)
+        .explicacao("Erro na validação: " + e.getMessage())
+        .iteracoesUsadas(1)
+        .tempoProcessamentoMs(System.currentTimeMillis() - inicio)
+        .build();
+  }
 }

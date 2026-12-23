@@ -7,7 +7,8 @@ import javax.imageio.ImageIO;
 import javax.imageio.ImageWriteParam;
 import javax.imageio.ImageWriter;
 import javax.imageio.stream.MemoryCacheImageOutputStream;
-import java.awt.*;
+import java.awt.Graphics2D;
+import java.awt.RenderingHints;
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
@@ -25,6 +26,9 @@ import java.util.Iterator;
 
 @Service
 public class ImageProcessingService {
+
+  /** Quantidade de níveis de cinza de 8 bits. */
+  private static final int NIVEIS_CINZA = 256;
 
   public static final int BRANCO = 0xFFFFFF;
 
@@ -86,41 +90,47 @@ public class ImageProcessingService {
   public int calcularLimiarOtsu(BufferedImage imagem) {
     int[] histograma = calcularHistograma(imagem);
     int totalPixels = imagem.getWidth() * imagem.getHeight();
+    return melhorLimiar(histograma, totalPixels, calcularSomaTotal(histograma));
+  }
 
-    double somaTotal = calcularSomaTotal(histograma);
+  /**
+   * Calcula o limiar que maximiza a variância entre as classes.
+   *
+   * @param histograma  histograma de intensidades
+   * @param totalPixels total de pixels da imagem
+   * @param somaTotal   soma ponderada das intensidades
+   * @return limiar ótimo
+   */
+  private int melhorLimiar(int[] histograma, int totalPixels, double somaTotal) {
     double somaFundo = 0;
     int pesoFundo = 0;
-    int pesoFrente = 0;
-
     double varianciaMaxima = 0;
     int limiar = 0;
-
-    for (int i = 0; i < 256; i++) {
+    for (int i = 0; i < NIVEIS_CINZA; i++) {
       pesoFundo += histograma[i];
       if (pesoFundo == 0) {
         continue;
       }
-
-      pesoFrente = totalPixels - pesoFundo;
+      int pesoFrente = totalPixels - pesoFundo;
       if (pesoFrente == 0) {
         break;
       }
-
       somaFundo += i * histograma[i];
-
-      double mediaFundo = somaFundo / pesoFundo;
-      double mediaFrente = (somaTotal - somaFundo) / pesoFrente;
-
-      double variancia = (double) pesoFundo * pesoFrente
-          * Math.pow(mediaFundo - mediaFrente, 2);
-
+      double variancia = calcularVarianciaEntreClasses(
+          pesoFundo, pesoFrente, somaFundo, somaTotal);
       if (variancia > varianciaMaxima) {
         varianciaMaxima = variancia;
         limiar = i;
       }
     }
-
     return limiar;
+  }
+
+  private static double calcularVarianciaEntreClasses(int pesoFundo, int pesoFrente,
+                                                      double somaFundo, double somaTotal) {
+    double mediaFundo = somaFundo / pesoFundo;
+    double mediaFrente = (somaTotal - somaFundo) / pesoFrente;
+    return (double) pesoFundo * pesoFrente * Math.pow(mediaFundo - mediaFrente, 2);
   }
 
   /**

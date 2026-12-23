@@ -71,6 +71,9 @@ public class EstatisticasOntologiaDTO implements DTO<Long> {
         public static final String INCONSISTENCIES_CORRECTED = "inconsistenciesCorrected";
         public static final String CONSTRUCTORS_USED = "constructorsUsed";
 
+        /**
+         * @return todos os nomes de campos deste DTO
+         */
         public static Set<String> values() {
             return Collections.unmodifiableSet(Set.of(CLASSE_COUNT, OBJECT_PROPERTY_COUNT, DATA_PROPERTY_COUNT, AXIOM_COUNT,
                 SUB_CLASS_OF_COUNT, EQUIVALENT_CLASSES_COUNT, DISJOINT_CLASSES_COUNT, INDIVIDUAL_COUNT,

@@ -1,5 +1,6 @@
 package com.ia.core.llm.view.agente;
 
+import org.springframework.cloud.openfeign.FeignClient;
 import com.ia.core.llm.service.model.agente.AgenteDTO;
 import com.ia.core.view.client.DefaultBaseClient;
 
@@ -12,6 +13,7 @@ import com.ia.core.view.client.DefaultBaseClient;
  * @author Israel Araújo
  * @since 1.0.0
  */
+@FeignClient(name = AgenteClient.NOME, url = AgenteClient.URL)
 public interface AgenteClient
   extends DefaultBaseClient<AgenteDTO> {
 

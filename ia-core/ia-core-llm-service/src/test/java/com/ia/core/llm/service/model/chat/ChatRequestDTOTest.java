@@ -12,7 +12,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 @Tag("unit")
 @DisplayName("ChatRequestDTO Tests")
 class ChatRequestDTOTest {
-  private static final List<String> FIELDS = List.of("promptId", "request", "text", "sessionId");
+  private static final List<String> FIELDS = List.of("request", "text", "sessionId");
 
   @Test
   @DisplayName("Should create DTO with declared fields")

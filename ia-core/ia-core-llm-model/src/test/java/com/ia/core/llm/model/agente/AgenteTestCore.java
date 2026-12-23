@@ -1,6 +1,5 @@
 package com.ia.core.llm.model.agente;
 
-import com.ia.core.llm.model.ferramenta.Ferramenta;
 import com.ia.core.llm.model.skill.Skill;
 import com.ia.test.CoreBaseUnitTest;
 import org.junit.jupiter.api.DisplayName;
@@ -58,52 +57,10 @@ class AgenteTestCore extends CoreBaseUnitTest {
     assertThat(agente.getAtivo()).isTrue();
     assertThat(agente.getTemperature()).isEqualTo(0.7);
     assertThat(agente.getMaxTokens()).isEqualTo(2048);
-    assertThat(agente.getFerramentas()).isNotNull();
     assertThat(agente.getSkills()).isNotNull();
   }
 
-  @Test
-  @DisplayName("Deve adicionar ferramenta ao agente")
-  void deveAdicionarFerramentaAoAgente() {
-    // Arrange
-    Agente agente = Agente.builder()
-        .identificador("llm.core")
-        .titulo("Agente Principal")
-        .build();
-    Ferramenta ferramenta = Ferramenta.builder()
-        .identificador("ferramenta.test")
-        .titulo("Ferramenta de Teste")
-        .build();
 
-    // Act
-    agente.adicionarFerramenta(ferramenta);
-
-    // Assert
-    assertThat(agente.getFerramentas()).contains(ferramenta);
-    assertThat(agente.getFerramentas()).hasSize(1);
-  }
-
-  @Test
-  @DisplayName("Deve remover ferramenta do agente")
-  void deveRemoverFerramentaDoAgente() {
-    // Arrange
-    Agente agente = Agente.builder()
-        .identificador("llm.core")
-        .titulo("Agente Principal")
-        .build();
-    Ferramenta ferramenta = Ferramenta.builder()
-        .identificador("ferramenta.test")
-        .titulo("Ferramenta de Teste")
-        .build();
-
-    // Act
-    agente.adicionarFerramenta(ferramenta);
-    agente.removerFerramenta(ferramenta);
-
-    // Assert
-    assertThat(agente.getFerramentas()).doesNotContain(ferramenta);
-    assertThat(agente.getFerramentas()).isEmpty();
-  }
 
   @Test
   @DisplayName("Deve adicionar skill ao agente")

@@ -2,6 +2,8 @@ package com.ia.core.llm.service.skill.port;
 
 import com.ia.core.llm.model.skill.Skill;
 import com.ia.core.service.port.RepositoryPort;
+import java.util.List;
+import com.ia.core.llm.model.skill.SkillTipo;
 
 /**
  * Porta de persistência para Skill.
@@ -15,4 +17,6 @@ import com.ia.core.service.port.RepositoryPort;
  */
 public interface SkillRepositoryPort extends RepositoryPort<Skill, Long> {
 
+    List<Skill> findByTipo(SkillTipo tipo);
+    List<Skill> findAtivos();
 }
