@@ -75,6 +75,12 @@ public class SecuredMenuViewModel
     return authenticationDetails.getAuthenticatedUser();
   }
 
+  /**
+   * Verifica se o usuário tem acesso à view alvo.
+   *
+   * @param target classe da view
+   * @return {@code true} se autorizado
+   */
   public boolean hasAccess(Class<? extends com.vaadin.flow.component.Component> target) {
     return authorizationManager
         .check(target, authenticationDetails.isAuthenticated());

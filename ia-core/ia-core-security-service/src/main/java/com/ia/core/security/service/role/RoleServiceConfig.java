@@ -11,7 +11,6 @@ import com.ia.core.security.service.model.role.RoleDTO;
 import com.ia.core.security.service.user.UserRoleMapper;
 import com.ia.core.service.mapper.Mapper;
 import com.ia.core.service.mapper.SearchRequestMapper;
-import com.ia.core.service.repository.BaseEntityRepository;
 import com.ia.core.service.translator.Translator;
 import com.ia.core.service.validators.IServiceValidator;
 import lombok.Getter;
@@ -19,6 +18,7 @@ import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
+import com.ia.core.security.service.role.port.RoleRepositoryPort;
 
 /**
  * Classe que representa as configurações para role service.
@@ -50,7 +50,7 @@ public class RoleServiceConfig
      * @param iServiceValidators   lista de validadores
      * @param eventPublisher       publicador de eventos de aplicação
      */
-    public RoleServiceConfig(BaseEntityRepository<Role> repository, Mapper<Role, RoleDTO> mapper, SearchRequestMapper searchRequestMapper, Translator translator, CoreAuthorizationManager authorizationManager, LogOperationService logOperationService, LgpdAuditHandler lgpdAuditHandler, AuditHandlerChain auditHandlerChain, ContextBuilder contextBuilder, List<IServiceValidator<RoleDTO>> iServiceValidators, ApplicationEventPublisher eventPublisher, UserRoleMapper userRoleMapper) {
+    public RoleServiceConfig(RoleRepositoryPort repository, Mapper<Role, RoleDTO> mapper, SearchRequestMapper searchRequestMapper, Translator translator, CoreAuthorizationManager authorizationManager, LogOperationService logOperationService, LgpdAuditHandler lgpdAuditHandler, AuditHandlerChain auditHandlerChain, ContextBuilder contextBuilder, List<IServiceValidator<RoleDTO>> iServiceValidators, ApplicationEventPublisher eventPublisher, UserRoleMapper userRoleMapper) {
         super(repository, mapper, searchRequestMapper, translator, authorizationManager, logOperationService, lgpdAuditHandler, auditHandlerChain, contextBuilder, iServiceValidators, eventPublisher);
         this.userRoleMapper = userRoleMapper;
     }

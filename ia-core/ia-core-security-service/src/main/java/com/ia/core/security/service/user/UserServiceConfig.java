@@ -11,7 +11,6 @@ import com.ia.core.security.service.model.user.UserDTO;
 import com.ia.core.security.service.model.user.UserPasswordEncoder;
 import com.ia.core.service.mapper.Mapper;
 import com.ia.core.service.mapper.SearchRequestMapper;
-import com.ia.core.service.repository.BaseEntityRepository;
 import com.ia.core.service.translator.Translator;
 import com.ia.core.service.validators.IServiceValidator;
 import lombok.Getter;
@@ -19,6 +18,7 @@ import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
+import com.ia.core.security.service.user.port.UserRepositoryPort;
 
 /**
  * Classe que representa as configurações para user service.
@@ -51,7 +51,7 @@ public class UserServiceConfig
      * @param iServiceValidators   lista de validadores
      * @param eventPublisher       publicador de eventos de aplicação
      */
-    public UserServiceConfig(BaseEntityRepository<User> repository, Mapper<User, UserDTO> mapper, SearchRequestMapper searchRequestMapper, Translator translator, CoreAuthorizationManager authorizationManager, LogOperationService logOperationService, LgpdAuditHandler lgpdAuditHandler, AuditHandlerChain auditHandlerChain, ContextBuilder contextBuilder, List<IServiceValidator<UserDTO>> iServiceValidators, ApplicationEventPublisher eventPublisher, UserPasswordEncoder passwordEncoder) {
+    public UserServiceConfig(UserRepositoryPort repository, Mapper<User, UserDTO> mapper, SearchRequestMapper searchRequestMapper, Translator translator, CoreAuthorizationManager authorizationManager, LogOperationService logOperationService, LgpdAuditHandler lgpdAuditHandler, AuditHandlerChain auditHandlerChain, ContextBuilder contextBuilder, List<IServiceValidator<UserDTO>> iServiceValidators, ApplicationEventPublisher eventPublisher, UserPasswordEncoder passwordEncoder) {
         super(repository, mapper, searchRequestMapper, translator, authorizationManager, logOperationService, lgpdAuditHandler, auditHandlerChain, contextBuilder, iServiceValidators, eventPublisher);
         this.passwordEncoder = passwordEncoder;
     }

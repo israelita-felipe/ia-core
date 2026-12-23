@@ -1,7 +1,6 @@
 package com.ia.core.security.service.authentication;
 
 import com.ia.core.security.model.authentication.AuthenticationRequest;
-import com.ia.core.security.service.authentication.JwtCoreManager;
 import com.ia.core.security.service.model.authentication.JwtManager;
 import com.ia.core.security.model.functionality.OperationEnum;
 import com.ia.core.security.model.privilege.PrivilegeOperation;
@@ -10,8 +9,8 @@ import com.ia.core.security.model.user.UserPrivilege;
 import com.ia.core.security.service.config.SecurityConfigurationProvider;
 import com.ia.core.security.service.exception.UserNotFountException;
 import com.ia.core.security.service.model.user.UserDTO;
-import com.ia.core.security.service.privilege.PrivilegeRepository;
-import com.ia.core.security.service.user.UserRepository;
+import com.ia.core.security.service.privilege.port.PrivilegeRepositoryPort;
+import com.ia.core.security.service.user.port.UserRepositoryPort;
 import com.ia.core.service.annotations.TransactionalReadOnly;
 import com.ia.core.service.annotations.TransactionalWrite;
 import com.ia.core.service.exception.ServiceException;
@@ -60,8 +59,8 @@ import java.util.stream.Stream;
 public class CoreJwtAuthenticationService
   implements JwtAuthenticationService {
 
-  private final UserRepository userRepository;
-  private final PrivilegeRepository privilegeRepository;
+  private final UserRepositoryPort userRepository;
+  private final PrivilegeRepositoryPort privilegeRepository;
   private final BaseEntityMapper<User, UserDTO> mapper;
   private final JwtCoreManager jwtCoreManager;
   private final SecurityConfigurationProvider securityConfigurationProvider;

@@ -141,14 +141,14 @@ class LgpdAuditHandlerTest {
     @Nested
     class GravacaoDoRegistroLgpd {
 
-        private LgpdAuditAccessRepository repository;
+        private com.ia.core.security.service.lgpd.port.LgpdAuditAccessRepositoryPort repository;
         private BaseEntityMapper<LgpdAuditAccess, LgpdAuditAccessDTO> mapper;
         private LgpdAuditHandler realHandler;
 
         @SuppressWarnings("unchecked")
         @BeforeEach
         void setUp() {
-            repository = mock(LgpdAuditAccessRepository.class);
+            repository = mock(com.ia.core.security.service.lgpd.port.LgpdAuditAccessRepositoryPort.class);
             mapper = (BaseEntityMapper<LgpdAuditAccess, LgpdAuditAccessDTO>) mock(BaseEntityMapper.class);
             Translator translator = mock(Translator.class);
             LgpdAuditServiceConfig config = mock(LgpdAuditServiceConfig.class);

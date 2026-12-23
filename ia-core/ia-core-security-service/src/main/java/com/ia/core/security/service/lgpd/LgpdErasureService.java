@@ -10,6 +10,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
 import java.util.List;
+import com.ia.core.security.service.lgpd.port.LgpdForgettablePayloadRepositoryPort;
 
 /**
  * Serviço para eliminação, anonimização e bloqueio de dados pessoais conforme
@@ -27,15 +28,12 @@ import java.util.List;
 public class LgpdErasureService {
 
   private final List<ErasureHandler> erasureHandlers;
-  private final LgpdForgettablePayloadRepository payloadRepository;
-  private final LgpdSubjectKeyRepository subjectKeyRepository;
+  private final LgpdForgettablePayloadRepositoryPort payloadRepository;
 
   public LgpdErasureService(List<ErasureHandler> erasureHandlers,
-                            LgpdForgettablePayloadRepository payloadRepository,
-                            LgpdSubjectKeyRepository subjectKeyRepository) {
+                            LgpdForgettablePayloadRepositoryPort payloadRepository) {
     this.erasureHandlers = erasureHandlers;
     this.payloadRepository = payloadRepository;
-    this.subjectKeyRepository = subjectKeyRepository;
   }
 
   /**

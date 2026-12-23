@@ -6,6 +6,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
 import java.util.List;
+import com.ia.core.security.service.lgpd.port.LgpdForgettablePayloadRepositoryPort;
 
 /**
  * Serviço para atendimento de solicitações de acesso do titular (Artigo 18, inciso II)
@@ -22,10 +23,10 @@ import java.util.List;
 public class LgpdAccessService {
 
   private final List<SubjectDataProvider> subjectDataProviders;
-  private final LgpdForgettablePayloadRepository payloadRepository;
+  private final LgpdForgettablePayloadRepositoryPort payloadRepository;
 
   public LgpdAccessService(List<SubjectDataProvider> subjectDataProviders,
-                           LgpdForgettablePayloadRepository payloadRepository) {
+                           LgpdForgettablePayloadRepositoryPort payloadRepository) {
     this.subjectDataProviders = subjectDataProviders;
     this.payloadRepository = payloadRepository;
   }
@@ -79,22 +80,40 @@ public class LgpdAccessService {
       this.generatedAt = LocalDateTime.now();
     }
 
+    /**
+     * Adiciona os dados de uma entidade ao dossiê do titular.
+     *
+     * @param entityName nome da entidade de origem
+     * @param data       dados coletados
+     */
     public void addEntityData(String entityName, Object data) {
       entityData.put(entityName, data);
     }
 
+    /**
+     * @return identificador do titular
+     */
     public String getDataSubjectId() {
       return dataSubjectId;
     }
 
+    /**
+     * @return dados coletados por entidade
+     */
     public java.util.Map<String, Object> getEntityData() {
       return entityData;
     }
 
+    /**
+     * @return instante de geração do dossiê
+     */
     public LocalDateTime getGeneratedAt() {
       return generatedAt;
     }
 
+    /**
+     * @return dossiê serializado em JSON
+     */
     public String toJson() {
       StringBuilder sb = new StringBuilder();
       sb.append("{");

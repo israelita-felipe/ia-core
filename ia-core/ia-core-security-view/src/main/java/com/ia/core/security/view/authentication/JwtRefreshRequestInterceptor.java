@@ -1,6 +1,5 @@
 package com.ia.core.security.view.authentication;
 
-import com.ia.core.security.view.authentication.AuthenticationDetails;
 import feign.RequestInterceptor;
 import feign.RequestTemplate;
 import org.springframework.beans.factory.ObjectProvider;

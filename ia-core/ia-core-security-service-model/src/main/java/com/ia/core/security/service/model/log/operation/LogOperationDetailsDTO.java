@@ -6,7 +6,13 @@ import com.ia.core.service.util.JsonUtil;
 import lombok.Data;
 import lombok.experimental.SuperBuilder;
 
-import java.util.*;
+import java.util.Collection;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Map;
+import java.util.Objects;
+import java.util.Set;
+import java.util.TreeSet;
 
 /**
  * Detalhes de uma operação de log no sistema.

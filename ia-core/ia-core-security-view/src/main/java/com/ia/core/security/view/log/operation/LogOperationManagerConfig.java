@@ -1,6 +1,7 @@
 package com.ia.core.security.view.log.operation;
 
 import com.ia.core.security.service.model.log.operation.LogOperationDTO;
+import com.ia.core.security.service.model.log.operation.LogOperationUseCase;
 import com.ia.core.view.manager.DefaultBaseManagerConfig;
 import org.springframework.stereotype.Component;
 
@@ -18,10 +19,10 @@ public class LogOperationManagerConfig
   extends DefaultBaseManagerConfig<LogOperationDTO> {
 
   /**
-   * @param client cliente do serviço
+   * @param useCase caso de uso de logs de operação
    */
-  public LogOperationManagerConfig(LogOperationClient client) {
-    super(client);
+  public LogOperationManagerConfig(LogOperationUseCase useCase) {
+    super(useCase);
   }
 
 }

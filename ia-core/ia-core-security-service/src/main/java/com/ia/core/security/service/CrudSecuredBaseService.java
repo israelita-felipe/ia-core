@@ -11,7 +11,6 @@ import com.ia.core.model.operation.OperationType;
 import com.ia.core.service.exception.ServiceException;
 import com.ia.core.service.mapper.Mapper;
 import com.ia.core.service.mapper.SearchRequestMapper;
-import com.ia.core.service.repository.BaseEntityRepository;
 import com.ia.core.service.translator.Translator;
 import com.ia.core.service.validators.IServiceValidator;
 import lombok.Getter;
@@ -21,6 +20,7 @@ import org.springframework.context.ApplicationEventPublisher;
 
 import java.io.Serializable;
 import java.util.List;
+import com.ia.core.service.port.RepositoryPort;
 
 /**
  * Classe base de um serviço com todas as funcionalidades de um CRUD.
@@ -114,7 +114,7 @@ public abstract class CrudSecuredBaseService<T extends BaseEntity, D extends DTO
          * @param validators           lista de validadores
          * @param eventPublisher       publicador de eventos de aplicação
          */
-        public CrudSecuredBaseServiceConfig(BaseEntityRepository<T> repository,
+        public CrudSecuredBaseServiceConfig(RepositoryPort<T, Long> repository,
                                             Mapper<T, D> mapper,
                                             SearchRequestMapper searchRequestMapper,
                                             Translator translator,

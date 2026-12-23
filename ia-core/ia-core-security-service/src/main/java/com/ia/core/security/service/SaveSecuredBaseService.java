@@ -7,7 +7,7 @@ import com.ia.core.security.model.functionality.Functionality;
 import com.ia.core.security.model.functionality.OperationEnum;
 import com.ia.core.security.service.model.functionality.FunctionalityManager;
 import com.ia.core.security.service.lgpd.AuditContext;
-import com.ia.core.security.service.lgpd.AuditHandlerChain;
+import com.ia.core.security.service.model.lgpd.masking.LgpdMaskingIntrospector;
 import com.ia.core.service.SaveBaseService;
 import com.ia.core.service.annotations.TransactionalWrite;
 import com.ia.core.service.dto.DTO;
@@ -17,9 +17,7 @@ import com.ia.core.service.dto.filter.OperatorDTO;
 import com.ia.core.service.dto.request.SearchRequestDTO;
 import com.ia.core.service.exception.ServiceException;
 import com.ia.core.service.repository.BaseEntityRepository;
-import com.ia.core.service.util.JsonUtil;
 
-import java.io.Serializable;
 import java.util.Collections;
 import java.util.Set;;
 
@@ -104,10 +102,38 @@ public interface SaveSecuredBaseService<T extends BaseEntity, D extends DTO<?>>
           }
       } else {
           if (canUpdate(saveSearchRequest)) {
-              return performSave(toSave, OperationEnum.UPDATE);
+              // UC-085 VIW_012: integridade de escrita (REQ-MASK-007) - valor
+              // mascarado recebido de volta do cliente nunca sobrescreve o real.
+              return performSave(restoreMaskedValues(toSave), OperationEnum.UPDATE);
           }
       }
       return null;
+  }
+
+  /**
+   * Restaura os valores mascarados de um DTO de atualização.
+   * <p>
+   * Para cada campo anotado com {@code mask != NONE}, se o valor recebido for
+   * exatamente a representação mascarada do valor persistido, mantém o valor
+   * real existente. Assim, um cliente que reenvie a listagem mascarada não
+   * apaga o dado original. Sem campos mascarados na classe, o DTO é devolvido
+   * intacto e nenhuma consulta extra é feita.
+   *
+   * @param toSave DTO recebido para atualização
+   * @return o mesmo DTO, com os valores mascarados restaurados
+   */
+  default D restoreMaskedValues(D toSave) {
+    if (toSave == null || !LgpdMaskingIntrospector.hasMaskedFields(toSave.getClass())) {
+      return toSave;
+    }
+    Long id = toModel(toSave).getId();
+    if (id == null) {
+      return toSave;
+    }
+    return getRepository().findById(id)
+        .map(this::toDTO)
+        .map(current -> LgpdMaskingIntrospector.restoreMaskedValues(toSave, current))
+        .orElse(toSave);
   }
 
     private D performSave(D toSave, OperationType operation) throws ServiceException {

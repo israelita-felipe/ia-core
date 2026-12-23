@@ -6,6 +6,7 @@ import com.ia.core.security.service.model.privilege.PrivilegeDTO;
 import com.ia.core.security.service.model.role.RolePrivilegeDTO;
 import com.ia.core.service.dto.entity.AbstractBaseEntityDTO;
 import com.ia.core.service.dto.request.SearchRequestDTO;
+import com.ia.core.security.model.lgpd.annotations.LgpdPersonalData;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -18,7 +19,11 @@ import lombok.NoArgsConstructor;
 import lombok.experimental.SuperBuilder;
 
 import java.beans.Transient;
-import java.util.*;
+import java.util.Collection;
+import java.util.Collections;
+import java.util.HashSet;
+import java.util.Objects;
+import java.util.Set;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
@@ -46,12 +51,14 @@ public class UserDTO
      */
     @NotNull(message = UserTranslator.VALIDATION.USER_NAME_REQUIRED)
     @Size(min = 3, max = 200, message = UserTranslator.VALIDATION.USER_NAME_SIZE)
+    @LgpdPersonalData(description = "Nome do usuario", category = LgpdPersonalData.Category.IDENTIFICATION)
     private String userName;
     /**
      * Código do usuário
      */
     @NotBlank(message = UserTranslator.VALIDATION.USER_CODE_REQUIRED)
     @Size(min = 3, max = 50, message = UserTranslator.VALIDATION.USER_CODE_SIZE)
+    @LgpdPersonalData(description = "Codigo do usuario", category = LgpdPersonalData.Category.IDENTIFICATION)
     private String userCode;
 
     /**
@@ -59,12 +66,14 @@ public class UserDTO
      */
     @Email(message = UserTranslator.VALIDATION.EMAIL_INVALID)
     @NotBlank(message = UserTranslator.VALIDATION.EMAIL_REQUIRED)
+    @LgpdPersonalData(description = "E-mail do usuario", category = LgpdPersonalData.Category.CONTACT)
     private String email;
 
     /**
      * Senha do usuário
      */
     @Size(min = 8, max = 100, message = UserTranslator.VALIDATION.PASSWORD_SIZE)
+    @LgpdPersonalData(description = "Credencial de autenticacao", category = LgpdPersonalData.Category.ONLINE)
     private String password;
     @Default
     private boolean enabled = true;
@@ -79,10 +88,16 @@ public class UserDTO
     @Default
     private Collection<UserRoleDTO> roles = new HashSet<>();
 
+    /**
+     * @return search request
+     */
     public static final SearchRequestDTO getSearchRequest() {
         return new UserSearchRequestDTO();
     }
 
+    /**
+     * @return propriedades disponíveis para filtro
+     */
     public static Set<String> propertyFilters() {
         return Set.of(CAMPOS.USER_NAME, CAMPOS.USER_CODE);
     }
@@ -111,6 +126,9 @@ public class UserDTO
             .build();
     }
 
+    /**
+     * @return all privileges
+     */
     @Transient
     public Collection<PrivilegeDTO> getAllPrivileges() {
         if (privileges == null && roles == null) {

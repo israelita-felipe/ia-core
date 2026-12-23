@@ -65,7 +65,7 @@ public class RoleDTO
         if (users == null) {
             return java.util.Collections.emptySet();
         }
-        return java.util.Collections.unmodifiableCollection(users);
+        return java.util.Collections.unmodifiableSet(new HashSet<>(users));
     }
 
     /**
@@ -90,7 +90,7 @@ public class RoleDTO
         if (privileges == null) {
             return java.util.Collections.emptySet();
         }
-        return java.util.Collections.unmodifiableCollection(privileges);
+        return java.util.Collections.unmodifiableSet(new HashSet<>(privileges));
     }
 
     /**
@@ -105,6 +105,9 @@ public class RoleDTO
         this.privileges = new HashSet<>(privileges);
     }
 
+    /**
+     * @return requisição de busca padrão de Role
+     */
     public static SearchRequestDTO getSearchRequest() {
         return new RoleSearchRequestDTO();
     }

@@ -5,6 +5,7 @@ import com.ia.core.security.model.lgpd.LgpdAuditAccess;
 import com.ia.core.security.model.lgpd.annotations.LgpdPersonalData;
 import com.ia.core.security.model.lgpd.annotations.LgpdLegalBasis;
 import com.ia.core.security.service.model.lgpd.LgpdAuditAccessDTO;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.Ordered;
 import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
@@ -46,10 +47,12 @@ public class LgpdAuditHandler implements AuditHandler {
 
     private final LgpdAuditService lgpdAuditService;
 
+    private final LgpdReadAuditService lgpdReadAuditService;
+
     /**
-     * Construtor. Auto-registra este handler na cadeia recebida (quando não nula),
-     * executando logo após o {@link LogOperationHandler} que gera o
-     * {@code logOperationId} de correlação.
+     * Construtor sem o serviço de auditoria de leitura (compatibilidade e
+     * testes unitários). Leituras caem no fluxo padrão de
+     * {@link LgpdAuditService#log(AuditContext)}.
      *
      * @param lgpdAuditService  serviço que processa e grava os registros LGPD
      * @param auditHandlerChain cadeia na qual este handler se registra;
@@ -58,7 +61,24 @@ public class LgpdAuditHandler implements AuditHandler {
      */
     public LgpdAuditHandler(LgpdAuditService lgpdAuditService,
                             AuditHandlerChain auditHandlerChain) {
+        this(lgpdAuditService, null, auditHandlerChain);
+    }
+
+    /**
+     * Construtor completo. Auto-registra este handler na cadeia recebida
+     * (quando não nula), executando logo após o {@link LogOperationHandler}
+     * que gera o {@code logOperationId} de correlação.
+     *
+     * @param lgpdAuditService      serviço que processa e grava os registros LGPD
+     * @param lgpdReadAuditService  serviço que grava leituras em transação própria
+     * @param auditHandlerChain     cadeia na qual este handler se registra
+     */
+    @Autowired
+    public LgpdAuditHandler(LgpdAuditService lgpdAuditService,
+                            LgpdReadAuditService lgpdReadAuditService,
+                            AuditHandlerChain auditHandlerChain) {
         this.lgpdAuditService = lgpdAuditService;
+        this.lgpdReadAuditService = lgpdReadAuditService;
         if (auditHandlerChain != null) {
             auditHandlerChain.addHandler(this);
         }
@@ -67,22 +87,39 @@ public class LgpdAuditHandler implements AuditHandler {
     /**
      * Processa o contexto de auditoria na cadeia de responsabilidade.
      * <p>
-     * Delega para {@link LgpdAuditService#log(AuditContext)} a detecção de dados
-     * pessoais e a gravação do registro de conformidade. Quando um registro é
-     * gravado, marca o contexto como contendo tratamento de dado pessoal e como
-     * já processado pela LGPD.
+     * Em leituras ({@code READ}) delega para
+     * {@link LgpdReadAuditService#logRead(AuditContext)}, que grava em
+     * transação própria ({@code REQUIRES_NEW}) porque a consulta original é
+     * somente leitura. Nas demais operações delega para
+     * {@link LgpdAuditService#log(AuditContext)}. Quando um registro é gravado,
+     * marca o contexto como contendo tratamento de dado pessoal e como já
+     * processado pela LGPD.
      *
      * @param context contexto de auditoria com os valores antes/depois, operação, IDs, etc.
      * @return {@code true} para continuar a cadeia
      */
     @Override
     public <D extends Serializable> boolean handle(AuditContext<D> context) {
-        LgpdAuditAccessDTO record = lgpdAuditService.log(context);
+        LgpdAuditAccessDTO record = isRead(context)
+            ? readAudit(context)
+            : lgpdAuditService.log(context);
         if (record != null) {
             context.setPersonalDataProcessing(true);
             context.markLgpdProcessed();
         }
         return true;
+    }
+
+    private LgpdAuditAccessDTO readAudit(AuditContext<?> context) {
+        if (lgpdReadAuditService == null) {
+            return lgpdAuditService.log(context);
+        }
+        return lgpdReadAuditService.logRead(context);
+    }
+
+    private static boolean isRead(AuditContext<?> context) {
+        return context.getOperationType() != null
+            && OperationType.READ.equals(context.getOperationType().value());
     }
 
     /**

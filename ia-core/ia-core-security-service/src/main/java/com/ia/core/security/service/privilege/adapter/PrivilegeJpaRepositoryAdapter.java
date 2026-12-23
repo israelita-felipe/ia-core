@@ -7,8 +7,9 @@ import org.springframework.boot.autoconfigure.condition.ConditionalOnClass;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Component;
 
-import java.util.List;
 import java.util.Optional;
+import java.util.List;
+import com.ia.core.security.model.privilege.PrivilegeType;
 
 /**
  * Adaptador JPA para PrivilegeRepositoryPort.
@@ -67,4 +68,14 @@ public class PrivilegeJpaRepositoryAdapter implements PrivilegeRepositoryPort {
     public PrivilegeRepository getJpaRepository() {
         return jpaRepository;
     }
+
+    @Override
+    public List<Privilege> findByType(PrivilegeType type) {
+        return jpaRepository.findByType(type);
+    }
+
+  @Override
+  public boolean existsByName(String name) {
+    return jpaRepository.existsByName(name);
+  }
 }

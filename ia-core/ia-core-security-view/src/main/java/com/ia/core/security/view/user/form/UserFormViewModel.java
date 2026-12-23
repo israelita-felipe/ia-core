@@ -53,6 +53,9 @@ public class UserFormViewModel
                 UserPrivilegeDTO::getId);
     }
 
+    /**
+     * @return privilégios do usuário
+     */
     public Collection<UserPrivilegeDTO> getUserPrivileges() {
         return getModel().getPrivileges();
     }

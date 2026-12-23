@@ -16,11 +16,11 @@ import org.springframework.stereotype.Component;
 public class LgpdMinorConsentRule {
 
   /**
-   * Valida se o consentimento de menor de idade está adequado.
+   * Executa validate.
    *
-   * @param isMinor           se o titular é menor de idade
-   * @param parentalConsent   se há consentimento dos pais/responsável
-   * @return ValidationResult com o resultado
+   * @param isMinor parâmetro isMinor
+   * @param parentalConsent parâmetro parentalConsent
+   * @return validate
    */
   public ValidationResult validate(boolean isMinor, boolean parentalConsent) {
     ValidationResult result = new ValidationResult();
@@ -32,19 +32,13 @@ public class LgpdMinorConsentRule {
     return result;
   }
 
-  public static class ValidationResult {
-    private final java.util.List<String> violations = new java.util.ArrayList<>();
 
-    public void addViolation(String message) {
-      violations.add(message);
-    }
-
-    public java.util.List<String> getViolations() {
-      return violations;
-    }
-
-    public boolean isValid() {
-      return violations.isEmpty();
-    }
+  /**
+   * Alias de compatibilidade da API anterior.
+   *
+   * @deprecated use {@link LgpdRuleValidationResult}.
+   */
+  @Deprecated
+  public static class ValidationResult extends LgpdRuleValidationResult {
   }
 }

@@ -5,7 +5,11 @@ import com.ia.core.security.model.user.User;
 import com.ia.core.security.service.CrudSecuredBaseService;
 import com.ia.core.security.service.exception.InvalidPasswordException;
 import com.ia.core.security.service.exception.UserNotFountException;
-import com.ia.core.security.service.model.user.*;
+import com.ia.core.security.service.model.user.UserDTO;
+import com.ia.core.security.service.model.user.UserTranslator;
+import com.ia.core.security.service.model.user.UserUseCase;
+import com.ia.core.security.service.model.user.UserPasswordChangeDTO;
+import com.ia.core.security.service.model.user.UserPasswordResetDTO;
 import com.ia.core.security.service.utils.CryptUtils;
 import com.ia.core.service.annotations.TransactionalWrite;
 import com.ia.core.service.dto.filter.FilterRequestDTO;
@@ -69,6 +73,14 @@ public class UserService
      * @throws InvalidPasswordException se a senha antiga estiver incorreta
      * @throws ServiceException         caso ocorra algum erro durante o processo
      */
+    /**
+     * Altera a senha do usuário após validar a senha atual.
+     *
+     * @param change código do usuário, senha atual e nova senha
+     * @throws UserNotFountException    se o usuário não existir
+     * @throws InvalidPasswordException se a senha atual estiver incorreta
+     * @throws ServiceException         em erro de serviço
+     */
     @TransactionalWrite
     @Tool(description = "Altera a senha de um usuário existente no sistema após validar a senha atual. " +
         "O processo inclui: busca do usuário pelo código, verificação da senha antiga " +
@@ -126,6 +138,13 @@ public class UserService
      * @param reset {@link UserPasswordResetDTO}
      * @throws UserNotFountException se o usuário não for encontrado
      * @throws ServiceException      caso ocorra algum erro durante o processo
+     */
+    /**
+     * Reseta a senha do usuário gerando uma nova senha aleatória segura.
+     *
+     * @param reset código do usuário
+     * @throws UserNotFountException se o usuário não existir
+     * @throws ServiceException     em erro de serviço
      */
     @TransactionalWrite
     @Tool(description = "Reseta a senha de um usuário gerando uma nova senha segura aleatória. " +

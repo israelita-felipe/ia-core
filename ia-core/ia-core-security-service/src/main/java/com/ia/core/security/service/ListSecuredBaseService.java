@@ -2,6 +2,9 @@ package com.ia.core.security.service;
 
 import com.ia.core.model.BaseEntity;
 import com.ia.core.security.model.functionality.Functionality;
+import com.ia.core.security.service.lgpd.LgpdReadAuditSupport;
+import com.ia.core.security.service.lgpd.ReadAuditScope;
+import com.ia.core.security.service.lgpd.masking.LgpdMaskingContext;
 import com.ia.core.security.service.model.functionality.FunctionalityManager;
 import com.ia.core.service.ListBaseService;
 import com.ia.core.service.annotations.TransactionalReadOnly;
@@ -9,6 +12,7 @@ import com.ia.core.service.dto.DTO;
 import com.ia.core.service.dto.request.SearchRequestDTO;
 import com.ia.core.service.repository.BaseEntityRepository;
 import org.springframework.data.domain.Page;
+import org.springframework.util.ClassUtils;
 
 import java.io.Serializable;
 import java.util.Set;
@@ -38,7 +42,38 @@ public interface ListSecuredBaseService<T extends Serializable, D extends DTO<?>
     @Override
     default Page<D> findAll(SearchRequestDTO requestDTO) {
         getAuthorizationManager().createContext(getFunctionalityTypeName(), requestDTO);
-        return ListBaseService.super.findAll(requestDTO);
+        // UC-085 VIW_012: mascaramento restrito à listagem. O contexto é
+        // desativado no finally e, durante uma requisição HTTP, permanece como
+        // atributo até o fim dela para cobrir a serialização da resposta.
+        LgpdMaskingContext.activate();
+        // UC-090: guarda de leitura — apenas a leitura mais externa audita.
+        boolean outermostRead = ReadAuditScope.enter();
+        try {
+            Page<D> page = ListBaseService.super.findAll(requestDTO);
+            if (outermostRead) {
+                auditReadList(page);
+            }
+            return page;
+        } finally {
+            ReadAuditScope.close();
+            LgpdMaskingContext.deactivate();
+        }
+    }
+
+    /**
+     * Registra o acesso de leitura da página na cadeia de auditoria LGPD
+     * quando o suporte está disponível. O retorno da leitura nunca é alterado:
+     * falhas seguem o modo configurado em {@link LgpdReadAuditSupport}.
+     *
+     * @param page página retornada pela listagem
+     */
+    private void auditReadList(Page<D> page) {
+        LgpdReadAuditSupport support = getLgpdReadAuditSupport();
+        if (support == null) {
+            return;
+        }
+        support.auditList(ClassUtils.getUserClass(this), page,
+            getContextBuilder(), getAuditHandlerChain());
     }
 
 

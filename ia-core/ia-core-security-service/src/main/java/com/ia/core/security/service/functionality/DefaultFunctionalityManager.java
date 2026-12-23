@@ -5,7 +5,7 @@ import com.ia.core.security.model.privilege.Privilege;
 import com.ia.core.security.service.model.functionality.FunctionalityManager;
 import com.ia.core.security.service.model.functionality.FunctionalityMapper;
 import com.ia.core.security.service.model.functionality.HasFunctionality;
-import com.ia.core.security.service.privilege.PrivilegeRepository;
+import com.ia.core.security.service.privilege.port.PrivilegeRepositoryPort;
 import java.util.Collection;
 
 /**
@@ -19,7 +19,7 @@ public class DefaultFunctionalityManager
     /**
      * Serviço de privilégios
      */
-    private final PrivilegeRepository privilegeRepository;
+    private final PrivilegeRepositoryPort privilegeRepository;
 
     /**
      * Mapper de funcionalidade
@@ -31,7 +31,7 @@ public class DefaultFunctionalityManager
      * @param services
      * @param functionalityMapper
      */
-    public DefaultFunctionalityManager(PrivilegeRepository privilegeService,
+    public DefaultFunctionalityManager(PrivilegeRepositoryPort privilegeService,
                                        Collection<HasFunctionality> services,
                                        FunctionalityMapper functionalityMapper) {
         super();

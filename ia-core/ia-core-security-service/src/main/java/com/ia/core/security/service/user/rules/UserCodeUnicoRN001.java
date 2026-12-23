@@ -4,8 +4,6 @@ import com.ia.core.security.service.model.user.UserDTO;
 import com.ia.core.security.service.model.user.UserTranslator;
 import com.ia.core.service.rules.BusinessRule;
 import com.ia.core.service.translator.Translator;
-import com.ia.core.service.validators.Severity;
-import com.ia.core.service.validators.ValidationError;
 import com.ia.core.service.validators.ValidationResult;
 import com.ia.core.service.validators.ValidatorScope;
 import lombok.Getter;

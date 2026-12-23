@@ -12,12 +12,20 @@
 	<name>ia-core-security-view</name>
 	<description>Camada de segurança utilizando vaadin</description>
 	<properties>
+		<coverage.minimum>0.85</coverage.minimum>
 		<!-- Segredo JWT: valor default lido da variável de ambiente JWT_SECRET.
 		     Aplicações consumidoras do ia-core podem sobrescrever esta property
 		     no seu próprio pom.xml ou via -Dia-core.security.jwt.secret=... -->
 		<ia-core.security.jwt.secret>${JWT_SECRET:AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=}</ia-core.security.jwt.secret>
 	</properties>
 	<dependencies>
+		<dependency>
+			<groupId>com.tngtech.archunit</groupId>
+			<artifactId>archunit-junit5</artifactId>
+			<version>1.4.1</version>
+			<scope>test</scope>
+		</dependency>
+
 		<dependency>
 			<groupId>com.ia.core</groupId>
 			<artifactId>ia-core-view</artifactId>

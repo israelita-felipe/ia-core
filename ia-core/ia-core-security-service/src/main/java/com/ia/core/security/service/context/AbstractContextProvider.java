@@ -15,6 +15,14 @@ import org.springframework.data.domain.Page;
 import java.io.Serializable;
 import java.util.Collections;
 
+/**
+ * Base para provedores de contexto de autorização.
+ * <p>
+ * Resolve um filtro da requisição a partir das definições de contexto do provider.
+ *
+ * @author Israel Araújo
+ * @since 1.0.0
+ */
 @RequiredArgsConstructor
 public abstract class AbstractContextProvider<T extends Serializable, D extends DTO<?>> implements ContextProvider<D> {
 
@@ -23,6 +31,12 @@ public abstract class AbstractContextProvider<T extends Serializable, D extends 
     private final SearchRequestMapper searchRequestMapper;
 
 
+    /**
+     * Executa from filtro.
+     *
+     * @param filter filtro
+     * @return from filtro
+     */
     public ContextDefinition<D> fromFilter(FilterRequestDTO filter) {
         return getContextFilters().stream().filter(definition -> definition.matches(filter)).findFirst().orElse(null);
     }

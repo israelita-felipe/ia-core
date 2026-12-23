@@ -1,31 +1,33 @@
 package com.ia.core.security.view.authentication;
 
 import com.ia.core.security.model.authentication.AuthenticationRequest;
+import com.ia.core.security.service.model.authentication.AuthenticationUseCase;
 import com.ia.core.security.service.model.authentication.JwtAuthenticationResponseDTO;
+
 /**
  * Gerenciador de authentication.
  * <p>
  * Responsável por gerenciar as funcionalidades relacionadas a AuthenticationManager
- * dentro do sistema.
+ * dentro do sistema, consumindo o {@link AuthenticationUseCase}.
  *
  * @since 1.0
  */
 public interface AuthenticationManager {
 
   default JwtAuthenticationResponseDTO authenticate(AuthenticationRequest request) {
-    return getAuthenticationClient().authenticate(request);
+    return getAuthenticationUseCase().authenticate(request);
   }
 
   default JwtAuthenticationResponseDTO createFirstUser(AuthenticationRequest request) {
-    return getAuthenticationClient().createFirstUser(request);
+    return getAuthenticationUseCase().createFirstUser(request);
   }
 
   default JwtAuthenticationResponseDTO refreshAccessToken(AuthenticationRequest request) {
-    return getAuthenticationClient().refreshToken(request);
+    return getAuthenticationUseCase().refreshToken(request);
   }
 
   default Boolean initializeSecurity() {
-    return getAuthenticationClient().initializeSecurity();
+    return getAuthenticationUseCase().initializeSecurity();
   }
 
   default void authenticate(AuthenticationRequest request,
@@ -43,5 +45,5 @@ public interface AuthenticationManager {
     details.setAuthentication(refreshAccessToken(request));
   }
 
-  AuthenticationBaseClient getAuthenticationClient();
+  AuthenticationUseCase getAuthenticationUseCase();
 }

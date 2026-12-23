@@ -7,6 +7,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
+import com.ia.core.security.service.lgpd.port.RevocationRecordRepositoryPort;
 
 /**
  * Serviço para propagação de revogação de consentimento a terceiros e
@@ -24,9 +25,9 @@ import java.util.List;
 @Service
 public class RevocationPropagationService {
 
-  private final RevocationRecordRepository revocationRepository;
+  private final RevocationRecordRepositoryPort revocationRepository;
 
-  public RevocationPropagationService(RevocationRecordRepository revocationRepository) {
+  public RevocationPropagationService(RevocationRecordRepositoryPort revocationRepository) {
     this.revocationRepository = revocationRepository;
   }
 

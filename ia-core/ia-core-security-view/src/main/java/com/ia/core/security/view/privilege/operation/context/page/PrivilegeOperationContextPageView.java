@@ -3,15 +3,12 @@ package com.ia.core.security.view.privilege.operation.context.page;
 import com.ia.core.security.service.model.privilege.PrivilegeOperationContextDTO;
 import com.ia.core.security.view.privilege.operation.context.form.PrivilegeOperationContextFormView;
 import com.ia.core.security.view.privilege.operation.context.list.PrivilegeOperationContextListView;
-import com.ia.core.view.components.dialog.confirm.ConfirmDialogViewFactory;
 import com.ia.core.view.components.form.IFormView;
 import com.ia.core.view.components.form.viewModel.IFormViewModel;
 import com.ia.core.view.components.list.IListView;
 import com.ia.core.view.components.list.viewModel.IListViewModel;
 import com.ia.core.view.components.page.CollectionPageView;
 import com.ia.core.view.components.page.viewModel.ICollectionPageViewModel;
-import com.ia.core.view.help.dialog.HelpDialogViewFactory;
-import com.ia.core.view.utils.ReportUtils;
 import com.ia.core.view.components.dialog.factory.ViewFactory;
 /**
  * View para exibição e manipulação de privilege operation context page.

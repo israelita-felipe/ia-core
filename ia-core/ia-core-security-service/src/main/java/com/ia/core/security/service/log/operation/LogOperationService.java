@@ -4,9 +4,11 @@ import com.ia.core.model.operation.OperationType;
 import com.ia.core.security.model.functionality.OperationEnum;
 import com.ia.core.security.model.log.operation.LogOperation;
 import com.ia.core.security.service.lgpd.AuditContext;
+import com.ia.core.security.service.lgpd.masking.LgpdMaskingTypeAdapterFactory;
 import com.ia.core.security.service.model.log.operation.LogOperationDTO;
 import com.ia.core.service.CrudBaseService;
 import com.ia.core.service.util.JsonUtil;
+import com.google.gson.Gson;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
@@ -32,6 +34,12 @@ public class LogOperationService
     extends CrudBaseService<LogOperation, LogOperationDTO> {
 
     /**
+     * Gson com mascaramento LGPD dos campos anotados, usado na serialização de
+     * {@code oldValue}/{@code newValue}.
+     */
+    private static final Gson MASKING_GSON = LgpdMaskingTypeAdapterFactory.maskingGson();
+
+    /**
      * Construtor.
      *
      * @param config configuração do serviço
@@ -47,7 +55,9 @@ public class LogOperationService
      */
     protected String toJson(Serializable dto)
         throws IOException {
-        return JsonUtil.toJson(dto);
+        // UC-085 VIW_012: oldValue/newValue nunca guardam o valor cru de campos
+        // anotados com @LgpdPersonalData(mask != NONE).
+        return JsonUtil.toJson(dto, MASKING_GSON);
 
     }
 

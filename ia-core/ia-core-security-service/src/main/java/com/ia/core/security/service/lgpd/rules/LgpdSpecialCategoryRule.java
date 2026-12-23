@@ -16,11 +16,11 @@ import org.springframework.stereotype.Component;
 public class LgpdSpecialCategoryRule {
 
   /**
-   * Valida se dados sensíveis têm base legal adequada.
+   * Executa validate.
    *
-   * @param isSpecialCategory se o dado é sensível
-   * @param legalBasis        base legal para dados sensíveis
-   * @return ValidationResult com o resultado
+   * @param isSpecialCategory parâmetro isSpecialCategory
+   * @param legalBasis parâmetro legalBasis
+   * @return validate
    */
   public ValidationResult validate(boolean isSpecialCategory, String legalBasis) {
     ValidationResult result = new ValidationResult();
@@ -32,19 +32,13 @@ public class LgpdSpecialCategoryRule {
     return result;
   }
 
-  public static class ValidationResult {
-    private final java.util.List<String> violations = new java.util.ArrayList<>();
 
-    public void addViolation(String message) {
-      violations.add(message);
-    }
-
-    public java.util.List<String> getViolations() {
-      return violations;
-    }
-
-    public boolean isValid() {
-      return violations.isEmpty();
-    }
+  /**
+   * Alias de compatibilidade da API anterior.
+   *
+   * @deprecated use {@link LgpdRuleValidationResult}.
+   */
+  @Deprecated
+  public static class ValidationResult extends LgpdRuleValidationResult {
   }
 }

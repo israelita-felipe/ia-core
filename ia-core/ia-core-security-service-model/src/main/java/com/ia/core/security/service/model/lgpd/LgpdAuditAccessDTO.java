@@ -3,9 +3,14 @@ package com.ia.core.security.service.model.lgpd;
 import com.ia.core.security.model.lgpd.LgpdAuditAccess;
 import com.ia.core.service.dto.entity.AbstractBaseEntityDTO;
 import com.ia.core.service.dto.request.SearchRequestDTO;
+import com.ia.core.security.model.lgpd.annotations.LgpdPersonalData;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
-import lombok.*;
+import lombok.AllArgsConstructor;
+import lombok.EqualsAndHashCode;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 import lombok.Builder.Default;
 import lombok.experimental.SuperBuilder;
 
@@ -57,6 +62,7 @@ public class LgpdAuditAccessDTO
    * Não pode ser nulo.
    */
   @NotNull(message = LgpdAuditAccessTranslator.VALIDATION.USER_ID_REQUIRED)
+  @LgpdPersonalData(description = "Identificador do usuario", category = LgpdPersonalData.Category.IDENTIFICATION)
   private String userId;
 
   /**
@@ -91,6 +97,7 @@ public class LgpdAuditAccessDTO
    * Endereço IP de origem da operação.
    */
   @Size(max = 45, message = LgpdAuditAccessTranslator.VALIDATION.SOURCE_IP_MAX_SIZE)
+  @LgpdPersonalData(description = "Endereco IP de origem", category = LgpdPersonalData.Category.ONLINE)
   private String sourceIp;
 
   /**

@@ -72,6 +72,9 @@ public class UserPrivilegeDTO
         public static final String PRIVILEGE = "privilege";
         public static final String OPERATIONS = "operations";
 
+        /**
+         * @return todos os nomes de campos deste DTO
+         */
         public static Set<String> values() {
             return Set.of(PRIVILEGE, OPERATIONS);
         }

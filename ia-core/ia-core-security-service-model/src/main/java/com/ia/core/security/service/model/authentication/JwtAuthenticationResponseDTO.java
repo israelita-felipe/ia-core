@@ -2,6 +2,7 @@ package com.ia.core.security.service.model.authentication;
 
 import com.ia.core.security.model.authentication.AuthenticationResponse;
 import com.ia.core.service.dto.DTO;
+import com.ia.core.security.model.lgpd.annotations.LgpdPersonalData;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -35,11 +36,13 @@ public class JwtAuthenticationResponseDTO
   /**
    * Token de acesso JWT.
    */
+  @LgpdPersonalData(description = "Token de autenticacao", category = LgpdPersonalData.Category.ONLINE)
   private String token;
 
   /**
    * Refresh token para renovação do token de acesso.
    */
+  @LgpdPersonalData(description = "Token de renovacao de autenticacao", category = LgpdPersonalData.Category.ONLINE)
   private String refreshToken;
 
   /**

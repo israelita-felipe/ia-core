@@ -4,12 +4,10 @@ import com.ia.core.model.BaseEntity;
 import com.ia.core.model.filter.FieldType;
 import com.ia.core.model.filter.SearchRequest;
 import com.ia.core.model.operation.OperationType;
-import com.ia.core.model.specification.SearchSpecification;
 import com.ia.core.security.model.functionality.Functionality;
 import com.ia.core.security.service.authorization.CoreAuthorizationManager;
 import com.ia.core.security.service.model.functionality.FunctionalityManager;
 import com.ia.core.security.service.lgpd.AuditContext;
-import com.ia.core.security.service.lgpd.AuditHandlerChain;
 import com.ia.core.service.DeleteBaseService;
 import com.ia.core.service.annotations.TransactionalWrite;
 import com.ia.core.service.dto.DTO;
@@ -20,10 +18,7 @@ import com.ia.core.service.dto.request.SearchRequestDTO;
 import com.ia.core.service.exception.ServiceException;
 
 import com.ia.core.service.repository.BaseEntityRepository;
-import com.ia.core.service.util.JsonUtil;
-import org.springframework.data.domain.Pageable;
 
-import java.io.Serializable;
 import java.util.Collections;
 import java.util.Set;
 
@@ -80,10 +75,8 @@ public interface DeleteSecuredBaseService<T extends BaseEntity, D extends DTO<?>
         throws ServiceException {
         if (canDelete(deleteSearchRequest)) {
             SearchRequest request = getSearchRequestMapper().toModel(deleteSearchRequest);
-            SearchSpecification<T> specification = new SearchSpecification<>(request);
-            Pageable pageable = SearchSpecification.getPageable(request.getPage(), request.getSize());
 
-            Long id = getRepository().findAll(specification, pageable)
+            Long id = getRepository().findAll(request)
                 .stream()
                 .findFirst()
                 .map(BaseEntity::getId)

@@ -3,6 +3,7 @@ package com.ia.core.security.view.user;
 import com.ia.core.security.service.model.authorization.CoreSecurityAuthorizationManager;
 import com.ia.core.security.service.model.user.UserDTO;
 import com.ia.core.security.service.model.user.UserPasswordEncoder;
+import com.ia.core.security.service.model.user.UserUseCase;
 import com.ia.core.security.view.manager.DefaultSecuredViewBaseMangerConfig;
 import lombok.Getter;
 import org.springframework.stereotype.Component;
@@ -26,17 +27,14 @@ public class UserManagerConfig
   private final UserPasswordEncoder passwordEncoder;
 
   /**
-   * @param client {@link UserClient} de comunicação
+   * @param useCase              caso de uso de usuários
+   * @param authorizationManager gestor de autorizações
+   * @param passwordEncoder      codificador de senha do usuário
    */
-  public UserManagerConfig(UserClient client,
+  public UserManagerConfig(UserUseCase useCase,
                            CoreSecurityAuthorizationManager authorizationManager,
                            UserPasswordEncoder passwordEncoder) {
-    super(client, authorizationManager);
+    super(useCase, authorizationManager);
     this.passwordEncoder = passwordEncoder;
-  }
-
-  @Override
-  public UserClient getClient() {
-    return (UserClient) super.getClient();
   }
 }

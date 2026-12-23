@@ -51,14 +51,23 @@ public interface SubjectDataProvider {
       this.data = data;
     }
 
+    /**
+     * @return identificador do titular
+     */
     public String getDataSubjectId() {
       return dataSubjectId;
     }
 
+    /**
+     * @return nome da entidade de origem dos dados
+     */
     public String getEntityName() {
       return entityName;
     }
 
+    /**
+     * @return dados pessoais coletados
+     */
     public Object getData() {
       return data;
     }

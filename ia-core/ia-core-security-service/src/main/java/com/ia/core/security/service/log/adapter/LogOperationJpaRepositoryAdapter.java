@@ -7,8 +7,9 @@ import org.springframework.boot.autoconfigure.condition.ConditionalOnClass;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Component;
 
-import java.util.List;
 import java.util.Optional;
+import java.util.List;
+import java.time.LocalDateTime;
 
 /**
  * Adaptador JPA para LogOperationRepositoryPort.
@@ -66,5 +67,15 @@ public class LogOperationJpaRepositoryAdapter implements LogOperationRepositoryP
      */
     public LogOperationRepository getJpaRepository() {
         return jpaRepository;
+    }
+
+    @Override
+    public List<LogOperation> findByUserCode(String userCode) {
+        return jpaRepository.findByUserCode(userCode);
+    }
+
+    @Override
+    public List<LogOperation> findByPeriodo(LocalDateTime inicio, LocalDateTime fim) {
+        return jpaRepository.findByDateTimeOperationBetween(inicio, fim);
     }
 }

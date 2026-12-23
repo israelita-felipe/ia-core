@@ -5,17 +5,19 @@ import com.ia.core.security.service.authorization.CoreAuthorizationManager;
 import com.ia.core.security.service.lgpd.LgpdAuditHandler;
 import com.ia.core.security.service.lgpd.AuditHandlerChain;
 import com.ia.core.security.service.lgpd.ContextBuilder;
+import com.ia.core.security.service.lgpd.LgpdReadAuditSupport;
 import com.ia.core.security.service.log.operation.LogOperationService;
 import com.ia.core.service.AbstractBaseService;
 import com.ia.core.service.dto.DTO;
 import com.ia.core.service.mapper.Mapper;
 import com.ia.core.service.mapper.SearchRequestMapper;
-import com.ia.core.service.repository.BaseEntityRepository;
 import com.ia.core.service.translator.Translator;
 import lombok.Getter;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.ApplicationEventPublisher;
 
 import java.io.Serializable;
+import com.ia.core.service.port.RepositoryPort;
 
 /**
  * Classe base para um serviço com capacidades de segurança. Herda de
@@ -38,6 +40,15 @@ public abstract class AbstractSecuredBaseService<T extends BaseEntity, D extends
 
     @Getter
     private final AbstractSecuredBaseServiceConfig<T, D> config;
+
+    /**
+     * Suporte à auditoria de leitura LGPD (opcional). Injetado pela
+     * configuração Spring quando o bean está presente; testes que instanciam o
+     * serviço diretamente podem defini-lo via
+     * {@link #setLgpdReadAuditSupport(LgpdReadAuditSupport)}.
+     */
+    @Autowired(required = false)
+    private LgpdReadAuditSupport lgpdReadAuditSupport;
 
     /**
      * Construtor que inicializa o serviço com configuração de segurança.
@@ -94,6 +105,26 @@ public abstract class AbstractSecuredBaseService<T extends BaseEntity, D extends
      */
     public ContextBuilder getContextBuilder() {
         return getConfig().getContextBuilder();
+    }
+
+    /**
+     * {@inheritDoc}
+     * <p>
+     * Retorna o suporte injetado (pode ser {@code null} em contextos sem o
+     * bean de auditoria de leitura).
+     */
+    @Override
+    public LgpdReadAuditSupport getLgpdReadAuditSupport() {
+        return lgpdReadAuditSupport;
+    }
+
+    /**
+     * Define o suporte à auditoria de leitura LGPD (injeção opcional e testes).
+     *
+     * @param lgpdReadAuditSupport suporte à auditoria de leitura
+     */
+    public void setLgpdReadAuditSupport(LgpdReadAuditSupport lgpdReadAuditSupport) {
+        this.lgpdReadAuditSupport = lgpdReadAuditSupport;
     }
 
 
@@ -158,7 +189,7 @@ public abstract class AbstractSecuredBaseService<T extends BaseEntity, D extends
          * @param contextBuilder       Builder para criar contextos de auditoria
          * @param eventPublisher       Publicador de eventos (opcional)
          */
-        public AbstractSecuredBaseServiceConfig(BaseEntityRepository<T> repository,
+        public AbstractSecuredBaseServiceConfig(RepositoryPort<T, Long> repository,
                                                 Mapper<T, D> mapper,
                                                 SearchRequestMapper searchRequestMapper,
                                                 Translator translator,

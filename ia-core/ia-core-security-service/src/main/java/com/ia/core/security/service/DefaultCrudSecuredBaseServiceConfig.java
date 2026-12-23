@@ -9,12 +9,12 @@ import com.ia.core.security.service.log.operation.LogOperationService;
 import com.ia.core.service.dto.DTO;
 import com.ia.core.service.mapper.Mapper;
 import com.ia.core.service.mapper.SearchRequestMapper;
-import com.ia.core.service.repository.BaseEntityRepository;
 import com.ia.core.service.translator.Translator;
 import com.ia.core.service.validators.IServiceValidator;
 import org.springframework.context.ApplicationEventPublisher;
 
 import java.util.List;
+import com.ia.core.service.port.RepositoryPort;
 
 /**
  * Configuração padrão reutilizável para serviços {@link CrudSecuredBaseService}.
@@ -46,7 +46,7 @@ public class DefaultCrudSecuredBaseServiceConfig<T extends BaseEntity, D extends
      * @param iServiceValidators   lista de validadores
      * @param eventPublisher       publicador de eventos de aplicação
      */
-    public DefaultCrudSecuredBaseServiceConfig(BaseEntityRepository<T> repository, Mapper<T, D> mapper, SearchRequestMapper searchRequestMapper, Translator translator, CoreAuthorizationManager authorizationManager, LogOperationService logOperationService, LgpdAuditHandler lgpdAuditHandler, AuditHandlerChain auditHandlerChain, ContextBuilder contextBuilder, List<IServiceValidator<D>> iServiceValidators, ApplicationEventPublisher eventPublisher) {
+    public DefaultCrudSecuredBaseServiceConfig(RepositoryPort<T, Long> repository, Mapper<T, D> mapper, SearchRequestMapper searchRequestMapper, Translator translator, CoreAuthorizationManager authorizationManager, LogOperationService logOperationService, LgpdAuditHandler lgpdAuditHandler, AuditHandlerChain auditHandlerChain, ContextBuilder contextBuilder, List<IServiceValidator<D>> iServiceValidators, ApplicationEventPublisher eventPublisher) {
         super(repository, mapper, searchRequestMapper, translator, authorizationManager, logOperationService, lgpdAuditHandler, auditHandlerChain, contextBuilder, iServiceValidators, eventPublisher);
     }
 }

@@ -6,6 +6,7 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
 import java.util.Optional;
+import java.util.List;
 
 /**
  * Classe que representa o acesso a dados de user.
@@ -21,4 +22,7 @@ public interface UserRepository
 
   @Query("select u from User u where u.userCode = :userCode")
   Optional<User> findByUserCode(@Param("userCode") String userCode);
+    Optional<User> findByUserName(String userName);
+    List<User> findByEnabledTrue();
+    boolean existsByUserCode(String userCode);
 }

@@ -9,7 +9,6 @@ import com.ia.core.security.view.user.privilege.page.UserPrivilegePageView;
 import com.ia.core.security.view.user.privilege.page.UserPrivilegePageViewModel;
 import com.ia.core.view.components.dialog.confirm.ConfirmDialogViewFactory;
 import com.ia.core.view.components.dialog.exception.ExceptionDialogViewFactory;
-import com.ia.core.view.components.dialog.exception.ExceptionViewFactory;
 import com.ia.core.view.components.dialog.factory.ViewFactory;
 import com.ia.core.view.components.dialog.frame.FrameDialogViewFactory;
 import com.ia.core.view.components.dialog.information.InformationDialogViewFactory;

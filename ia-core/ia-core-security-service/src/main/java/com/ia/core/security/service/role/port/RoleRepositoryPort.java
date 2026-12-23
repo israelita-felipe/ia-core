@@ -2,7 +2,6 @@ package com.ia.core.security.service.role.port;
 
 import com.ia.core.security.model.role.Role;
 import com.ia.core.service.port.RepositoryPort;
-import java.util.List;
 import java.util.Optional;
 
 /**
@@ -17,4 +16,5 @@ import java.util.Optional;
  */
 public interface RoleRepositoryPort extends RepositoryPort<Role, Long> {
 
+    Optional<Role> findByName(String name);
 }

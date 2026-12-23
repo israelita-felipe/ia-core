@@ -63,10 +63,10 @@ public class EncryptionException extends RuntimeException {
         if (className == null) {
             throw new IllegalArgumentException("className não pode ser null");
         }
-        String snakeCase = className.replaceAll("(?<!^)(?=[A-Z])", "_");
+        String snakeCase = className.replaceAll("(?<!^)(?=[A-Z])", "_").toUpperCase();
         if (snakeCase.endsWith("_EXCEPTION")) {
             snakeCase = snakeCase.substring(0, snakeCase.length() - "_EXCEPTION".length());
         }
-        return snakeCase.toUpperCase();
+        return snakeCase;
     }
 }

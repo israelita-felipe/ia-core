@@ -3,12 +3,22 @@ package com.ia.core.security.model.log.operation;
 import com.ia.core.model.BaseEntity;
 import com.ia.core.security.model.SecurityModel;
 import com.ia.core.security.model.functionality.OperationEnum;
-import jakarta.persistence.*;
-import lombok.*;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Index;
+import jakarta.persistence.Lob;
+import jakarta.persistence.Table;
+import lombok.AllArgsConstructor;
+import lombok.EqualsAndHashCode;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 import lombok.Builder.Default;
 import lombok.experimental.SuperBuilder;
 
 import java.time.LocalDateTime;
+import java.util.List;
+import java.util.ArrayList;
 
 /**
  * @author Israel Araújo
@@ -73,48 +83,21 @@ public class LogOperation
 
     @Override
     public String toString() {
-        StringBuilder builder = new StringBuilder();
-        builder.append("LogOperation [");
-        if (userName != null) {
-            builder.append("userName=");
-            builder.append(userName);
-            builder.append(", ");
+        List<String> parts = new ArrayList<>();
+        addIfPresent(parts, "userName", userName);
+        addIfPresent(parts, "userCode", userCode);
+        addIfPresent(parts, "valueId", valueId);
+        addIfPresent(parts, "type", type);
+        addIfPresent(parts, "oldValue", oldValue);
+        addIfPresent(parts, "newValue", newValue);
+        addIfPresent(parts, "dateTimeOperation", dateTimeOperation);
+        addIfPresent(parts, "operation", operation);
+        return "LogOperation [" + String.join(", ", parts) + "]";
+    }
+
+    private static void addIfPresent(List<String> parts, String label, Object value) {
+        if (value != null) {
+            parts.add(label + "=" + value);
         }
-        if (userCode != null) {
-            builder.append("userCode=");
-            builder.append(userCode);
-            builder.append(", ");
-        }
-        if (valueId != null) {
-            builder.append("valueId=");
-            builder.append(valueId);
-            builder.append(", ");
-        }
-        if (type != null) {
-            builder.append("type=");
-            builder.append(type);
-            builder.append(", ");
-        }
-        if (oldValue != null) {
-            builder.append("oldValue=");
-            builder.append(oldValue);
-            builder.append(", ");
-        }
-        if (newValue != null) {
-            builder.append("newValue=");
-            builder.append(newValue);
-            builder.append(", ");
-        }
-        if (dateTimeOperation != null) {
-            builder.append("dateTimeOperation=");
-            builder.append(dateTimeOperation);
-            builder.append(", ");
-        }
-        if (operation != null) {
-            builder.append("operation=");
-            builder.append(operation);
-        }
-        builder.append("]");
-        return builder.toString();
     }
 }

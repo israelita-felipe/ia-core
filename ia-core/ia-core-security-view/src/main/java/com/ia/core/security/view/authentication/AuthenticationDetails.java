@@ -34,14 +34,27 @@ public class AuthenticationDetails {
 
   private final TokenRefreshManager tokenRefreshManager;
 
+  /**
+   * Executa autenticar.
+   *
+   * @param request requisição
+   */
   public void authenticate(AuthenticationRequest request) {
     service.authenticate(request, this);
   }
 
+  /**
+   * Cria o primeiro usuário do sistema.
+   *
+   * @param request dados do usuário inicial
+   */
   public void createFirstUser(AuthenticationRequest request) {
     service.createFirstUser(request, this);
   }
 
+  /**
+   * Renova o token de acesso usando o refresh token atual.
+   */
   public void refreshAccessToken() {
       ensureAuthenticated();
     if (authentication.getRefreshToken() == null || authentication.getRefreshToken().isEmpty()) {
@@ -51,6 +64,11 @@ public class AuthenticationDetails {
     service.refreshAccessToken(request, this);
   }
 
+  /**
+   * Inicializa o contexto de segurança da aplicação.
+   *
+   * @return {@code true} se inicializado
+   */
   public boolean initializeSecurity() {
     return service.initializeSecurity();
   }
@@ -100,6 +118,9 @@ public class AuthenticationDetails {
     return (VaadinServletRequest) VaadinRequest.getCurrent();
   }
 
+  /**
+   * @return token de acesso atual, ou {@code null} se não autenticado
+   */
   public String getToken() {
     if (isAuthenticated()) {
       return authentication.getToken();
@@ -107,6 +128,9 @@ public class AuthenticationDetails {
     return null;
   }
 
+  /**
+   * @return refresh token atual
+   */
   public String getRefreshToken() {
     if (authentication == null) {
       return null;
@@ -114,10 +138,16 @@ public class AuthenticationDetails {
     return authentication.getRefreshToken();
   }
 
+  /**
+   * @return {@code true} se há usuário autenticado
+   */
   public boolean isAuthenticated() {
     return authentication != null;
   }
 
+  /**
+   * @return {@code true} se existe refresh token
+   */
   public boolean hasRefreshToken() {
       if (authentication == null) {
           return false;

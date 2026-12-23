@@ -2,8 +2,8 @@ package com.ia.core.security.view.privilege;
 
 import com.ia.core.model.filter.FieldType;
 import com.ia.core.security.service.model.privilege.PrivilegeDTO;
-import com.ia.core.security.service.model.privilege.PrivilegeTranslator;
 import com.ia.core.security.service.model.privilege.PrivilegeUseCase;
+import com.ia.core.security.service.model.privilege.PrivilegeTranslator;
 import com.ia.core.security.view.manager.DefaultSecuredViewBaseManager;
 import com.ia.core.service.dto.filter.FilterRequestDTO;
 import com.ia.core.service.dto.filter.OperatorDTO;
@@ -21,8 +21,7 @@ import java.util.Collection;
 
 @Service
 public class PrivilegeManager
-  extends DefaultSecuredViewBaseManager<PrivilegeDTO>
-  implements PrivilegeUseCase {
+  extends DefaultSecuredViewBaseManager<PrivilegeDTO> {
 
   /**
    * @param client               cliente de comunicação
@@ -44,12 +43,21 @@ public class PrivilegeManager
     return count(searchRequest) > 0;
   }
 
+  /**
+   * @param contextName nome do contexto
+   * @return filtros do contexto
+   */
   public Collection<FilterRequestDTO> getContextFilters(String contextName) {
-    return getClient().getContextFilters(contextName);
+    return getUseCase().getContextFilters(contextName);
   }
 
+  /**
+   * @param contextName nome do contexto
+   * @param request     requisição de busca
+   * @return página de valores do contexto
+   */
   public Page<?> getContextValues(String contextName, SearchRequestDTO request) {
-    return getClient().getContextValues(contextName, request);
+    return getUseCase().getContextValues(contextName, request);
   }
 
   @Override
@@ -57,8 +65,12 @@ public class PrivilegeManager
     return PrivilegeTranslator.PRIVILEGE;
   }
 
-  public PrivilegeClient getClient() {
-    return (PrivilegeClient) super.getClient();
+  /**
+   * @return caso de uso de privilégios
+   */
+  @Override
+  public PrivilegeUseCase getUseCase() {
+    return (PrivilegeUseCase) super.getUseCase();
   }
 
 }

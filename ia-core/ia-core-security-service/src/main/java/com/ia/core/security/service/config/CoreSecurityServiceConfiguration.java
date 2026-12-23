@@ -10,18 +10,18 @@ import com.ia.core.security.service.model.functionality.FunctionalityMapper;
 import com.ia.core.security.service.model.functionality.HasFunctionality;
 import com.ia.core.security.service.lgpd.LgpdAuditHandler;
 import com.ia.core.security.service.lgpd.LgpdAuditService;
+import com.ia.core.security.service.lgpd.LgpdReadAuditService;
 import com.ia.core.security.service.lgpd.AuditHandlerChain;
 import com.ia.core.security.service.lgpd.ContextBuilder;
 import com.ia.core.security.service.lgpd.DefaultContextBuilder;
 import com.ia.core.security.service.lgpd.LogOperationHandler;
 import com.ia.core.security.service.lgpd.AuditContext;
 import com.ia.core.security.service.model.user.UserDTO;
-import com.ia.core.security.service.privilege.PrivilegeRepository;
-import com.ia.core.security.service.user.UserRepository;
+import com.ia.core.security.service.privilege.port.PrivilegeRepositoryPort;
+import com.ia.core.security.service.user.port.UserRepositoryPort;
 import com.ia.core.service.mapper.BaseEntityMapper;
 import com.ia.core.security.service.log.operation.LogOperationService;
 import com.ia.core.security.service.log.operation.UserDetailsConsumer;
-import com.ia.core.security.service.log.port.LogOperationRepositoryPort;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Bean;
@@ -50,8 +50,8 @@ public abstract class CoreSecurityServiceConfiguration {
 
 
     @Bean
-    AuthenticationService<?> authenticationService(UserRepository userRepository,
-                                                   PrivilegeRepository privilegeRepository,
+    AuthenticationService<?> authenticationService(UserRepositoryPort userRepository,
+                                                   PrivilegeRepositoryPort privilegeRepository,
                                                    BaseEntityMapper<User, UserDTO> mapper,
                                                    JwtCoreManager jwtCoreManager,
                                                    SecurityConfigurationProvider securityConfigurationProvider) {
@@ -61,7 +61,7 @@ public abstract class CoreSecurityServiceConfiguration {
     }
 
     @Bean
-    FunctionalityManager defaultFunctionalityManager(PrivilegeRepository repository,
+    FunctionalityManager defaultFunctionalityManager(PrivilegeRepositoryPort repository,
                                                      Collection<HasFunctionality> hasFunctionalities,
                                                      FunctionalityMapper functionalityMapper) {
         log.info("INICIALIZANDO FUNCTIONALITY MANAGER");
@@ -70,10 +70,11 @@ public abstract class CoreSecurityServiceConfiguration {
 
     @Bean
     LgpdAuditHandler lgpdAuditHandler(LgpdAuditService lgpdAuditService,
+                                      LgpdReadAuditService lgpdReadAuditService,
                                       AuditHandlerChain auditHandlerChain) {
         log.info("INICIALIZANDO LGPD AUDIT HANDLER");
         // Auto-registra-se na cadeia ao ser construído (ver LgpdAuditHandler)
-        return new LgpdAuditHandler(lgpdAuditService, auditHandlerChain);
+        return new LgpdAuditHandler(lgpdAuditService, lgpdReadAuditService, auditHandlerChain);
     }
 
     @Bean

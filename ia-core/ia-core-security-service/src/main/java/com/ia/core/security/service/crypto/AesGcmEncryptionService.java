@@ -6,8 +6,10 @@ import javax.crypto.Cipher;
 import javax.crypto.spec.GCMParameterSpec;
 import javax.crypto.spec.IvParameterSpec;
 import javax.crypto.spec.SecretKeySpec;
+import java.nio.BufferUnderflowException;
 import java.nio.ByteBuffer;
 import java.nio.charset.StandardCharsets;
+import java.security.GeneralSecurityException;
 import java.security.SecureRandom;
 import java.util.Base64;
 
@@ -92,7 +94,7 @@ public class AesGcmEncryptionService implements EncryptionService {
             buffer.put(ciphertext);
 
             return Base64.getEncoder().encodeToString(buffer.array());
-        } catch (Exception e) {
+        } catch (GeneralSecurityException | IllegalArgumentException e) {
             throw new EncryptionException("Falha ao criptografar dados", e);
         }
     }
@@ -119,7 +121,7 @@ public class AesGcmEncryptionService implements EncryptionService {
 
                     byte[] plaintext = cipher.doFinal(ciphertextAndTag);
                     return new String(plaintext, StandardCharsets.UTF_8);
-                } catch (Exception gcmEx) {
+                } catch (GeneralSecurityException | IllegalArgumentException | BufferUnderflowException gcmEx) {
                     // Se falhar e for formato legado, tenta AES-CBC
                     if (isLegacyFormat(ciphertext)) {
                         return decryptLegacy(ciphertext);
@@ -136,7 +138,7 @@ public class AesGcmEncryptionService implements EncryptionService {
             throw new EncryptionException("Formato de texto criptografado não reconhecido");
         } catch (EncryptionException e) {
             throw e;
-        } catch (Exception e) {
+        } catch (IllegalArgumentException | BufferUnderflowException e) {
             throw new EncryptionException("Falha ao descriptografar dados", e);
         }
     }
@@ -173,7 +175,7 @@ public class AesGcmEncryptionService implements EncryptionService {
             // Para simplificar, considera legado se não tiver tamanho compatível com GCM
             // (mínimo 12 bytes IV + 16 bytes tag + pelo menos 1 byte ciphertext)
             return data.length < (IV_LENGTH + GCM_TAG_LENGTH_BITS / 8 + 1);
-        } catch (Exception e) {
+        } catch (IllegalArgumentException e) {
             return true;
         }
     }
@@ -192,7 +194,7 @@ public class AesGcmEncryptionService implements EncryptionService {
             cipher.init(Cipher.DECRYPT_MODE, key, ivSpec);
             byte[] plaintext = cipher.doFinal(Base64.getDecoder().decode(ciphertextBase64));
             return new String(plaintext, StandardCharsets.UTF_8);
-        } catch (Exception e) {
+        } catch (GeneralSecurityException | IllegalArgumentException e) {
             throw new EncryptionException("Falha ao descriptografar dados no formato legado", e);
         }
     }

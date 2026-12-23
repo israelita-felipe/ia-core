@@ -6,6 +6,12 @@ import com.vaadin.flow.data.binder.Result;
 import com.vaadin.flow.data.binder.ValueContext;
 import com.vaadin.flow.data.converter.Converter;
 
+/**
+ * Converter Vaadin entre {@link FilterRequestDTO} e sua representação JSON.
+ *
+ * @author Israel Araújo
+ * @since 1.0.0
+ */
 public class FilterRequestDTOJsonConverter implements Converter<FilterRequestDTO, String> {
 
     @Override

@@ -4,8 +4,15 @@ import com.ia.core.security.model.functionality.OperationEnum;
 import com.ia.core.security.model.log.operation.LogOperation;
 import com.ia.core.service.dto.entity.AbstractBaseEntityDTO;
 import com.ia.core.service.dto.request.SearchRequestDTO;
+import com.ia.core.security.model.lgpd.annotations.LgpdPersonalData;
 import jakarta.validation.constraints.NotNull;
-import lombok.*;
+import jakarta.validation.constraints.Size;
+import com.ia.core.service.dto.TextLimits;
+import lombok.AllArgsConstructor;
+import lombok.EqualsAndHashCode;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 import lombok.Builder.Default;
 import lombok.experimental.SuperBuilder;
 
@@ -57,6 +64,7 @@ public class LogOperationDTO
    * Deve conter entre 3 e 100 caracteres e não pode ser nulo.
    */
   @NotNull(message = LogOperationTranslator.VALIDATION.USER_NAME_REQUIRED)
+  @LgpdPersonalData(description = "Nome do usuario", category = LgpdPersonalData.Category.IDENTIFICATION)
   private String userName;
 
   /**
@@ -65,6 +73,7 @@ public class LogOperationDTO
    * Deve conter entre 3 e 50 caracteres e não pode ser nulo.
    */
   @NotNull(message = LogOperationTranslator.VALIDATION.USER_CODE_REQUIRED)
+  @LgpdPersonalData(description = "Codigo do usuario", category = LgpdPersonalData.Category.IDENTIFICATION)
   private String userCode;
 
   /**
@@ -86,11 +95,13 @@ public class LogOperationDTO
   /**
    * Valor antigo antes da operação.
    */
+  @Size(max = TextLimits.AUDIT_SNAPSHOT)
   private String oldValue;
 
   /**
    * Novo valor após a operação.
    */
+  @Size(max = TextLimits.AUDIT_SNAPSHOT)
   private String newValue;
 
   /**

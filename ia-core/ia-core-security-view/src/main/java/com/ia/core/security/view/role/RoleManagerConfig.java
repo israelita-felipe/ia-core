@@ -2,6 +2,7 @@ package com.ia.core.security.view.role;
 
 import com.ia.core.security.service.model.authorization.CoreSecurityAuthorizationManager;
 import com.ia.core.security.service.model.role.RoleDTO;
+import com.ia.core.security.service.model.role.RoleUseCase;
 import com.ia.core.security.view.manager.DefaultSecuredViewBaseMangerConfig;
 import org.springframework.stereotype.Component;
 
@@ -19,11 +20,12 @@ public class RoleManagerConfig
   extends DefaultSecuredViewBaseMangerConfig<RoleDTO> {
 
   /**
-   * @param client cliente do serviço
+   * @param useCase              caso de uso de papéis
+   * @param authorizationManager gestor de autorizações
    */
-  public RoleManagerConfig(RoleClient client,
+  public RoleManagerConfig(RoleUseCase useCase,
                            CoreSecurityAuthorizationManager authorizationManager) {
-    super(client, authorizationManager);
+    super(useCase, authorizationManager);
   }
 
 }

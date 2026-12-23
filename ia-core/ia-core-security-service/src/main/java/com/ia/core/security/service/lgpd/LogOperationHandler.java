@@ -1,18 +1,15 @@
 package com.ia.core.security.service.lgpd;
 
 import com.ia.core.model.operation.OperationType;
-import com.ia.core.security.model.functionality.OperationEnum;
 import com.ia.core.security.model.log.operation.LogOperation;
 import com.ia.core.security.service.log.operation.LogOperationService;
 import com.ia.core.security.service.log.port.LogOperationRepositoryPort;
 import com.ia.core.security.service.model.log.operation.LogOperationDTO;
-import com.ia.core.service.dto.entity.BaseEntityDTO;
 import org.springframework.core.Ordered;
 import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 
 import java.io.Serializable;
-import java.util.Map;
 
 /**
  * Handler genérico da cadeia de responsabilidade de auditoria.
@@ -63,8 +60,15 @@ public class LogOperationHandler implements AuditHandler {
     /**
      * Processa o contexto de auditoria gravando a trilha técnica genérica.
      * <p>
-     * Delega para {@link LogOperationService#log(AuditContext)} que constrói
-     * o {@link LogOperationDTO} a partir do contexto (usando oldValue/newValue
+     * Para operações de leitura ({@link OperationType#READ}) não grava a
+     * trilha técnica: a leitura não possui {@code oldValue}/{@code newValue} e a
+     * duplicaria o registro de acesso LGPD. Retorna {@code true} para que a
+     * cadeia continue até o {@link LgpdAuditHandler}, que é quem decide sobre a
+     * auditoria de conformidade.
+     * <p>
+     * Nas demais operações, delega para
+     * {@link LogOperationService#log(AuditContext)} que constrói o
+     * {@link LogOperationDTO} a partir do contexto (usando oldValue/newValue
      * com a semântica: INSERT=newValue, UPDATE=oldValue+newValue, DELETE=oldValue)
      * e persiste na mesma transação.
      *
@@ -73,6 +77,13 @@ public class LogOperationHandler implements AuditHandler {
      */
     @Override
     public <D extends Serializable> boolean handle(AuditContext<D> context) {
+        // Operação de leitura: sem trilha técnica e sem interromper a cadeia
+        // (o handler LGPD executa em seguida e grava o acesso).
+        OperationType operationType = context.getOperationType();
+        if (operationType != null && OperationType.READ.equals(operationType.value())) {
+            return true;
+        }
+
         // Usa newValue como referência principal (entidade inserida/atualizada)
         // ou oldValue (entidade excluída) para determinar se há entidade a logar
         Object reference = context.getNewValue() != null ? context.getNewValue() : context.getOldValue();

@@ -2,6 +2,8 @@ package com.ia.core.security.service.lgpd;
 
 import com.ia.core.security.model.lgpd.annotations.LgpdLegalBasis;
 import com.ia.core.security.model.lgpd.annotations.LgpdPersonalData;
+import com.ia.core.security.service.model.lgpd.ConsentRequestDTO;
+import com.ia.core.security.service.model.user.UserDTO;
 import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -91,6 +93,18 @@ class LgpdAnnotationScannerTest {
     void scan_legalBasisEmSuperclasse_deveExtrairValorNaFilha() {
         assertThat(LgpdAnnotationScanner.findLegalBasis(FilhaLegalBasisDTO.class))
             .contains("LEGAL_OBLIGATION");
+    }
+
+    @Test
+    void scan_dtoDeServicoAnotado_deveDetectarDadoPessoal() {
+        assertThat(LgpdAnnotationScanner.hasPersonalData(UserDTO.class)).isTrue();
+        assertThat(LgpdAnnotationScanner.hasAny(UserDTO.class)).isTrue();
+    }
+
+    @Test
+    void scan_dtoDeConsentimento_deveExtrairBaseLegalDoTipo() {
+        assertThat(LgpdAnnotationScanner.findLegalBasis(ConsentRequestDTO.class))
+            .contains("CONSENT");
     }
 
     @Test

@@ -17,7 +17,7 @@ class LgpdRetentionSchedulerTest {
   @Test
   void deveInstanciarSchedulerComServicos() {
     var erasureService = new LgpdErasureService(
-        java.util.List.of(), null, null);
+        java.util.List.of(), null);
     var scheduler = new LgpdRetentionScheduler(erasureService, null);
 
     assertNotNull(scheduler);

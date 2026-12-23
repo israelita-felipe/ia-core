@@ -67,8 +67,10 @@ public abstract class SecuredMenuView
   }
 
   /**
-   * @param grupoSeguranca
-   * @return
+   * Executa add menu item privilege.
+   *
+   * @param title parâmetro title
+   * @return add menu item privilege
    */
   protected SideNavItem addMenuItemPrivilege(String title) {
     return addItem(grupoSeguranca, VaadinIcon.KEY, title,
@@ -92,6 +94,9 @@ public abstract class SecuredMenuView
     return addItem(grupoSeguranca, VaadinIcon.USER, title, getUserTarget());
   }
 
+  /**
+   * Aplica as regras de segurança aos itens de menu.
+   */
   protected void bindMenuSecurity() {
     criarGrupoSeguranca($(UserTranslator.MENU.SECURITY));
     addMenuItemUser($(UserTranslator.USER));
@@ -99,6 +104,9 @@ public abstract class SecuredMenuView
     addMenuItemPrivilege($(PrivilegeTranslator.PRIVILEGE));
   }
 
+  /**
+   * Vincula os dados do usuário autenticado ao menu.
+   */
   protected void bindUser() {
     UserDTO user = getViewModel().getAuthenticatedUser();
     createUserInformationLayout();
@@ -168,7 +176,10 @@ public abstract class SecuredMenuView
   }
 
   /**
-   * @return
+   * Cria logout botão.
+   *
+   * @param action parâmetro action
+   * @return logout botão criado
    */
   protected Component createLogoutButton(Runnable action) {
     Button button = new Button($(UserTranslator.ACTION.LOGOUT), VaadinIcon.SIGN_OUT.create(),
@@ -257,6 +268,11 @@ public abstract class SecuredMenuView
     return (SecuredMenuViewModel) super.getViewModel();
   }
 
+  /**
+   * Executa show change password dialog.
+   *
+   * @param user usuário
+   */
   public void showChangePasswordDialog(UserDTO user) {
     FormEditorView<UserPasswordChangeSuportDTO> editorView = new FormEditorView<>(getViewModel()
         .createChangePasswordViewModel(user), getViewFactory()) {

@@ -99,18 +99,30 @@ public class LgpdTransferService {
       this.transferDate = transferDate;
     }
 
+    /**
+     * @return país de destino da transferência
+     */
     public String getDestinationCountry() {
       return destinationCountry;
     }
 
+    /**
+     * @return hipótese legal da transferência internacional
+     */
     public TransferHypothesis getHypothesis() {
       return hypothesis;
     }
 
+    /**
+     * @return identificador do titular
+     */
     public String getDataSubjectId() {
       return dataSubjectId;
     }
 
+    /**
+     * @return data da transferência
+     */
     public LocalDateTime getTransferDate() {
       return transferDate;
     }

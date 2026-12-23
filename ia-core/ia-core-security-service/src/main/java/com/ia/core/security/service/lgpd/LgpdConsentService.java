@@ -9,6 +9,7 @@ import org.springframework.transaction.annotation.Transactional;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
+import com.ia.core.security.service.lgpd.port.LgpdConsentRepositoryPort;
 
 /**
  * Serviço para gerenciamento de consentimento do titular de dados pessoais
@@ -25,10 +26,10 @@ import java.util.Optional;
 @Service
 public class LgpdConsentService {
 
-  private final LgpdConsentRepository consentRepository;
+  private final LgpdConsentRepositoryPort consentRepository;
   private final List<SubjectDataProvider> subjectDataProviders;
 
-  public LgpdConsentService(LgpdConsentRepository consentRepository,
+  public LgpdConsentService(LgpdConsentRepositoryPort consentRepository,
                             List<SubjectDataProvider> subjectDataProviders) {
     this.consentRepository = consentRepository;
     this.subjectDataProviders = subjectDataProviders;

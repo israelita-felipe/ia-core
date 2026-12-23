@@ -101,7 +101,7 @@ class RoleServiceTest {
 
             Page<Role> rolePage = new PageImpl<>(List.of(role));
             when(searchRequestMapper.toModel(any(SearchRequestDTO.class))).thenReturn(SearchRequest.builder().build());
-            when(repository.findAll(any(Specification.class), any(Pageable.class))).thenReturn(rolePage);
+            when(repository.findAll(any(SearchRequest.class))).thenReturn(rolePage);
             when(userRoleMapper.toDTO(any(Role.class))).thenReturn(new UserRoleDTO());
 
             SearchRequestDTO requestDTO = new SearchRequestDTO();
@@ -112,7 +112,7 @@ class RoleServiceTest {
             // Then
             assertThat(result).isNotNull();
             assertThat(result.getContent()).hasSize(1);
-            verify(repository, times(1)).findAll(any(Specification.class), any(Pageable.class));
+            verify(repository, times(1)).findAll(any(SearchRequest.class));
         }
 
         @Test
@@ -121,7 +121,7 @@ class RoleServiceTest {
             // Given
             Page<Role> rolePage = new PageImpl<>(Collections.emptyList());
             when(searchRequestMapper.toModel(any(SearchRequestDTO.class))).thenReturn(SearchRequest.builder().build());
-            when(repository.findAll(any(Specification.class), any(Pageable.class))).thenReturn(rolePage);
+            when(repository.findAll(any(SearchRequest.class))).thenReturn(rolePage);
 
             SearchRequestDTO requestDTO = new SearchRequestDTO();
 
@@ -130,7 +130,7 @@ class RoleServiceTest {
 
             // Then
             assertThat(result).isEmpty();
-            verify(repository, times(1)).findAll(any(Specification.class), any(Pageable.class));
+            verify(repository, times(1)).findAll(any(SearchRequest.class));
         }
 
         @Test

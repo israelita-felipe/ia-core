@@ -2,6 +2,7 @@ package com.ia.core.security.service.model.lgpd;
 
 import com.ia.core.service.dto.entity.AbstractBaseEntityDTO;
 import com.ia.core.service.dto.request.SearchRequestDTO;
+import com.ia.core.security.model.lgpd.annotations.LgpdPersonalData;
 import jakarta.validation.constraints.NotBlank;
 import lombok.AllArgsConstructor;
 import lombok.Builder.Default;
@@ -36,6 +37,7 @@ public class ErasureRequestDTO
      * Identificador do titular de dados.
      */
     @NotBlank(message = LgpdTranslator.VALIDATION.DATA_SUBJECT_ID_REQUIRED)
+    @LgpdPersonalData(description = "Identificador do titular", category = LgpdPersonalData.Category.IDENTIFICATION)
     private String dataSubjectId;
 
     /**

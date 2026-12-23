@@ -18,11 +18,11 @@ import org.springframework.stereotype.Component;
 public class LgpdRetentionComplianceRule {
 
   /**
-   * Valida se a retenção de dados está conforme a LGPD.
+   * Executa validate.
    *
-   * @param hasLegalObligation se há obrigação legal de retenção
-   * @param retentionPeriod    período de retenção em dias
-   * @return ValidationResult com o resultado
+   * @param hasLegalObligation parâmetro hasLegalObligation
+   * @param retentionPeriod parâmetro retentionPeriod
+   * @return validate
    */
   public ValidationResult validate(boolean hasLegalObligation, int retentionPeriod) {
     ValidationResult result = new ValidationResult();
@@ -34,19 +34,13 @@ public class LgpdRetentionComplianceRule {
     return result;
   }
 
-  public static class ValidationResult {
-    private final java.util.List<String> violations = new java.util.ArrayList<>();
 
-    public void addViolation(String message) {
-      violations.add(message);
-    }
-
-    public java.util.List<String> getViolations() {
-      return violations;
-    }
-
-    public boolean isValid() {
-      return violations.isEmpty();
-    }
+  /**
+   * Alias de compatibilidade da API anterior.
+   *
+   * @deprecated use {@link LgpdRuleValidationResult}.
+   */
+  @Deprecated
+  public static class ValidationResult extends LgpdRuleValidationResult {
   }
 }

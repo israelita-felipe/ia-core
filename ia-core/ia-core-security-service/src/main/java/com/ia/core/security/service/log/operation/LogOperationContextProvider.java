@@ -15,6 +15,12 @@ import org.springframework.stereotype.Component;
 
 import java.util.List;
 
+/**
+ * Provedor de contexto de autorização para consultas de {@link com.ia.core.security.model.log.operation.LogOperation}.
+ *
+ * @author Israel Araújo
+ * @since 1.0.0
+ */
 @Component
 public class LogOperationContextProvider extends AbstractContextProvider<LogOperation, LogOperationDTO> {
 

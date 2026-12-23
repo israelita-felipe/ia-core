@@ -2,8 +2,8 @@ package com.ia.core.security.view.role;
 
 import com.ia.core.model.filter.SearchRequest;
 import com.ia.core.security.service.model.role.RoleDTO;
-import com.ia.core.security.service.model.role.RoleTranslator;
 import com.ia.core.security.service.model.role.RoleUseCase;
+import com.ia.core.security.service.model.role.RoleTranslator;
 import com.ia.core.security.service.model.user.UserRoleDTO;
 import com.ia.core.security.view.manager.DefaultSecuredViewBaseManager;
 import com.ia.core.service.dto.DTO;
@@ -21,8 +21,7 @@ import org.springframework.stereotype.Service;
 
 @Service
 public class RoleManager
-  extends DefaultSecuredViewBaseManager<RoleDTO>
-  implements RoleUseCase {
+  extends DefaultSecuredViewBaseManager<RoleDTO> {
 
   /**
    * @param client               cliente de comunicação
@@ -44,12 +43,12 @@ public class RoleManager
     if (request == null) {
       request = SearchRequestDTO.builder().build();
     }
-    return getClient().findAllUserRoles(request);
+    return getUseCase().findAllUserRoles(request);
   }
 
   @Override
-  public RoleClient getClient() {
-    return (RoleClient) super.getClient();
+  public RoleUseCase getUseCase() {
+    return (RoleUseCase) super.getUseCase();
   }
 
   @Override

@@ -12,6 +12,14 @@ import java.util.Map;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
+/**
+ * Registro dos {@link ContextProvider} disponíveis.
+ * <p>
+ * Indexa os providers pelo nome do contexto e resolve valores/filtros de contexto.
+ *
+ * @author Israel Araújo
+ * @since 1.0.0
+ */
 @Component
 public class ContextRegistry {
     private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(ContextRegistry.class);
@@ -22,6 +30,9 @@ public class ContextRegistry {
             .collect(Collectors.toMap(ContextProvider::getContextName, Function.identity()));
     }
 
+    /**
+     * @return context values
+     */
     public Page<?> getContextValues(String contextName, SearchRequestDTO request) {
         ContextProvider<?> provider = providers.get(contextName);
         if (provider == null) {
@@ -31,6 +42,10 @@ public class ContextRegistry {
         return provider.getContextValues(request);
     }
 
+    /**
+     * @param contextName nome do contexto
+     * @return filtros disponíveis do contexto, vazio se o provider não existir
+     */
     public Collection<FilterRequestDTO> getContextFilters(String contextName) {
         ContextProvider<?> provider = providers.get(contextName);
         if (provider == null) {
@@ -40,6 +55,10 @@ public class ContextRegistry {
         return provider.getContextFilters().stream().map(ContextDefinition::getFilter).toList();
     }
 
+    /**
+     * @param contextName nome do contexto
+     * @return provider registrado, ou {@code null}
+     */
     public ContextProvider<?> getContextProvider(String contextName) {
         return providers.get(contextName);
     }

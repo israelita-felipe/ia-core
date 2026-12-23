@@ -24,10 +24,10 @@ public class LgpdConsentValidationRule {
   }
 
   /**
-   * Valida se um consentimento atende aos requisitos da LGPD.
+   * Executa validate.
    *
-   * @param consent consentimento a ser validado
-   * @return ValidationResult com o resultado da validação
+   * @param consent parâmetro consent
+   * @return validate
    */
   public ValidationResult validate(LgpdConsent consent) {
     ValidationResult result = new ValidationResult();
@@ -54,19 +54,13 @@ public class LgpdConsentValidationRule {
   /**
    * Resultado de validação de regra de negócio.
    */
-  public static class ValidationResult {
-    private final java.util.List<String> violations = new java.util.ArrayList<>();
 
-    public void addViolation(String message) {
-      violations.add(message);
-    }
-
-    public java.util.List<String> getViolations() {
-      return violations;
-    }
-
-    public boolean isValid() {
-      return violations.isEmpty();
-    }
+  /**
+   * Alias de compatibilidade da API anterior.
+   *
+   * @deprecated use {@link LgpdRuleValidationResult}.
+   */
+  @Deprecated
+  public static class ValidationResult extends LgpdRuleValidationResult {
   }
 }

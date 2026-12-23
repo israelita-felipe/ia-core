@@ -51,6 +51,9 @@ public class RoleFormViewModel
                 RolePrivilegeDTO::getId);
     }
 
+    /**
+     * @return privilégios da role
+     */
     public Collection<RolePrivilegeDTO> getRolePrivileges() {
         return getModel().getPrivileges();
     }

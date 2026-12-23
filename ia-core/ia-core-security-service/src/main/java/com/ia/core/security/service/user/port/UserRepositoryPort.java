@@ -17,4 +17,9 @@ import java.util.Optional;
  */
 public interface UserRepositoryPort extends RepositoryPort<User, Long> {
 
+    Optional<User> findByUserName(String userName);
+    List<User> findAtivos();
+    boolean existsByUserCode(String userCode);
+
+  Optional<User> findByUserCode(String userCode);
 }

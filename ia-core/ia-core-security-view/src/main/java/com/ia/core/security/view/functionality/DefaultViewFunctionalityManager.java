@@ -55,6 +55,11 @@ public class DefaultViewFunctionalityManager
     }
 
 
+    /**
+     * Executa registro functionalities.
+     *
+     * @param services parâmetro services
+     */
     public void registryFunctionalities(Collection<HasFunctionality> services) {
         log.info("Registrando as funcionalidades");
         if (services == null) {

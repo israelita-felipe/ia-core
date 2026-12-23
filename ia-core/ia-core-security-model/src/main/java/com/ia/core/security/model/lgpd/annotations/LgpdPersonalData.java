@@ -62,6 +62,23 @@ public @interface LgpdPersonalData {
   boolean pseudonymized() default false;
 
   /**
+   * Estratégia de mascaramento para exibição do dado pessoal.
+   * <p>
+   * O mascaramento é aplicado nas bordas de saída: listagens Vaadin, respostas
+   * REST de listagem e JSON da trilha de auditoria. O valor persistido, o
+   * formulário de edição e as requisições de escrita permanecem completos.
+   * <p>
+   * O default é {@link MaskType#NONE}: nenhum DTO existente muda de
+   * comportamento sem adoção explícita. Apenas valores {@code String} são
+   * mascarados nesta versão; campos anotados de outros tipos são ignorados
+   * (com aviso único no log).
+   *
+   * @return estratégia de mascaramento do campo
+   * @see MaskType
+   */
+  MaskType mask() default MaskType.NONE;
+
+  /**
    * Categorias de dados pessoais para classificação LGPD.
    */
   enum Category {

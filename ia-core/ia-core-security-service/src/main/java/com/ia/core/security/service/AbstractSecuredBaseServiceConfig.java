@@ -10,12 +10,12 @@ import com.ia.core.service.AbstractBaseServiceConfig;
 import com.ia.core.service.dto.DTO;
 import com.ia.core.service.mapper.Mapper;
 import com.ia.core.service.mapper.SearchRequestMapper;
-import com.ia.core.service.repository.BaseEntityRepository;
 import com.ia.core.service.translator.Translator;
 import lombok.Getter;
 import org.springframework.context.ApplicationEventPublisher;
 
 import java.io.Serializable;
+import com.ia.core.service.port.RepositoryPort;
 
 /**
  * Configuração do serviço seguro. Estende {@link AbstractBaseServiceConfig}
@@ -79,7 +79,7 @@ public class AbstractSecuredBaseServiceConfig<T extends Serializable, D extends 
      * @param contextBuilder       Builder para criar contextos de auditoria
      * @param eventPublisher       Publicador de eventos (opcional)
      */
-    public AbstractSecuredBaseServiceConfig(BaseEntityRepository<T> repository,
+    public AbstractSecuredBaseServiceConfig(RepositoryPort<T, Long> repository,
                                             Mapper<T, D> mapper,
                                             SearchRequestMapper searchRequestMapper,
                                             Translator translator,

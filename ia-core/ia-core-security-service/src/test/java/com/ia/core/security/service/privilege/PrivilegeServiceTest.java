@@ -34,7 +34,7 @@ class PrivilegeServiceTest {
     private PrivilegeServiceConfig config;
 
     @Mock
-    private PrivilegeRepository repository;
+    private com.ia.core.security.service.privilege.port.PrivilegeRepositoryPort repository;
 
     @Mock
     private PrivilegeMapper privilegeMapper;
@@ -187,13 +187,13 @@ class PrivilegeServiceTest {
     class GetRepositoryTests {
 
         @Test
-        @DisplayName("Should return repository cast to PrivilegeRepository")
+        @DisplayName("Should return repository as PrivilegeRepositoryPort")
         void shouldReturnRepositoryCastToPrivilegeRepository() {
             // Given
             when(config.getRepository()).thenReturn(repository);
 
             // When
-            PrivilegeRepository result = service.getRepository();
+            com.ia.core.security.service.privilege.port.PrivilegeRepositoryPort result = service.getRepository();
 
             // Then
             assertThat(result).isEqualTo(repository);

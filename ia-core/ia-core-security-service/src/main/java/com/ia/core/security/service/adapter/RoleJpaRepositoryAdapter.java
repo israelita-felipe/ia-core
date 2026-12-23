@@ -7,7 +7,6 @@ import org.springframework.boot.autoconfigure.condition.ConditionalOnClass;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Component;
 
-import java.util.List;
 import java.util.Optional;
 
 /**
@@ -66,5 +65,10 @@ public class RoleJpaRepositoryAdapter implements RoleRepositoryPort {
      */
     public RoleRepository getJpaRepository() {
         return jpaRepository;
+    }
+
+    @Override
+    public Optional<Role> findByName(String name) {
+        return jpaRepository.findByName(name);
     }
 }

@@ -2,7 +2,6 @@ package com.ia.core.security.view.manager;
 
 import com.ia.core.security.service.model.authorization.CoreSecurityAuthorizationManager;
 import com.ia.core.service.dto.DTO;
-import com.ia.core.view.client.DefaultBaseClient;
 import com.ia.core.view.manager.DefaultBaseManager;
 import java.io.Serializable;
 
@@ -25,12 +24,6 @@ public abstract class DefaultSecuredViewBaseManager<D extends DTO<? extends Seri
         super(config);
     }
 
-
-    @SuppressWarnings("unchecked")
-    @Override
-    public DefaultBaseClient<D> getClient() {
-        return super.getClient();
-    }
 
   @Override
   public CoreSecurityAuthorizationManager getAuthorizationManager() {

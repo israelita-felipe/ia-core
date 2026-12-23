@@ -115,6 +115,11 @@ public class UserPageView
     viewAudit(object);
   }
 
+  /**
+   * Abre o histórico de auditoria do usuário.
+   *
+   * @param object usuário selecionado
+   */
   public void viewAuditAction(UserDTO object) {
     try {
       if (canViewAudit(object)) {

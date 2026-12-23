@@ -6,6 +6,7 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
 import java.util.List;
+import com.ia.core.security.model.privilege.PrivilegeType;
 
 /**
  * Repositório para acesso a dados de privilege.
@@ -55,4 +56,5 @@ public interface PrivilegeRepository
         ")")
     List<String> loadAllContextValueByUserName(@Param("userCode") String userCode, @Param("contextName") String contextName);
 
+    List<Privilege> findByType(PrivilegeType type);
 }

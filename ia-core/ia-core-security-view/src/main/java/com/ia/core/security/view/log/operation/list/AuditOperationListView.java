@@ -79,6 +79,12 @@ public class AuditOperationListView
     setDetailsVisibleOnClick(true);
   }
 
+  /**
+   * Cria a view de detalhes de um log de operação.
+   *
+   * @param log log a detalhar
+   * @return view de detalhes
+   */
   protected LogOperationFormView createDetails(LogOperationDTO log) {
     LogOperationFormViewModel logOperationFormViewModel = getViewModel()
         .getLogOperationFormViewModel();

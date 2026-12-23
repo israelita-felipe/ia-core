@@ -45,6 +45,9 @@ public class RolePrivilegeFormViewModel
             config.getPrivilegeManager()));
     }
 
+    /**
+     * @return privilégio associado à role
+     */
     public PrivilegeDTO getPrivilege() {
         RolePrivilegeDTO model = getModel();
         if (model == null) {
@@ -63,6 +66,9 @@ public class RolePrivilegeFormViewModel
                 PrivilegeOperationDTO::getId);
     }
 
+    /**
+     * @return operações do privilégio
+     */
     public Collection<PrivilegeOperationDTO> getPrivilegeOperations() {
         return getModel().getOperations();
     }

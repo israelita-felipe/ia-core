@@ -15,6 +15,12 @@ import org.springframework.stereotype.Component;
 
 import java.util.List;
 
+/**
+ * Provedor de contexto de autorização para consultas de {@link com.ia.core.security.model.role.Role}.
+ *
+ * @author Israel Araújo
+ * @since 1.0.0
+ */
 @Component
 public class RoleContextProvider extends AbstractContextProvider<Role, RoleDTO> {
 

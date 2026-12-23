@@ -3,7 +3,7 @@ package com.ia.core.security.service.privilege.port;
 import com.ia.core.security.model.privilege.Privilege;
 import com.ia.core.service.port.RepositoryPort;
 import java.util.List;
-import java.util.Optional;
+import com.ia.core.security.model.privilege.PrivilegeType;
 
 /**
  * Porta de persistência para Privilege.
@@ -17,4 +17,7 @@ import java.util.Optional;
  */
 public interface PrivilegeRepositoryPort extends RepositoryPort<Privilege, Long> {
 
+    List<Privilege> findByType(PrivilegeType type);
+
+  boolean existsByName(String name);
 }

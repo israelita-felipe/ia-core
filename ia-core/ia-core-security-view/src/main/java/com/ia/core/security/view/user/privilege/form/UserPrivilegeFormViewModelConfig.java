@@ -34,6 +34,9 @@ public class UserPrivilegeFormViewModelConfig
         this.privileManager = privileManager;
     }
 
+    /**
+     * @return gerenciador de privilégios
+     */
     public PrivilegeManager getPrivilegeManager() {
         return privileManager;
     }

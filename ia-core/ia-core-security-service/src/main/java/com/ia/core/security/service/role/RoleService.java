@@ -1,24 +1,20 @@
 package com.ia.core.security.service.role;
 
 import com.ia.core.model.filter.SearchRequest;
-import com.ia.core.model.specification.SearchSpecification;
 import com.ia.core.security.model.role.Role;
 import com.ia.core.security.service.CrudSecuredBaseService;
 import com.ia.core.security.service.model.role.RoleDTO;
 import com.ia.core.security.service.model.role.RoleTranslator;
 import com.ia.core.security.service.model.role.RoleUseCase;
 import com.ia.core.security.service.model.user.UserRoleDTO;
-import com.ia.core.service.dto.DTO;
 import com.ia.core.service.dto.request.SearchRequestDTO;
 import com.ia.core.service.exception.ServiceException;
 import org.springframework.ai.tool.annotation.Tool;
 import org.springframework.ai.tool.annotation.ToolParam;
 import org.springframework.data.domain.Page;
-import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.util.Objects;
-import java.util.UUID;
 import java.util.stream.Collectors;
 
 /**
@@ -74,6 +70,12 @@ public class RoleService
      * @param requestDTO {@link SearchRequest}
      * @return {@link Page} de dados do tipo <T>
      */
+    /**
+     * Lista os usuários e suas roles.
+     *
+     * @param requestDTO filtros, paginação e ordenação da busca
+     * @return página de vínculos usuário-role
+     */
     @Tool(description = "Lista todos os usuários associados a roles com paginação. " +
         "Retorna uma página contendo UserRoleDTO com informações sobre usuários e suas roles. " +
         "Suporta filtros e paginação para controlar o conjunto de resultados. " +
@@ -94,13 +96,8 @@ public class RoleService
                         && filter.getOperator() != null)
                     .collect(Collectors.toList()));
             }
-            // cria a especificação
-            SearchSpecification<Role> specification = new SearchSpecification<>(request);
-            // cria a paginação
-            Pageable pageable = SearchSpecification
-                .getPageable(request.getPage(), request.getSize());
-            // realiza a busca convertendo para o dto.
-            return getRepository().findAll(specification, pageable)
+            // realiza a busca convertendo para o dto (porta neutra).
+            return getRepository().findAll(request)
                 .map(getConfig().getUserRoleMapper()::toDTO);
         }
         return Page.empty();

@@ -15,12 +15,12 @@ import org.springframework.stereotype.Component;
 public class LgpdAutomatedDecisionRule {
 
   /**
-   * Valida se uma decisão automatizada atende aos requisitos da LGPD.
+   * Executa validate.
    *
-   * @param affectsInterests se a decisão afeta interesses do titular
-   * @param hasHumanReview   se há revisão humana disponível
-   * @param hasCriteria      se os critérios são explicados
-   * @return ValidationResult com o resultado
+   * @param affectsInterests parâmetro affectsInterests
+   * @param hasHumanReview parâmetro hasHumanReview
+   * @param hasCriteria parâmetro hasCriteria
+   * @return validate
    */
   public ValidationResult validate(boolean affectsInterests, boolean hasHumanReview, boolean hasCriteria) {
     ValidationResult result = new ValidationResult();
@@ -36,19 +36,13 @@ public class LgpdAutomatedDecisionRule {
     return result;
   }
 
-  public static class ValidationResult {
-    private final java.util.List<String> violations = new java.util.ArrayList<>();
 
-    public void addViolation(String message) {
-      violations.add(message);
-    }
-
-    public java.util.List<String> getViolations() {
-      return violations;
-    }
-
-    public boolean isValid() {
-      return violations.isEmpty();
-    }
+  /**
+   * Alias de compatibilidade da API anterior.
+   *
+   * @deprecated use {@link LgpdRuleValidationResult}.
+   */
+  @Deprecated
+  public static class ValidationResult extends LgpdRuleValidationResult {
   }
 }

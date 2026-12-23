@@ -2,6 +2,8 @@ package com.ia.core.security.service.model.lgpd;
 
 import com.ia.core.service.dto.entity.AbstractBaseEntityDTO;
 import com.ia.core.service.dto.request.SearchRequestDTO;
+import com.ia.core.security.model.lgpd.annotations.LgpdLegalBasis;
+import com.ia.core.security.model.lgpd.annotations.LgpdPersonalData;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 import lombok.AllArgsConstructor;
@@ -26,6 +28,7 @@ import java.time.LocalDateTime;
 @SuperBuilder(toBuilder = true)
 @NoArgsConstructor
 @AllArgsConstructor
+@LgpdLegalBasis(LgpdLegalBasis.LawfulBasis.CONSENT)
 public class ConsentResponseDTO
     extends AbstractBaseEntityDTO<Serializable> {
     /**
@@ -37,6 +40,7 @@ public class ConsentResponseDTO
      * Identificador do titular de dados.
      */
     @NotBlank(message = LgpdTranslator.VALIDATION.DATA_SUBJECT_ID_REQUIRED)
+    @LgpdPersonalData(description = "Identificador do titular", category = LgpdPersonalData.Category.IDENTIFICATION)
     private String dataSubjectId;
 
     /**

@@ -124,6 +124,9 @@ public class JwtCoreManager
         return token;
     }
 
+    /**
+     * @return claim functionalities key
+     */
     public String getClaimFunctionalitiesKey() {
         return JwtUtil.CLAIM_FUNCTIONALITIES_KEY;
     }

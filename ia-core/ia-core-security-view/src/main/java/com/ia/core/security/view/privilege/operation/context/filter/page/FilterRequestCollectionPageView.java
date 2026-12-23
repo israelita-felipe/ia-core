@@ -3,11 +3,8 @@ package com.ia.core.security.view.privilege.operation.context.filter.page;
 import com.ia.core.security.view.privilege.operation.context.filter.form.FilterRequestCollectionFormView;
 import com.ia.core.security.view.privilege.operation.context.filter.list.FilterRequestCollectionListView;
 import com.ia.core.service.dto.filter.FilterRequestDTO;
-import com.ia.core.view.components.dialog.confirm.ConfirmDialogViewFactory;
 import com.ia.core.view.components.page.CollectionPageView;
 import com.ia.core.view.components.page.viewModel.ICollectionPageViewModel;
-import com.ia.core.view.help.dialog.HelpDialogViewFactory;
-import com.ia.core.view.utils.ReportUtils;
 import com.ia.core.view.components.dialog.factory.ViewFactory;
 
 /**

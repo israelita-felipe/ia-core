@@ -54,6 +54,9 @@ public class PrivilegeOperationFormViewModel
                 PrivilegeOperationContextDTO::getId);
     }
 
+    /**
+     * @return contextos da operação de privilégio
+     */
     public Collection<PrivilegeOperationContextDTO> getPrivilegeOperationContexts() {
         return getModel().getContext();
     }

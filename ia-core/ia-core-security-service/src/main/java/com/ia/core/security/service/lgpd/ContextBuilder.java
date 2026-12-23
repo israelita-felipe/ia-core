@@ -2,7 +2,6 @@ package com.ia.core.security.service.lgpd;
 
 import com.ia.core.model.operation.OperationType;
 import com.ia.core.security.service.log.operation.UserDetailsConsumer;
-import com.ia.core.service.dto.DTO;
 
 import java.io.Serializable;
 

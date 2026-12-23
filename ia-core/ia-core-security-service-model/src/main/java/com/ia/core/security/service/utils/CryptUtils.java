@@ -12,6 +12,7 @@ import javax.crypto.NoSuchPaddingException;
 import javax.crypto.spec.IvParameterSpec;
 import java.nio.ByteBuffer;
 import java.nio.charset.StandardCharsets;
+import java.security.GeneralSecurityException;
 import java.security.InvalidAlgorithmParameterException;
 import java.security.InvalidKeyException;
 import java.security.NoSuchAlgorithmException;
@@ -86,11 +87,26 @@ public class CryptUtils {
             IvParameterSpec ivParameterSpec = new IvParameterSpec(ivBytes);
             SecretKey key = getKeyFromPassword(SECRET_KEY, salt);
             return decrypt(ALGORITHM, encryptedBytes, key, ivParameterSpec);
-        } catch (Exception e) {
+        } catch (GeneralSecurityException | IllegalArgumentException e) {
             throw new RuntimeException(e.getLocalizedMessage(), e);
         }
     }
 
+    /**
+     * Descriptografa bytes com o algoritmo, a chave e o IV informados.
+     *
+     * @param algorithm  algoritmo de cifra
+     * @param cipherText texto cifrado
+     * @param key        chave secreta
+     * @param iv         vetor de inicialização
+     * @return texto em claro
+     * @throws NoSuchPaddingException             se o padding não existir
+     * @throws NoSuchAlgorithmException           se o algoritmo não existir
+     * @throws InvalidAlgorithmParameterException se o IV for inválido
+     * @throws InvalidKeyException                se a chave for inválida
+     * @throws BadPaddingException                se o padding for inválido
+     * @throws IllegalBlockSizeException          se o tamanho do bloco for inválido
+     */
     public static String decrypt(String algorithm, byte[] cipherText,
                                  SecretKey key, IvParameterSpec iv)
         throws NoSuchPaddingException, NoSuchAlgorithmException,
@@ -125,11 +141,26 @@ public class CryptUtils {
             System.arraycopy(ivBytes, 0, combined, 0, 16);
             System.arraycopy(encrypted, 0, combined, 16, encrypted.length);
             return Base64.getEncoder().encodeToString(combined);
-        } catch (Exception e) {
+        } catch (GeneralSecurityException | IllegalArgumentException e) {
             throw new RuntimeException(e.getLocalizedMessage(), e);
         }
     }
 
+    /**
+     * Criptografa bytes com o algoritmo, a chave e o IV informados.
+     *
+     * @param algorithm algoritmo de cifra
+     * @param input     bytes em claro
+     * @param key       chave secreta
+     * @param iv        vetor de inicialização
+     * @return bytes cifrados
+     * @throws NoSuchAlgorithmException           se o algoritmo não existir
+     * @throws NoSuchPaddingException             se o padding não existir
+     * @throws InvalidKeyException                se a chave for inválida
+     * @throws InvalidAlgorithmParameterException se o IV for inválido
+     * @throws IllegalBlockSizeException          se o tamanho do bloco for inválido
+     * @throws BadPaddingException                se o padding for inválido
+     */
     public static byte[] encrypt(String algorithm, byte[] input,
                                  SecretKey key, IvParameterSpec iv)
         throws NoSuchAlgorithmException, NoSuchPaddingException,
@@ -152,6 +183,15 @@ public class CryptUtils {
         return iv;
     }
 
+    /**
+     * Deriva uma chave AES a partir de senha e salt (PBKDF2WithHmacSHA256).
+     *
+     * @param password senha
+     * @param salt     salt
+     * @return chave secreta derivada
+     * @throws NoSuchAlgorithmException se o algoritmo não existir
+     * @throws InvalidKeySpecException  se a especificação da chave for inválida
+     */
     public static SecretKey getKeyFromPassword(String password, String salt)
         throws NoSuchAlgorithmException, InvalidKeySpecException {
 
@@ -248,7 +288,7 @@ public class CryptUtils {
             SecretKeySpec key = new SecretKeySpec(decoded, "AES");
             byte[] encrypted = encryptGcm(plaintext.getBytes(StandardCharsets.UTF_8), key);
             return Base64.getEncoder().encodeToString(encrypted);
-        } catch (Exception e) {
+        } catch (GeneralSecurityException | IllegalArgumentException e) {
             throw new RuntimeException("Falha ao criptografar dados LGPD", e);
         }
     }
@@ -292,7 +332,7 @@ public class CryptUtils {
             cipher.init(Cipher.DECRYPT_MODE, key, spec);
             byte[] plaintext = cipher.doFinal(ciphertextAndTag);
             return new String(plaintext, StandardCharsets.UTF_8);
-        } catch (Exception e) {
+        } catch (GeneralSecurityException | IllegalArgumentException e) {
             throw new IllegalArgumentException("Falha ao descriptografar dados LGPD", e);
         }
     }
@@ -330,9 +370,9 @@ public class CryptUtils {
      * @param plaintext dados em claro
      * @param key       chave secreta
      * @return dados criptografados (IV + ciphertext + authTag)
-     * @throws Exception se ocorrer falha na criptografia
+     * @throws GeneralSecurityException se ocorrer falha na criptografia
      */
-    private static byte[] encryptGcm(byte[] plaintext, SecretKeySpec key) throws Exception {
+    private static byte[] encryptGcm(byte[] plaintext, SecretKeySpec key) throws GeneralSecurityException {
         byte[] iv = new byte[IV_LENGTH];
         SECURE_RANDOM.nextBytes(iv);
         Cipher cipher = Cipher.getInstance("AES/GCM/NoPadding");

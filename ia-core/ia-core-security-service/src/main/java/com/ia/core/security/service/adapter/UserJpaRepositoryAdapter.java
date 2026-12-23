@@ -7,8 +7,8 @@ import org.springframework.boot.autoconfigure.condition.ConditionalOnClass;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Component;
 
-import java.util.List;
 import java.util.Optional;
+import java.util.List;
 
 /**
  * Adaptador JPA para UserRepositoryPort.
@@ -67,4 +67,24 @@ public class UserJpaRepositoryAdapter implements UserRepositoryPort {
     public UserRepository getJpaRepository() {
         return jpaRepository;
     }
+
+    @Override
+    public Optional<User> findByUserName(String userName) {
+        return jpaRepository.findByUserName(userName);
+    }
+
+    @Override
+    public List<User> findAtivos() {
+        return jpaRepository.findByEnabledTrue();
+    }
+
+    @Override
+    public boolean existsByUserCode(String userCode) {
+        return jpaRepository.existsByUserCode(userCode);
+    }
+
+  @Override
+  public Optional<User> findByUserCode(String userCode) {
+    return jpaRepository.findByUserCode(userCode);
+  }
 }

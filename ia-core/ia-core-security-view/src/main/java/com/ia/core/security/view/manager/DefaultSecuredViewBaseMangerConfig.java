@@ -2,7 +2,7 @@ package com.ia.core.security.view.manager;
 
 import com.ia.core.security.service.model.authorization.CoreSecurityAuthorizationManager;
 import com.ia.core.service.dto.DTO;
-import com.ia.core.view.client.BaseClient;
+import com.ia.core.service.usecase.CrudUseCase;
 import com.ia.core.view.manager.DefaultBaseManagerConfig;
 import lombok.Getter;
 
@@ -25,9 +25,13 @@ public class DefaultSecuredViewBaseMangerConfig<D extends DTO<? extends Serializ
   private final CoreSecurityAuthorizationManager authorizationManager;
 
 
-  public DefaultSecuredViewBaseMangerConfig(BaseClient<D> client,
+  /**
+   * @param useCase              caso de uso de comunicação
+   * @param authorizationManager gestor de autorizações
+   */
+  public DefaultSecuredViewBaseMangerConfig(CrudUseCase<D> useCase,
                                              CoreSecurityAuthorizationManager authorizationManager) {
-    super(client);
+    super(useCase);
     this.authorizationManager = authorizationManager;
   }
 }

@@ -13,6 +13,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
 import java.util.List;
+import com.ia.core.security.service.lgpd.port.LgpdAuditAccessRepositoryPort;
 
 /**
  * Serviço para auditoria de operações de tratamento de dados pessoais conforme
@@ -46,8 +47,8 @@ public class LgpdAuditService
     }
 
     @Override
-    public LgpdAuditAccessRepository getRepository() {
-        return (LgpdAuditAccessRepository) getConfig().getRepository();
+    public LgpdAuditAccessRepositoryPort getRepository() {
+        return (LgpdAuditAccessRepositoryPort) getConfig().getRepository();
     }
 
     @Override
@@ -125,15 +126,20 @@ public class LgpdAuditService
      * ({@link LgpdAuditAccess}) correlacionado ao {@code logOperationId} já
      * gravado pela trilha técnica genérica ({@link LogOperationHandler}).
      * <p>
-     * O registro só é gravado quando o valor auditado ({@code newValue} ou, em
-     * exclusões, {@code oldValue}) possui campos ou tipo anotados com
-     * {@code @LgpdPersonalData} ou {@code @LgpdLegalBasis}; caso contrário,
-     * retorna {@code null} sem escrever nada.
+     * O registro só é gravado quando a classe auditável do contexto possui
+     * campos ou tipo anotados com {@code @LgpdPersonalData} ou
+     * {@code @LgpdLegalBasis}; caso contrário, retorna {@code null} sem escrever
+     * nada. A classe auditável é resolvida por
+     * {@link AuditContext#resolveAuditClass()}: instância em
+     * {@code newValue}/{@code oldValue} ou {@code entityType} (canonical name)
+     * em leituras, onde não há instância do DTO.
      * <p>
      * O DTO é montado a partir do contexto e persistido pelo fluxo padrão do
      * serviço ({@code save(dto)}), na mesma transação da modificação auditada,
      * sem criar um novo log genérico (evita log duplicado e garante atomicidade
-     * com a entidade).
+     * com a entidade). Em leituras, é chamado pela
+     * {@link LgpdReadAuditService} dentro de uma transação própria
+     * ({@code REQUIRES_NEW}), pois a consulta original é somente leitura.
      *
      * @param context contexto de auditoria com os valores antes/depois da operação
      * @return registro LGPD persistido, ou {@code null} quando não há tratamento
@@ -145,26 +151,26 @@ public class LgpdAuditService
             throw new IllegalArgumentException("AuditContext não pode ser nulo");
         }
 
-        // Usa newValue como referência principal (entidade inserida/atualizada)
-        // ou oldValue (entidade excluída)
-        Object dto = context.getNewValue() != null ? context.getNewValue() : context.getOldValue();
-        if (dto == null) {
+        // Resolve a classe auditável: newValue (inserção/atualização), oldValue
+        // (exclusão) ou entityType em leituras (sem instância do DTO).
+        Class<?> auditClass = context.resolveAuditClass();
+        if (auditClass == null) {
             return null;
         }
 
-        LgpdAnnotationScanner.ScanResult scan = LgpdAnnotationScanner.scan(dto.getClass());
+        LgpdAnnotationScanner.ScanResult scan = LgpdAnnotationScanner.scan(auditClass);
         if (!scan.personalData() && !scan.legalBasis()) {
             return null;
         }
 
         String legalBasis = context.getLegalBasis();
         if (legalBasis == null || legalBasis.isBlank()) {
-            legalBasis = inferLegalBasis(dto);
+            legalBasis = inferLegalBasis(auditClass);
         }
 
         String dataAffected = context.getDataAffected();
         if (dataAffected == null || dataAffected.isBlank()) {
-            dataAffected = dto.getClass().getSimpleName();
+            dataAffected = auditClass.getSimpleName();
         }
 
         String executionContext = context.getExecutionContext();
@@ -203,11 +209,11 @@ public class LgpdAuditService
     }
 
     /**
-     * Infere a base legal LGPD a partir da anotação {@code @LgpdLegalBasis} do
-     * valor auditado; quando ausente, usa {@code LEGITIMATE_INTEREST}.
+     * Infere a base legal LGPD a partir da anotação {@code @LgpdLegalBasis} da
+     * classe auditada; quando ausente, usa {@code LEGITIMATE_INTEREST}.
      */
-    private String inferLegalBasis(Object dto) {
-        return LgpdAnnotationScanner.findLegalBasis(dto.getClass())
+    private String inferLegalBasis(Class<?> auditClass) {
+        return LgpdAnnotationScanner.findLegalBasis(auditClass)
             .orElse("LEGITIMATE_INTEREST");
     }
 

@@ -5,13 +5,13 @@ import com.ia.core.security.service.CrudSecuredBaseService.CrudSecuredBaseServic
 import com.ia.core.security.service.lgpd.LgpdAuditHandler;
 import com.ia.core.security.service.lgpd.AuditHandlerChain;
 import com.ia.core.security.service.lgpd.ContextBuilder;
+import com.ia.core.security.service.context.ContextRegistry;
 import com.ia.core.security.service.log.operation.LogOperationService;
 import com.ia.core.security.service.authorization.CoreAuthorizationManager;
 import com.ia.core.security.service.model.privilege.PrivilegeDTO;
 import com.ia.core.security.service.user.UserPrivilegeMapper;
 import com.ia.core.service.mapper.Mapper;
 import com.ia.core.service.mapper.SearchRequestMapper;
-import com.ia.core.service.repository.BaseEntityRepository;
 import com.ia.core.service.translator.Translator;
 import com.ia.core.service.validators.IServiceValidator;
 import lombok.Getter;
@@ -19,6 +19,7 @@ import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
+import com.ia.core.security.service.privilege.port.PrivilegeRepositoryPort;
 
 /**
  * Classe que representa as configurações para privilege service.
@@ -34,6 +35,11 @@ public class PrivilegeServiceConfig
     extends CrudSecuredBaseServiceConfig<Privilege, PrivilegeDTO> {
     @Getter
     private final UserPrivilegeMapper userPrivilegeMapper;
+    /**
+     * Registro dos provedores de contexto.
+     */
+    @Getter
+    private final ContextRegistry contextRegistry;
 
 
     /**
@@ -49,6 +55,7 @@ public class PrivilegeServiceConfig
      * @param auditHandlerChain    cadeia de handlers de auditoria
      * @param iServiceValidators   lista de validadores
      * @param eventPublisher       publicador de eventos de aplicação
+     * @param contextRegistry      registro dos provedores de contexto
      */
     /**
      * Construtor completo para configuração do serviço seguro.
@@ -65,8 +72,9 @@ public class PrivilegeServiceConfig
      * @param iServiceValidators   lista de validadores
      * @param eventPublisher       publicador de eventos de aplicação
      */
-    public PrivilegeServiceConfig(BaseEntityRepository<Privilege> repository, Mapper<Privilege, PrivilegeDTO> mapper, SearchRequestMapper searchRequestMapper, Translator translator, CoreAuthorizationManager authorizationManager, LogOperationService logOperationService, LgpdAuditHandler lgpdAuditHandler, AuditHandlerChain auditHandlerChain, ContextBuilder contextBuilder, List<IServiceValidator<PrivilegeDTO>> iServiceValidators, ApplicationEventPublisher eventPublisher, UserPrivilegeMapper userPrivilegeMapper) {
+    public PrivilegeServiceConfig(PrivilegeRepositoryPort repository, Mapper<Privilege, PrivilegeDTO> mapper, SearchRequestMapper searchRequestMapper, Translator translator, CoreAuthorizationManager authorizationManager, LogOperationService logOperationService, LgpdAuditHandler lgpdAuditHandler, AuditHandlerChain auditHandlerChain, ContextBuilder contextBuilder, List<IServiceValidator<PrivilegeDTO>> iServiceValidators, ApplicationEventPublisher eventPublisher, UserPrivilegeMapper userPrivilegeMapper, ContextRegistry contextRegistry) {
         super(repository, mapper, searchRequestMapper, translator, authorizationManager, logOperationService, lgpdAuditHandler, auditHandlerChain, contextBuilder, iServiceValidators, eventPublisher);
         this.userPrivilegeMapper = userPrivilegeMapper;
+        this.contextRegistry = contextRegistry;
     }
 }

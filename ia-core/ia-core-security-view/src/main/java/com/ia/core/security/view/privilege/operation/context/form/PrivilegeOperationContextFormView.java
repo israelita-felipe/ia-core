@@ -6,7 +6,6 @@ import com.ia.core.security.view.privilege.operation.context.filter.page.FilterR
 import com.ia.core.service.dto.filter.FilterRequestDTO;
 import com.ia.core.view.components.dialog.confirm.ConfirmDialogViewFactory;
 import com.ia.core.view.components.dialog.exception.ExceptionDialogViewFactory;
-import com.ia.core.view.components.dialog.exception.ExceptionViewFactory;
 import com.ia.core.view.components.dialog.factory.ViewFactory;
 import com.ia.core.view.components.dialog.frame.FrameDialogViewFactory;
 import com.ia.core.view.components.dialog.information.InformationDialogViewFactory;

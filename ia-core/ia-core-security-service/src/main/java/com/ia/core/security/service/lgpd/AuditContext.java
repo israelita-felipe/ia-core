@@ -3,9 +3,18 @@ package com.ia.core.security.service.lgpd;
 import com.ia.core.model.operation.OperationType;
 import com.ia.core.security.service.log.operation.UserDetailsKeys;
 
+import lombok.Getter;
+import lombok.Setter;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 import java.io.Serializable;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Map;
+import java.util.Optional;
+import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
@@ -25,7 +34,39 @@ import java.util.concurrent.ConcurrentHashMap;
  * @author Israel Araújo
  * @since 1.0.0
  */
+@Getter
+@Setter
 public class AuditContext<D extends Serializable> {
+
+    private static final Logger log = LoggerFactory.getLogger(AuditContext.class);
+
+    /**
+     * Cache de resolução de classes auditáveis por {@code entityType}
+     * (canonical name). Entradas vazias representam tipos desconhecidos.
+     */
+    private static final ConcurrentHashMap<String, Optional<Class<?>>> AUDIT_CLASS_CACHE =
+        new ConcurrentHashMap<>();
+
+    /**
+     * Nomes de tipos já avisados como desconhecidos, para que o WARN apareça
+     * uma única vez por tipo.
+     */
+    private static final Set<String> WARNED_UNKNOWN_TYPES = ConcurrentHashMap.newKeySet();
+
+    /**
+     * Escopo da leitura auditada: item único ({@code find}) ou listagem
+     * ({@code findAll}).
+     */
+    public enum ReadScope {
+        /**
+         * Leitura de um item único.
+         */
+        ITEM,
+        /**
+         * Leitura de uma página/listagem.
+         */
+        LIST
+    }
 
     private String userName;
     private String userCode;
@@ -45,17 +86,88 @@ public class AuditContext<D extends Serializable> {
     private D oldValue;
     private D newValue;
     private Map<String, Object> userDetails = new ConcurrentHashMap<>();
+    /**
+     * Escopo da leitura auditada ({@code ITEM}/{@code LIST}); nulo nas
+     * operações de escrita.
+     */
+    private ReadScope readScope;
+    /**
+     * Identificadores dos registros afetados pela leitura (limitados pela
+     * configuração de auditoria de leitura), nunca valores de campos.
+     */
+    private List<Long> affectedIds = new ArrayList<>();
 
     /**
      * Verifica se o DTO possui campos (ou o tipo) anotados com {@code @LgpdPersonalData}
      * ou {@code @LgpdLegalBasis}, delegando ao {@link LgpdAnnotationScanner}.
      * <p>
-     * Usa {@code newValue} como referência (entidade inserida/atualizada) ou
-     * {@code oldValue} (entidade excluída) para determinar se há dados pessoais.
+     * Usa {@link #resolveAuditClass()} como referência: {@code newValue}
+     * (entidade inserida/atualizada), {@code oldValue} (entidade excluída) ou o
+     * tipo resolvido a partir de {@code entityType} em leituras, onde não há
+     * instância do DTO no contexto.
+     *
+     * @return {@code true} quando a classe auditável possui anotações LGPD
      */
     public boolean hasPersonalDataAnnotations() {
-        D reference = newValue != null ? newValue : oldValue;
-        return reference != null && LgpdAnnotationScanner.hasAny(reference.getClass());
+        Class<?> auditClass = resolveAuditClass();
+        return auditClass != null && LgpdAnnotationScanner.hasAny(auditClass);
+    }
+
+    /**
+     * Resolve a classe auditável do contexto sem depender de uma instância do
+     * DTO.
+     * <p>
+     * Ordem de resolução:
+     * <ol>
+     *   <li>{@code newValue} (entidade inserida/atualizada);</li>
+     *   <li>{@code oldValue} (entidade excluída);</li>
+     *   <li>{@code entityType} como canonical name, via {@link Class#forName(String)}
+     *       com cache concorrente.</li>
+     * </ol>
+     * Em leituras ({@code ITEM}/{@code LIST}) não há instância do DTO no
+     * contexto, por isso o terceiro caso. Um tipo desconhecido retorna
+     * {@code null} (e um WARN único) e nenhum registro LGPD é gerado.
+     *
+     * @return classe auditável, ou {@code null} quando não foi possível resolver
+     */
+    public Class<?> resolveAuditClass() {
+        if (newValue != null) {
+            return newValue.getClass();
+        }
+        if (oldValue != null) {
+            return oldValue.getClass();
+        }
+        if (entityType == null || entityType.isBlank()) {
+            return null;
+        }
+        Optional<Class<?>> cached = AUDIT_CLASS_CACHE.computeIfAbsent(entityType,
+            AuditContext::loadClass);
+        if (cached.isEmpty() && WARNED_UNKNOWN_TYPES.add(entityType)) {
+            log.warn("Tipo auditavel desconhecido para entityType={}: nenhum registro LGPD sera gerado.",
+                entityType);
+        }
+        return cached.orElse(null);
+    }
+
+    private static Optional<Class<?>> loadClass(String entityType) {
+        try {
+            return Optional.of(Class.forName(entityType));
+        } catch (ClassNotFoundException | LinkageError first) {
+            // Canonical name de classe aninhada usa '.' onde o Class.forName
+            // espera '$' (ex.: Outer.Inner). Troca os separadores da direita
+            // para a esquerda até encontrar a classe.
+            String candidate = entityType;
+            int dot = candidate.lastIndexOf('.');
+            while (dot > 0) {
+                candidate = candidate.substring(0, dot) + '$' + candidate.substring(dot + 1);
+                try {
+                    return Optional.of(Class.forName(candidate));
+                } catch (ClassNotFoundException | LinkageError ignored) {
+                    dot = candidate.lastIndexOf('.', dot - 1);
+                }
+            }
+            return Optional.empty();
+        }
     }
 
     /**
@@ -82,130 +194,20 @@ public class AuditContext<D extends Serializable> {
         return value instanceof String s ? s : null;
     }
 
-    // Getters and Setters
-
-    public String getUserName() {
-        return userName;
-    }
-
-    public void setUserName(String userName) {
-        this.userName = userName;
-    }
-
-    public String getUserCode() {
-        return userCode;
-    }
-
-    public void setUserCode(String userCode) {
-        this.userCode = userCode;
-    }
-
-    public String getUserId() {
-        return userId;
-    }
-
-    public void setUserId(String userId) {
-        this.userId = userId;
-    }
-
-    public Object getEntity() {
-        return entity;
-    }
-
-    public void setEntity(Object entity) {
-        this.entity = entity;
-    }
-
-    public OperationType getOperationType() {
-        return operationType;
-    }
-
-    public void setOperationType(OperationType operationType) {
-        this.operationType = operationType;
-    }
-
-    public Long getLogOperationId() {
-        return logOperationId;
-    }
-
-    public void setLogOperationId(Long logOperationId) {
-        this.logOperationId = logOperationId;
-    }
-
-    public boolean isPersonalDataProcessing() {
-        return personalDataProcessing;
-    }
-
-    public void setPersonalDataProcessing(boolean personalDataProcessing) {
-        this.personalDataProcessing = personalDataProcessing;
-    }
-
-    public boolean isLgpdProcessed() {
-        return lgpdProcessed;
-    }
-
-    public void setLgpdProcessed(boolean lgpdProcessed) {
-        this.lgpdProcessed = lgpdProcessed;
-    }
-
-    public Long getEntityId() {
-        return entityId;
-    }
-
-    public void setEntityId(Long entityId) {
-        this.entityId = entityId;
-    }
-
-    public String getEntityType() {
-        return entityType;
-    }
-
-    public void setEntityType(String entityType) {
-        this.entityType = entityType;
-    }
-
-    public String getDataAffected() {
-        return dataAffected;
-    }
-
-    public void setDataAffected(String dataAffected) {
-        this.dataAffected = dataAffected;
-    }
-
-    public String getLegalBasis() {
-        return legalBasis;
-    }
-
-    public void setLegalBasis(String legalBasis) {
-        this.legalBasis = legalBasis;
-    }
-
-    public String getExecutionContext() {
-        return executionContext;
-    }
-
-    public void setExecutionContext(String executionContext) {
-        this.executionContext = executionContext;
-    }
-
-    public String getSourceIp() {
-        return sourceIp;
-    }
-
-    public void setSourceIp(String sourceIp) {
-        this.sourceIp = sourceIp;
-    }
-
-    public LocalDateTime getTimestamp() {
-        return timestamp;
-    }
-
-    public void setTimestamp(LocalDateTime timestamp) {
-        this.timestamp = timestamp;
-    }
-
+    /**
+     * Marca o contexto como já processado pela trilha LGPD.
+     */
     public void markLgpdProcessed() {
         this.lgpdProcessed = true;
+    }
+
+    /**
+     * Define os identificadores afetados pela leitura (nunca nulo).
+     *
+     * @param affectedIds ids afetados
+     */
+    public void setAffectedIds(List<Long> affectedIds) {
+        this.affectedIds = affectedIds != null ? affectedIds : new ArrayList<>();
     }
 
     /**
@@ -217,10 +219,6 @@ public class AuditContext<D extends Serializable> {
         return oldValue;
     }
 
-    public void setOldValue(D oldValue) {
-        this.oldValue = oldValue;
-    }
-
     /**
      * Valor do DTO após a modificação (entidade inserida em INSERT, entidade atualizada em UPDATE).
      * <p>
@@ -228,10 +226,6 @@ public class AuditContext<D extends Serializable> {
      */
     public D getNewValue() {
         return newValue;
-    }
-
-    public void setNewValue(D newValue) {
-        this.newValue = newValue;
     }
 
     /**
@@ -244,6 +238,11 @@ public class AuditContext<D extends Serializable> {
         return userDetails;
     }
 
+    /**
+     * Define o mapa de detalhes do usuário (nunca nulo).
+     *
+     * @param userDetails detalhes do usuário
+     */
     public void setUserDetails(Map<String, Object> userDetails) {
         this.userDetails = userDetails != null ? userDetails : new ConcurrentHashMap<>();
     }

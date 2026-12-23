@@ -6,6 +6,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
+import com.ia.core.security.service.lgpd.port.LgpdForgettablePayloadRepositoryPort;
 
 /**
  * Serviço de agendamento para políticas de retenção de dados pessoais
@@ -23,10 +24,10 @@ import java.util.List;
 public class LgpdRetentionScheduler {
 
   private final LgpdErasureService erasureService;
-  private final LgpdForgettablePayloadRepository payloadRepository;
+  private final LgpdForgettablePayloadRepositoryPort payloadRepository;
 
   public LgpdRetentionScheduler(LgpdErasureService erasureService,
-                                LgpdForgettablePayloadRepository payloadRepository) {
+                                LgpdForgettablePayloadRepositoryPort payloadRepository) {
     this.erasureService = erasureService;
     this.payloadRepository = payloadRepository;
   }

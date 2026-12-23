@@ -1,6 +1,7 @@
 package com.ia.core.security.service.model.user;
 
 import com.ia.core.service.dto.DTO;
+import com.ia.core.security.model.lgpd.annotations.LgpdPersonalData;
 import jakarta.validation.constraints.NotNull;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -29,10 +30,13 @@ public class UserPasswordChangeDTO
   private static final long serialVersionUID = -19560738760061623L;
 
   @NotNull(message = UserTranslator.VALIDATION.PASSWORD_CHANGE_USER_CODE_REQUIRED)
+  @LgpdPersonalData(description = "Codigo do usuario", category = LgpdPersonalData.Category.IDENTIFICATION)
   private String userCode;
   @NotNull(message = UserTranslator.VALIDATION.PASSWORD_CHANGE_OLD_PASSWORD_REQUIRED)
+  @LgpdPersonalData(description = "Credencial de autenticacao", category = LgpdPersonalData.Category.ONLINE)
   private String oldPassword;
   @NotNull(message = UserTranslator.VALIDATION.PASSWORD_CHANGE_NEW_PASSWORD_REQUIRED)
+  @LgpdPersonalData(description = "Credencial de autenticacao", category = LgpdPersonalData.Category.ONLINE)
   private String newPassword;
 
   @Override

@@ -6,6 +6,14 @@ import org.springframework.data.domain.Page;
 
 import java.util.List;
 
+/**
+ * Provedor de contexto de autorização.
+ * <p>
+ * Define o nome do contexto e os filtros que podem ser aplicados a ele.
+ *
+ * @author Israel Araújo
+ * @since 1.0.0
+ */
 public interface ContextProvider<T> {
     public String getContextName();
 

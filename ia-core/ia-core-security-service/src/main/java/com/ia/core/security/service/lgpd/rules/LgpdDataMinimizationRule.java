@@ -17,11 +17,11 @@ import org.springframework.stereotype.Component;
 public class LgpdDataMinimizationRule {
 
   /**
-   * Valida se os dados coletados atendem ao princípio da minimização.
+   * Executa validate.
    *
-   * @param dataFields campos de dados coletados
-   * @param purpose    finalidade do tratamento
-   * @return ValidationResult com o resultado
+   * @param dataFields parâmetro dataFields
+   * @param purpose parâmetro purpose
+   * @return validate
    */
   public ValidationResult validate(List<String> dataFields, String purpose) {
     ValidationResult result = new ValidationResult();
@@ -38,19 +38,13 @@ public class LgpdDataMinimizationRule {
     return result;
   }
 
-  public static class ValidationResult {
-    private final java.util.List<String> violations = new java.util.ArrayList<>();
 
-    public void addViolation(String message) {
-      violations.add(message);
-    }
-
-    public java.util.List<String> getViolations() {
-      return violations;
-    }
-
-    public boolean isValid() {
-      return violations.isEmpty();
-    }
+  /**
+   * Alias de compatibilidade da API anterior.
+   *
+   * @deprecated use {@link LgpdRuleValidationResult}.
+   */
+  @Deprecated
+  public static class ValidationResult extends LgpdRuleValidationResult {
   }
 }

@@ -76,6 +76,12 @@ public class LoginView
     return formLayout;
   }
 
+  /**
+   * Cria login formulário.
+   *
+   * @param loginI18n parâmetro loginI18n
+   * @return login formulário criado
+   */
   protected LoginForm createLoginForm(LoginI18n loginI18n) {
     this.login = new LoginForm();
     this.login.setI18n(loginI18n);
@@ -88,6 +94,12 @@ public class LoginView
     return this.login;
   }
 
+  /**
+   * Cria o título da tela de login.
+   *
+   * @param titulo texto do título
+   * @return título criado
+   */
   protected H1 createTitulo(String titulo) {
     H1 component = new H1(titulo);
     component.getStyle().setTextAlign(TextAlign.CENTER);
@@ -180,15 +192,28 @@ public class LoginView
   }
 
 
+  /**
+   * Trata a falha de autenticação exibindo erro no formulário.
+   */
   protected void onFail() {
     setError(true);
   }
 
 
+  /**
+   * Trata o sucesso da autenticação.
+   *
+   * @param user usuário autenticado
+   */
   protected void onSuccess(UserDTO user) {
     UI.getCurrent().navigate("/");
   }
 
+  /**
+   * Define o estado de erro do formulário.
+   *
+   * @param value {@code true} para exibir erro
+   */
   protected void setError(boolean value) {
     this.login.setError(value);
   }

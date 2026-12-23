@@ -52,5 +52,19 @@ public interface BaseSecuredService<T extends Serializable, D extends DTO<?>>
      * @return {@link ContextBuilder}
      */
     ContextBuilder getContextBuilder();
+
+    /**
+     * Obtém o suporte à auditoria de acesso de leitura LGPD.
+     * <p>
+     * Implementações sem o suporte (ou serviços fora da hierarquia
+     * {@link AbstractSecuredBaseService}) retornam {@code null} e a leitura
+     * permanece sem auditoria, como antes da change de auditoria de leitura.
+     *
+     * @return {@link com.ia.core.security.service.lgpd.LgpdReadAuditSupport},
+     * ou {@code null} quando indisponível
+     */
+    default com.ia.core.security.service.lgpd.LgpdReadAuditSupport getLgpdReadAuditSupport() {
+        return null;
+    }
 }
 

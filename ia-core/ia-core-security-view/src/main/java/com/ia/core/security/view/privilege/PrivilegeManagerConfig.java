@@ -2,6 +2,7 @@ package com.ia.core.security.view.privilege;
 
 import com.ia.core.security.service.model.authorization.CoreSecurityAuthorizationManager;
 import com.ia.core.security.service.model.privilege.PrivilegeDTO;
+import com.ia.core.security.service.model.privilege.PrivilegeUseCase;
 import com.ia.core.security.view.manager.DefaultSecuredViewBaseMangerConfig;
 import org.springframework.stereotype.Component;
 
@@ -19,11 +20,12 @@ public class PrivilegeManagerConfig
   extends DefaultSecuredViewBaseMangerConfig<PrivilegeDTO> {
 
   /**
-   * @param client cliente do serviço
+   * @param useCase              caso de uso de privilégios
+   * @param authorizationManager gestor de autorizações
    */
-  public PrivilegeManagerConfig(PrivilegeClient client,
+  public PrivilegeManagerConfig(PrivilegeUseCase useCase,
                                 CoreSecurityAuthorizationManager authorizationManager) {
-    super(client, authorizationManager);
+    super(useCase, authorizationManager);
   }
 
 }

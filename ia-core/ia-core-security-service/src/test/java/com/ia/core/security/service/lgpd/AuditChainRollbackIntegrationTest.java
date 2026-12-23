@@ -112,7 +112,7 @@ class AuditChainRollbackIntegrationTest {
         @Bean
         LogOperationService logOperationService(LogOperationRepository repository) {
             return new LogOperationService(new LogOperationServiceConfig(
-                repository,
+                new com.ia.core.security.service.log.adapter.LogOperationJpaRepositoryAdapter(repository),
                 Mappers.getMapper(LogOperationMapper.class),
                 mock(SearchRequestMapper.class),
                 mock(Translator.class),
@@ -128,7 +128,7 @@ class AuditChainRollbackIntegrationTest {
         @Bean
         LgpdAuditService lgpdAuditService(LgpdAuditAccessRepository repository) {
             return new LgpdAuditService(new LgpdAuditServiceConfig(
-                repository,
+                new com.ia.core.security.service.lgpd.adapter.LgpdAuditAccessJpaRepositoryAdapter(repository),
                 Mappers.getMapper(LgpdAuditAccessMapper.class),
                 mock(SearchRequestMapper.class),
                 mock(Translator.class),
@@ -157,7 +157,7 @@ class AuditChainRollbackIntegrationTest {
                                           ContextBuilder contextBuilder,
                                           CoreAuthorizationManager authorizationManager) {
             return new PrivilegeService(new PrivilegeServiceConfig(
-                repository,
+                new com.ia.core.security.service.privilege.adapter.PrivilegeJpaRepositoryAdapter(repository),
                 Mappers.getMapper(PrivilegeMapper.class),
                 mock(SearchRequestMapper.class),
                 mock(Translator.class),
@@ -168,7 +168,8 @@ class AuditChainRollbackIntegrationTest {
                 contextBuilder,
                 List.of(),
                 null,
-                mock(UserPrivilegeMapper.class)));
+                mock(UserPrivilegeMapper.class),
+                mock(com.ia.core.security.service.context.ContextRegistry.class)));
         }
 
         @Bean

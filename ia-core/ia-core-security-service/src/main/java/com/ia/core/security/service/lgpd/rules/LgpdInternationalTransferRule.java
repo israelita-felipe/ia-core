@@ -18,12 +18,12 @@ import org.springframework.stereotype.Component;
 public class LgpdInternationalTransferRule {
 
   /**
-   * Valida se uma transferência internacional está conforme a LGPD.
+   * Executa validate.
    *
-   * @param hasAdequacy      se o país tem nível de proteção adequado
-   * @param hasSafeguards    se há garantias contratuais
-   * @param hasExplicitConsent se há consentimento específico do titular
-   * @return ValidationResult com o resultado
+   * @param hasAdequacy parâmetro hasAdequacy
+   * @param hasSafeguards parâmetro hasSafeguards
+   * @param hasExplicitConsent parâmetro hasExplicitConsent
+   * @return validate
    */
   public ValidationResult validate(boolean hasAdequacy, boolean hasSafeguards, boolean hasExplicitConsent) {
     ValidationResult result = new ValidationResult();
@@ -35,19 +35,13 @@ public class LgpdInternationalTransferRule {
     return result;
   }
 
-  public static class ValidationResult {
-    private final java.util.List<String> violations = new java.util.ArrayList<>();
 
-    public void addViolation(String message) {
-      violations.add(message);
-    }
-
-    public java.util.List<String> getViolations() {
-      return violations;
-    }
-
-    public boolean isValid() {
-      return violations.isEmpty();
-    }
+  /**
+   * Alias de compatibilidade da API anterior.
+   *
+   * @deprecated use {@link LgpdRuleValidationResult}.
+   */
+  @Deprecated
+  public static class ValidationResult extends LgpdRuleValidationResult {
   }
 }

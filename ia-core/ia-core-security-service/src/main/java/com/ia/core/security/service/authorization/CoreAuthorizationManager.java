@@ -131,6 +131,9 @@ public abstract class CoreAuthorizationManager
         this.readEnabled.set(readEnabled);
     }
 
+    /**
+     * @return current contexts
+     */
     public HasContext getCurrentContexts() {
         return contextName -> Collections.emptyList();
     }

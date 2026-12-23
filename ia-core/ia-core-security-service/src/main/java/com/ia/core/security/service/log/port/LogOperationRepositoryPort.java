@@ -3,7 +3,7 @@ package com.ia.core.security.service.log.port;
 import com.ia.core.security.model.log.operation.LogOperation;
 import com.ia.core.service.port.RepositoryPort;
 import java.util.List;
-import java.util.Optional;
+import java.time.LocalDateTime;
 
 /**
  * Porta de persistência para LogOperation.
@@ -17,4 +17,6 @@ import java.util.Optional;
  */
 public interface LogOperationRepositoryPort extends RepositoryPort<LogOperation, Long> {
 
+    List<LogOperation> findByUserCode(String userCode);
+    List<LogOperation> findByPeriodo(LocalDateTime inicio, LocalDateTime fim);
 }

@@ -12,6 +12,12 @@ import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.Objects;
+import com.ia.core.security.service.privilege.port.PrivilegeRepositoryPort;
+import com.ia.core.service.dto.filter.FilterRequestDTO;
+import com.ia.core.service.dto.request.SearchRequestDTO;
+import org.springframework.data.domain.Page;
+
+import java.util.Collection;
 
 /**
  * Serviço de negócio para gerenciamento de privilege.
@@ -44,6 +50,11 @@ public class PrivilegeService
    *
    * @return lista de {@link PrivilegeDTO}
    */
+  /**
+   * Executa find all.
+   *
+   * @return find all
+   */
   @TransactionalReadOnly
   @Tool(description = "Lista todos os privilégios do sistema sem verificação de segurança. " +
                      "Retorna uma lista completa de PrivilegeDTO contendo: identificador, nome, descrição " +
@@ -67,6 +78,12 @@ public class PrivilegeService
    *
    * @param name nome do privilégio
    * @return <code>true</code> caso exista privilégio com mesmo nome.
+   */
+  /**
+   * Verifica se existe privilégio com o nome informado.
+   *
+   * @param name nome do privilégio
+   * @return {@code true} se existir
    */
   @Tool(description = "Verifica se existe um privilégio com o nome especificado no sistema. " +
                       "Retorna true se já existir um privilégio com o mesmo nome (case-sensitive), " +
@@ -100,7 +117,17 @@ public class PrivilegeService
   }
 
   @Override
-  public PrivilegeRepository getRepository() {
-    return (PrivilegeRepository) super.getRepository();
+  public PrivilegeRepositoryPort getRepository() {
+    return (PrivilegeRepositoryPort) super.getRepository();
+  }
+
+  @Override
+  public Collection<FilterRequestDTO> getContextFilters(String contextName) {
+    return getConfig().getContextRegistry().getContextFilters(contextName);
+  }
+
+  @Override
+  public Page<?> getContextValues(String contextName, SearchRequestDTO request) {
+    return getConfig().getContextRegistry().getContextValues(contextName, request);
   }
 }

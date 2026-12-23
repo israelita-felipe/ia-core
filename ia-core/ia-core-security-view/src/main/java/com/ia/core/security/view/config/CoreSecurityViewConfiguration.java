@@ -1,5 +1,6 @@
 package com.ia.core.security.view.config;
 
+import com.ia.core.security.service.model.authentication.AuthenticationUseCase;
 import com.ia.core.security.service.model.authentication.JwtUtil;
 import com.ia.core.security.service.model.config.SecurityPropertiesConstants;
 import com.ia.core.security.service.model.functionality.FunctionalityManager;
@@ -8,7 +9,6 @@ import com.ia.core.security.service.model.functionality.HasFunctionality;
 import com.ia.core.security.service.model.privilege.PrivilegeDTO;
 import com.ia.core.security.service.model.user.UserDTO;
 import com.ia.core.security.service.model.user.UserPasswordEncoder;
-import com.ia.core.security.view.authentication.AuthenticationBaseClient;
 import com.ia.core.security.view.authentication.AuthenticationManager;
 import com.ia.core.security.view.authentication.DefaultAuthenticationManager;
 import com.ia.core.security.view.authorization.CoreSecurityViewAuthorizationManager;
@@ -93,12 +93,12 @@ public abstract class CoreSecurityViewConfiguration {
     /**
      * * Configura o serviço de autenticação
      *
-     * @param client {@link AuthenticationBaseClient}
+     * @param useCase {@link AuthenticationUseCase}
      * @return {@link AuthenticationManager}
      */
     @Bean
-    static AuthenticationManager authenticationService(AuthenticationBaseClient client) {
-        return new DefaultAuthenticationManager(client);
+    static AuthenticationManager authenticationService(AuthenticationUseCase useCase) {
+        return new DefaultAuthenticationManager(useCase);
     }
 
     /**

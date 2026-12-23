@@ -3,8 +3,9 @@ package com.ia.core.security.service;
 import com.ia.core.model.BaseEntity;
 import com.ia.core.model.filter.FieldType;
 import com.ia.core.model.filter.SearchRequest;
-import com.ia.core.model.specification.SearchSpecification;
 import com.ia.core.security.model.functionality.Functionality;
+import com.ia.core.security.service.lgpd.LgpdReadAuditSupport;
+import com.ia.core.security.service.lgpd.ReadAuditScope;
 import com.ia.core.security.service.model.functionality.FunctionalityManager;
 import com.ia.core.service.FindBaseService;
 import com.ia.core.service.annotations.TransactionalReadOnly;
@@ -14,7 +15,7 @@ import com.ia.core.service.dto.filter.FilterRequestDTO;
 import com.ia.core.service.dto.filter.OperatorDTO;
 import com.ia.core.service.dto.request.SearchRequestDTO;
 import com.ia.core.service.repository.BaseEntityRepository;
-import org.springframework.data.domain.Pageable;
+import org.springframework.util.ClassUtils;
 
 import java.io.Serializable;
 import java.util.Collections;
@@ -65,16 +66,38 @@ public interface FindSecuredBaseService<T extends Serializable, D extends DTO<?>
                             .collect(Collectors.toList())
                             : null
             );
-            // cria a especificação
-            SearchSpecification<T> specification = new SearchSpecification<>(request);
-            // cria a paginação
-            Pageable pageable = SearchSpecification
-                    .getPageable(request.getPage(), request.getSize());
-            // realiza a busca convertendo para o dto.
-            return getRepository().findAll(specification, pageable)
-                    .map(this::toDTO).stream().findFirst().orElse(null);
+            // UC-090: guarda de leitura — apenas a leitura mais externa audita
+            // (chamadas aninhadas de outros serviços seguros não duplicam).
+            boolean outermostRead = ReadAuditScope.enter();
+            try {
+                // realiza a busca convertendo para o dto (porta neutra).
+                D dto = getRepository().findAll(request)
+                        .map(this::toDTO).stream().findFirst().orElse(null);
+                if (outermostRead && dto != null) {
+                    auditReadItem(dto);
+                }
+                return dto;
+            } finally {
+                ReadAuditScope.close();
+            }
         }
         return null;
+    }
+
+    /**
+     * Registra o acesso de leitura do item na cadeia de auditoria LGPD quando
+     * o suporte está disponível. O retorno da leitura nunca é alterado: falhas
+     * seguem o modo configurado em {@link LgpdReadAuditSupport}.
+     *
+     * @param dto DTO retornado pela leitura
+     */
+    private void auditReadItem(D dto) {
+        LgpdReadAuditSupport support = getLgpdReadAuditSupport();
+        if (support == null) {
+            return;
+        }
+        support.auditItem(ClassUtils.getUserClass(this), dto,
+                getContextBuilder(), getAuditHandlerChain());
     }
 
     /**

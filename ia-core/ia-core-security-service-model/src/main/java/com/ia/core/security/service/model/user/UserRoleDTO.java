@@ -42,6 +42,11 @@ public class UserRoleDTO
     @Default
     private Collection<RolePrivilegeDTO> privileges = new HashSet<>();
 
+    /**
+     * Executa property filters.
+     *
+     * @return property filters
+     */
     public static Set<String> propertyFilters() {
         return Set.of(CAMPOS.NAME);
     }

@@ -1,5 +1,6 @@
 package com.ia.core.security.view.authentication;
 
+import com.ia.core.security.service.model.authentication.AuthenticationUseCase;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 
@@ -10,7 +11,7 @@ import lombok.RequiredArgsConstructor;
  * Classe que representa o gerenciamento de default authentication.
  * <p>
  * Responsável por gerenciar as funcionalidades relacionadas a DefaultAuthenticationManager
- * dentro do sistema.
+ * dentro do sistema, consumindo o {@link AuthenticationUseCase}.
  *
  * @since 1.0
  */
@@ -19,6 +20,6 @@ public class DefaultAuthenticationManager
   implements AuthenticationManager {
 
   @Getter
-  private final AuthenticationBaseClient authenticationClient;
+  private final AuthenticationUseCase authenticationUseCase;
 
 }

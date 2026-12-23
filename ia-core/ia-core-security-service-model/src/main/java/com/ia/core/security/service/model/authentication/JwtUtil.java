@@ -1,15 +1,14 @@
 package com.ia.core.security.service.model.authentication;
 
-import com.ia.core.security.service.model.config.SecurityPropertiesConstants;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.ExpiredJwtException;
+import io.jsonwebtoken.JwtException;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.MalformedJwtException;
 import io.jsonwebtoken.UnsupportedJwtException;
 import io.jsonwebtoken.io.Decoders;
 import io.jsonwebtoken.security.Keys;
 import io.jsonwebtoken.security.SignatureException;
-import org.springframework.core.env.Environment;
 
 import javax.crypto.SecretKey;
 import java.util.List;
@@ -167,7 +166,7 @@ public final class JwtUtil {
                 .parseSignedClaims(token)
                 .getPayload();
             return claims.getSubject();
-        } catch (Exception e) {
+        } catch (JwtException | IllegalArgumentException e) {
             return null;
         }
     }
@@ -194,7 +193,7 @@ public final class JwtUtil {
                 .parseSignedClaims(token)
                 .getPayload();
             return claims.get(claimName, claimType);
-        } catch (Exception e) {
+        } catch (JwtException | IllegalArgumentException e) {
             return null;
         }
     }
@@ -268,7 +267,7 @@ public final class JwtUtil {
             // Token expirado - retorna a data de expira\u00e7\u00e3o mesmo assim
             java.util.Date expiration = e.getClaims().getExpiration();
             return expiration != null ? expiration.getTime() : -1;
-        } catch (Exception e) {
+        } catch (JwtException | IllegalArgumentException e) {
             return -1;
         }
     }
@@ -297,7 +296,7 @@ public final class JwtUtil {
             return false;
         } catch (ExpiredJwtException e) {
             return true;
-        } catch (Exception e) {
+        } catch (JwtException | IllegalArgumentException e) {
             return true;
         }
     }

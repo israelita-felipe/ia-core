@@ -1,6 +1,10 @@
 package com.ia.core.security.view.user;
 
-import com.ia.core.security.service.model.user.*;
+import com.ia.core.security.service.model.user.UserDTO;
+import com.ia.core.security.service.model.user.UserPasswordChangeDTO;
+import com.ia.core.security.service.model.user.UserPasswordResetDTO;
+import com.ia.core.security.service.model.user.UserTranslator;
+import com.ia.core.security.service.model.user.UserUseCase;
 import com.ia.core.security.service.utils.CryptUtils;
 import com.ia.core.security.view.manager.DefaultSecuredViewBaseManager;
 import com.ia.core.service.dto.DTO;
@@ -24,8 +28,7 @@ import java.util.Objects;
 
 @Service
 public class UserManager
-    extends DefaultSecuredViewBaseManager<UserDTO>
-    implements UserUseCase {
+    extends DefaultSecuredViewBaseManager<UserDTO> {
 
     /**
      * Construtor padrão
@@ -53,7 +56,7 @@ public class UserManager
         change.setNewPassword(CryptUtils.encrypt(getConfig()
                 .getPasswordEncoder().encode(change.getNewPassword()),
             user.getUserCode()));
-        getClient().changePassword(change);
+        getUseCase().changePassword(change);
     }
 
     @Override
@@ -62,8 +65,8 @@ public class UserManager
     }
 
     @Override
-    public UserClient getClient() {
-        return getConfig().getClient();
+    public UserUseCase getUseCase() {
+        return (UserUseCase) super.getUseCase();
     }
 
     @Override
@@ -78,7 +81,7 @@ public class UserManager
      * @param userRequester {@link UserDTO} requisitante
      */
     public void resetPassword(UserDTO user, UserDTO userRequester) {
-        getClient().resetPassword(UserPasswordResetDTO.builder()
+        getUseCase().resetPassword(UserPasswordResetDTO.builder()
             .userCode(user.getUserCode())
             .userCodeRequester(userRequester.getUserCode()).build());
     }

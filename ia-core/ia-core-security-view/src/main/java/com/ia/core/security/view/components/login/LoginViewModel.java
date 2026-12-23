@@ -26,10 +26,19 @@ public abstract class LoginViewModel
     return super.getConfig().cast();
   }
 
+  /**
+   * @return primeiro login
+   */
   public boolean isFirstLogin() {
     return getConfig().getDetails().initializeSecurity();
   }
 
+  /**
+   * Cria o primeiro usuário do sistema.
+   *
+   * @param onSucess callback de sucesso
+   * @param onFail   callback de falha
+   */
   public void createFirstUser(Consumer<UserDTO> onSucess, Runnable onFail) {
     try {
       AuthenticationDetails details = getConfig().getDetails();
@@ -46,6 +55,12 @@ public abstract class LoginViewModel
     }
   }
 
+  /**
+   * Executa o login.
+   *
+   * @param onSucess callback de sucesso
+   * @param onFail   callback de falha
+   */
   public void login(Consumer<UserDTO> onSucess, Runnable onFail) {
     try {
       AuthenticationDetails details = getConfig().getDetails();

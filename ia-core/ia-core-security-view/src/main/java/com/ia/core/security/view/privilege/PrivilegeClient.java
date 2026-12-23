@@ -1,7 +1,5 @@
 package com.ia.core.security.view.privilege;
 
-import com.ia.core.resilience4j.annotation.Resilient;
-import com.ia.core.resilience4j.profile.ResilienceProfile;
 import com.ia.core.security.service.model.privilege.PrivilegeDTO;
 import com.ia.core.service.dto.filter.FilterRequestDTO;
 import com.ia.core.service.dto.request.SearchRequestDTO;
