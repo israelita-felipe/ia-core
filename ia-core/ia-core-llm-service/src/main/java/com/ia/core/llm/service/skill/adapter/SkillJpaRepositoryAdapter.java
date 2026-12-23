@@ -3,6 +3,7 @@ package com.ia.core.llm.service.skill.adapter;
 import com.ia.core.llm.model.skill.Skill;
 import com.ia.core.llm.service.skill.SkillRepository;
 import com.ia.core.llm.service.skill.port.SkillRepositoryPort;
+import com.ia.core.service.adapter.AbstractJpaRepositoryAdapter;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnClass;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Component;
@@ -22,11 +23,14 @@ import com.ia.core.llm.model.skill.SkillTipo;
  */
 @ConditionalOnClass(JpaRepository.class)
 @Component
-public class SkillJpaRepositoryAdapter implements SkillRepositoryPort {
+public class SkillJpaRepositoryAdapter
+    extends AbstractJpaRepositoryAdapter<Skill, SkillRepository>
+    implements SkillRepositoryPort {
 
     private final SkillRepository jpaRepository;
 
     public SkillJpaRepositoryAdapter(SkillRepository jpaRepository) {
+        super(jpaRepository);
         this.jpaRepository = jpaRepository;
     }
 

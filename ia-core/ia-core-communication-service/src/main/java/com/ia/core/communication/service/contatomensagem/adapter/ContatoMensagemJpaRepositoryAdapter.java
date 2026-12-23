@@ -3,6 +3,7 @@ package com.ia.core.communication.service.contatomensagem.adapter;
 import com.ia.core.communication.model.contato.ContatoMensagem;
 import com.ia.core.communication.service.contatomensagem.ContatoMensagemRepository;
 import com.ia.core.communication.service.contatomensagem.port.ContatoMensagemRepositoryPort;
+import com.ia.core.service.adapter.AbstractJpaRepositoryAdapter;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnClass;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Component;
@@ -21,11 +22,14 @@ import java.util.Optional;
  */
 @ConditionalOnClass(JpaRepository.class)
 @Component
-public class ContatoMensagemJpaRepositoryAdapter implements ContatoMensagemRepositoryPort {
+public class ContatoMensagemJpaRepositoryAdapter
+    extends AbstractJpaRepositoryAdapter<ContatoMensagem, ContatoMensagemRepository>
+    implements ContatoMensagemRepositoryPort {
 
     private final ContatoMensagemRepository jpaRepository;
 
     public ContatoMensagemJpaRepositoryAdapter(ContatoMensagemRepository jpaRepository) {
+        super(jpaRepository);
         this.jpaRepository = jpaRepository;
     }
 

@@ -3,6 +3,7 @@ package com.ia.core.quartz.adapter;
 import com.ia.core.quartz.model.scheduler.SchedulerConfig;
 import com.ia.core.quartz.port.SchedulerConfigRepositoryPort;
 import com.ia.core.quartz.service.SchedulerConfigRepository;
+import com.ia.core.service.adapter.AbstractJpaRepositoryAdapter;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnClass;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Component;
@@ -21,11 +22,14 @@ import java.util.List;
  */
 @ConditionalOnClass(JpaRepository.class)
 @Component
-public class SchedulerConfigJpaRepositoryAdapter implements SchedulerConfigRepositoryPort {
+public class SchedulerConfigJpaRepositoryAdapter
+    extends AbstractJpaRepositoryAdapter<SchedulerConfig, SchedulerConfigRepository>
+    implements SchedulerConfigRepositoryPort {
 
     private final SchedulerConfigRepository jpaRepository;
 
     public SchedulerConfigJpaRepositoryAdapter(SchedulerConfigRepository jpaRepository) {
+        super(jpaRepository);
         this.jpaRepository = jpaRepository;
     }
 

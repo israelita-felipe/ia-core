@@ -3,6 +3,7 @@ package com.ia.core.security.service.user.adapter;
 import com.ia.core.security.model.user.User;
 import com.ia.core.security.service.user.UserRepository;
 import com.ia.core.security.service.user.port.UserRepositoryPort;
+import com.ia.core.service.adapter.AbstractJpaRepositoryAdapter;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnClass;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Component;
@@ -21,11 +22,14 @@ import java.util.List;
  */
 @ConditionalOnClass(JpaRepository.class)
 @Component
-public class UserJpaRepositoryAdapter implements UserRepositoryPort {
+public class UserJpaRepositoryAdapter
+    extends AbstractJpaRepositoryAdapter<User, UserRepository>
+    implements UserRepositoryPort {
 
     private final UserRepository jpaRepository;
 
     public UserJpaRepositoryAdapter(UserRepository jpaRepository) {
+        super(jpaRepository);
         this.jpaRepository = jpaRepository;
     }
 

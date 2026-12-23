@@ -3,6 +3,7 @@ package com.ia.core.communication.service.grupocontato.adapter;
 import com.ia.core.communication.model.contato.GrupoContato;
 import com.ia.core.communication.service.grupocontato.GrupoContatoRepository;
 import com.ia.core.communication.service.grupocontato.port.GrupoContatoRepositoryPort;
+import com.ia.core.service.adapter.AbstractJpaRepositoryAdapter;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnClass;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Component;
@@ -21,11 +22,14 @@ import java.util.Optional;
  */
 @ConditionalOnClass(JpaRepository.class)
 @Component
-public class GrupoContatoJpaRepositoryAdapter implements GrupoContatoRepositoryPort {
+public class GrupoContatoJpaRepositoryAdapter
+    extends AbstractJpaRepositoryAdapter<GrupoContato, GrupoContatoRepository>
+    implements GrupoContatoRepositoryPort {
 
     private final GrupoContatoRepository jpaRepository;
 
     public GrupoContatoJpaRepositoryAdapter(GrupoContatoRepository jpaRepository) {
+        super(jpaRepository);
         this.jpaRepository = jpaRepository;
     }
 

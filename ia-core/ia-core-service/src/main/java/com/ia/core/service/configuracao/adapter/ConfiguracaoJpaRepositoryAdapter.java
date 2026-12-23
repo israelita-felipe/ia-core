@@ -1,8 +1,10 @@
 package com.ia.core.service.configuracao.adapter;
 
 import com.ia.core.model.configuracao.ConfiguracaoSistema;
+import com.ia.core.model.filter.SearchRequest;
 import com.ia.core.service.configuracao.ConfiguracaoRepository;
 import com.ia.core.service.configuracao.port.ConfiguracaoRepositoryPort;
+import org.springframework.data.domain.Page;
 
 import java.util.List;
 import java.util.Optional;
@@ -76,6 +78,16 @@ public class ConfiguracaoJpaRepositoryAdapter<T extends ConfiguracaoSistema>
     @Override
     public long count() {
         return jpaRepository.count();
+    }
+
+    @Override
+    public Page<ConfiguracaoSistema> findAll(SearchRequest request) {
+        return jpaRepository.findAll(request).map(ConfiguracaoSistema.class::cast);
+    }
+
+    @Override
+    public int count(SearchRequest request) {
+        return jpaRepository.count(request);
     }
 
     @Override

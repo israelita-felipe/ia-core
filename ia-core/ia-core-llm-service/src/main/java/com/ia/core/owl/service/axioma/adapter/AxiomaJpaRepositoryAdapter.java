@@ -3,6 +3,7 @@ package com.ia.core.owl.service.axioma.adapter;
 import com.ia.core.owl.model.axiom.Axioma;
 import com.ia.core.owl.service.axioma.AxiomaRepository;
 import com.ia.core.owl.service.axioma.port.AxiomaRepositoryPort;
+import com.ia.core.service.adapter.AbstractJpaRepositoryAdapter;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnClass;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Component;
@@ -21,11 +22,14 @@ import java.util.Optional;
  */
 @ConditionalOnClass(JpaRepository.class)
 @Component
-public class AxiomaJpaRepositoryAdapter implements AxiomaRepositoryPort {
+public class AxiomaJpaRepositoryAdapter
+    extends AbstractJpaRepositoryAdapter<Axioma, AxiomaRepository>
+    implements AxiomaRepositoryPort {
 
     private final AxiomaRepository jpaRepository;
 
     public AxiomaJpaRepositoryAdapter(AxiomaRepository jpaRepository) {
+        super(jpaRepository);
         this.jpaRepository = jpaRepository;
     }
 

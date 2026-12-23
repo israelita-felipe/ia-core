@@ -1,8 +1,10 @@
 package com.ia.core.service.attachment.adapter;
 
 import com.ia.core.model.attachment.Attachment;
+import com.ia.core.model.filter.SearchRequest;
 import com.ia.core.service.attachment.AttachmentRepository;
 import com.ia.core.service.attachment.port.AttachmentRepositoryPort;
+import org.springframework.data.domain.Page;
 
 import java.util.List;
 import java.util.Optional;
@@ -66,6 +68,16 @@ public class AttachmentJpaRepositoryAdapter<T extends Attachment>
     @Override
     public long count() {
         return jpaRepository.count();
+    }
+
+    @Override
+    public Page<Attachment> findAll(SearchRequest request) {
+        return jpaRepository.findAll(request).map(Attachment.class::cast);
+    }
+
+    @Override
+    public int count(SearchRequest request) {
+        return jpaRepository.count(request);
     }
 
     /**

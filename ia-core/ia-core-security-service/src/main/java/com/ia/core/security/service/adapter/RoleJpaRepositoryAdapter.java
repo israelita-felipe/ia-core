@@ -3,6 +3,7 @@ package com.ia.core.security.service.role.adapter;
 import com.ia.core.security.model.role.Role;
 import com.ia.core.security.service.role.RoleRepository;
 import com.ia.core.security.service.role.port.RoleRepositoryPort;
+import com.ia.core.service.adapter.AbstractJpaRepositoryAdapter;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnClass;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Component;
@@ -20,11 +21,14 @@ import java.util.Optional;
  */
 @ConditionalOnClass(JpaRepository.class)
 @Component
-public class RoleJpaRepositoryAdapter implements RoleRepositoryPort {
+public class RoleJpaRepositoryAdapter
+    extends AbstractJpaRepositoryAdapter<Role, RoleRepository>
+    implements RoleRepositoryPort {
 
     private final RoleRepository jpaRepository;
 
     public RoleJpaRepositoryAdapter(RoleRepository jpaRepository) {
+        super(jpaRepository);
         this.jpaRepository = jpaRepository;
     }
 

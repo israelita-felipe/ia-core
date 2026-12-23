@@ -3,6 +3,7 @@ package com.ia.core.security.service.privilege.adapter;
 import com.ia.core.security.model.privilege.Privilege;
 import com.ia.core.security.service.privilege.PrivilegeRepository;
 import com.ia.core.security.service.privilege.port.PrivilegeRepositoryPort;
+import com.ia.core.service.adapter.AbstractJpaRepositoryAdapter;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnClass;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Component;
@@ -22,11 +23,14 @@ import com.ia.core.security.model.privilege.PrivilegeType;
  */
 @ConditionalOnClass(JpaRepository.class)
 @Component
-public class PrivilegeJpaRepositoryAdapter implements PrivilegeRepositoryPort {
+public class PrivilegeJpaRepositoryAdapter
+    extends AbstractJpaRepositoryAdapter<Privilege, PrivilegeRepository>
+    implements PrivilegeRepositoryPort {
 
     private final PrivilegeRepository jpaRepository;
 
     public PrivilegeJpaRepositoryAdapter(PrivilegeRepository jpaRepository) {
+        super(jpaRepository);
         this.jpaRepository = jpaRepository;
     }
 

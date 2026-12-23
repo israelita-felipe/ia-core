@@ -3,6 +3,7 @@ package com.ia.core.communication.service.mensagem.adapter;
 import com.ia.core.communication.model.mensagem.Mensagem;
 import com.ia.core.communication.service.mensagem.MensagemRepository;
 import com.ia.core.communication.service.mensagem.port.MensagemRepositoryPort;
+import com.ia.core.service.adapter.AbstractJpaRepositoryAdapter;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnClass;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Component;
@@ -23,11 +24,14 @@ import com.ia.core.communication.model.mensagem.StatusMensagem;
  */
 @ConditionalOnClass(JpaRepository.class)
 @Component
-public class MensagemJpaRepositoryAdapter implements MensagemRepositoryPort {
+public class MensagemJpaRepositoryAdapter
+    extends AbstractJpaRepositoryAdapter<Mensagem, MensagemRepository>
+    implements MensagemRepositoryPort {
 
     private final MensagemRepository jpaRepository;
 
     public MensagemJpaRepositoryAdapter(MensagemRepository jpaRepository) {
+        super(jpaRepository);
         this.jpaRepository = jpaRepository;
     }
 

@@ -3,6 +3,7 @@ package com.ia.core.llm.service.agente.adapter;
 import com.ia.core.llm.model.agente.Agente;
 import com.ia.core.llm.service.agente.AgenteRepository;
 import com.ia.core.llm.service.agente.port.AgenteRepositoryPort;
+import com.ia.core.service.adapter.AbstractJpaRepositoryAdapter;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnClass;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Component;
@@ -21,11 +22,14 @@ import java.util.Optional;
  */
 @ConditionalOnClass(JpaRepository.class)
 @Component
-public class AgenteJpaRepositoryAdapter implements AgenteRepositoryPort {
+public class AgenteJpaRepositoryAdapter
+    extends AbstractJpaRepositoryAdapter<Agente, AgenteRepository>
+    implements AgenteRepositoryPort {
 
     private final AgenteRepository jpaRepository;
 
     public AgenteJpaRepositoryAdapter(AgenteRepository jpaRepository) {
+        super(jpaRepository);
         this.jpaRepository = jpaRepository;
     }
 

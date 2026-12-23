@@ -3,6 +3,7 @@ package com.ia.core.security.service.log.adapter;
 import com.ia.core.security.model.log.operation.LogOperation;
 import com.ia.core.security.service.log.operation.LogOperationRepository;
 import com.ia.core.security.service.log.port.LogOperationRepositoryPort;
+import com.ia.core.service.adapter.AbstractJpaRepositoryAdapter;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnClass;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Component;
@@ -22,11 +23,14 @@ import java.time.LocalDateTime;
  */
 @ConditionalOnClass(JpaRepository.class)
 @Component
-public class LogOperationJpaRepositoryAdapter implements LogOperationRepositoryPort {
+public class LogOperationJpaRepositoryAdapter
+    extends AbstractJpaRepositoryAdapter<LogOperation, LogOperationRepository>
+    implements LogOperationRepositoryPort {
 
     private final LogOperationRepository jpaRepository;
 
     public LogOperationJpaRepositoryAdapter(LogOperationRepository jpaRepository) {
+        super(jpaRepository);
         this.jpaRepository = jpaRepository;
     }
 

@@ -3,6 +3,8 @@ package com.ia.core.flyway.service.flywayexecution.adapter;
 import com.ia.core.flyway.model.FlywayExecution;
 import com.ia.core.flyway.service.flywayexecution.FlywayExecutionRepository;
 import com.ia.core.flyway.service.flywayexecution.port.FlywayExecutionRepositoryPort;
+import com.ia.core.model.filter.SearchRequest;
+import org.springframework.data.domain.Page;
 
 import java.util.List;
 import java.util.Optional;
@@ -76,6 +78,16 @@ public class FlywayExecutionJpaRepositoryAdapter<T extends FlywayExecution>
     @Override
     public long count() {
         return jpaRepository.count();
+    }
+
+    @Override
+    public Page<FlywayExecution> findAll(SearchRequest request) {
+        return jpaRepository.findAll(request).map(FlywayExecution.class::cast);
+    }
+
+    @Override
+    public int count(SearchRequest request) {
+        return jpaRepository.count(request);
     }
 
     /**
