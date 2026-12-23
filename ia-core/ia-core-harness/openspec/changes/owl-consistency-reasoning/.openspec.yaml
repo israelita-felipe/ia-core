@@ -1,0 +1,24 @@
+schema: spec-driven
+created: "2026-12-21"
+goal: Garantir consistência lógica da ontologia de entendimento e da ontologia produto em cada turno, com checagem pelo raciocinador OWL e explicações ao usuário.
+affected_areas:
+  - ia-core-llm-service
+  - ia-core-llm-service-model
+  - ia-core-harness
+x-change-id: owl-consistency-reasoning
+x-version: 1.0.0
+x-status: proposed
+x-title: Consistência e Raciocínio das Ontologias de Diálogo e Produto
+x-author: Israel Araújo
+x-dependencies:
+  - llm-dialogue-ontology-flows
+x-modules:
+  - ia-core-llm-service
+  - ia-core-llm-service-model
+  - ia-core-harness
+x-tags:
+  - owl
+  - reasoner
+  - consistency
+  - lgpd
+  - dialogue

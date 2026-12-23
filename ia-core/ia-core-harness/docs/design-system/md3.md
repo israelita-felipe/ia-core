@@ -75,13 +75,53 @@ O tema Material Design 3 (MD3) está implementado na camada `ia-core-view` como 
 
 ### Ativação do Tema MD3
 
-O tema MD3 está disponível via `Md3ThemeManager` e pode ser ativado em runtime:
+Por configuração (recomendado):
+
+```yaml
+ia-core:
+  view:
+    theme: md3        # lumo (padrão) | md3
+    dark-mode: false  # aparência inicial
+```
+
+A auto-configuração `ThemeConfiguration` (`com.ia.core.view.theme`) registra o
+`ThemeRuntimeInitializer` (`VaadinServiceInitListener`), que aplica o tema em cada UI no `UIInitEvent`,
+antes da primeira resposta. O default continua sendo `lumo`.
+
+Programaticamente:
 
 ```java
 Md3ThemeManager themeManager = new Md3ThemeManager(ui);
-themeManager.setTheme("md3"); // Ativa MD3
-themeManager.toggleDarkMode(); // Alterna claro/escuro
+themeManager.applyTheme(new Md3ThemeStrategy());
+themeManager.toggleDarkMode(); // preserva o MD3 ativo
 ```
+
+### Precedência de Tokens
+
+`md3-bridge.css` opera em duas direções **mutuamente exclusivas**, controladas pelo atributo
+`data-md3-theme` no `<html>`:
+
+| `data-md3-theme` | Fonte da verdade | Efeito |
+|------------------|------------------|--------|
+| `active` | MD3 | `--lumo-*` espelha `--md-sys-*` |
+| `inactive` | Lumo | `--md-sys-*` espelha `--lumo-*` (compatibilidade) |
+
+Nunca as duas direções no mesmo escopo (evita ciclos de custom properties).
+
+Para sobrescrever tokens no app consumidor, use especificidade igual ou maior que a dos assets carregados em
+runtime (eles entram no `<head>` depois do tema do app):
+
+```css
+html[data-md3-theme] {
+  --md-sys-color-primary: #0066CC;
+}
+```
+
+### Dark Mode
+
+`ThemeState.applyAttributes` define `data-theme="dark|light"` e mantém o atributo `theme` do Vaadin/Lumo
+sincronizado (preservando outras variantes). Os tokens MD3 respondem a `[data-theme="dark"]` e a
+`html[theme~="dark"]`.
 
 ### Classes CSS MD3 Disponíveis
 
@@ -89,7 +129,14 @@ themeManager.toggleDarkMode(); // Alterna claro/escuro
 - `md3-outlined` - Campo de texto com contorno MD3 (aplicar em `vaadin-text-field`)
 - `md3` - Tema MD3 em diálogos (aplicar em `vaadin-dialog-overlay`)
 - `md3-card` - Card com elevação MD3
+- `md3-theme` - Aplicada por `DesignSystemApplier` nas views base; tem efeito somente com MD3 ativo
 - Utilitários: `md3-text-*`, `md3-bg-*`, `md3-rounded-*` (em `md3-utilities.css`)
+
+### Carregamento Idempotente
+
+Os stylesheets e o estilo dinâmico são carregados por `ThemeAssetLoader` com ids estáveis
+(`md3-tokens`, `md3-bridge`, `md3-components`, `md3-utilities`, `md3-dynamic`). Aplicar o tema N vezes
+atualiza os mesmos elementos em vez de duplicá-los; trocar para Lumo remove os assets MD3.
 
 ### CSS Carregados pelo Md3ThemeStrategy
 

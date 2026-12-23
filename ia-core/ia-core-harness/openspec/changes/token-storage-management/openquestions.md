@@ -1,45 +1,30 @@
 # Open Questions - Token Storage Management
 
-> Perguntas pendentes para a change `token-storage-management`. Serão tratadas em momento futuro.
+> Perguntas da change `token-storage-management`, com IDs estáveis usados por `design.md` e `tasks.md`.
+> Todas foram respondidas pelo product owner em 2026-12-21.
 
 ---
 
-## 1. Escopo do Armazenamento
-- [ ] O armazenamento deve ser apenas para **access tokens** ou também **refresh tokens**?
-- [ ] Tokens de diferentes clientes (mobile, web, API) devem ser tratados de forma diferente?
+## Respondidas (2026-12-21)
 
-## 2. Cache e Armazenamento
-- [ ] **Cache local**: Caffeine (in-memory) é suficiente para começar? Redis distribuído é fase 2?
-- [ ] **TTL do cache**: `exp - now` com máximo 24h é aceitável? Ou precisa ser configurável via property?
-- [ ] **Redis cluster**: Já existe infraestrutura Redis ou precisa provisionar?
-- [ ] **Hash do token**: Armazenar hash (SHA-256) do token para detecção de replay?
+- [x] **OQ-JWT-001** Escopo: **access tokens e refresh tokens** são registrados e revogáveis. Consequência: `JwtTokenRecord` precisa de um atributo de tipo do token (ACCESS/REFRESH) e a migration correspondente.
+- [x] **OQ-JWT-002** Cache no MVP: **Caffeine local**. Redis fica para fase 2 e não é pré-requisito.
+- [x] **OQ-JWT-003** TTL por entrada: **configurável** via property `ia-core.security.jwt.cache.ttl`, com default curto (5 min) e teto de 24h.
+- [x] **OQ-JWT-004** Tipos de revogação no MVP: **os quatro** (`jti`, `sub`, `clientId`, `scope`).
+- [x] **OQ-JWT-005** Rotação: **os dois modos** (same jti/new exp e new jti/new exp), via `POST /auth/tokens/refresh` com parâmetro de modo.
+- [x] **OQ-JWT-006** Cascata: **invalidação de cache + auditoria LGPD**. Spring Session fica fora do MVP (não é dependência).
+- [x] **OQ-JWT-007** Autorização: **titular + admin**. Titular opera os próprios tokens; admin opera qualquer um.
+- [x] **OQ-JWT-008** Tokens legados sem `jti`/registro: **fail-closed imediato** (401 com métrica); usuários precisam de reemissão.
+- [x] **OQ-JWT-009** Hash/replay: **armazenar hash SHA-256 do token + detecção de reuso** (token rotacionado ou revogado apresentado de novo é rejeitado e auditado). O token bruto nunca é armazenado.
+- [x] **OQ-JWT-010** Redis: **sem Redis no MVP**; a garantia de revogação propagada < 1s vale para single-node.
+- [x] **OQ-JWT-011** Diferenciação por tipo de cliente (mobile/web/API): **não no MVP**; `clientId` fica registrado para auditoria.
 
-## 3. Revogação
-- [ ] Quais tipos de revogação são obrigatórios no MVP?
-  - [ ] Por `jti` (token específico)
-  - [ ] Por `sub` (todos tokens do usuário - logout all devices)
-  - [ ] Por `clientId` (por cliente OAuth2 - futuro)
-  - [ ] Por `scope` (por escopo/permissão)
-- [ ] Revogação em cascata: precisa disparar logout em cascata (Spring Session) + invalidação de cache + evento LGPD?
+## Decisões de especificação decorrentes
 
-## 4. Rotação/Renovação
-- [ ] Dois modos necessários no MVP?
-  - **Same JTI, New Exp** (mesmo jti, novo exp) — estender sessão
-  - **New JTI, New Exp** (novo jti + novo exp) — rotação de segurança
-- [ ] Endpoint único `/auth/tokens/refresh` com parâmetro `rotation=true/false` ou endpoints separados?
-
-## 5. Endpoints REST (MVP)
-- [ ] `POST /auth/tokens/refresh` - renovar (same JTI ou novo JTI)
-- [ ] `POST /auth/tokens/revoke` - revogar por jti/sub/clientId/scope
-- [ ] `GET /auth/tokens/{jti}/status` - consultar status
-- [ ] `GET /auth/tokens` - listar com paginação/filtros
-
-## 6. Integração com LGPD Existente
-- [ ] Evento `TokenRevokedEvent` deve gravar em `LgpdAuditAccess`?
-- [ ] `TokenRevokedEvent` deve disparar `LgpdAuditSinkDecorator`?
-- [ ] Revogação em cascata deve integrar com `LgpdAuditAccess` existente?
-
----
+- **UC-104 (Revogação em Cascata) fundida em UC-103 (Revogar Token)**: a cascata é fluxo/regra de negócio da revogação; listeners são implementação da RN-JWT-003.
+- Consulta de status de outro titular responde **404** (não revela existência); listagem é filtrada pelo `sub`, salvo admin.
+- Test cases renomeados para `TC-CDU102..107` para respeitar a gramática de IDs do lint (`TC-[A-Za-z0-9]+`).
 
 ## Status
-**Parking lot** — Tratamento adiado para momento futuro. Prioridade atual: implementação LGPD×LogOperation.
+
+**Resolvida** - nenhuma questão bloqueante ou não bloqueante em aberto.

@@ -54,6 +54,18 @@ Os requisitos funcionais estão organizados por caso de uso em `docs/use_cases/U
 | UC-044 | Manter NLP | CDU044 | Em Revisão |
 | UC-045 | Apresentar Ajuda Online | CDU045 | Em Revisão |
 | UC-046 | Manter Resilience | CDU046 | Em Revisão |
+| UC-102 | Emitir Token | novo | Aprovado |
+| UC-103 | Revogar Token | novo | Aprovado |
+| UC-105 | Rotacionar Token | novo | Aprovado |
+| UC-106 | Validar Token Offline | novo | Aprovado |
+| UC-107 | Consultar Tokens | novo | Aprovado |
+
+## Requisitos Não-Funcionais
+
+| ID | Requisito | Métrica |
+|----|-----------|---------|
+| NFR-JWT-001 | Validação de token com baixa latência | Cache hit < 1 ms; fallback ao banco < 50 ms |
+| NFR-JWT-002 | Revogação propagada aos componentes | < 1 s em single-node; limitada pelo TTL em multi-nó sem Redis |
 
 ## Regras de Negócio
 

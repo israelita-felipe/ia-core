@@ -1,3 +1,5 @@
+
+> Refinamento 2026-12-21: stack faseado (Fase 1 OWL API+Openllet; Fase 2 Jena/SHACL); SHACL complementar; named graph padrão `urn:ia-core:{tenant}:{domínio}:{grafo}`. Paths e pacotes atualizados neste arquivo.
 # Tasks: LLM-Ontology Bridge para ia-core
 
 ## Fase 1: Tradução NL → SPARQL e Formatação

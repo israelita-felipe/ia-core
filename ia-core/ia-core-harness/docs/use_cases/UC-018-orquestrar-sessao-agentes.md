@@ -44,3 +44,8 @@ Avaliar remoção de classes legadas de sessão/agente (`ContextoConversacao`, `
 
 ---
 *Este documento segue o padrão AI Unified Process (AIUP).*
+
+## Rastreabilidade complementar (ia-core-ports-adapters-padronizacao)
+
+- RN: RN-LLM-003, RN-PA-002, RN-PA-004, RN-VIEW-009, RN-VIEW-018
+- TC: TC-LLM-003, TC-PA-002, TC-PA-004, TC-VIEW-009, TC-VIEW-018

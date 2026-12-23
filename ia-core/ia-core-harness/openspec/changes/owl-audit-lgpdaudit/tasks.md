@@ -1,3 +1,5 @@
+
+> Refinamento 2026-12-21: stack faseado (Fase 1 OWL API+Openllet; Fase 2 Jena/SHACL); SHACL complementar; named graph padrão `urn:ia-core:{tenant}:{domínio}:{grafo}`. Paths e pacotes atualizados neste arquivo.
 # Tasks: Auditoria LGPD (LgpdAuditAccess) Baseada em Ontologia (OWL 2 DL)
 
 ## Fase 1: Ontologia, Modelo e Persistência de Sync

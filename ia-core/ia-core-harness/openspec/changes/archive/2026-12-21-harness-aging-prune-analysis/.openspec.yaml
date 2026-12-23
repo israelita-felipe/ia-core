@@ -1,0 +1,20 @@
+schema: spec-driven
+created: "2026-12-21"
+goal: Revisar a literatura sobre envelhecimento de harnesses de agentes e metodologias de prune, documentando gaps e recomendacoes para o ia-core-harness.
+affected_areas:
+  - ia-core-harness
+skip_specs: true
+x-change-id: harness-aging-prune-analysis
+x-version: 1.0.0
+x-status: implemented
+x-title: Análise de Envelhecimento de Harness e Metodologias de Prune
+x-author: harness-orchestrator
+x-dependencies: []
+x-modules:
+  - ia-core-harness
+x-tags:
+  - harness
+  - aging
+  - prune
+  - literature-review
+  - documentation

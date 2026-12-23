@@ -1,4 +1,4 @@
-# RN-HARNESS-004 - Persona Codificador canônica
+# RN-HARNESS-004-persona-codificador-canonica - Persona Codificador canônica
 
 ## Metadados
 - ID: RN-HARNESS-004

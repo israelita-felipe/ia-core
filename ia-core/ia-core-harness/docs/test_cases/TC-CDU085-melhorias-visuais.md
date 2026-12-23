@@ -28,6 +28,8 @@ Este caso de teste é mantido no AI Unified Process (AUP). Baseado no CDU raiz:
 # TC-CDU085-010
 # TC-CDU085-011
 # TC-CDU085-012
+# TC-CDU085-013
+# TC-CDU085-014
 # TC-CDU085-melhorias-visuais
 
 ## Cenários de Teste
@@ -327,6 +329,62 @@ Este caso de teste é mantido no AI Unified Process (AUP). Baseado no CDU raiz:
 
 **Referência CDU:** CDU085-MelhoriasVisuais
 **Referência RN:** VIW_010 - ViewFactoryNaoNuloRule
+
+### TC-CDU085-013: Tema MD3 Ativo em Runtime
+
+**Cenário:** Verificar que `ia-core.view.theme=md3` ativa o tema MD3, que claro/escuro preserva o tema e que não há duplicação de estilos.
+
+**Pré-condições:**
+- Sistema ia-core em execução
+- Propriedade `ia-core.view.theme=md3`
+- View com `DesignSystemApplier` aplicado
+
+**Passos:**
+1. Iniciar a aplicação com `ia-core.view.theme=md3`
+2. Inspecionar o `<html>`: deve conter `data-md3-theme="active"`
+3. Verificar os 4 `<link>` MD3 (tokens, bridge, components, utilities) no `<head>`
+4. Ler `getComputedStyle(document.documentElement).getPropertyValue('--md-sys-color-primary')`: deve ser o valor MD3, não o do Lumo
+5. Alternar para escuro: `data-theme="dark"` e `theme="dark"` devem estar presentes, com tokens MD3 dark
+6. Alternar de volta para claro e reaplicar o tema 3 vezes
+7. Contar os `<link>` MD3: deve continuar 1 por arquivo
+
+**Resultado Esperado:**
+- MD3 ativo com `data-md3-theme="active"`
+- 4 stylesheets MD3 carregados uma única vez
+- Tokens MD3 prevalecem sobre Lumo
+- Dark mode sincroniza `data-theme` e `theme`
+- Nenhum `<link>`/`<style>` duplicado
+
+**Referência CDU:** CDU085-MelhoriasVisuais
+**Referência RN:** VIW_011 - Md3AtivacaoRuntimeRule
+
+### TC-CDU085-014: Mascaramento de Dados Pessoais Anotados com LGPD
+
+**Cenário:** Verificar que campos anotados com `@LgpdPersonalData(mask != NONE)` são exibidos mascarados em listagens e logs, sem alterar detalhe, edição ou escrita.
+
+**Pré-condições:**
+- Sistema ia-core em execução
+- DTO com campo anotado (ex.: `email` com `mask = EMAIL`) e campo não anotado
+- `MaskType.NONE` como default nos demais DTOs
+
+**Passos:**
+1. Abrir uma listagem Vaadin que exiba o DTO e verificar que a coluna anotada mostra o valor mascarado e a não anotada o valor integral
+2. Inspecionar o DOM e verificar que o valor completo do campo mascarado não está presente
+3. Consultar o endpoint REST de listagem e verificar o campo mascarado no JSON
+4. Consultar o endpoint REST de detalhe e verificar o campo completo
+5. Enviar um DTO para criação/atualização e verificar que o valor enviado é usado como recebido
+6. Reenviar um valor mascarado em uma atualização e verificar que o valor real persistido é preservado
+7. Verificar `oldValue`/`newValue` da trilha de auditoria: apenas os campos anotados aparecem mascarados
+8. Verificar um DTO sem `mask` explícito: exibição e log permanecem integrais
+
+**Resultado Esperado:**
+- Listagem e log mascaram apenas os campos anotados
+- Detalhe/edição e escrita permanecem completos
+- Valor mascarado nunca sobrescreve o valor real
+- Nenhuma mudança de comportamento para DTOs sem `mask`
+
+**Referência CDU:** CDU085-MelhoriasVisuais
+**Referência RN:** VIW_012 - MascaramentoDeDadosPessoaisRule
 
 ---
 *Este documento segue o padrão AI Unified Process (AIUP).*

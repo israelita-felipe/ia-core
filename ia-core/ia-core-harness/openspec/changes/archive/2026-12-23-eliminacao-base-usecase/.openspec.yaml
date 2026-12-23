@@ -1,0 +1,15 @@
+schema: spec-driven
+created: 2026-12-23
+goal: Eliminar a interface BaseUseCase e usar ReadOnlyUseCase/CrudUseCase como contratos de capacidade dos use cases
+affected_areas:
+  - ia-core-service-model
+  - ia-core-service
+  - ia-core-security-service-model
+  - ia-core-security-view
+  - ia-core-communication-service-model
+  - ia-core-flyway-service-model
+  - ia-core-llm-service-model
+  - ia-core-quartz-service-model
+  - ia-core-view
+  - ia-core-rest
+  - ia-core-harness

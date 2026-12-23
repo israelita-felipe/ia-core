@@ -1,0 +1,10 @@
+schema: spec-driven
+created: 2026-12-22
+goal: Registrar acesso de leitura (listagem e visualização de item) em LgpdAuditAccess para DTOs auditáveis por LGPD
+affected_areas:
+  - ia-core-security-service
+  - ia-core-security-service-model
+  - ia-core-security-model
+  - ia-core-view
+  - ia-core-rest
+  - ia-core-harness

@@ -1,0 +1,6 @@
+schema: spec-driven
+created: 2026-12-22
+goal: Ativar o tema MD3 em runtime e corrigir a aplicação de tokens, dark mode e carregamento de estilos
+affected_areas:
+  - ia-core-view
+  - ia-core-harness

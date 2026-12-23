@@ -1,0 +1,31 @@
+# Revisão ia-core-report
+
+- Change: `ia-core-clean-code-javadoc-review` (T-078)
+- Data: 2026-12-20
+
+## Métricas (analyze-code-quality.py)
+
+| Métrica | Antes | Depois |
+|---|---|---|
+| Total de violações | 57 | 21 |
+
+Restante após a revisão:
+
+- Números mágicos: 20
+- Catches genéricos: 1
+
+## Exceções aceitas
+
+- **Números mágicos**: Constantes declarativas de `@Column`/`@Size` e limites de domínio já contextuais.
+- **Catches genéricos**: Fronteiras de integração (LLM, OWL, Quartz, Jasper, canais de envio) que registram/convertem a falha sem abortar o fluxo.
+
+## Correções
+
+- Imports wildcard substituídos por imports explícitos e imports não utilizados removidos.
+- Javadoc de classes e métodos públicos adicionado.
+- `@Override` aplicado onde o método implementa interface.
+- Catches estreitados para exceções específicas quando o contrato permitia.
+
+## Validação
+
+- `./mvnw clean install` no reactor: `BUILD SUCCESS`.

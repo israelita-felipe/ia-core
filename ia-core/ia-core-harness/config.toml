@@ -90,6 +90,9 @@ sincronizador_rastreabilidade = { papel = "sincronizador_rastreabilidade", fase 
 
 [roteamento]
 # Todas as tarefas usam Alethe global; use XDG quando definido, senão o caminho padrão.
+# DEPENDÊNCIA CRÍTICA: O harness requer que Alethe esteja instalado globalmente em um destes caminhos.
+# Se falhar_se_global_ausente = true, qualquer operação de delegação falhará sem Alethe configurado.
+# Instalação: Siga as instruções em scripts/install-harness.sh ou configure manualmente.
 alethe_config_xdg = "${XDG_CONFIG_HOME}/alethe"
 alethe_config_padrao = "~/.config/alethe"
 alethe_skill_global = "~/.agents/skills/alethe"
@@ -99,7 +102,8 @@ classificacao_obrigatoria_antes_de_cada_despacho = true
 classificacoes_permitidas = ["baixa", "media", "alta", "critica"]
 destinos_permitidos = [
   { adapter = "kilo", model = "kilo-auto/free" },
-  { adapter = "junie", model = "junie-lite" }
+  { adapter = "junie", model = "junie-lite" },
+  { adapter = "opencode", model = "ollama/sam860/jamba-reasoning:3b" }
 ]
 max_niveis_delegacao_aninhada = 1
 aguardar_resultado_subtarefa = true
@@ -149,6 +153,7 @@ validate_alethe_py = "scripts/validate_alethe.py"
 [ferramentas]
 # Ferramentas externas necessárias
 openspec_cli = true
+opencode_cli = true
 aiup_marketplace = "~/.aiup/marketplace"
 java_version = "25"
 maven_version = "3.9+"

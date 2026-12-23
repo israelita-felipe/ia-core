@@ -195,3 +195,23 @@ Este nó pode ser:
 - **SPARQL 1.1** — Query Language for RDF
 - **Jena TDB** — Triple Database for Apache Jena
 - **Openllet** — OWL 2 DL Reasoner
+
+## Refinamento 2026-12-21 (ontologia)
+
+- **Stack faseado:** Fase 1 usa OWL API + Openllet (já no projeto); Jena TDB, SPARQL e SHACL entram na Fase 2.
+- **SHACL é complementar:** a semântica normativa é OWL 2 DL; SHACL valida a ABox.
+
+## Fluxo completo (panorama)
+
+**Entrada:** pergunta em linguagem natural (usuário/sistema) + contexto de tenant.
+1. **Contexto** - `OntologyAugmentedPrompt` monta o prompt com classes/propriedades relevantes e CQs.
+2. **NL→SPARQL** - `LlmToSparqlTranslator` gera a consulta.
+3. **Validação da consulta** - sintaxe SPARQL + vocabulário da ontologia + consulta somente-leitura (sem `SERVICE`, `LOAD`, `INSERT`) antes de executar (BRIDGE-001).
+4. **Execução** - Jena TDB executa e retorna resultados.
+5. **Formatação** - `SparqlToLlmFormatter` converte para o LLM.
+6. **Guardrail** - `OntologyGuardrail` valida a resposta contra a ontologia com o reasoner (consistência/entailment); se inconsistente, `LlmReasonerLoop` devolve a explicação ao LLM e repete (limite de ciclos) (BRIDGE-002/004).
+7. **CoT** - `ChainOfThoughtOrchestrator` valida cada passo antes do próximo (BRIDGE-003).
+8. **Mapeamento** - `NeuroSymbolicMapper` produz representação vetorial/fatorada dos axiomas usados (reusar `AxiomVectorPair`).
+9. **Resposta** - devolve resposta validada + consulta + axiomas/justificativas usadas.
+**Falhas:** SPARQL inválido (pede correção), consulta proibida (rejeita), reasoner timeout (degrada para resposta sem validação, marcada), limite de ciclos (resposta parcial).
+**Pontos a fechar:** segurança do SPARQL (allowlist), definição da "matriz fatorada", grounding via OG-RAG.

@@ -1,0 +1,21 @@
+schema: spec-driven
+created: "2026-12-19"
+goal: Inventariar e anotar com as anotações LGPD os DTOs que expõem dados pessoais, mantendo entidades JPA apenas como fallback.
+affected_areas:
+  - ia-core-security-service-model
+  - ia-core-security-model
+  - ia-core-security-service
+  - ia-core-communication-service-model
+  - ia-core-quartz-service-model
+  - ia-core-llm-service-model
+  - ia-core-flyway-service-model
+  - ia-core-harness
+x-change-id: anotacao-lgpd-dtos
+x-version: 1.0.0
+x-status: implemented
+x-title: Anotação LGPD das classes de DTO
+x-author: Israel Araújo
+x-tags:
+  - lgpd
+  - dto
+  - audit

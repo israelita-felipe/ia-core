@@ -1,3 +1,5 @@
+
+> Refinamento 2026-12-21: stack faseado (Fase 1 OWL API+Openllet; Fase 2 Jena/SHACL); SHACL complementar; named graph padrão `urn:ia-core:{tenant}:{domínio}:{grafo}`. Paths e pacotes atualizados neste arquivo.
 # Tasks: Ontologia de Raciocínio Temporal para Auditoria
 
 ## Fase 1: Ontologia e Modelo Base
@@ -19,7 +21,7 @@
 
 - [ ] T-020 Criar `TemporalAuditOntologyLoader` em `ia-core-security-service/src/main/java/com/ia/core/security/service/audit/temporal/loader/TemporalAuditOntologyLoader.java`:
   - Carrega `temporal-audit.owl` para Jena TDB na inicialização
-  - Cria named graph `<http://ia-core.org/audit/temporal>`
+  - Cria named graph `urn:ia-core:{tenant}:audit:temporal`
   - Métricas de carregamento [CDU-TEMP-003] [RN-TEMP-003] [TC-TEMP-003]
 - [ ] T-021 Criar `TemporalEventGenerator` em `ia-core-security-service/src/main/java/com/ia/core/security/service/audit/temporal/generator/TemporalEventGenerator.java`:
   - Escuta eventos de persistência de `LogOperation` e `LgpdAuditAccess`

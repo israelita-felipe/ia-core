@@ -15,7 +15,7 @@
 
 **Goals:**
 1. Gerar axiomas OWL 2 DL (Manchester) para cada LogOperation
-2. Persistir em Triple Store (Named Graph `<tenant:{id}:logoperation:events>`)
+2. Persistir em Triple Store (Named Graph `urn:ia-core:{tenant}:logoperation:events`)
 3. Queries SPARQL: linhagem, temporal (Allen), anomalias, agregações
 4. Sync assíncrono relacional → ontológico (event-driven)
 5. PROV-O nativo para proveniência (prov:wasDerivedFrom)
@@ -102,7 +102,7 @@ SELECT ?op1 ?op2 WHERE {
 | Graph URI | Conteúdo |
 |-----------|----------|
 | `<tenant:{id}:logoperation:base>` | TBox compartilhada (classes, propriedades) |
-| `<tenant:{id}:logoperation:events>` | Todos os eventos LogOperation |
+| `urn:ia-core:{tenant}:logoperation:events` | Todos os eventos LogOperation |
 | `<tenant:{id}:logoperation:states>` | EntityStates (snapshots) |
 | `<tenant:{id}:logoperation:lineage>` | Edges prov:wasDerivedFrom |
 
@@ -147,7 +147,7 @@ SELECT ?op WHERE {
 | Graph URI | Conteúdo |
 |-----------|----------|
 | `<tenant:{id}:logoperation:base>` | TBox compartilhada (classes, propriedades) |
-| `<tenant:{id}:logoperation:events>` | Todos os eventos LogOperation |
+| `urn:ia-core:{tenant}:logoperation:events` | Todos os eventos LogOperation |
 | `<tenant:{id}:logoperation:states>` | EntityStates (snapshots) |
 | `<tenant:{id}:logoperation:lineage>` | Edges prov:wasDerivedFrom |
 
@@ -643,3 +643,24 @@ ia-core-security-service/
 | TC-LOG-006 | Endpoints retornam resultados corretos com isolamento por tenant |
 | TC-LOG-007 | Handler na ordem correta; erro não propaga; multi-tenancy isolado |
 | TC-LOG-008 | Métricas expostas; health check; feature flag; disaster recovery funcional |
+
+## Refinamento 2026-12-21 (ontologia)
+
+- **Stack faseado:** Fase 1 usa OWL API + Openllet (já no projeto); Jena TDB, SPARQL e SHACL entram na Fase 2.
+- **SHACL é complementar:** a semântica normativa é OWL 2 DL; SHACL valida a ABox.
+- **Núcleo OWL:** permanece em `ia-core-llm-service` (decisão de 2026-12-21); este módulo de segurança depende dele ou duplica a infraestrutura - risco registrado.
+- **Temporal compartilhado:** reusar `temporal-audit.owl` (change `ia-core-ontology-temporal-reasoning`); não redefinir Allen.
+
+## Fluxo completo (panorama)
+
+**Entrada:** gravação de `LogOperation` (relacional + JSON LOB).
+1. **Evento** - `LogOperationOwlSyncService` consome a gravação (assíncrono, idempotente).
+2. **Geração** - `LogOperationOwlGenerator` cria ABox: operação, ator, tipo, entidade, estados antigo/novo, timestamps.
+3. **Proveniência** - liga `prov:Activity`, `prov:Entity`, `prov:Agent`, `prov:wasGeneratedBy`, `prov:wasDerivedFrom`.
+4. **Estados** - `EntityState` com versão, `validFrom`/`validTo`, soft delete e motivo.
+5. **Allen** - relações temporais entre operações (ver 4.4 para o conflito de vocabulário).
+6. **Consultas** - `LogOperationOwlQueryService`: linhagem, janela, anomalia UPDATE sem CREATE, entidades por usuário, soft delete.
+7. **Axiomas** - `LogOperationOwlAxiomGenerator` gera axiomas Manchester a partir do `AuditContext`.
+8. **Multi-tenant** - `<tenant:{id}:logoperation:events>`.
+**Saída:** grafo auditável consultável por SPARQL.
+**Pontos a fechar:** pacote, schema do JSON LOB → triplas, volume e retenção.

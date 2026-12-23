@@ -1,0 +1,19 @@
+schema: spec-driven
+created: "2026-12-21"
+goal: Refatorar os quatro métodos OWL longos remanescentes (DefaultOwlService e OwlAxiomToFatoradoMapper) com testes de caracterização que preservem o comportamento.
+affected_areas:
+  - ia-core-llm-service
+  - ia-core-harness
+skip_specs: true
+x-change-id: owl-long-methods-refactor
+x-version: 1.0.0
+x-status: proposed
+x-title: Refatoração dos Métodos OWL Longos
+x-author: Israel Araújo
+x-modules:
+  - ia-core-llm-service
+  - ia-core-harness
+x-tags:
+  - owl
+  - refactor
+  - clean-code

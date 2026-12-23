@@ -40,7 +40,7 @@
 **Justificativa:** Segue o padrão estabelecido por `http://ia-core.org/audit/lgpd#` e `http://ia-core.org/harness/governance#`.
 
 ### D-02: Named Graph Temporal
-**Decisão:** `<http://ia-core.org/audit/temporal>`
+**Decisão:** `urn:ia-core:{tenant}:audit:temporal`
 **Justificativa:** Isola dados temporais no triple store Jena TDB.
 
 ### D-03: Eventos Temporais como Instantes
@@ -71,7 +71,7 @@
 
 ### TemporalAuditOntologyLoader
 - Carrega `temporal-audit.owl` para Jena TDB na inicialização
-- Cria named graph `<http://ia-core.org/audit/temporal>`
+- Cria named graph `urn:ia-core:{tenant}:audit:temporal`
 - Loga métricas de carregamento
 
 ### TemporalEventGenerator
@@ -229,11 +229,11 @@ ORDER BY ?ts
 ### Recursos
 - **Arquivo ontologia**: `ia-core-security-service/src/main/resources/ontology/temporal-audit.owl`
 - **Pacote Java**: `com.ia.core.security.service.audit.temporal.*`
-- **Named graph**: `<http://ia-core.org/audit/temporal>`
+- **Named graph**: `urn:ia-core:{tenant}:audit:temporal`
 - **Configuração**: `ia-core.audit.temporal.*`
 
 ### Banco de Dados
-- **Triple Store**: Named graph `<http://ia-core.org/audit/temporal>` no Jena TDB existente
+- **Triple Store**: Named graph `urn:ia-core:{tenant}:audit:temporal` no Jena TDB existente
 - **Nenhuma tabela JPA necessária**
 
 ## Referências
@@ -244,3 +244,23 @@ ORDER BY ?ts
 - **PROV-O** — Provenance Ontology (W3C)
 - **Jena TDB** — Triple Database for Apache Jena
 - **Openllet** — OWL 2 DL Reasoner
+
+## Refinamento 2026-12-21 (ontologia)
+
+- **Stack faseado:** Fase 1 usa OWL API + Openllet (já no projeto); Jena TDB, SPARQL e SHACL entram na Fase 2.
+- **SHACL é complementar:** a semântica normativa é OWL 2 DL; SHACL valida a ABox.
+- **Núcleo OWL:** permanece em `ia-core-llm-service` (decisão de 2026-12-21); este módulo de segurança depende dele ou duplica a infraestrutura - risco registrado.
+- **Artefato temporal compartilhado:** `temporal-audit.owl` é canônico; as demais ontologias de auditoria reusam suas classes e relações de Allen.
+
+## Fluxo completo (panorama)
+
+**Entrada:** registros persistidos de `LogOperation`/`LgpdAuditAccess` (event-driven).
+1. **Geração** - `TemporalEventGenerator` converte cada registro em `EventoTemporal` com `InstanteTemporal`/`IntervaloTemporal`, `temInicio`, `temFim` e tipo (`CRIACAO`, `ATUALIZACAO`, `ACESSO_LGPD`...).
+2. **Persistência** - grava no named graph do tenant.
+3. **Allen** - `AllenAlgebraReasoner` materializa as 13 relações entre intervalos (regras, não entailment DL).
+4. **Consistência** - SHACL: início < fim, precedência acíclica, timestamp obrigatório; reasoner para a TBox.
+5. **Consulta** - `TemporalQueryService`: eventos em intervalo, sequência, duração, antecedentes.
+6. **Compliance** - `TemporalComplianceValidator`: prazos de ROPA, consentimento e retenção.
+7. **Linha do tempo** - `TimelineGenerator` monta a timeline por entidade.
+**Saída:** timeline, janelas e alertas de prazo.
+**Pontos a fechar:** dono único vs logoperation, retenção/anonymização, volume.

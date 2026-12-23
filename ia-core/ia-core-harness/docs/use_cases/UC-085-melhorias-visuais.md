@@ -37,6 +37,8 @@ Aprimorar a aparência, usabilidade e acessibilidade das views Vaadin no ecossis
 - Diálogos de erro exibem código de erro, trace-id e informações relevantes para investigação
 - Diálogo de impressão exibe PDF com listagem dos dados da tela corretamente
 - ViewFactory.help() nunca retorna null, evitando NullPointerException
+- Tema MD3 ativável por `ia-core.view.theme=md3` (Lumo permanece padrão), com precedência MD3 → Lumo, dark mode sincronizado e carregamento idempotente de estilos
+- Campos sensíveis anotados com LGPD exibidos mascarados em listagens e logs, mantendo detalhe/edição e escrita completos
 
 ## Fluxo principal
 1. Usuário acessa uma view Vaadin do sistema
@@ -53,6 +55,7 @@ Aprimorar a aparência, usabilidade e acessibilidade das views Vaadin no ecossis
 - AF-3 (Modo alto contraste): View se adapta automaticamente quando prefers-contrast: high está ativo
 - AF-4 (Movimento reduzido): Animações e transições são desabilitadas quando prefers-reduced-motion: reduce está ativo
 - AF-5 (Impressão de página): Diálogo de impressão exibe PDF com listagem dos dados da tela
+- AF-6 (Tema MD3 ativo): Com `ia-core.view.theme=md3`, os tokens MD3 prevalecem e o bridge espelha `--lumo-*` a partir de `--md-sys-*`; alternar claro/escuro preserva o tema ativo e sincroniza `data-theme`/`theme`
 
 ## Fluxos de exceção
 - EX-1 (Token de design ausente): Componente usa fallback do tema Vaadin padrão com aviso no log
@@ -79,6 +82,8 @@ Aprimorar a aparência, usabilidade e acessibilidade das views Vaadin no ecossis
 - TC-CDU085-010: Código de erro, trace-id e informações de suporte no diálogo de erro
 - TC-CDU085-011: Diálogo de impressão exibe PDF com dados da tela
 - TC-CDU085-012: ViewFactory.help() não retorna null (sem NPE)
+- TC-CDU085-013: Tema MD3 ativo em runtime (ativação por configuração, dark mode e idempotência)
+- TC-CDU085-014: Mascaramento de dados pessoais anotados com LGPD
 
 ## Nível de confiança
 🟢 CONFIRMED (baseado em ADRs existentes e requisitos da change)

@@ -1,8 +1,10 @@
+
+> Refinamento 2026-12-21: stack faseado (Fase 1 OWL API+Openllet; Fase 2 Jena/SHACL); SHACL complementar; named graph padrão `urn:ia-core:{tenant}:{domínio}:{grafo}`. Paths e pacotes atualizados neste arquivo.
 # Tasks: Ontologia de Governança do Harness ia-core
 
 ## Fase 1: Ontologia e Modelo Base
 
-- [ ] T-010 Criar ontologia `harness-governance.owl` em `ia-core-harness/src/main/resources/ontology/harness-governance.owl` com:
+- [ ] T-010 Criar ontologia `harness-governance.owl` em `ia-core-service/src/main/resources/ontology/harness-governance.owl` com:
   - Classes: `:Module`, `:ServiceModule`, `:ViewModule`, `:ModelModule`, `:RestModule`, `:SecurityModule`, `:LlmModule`, `:QuartzModule`, `:FlywayModule`, `:HarnessModule`
   - Propriedades: `dependsOn`, `optionalDependency`, `exposesContract`, `consumesContract`, `hasVersion`, `startupOrder`, `supportsMultiTenancy`, `tenantIsolationLevel`, `ownerTeam`, `criticalityLevel`
   - Vocabulário controlado: `:TenantIsolationLevel` (NONE, SCHEMA, NAMED_GRAPH, DATABASE), `:CriticalityLevel` (LOW, MEDIUM, HIGH, CRITICAL), `:Team` (SecurityTeam, PlatformTeam, DataTeam), `:Contract` (AuditContract, SecurityContract, LlmContract, QuartzContract, CommunicationContract)
@@ -17,26 +19,26 @@
 
 ## Fase 2: Serviços de Governança
 
-- [ ] T-020 Criar `HarnessGovernanceOntologyLoader` em `ia-core-harness/src/main/java/com/ia/core/harness/governance/loader/HarnessGovernanceOntologyLoader.java`:
+- [ ] T-020 Criar `HarnessGovernanceOntologyLoader` em `ia-core-service/src/main/java/com/ia/core/service/governance/loader/HarnessGovernanceOntologyLoader.java`:
   - Carrega `harness-governance.owl` para Jena TDB na inicialização
-  - Cria named graph `<http://ia-core.org/harness/governance>`
+  - Cria named graph `urn:ia-core:{tenant}:harness:governance`
   - Métricas de carregamento (indivíduos, axiomas) [CDU-GOV-003] [RN-GOV-003] [TC-GOV-003]
-- [ ] T-021 Criar `ModuleDependencyValidator` em `ia-core-harness/src/main/java/com/ia/core/harness/governance/validation/ModuleDependencyValidator.java`:
+- [ ] T-021 Criar `ModuleDependencyValidator` em `ia-core-service/src/main/java/com/ia/core/service/governance/validation/ModuleDependencyValidator.java`:
   - Valida dependências contra SHACL shapes (não cíclicas, versões compatíveis)
   - Retorna `ValidationResult` com violações
   - Executável no build ou via actuator endpoint [CDU-GOV-004] [RN-GOV-004] [TC-GOV-004]
-- [ ] T-022 Criar `DeployOrderCalculator` em `ia-core-harness/src/main/java/com/ia/core/harness/governance/deploy/DeployOrderCalculator.java`:
+- [ ] T-022 Criar `DeployOrderCalculator` em `ia-core-service/src/main/java/com/ia/core/service/governance/deploy/DeployOrderCalculator.java`:
   - Lê `dependsOn` e `startupOrder` da ontologia
   - Calcula ordem topológica de inicialização
   - Retorna lista ordenada de módulos [CDU-GOV-005] [RN-GOV-005] [TC-GOV-005]
-- [ ] T-023 Criar `GovernanceSparqlService` em `ia-core-harness/src/main/java/com/ia/core/harness/governance/query/GovernanceSparqlService.java`:
+- [ ] T-023 Criar `GovernanceSparqlService` em `ia-core-service/src/main/java/com/ia/core/service/governance/query/GovernanceSparqlService.java`:
   - Consultas SPARQL pré-definidas (módulos por dependência, deploy order, critical sem health check, multi-tenancy, contract providers, deprecated) [CDU-GOV-006] [RN-GOV-006] [TC-GOV-006]
 
 **Gate 2:** Serviços de governança funcionais, validação SHACL operacional, consultas SPARQL retornando resultados corretos.
 
 ## Fase 3: Configuração e Integração Spring Boot
 
-- [ ] T-030 Criar `HarnessGovernanceConfig` em `ia-core-harness/src/main/java/com/ia/core/harness/governance/config/HarnessGovernanceConfig.java`:
+- [ ] T-030 Criar `HarnessGovernanceConfig` em `ia-core-service/src/main/java/com/ia/core/service/governance/config/HarnessGovernanceConfig.java`:
   - `@ConfigurationProperties(prefix = "ia-core.harness.governance")`
   - Beans para OntologyLoader, DependencyValidator, DeployOrderCalculator, SparqlService [CDU-GOV-007] [RN-GOV-007] [TC-GOV-007]
 - [ ] T-031 Criar `HarnessGovernanceProperties` (classe de propriedades tipadas) [CDU-GOV-007] [RN-GOV-007] [TC-GOV-007]
@@ -49,7 +51,7 @@
 
 ## Fase 4: ModuleRegistry e Runtime
 
-- [ ] T-040 Criar `ModuleRegistry` em `ia-core-harness/src/main/java/com/ia/core/harness/governance/registry/ModuleRegistry.java`:
+- [ ] T-040 Criar `ModuleRegistry` em `ia-core-service/src/main/java/com/ia/core/service/governance/registry/ModuleRegistry.java`:
   - Registro de módulos ativos no runtime
   - Sincroniza indivíduos OWL com estado real dos beans Spring
   - Consulta de módulos UP/DOWN [CDU-GOV-009] [RN-GOV-009] [TC-GOV-009]

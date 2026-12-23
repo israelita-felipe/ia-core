@@ -240,6 +240,22 @@ ADRs têm precedência sobre convenções informais. Sempre consulte os ADRs rel
 - Verifique ADRs relevantes antes de implementar novas features
 - Use `mvn versions:display-dependency-updates` para verificar atualizações de dependências
 
+## Persona de Orquestração de Harness
+
+Quando o agente orquestrador principal precisar entender o fluxo completo do harness, delegar tarefas de manutenção, reconfigurar scripts/personas/skills, fazer prune de elementos obsoletos ou avaliar a saúde do harness, **delegue para a persona `harness-orchestrator`** em `.agents/agents/harness-orchestrator.md`.
+
+Esta persona concentra conhecimento sobre:
+
+- **Fluxo de harness**: fases obrigatórias, checkpoints de confirmação humana (G-017), gate de codificação (Reversa → AIUP → OpenSpec → Alethe), estagio físico dos artefatos (G-011), confiança por afirmação (G-001), traceabilidade causal de bugs (G-007).
+- **Delegação via Alethe global**: configuração global, classificação de tarefa, worker specializations, heterogeneous models, blast radius gates, dry-run obrigatório, proibição de commit por workers.
+- **Ferramentas e scripts**: validação de readiness, atualização de tarefas, arquivamento, blast radius, constitutional check, closed-loop TDD, traceability, evidence pack, sandboxed executor, migrate state, detect estado físico, harness health.
+- **OpenSpec**: todo o workflow de changes (new, continue, propose, verify, archive, sync, explore, update, bulk-archive, ff, onboard).
+- **Regras de governança**: coding-methodology, domain-artifacts, delegate-tasks-via-alethe, use-adr, auto-generate-skills-from-patterns.
+- **state.json**: seções change_tracking, stagio_fisico, confianca_por_afirmacao, provider_por_tarefa, aprovacao_code_review, checkpoints, fluxo, resumo, panorama_codigo, bugs.
+- **Skills e personas**: catálogo de 95 skills e 18 personas, validação de frontmatter e catálogo.
+
+Quando o agente orquestrador solicitar "fluxo de harness", "entendimento de harness", "saúde do harness", "reconfigurar harness", "evoluir harness" ou "prune de elementos do harness", a delegação é obrigatória para esta persona antes de qualquer ação no próprio harness.
+
 ## Additional context
 
 ### ADRs (Architecture Decision Records)

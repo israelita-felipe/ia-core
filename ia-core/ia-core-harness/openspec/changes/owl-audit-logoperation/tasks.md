@@ -1,3 +1,5 @@
+
+> Refinamento 2026-12-21: stack faseado (Fase 1 OWL API+Openllet; Fase 2 Jena/SHACL); SHACL complementar; named graph padrão `urn:ia-core:{tenant}:{domínio}:{grafo}`. Paths e pacotes atualizados neste arquivo.
 # Tasks: Auditoria LogOperation Baseada em Ontologia (OWL 2 DL)
 
 ## Fase 1: Ontologia, Modelo e Persistência de Sync
@@ -96,17 +98,17 @@
 - [ ] T-070 Unit tests: `LogOperationOwlGeneratorTest` — CREATE/UPDATE/DELETE, PROV-O link, EntityState versionado, multi-tenancy [CDU-LOG-003] [RN-LOG-003] [TC-LOG-003]
 - [ ] T-071 Unit tests: `LogOperationOwlSyncServiceTest` — sync, idempotência hash, retry, circuit breaker, bulkhead, reconciliação [CDU-LOG-005] [RN-LOG-005] [TC-LOG-005]
 - [ ] T-072 Integration tests: `LogOperationOwlQueryServiceIntegrationTest` — linhagem, Allen's Algebra, anomalias, agregações, multi-tenancy [CDU-LOG-006] [RN-LOG-006] [TC-LOG-006]
-- [ ] T-072 Integration test: `LogOperationOwlAuditHandlerIntegrationTest` — chain order, erro não quebra, multi-tenancy isolamento [CDU-LOG-007] [RN-LOG-007] [TC-LOG-007]
-- [ ] T-073 Performance test: 10k ops sync, p95 latency < 5s [CDU-LOG-005] [RN-LOG-005] [TC-LOG-005]
-- [ ] T-073 Teste Allen's Algebra: operação durante janela → retornada por query `during` [CDU-LOG-004] [RN-LOG-004] [TC-LOG-004]
-- [ ] T-073 Teste anomalias: UPDATE sem CREATE → detectado por endpoint anomalies [CDU-LOG-006] [RN-LOG-006] [TC-LOG-006]
-- [ ] T-073 Teste reconciliação: job noturno reporta 0 divergências após 24h [CDU-LOG-005] [RN-LOG-005] [TC-LOG-005]
-- [ ] T-074 Teste multi-tenancy: tenant A não vê eventos do tenant B (isolamento named graphs) [CDU-LOG-001] [RN-LOG-001] [TC-LOG-001]
-- [ ] T-075 Teste soft delete: entidade com deletedAt não aparece em queries padrão [CDU-LOG-006] [RN-LOG-006] [TC-LOG-006]
-- [ ] T-076 Teste idempotência hash: mesmo evento processado 2x → apenas 1 INSERT no triple store [CDU-LOG-005] [RN-LOG-005] [TC-LOG-005]
-- [ ] T-077 Teste bootstrap histórico: script processa 100k ops em < 30min, idempotente [CDU-LOG-008] [RN-LOG-008] [TC-LOG-008]
-- [ ] T-078 Teste rollback ontologia: script rollback restaura versão anterior em < 5min [CDU-LOG-008] [RN-LOG-008] [TC-LOG-008]
-- [ ] T-079 Teste disaster recovery: restore triple store em < 4h (RTO) [CDU-LOG-008] [RN-LOG-008] [TC-LOG-008]
+- [ ] T-073 Integration test: `LogOperationOwlAuditHandlerIntegrationTest` — chain order, erro não quebra, multi-tenancy isolamento [CDU-LOG-007] [RN-LOG-007] [TC-LOG-007]
+- [ ] T-074 Performance test: 10k ops sync, p95 latency < 5s [CDU-LOG-005] [RN-LOG-005] [TC-LOG-005]
+- [ ] T-075 Teste Allen's Algebra: operação durante janela → retornada por query `during` [CDU-LOG-004] [RN-LOG-004] [TC-LOG-004]
+- [ ] T-076 Teste anomalias: UPDATE sem CREATE → detectado por endpoint anomalies [CDU-LOG-006] [RN-LOG-006] [TC-LOG-006]
+- [ ] T-077 Teste reconciliação: job noturno reporta 0 divergências após 24h [CDU-LOG-005] [RN-LOG-005] [TC-LOG-005]
+- [ ] T-078 Teste multi-tenancy: tenant A não vê eventos do tenant B (isolamento named graphs) [CDU-LOG-001] [RN-LOG-001] [TC-LOG-001]
+- [ ] T-079 Teste soft delete: entidade com deletedAt não aparece em queries padrão [CDU-LOG-006] [RN-LOG-006] [TC-LOG-006]
+- [ ] T-080 Teste idempotência hash: mesmo evento processado 2x → apenas 1 INSERT no triple store [CDU-LOG-005] [RN-LOG-005] [TC-LOG-005]
+- [ ] T-081 Teste bootstrap histórico: script processa 100k ops em < 30min, idempotente [CDU-LOG-008] [RN-LOG-008] [TC-LOG-008]
+- [ ] T-082 Teste rollback ontologia: script rollback restaura versão anterior em < 5min [CDU-LOG-008] [RN-LOG-008] [TC-LOG-008]
+- [ ] T-083 Teste disaster recovery: restore triple store em < 4h (RTO) [CDU-LOG-008] [RN-LOG-008] [TC-LOG-008]
 
 **Gate 7:** Todos os testes passando, cobertura > 80%, performance aceitável, multi-tenancy validado, disaster recovery testado.
 

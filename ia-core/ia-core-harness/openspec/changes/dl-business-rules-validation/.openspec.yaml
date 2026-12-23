@@ -1,27 +1,7 @@
-changeId: dl-business-rules-validation
-version: 1.0.0
-status: proposed
-title: Motor de Regras de Negócio Baseado em Description Logic (DL)
-description: |
-  Implementa motor de validação de regras de negócio baseado em Description Logic (OWL 2 DL).
-  Permite cadastrar regras como axiomas OWL, organizar por contexto, e validar DTOs
-  via reasoner (Openllet) detectando inconsistências, insatisfatibilidade e contradições.
-createdAt: "2026-12-14"
-updatedAt: "2026-12-14"
-author: DevAssist
-dependencies:
-  - sparql-client-integration     # Cliente SPARQL + Jena TDB Local
-  - owl-audit-model               # Ontologia base, generator, sync service
-  - owl-audit-handler             # Chain of responsibility para auditoria
-modules:
-  - ia-core-service               # Core services, DTOs, validators
-  - ia-core-llm-service           # Jena, Openllet, OWL API, TDB
-  - ia-core-harness               # OpenSpec changes, documentação
-tags:
-  - dl
-  - business-rules
-  - validation
-  - ontology
-  - reasoner
-  - openllet
-  - jena
+schema: spec-driven
+created: 2026-12-14
+goal: Motor de Regras de Negócio Baseado em Description Logic (DL)
+affected_areas:
+  - ia-core-service
+  - ia-core-llm-service
+  - ia-core-harness

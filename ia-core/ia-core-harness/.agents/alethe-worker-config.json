@@ -136,6 +136,7 @@
     "navigator": "codex",
     "editor": "claude",
     "qa_engineer": "codex",
-    "executor": "codex"
+    "executor": "codex",
+    "opencode": "opencode"
   }
 }

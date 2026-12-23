@@ -1,0 +1,20 @@
+schema: spec-driven
+created: "2026-12-21"
+goal: Aplicar ao harness atual as tecnicas validadas na change harness-aging-prune-analysis (R1 detector de orfaos, R4 guardrails de prune e R5 templates de gate).
+affected_areas:
+  - ia-core-harness
+skip_specs: true
+x-change-id: harness-aging-prune-apply
+x-version: 1.0.0
+x-status: proposed
+x-title: Aplicação das Técnicas de Envelhecimento e Prune no Harness
+x-author: harness-orchestrator
+x-dependencies:
+  - harness-aging-prune-analysis
+x-modules:
+  - ia-core-harness
+x-tags:
+  - harness
+  - aging
+  - prune
+  - tooling

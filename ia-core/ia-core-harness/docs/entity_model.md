@@ -13,6 +13,9 @@ Este documento define o modelo de entidades do domínio do projeto ia-core, extr
 | Skill | Habilidade especializada | id, identificador, título, descrição, ativo |
 | Configuração Flyway | Versão de migração de banco | versão, descrição, checksum |
 | Entidade NLP | Nó ou termo processado por NLP | id, texto, vetor, tipo quantificador |
+| JwtTokenRecord | Registro persistente de metadados de token JWT emitido (revogação, rotação, validação offline e auditoria) | id, version, jti, sub, clientId, iat, exp, scopes, status, revokedAt, revokedReason, revokedBy, tokenHash, metadata |
+
+> Nota: `JwtTokenRecord` estende `BaseEntity` (id TSID + version, ADR-015/ADR-020) e usa `jti` como chave funcional única. O atributo `tokenType` (ACCESS/REFRESH) é exigido por OQ-JWT-001 e ainda não existe na entidade. `sub` referencia o usuário do token, que não é uma entidade deste modelo.
 
 ## Relacionamentos
 

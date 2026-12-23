@@ -1,0 +1,22 @@
+schema: spec-driven
+created: "2026-12-21"
+goal: Padronizar Ports and Adapters no ia-core (driving/driven ports, adapters, view managers consumindo use cases e verificação ArchUnit), com ADR dedicado.
+affected_areas:
+  - ia-core-service
+  - ia-core-service-model
+  - ia-core-security-service
+  - ia-core-security-service-model
+  - ia-core-security-view
+  - ia-core-communication-service
+  - ia-core-communication-service-model
+  - ia-core-communication-view
+  - ia-core-llm-service
+  - ia-core-llm-view
+  - ia-core-quartz-service
+  - ia-core-quartz-view
+  - ia-core-flyway-service
+  - ia-core-rest
+  - ia-core-harness
+skip_specs: true
+x-change-name: ia-core-ports-adapters-padronizacao
+x-status: proposed

@@ -857,7 +857,7 @@
   "change_tracking": {
     "schema_version": 2,
     "active_change": "",
-    "updated_at": "2026-12-20T00:03:08Z",
+    "updated_at": "2026-12-23T12:10:39Z",
     "changes": {
       "2026-12-05-gate-codificacao-metodologia": {
         "tasks": {
@@ -5873,6 +5873,4072 @@
           }
         },
         "archived_at": "2026-12-20T00:03:08Z"
+      },
+      "anotacao-lgpd-dtos": {
+        "tasks": {
+          "T-001": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-20T01:55:24Z",
+            "updated_at": "2026-12-20T01:55:24Z",
+            "evidence": "Inventario em openspec/changes/anotacao-lgpd-dtos/inventory.md: DTOs de todos os service-model classificados (anotado/fallback/sem dado pessoal).",
+            "markdown_sync": true
+          },
+          "T-002": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-20T01:55:24Z",
+            "updated_at": "2026-12-20T01:55:24Z",
+            "evidence": "AccessRequestDTO, ConsentRequestDTO, ConsentResponseDTO, ErasureRequestDTO e TransferRequestDTO com @LgpdPersonalData(dataSubjectId); consentimentos com @LgpdLegalBasis(CONSENT).",
+            "markdown_sync": true
+          },
+          "T-003": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-20T01:55:24Z",
+            "updated_at": "2026-12-20T01:55:24Z",
+            "evidence": "LogOperationDTO (userName/userCode), LgpdAuditAccessDTO (userId/sourceIp) e JwtAuthenticationResponseDTO (token/refreshToken) anotados.",
+            "markdown_sync": true
+          },
+          "T-004": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-20T01:55:24Z",
+            "updated_at": "2026-12-20T01:55:24Z",
+            "evidence": "Communication (ContatoMensagemDTO, MensagemDTO, EnvioMensagemRequestDTO) e LLM (LlmSessionDTO.usuarioId) anotados; dependencia ia-core-security-model adicionada a esses service-models.",
+            "markdown_sync": true
+          },
+          "T-005": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-20T01:55:24Z",
+            "updated_at": "2026-12-20T01:55:24Z",
+            "evidence": "Fallback revisado: LgpdConsent, LgpdForgettablePayload e LgpdSubjectKey ja anotados; nenhuma duplicidade DTO/entidade.",
+            "markdown_sync": true
+          },
+          "T-006": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-20T01:55:24Z",
+            "updated_at": "2026-12-20T01:55:24Z",
+            "evidence": "LgpdAnnotationScannerTest cobre UserDTO (campo) e ConsentRequestDTO (tipo, CONSENT); teste PASS.",
+            "markdown_sync": true
+          },
+          "T-007": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-20T01:55:24Z",
+            "updated_at": "2026-12-20T01:55:24Z",
+            "evidence": "Revisao de duplicidade DTO/entidade feita; ./mvnw clean install no reactor: BUILD SUCCESS.",
+            "markdown_sync": true
+          }
+        },
+        "archive_approval": {
+          "status": "approved",
+          "updated_at": "2026-12-20T02:00:07Z",
+          "evidence": "Pergunta do agente: sincronizar e arquivar a change anotacao-lgpd-dtos? Resposta explicita do usuario (2026-12-19): 'sincronize e arquive a change'."
+        },
+        "blast_radius_gates": {
+          "classification": "AUTO",
+          "reasons": [
+            "Internal: format",
+            "Internal: test",
+            "Test/doc/formatting only"
+          ],
+          "affected_components": [
+            "test",
+            "test_docs",
+            "format"
+          ],
+          "confidence": 0.7,
+          "consumer_impact": {
+            "consumers": [],
+            "mentions_changed": [],
+            "evidence_recorded": []
+          }
+        },
+        "archived_at": "2026-12-20T02:00:09Z"
+      },
+      "ia-core-clean-code-javadoc-review": {
+        "tasks": {
+          "T-010": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-20T02:04:18Z",
+            "updated_at": "2026-12-20T02:04:18Z",
+            "evidence": "docs/reviews/clean-code-javadoc-checklist.md criado: checklist JD-001..JD-007, CC-001..CC-010, convencoes e formulario de registro por classe.",
+            "markdown_sync": true
+          },
+          "T-011": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-20T02:04:18Z",
+            "updated_at": "2026-12-20T02:04:18Z",
+            "evidence": "docs/reviews/naming-convention.md criado: sufixos por camada, metodos, campos, booleanos e regra de idioma.",
+            "markdown_sync": true
+          },
+          "T-012": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-20T02:04:18Z",
+            "updated_at": "2026-12-20T02:04:18Z",
+            "evidence": "checkstyle/checkstyle.xml canonico criado na raiz do reactor (XML validado): imports, javadoc e boas praticas; modulos devem referencia-lo no maven-checkstyle-plugin.",
+            "markdown_sync": true
+          },
+          "T-013": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-20T02:04:18Z",
+            "updated_at": "2026-12-20T02:04:18Z",
+            "evidence": "scripts/analyze-code-quality.py criado e executado em modo texto e --json sobre ia-core-model e ia-core-security-service; conta javadoc ausente, metodos longos, magic numbers, imports, comentarios e catches genericos.",
+            "markdown_sync": true
+          },
+          "T-014": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-20T02:04:18Z",
+            "updated_at": "2026-12-20T02:04:18Z",
+            "evidence": "docs/reviews/review-priority-order.md criado com 9 grupos de modulos, criterios de parada e ordem de revisao.",
+            "markdown_sync": true
+          },
+          "T-020": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-20T02:14:16Z",
+            "updated_at": "2026-12-20T02:14:16Z",
+            "evidence": "ia-core-model revisado: 175->115 violacoes (0 metodos publicos sem javadoc, 0 imports wildcard/nao usados, 0 catches genericos); excecoes aceitas documentadas em docs/reviews/ia-core-model-review.md; ./mvnw -pl ia-core-model test verde.",
+            "markdown_sync": true
+          },
+          "T-021": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-20T02:25:01Z",
+            "updated_at": "2026-12-20T02:25:01Z",
+            "evidence": "ia-core-service-model revisado: 41->4 violacoes (0 metodos publicos sem javadoc, 0 imports wildcard, 0 catches genericos); excecoes/falsos positivos documentados em docs/reviews/ia-core-service-model-review.md; ./mvnw -pl ia-core-service-model test verde.",
+            "markdown_sync": true
+          },
+          "T-022": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-20T02:29:39Z",
+            "updated_at": "2026-12-20T02:29:39Z",
+            "evidence": "ia-core-model-test: analisador executado (1 arquivo, 0 violacoes); nenhuma alteracao necessaria.",
+            "markdown_sync": true
+          },
+          "T-023": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-20T02:29:39Z",
+            "updated_at": "2026-12-20T02:29:39Z",
+            "evidence": "ia-core-grammar: sem fontes Java em src/main/java (diretorio generated vazio); nada a revisar - N/A com justificativa.",
+            "markdown_sync": true
+          },
+          "T-030": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-20T02:32:54Z",
+            "updated_at": "2026-12-20T02:32:54Z",
+            "evidence": "ia-core-service revisado: 24->10 violacoes (0 classes/metodos sem javadoc, 0 imports wildcard/nao usados); validar() de CoreConfigurationProvider dividido; excecoes documentadas em docs/reviews/ia-core-service-review.md; testes do modulo verdes.",
+            "markdown_sync": true
+          },
+          "T-031": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-20T02:32:54Z",
+            "updated_at": "2026-12-20T02:32:54Z",
+            "evidence": "ia-core-service-test revisado: 3->0 violacoes (javadoc nos 3 metodos de configuracao de teste); docs/reviews/ia-core-service-test-review.md; compilacao OK.",
+            "markdown_sync": true
+          },
+          "T-040": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-20T02:44:35Z",
+            "updated_at": "2026-12-20T02:44:35Z",
+            "evidence": "ia-core-security-model revisado: 84->59 violacoes (0 classes/metodos sem javadoc, 0 imports wildcard, 0 metodos longos); 59 numeros magicos sao lengths de @Column (excecao documentada em docs/reviews/ia-core-security-model-review.md); testes do modulo verdes.",
+            "markdown_sync": true
+          },
+          "T-041": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-20T02:51:09Z",
+            "updated_at": "2026-12-20T02:51:09Z",
+            "evidence": "ia-core-security-service revisado: 142->30 violacoes (0 classes/metodos sem javadoc, 0 imports wildcard/nao usados, 5 catches de cripto estreitados); AuditContext com Lombok, ValidationResult das 7 regras LGPD extraido para LgpdRuleValidationResult; excecoes em docs/reviews/ia-core-security-service-review.md; suite do modulo verde.",
+            "markdown_sync": true
+          },
+          "T-042": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-20T03:00:36Z",
+            "updated_at": "2026-12-20T03:00:36Z",
+            "evidence": "ia-core-security-service-model revisado: 69->38 violacoes (0 classes/metodos sem javadoc, 0 imports wildcard/nao usados, 8 catches genericos eliminados); JwtUtil/CryptUtils com excecoes especificas; excecoes em docs/reviews/ia-core-security-service-model-review.md; testes do modulo verdes.",
+            "markdown_sync": true
+          },
+          "T-043": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-20T03:02:58Z",
+            "updated_at": "2026-12-20T03:02:58Z",
+            "evidence": "ia-core-security-view revisado: 92->15 violacoes (0 classes/metodos sem javadoc, 0 imports wildcard/nao usados); 11 catches de fronteira de UI documentados em docs/reviews/ia-core-security-view-review.md; testes da view verdes.",
+            "markdown_sync": true
+          },
+          "T-050": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-20T03:09:13Z",
+            "updated_at": "2026-12-20T03:09:13Z",
+            "evidence": "ia-core-llm-model revisado: 59->35 violacoes (0 metodos sem javadoc, 0 imports wildcard/nao usados); 35 numeros magicos sao lengths de @Column (excecao em docs/reviews/ia-core-llm-model-review.md); testes do modulo verdes.",
+            "markdown_sync": true
+          },
+          "T-051": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-20T03:14:07Z",
+            "updated_at": "2026-12-20T03:14:07Z",
+            "evidence": "ia-core-llm-service revisado: 251->83 violacoes (0 classes/metodos sem javadoc, 0 imports wildcard/nao usados); LlmModuleProperties com Lombok (90 acessores removidos), wildcards OWL API resolvidos; excecoes (catches/methods/magic) em docs/reviews/ia-core-llm-service-review.md; testes do modulo verdes.",
+            "markdown_sync": true
+          },
+          "T-052": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-20T03:17:16Z",
+            "updated_at": "2026-12-20T03:17:16Z",
+            "evidence": "ia-core-llm-service-model revisado: 100->67 violacoes (0 metodos sem javadoc, 0 imports wildcard/nao usados); 67 numeros magicos sao limites de @Size/@Column (excecao em docs/reviews/ia-core-llm-service-model-review.md); testes verdes.",
+            "markdown_sync": true
+          },
+          "T-053": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-20T03:09:14Z",
+            "updated_at": "2026-12-20T03:09:14Z",
+            "evidence": "ia-core-llm-rest revisado: 4->1 violacao (0 imports wildcard; o restante e falso positivo da constante MENSAGEM_MAX_LENGTH); compilacao OK; docs/reviews/ia-core-llm-rest-review.md.",
+            "markdown_sync": true
+          },
+          "T-054": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-20T03:17:16Z",
+            "updated_at": "2026-12-20T03:17:16Z",
+            "evidence": "ia-core-llm-view revisado: 79->6 violacoes (0 classes/metodos sem javadoc, 0 imports wildcard/nao usados); 19 classes e 40 metodos documentados; excecoes em docs/reviews/ia-core-llm-view-review.md; testes da view verdes.",
+            "markdown_sync": true
+          },
+          "T-060": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-20T03:24:12Z",
+            "updated_at": "2026-12-20T03:24:12Z",
+            "evidence": "ia-core-communication-model revisado: 14->10 (0 wildcard; 10 numeros magicos sao lengths de @Column).",
+            "markdown_sync": true
+          },
+          "T-061": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-20T03:24:12Z",
+            "updated_at": "2026-12-20T03:24:12Z",
+            "evidence": "ia-core-communication-service revisado: 122->55 (0 classes/metodos sem javadoc, 0 imports mortos); excecoes (catches de integracao, metodos longos) em docs/reviews/ia-core-communication-service-review.md.",
+            "markdown_sync": true
+          },
+          "T-062": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-20T03:24:12Z",
+            "updated_at": "2026-12-20T03:24:12Z",
+            "evidence": "ia-core-communication-service-model revisado: 21->11 (0 metodos sem javadoc, 0 wildcard/unused; 11 numeros magicos de @Size/@Column).",
+            "markdown_sync": true
+          },
+          "T-063": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-20T03:24:12Z",
+            "updated_at": "2026-12-20T03:24:12Z",
+            "evidence": "ia-core-communication-rest revisado: 7->1 (0 wildcard/unused; @Valid corrigido para jakarta; 1 catch documentado).",
+            "markdown_sync": true
+          },
+          "T-064": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-20T03:24:12Z",
+            "updated_at": "2026-12-20T03:24:12Z",
+            "evidence": "ia-core-communication-view revisado: 30->1 (0 metodos sem javadoc, 0 imports mortos; 1 metodo longo documentado).",
+            "markdown_sync": true
+          },
+          "T-070": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-20T04:25:55Z",
+            "updated_at": "2026-12-20T04:25:55Z",
+            "evidence": "ia-core-quartz-model revisado: 9->1 violacoes; imports wildcard/nao usados normalizados, javadoc de classes/metodos adicionado e @Override aplicado onde cabia. Excecoes documentadas em docs/reviews/ia-core-quartz-model-review.md.",
+            "markdown_sync": true
+          },
+          "T-071": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-20T04:25:55Z",
+            "updated_at": "2026-12-20T04:25:55Z",
+            "evidence": "ia-core-quartz-service revisado: 49->34 violacoes; imports wildcard/nao usados normalizados, javadoc de classes/metodos adicionado e @Override aplicado onde cabia. Excecoes documentadas em docs/reviews/ia-core-quartz-service-review.md.",
+            "markdown_sync": true
+          },
+          "T-072": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-20T04:25:55Z",
+            "updated_at": "2026-12-20T04:25:55Z",
+            "evidence": "ia-core-quartz-service-model revisado: 24->21 violacoes; imports wildcard/nao usados normalizados, javadoc de classes/metodos adicionado e @Override aplicado onde cabia. Excecoes documentadas em docs/reviews/ia-core-quartz-service-model-review.md.",
+            "markdown_sync": true
+          },
+          "T-073": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-20T04:25:55Z",
+            "updated_at": "2026-12-20T04:25:55Z",
+            "evidence": "ia-core-quartz-view revisado: 51->27 violacoes; imports wildcard/nao usados normalizados, javadoc de classes/metodos adicionado e @Override aplicado onde cabia. Excecoes documentadas em docs/reviews/ia-core-quartz-view-review.md.",
+            "markdown_sync": true
+          },
+          "T-074": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-20T04:25:55Z",
+            "updated_at": "2026-12-20T04:25:55Z",
+            "evidence": "ia-core-flyway-model revisado: 7->5 violacoes; imports wildcard/nao usados normalizados, javadoc de classes/metodos adicionado e @Override aplicado onde cabia. Excecoes documentadas em docs/reviews/ia-core-flyway-model-review.md.",
+            "markdown_sync": true
+          },
+          "T-075": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-20T04:25:55Z",
+            "updated_at": "2026-12-20T04:25:55Z",
+            "evidence": "ia-core-flyway-service revisado: 33->14 violacoes; imports wildcard/nao usados normalizados, javadoc de classes/metodos adicionado e @Override aplicado onde cabia. Excecoes documentadas em docs/reviews/ia-core-flyway-service-review.md.",
+            "markdown_sync": true
+          },
+          "T-076": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-20T04:25:55Z",
+            "updated_at": "2026-12-20T04:25:55Z",
+            "evidence": "ia-core-flyway-service-model: analisador sem violacoes (0); nenhuma alteracao necessaria. Relatorio em docs/reviews/ia-core-flyway-service-model-review.md.",
+            "markdown_sync": true
+          },
+          "T-077": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-20T04:25:55Z",
+            "updated_at": "2026-12-20T04:25:55Z",
+            "evidence": "ia-core-flyway-view revisado: 26->7 violacoes; imports wildcard/nao usados normalizados, javadoc de classes/metodos adicionado e @Override aplicado onde cabia. Excecoes documentadas em docs/reviews/ia-core-flyway-view-review.md.",
+            "markdown_sync": true
+          },
+          "T-078": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-20T04:25:56Z",
+            "updated_at": "2026-12-20T04:25:56Z",
+            "evidence": "ia-core-report revisado: 57->21 violacoes; imports wildcard/nao usados normalizados, javadoc de classes/metodos adicionado e @Override aplicado onde cabia. Excecoes documentadas em docs/reviews/ia-core-report-review.md.",
+            "markdown_sync": true
+          },
+          "T-079": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-20T04:25:56Z",
+            "updated_at": "2026-12-20T04:25:56Z",
+            "evidence": "ia-core-nlp revisado: 9->7 violacoes; imports wildcard/nao usados normalizados, javadoc de classes/metodos adicionado e @Override aplicado onde cabia. Excecoes documentadas em docs/reviews/ia-core-nlp-review.md.",
+            "markdown_sync": true
+          },
+          "T-080": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-20T04:25:56Z",
+            "updated_at": "2026-12-20T04:25:56Z",
+            "evidence": "ia-core-resilience4j revisado: 66->45 violacoes; imports wildcard/nao usados normalizados, javadoc de classes/metodos adicionado e @Override aplicado onde cabia. Excecoes documentadas em docs/reviews/ia-core-resilience4j-review.md.",
+            "markdown_sync": true
+          },
+          "T-081": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T11:21:24Z",
+            "updated_at": "2026-12-21T11:21:24Z",
+            "evidence": "ia-core-harness: modulo sem fontes Java proprias (apenas material de referencia arquivado fora do build); nada a revisar - N/A com justificativa.",
+            "markdown_sync": true
+          },
+          "T-082": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T11:21:24Z",
+            "updated_at": "2026-12-21T11:21:24Z",
+            "evidence": "ia-core-test: analisador sem violacoes (1 arquivo); nenhuma alteracao necessaria.",
+            "markdown_sync": true
+          },
+          "T-083": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T11:21:24Z",
+            "updated_at": "2026-12-21T11:21:24Z",
+            "evidence": "ia-core-view-test: analisador sem violacoes (5 arquivos); nenhuma alteracao necessaria.",
+            "markdown_sync": true
+          },
+          "T-084": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T11:21:24Z",
+            "updated_at": "2026-12-21T11:21:24Z",
+            "evidence": "Relatorio final gerado em docs/reviews/final-quality-report.md com tabela por modulo e excecoes.",
+            "markdown_sync": true
+          },
+          "T-090": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T11:21:24Z",
+            "updated_at": "2026-12-21T11:21:24Z",
+            "evidence": "Metricas definidas no relatorio final: cobertura de javadoc de classe/metodo, violacoes por tipo e total por modulo.",
+            "markdown_sync": true
+          },
+          "T-091": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T11:21:24Z",
+            "updated_at": "2026-12-21T11:21:24Z",
+            "evidence": "Relatorio antes/depois em docs/reviews/final-quality-report.md: 1649->723 nos modulos revisados (reducao de 56%).",
+            "markdown_sync": true
+          },
+          "T-092": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T11:21:24Z",
+            "updated_at": "2026-12-21T11:21:24Z",
+            "evidence": "Licoes aprendidas e recomendacoes registradas no relatorio final (secao propria), incluindo a lacuna de tasks para ia-core-view/ia-core-rest.",
+            "markdown_sync": true
+          }
+        },
+        "archive_approval": {
+          "status": "approved",
+          "updated_at": "2026-12-21T12:55:41Z",
+          "evidence": "Pergunta do agente: autoriza repor o active_change e arquivar a change agora? Resposta explicita do usuario (2026-12-21): 'Sim, arquivar agora'."
+        },
+        "blast_radius_gates": {
+          "classification": "AUTO",
+          "reasons": [
+            "Internal: format",
+            "Internal: test",
+            "Test/doc/formatting only"
+          ],
+          "affected_components": [
+            "test_docs",
+            "test",
+            "format"
+          ],
+          "confidence": 0.7,
+          "consumer_impact": {
+            "consumers": [],
+            "mentions_changed": [],
+            "evidence_recorded": []
+          }
+        },
+        "archived_at": "2026-12-21T12:55:48Z"
+      },
+      "token-storage-management": {
+        "blast_radius_gates": {
+          "classification": "HARD",
+          "reasons": [
+            "Root invariant: TSID",
+            "Root invariant: ADR-\\d{3}",
+            "Security/Auth: JWT",
+            "Security/Auth: JwtToken",
+            "Security/Auth: authentication",
+            "Security/Auth: authorization"
+          ],
+          "affected_components": [
+            "JwtToken",
+            "TSID",
+            "ADR-\\d{3}",
+            "authentication",
+            "JWT",
+            "authorization"
+          ],
+          "confidence": 0.9,
+          "classified_at": "2026-12-21T11:49:50Z",
+          "classified_by": "blast_radius.py"
+        },
+        "tasks": {
+          "T-001": {
+            "status": "pending",
+            "started_at": null,
+            "completed_at": null,
+            "updated_at": "2026-12-21T11:49:50Z",
+            "evidence": "",
+            "markdown_sync": true
+          },
+          "T-002": {
+            "status": "pending",
+            "started_at": null,
+            "completed_at": null,
+            "updated_at": "2026-12-21T11:49:50Z",
+            "evidence": "",
+            "markdown_sync": true
+          },
+          "T-003": {
+            "status": "pending",
+            "started_at": null,
+            "completed_at": null,
+            "updated_at": "2026-12-21T11:49:50Z",
+            "evidence": "",
+            "markdown_sync": true
+          },
+          "T-010": {
+            "status": "pending",
+            "started_at": null,
+            "completed_at": null,
+            "updated_at": "2026-12-21T11:49:50Z",
+            "evidence": "",
+            "markdown_sync": true
+          },
+          "T-011": {
+            "status": "pending",
+            "started_at": null,
+            "completed_at": null,
+            "updated_at": "2026-12-21T11:49:50Z",
+            "evidence": "",
+            "markdown_sync": true
+          },
+          "T-012": {
+            "status": "pending",
+            "started_at": null,
+            "completed_at": null,
+            "updated_at": "2026-12-21T11:49:50Z",
+            "evidence": "",
+            "markdown_sync": true
+          },
+          "T-013": {
+            "status": "pending",
+            "started_at": null,
+            "completed_at": null,
+            "updated_at": "2026-12-21T11:49:50Z",
+            "evidence": "",
+            "markdown_sync": true
+          },
+          "T-020": {
+            "status": "pending",
+            "started_at": null,
+            "completed_at": null,
+            "updated_at": "2026-12-21T11:49:50Z",
+            "evidence": "",
+            "markdown_sync": true
+          },
+          "T-021": {
+            "status": "pending",
+            "started_at": null,
+            "completed_at": null,
+            "updated_at": "2026-12-21T11:49:50Z",
+            "evidence": "",
+            "markdown_sync": true
+          },
+          "T-022": {
+            "status": "pending",
+            "started_at": null,
+            "completed_at": null,
+            "updated_at": "2026-12-21T11:49:50Z",
+            "evidence": "",
+            "markdown_sync": true
+          },
+          "T-030": {
+            "status": "pending",
+            "started_at": null,
+            "completed_at": null,
+            "updated_at": "2026-12-21T11:49:50Z",
+            "evidence": "",
+            "markdown_sync": true
+          },
+          "T-031": {
+            "status": "pending",
+            "started_at": null,
+            "completed_at": null,
+            "updated_at": "2026-12-21T11:49:50Z",
+            "evidence": "",
+            "markdown_sync": true
+          },
+          "T-032": {
+            "status": "pending",
+            "started_at": null,
+            "completed_at": null,
+            "updated_at": "2026-12-21T11:49:50Z",
+            "evidence": "",
+            "markdown_sync": true
+          },
+          "T-033": {
+            "status": "pending",
+            "started_at": null,
+            "completed_at": null,
+            "updated_at": "2026-12-21T11:49:50Z",
+            "evidence": "",
+            "markdown_sync": true
+          },
+          "T-034": {
+            "status": "pending",
+            "started_at": null,
+            "completed_at": null,
+            "updated_at": "2026-12-21T11:49:50Z",
+            "evidence": "",
+            "markdown_sync": true
+          },
+          "T-035": {
+            "status": "pending",
+            "started_at": null,
+            "completed_at": null,
+            "updated_at": "2026-12-21T11:49:50Z",
+            "evidence": "",
+            "markdown_sync": true
+          },
+          "T-036": {
+            "status": "pending",
+            "started_at": null,
+            "completed_at": null,
+            "updated_at": "2026-12-21T11:49:50Z",
+            "evidence": "",
+            "markdown_sync": true
+          },
+          "T-037": {
+            "status": "pending",
+            "started_at": null,
+            "completed_at": null,
+            "updated_at": "2026-12-21T11:49:50Z",
+            "evidence": "",
+            "markdown_sync": true
+          },
+          "T-040": {
+            "status": "pending",
+            "started_at": null,
+            "completed_at": null,
+            "updated_at": "2026-12-21T11:49:50Z",
+            "evidence": "",
+            "markdown_sync": true
+          },
+          "T-041": {
+            "status": "pending",
+            "started_at": null,
+            "completed_at": null,
+            "updated_at": "2026-12-21T11:49:50Z",
+            "evidence": "",
+            "markdown_sync": true
+          },
+          "T-042": {
+            "status": "pending",
+            "started_at": null,
+            "completed_at": null,
+            "updated_at": "2026-12-21T11:49:50Z",
+            "evidence": "",
+            "markdown_sync": true
+          },
+          "T-043": {
+            "status": "pending",
+            "started_at": null,
+            "completed_at": null,
+            "updated_at": "2026-12-21T11:49:50Z",
+            "evidence": "",
+            "markdown_sync": true
+          },
+          "T-050": {
+            "status": "pending",
+            "started_at": null,
+            "completed_at": null,
+            "updated_at": "2026-12-21T11:49:50Z",
+            "evidence": "",
+            "markdown_sync": true
+          },
+          "T-051": {
+            "status": "pending",
+            "started_at": null,
+            "completed_at": null,
+            "updated_at": "2026-12-21T11:49:50Z",
+            "evidence": "",
+            "markdown_sync": true
+          },
+          "T-052": {
+            "status": "pending",
+            "started_at": null,
+            "completed_at": null,
+            "updated_at": "2026-12-21T11:49:50Z",
+            "evidence": "",
+            "markdown_sync": true
+          },
+          "T-053": {
+            "status": "pending",
+            "started_at": null,
+            "completed_at": null,
+            "updated_at": "2026-12-21T11:49:50Z",
+            "evidence": "",
+            "markdown_sync": true
+          },
+          "T-054": {
+            "status": "pending",
+            "started_at": null,
+            "completed_at": null,
+            "updated_at": "2026-12-21T11:49:50Z",
+            "evidence": "",
+            "markdown_sync": true
+          },
+          "T-055": {
+            "status": "pending",
+            "started_at": null,
+            "completed_at": null,
+            "updated_at": "2026-12-21T11:49:50Z",
+            "evidence": "",
+            "markdown_sync": true
+          },
+          "T-056": {
+            "status": "pending",
+            "started_at": null,
+            "completed_at": null,
+            "updated_at": "2026-12-21T11:49:50Z",
+            "evidence": "",
+            "markdown_sync": true
+          },
+          "T-060": {
+            "status": "pending",
+            "started_at": null,
+            "completed_at": null,
+            "updated_at": "2026-12-21T11:49:50Z",
+            "evidence": "",
+            "markdown_sync": true
+          },
+          "T-061": {
+            "status": "pending",
+            "started_at": null,
+            "completed_at": null,
+            "updated_at": "2026-12-21T11:49:50Z",
+            "evidence": "",
+            "markdown_sync": true
+          },
+          "T-062": {
+            "status": "pending",
+            "started_at": null,
+            "completed_at": null,
+            "updated_at": "2026-12-21T11:49:50Z",
+            "evidence": "",
+            "markdown_sync": true
+          },
+          "T-063": {
+            "status": "pending",
+            "started_at": null,
+            "completed_at": null,
+            "updated_at": "2026-12-21T11:49:50Z",
+            "evidence": "",
+            "markdown_sync": true
+          },
+          "T-064": {
+            "status": "pending",
+            "started_at": null,
+            "completed_at": null,
+            "updated_at": "2026-12-21T11:49:50Z",
+            "evidence": "",
+            "markdown_sync": true
+          },
+          "T-065": {
+            "status": "pending",
+            "started_at": null,
+            "completed_at": null,
+            "updated_at": "2026-12-21T11:49:50Z",
+            "evidence": "",
+            "markdown_sync": true
+          },
+          "T-066": {
+            "status": "pending",
+            "started_at": null,
+            "completed_at": null,
+            "updated_at": "2026-12-21T11:49:50Z",
+            "evidence": "",
+            "markdown_sync": true
+          },
+          "T-067": {
+            "status": "pending",
+            "started_at": null,
+            "completed_at": null,
+            "updated_at": "2026-12-21T11:49:50Z",
+            "evidence": "",
+            "markdown_sync": true
+          },
+          "T-070": {
+            "status": "pending",
+            "started_at": null,
+            "completed_at": null,
+            "updated_at": "2026-12-21T11:49:50Z",
+            "evidence": "",
+            "markdown_sync": true
+          },
+          "T-071": {
+            "status": "pending",
+            "started_at": null,
+            "completed_at": null,
+            "updated_at": "2026-12-21T11:49:50Z",
+            "evidence": "",
+            "markdown_sync": true
+          },
+          "T-072": {
+            "status": "pending",
+            "started_at": null,
+            "completed_at": null,
+            "updated_at": "2026-12-21T11:49:50Z",
+            "evidence": "",
+            "markdown_sync": true
+          },
+          "T-073": {
+            "status": "pending",
+            "started_at": null,
+            "completed_at": null,
+            "updated_at": "2026-12-21T11:49:50Z",
+            "evidence": "",
+            "markdown_sync": true
+          }
+        }
+      },
+      "harness-aging-prune-analysis": {
+        "tasks": {
+          "T-001": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T13:05:28Z",
+            "updated_at": "2026-12-21T13:05:28Z",
+            "evidence": "literature-review.md cobre artigos de envelhecimento de harness (2024-2026).",
+            "markdown_sync": true
+          },
+          "T-002": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T13:05:28Z",
+            "updated_at": "2026-12-21T13:05:28Z",
+            "evidence": "literature-review.md cobre metodologias de prune (SHarP, HarnessFix, Last Harness).",
+            "markdown_sync": true
+          },
+          "T-003": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T13:05:28Z",
+            "updated_at": "2026-12-21T13:05:28Z",
+            "evidence": "3 referencias salvas em openspec/specs/ia-core/references/ (agingbench, sharp, last-harness); arXiv:2610.04178 verificado.",
+            "markdown_sync": true
+          },
+          "T-004": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T13:05:28Z",
+            "updated_at": "2026-12-21T13:05:28Z",
+            "evidence": "literature-review.md com resumo executivo, fontes, achados, gaps G1-G5 e recomendacoes R1-R5.",
+            "markdown_sync": true
+          },
+          "T-005": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T13:05:28Z",
+            "updated_at": "2026-12-21T13:05:28Z",
+            "evidence": "Artefatos OpenSpec presentes: .openspec.yaml, proposal.md, design.md, tasks.md, spec.md, literature-review.md.",
+            "markdown_sync": true
+          },
+          "T-010": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T13:05:28Z",
+            "updated_at": "2026-12-21T13:05:28Z",
+            "evidence": "Especificacao do detect_harness_orphans.py em specifications.md secao R1 (entradas, classificacao, saida JSON, criterios de aceite).",
+            "markdown_sync": true
+          },
+          "T-011": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T13:05:28Z",
+            "updated_at": "2026-12-21T13:05:28Z",
+            "evidence": "Especificacao da saliencia de modulos (SHarP) em specifications.md secao R2 (ablacao unica, metricas, limite de poda, validacao held-out).",
+            "markdown_sync": true
+          },
+          "T-012": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T13:05:28Z",
+            "updated_at": "2026-12-21T13:05:28Z",
+            "evidence": "Especificacao do loop de envelhecimento em specifications.md secao R3 (gatilhos, ciclo MEDIR-VALIDAR, harness_aging no state.json).",
+            "markdown_sync": true
+          },
+          "T-013": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T13:05:28Z",
+            "updated_at": "2026-12-21T13:05:28Z",
+            "evidence": "Guardrails de prune em specifications.md secao R4 (PRUNE-001..009 com blast radius, dry-run, quarentena e validacao).",
+            "markdown_sync": true
+          },
+          "T-014": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T13:05:28Z",
+            "updated_at": "2026-12-21T13:05:28Z",
+            "evidence": "Templates de gate PRUNE em specifications.md secao R5 (prune-gate.md e prune-plan.md).",
+            "markdown_sync": true
+          }
+        },
+        "archive_approval": {
+          "status": "approved",
+          "updated_at": "2026-12-21T13:10:26Z",
+          "evidence": "Pergunta do agente: arquivar a change? Resposta explicita do usuario (2026-12-21): 'ok, arquive a change - harness-aging-prune-analysis e inicie a nova change criada'."
+        },
+        "blast_radius_gates": {
+          "classification": "HARD",
+          "reasons": [
+            "Root invariant: state\\.json",
+            "Root invariant: validate_change_readiness\\.py"
+          ],
+          "affected_components": [
+            "validate_change_readiness\\.py",
+            "state\\.json"
+          ],
+          "confidence": 0.9,
+          "consumer_impact": {
+            "consumers": [],
+            "mentions_changed": [],
+            "evidence_recorded": []
+          }
+        },
+        "archived_at": "2026-12-21T13:10:34Z"
+      },
+      "harness-aging-prune-apply": {
+        "tasks": {
+          "T-001": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T13:16:04Z",
+            "updated_at": "2026-12-21T13:16:04Z",
+            "evidence": "scripts/detect_harness_orphans.py: varredura de skills/personas/regras/scripts/templates, grafo de referencias, classificacao VIVO/HISTORICO/ORFAO_PROVAVEL/AMBIGUO, opcoes --json/--min-age-days/--only/--root e modo somente leitura.",
+            "markdown_sync": true
+          },
+          "T-002": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T13:16:04Z",
+            "updated_at": "2026-12-21T13:16:04Z",
+            "evidence": "scripts/test_detect_harness_orphans.py: 6 testes (vivo, orfao provavel, ambiguo, protegido, historico e JSON) passando.",
+            "markdown_sync": true
+          },
+          "T-003": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T13:16:04Z",
+            "updated_at": "2026-12-21T13:16:04Z",
+            "evidence": "orphan-report.md gerado na change: VIVO=155, HISTORICO=2, AMBIGUO=4, ORFAO_PROVAVEL=0.",
+            "markdown_sync": true
+          },
+          "T-004": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T13:16:04Z",
+            "updated_at": "2026-12-21T13:16:04Z",
+            "evidence": ".agents/rules/harness-prune-guardrails.md criado com PRUNE-001..009, fluxo obrigatorio e proibicoes.",
+            "markdown_sync": true
+          },
+          "T-005": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T13:16:04Z",
+            "updated_at": "2026-12-21T13:16:04Z",
+            "evidence": "templates/gate-checklists/prune-gate.md e templates/prune-plan.md criados.",
+            "markdown_sync": true
+          },
+          "T-006": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T13:16:04Z",
+            "updated_at": "2026-12-21T13:16:04Z",
+            "evidence": "harness-health.sh integra o detector em modo relatorio (nao altera FAILED); execucao: HARNESS SAUDAVEL.",
+            "markdown_sync": true
+          },
+          "T-007": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T13:16:04Z",
+            "updated_at": "2026-12-21T13:16:04Z",
+            "evidence": "persona harness-orchestrator atualizada com detector, testes, guardrails, templates e referencia as especificacoes R1-R5.",
+            "markdown_sync": true
+          },
+          "T-008": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T13:16:04Z",
+            "updated_at": "2026-12-21T13:16:04Z",
+            "evidence": "Validacao: 6 testes do detector OK; harness-health OK; validate-skills OK (95 skills); validate_engineering_governance OK.",
+            "markdown_sync": true
+          }
+        },
+        "archive_approval": {
+          "status": "approved",
+          "updated_at": "2026-12-21T13:16:50Z",
+          "evidence": "Pergunta do agente: sincronizar e arquivar a change harness-aging-prune-apply (8/8)? Resposta explicita do usuario (2026-12-21): 'sincronize e arquive - harness-aging-prune-apply 8/8'."
+        },
+        "blast_radius_gates": {
+          "classification": "HARD",
+          "reasons": [
+            "Root invariant: HARNESS\\.md",
+            "Root invariant: state\\.json"
+          ],
+          "affected_components": [
+            "state\\.json",
+            "HARNESS\\.md"
+          ],
+          "confidence": 0.9,
+          "consumer_impact": {
+            "consumers": [],
+            "mentions_changed": [],
+            "evidence_recorded": []
+          }
+        },
+        "archived_at": "2026-12-21T13:16:51Z"
+      },
+      "llm-dialogue-ontology-flows": {
+        "tasks": {
+          "T-001": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T14:18:36Z",
+            "updated_at": "2026-12-21T14:18:36Z",
+            "evidence": "FlowMode (DIALOGO/ENTENDIMENTO/CONSTRUCAO) e DialogoRequestDTO/DialogoResponseDTO criados em ia-core-llm-service-model, implementando DTO<Serializable>.",
+            "markdown_sync": true
+          },
+          "T-002": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T14:18:36Z",
+            "updated_at": "2026-12-21T14:18:36Z",
+            "evidence": "DialogoService em ia-core-llm-service: resolve FlowMode e delega ao LlmChatService (ACP); modos F2/F3 retornam ServiceException FLOW_MODE_UNAVAILABLE.",
+            "markdown_sync": true
+          },
+          "T-003": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T14:18:36Z",
+            "updated_at": "2026-12-21T14:18:36Z",
+            "evidence": "DialogoController em ia-core-llm-rest: POST /api/${api.version}/llm/dialogo com validacao @Valid.",
+            "markdown_sync": true
+          },
+          "T-004": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T14:18:36Z",
+            "updated_at": "2026-12-21T14:18:36Z",
+            "evidence": "DialogoClient/DialogoManager/DialogoManagerConfig, DialogoPageViewModel e DialogoPageView @Route(\"dialogo\") em ia-core-llm-view.",
+            "markdown_sync": true
+          },
+          "T-005": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T14:18:36Z",
+            "updated_at": "2026-12-21T14:18:36Z",
+            "evidence": "DialogoPageViewModelTest estendendo CoreVaadinManagerBase: 4 testes (delegacao ao manager, modo nulo, sessao estavel, readOnly) passando; gate Checkstyle verde.",
+            "markdown_sync": true
+          },
+          "T-010": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T14:24:06Z",
+            "updated_at": "2026-12-21T14:24:06Z",
+            "evidence": "LlmSession.contextoEntendimento (entidade + LlmSessionDTO + CAMPOS) e metodos getContextoEntendimento/updateContextoEntendimento no LlmSessionService.",
+            "markdown_sync": true
+          },
+          "T-011": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T14:24:06Z",
+            "updated_at": "2026-12-21T14:24:06Z",
+            "evidence": "EntendimentoOntologiaService: extrai assuntos (stopwords e limite), atualiza a ontologia Manchester da sessao (Class Assunto/Fluxo, individuos, fatos tratou/ocorreuEm) e nao duplica assuntos.",
+            "markdown_sync": true
+          },
+          "T-012": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T14:24:06Z",
+            "updated_at": "2026-12-21T14:24:06Z",
+            "evidence": "DialogoService modo ENTENDIMENTO monta o system prompt com a ontologia de entendimento e retorna apenas DialogoResponseDTO (sem a ontologia).",
+            "markdown_sync": true
+          },
+          "T-013": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T14:24:06Z",
+            "updated_at": "2026-12-21T14:24:06Z",
+            "evidence": "DialogoPageView com seletor de FlowMode e aviso de que o entendimento nao e exibido.",
+            "markdown_sync": true
+          },
+          "T-014": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T14:24:06Z",
+            "updated_at": "2026-12-21T14:24:06Z",
+            "evidence": "EntendimentoOntologiaServiceTest (4 testes) e DialogoPageViewModelTest (5 testes, inclui modo ENTENDIMENTO) passando.",
+            "markdown_sync": true
+          },
+          "T-020": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T14:29:29Z",
+            "updated_at": "2026-12-21T14:29:29Z",
+            "evidence": "Contrato de job de construcao em ConstrucaoOntologiaService: iniciar/conversar/obterProgresso/obterResultado/cancelar com status EM_ANDAMENTO/CONCLUIDO/CANCELADO; ResultadoConstrucaoOntologiaDTO ganhou o campo mensagem; FlowMode.CONSTRUCAO roteado no DialogoService.",
+            "markdown_sync": true
+          },
+          "T-021": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T14:29:29Z",
+            "updated_at": "2026-12-21T14:29:29Z",
+            "evidence": "ConstrucaoOntologiaService usa a ontologia de entendimento no system prompt (direcionador) e a atualiza apos a resposta; a ontologia produto e acumulada na sessao de ontologia.",
+            "markdown_sync": true
+          },
+          "T-022": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T14:29:29Z",
+            "updated_at": "2026-12-21T14:29:29Z",
+            "evidence": "Axiomas Manchester persistidos via LlmSessionService.updateOntology (banco). ConstrucaoOntologiaServiceTest verifica a persistencia e que o servico nao usa APIs de arquivo (Files.write, FileWriter, .owl, .ttl).",
+            "markdown_sync": true
+          },
+          "T-023": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T14:32:59Z",
+            "updated_at": "2026-12-21T14:32:59Z",
+            "evidence": "ConstrucaoPageView (@Route construcao-ontologia) com dominio, iniciar, mensagem, enviar, atualizar progresso e cancelar; ConstrucaoPageViewModel/ConstrucaoManager/Config/Client e ConstrucaoController (iniciar, mensagem, progresso, resultado, cancelar) em ia-core-llm-rest; 5 testes do view model passando.",
+            "markdown_sync": true
+          },
+          "T-024": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T14:29:29Z",
+            "updated_at": "2026-12-21T14:29:29Z",
+            "evidence": "Testes: ConstrucaoOntologiaServiceTest (4) e DialogoPageViewModelTest com modo CONSTRUCAO (6); todos passando; gate Checkstyle verde.",
+            "markdown_sync": true
+          },
+          "T-030": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T14:38:22Z",
+            "updated_at": "2026-12-21T14:38:22Z",
+            "evidence": "SDK oficial com.agentclientprotocol:acp-core:0.84.0 + acp-json-jackson3 no ia-core-llm-service; novo AcpSdkClient implementa o port com StreamableHttpAcpClientTransport, initialize/newSession/prompt e captura de session/update; AcpAutoConfiguration cria o cliente SDK.",
+            "markdown_sync": true
+          },
+          "T-031": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T14:38:22Z",
+            "updated_at": "2026-12-21T14:38:22Z",
+            "evidence": "ACP como padrao: LlmModuleProperties.Acp ganhou baseUrl/apiKey; AcpAutoConfiguration usa ACP_API_KEY do ambiente (nunca persistido) e base URL configuravel; os tres fluxos usam LlmChatService -> AcpClient.",
+            "markdown_sync": true
+          },
+          "T-032": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T15:33:09Z",
+            "updated_at": "2026-12-21T15:33:09Z",
+            "evidence": "ACP HTTP com acp_api_key: AcpWebCommunicationTest valida conversa e autenticacao (authenticate com token) sobre Streamable HTTP; o token real vem de ACP_API_KEY no ambiente e nunca e gravado.",
+            "markdown_sync": true
+          },
+          "T-040": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T16:33:29Z",
+            "updated_at": "2026-12-21T16:33:29Z",
+            "evidence": "Inventario em design.md: LLMCommunicator, ChatResponseAdapter, AcpCommunicator, TextExtractionService e ChatApplicationService removidos; configs CLI mantidas por compatibilidade.",
+            "markdown_sync": true
+          },
+          "T-041": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T16:33:29Z",
+            "updated_at": "2026-12-21T16:33:29Z",
+            "evidence": "LoopLLMRaciocinador migrado para LlmChatService (ACP); LLMCommunicator e o teste LLMCommunicatorTest removidos.",
+            "markdown_sync": true
+          },
+          "T-042": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T16:33:29Z",
+            "updated_at": "2026-12-21T16:33:29Z",
+            "evidence": "ChatResponseAdapter e AcpCommunicator removidos (sem uso em producao) com AcpCommunicatorTest; LlmServiceContextTest adaptado ao contexto atual.",
+            "markdown_sync": true
+          },
+          "T-043": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T16:33:29Z",
+            "updated_at": "2026-12-21T16:33:29Z",
+            "evidence": "Plano de dados em openspec/changes/llm-dialogue-ontology-flows/data-plan-contexto-conversacao.md (backup HSQLDB/PostgreSQL, checagem de consumidores, janela e rollback); achado registrado: nenhuma migration cria LLM_SESSION.",
+            "markdown_sync": true
+          },
+          "T-044": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T16:33:29Z",
+            "updated_at": "2026-12-21T16:33:29Z",
+            "evidence": "Migration VLLM20261221000200__drop_contexto_conversacao_table.sql (DROP TABLE IF EXISTS LLM_CONTEXTO_CONVERSAO) criada apos o plano de dados aprovado.",
+            "markdown_sync": true
+          },
+          "T-045": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T16:33:29Z",
+            "updated_at": "2026-12-21T16:33:29Z",
+            "evidence": "Sem referencias ao legado em .agents/HARNESS.md ou docs; javadocs de LlmChatService e LlmChatServiceTest atualizados.",
+            "markdown_sync": true
+          },
+          "T-050": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T14:45:36Z",
+            "updated_at": "2026-12-21T14:45:36Z",
+            "evidence": "TipoAgente (CONVERSACIONAL, CONVERSACIONAL_COM_CONTEXTO, ONTOLOGIA) criado em ia-core-llm-model, adicionado a Agente/DTO/CAMPOS e migration VLLM20261221000100__add_tipo_agente_to_llm_agente_table.sql.",
+            "markdown_sync": true
+          },
+          "T-051": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T14:45:36Z",
+            "updated_at": "2026-12-21T14:45:36Z",
+            "evidence": "ProviderType (OPENCODE, KILO, GEMINI, CLAUDE, CODEX, OPENAPI, OUTRO) com comando ACP padrao, variavel de chave e URL padrao em codigo, conforme pesquisa da comunidade ACP (opencode acp, kilo acp, gemini --acp, claude-agent-acp, codex-acp).",
+            "markdown_sync": true
+          },
+          "T-052": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T15:12:02Z",
+            "updated_at": "2026-12-21T15:12:02Z",
+            "evidence": "CRUD de agentes ajustado: AgenteDTO ja possuia os campos de provider; adicionado o campo tipoAgente (ComboBox) ao AgenteFormView com binder, e TIPO_AGENTE no AgenteTranslator.",
+            "markdown_sync": true
+          },
+          "T-053": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T15:12:02Z",
+            "updated_at": "2026-12-21T15:12:02Z",
+            "evidence": "acpApiKey cifrado em repouso: ApiKeyEncryptionConverter (JPA, AES-GCM) aplicado ao campo, com chave via ia-core.llm.api-key.chave/ACP_API_KEY_ENCRYPTION_KEY; 4 testes de round-trip/compatibilidade passando.",
+            "markdown_sync": true
+          },
+          "T-054": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T14:45:36Z",
+            "updated_at": "2026-12-21T14:45:36Z",
+            "evidence": "acp.api-key <- ACP_API_KEY e base-url configuravel implementados em AcpAutoConfiguration/LlmModuleProperties; a resolucao por provider do agente fica no cadastro (T-051/T-052).",
+            "markdown_sync": true
+          },
+          "T-015": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T14:24:06Z",
+            "updated_at": "2026-12-21T14:24:06Z",
+            "evidence": "Migration VLLM20261221000000__add_entendimento_field_to_llm_session.sql (LLM_SESSION.contexto_entendimento CLOB).",
+            "markdown_sync": true
+          },
+          "T-055": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T15:33:09Z",
+            "updated_at": "2026-12-21T15:33:09Z",
+            "evidence": "AgentOrchestratorService migrado para LlmChatService (ACP); ChatApplicationService removida; dependencias spring-ai-agent-utils e a2a removidas do ia-core-llm-service; build e testes verdes.",
+            "markdown_sync": true
+          },
+          "T-056": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T14:38:22Z",
+            "updated_at": "2026-12-21T14:38:22Z",
+            "evidence": "AcpSdkClientTest usa InMemoryTransportPair + MockAcpAgent (acp-test) validando initialize/newSession/prompt sem rede; 1 teste passando.",
+            "markdown_sync": true
+          },
+          "T-060": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T16:43:25Z",
+            "updated_at": "2026-12-21T16:43:25Z",
+            "evidence": "Removidos ConversationalAgentService, AgenteConversacionalOntologiaService, AgenteConstrutorOntologiaService, LoopLLMRaciocinador, ExplicadorInconsistencia, AnaliseCorpus, ExtratorEntidadesRelacoes, OntologyBuilderService, OntologiaMapper e ChatContextResolver, com 6 testes correspondentes.",
+            "markdown_sync": true
+          },
+          "T-061": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T16:43:25Z",
+            "updated_at": "2026-12-21T16:43:25Z",
+            "evidence": "Removidos os pacotes ia-core-llm-view/agenteconversacional/** e agenteconstrutor/** (managers, clients, dialogos e paginas sem endpoint REST correspondente).",
+            "markdown_sync": true
+          },
+          "T-062": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T16:43:25Z",
+            "updated_at": "2026-12-21T16:43:25Z",
+            "evidence": "Validacao pos-consolidacao: ./mvnw clean install BUILD SUCCESS; gate Checkstyle BUILD SUCCESS.",
+            "markdown_sync": true
+          },
+          "T-063": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T17:46:38Z",
+            "updated_at": "2026-12-21T17:46:38Z",
+            "evidence": "Inventario das tools no design: @Tool em communication (WhatsApp/Telegram/Email/SMS/Mensagem), flyway (11), llm (FerramentaService 2); OwlTool e modelo de operacoes OWL. Decisao: registro JPA removido, tools expostas via MCP.",
+            "markdown_sync": true
+          },
+          "T-064": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T17:46:38Z",
+            "updated_at": "2026-12-21T17:46:38Z",
+            "evidence": "Modelagem de prompt/template/ferramenta avaliada e removida por decisao do usuario: entidades, DTOs, servicos, repositorios, mappers, controller de prompts e views correspondentes.",
+            "markdown_sync": true
+          },
+          "T-065": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T17:46:38Z",
+            "updated_at": "2026-12-21T17:46:38Z",
+            "evidence": "AcpSdkClient propaga skills/tools via _meta do PromptRequest e converte mcpEndpoints em McpServerHttp no session/new; teste AcpSdkClientTest valida o _meta.",
+            "markdown_sync": true
+          },
+          "T-066": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T17:46:39Z",
+            "updated_at": "2026-12-21T17:46:39Z",
+            "evidence": "Servidor MCP (McpServerConfiguration) expoe os beans @Tool do contexto como tools MCP; o vinculo por IDs de Ferramenta foi substituido pela decisao do usuario (cadastro do agente + allowed-tools).",
+            "markdown_sync": true
+          },
+          "T-067": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T17:46:39Z",
+            "updated_at": "2026-12-21T17:46:39Z",
+            "evidence": "Testes: AcpSdkClientTest (skills/tools no _meta), AcpWebCommunicationTest (conversa + autenticacao HTTP) e McpToolAuthorizationTest (autenticacao, autorizacao e rate limit) - 7 testes verdes.",
+            "markdown_sync": true
+          },
+          "T-068": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T17:46:39Z",
+            "updated_at": "2026-12-21T17:46:39Z",
+            "evidence": "Servidor MCP com seguranca: spring-ai-starter-mcp-server-webmvc no ia-core-llm-service; ToolCallbackProvider com MethodToolCallbackProvider; SecuredToolCallback aplica McpToolAuthorization (autenticacao Spring Security, allowlist ia-core.llm.mcp.allowed-tools, rate limit por usuario e auditoria); endpoint /mcp protegido pela cadeia existente.",
+            "markdown_sync": true
+          },
+          "T-069": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T17:46:39Z",
+            "updated_at": "2026-12-21T17:46:39Z",
+            "evidence": "Removidas as entidades Prompt, Template, TemplateParameter e Ferramenta e derivadas (DTOs, servicos, repositorios, mappers, controllers e views), com Agente sem campo ferramentas.",
+            "markdown_sync": true
+          },
+          "T-070": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T17:46:39Z",
+            "updated_at": "2026-12-21T17:46:39Z",
+            "evidence": "Consumidores ajustados: LlmChatService sem template, DialogoService sem branches de template, LlmAgentService/AgentOrchestratorService sem Ferramenta, LlmPromptController e views de prompt/template/ferramenta removidos.",
+            "markdown_sync": true
+          },
+          "T-071": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T17:46:39Z",
+            "updated_at": "2026-12-21T17:46:39Z",
+            "evidence": "Migration VLLM20261221000300__drop_prompt_template_ferramenta_tables.sql com a ordem FK-safe e plano de dados em data-plan-prompt-template-ferramenta.md.",
+            "markdown_sync": true
+          },
+          "T-072": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T17:46:39Z",
+            "updated_at": "2026-12-21T17:46:39Z",
+            "evidence": "Validacao final: ./mvnw clean install BUILD SUCCESS; gate Checkstyle BUILD SUCCESS; testes ACP/MCP verdes.",
+            "markdown_sync": true
+          },
+          "T-073": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T18:26:40Z",
+            "updated_at": "2026-12-21T18:26:40Z",
+            "evidence": "Ontologia padronizada: TABLE_NAME=LLM_ONTOLOGIA e SCHEMA_NAME; migration VLLM20261221000400 cria LLM_ONTOLOGIA e remove ONTOLOGIA; plano de dados em data-plan-ontologia.md.",
+            "markdown_sync": true
+          },
+          "T-074": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T18:26:40Z",
+            "updated_at": "2026-12-21T18:26:40Z",
+            "evidence": "LlmSessionService reduzido de ~520 para ~338 linhas: LlmSessionMapper (conversao) e OntologiaSessaoService (ontologia + OWL) extraidos; ConstrucaoOntologiaService atualizado; 31 testes verdes nos suites afetados.",
+            "markdown_sync": true
+          },
+          "T-075": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T18:26:40Z",
+            "updated_at": "2026-12-21T18:26:40Z",
+            "evidence": "TextLimits em ia-core-service-model e @Size nos DTOs de campos @Lob (Agente, LlmSession x4, Ontologia, LogOperation x2, Mensagem, ModeloMensagem, ConfiguracaoSistema); contextos/historico da sessao anotados com @LgpdPersonalData.",
+            "markdown_sync": true
+          }
+        },
+        "archive_approval": {
+          "status": "approved",
+          "updated_at": "2026-12-21T19:21:10Z",
+          "evidence": "Pergunta do agente: sincronizar e arquivar a change? Resposta explicita do usuario (2026-12-21): 'primeiro sincronize e arquive llm-dialogue-ontology-flows'."
+        },
+        "blast_radius_gates": {
+          "classification": "HARD",
+          "reasons": [
+            "Security/Auth: authorization"
+          ],
+          "affected_components": [
+            "authorization"
+          ],
+          "confidence": 0.9,
+          "consumer_impact": {
+            "consumers": [],
+            "mentions_changed": [],
+            "evidence_recorded": []
+          }
+        },
+        "code_review": {
+          "decisao": "APROVADO_COM_GAPS",
+          "persona": "codereview",
+          "timestamp": "2026-12-21T17:53:22Z",
+          "arquivamento": "bloqueado ate validacao humana dos gaps",
+          "evidencias": {
+            "build": "clean install BUILD SUCCESS",
+            "checkstyle": "gate BUILD SUCCESS",
+            "testes_novos": "F1=6, F2=4+F2View, F3=4+F3View, ACP/MCP=7"
+          },
+          "confianca": {
+            "CONFIRMED": [
+              "build",
+              "checkstyle",
+              "testes unitarios dos fluxos",
+              "testes ACP HTTP",
+              "testes de autorizacao MCP",
+              "remocao compilando"
+            ],
+            "INFERRED": [
+              "endpoint MCP servido em runtime pelo starter",
+              "cifragem do acpApiKey depende da chave configurada"
+            ],
+            "GAP": [
+              "execucao real contra provider ACP com token",
+              "aplicacao das migrations de drop em banco real com backup"
+            ]
+          }
+        },
+        "archived_at": "2026-12-21T19:21:21Z"
+      },
+      "owl-consistency-reasoning": {
+        "tasks": {
+          "T-001": {
+            "status": "pending",
+            "started_at": null,
+            "completed_at": null,
+            "updated_at": "2026-12-21T16:57:24Z",
+            "evidence": "",
+            "markdown_sync": true
+          },
+          "T-002": {
+            "status": "pending",
+            "started_at": null,
+            "completed_at": null,
+            "updated_at": "2026-12-21T16:57:24Z",
+            "evidence": "",
+            "markdown_sync": true
+          },
+          "T-010": {
+            "status": "pending",
+            "started_at": null,
+            "completed_at": null,
+            "updated_at": "2026-12-21T16:57:24Z",
+            "evidence": "",
+            "markdown_sync": true
+          },
+          "T-011": {
+            "status": "pending",
+            "started_at": null,
+            "completed_at": null,
+            "updated_at": "2026-12-21T16:57:24Z",
+            "evidence": "",
+            "markdown_sync": true
+          },
+          "T-012": {
+            "status": "pending",
+            "started_at": null,
+            "completed_at": null,
+            "updated_at": "2026-12-21T16:57:24Z",
+            "evidence": "",
+            "markdown_sync": true
+          },
+          "T-020": {
+            "status": "pending",
+            "started_at": null,
+            "completed_at": null,
+            "updated_at": "2026-12-21T16:57:24Z",
+            "evidence": "",
+            "markdown_sync": true
+          },
+          "T-021": {
+            "status": "pending",
+            "started_at": null,
+            "completed_at": null,
+            "updated_at": "2026-12-21T16:57:24Z",
+            "evidence": "",
+            "markdown_sync": true
+          },
+          "T-022": {
+            "status": "pending",
+            "started_at": null,
+            "completed_at": null,
+            "updated_at": "2026-12-21T16:57:24Z",
+            "evidence": "",
+            "markdown_sync": true
+          },
+          "T-023": {
+            "status": "pending",
+            "started_at": null,
+            "completed_at": null,
+            "updated_at": "2026-12-21T16:57:24Z",
+            "evidence": "",
+            "markdown_sync": true
+          },
+          "T-030": {
+            "status": "pending",
+            "started_at": null,
+            "completed_at": null,
+            "updated_at": "2026-12-21T16:57:24Z",
+            "evidence": "",
+            "markdown_sync": true
+          },
+          "T-031": {
+            "status": "pending",
+            "started_at": null,
+            "completed_at": null,
+            "updated_at": "2026-12-21T16:57:24Z",
+            "evidence": "",
+            "markdown_sync": true
+          }
+        },
+        "archive_approval": {
+          "status": "not_requested"
+        },
+        "blast_radius_gates": {
+          "classification": "AUTO",
+          "reasons": [
+            "Test/doc/formatting only"
+          ],
+          "affected_components": [
+            "test_docs"
+          ],
+          "confidence": 0.7,
+          "consumer_impact": {
+            "consumers": [],
+            "mentions_changed": [],
+            "evidence_recorded": []
+          }
+        }
+      },
+      "owl-long-methods-refactor": {
+        "tasks": {
+          "T-001": {
+            "status": "pending",
+            "started_at": null,
+            "completed_at": null,
+            "updated_at": "2026-12-21T19:20:11Z",
+            "evidence": "",
+            "markdown_sync": true
+          },
+          "T-002": {
+            "status": "pending",
+            "started_at": null,
+            "completed_at": null,
+            "updated_at": "2026-12-21T19:20:11Z",
+            "evidence": "",
+            "markdown_sync": true
+          },
+          "T-003": {
+            "status": "pending",
+            "started_at": null,
+            "completed_at": null,
+            "updated_at": "2026-12-21T19:20:11Z",
+            "evidence": "",
+            "markdown_sync": true
+          },
+          "T-004": {
+            "status": "pending",
+            "started_at": null,
+            "completed_at": null,
+            "updated_at": "2026-12-21T19:20:11Z",
+            "evidence": "",
+            "markdown_sync": true
+          },
+          "T-010": {
+            "status": "pending",
+            "started_at": null,
+            "completed_at": null,
+            "updated_at": "2026-12-21T19:20:11Z",
+            "evidence": "",
+            "markdown_sync": true
+          },
+          "T-011": {
+            "status": "pending",
+            "started_at": null,
+            "completed_at": null,
+            "updated_at": "2026-12-21T19:20:11Z",
+            "evidence": "",
+            "markdown_sync": true
+          },
+          "T-012": {
+            "status": "pending",
+            "started_at": null,
+            "completed_at": null,
+            "updated_at": "2026-12-21T19:20:11Z",
+            "evidence": "",
+            "markdown_sync": true
+          },
+          "T-020": {
+            "status": "pending",
+            "started_at": null,
+            "completed_at": null,
+            "updated_at": "2026-12-21T19:20:11Z",
+            "evidence": "",
+            "markdown_sync": true
+          }
+        },
+        "archive_approval": {
+          "status": "not_requested"
+        },
+        "blast_radius_gates": {
+          "classification": "AUTO",
+          "reasons": [
+            "Internal: @Service",
+            "Internal: test",
+            "Test/doc/formatting only"
+          ],
+          "affected_components": [
+            "@Service",
+            "test_docs",
+            "test"
+          ],
+          "confidence": 0.7,
+          "consumer_impact": {
+            "consumers": [],
+            "mentions_changed": [],
+            "evidence_recorded": []
+          }
+        }
+      },
+      "ia-core-ports-adapters-padronizacao": {
+        "tasks": {
+          "T-001": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T19:52:02Z",
+            "updated_at": "2026-12-21T19:52:02Z",
+            "evidence": "ADR-104 (Ports and Adapters) criado em docs/architecture/decisions, com driving/driven ports e adapters, regra inward e consequencias.",
+            "markdown_sync": true
+          },
+          "T-002": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T19:52:02Z",
+            "updated_at": "2026-12-21T19:52:02Z",
+            "evidence": "BaseUseCase<T, D extends Serializable> criado em ia-core-service-model (extends CrudUseCase<D>), compilando no reactor.",
+            "markdown_sync": true
+          },
+          "T-003": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T19:52:02Z",
+            "updated_at": "2026-12-21T19:52:02Z",
+            "evidence": "validate_change_readiness executado: [OK] apos reconciliacao dos artefatos AIUP.",
+            "markdown_sync": true
+          },
+          "T-004": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T19:52:02Z",
+            "updated_at": "2026-12-21T19:52:02Z",
+            "evidence": "archunit-junit5:1.3.0 (test scope) adicionado aos 7 modulos de service/view afetados.",
+            "markdown_sync": true
+          },
+          "T-005": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T19:52:03Z",
+            "updated_at": "2026-12-21T19:52:03Z",
+            "evidence": "IDs AIUP reconciliados: 95 artefatos criados/normalizados, duplicados removidos e caminhos das tasks atualizados.",
+            "markdown_sync": true
+          },
+          "T-006": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T19:57:14Z",
+            "updated_at": "2026-12-21T19:57:14Z",
+            "evidence": "UserRepositoryPort: findByUserName, findAtivos (enabled=true) e existsByUserCode (findByUserCode ja existia); findByEmail nao aplicavel - a entidade User nao possui email.",
+            "markdown_sync": true
+          },
+          "T-007": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T19:57:14Z",
+            "updated_at": "2026-12-21T19:57:14Z",
+            "evidence": "RoleRepositoryPort.findByName implementado no port, adapter e repositorio; findAtivos nao aplicavel - Role nao possui campo ativo.",
+            "markdown_sync": true
+          },
+          "T-008": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T19:57:14Z",
+            "updated_at": "2026-12-21T19:57:14Z",
+            "evidence": "PrivilegeRepositoryPort.findByType implementado; findByOperation/findAtivos nao aplicaveis - Privilege possui type, sem operation ou ativo.",
+            "markdown_sync": true
+          },
+          "T-009": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T19:57:14Z",
+            "updated_at": "2026-12-21T19:57:14Z",
+            "evidence": "LogOperationRepositoryPort: findByUserCode e findByPeriodo (dateTimeOperation between), com adapter e Spring Data.",
+            "markdown_sync": true
+          },
+          "T-010": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T20:05:07Z",
+            "updated_at": "2026-12-21T20:05:07Z",
+            "evidence": "MensagemRepositoryPort: findByTipoCanal e findByStatus (statusMensagem); findAtivos nao aplicavel (sem campo ativo).",
+            "markdown_sync": true
+          },
+          "T-011": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T20:05:07Z",
+            "updated_at": "2026-12-21T20:05:07Z",
+            "evidence": "GrupoContatoRepositoryPort: findByNome e findAtivos (ativo=true).",
+            "markdown_sync": true
+          },
+          "T-012": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T20:05:07Z",
+            "updated_at": "2026-12-21T20:05:07Z",
+            "evidence": "ModeloMensagemRepositoryPort: findByNome e findAtivos.",
+            "markdown_sync": true
+          },
+          "T-013": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T20:05:07Z",
+            "updated_at": "2026-12-21T20:05:07Z",
+            "evidence": "ContatoMensagemRepositoryPort: findByGrupoContato (grupoContatoId); findAtivos nao aplicavel.",
+            "markdown_sync": true
+          },
+          "T-014": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T20:05:07Z",
+            "updated_at": "2026-12-21T20:05:07Z",
+            "evidence": "AttachmentRepositoryPort: findByMediaType (adaptado de findByTipo); findAtivos nao aplicavel.",
+            "markdown_sync": true
+          },
+          "T-015": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T20:05:07Z",
+            "updated_at": "2026-12-21T20:05:07Z",
+            "evidence": "ConfiguracaoRepositoryPort: findByChave ja existia no port; nenhum metodo novo necessario e findAtivos nao aplicavel.",
+            "markdown_sync": true
+          },
+          "T-016": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T19:57:14Z",
+            "updated_at": "2026-12-21T19:57:14Z",
+            "evidence": "SkillRepositoryPort: findByTipo e findAtivos, com adapter e Spring Data.",
+            "markdown_sync": true
+          },
+          "T-017": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T19:57:14Z",
+            "updated_at": "2026-12-21T19:57:14Z",
+            "evidence": "AgenteRepositoryPort: findByIdentificador (substitui findByNome - a entidade nao tem nome, e sim identificador/titulo) e findAtivos.",
+            "markdown_sync": true
+          },
+          "T-018": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T19:57:14Z",
+            "updated_at": "2026-12-21T19:57:14Z",
+            "evidence": "AxiomaRepositoryPort.findAtivos; findByOntologia nao aplicavel - Axioma nao referencia ontologia.",
+            "markdown_sync": true
+          },
+          "T-019": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T20:05:07Z",
+            "updated_at": "2026-12-21T20:05:07Z",
+            "evidence": "SchedulerConfigRepositoryPort: findByJobClassName (adaptado de findByNome); findAtivos nao aplicavel.",
+            "markdown_sync": true
+          },
+          "T-020": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T20:05:07Z",
+            "updated_at": "2026-12-21T20:05:07Z",
+            "evidence": "PeriodicidadeRepositoryPort: findAtivos.",
+            "markdown_sync": true
+          },
+          "T-021": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T20:05:07Z",
+            "updated_at": "2026-12-21T20:05:07Z",
+            "evidence": "FlywayExecutionRepositoryPort: findByMigrationVersion e findBySuccessTrue (adaptado de findAtivos).",
+            "markdown_sync": true
+          },
+          "T-022": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T20:05:07Z",
+            "updated_at": "2026-12-21T20:05:07Z",
+            "evidence": "Gate de compilacao da Fase 1: ./mvnw compile dos 7 modulos (security, communication, llm, service, quartz-service, quartz-model, flyway): BUILD SUCCESS.",
+            "markdown_sync": true
+          },
+          "T-023": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T20:13:13Z",
+            "updated_at": "2026-12-21T20:13:13Z",
+            "evidence": "CoreJwtAuthenticationService injeta UserRepositoryPort/PrivilegeRepositoryPort (findByUserCode adicionado ao port); bean authenticationService e imports ajustados; testes verdes.",
+            "markdown_sync": true
+          },
+          "T-024": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T20:13:13Z",
+            "updated_at": "2026-12-21T20:13:13Z",
+            "evidence": "DefaultFunctionalityManager injeta PrivilegeRepositoryPort (existsByName adicionado ao port); bean defaultFunctionalityManager ajustado.",
+            "markdown_sync": true
+          },
+          "T-025": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T20:27:31Z",
+            "updated_at": "2026-12-21T20:27:31Z",
+            "evidence": "LgpdErasureService injeta LgpdForgettablePayloadRepositoryPort; LgpdSubjectKeyRepository sem uso removido.",
+            "markdown_sync": true
+          },
+          "T-026": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T20:27:31Z",
+            "updated_at": "2026-12-21T20:27:31Z",
+            "evidence": "LgpdAccessService injeta LgpdForgettablePayloadRepositoryPort.",
+            "markdown_sync": true
+          },
+          "T-027": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T20:27:31Z",
+            "updated_at": "2026-12-21T20:27:31Z",
+            "evidence": "LgpdConsentService injeta LgpdConsentRepositoryPort.",
+            "markdown_sync": true
+          },
+          "T-028": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T20:27:31Z",
+            "updated_at": "2026-12-21T20:27:31Z",
+            "evidence": "LgpdRetentionScheduler injeta LgpdForgettablePayloadRepositoryPort.",
+            "markdown_sync": true
+          },
+          "T-029": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T20:27:31Z",
+            "updated_at": "2026-12-21T20:27:31Z",
+            "evidence": "RevocationPropagationService injeta RevocationRecordRepositoryPort.",
+            "markdown_sync": true
+          },
+          "T-030": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T20:13:13Z",
+            "updated_at": "2026-12-21T20:13:13Z",
+            "evidence": "CoreUserDetailsService (ia-core-rest) injeta UserRepositoryPort; bean userDetailsService em CoreRestSecurityConfig ajustado.",
+            "markdown_sync": true
+          },
+          "T-031": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T20:27:31Z",
+            "updated_at": "2026-12-21T20:27:31Z",
+            "evidence": "LlmSessionService injeta LlmSessionRepositoryPort (e AgenteRepositoryPort).",
+            "markdown_sync": true
+          },
+          "T-032": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T20:13:13Z",
+            "updated_at": "2026-12-21T20:13:13Z",
+            "evidence": "LlmAgentService injeta AgenteRepositoryPort/SkillRepositoryPort (findByAtivoTrue -> findAtivos); teste LlmAgentServiceTest atualizado e verde.",
+            "markdown_sync": true
+          },
+          "T-033": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T20:27:31Z",
+            "updated_at": "2026-12-21T20:27:31Z",
+            "evidence": "OntologiaSessaoService injeta LlmSessionRepositoryPort.",
+            "markdown_sync": true
+          },
+          "T-034": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T20:18:05Z",
+            "updated_at": "2026-12-21T20:18:05Z",
+            "evidence": "MensagemBatchProcessor injeta GrupoContatoRepositoryPort/ModeloMensagemRepositoryPort.",
+            "markdown_sync": true
+          },
+          "T-035": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T20:18:05Z",
+            "updated_at": "2026-12-21T20:18:05Z",
+            "evidence": "MensagemServiceConfig e MensagemService passaram a usar GrupoContato/ContatoMensagem/ModeloMensagem RepositoryPorts; MensagemServiceConfigTest ajustado; suite da comunicacao verde.",
+            "markdown_sync": true
+          },
+          "T-036": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T20:18:05Z",
+            "updated_at": "2026-12-21T20:18:05Z",
+            "evidence": "WebhookEventListener injeta MensagemRepositoryPort, com findByIdExterno adicionado ao port e ao adapter.",
+            "markdown_sync": true
+          },
+          "T-037": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T20:27:31Z",
+            "updated_at": "2026-12-21T20:27:31Z",
+            "evidence": "Gate de testes da Fase 2: mvn test de ia-core-security-service, ia-core-communication-service, ia-core-llm-service e ia-core-rest: SUCCESS.",
+            "markdown_sync": true
+          },
+          "T-038": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T20:39:22Z",
+            "updated_at": "2026-12-21T20:39:22Z",
+            "evidence": "BaseController/AbstractBaseController/DefaultBaseController passaram a usar BaseUseCase<T, D>; CrudService estende BaseUseCase, tornando todo service um driving port.",
+            "markdown_sync": true
+          },
+          "T-039": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T20:39:22Z",
+            "updated_at": "2026-12-21T20:39:22Z",
+            "evidence": "MensagemController injeta MensagemUseCase; MensagemUseCase estendida para BaseUseCase<Mensagem, MensagemDTO> com enviarBatch.",
+            "markdown_sync": true
+          },
+          "T-040": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T20:39:22Z",
+            "updated_at": "2026-12-21T20:39:22Z",
+            "evidence": "ContatoMensagemController injeta ContatoMensagemUseCase (BaseUseCase<ContatoMensagem, ContatoMensagemDTO>).",
+            "markdown_sync": true
+          },
+          "T-041": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T20:39:22Z",
+            "updated_at": "2026-12-21T20:39:22Z",
+            "evidence": "GrupoContatoController injeta GrupoContatoUseCase (BaseUseCase<GrupoContato, GrupoContatoDTO>).",
+            "markdown_sync": true
+          },
+          "T-042": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T20:39:22Z",
+            "updated_at": "2026-12-21T20:39:22Z",
+            "evidence": "ModeloMensagemController injeta ModeloMensagemUseCase (BaseUseCase<ModeloMensagem, ModeloMensagemDTO>).",
+            "markdown_sync": true
+          },
+          "T-043": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T20:39:22Z",
+            "updated_at": "2026-12-21T20:39:22Z",
+            "evidence": "ConfigurationBaseController injeta AbstractConfiguracaoService, que e CrudService (logo BaseUseCase); nao existe ConfiguracaoUseCase especifico.",
+            "markdown_sync": true
+          },
+          "T-044": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T20:39:22Z",
+            "updated_at": "2026-12-21T20:39:22Z",
+            "evidence": "Validacao dos controllers: ./mvnw clean install BUILD SUCCESS e gate Checkstyle BUILD SUCCESS no reactor.",
+            "markdown_sync": true
+          },
+          "T-045": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T21:22:25Z",
+            "updated_at": "2026-12-21T21:22:25Z",
+            "evidence": "UserManager sem implements UserUseCase; UserUseCaseFeignAdapter criado (CRUD delegando ao UserClient).",
+            "markdown_sync": true
+          },
+          "T-046": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T21:22:01Z",
+            "updated_at": "2026-12-21T21:22:01Z",
+            "evidence": "RoleManager sem implements RoleUseCase; RoleUseCaseFeignAdapter criado.",
+            "markdown_sync": true
+          },
+          "T-047": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T21:22:01Z",
+            "updated_at": "2026-12-21T21:22:01Z",
+            "evidence": "PrivilegeManager sem implements PrivilegeUseCase; PrivilegeUseCaseFeignAdapter criado.",
+            "markdown_sync": true
+          },
+          "T-048": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T20:45:29Z",
+            "updated_at": "2026-12-21T20:45:29Z",
+            "evidence": "MensagemUseCaseFeignAdapter criado (driving adapter Feign); MensagemManager deixou de implementar MensagemUseCase e consome o UseCase injetado. Build e gate verdes.",
+            "markdown_sync": true
+          },
+          "T-049": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T21:22:01Z",
+            "updated_at": "2026-12-21T21:22:01Z",
+            "evidence": "GrupoContatoManager sem implements GrupoContatoUseCase; GrupoContatoUseCaseFeignAdapter criado.",
+            "markdown_sync": true
+          },
+          "T-050": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T21:22:01Z",
+            "updated_at": "2026-12-21T21:22:01Z",
+            "evidence": "ModeloMensagemManager sem implements ModeloMensagemUseCase; ModeloMensagemUseCaseFeignAdapter criado (CRUD + aplicarTemplate/enviarParaGrupo/enviarParaContato).",
+            "markdown_sync": true
+          },
+          "T-051": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T21:22:01Z",
+            "updated_at": "2026-12-21T21:22:01Z",
+            "evidence": "ContatoMensagemManager sem implements ContatoMensagemUseCase; ContatoMensagemUseCaseFeignAdapter criado.",
+            "markdown_sync": true
+          },
+          "T-052": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T21:22:01Z",
+            "updated_at": "2026-12-21T21:22:01Z",
+            "evidence": "QuartzJobManager sem implements QuartzJobUseCase; QuartzJobUseCaseFeignAdapter criado com as 10 operações.",
+            "markdown_sync": true
+          },
+          "T-053": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T21:22:25Z",
+            "updated_at": "2026-12-21T21:22:25Z",
+            "evidence": "AgentSessionManager sem implements AgentSessionUseCase; consome o UseCase injetado, implementado por AgentSessionUseCaseFeignAdapter.",
+            "markdown_sync": true
+          },
+          "T-054": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T21:22:01Z",
+            "updated_at": "2026-12-21T21:22:01Z",
+            "evidence": "Gate da Fase 4: ./mvnw clean install (todos os modulos, incluindo as views) BUILD SUCCESS.",
+            "markdown_sync": true
+          },
+          "T-055": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T21:22:01Z",
+            "updated_at": "2026-12-21T21:22:01Z",
+            "evidence": "UserUseCaseFeignAdapter criado.",
+            "markdown_sync": true
+          },
+          "T-056": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T21:22:01Z",
+            "updated_at": "2026-12-21T21:22:01Z",
+            "evidence": "RoleUseCaseFeignAdapter criado.",
+            "markdown_sync": true
+          },
+          "T-057": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T21:22:01Z",
+            "updated_at": "2026-12-21T21:22:01Z",
+            "evidence": "PrivilegeUseCaseFeignAdapter criado.",
+            "markdown_sync": true
+          },
+          "T-058": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T21:22:02Z",
+            "updated_at": "2026-12-21T21:22:02Z",
+            "evidence": "MensagemUseCaseFeignAdapter criado (CRUD + enviar/enviarEmMassa/enviarBatch).",
+            "markdown_sync": true
+          },
+          "T-059": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T21:22:02Z",
+            "updated_at": "2026-12-21T21:22:02Z",
+            "evidence": "GrupoContatoUseCaseFeignAdapter criado.",
+            "markdown_sync": true
+          },
+          "T-060": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T21:22:02Z",
+            "updated_at": "2026-12-21T21:22:02Z",
+            "evidence": "ModeloMensagemUseCaseFeignAdapter criado.",
+            "markdown_sync": true
+          },
+          "T-061": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T21:22:02Z",
+            "updated_at": "2026-12-21T21:22:02Z",
+            "evidence": "ContatoMensagemUseCaseFeignAdapter criado.",
+            "markdown_sync": true
+          },
+          "T-062": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T21:22:02Z",
+            "updated_at": "2026-12-21T21:22:02Z",
+            "evidence": "QuartzJobUseCaseFeignAdapter criado.",
+            "markdown_sync": true
+          },
+          "T-063": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T21:22:02Z",
+            "updated_at": "2026-12-21T21:22:02Z",
+            "evidence": "AgentSessionUseCaseFeignAdapter criado.",
+            "markdown_sync": true
+          },
+          "T-064": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T21:22:02Z",
+            "updated_at": "2026-12-21T21:22:02Z",
+            "evidence": "Gate da Fase 5: compile dos 4 modulos de view e clean install BUILD SUCCESS; gate Checkstyle verde.",
+            "markdown_sync": true
+          },
+          "T-065": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T21:29:56Z",
+            "updated_at": "2026-12-21T21:29:56Z",
+            "evidence": "ArchitectureDependencyTest em ia-core-security-service (services nao dependem de Vaadin); verde.",
+            "markdown_sync": true
+          },
+          "T-066": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T21:29:56Z",
+            "updated_at": "2026-12-21T21:29:56Z",
+            "evidence": "ArchitectureDependencyTest em ia-core-communication-service; verde.",
+            "markdown_sync": true
+          },
+          "T-067": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T21:29:56Z",
+            "updated_at": "2026-12-21T21:29:56Z",
+            "evidence": "ArchitectureDependencyTest em ia-core-llm-service; verde.",
+            "markdown_sync": true
+          },
+          "T-068": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T21:27:04Z",
+            "updated_at": "2026-12-21T21:27:04Z",
+            "evidence": "PortAdapterComplianceTest em ia-core-security-service: portas nao dependem de *Repository, Spring Data ou jakarta.persistence; teste verde.",
+            "markdown_sync": true
+          },
+          "T-069": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T21:27:04Z",
+            "updated_at": "2026-12-21T21:27:04Z",
+            "evidence": "UseCaseImplementationTest em ia-core-security-view: managers nao implementam *UseCase; verde.",
+            "markdown_sync": true
+          },
+          "T-070": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T21:27:04Z",
+            "updated_at": "2026-12-21T21:27:04Z",
+            "evidence": "UseCaseImplementationTest em ia-core-communication-view; verde.",
+            "markdown_sync": true
+          },
+          "T-071": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T21:27:04Z",
+            "updated_at": "2026-12-21T21:27:04Z",
+            "evidence": "UseCaseImplementationTest em ia-core-quartz-view; verde.",
+            "markdown_sync": true
+          },
+          "T-072": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T21:27:04Z",
+            "updated_at": "2026-12-21T21:27:04Z",
+            "evidence": "UseCaseImplementationTest em ia-core-llm-view; verde.",
+            "markdown_sync": true
+          },
+          "T-073": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-22T17:24:41Z",
+            "updated_at": "2026-12-22T17:24:41Z",
+            "evidence": "Cobertura JaCoCo atingida e verificada: os 8 modulos ficaram entre 91,5% e 100%, com pisos de 0.85 no gate (change ia-core-test-coverage arquivada). Relatorio em docs/reviews/ia-core-test-coverage-report.md.",
+            "markdown_sync": true
+          },
+          "T-074": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-22T20:40:29Z",
+            "updated_at": "2026-12-22T20:40:29Z",
+            "evidence": "openspec validate --strict: valida; implementacao conferida contra os artefatos (121 tasks, 119 concluidas com evidencia, 2 de processo em aberto).",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [],
+              "tests": [],
+              "code": []
+            }
+          },
+          "T-075": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-22T20:40:58Z",
+            "updated_at": "2026-12-22T20:40:58Z",
+            "evidence": "Rastreabilidade da change sincronizada e validada: 121 tasks com referencias AIUP canonicas por caminho em tasks.md/state.json, validate_change_readiness [OK], codigo e testes correspondentes implementados. As matrizes globais (rastreabilidade/) seguem com pendencias pre-existentes de testes sem spec, fora do escopo desta change.",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [],
+              "tests": [],
+              "code": []
+            }
+          },
+          "T-076": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-22T17:28:15Z",
+            "updated_at": "2026-12-22T17:28:15Z",
+            "evidence": "Mapeamento registrado no design: getRepository() usado para findById (4), findAll(spec,pageable) (4), registerTransactionSynchronization (2), save/deleteById/count e consultas de dominio (findByUserId, findByOperacao, findByOperationTimestampBetween, findByIdExterno, findAllActiveWithPeriodicidade, existsByName).",
+            "markdown_sync": true
+          },
+          "T-077": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-22T17:47:14Z",
+            "updated_at": "2026-12-22T17:47:14Z",
+            "evidence": "RepositoryPort ganhou findAll(SearchRequest), count(SearchRequest) e registerTransactionSynchronization default; BaseEntityRepository ganhou os mesmos defaults de busca; call sites migrados (List/Count/Find/Delete Secured).",
+            "markdown_sync": true
+          },
+          "T-078": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-22T18:25:56Z",
+            "updated_at": "2026-12-22T18:25:56Z",
+            "evidence": "HasRepository/BaseService declaram <R extends RepositoryPort<T, Long>> getRepository(); RepositoryPort alinhado ao CrudRepository (ID sem bound, save generico) e BaseEntityRepository estende RepositoryPort; configs base e de security migradas para ports; clean install e gate Checkstyle verdes.",
+            "markdown_sync": true
+          },
+          "T-079": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-22T19:07:01Z",
+            "updated_at": "2026-12-22T19:07:01Z",
+            "evidence": "PrivilegeService.existsByName via PrivilegeRepositoryPort e LgpdAuditService.findByUserId/findByOperacao via LgpdAuditAccessRepositoryPort (novo port + adapter).",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [],
+              "tests": [],
+              "code": []
+            }
+          },
+          "T-080": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-22T17:28:15Z",
+            "updated_at": "2026-12-22T17:28:15Z",
+            "evidence": "MensagemUseCase movido para MensagemManagerConfig; MensagemManager passa a ler getConfig().getMensagemUseCase().",
+            "markdown_sync": true
+          },
+          "T-081": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-22T18:27:38Z",
+            "updated_at": "2026-12-22T18:27:38Z",
+            "evidence": "Validacao da Fase 11: ./mvnw clean install BUILD SUCCESS e gate Checkstyle BUILD SUCCESS apos a troca do bound e migracao dos configs.",
+            "markdown_sync": true
+          },
+          "T-082": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-22T18:46:00Z",
+            "updated_at": "2026-12-22T18:46:00Z",
+            "evidence": "CrudUseCase removido do DefaultBaseManager: nenhum Manager interface ou consumidor dependia do tipo (verificado por grep no reactor); build SUCCESS.",
+            "markdown_sync": true
+          },
+          "T-083": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-22T20:28:02Z",
+            "updated_at": "2026-12-22T20:28:02Z",
+            "evidence": "BaseManagerConfig/DefaultBaseManagerConfig/DefaultSecuredViewBaseMangerConfig passaram a guardar BaseUseCase e expor getUseCase(). Implementado pelo subagente da Onda 1 (persona codificador) e verificado pelo agente principal: compilacao OK, clean install BUILD SUCCESS e gate Checkstyle OK.",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [],
+              "tests": [],
+              "code": []
+            }
+          },
+          "T-084": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-22T20:28:02Z",
+            "updated_at": "2026-12-22T20:28:02Z",
+            "evidence": "AbstractBaseManager/DefaultBaseManager consomem getUseCase(); Save/Find/List/Count/DeleteBaseManager usam o UseCase. Implementado pelo subagente da Onda 1 (persona codificador) e verificado pelo agente principal: compilacao OK, clean install BUILD SUCCESS e gate Checkstyle OK.",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [],
+              "tests": [],
+              "code": []
+            }
+          },
+          "T-085": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-22T20:28:02Z",
+            "updated_at": "2026-12-22T20:28:02Z",
+            "evidence": "UserManagerConfig injeta UserUseCase.",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [],
+              "tests": [],
+              "code": []
+            }
+          },
+          "T-086": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-22T20:28:03Z",
+            "updated_at": "2026-12-22T20:28:03Z",
+            "evidence": "Verificado: nenhum *FeignClient e injetado fora dos *UseCaseFeignAdapter (grep sem ocorrencias em configs/managers).",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [],
+              "tests": [],
+              "code": []
+            }
+          },
+          "T-087": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-22T20:28:03Z",
+            "updated_at": "2026-12-22T20:28:03Z",
+            "evidence": "Managers com metodos custom delegam ao UseCase (getUseCase()); nenhum manager implementa *UseCase.",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [],
+              "tests": [],
+              "code": []
+            }
+          },
+          "T-088": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-22T20:28:03Z",
+            "updated_at": "2026-12-22T20:28:03Z",
+            "evidence": "Validacao da Fase 12: ./mvnw clean install BUILD SUCCESS e gate Checkstyle OK.",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [],
+              "tests": [],
+              "code": []
+            }
+          },
+          "T-089": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-22T19:07:01Z",
+            "updated_at": "2026-12-22T19:07:01Z",
+            "evidence": "findByOperationTimestampBetween migrado para LgpdAuditAccessRepositoryPort (a consulta pertence a LgpdAuditAccess, nao a LogOperation); build e gate verdes.",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [],
+              "tests": [],
+              "code": []
+            }
+          },
+          "T-090": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-22T18:40:00Z",
+            "updated_at": "2026-12-22T18:40:00Z",
+            "evidence": "MensagemServiceConfig e MensagemService passaram a usar MensagemRepositoryPort (findByIdExterno vem do port); testes de comunicacao verdes.",
+            "markdown_sync": true
+          },
+          "T-091": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-22T18:40:00Z",
+            "updated_at": "2026-12-22T18:40:00Z",
+            "evidence": "SchedulerConfigRepositoryPort ganhou findAllActiveWithPeriodicidade; SchedulerConfigServiceConfig injeta o port e o adapter implementa.",
+            "markdown_sync": true
+          },
+          "T-092": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-22T20:40:29Z",
+            "updated_at": "2026-12-22T20:40:29Z",
+            "evidence": "AgentSessionManager (sem bean e sem consumidor alem do proprio teste) removido junto do teste; mantido o teste do AgentSessionUseCaseFeignAdapter. Verificado pelo agente principal.",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [],
+              "tests": [],
+              "code": []
+            }
+          },
+          "T-093": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-22T20:28:03Z",
+            "updated_at": "2026-12-22T20:28:03Z",
+            "evidence": "MensagemManagerConfig injeta MensagemUseCase.",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [],
+              "tests": [],
+              "code": []
+            }
+          },
+          "T-094": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-22T20:28:03Z",
+            "updated_at": "2026-12-22T20:28:03Z",
+            "evidence": "AgenteManagerConfig injeta AgenteUseCase.",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [],
+              "tests": [],
+              "code": []
+            }
+          },
+          "T-095": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-22T20:28:03Z",
+            "updated_at": "2026-12-22T20:28:03Z",
+            "evidence": "QuartzJobManagerConfig injeta QuartzJobUseCase.",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [],
+              "tests": [],
+              "code": []
+            }
+          },
+          "T-096": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-22T20:40:29Z",
+            "updated_at": "2026-12-22T20:40:29Z",
+            "evidence": "AuthenticationUseCase criado no security-service-model e AuthenticationUseCaseFeignAdapter na view; DefaultAuthenticationManager injeta o UseCase e CoreSecurityViewConfiguration expoe o bean. Compile e gate verdes.",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [],
+              "tests": [],
+              "code": []
+            }
+          },
+          "T-097": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-22T18:50:40Z",
+            "updated_at": "2026-12-22T18:50:40Z",
+            "evidence": "Criados os 5 UseCase/FeignAdapter faltantes do ia-core-llm-view: Agente (existente) + Dialogo, Ontologia, Validacao e Construcao (novos UseCase no service-model); modulo compila.",
+            "markdown_sync": true
+          },
+          "T-098": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-22T18:47:50Z",
+            "updated_at": "2026-12-22T18:47:50Z",
+            "evidence": "LogOperationUseCase criado em ia-core-security-service-model e LogOperationUseCaseFeignAdapter em ia-core-security-view delegando ao LogOperationClient; modulo compila.",
+            "markdown_sync": true
+          },
+          "T-099": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-22T19:51:54Z",
+            "updated_at": "2026-12-22T19:51:54Z",
+            "evidence": "FlywayExecutionUseCaseFeignAdapter criado em ia-core-flyway-view implementando o UseCase completo (leitura, listSuccessful/Failed, findAllSuccessful/Failed, migrate, migrateToVersion, repair, baseline, validate, clean) sobre o FlywayExecutionClient.",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [],
+              "tests": [],
+              "code": []
+            }
+          },
+          "T-100": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-22T18:56:55Z",
+            "updated_at": "2026-12-22T18:56:55Z",
+            "evidence": "archunit-junit5 atualizado de 1.3.0 para 1.4.1 nos 7 modulos; o aviso Unsupported class file major version 69 desapareceu e ./mvnw clean install BUILD SUCCESS.",
+            "markdown_sync": true
+          },
+          "T-101": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-22T20:28:02Z",
+            "updated_at": "2026-12-22T20:28:02Z",
+            "evidence": "BaseClient removido da base da view; permanece apenas nas declaracoes Feign dos adapters. Implementado pelo subagente da Onda 1 (persona codificador) e verificado pelo agente principal: compilacao OK, clean install BUILD SUCCESS e gate Checkstyle OK.",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [],
+              "tests": [],
+              "code": []
+            }
+          },
+          "T-102": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-22T20:28:02Z",
+            "updated_at": "2026-12-22T20:28:02Z",
+            "evidence": "Interfaces base de manager ajustadas para getUseCase(). Implementado pelo subagente da Onda 1 (persona codificador) e verificado pelo agente principal: compilacao OK, clean install BUILD SUCCESS e gate Checkstyle OK.",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [],
+              "tests": [],
+              "code": []
+            }
+          },
+          "T-103": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-22T19:40:50Z",
+            "updated_at": "2026-12-22T19:40:50Z",
+            "evidence": "Metodos custom mapeados e declarados: UserUseCase (changePassword/resetPassword), RoleUseCase (findAllUserRoles), FlywayExecutionUseCase (findAllSuccessful/findAllFailed), SchedulerUseCase (getAvaliableJobClasses). Privilege context methods documentados como pertencentes a um ContextUseCase. Adapters/servicos ajustados; clean install BUILD SUCCESS.",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [],
+              "tests": [],
+              "code": []
+            }
+          },
+          "T-104": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-22T20:28:04Z",
+            "updated_at": "2026-12-22T20:28:04Z",
+            "evidence": "Testes de ia-core-view/base atualizados e verdes.",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [],
+              "tests": [],
+              "code": []
+            }
+          },
+          "T-105": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-22T20:28:03Z",
+            "updated_at": "2026-12-22T20:28:03Z",
+            "evidence": "Validacao final da troca: reactor completo verde (clean install + checkstyle).",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [],
+              "tests": [],
+              "code": []
+            }
+          },
+          "T-106": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-22T20:28:02Z",
+            "updated_at": "2026-12-22T20:28:02Z",
+            "evidence": "RoleManagerConfig injeta RoleUseCase.",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [],
+              "tests": [],
+              "code": []
+            }
+          },
+          "T-107": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-22T20:28:03Z",
+            "updated_at": "2026-12-22T20:28:03Z",
+            "evidence": "PrivilegeManagerConfig injeta PrivilegeUseCase.",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [],
+              "tests": [],
+              "code": []
+            }
+          },
+          "T-108": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-22T20:28:03Z",
+            "updated_at": "2026-12-22T20:28:03Z",
+            "evidence": "LogOperationManagerConfig injeta LogOperationUseCase.",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [],
+              "tests": [],
+              "code": []
+            }
+          },
+          "T-109": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-22T20:28:03Z",
+            "updated_at": "2026-12-22T20:28:03Z",
+            "evidence": "GrupoContatoManagerConfig injeta GrupoContatoUseCase.",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [],
+              "tests": [],
+              "code": []
+            }
+          },
+          "T-110": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-22T20:28:03Z",
+            "updated_at": "2026-12-22T20:28:03Z",
+            "evidence": "ModeloMensagemManagerConfig injeta ModeloMensagemUseCase.",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [],
+              "tests": [],
+              "code": []
+            }
+          },
+          "T-111": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-22T20:28:03Z",
+            "updated_at": "2026-12-22T20:28:03Z",
+            "evidence": "ContatoMensagemManagerConfig injeta ContatoMensagemUseCase.",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [],
+              "tests": [],
+              "code": []
+            }
+          },
+          "T-112": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-22T20:28:03Z",
+            "updated_at": "2026-12-22T20:28:03Z",
+            "evidence": "OntologiaManagerConfig injeta OntologiaUseCase.",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [],
+              "tests": [],
+              "code": []
+            }
+          },
+          "T-113": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-22T20:28:03Z",
+            "updated_at": "2026-12-22T20:28:03Z",
+            "evidence": "DialogoManagerConfig injeta DialogoUseCase.",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [],
+              "tests": [],
+              "code": []
+            }
+          },
+          "T-114": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-22T20:28:03Z",
+            "updated_at": "2026-12-22T20:28:03Z",
+            "evidence": "ConstrucaoManagerConfig injeta ConstrucaoUseCase.",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [],
+              "tests": [],
+              "code": []
+            }
+          },
+          "T-115": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-22T20:28:03Z",
+            "updated_at": "2026-12-22T20:28:03Z",
+            "evidence": "ValidacaoManagerConfig injeta ValidacaoUseCase.",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [],
+              "tests": [],
+              "code": []
+            }
+          },
+          "T-116": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-22T20:28:03Z",
+            "updated_at": "2026-12-22T20:28:03Z",
+            "evidence": "QuartzManagerConfig injeta SchedulerUseCase.",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [],
+              "tests": [],
+              "code": []
+            }
+          },
+          "T-117": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-22T20:28:03Z",
+            "updated_at": "2026-12-22T20:28:03Z",
+            "evidence": "FlywayExecutionManagerConfig injeta FlywayExecutionUseCase.",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [],
+              "tests": [],
+              "code": []
+            }
+          },
+          "T-118": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-22T19:51:54Z",
+            "updated_at": "2026-12-22T19:51:54Z",
+            "evidence": "SchedulerUseCaseFeignAdapter criado em ia-core-quartz-view; endpoints /ativos, /verificar e /iniciar adicionados ao SchedulerConfigController e ao QuartzClient (o client nao os tinha). Build do reactor SUCCESS.",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [],
+              "tests": [],
+              "code": []
+            }
+          },
+          "T-119": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-22T20:28:04Z",
+            "updated_at": "2026-12-22T20:28:04Z",
+            "evidence": "Testes de ia-core-security-view atualizados e verdes.",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [],
+              "tests": [],
+              "code": []
+            }
+          },
+          "T-120": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-22T20:28:04Z",
+            "updated_at": "2026-12-22T20:28:04Z",
+            "evidence": "Testes de ia-core-llm-view atualizados e verdes.",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [],
+              "tests": [],
+              "code": []
+            }
+          },
+          "T-121": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-22T20:40:29Z",
+            "updated_at": "2026-12-22T20:40:29Z",
+            "evidence": "flyway-view: ArchUnit (managers nao implementam UseCase) e FlywayExecutionManagerTest criados; quartz-view: SchedulerUseCaseFeignAdapterTest adicionado; communication-view: sem lacunas (4 adapters testados). Build completo verde.",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [],
+              "tests": [],
+              "code": []
+            }
+          }
+        },
+        "archive_approval": {
+          "status": "approved",
+          "updated_at": "2026-12-22T21:46:59Z",
+          "evidence": "Pergunta do agente: arquivar a change? Resposta explicita do usuario (2026-12-22): 'sincronize e arquive a change'."
+        },
+        "blast_radius_gates": {
+          "classification": "HARD",
+          "reasons": [
+            "Root invariant: ADR-\\d{3}",
+            "Security/Auth: JWT",
+            "Security/Auth: authentication"
+          ],
+          "affected_components": [
+            "authentication",
+            "JWT",
+            "ADR-\\d{3}"
+          ],
+          "confidence": 0.9,
+          "consumer_impact": {
+            "consumers": [],
+            "mentions_changed": [],
+            "evidence_recorded": []
+          }
+        },
+        "archived_at": "2026-12-22T21:47:01Z"
+      },
+      "ia-core-test-coverage": {
+        "tasks": {
+          "T-001": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T21:59:20Z",
+            "updated_at": "2026-12-21T21:59:20Z",
+            "evidence": "pom pai: coverage.target=0.85 e coverage.minimum por modulo; exclusoes justificadas (MapperImpl, Translator, Application, Enum, DTO$CAMPOS); lombok.config com addLombokGeneratedAnnotation=true para filtrar codigo Lombok.",
+            "markdown_sync": true
+          },
+          "T-002": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T21:59:20Z",
+            "updated_at": "2026-12-21T21:59:20Z",
+            "evidence": "jacoco:check vinculado ao verify (execution check, regra BUNDLE/INSTRUCTION); validado em ia-core-llm-view: passa com piso 0.31 e falha ao forcar -Dcoverage.minimum=0.99 ('Rule violated').",
+            "markdown_sync": true
+          },
+          "T-010": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-22T16:57:08Z",
+            "updated_at": "2026-12-22T16:57:08Z",
+            "evidence": "ia-core-service: 39,2% -> 94,6% (2764/2922) com 170 testes novos; piso do gate elevado para 0.85. Observacoes documentadas: ServiceException.getMessage descarta a mensagem do construtor (comportamento guardado por teste existente) e indexOf em ConfigurationProvider compara apenas id.",
+            "markdown_sync": true
+          },
+          "T-011": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T23:47:24Z",
+            "updated_at": "2026-12-21T23:47:24Z",
+            "evidence": "ia-core-security-service: 33,6% -> 96,2% (6481/6738) com 243 declaracoes de teste em 34 arquivos; bug real corrigido em EncryptionException.determineErrorCode (sufixo _EXCEPTION removido apos normalizar caixa); piso do gate elevado para 0.85.",
+            "markdown_sync": true
+          },
+          "T-012": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T23:15:47Z",
+            "updated_at": "2026-12-21T23:15:47Z",
+            "evidence": "ia-core-communication-service: 6,1% -> 99,4% (5874/5910) com 187 testes novos em 22 arquivos; bug real corrigido em TwitterXService (resposta de sucesso tratada como falha); piso do gate elevado para 0.85.",
+            "markdown_sync": true
+          },
+          "T-013": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-22T16:46:02Z",
+            "updated_at": "2026-12-22T16:46:02Z",
+            "evidence": "ia-core-llm-service: 63,5% -> 91,9% (10656/11599) com 398 testes verdes; 3 bugs reais corrigidos (validacao booleana de protected-paths, reasoner em ontologia inconsistente, addAxioms sem cabecalho/manager compartilhado); piso elevado para 0.85.",
+            "markdown_sync": true
+          },
+          "T-020": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T22:52:37Z",
+            "updated_at": "2026-12-21T22:52:37Z",
+            "evidence": "ia-core-security-view: 3,9% -> 91,5% (5888/6437) com 95 testes novos; bug real corrigido em RoleDTO.getUsers/getPrivileges (retorno Set para o CheckboxGroup do Vaadin); piso do gate elevado para 0.85.",
+            "markdown_sync": true
+          },
+          "T-021": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T22:58:50Z",
+            "updated_at": "2026-12-21T22:58:50Z",
+            "evidence": "ia-core-communication-view: 4,6% -> 95,6% (1862/1948) com 33 testes novos; 3 bugs reais corrigidos (Map.of com nulos em getContext, processarVariaveis com contexto vazio, binding de GrupoContatoDTO em TextField); piso elevado para 0.85; clean install do reactor SUCCESS.",
+            "markdown_sync": true
+          },
+          "T-022": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-21T22:35:53Z",
+            "updated_at": "2026-12-21T22:35:53Z",
+            "evidence": "ia-core-quartz-view: 3,0% -> 98,1% (3251/3314) com 87 testes novos em 14 arquivos; suite verde e Checkstyle OK; piso do gate elevado para 0.85.",
+            "markdown_sync": true
+          },
+          "T-023": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-22T00:09:03Z",
+            "updated_at": "2026-12-22T00:09:03Z",
+            "evidence": "ia-core-llm-view: 38,9% -> 100% (1701/1701) com 70+ testes novos em 17 arquivos; 2 bugs reais corrigidos (AgenteDTO sem tipoAgente para o binder; ClassCastException no createFormViewModelConfig de Agente/Ontologia); piso elevado para 0.85.",
+            "markdown_sync": true
+          },
+          "T-030": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-22T17:00:45Z",
+            "updated_at": "2026-12-22T17:00:45Z",
+            "evidence": "Medicao final: ./mvnw clean install com 23 checks JaCoCo aprovados; tabela antes/depois por modulo registrada.",
+            "markdown_sync": true
+          },
+          "T-031": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-22T17:00:45Z",
+            "updated_at": "2026-12-22T17:00:45Z",
+            "evidence": "Relatorio publicado em docs/reviews/ia-core-test-coverage-report.md com tabela antes/depois, 11 bugs corrigidos e exclusoes.",
+            "markdown_sync": true
+          }
+        },
+        "archive_approval": {
+          "status": "approved",
+          "updated_at": "2026-12-22T17:02:29Z",
+          "evidence": "Pergunta do agente: arquivar? Resposta explicita do usuario (2026-12-22): 'ARQUIVE A CHANGE DE TESTES'."
+        },
+        "blast_radius_gates": {
+          "classification": "HARD",
+          "reasons": [
+            "Root invariant: ADR-\\d{3}"
+          ],
+          "affected_components": [
+            "ADR-\\d{3}"
+          ],
+          "confidence": 0.9,
+          "consumer_impact": {
+            "consumers": [],
+            "mentions_changed": [],
+            "evidence_recorded": []
+          }
+        },
+        "archived_at": "2026-12-22T17:02:30Z"
+      },
+      "md3-theme-runtime-activation": {
+        "tasks": {
+          "T-010": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-22T23:19:19Z",
+            "updated_at": "2026-12-22T23:19:19Z",
+            "evidence": "ThemeStateTest: alternar claro/escuro com MD3 não carrega Lumo (4 testes verdes).",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [],
+              "tests": [],
+              "code": []
+            }
+          },
+          "T-011": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-22T23:19:19Z",
+            "updated_at": "2026-12-22T23:19:19Z",
+            "evidence": "Md3ThemeManagerTest: estratégia MD3 preservada após toggle e default Lumo coberto (9 testes verdes).",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [],
+              "tests": [],
+              "code": []
+            }
+          },
+          "T-012": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-22T23:19:19Z",
+            "updated_at": "2026-12-22T23:19:19Z",
+            "evidence": "ThemeAssetLoaderTest: upsert idempotente por id e remoção de assets (6 testes verdes).",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [],
+              "tests": [],
+              "code": []
+            }
+          },
+          "T-013": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-22T23:19:19Z",
+            "updated_at": "2026-12-22T23:19:19Z",
+            "evidence": "Md3BridgeCssTest: bridge MD3->Lumo ativo e ausência de mapeamento inverso em :root (3 testes verdes).",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [],
+              "tests": [],
+              "code": []
+            }
+          },
+          "T-020": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-22T23:19:19Z",
+            "updated_at": "2026-12-22T23:19:19Z",
+            "evidence": "IaCoreViewThemeProperties + ThemeConfigurationTest: defaults, normalização e falha para tema inválido.",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [],
+              "tests": [],
+              "code": []
+            }
+          },
+          "T-021": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-22T23:19:19Z",
+            "updated_at": "2026-12-22T23:19:19Z",
+            "evidence": "ThemeAssetLoader implementado com scripts JS de upsert/remoção por id.",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [],
+              "tests": [],
+              "code": []
+            }
+          },
+          "T-022": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-22T23:19:19Z",
+            "updated_at": "2026-12-22T23:19:19Z",
+            "evidence": "Md3ThemeStrategy usa ThemeAssetLoader e data-md3-theme=active; Md3ThemeStrategyTest verde.",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [],
+              "tests": [],
+              "code": []
+            }
+          },
+          "T-023": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-22T23:19:19Z",
+            "updated_at": "2026-12-22T23:19:19Z",
+            "evidence": "LumoThemeStrategy usa upsert com id ia-core-lumo-base, sem duplicação.",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [],
+              "tests": [],
+              "code": []
+            }
+          },
+          "T-024": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-22T23:19:20Z",
+            "updated_at": "2026-12-22T23:19:20Z",
+            "evidence": "Md3ThemeManager com currentStrategy, applyTheme, reapply e setState.",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [],
+              "tests": [],
+              "code": []
+            }
+          },
+          "T-025": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-22T23:19:20Z",
+            "updated_at": "2026-12-22T23:19:20Z",
+            "evidence": "ThemeState aplica data-theme e theme sincronizados; ThemeStateTest verde.",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [],
+              "tests": [],
+              "code": []
+            }
+          },
+          "T-026": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-22T23:19:20Z",
+            "updated_at": "2026-12-22T23:19:20Z",
+            "evidence": "ThemeRuntimeInitializer + ThemeConfiguration registrados; ThemeRuntimeInitializerTest e ThemeConfigurationTest verdes.",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [],
+              "tests": [],
+              "code": []
+            }
+          },
+          "T-027": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-22T23:19:20Z",
+            "updated_at": "2026-12-22T23:19:20Z",
+            "evidence": "md3-bridge.css reestruturado em direções mutuamente exclusivas; Md3BridgeCssTest verde.",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [],
+              "tests": [],
+              "code": []
+            }
+          },
+          "T-028": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-22T23:19:20Z",
+            "updated_at": "2026-12-22T23:19:20Z",
+            "evidence": "Regras .md3-theme escopadas em html[data-md3-theme=active] em md3-components.css.",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [],
+              "tests": [],
+              "code": []
+            }
+          },
+          "T-029": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-22T23:19:20Z",
+            "updated_at": "2026-12-22T23:19:20Z",
+            "evidence": "createDynamicStrategy reutiliza o bloco md3-dynamic; teste de idempotência verde.",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [],
+              "tests": [],
+              "code": []
+            }
+          },
+          "T-030": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-22T23:19:20Z",
+            "updated_at": "2026-12-22T23:19:20Z",
+            "evidence": "WcagContrastTest: pares light/dark com contraste >= 4.5:1.",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [],
+              "tests": [],
+              "code": []
+            }
+          },
+          "T-031": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-22T23:19:20Z",
+            "updated_at": "2026-12-22T23:19:20Z",
+            "evidence": "ThemeRuntimeInitializerTest cobre aplicação do tema e dark mode com UI mockada.",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [],
+              "tests": [],
+              "code": []
+            }
+          },
+          "T-032": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-22T23:19:20Z",
+            "updated_at": "2026-12-22T23:19:20Z",
+            "evidence": "docs/design-system/md3.md atualizado (ativação, precedência, dark mode, override e idempotência).",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [],
+              "tests": [],
+              "code": []
+            }
+          },
+          "T-033": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-22T23:19:20Z",
+            "updated_at": "2026-12-22T23:19:20Z",
+            "evidence": "UC-085 (AF-6/TC-013), RN-VIEW-001 (VIW_011) e TC-CDU085 (TC-CDU085-013) atualizados.",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [
+                "TC-013",
+                "UC-085"
+              ],
+              "tests": [],
+              "code": []
+            }
+          },
+          "T-034": {
+            "status": "done",
+            "started_at": "2026-12-22T23:19:20Z",
+            "completed_at": "2026-12-22T23:19:36Z",
+            "updated_at": "2026-12-22T23:19:36Z",
+            "evidence": "Reactor: ./mvnw -o -pl ia-core-view -am -DskipTests package BUILD SUCCESS; ia-core-view: 174 testes, 0 falhas (4 skips pré-existentes).",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [],
+              "tests": [],
+              "code": []
+            }
+          }
+        },
+        "archive_approval": {
+          "status": "approved",
+          "updated_at": "2026-12-23T00:22:08Z",
+          "evidence": "Orquestrador perguntou em 2026-12-22 se podia arquivar as changes concluídas; usuário respondeu explicitamente: 'arquive'."
+        },
+        "blast_radius_gates": {
+          "classification": "HARD",
+          "reasons": [
+            "Root invariant: ADR-\\d{3}"
+          ],
+          "affected_components": [
+            "ADR-\\d{3}"
+          ],
+          "confidence": 0.9,
+          "classified_at": "2026-12-22T23:19:56Z",
+          "classified_by": "blast_radius.py"
+        },
+        "archived_at": "2026-12-23T00:22:10Z"
+      },
+      "lgpd-sensitive-field-masking": {
+        "tasks": {
+          "T-010": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-22T23:50:22Z",
+            "updated_at": "2026-12-22T23:50:22Z",
+            "evidence": "MaskType e atributo mask em @LgpdPersonalData (security-model), default NONE retrocompatível.",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [],
+              "tests": [],
+              "code": []
+            }
+          },
+          "T-011": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-22T23:50:22Z",
+            "updated_at": "2026-12-22T23:50:22Z",
+            "evidence": "LgpdMaskingService + LgpdMaskingServiceTest cobrindo cada estratégia e bordas.",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [],
+              "tests": [],
+              "code": []
+            }
+          },
+          "T-012": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-22T23:50:22Z",
+            "updated_at": "2026-12-22T23:50:22Z",
+            "evidence": "LgpdMaskingIntrospector + LgpdMaskingIntrospectorTest (herança, aninhamento, cache, restore).",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [],
+              "tests": [],
+              "code": []
+            }
+          },
+          "T-013": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-22T23:50:22Z",
+            "updated_at": "2026-12-22T23:50:22Z",
+            "evidence": "LgpdMaskingContext + LgpdMaskingContextTest (profundidade, atributo de request, limpeza).",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [],
+              "tests": [],
+              "code": []
+            }
+          },
+          "T-020": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-22T23:50:22Z",
+            "updated_at": "2026-12-22T23:50:22Z",
+            "evidence": "LgpdMaskingRenderer implementado em ia-core-view.",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [],
+              "tests": [],
+              "code": []
+            }
+          },
+          "T-021": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-22T23:50:22Z",
+            "updated_at": "2026-12-22T23:50:22Z",
+            "evidence": "LgpdGridMaskingConfigurer integrado em ListView.configureColumns().",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [],
+              "tests": [],
+              "code": []
+            }
+          },
+          "T-022": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-22T23:50:22Z",
+            "updated_at": "2026-12-22T23:50:22Z",
+            "evidence": "LgpdGridMaskingConfigurerTest: coluna anotada mascarada e não anotada integral.",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [],
+              "tests": [],
+              "code": []
+            }
+          },
+          "T-023": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-22T23:50:22Z",
+            "updated_at": "2026-12-22T23:50:22Z",
+            "evidence": "Testes de campo herdado e caminho aninhado (contato.email) no introspector/grid.",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [],
+              "tests": [],
+              "code": []
+            }
+          },
+          "T-030": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-22T23:50:22Z",
+            "updated_at": "2026-12-22T23:50:22Z",
+            "evidence": "LgpdMaskingJsonSerializer + LgpdMaskingJacksonModule (Jackson 3, ValueSerializerModifier).",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [],
+              "tests": [],
+              "code": []
+            }
+          },
+          "T-031": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-22T23:50:22Z",
+            "updated_at": "2026-12-22T23:50:22Z",
+            "evidence": "LgpdMaskingJacksonConfig registrado; LgpdMaskingContext ativado em ListSecuredBaseService.findAll com finally.",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [],
+              "tests": [],
+              "code": []
+            }
+          },
+          "T-032": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-22T23:50:22Z",
+            "updated_at": "2026-12-22T23:50:22Z",
+            "evidence": "LgpdMaskingRestTest (MockMvc): listagem mascarada, detalhe completo e escrita inalterada.",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [],
+              "tests": [],
+              "code": []
+            }
+          },
+          "T-033": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-22T23:50:22Z",
+            "updated_at": "2026-12-22T23:50:22Z",
+            "evidence": "LgpdMaskedValueSaveTest: valor mascarado reenviado não sobrescreve o real (restoreMaskedValues).",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [],
+              "tests": [],
+              "code": []
+            }
+          },
+          "T-040": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-22T23:50:22Z",
+            "updated_at": "2026-12-22T23:50:22Z",
+            "evidence": "LgpdMaskingTypeAdapterFactory (Gson) + LgpdMaskingTypeAdapterFactoryTest.",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [],
+              "tests": [],
+              "code": []
+            }
+          },
+          "T-041": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-22T23:50:22Z",
+            "updated_at": "2026-12-22T23:50:22Z",
+            "evidence": "JsonUtil.toJson(Object, Gson) + LogOperationService com Gson mascarado; JsonUtilGsonOverloadTest.",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [],
+              "tests": [],
+              "code": []
+            }
+          },
+          "T-042": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-22T23:50:22Z",
+            "updated_at": "2026-12-22T23:50:22Z",
+            "evidence": "LogOperationMaskingTest: campos anotados mascarados e demais preservados no JSON.",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [],
+              "tests": [],
+              "code": []
+            }
+          },
+          "T-050": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-22T23:50:22Z",
+            "updated_at": "2026-12-22T23:50:22Z",
+            "evidence": "Javadoc de MaskType/LgpdPersonalData e documentação de segurança/LGPD atualizados.",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [],
+              "tests": [],
+              "code": []
+            }
+          },
+          "T-051": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-22T23:50:22Z",
+            "updated_at": "2026-12-22T23:50:22Z",
+            "evidence": "RN-VIEW-001 (VIW_012) e TC-CDU085 (TC-CDU085-014) atualizados.",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [],
+              "tests": [],
+              "code": []
+            }
+          },
+          "T-052": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-22T23:50:22Z",
+            "updated_at": "2026-12-22T23:50:22Z",
+            "evidence": "Reactor: ia-core-rest,ia-core-view,ia-core-security-service -am test BUILD SUCCESS (1511 testes, 0 falhas).",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [],
+              "tests": [],
+              "code": []
+            }
+          }
+        },
+        "archive_approval": {
+          "status": "approved",
+          "updated_at": "2026-12-23T00:22:03Z",
+          "evidence": "Orquestrador perguntou em 2026-12-22 se podia arquivar as changes concluídas; usuário respondeu explicitamente: 'arquive'."
+        },
+        "blast_radius_gates": {
+          "classification": "HARD",
+          "reasons": [
+            "Root invariant: TSID"
+          ],
+          "affected_components": [
+            "TSID"
+          ],
+          "confidence": 0.9,
+          "classified_at": "2026-12-23T00:21:56Z",
+          "classified_by": "blast_radius.py"
+        },
+        "archived_at": "2026-12-23T00:22:05Z"
+      },
+      "lgpd-read-access-audit": {
+        "tasks": {
+          "T-010": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-23T00:14:47Z",
+            "updated_at": "2026-12-23T00:14:47Z",
+            "evidence": "AuditContext: readScope, affectedIds e resolveAuditClass por entityType com cache; AuditContextReadTest.",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [],
+              "tests": [],
+              "code": []
+            }
+          },
+          "T-011": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-23T00:14:47Z",
+            "updated_at": "2026-12-23T00:14:47Z",
+            "evidence": "LogOperationHandler: READ não grava LogOperation e retorna true; LogOperationHandlerReadTest.",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [],
+              "tests": [],
+              "code": []
+            }
+          },
+          "T-012": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-23T00:14:47Z",
+            "updated_at": "2026-12-23T00:14:47Z",
+            "evidence": "LgpdAuditService: detecção por entityType sem instância e mapeamento READ; LgpdAuditServiceReadTest.",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [],
+              "tests": [],
+              "code": []
+            }
+          },
+          "T-013": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-23T00:14:47Z",
+            "updated_at": "2026-12-23T00:14:47Z",
+            "evidence": "LgpdReadAuditService com REQUIRES_NEW, métricas e propagação de erro; LgpdReadAuditServiceTest.",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [],
+              "tests": [],
+              "code": []
+            }
+          },
+          "T-014": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-23T00:14:47Z",
+            "updated_at": "2026-12-23T00:14:47Z",
+            "evidence": "ReadAuditScope (profundidade + dedup por request) com enter/close; ReadAuditScopeTest.",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [],
+              "tests": [],
+              "code": []
+            }
+          },
+          "T-020": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-23T00:14:47Z",
+            "updated_at": "2026-12-23T00:14:47Z",
+            "evidence": "Hook READ ITEM em FindSecuredBaseService.find; SecuredBaseServiceReadAuditTest.",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [],
+              "tests": [],
+              "code": []
+            }
+          },
+          "T-021": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-23T00:14:47Z",
+            "updated_at": "2026-12-23T00:14:47Z",
+            "evidence": "Hook READ LIST em ListSecuredBaseService.findAll preservando o try/finally do LgpdMaskingContext.",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [],
+              "tests": [],
+              "code": []
+            }
+          },
+          "T-022": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-23T00:14:47Z",
+            "updated_at": "2026-12-23T00:14:47Z",
+            "evidence": "LgpdReadAuditSupport: contexto READ, executionContext, dataAffected truncado e sourceIp; LgpdReadAuditSupportTest.",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [],
+              "tests": [],
+              "code": []
+            }
+          },
+          "T-023": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-23T00:14:47Z",
+            "updated_at": "2026-12-23T00:14:47Z",
+            "evidence": "Testes dos hooks: anotado audita, não anotado não audita e retorno da leitura intacto.",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [],
+              "tests": [],
+              "code": []
+            }
+          },
+          "T-030": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-23T00:14:47Z",
+            "updated_at": "2026-12-23T00:14:47Z",
+            "evidence": "LgpdReadAuditProperties: enabled, failure-mode, max-ids e excluded-types.",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [],
+              "tests": [],
+              "code": []
+            }
+          },
+          "T-031": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-23T00:14:47Z",
+            "updated_at": "2026-12-23T00:14:47Z",
+            "evidence": "Exclusões default dos DTOs da infraestrutura de auditoria com teste anti-loop.",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [],
+              "tests": [],
+              "code": []
+            }
+          },
+          "T-032": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-23T00:14:47Z",
+            "updated_at": "2026-12-23T00:14:47Z",
+            "evidence": "Testes de guarda: chamada aninhada, deduplicação e exclusões customizadas.",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [],
+              "tests": [],
+              "code": []
+            }
+          },
+          "T-040": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-23T00:14:47Z",
+            "updated_at": "2026-12-23T00:14:47Z",
+            "evidence": "LgpdReadAuditIntegrationTest (H2): linhas READ de findAll/find com userId e dataAffected.",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [],
+              "tests": [],
+              "code": []
+            }
+          },
+          "T-041": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-23T00:14:47Z",
+            "updated_at": "2026-12-23T00:14:47Z",
+            "evidence": "LgpdReadAuditIntegrationTest: DTO não anotado não gera linha LGPD.",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [],
+              "tests": [],
+              "code": []
+            }
+          },
+          "T-042": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-23T00:14:47Z",
+            "updated_at": "2026-12-23T00:14:47Z",
+            "evidence": "Testes de failure-mode LOG/FAIL e enabled=false.",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [],
+              "tests": [],
+              "code": []
+            }
+          },
+          "T-043": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-23T00:14:48Z",
+            "updated_at": "2026-12-23T00:14:48Z",
+            "evidence": "Integração: registro READ commitado mesmo fora da transação read-only.",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [],
+              "tests": [],
+              "code": []
+            }
+          },
+          "T-050": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-23T00:14:48Z",
+            "updated_at": "2026-12-23T00:14:48Z",
+            "evidence": "UC-090 atualizado com fluxo de leitura, guardas e fluxos alternativos.",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [
+                "UC-090"
+              ],
+              "tests": [],
+              "code": []
+            }
+          },
+          "T-051": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-23T00:14:48Z",
+            "updated_at": "2026-12-23T00:14:48Z",
+            "evidence": "RN-AUDIT-001 atualizada com critérios READ, REQUIRES_NEW, modos de falha e privacidade.",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [],
+              "tests": [],
+              "code": []
+            }
+          },
+          "T-052": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-23T00:14:48Z",
+            "updated_at": "2026-12-23T00:14:48Z",
+            "evidence": "TC-AUDIT-001 atualizado com cenários de leitura.",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [],
+              "tests": [],
+              "code": []
+            }
+          },
+          "T-053": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-23T00:14:48Z",
+            "updated_at": "2026-12-23T00:14:48Z",
+            "evidence": "Reactor verificado pelo orquestrador: ia-core-rest,ia-core-view,ia-core-security-service -am test BUILD SUCCESS.",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [],
+              "tests": [],
+              "code": []
+            }
+          }
+        },
+        "archive_approval": {
+          "status": "approved",
+          "updated_at": "2026-12-23T00:21:56Z",
+          "evidence": "Orquestrador perguntou em 2026-12-22 se podia arquivar as changes concluídas; usuário respondeu explicitamente: 'arquive'."
+        },
+        "blast_radius_gates": {
+          "classification": "AUTO",
+          "reasons": [
+            "Internal: format",
+            "Internal: test",
+            "Test/doc/formatting only"
+          ],
+          "affected_components": [
+            "test",
+            "format",
+            "test_docs"
+          ],
+          "confidence": 0.7,
+          "classified_at": "2026-12-23T00:21:56Z",
+          "classified_by": "blast_radius.py"
+        },
+        "archived_at": "2026-12-23T00:21:59Z"
+      },
+      "eliminacao-base-usecase": {
+        "tasks": {
+          "T-010": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-23T12:00:57Z",
+            "updated_at": "2026-12-23T12:00:57Z",
+            "evidence": "BaseController/AbstractBaseController/DefaultBaseController migrados para CrudUseCase<D> preservando <R extends CrudUseCase<D>> getService().",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [],
+              "tests": [],
+              "code": []
+            }
+          },
+          "T-011": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-23T12:00:57Z",
+            "updated_at": "2026-12-23T12:00:57Z",
+            "evidence": "AbstractBaseManagerConfig/DefaultBaseManagerConfig com campo e construtor CrudUseCase<D>.",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [],
+              "tests": [],
+              "code": []
+            }
+          },
+          "T-012": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-23T12:00:57Z",
+            "updated_at": "2026-12-23T12:00:57Z",
+            "evidence": "BaseManager/AbstractBaseManager expondo getUseCase() como CrudUseCase<D>.",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [],
+              "tests": [],
+              "code": []
+            }
+          },
+          "T-013": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-23T12:00:57Z",
+            "updated_at": "2026-12-23T12:00:57Z",
+            "evidence": "DefaultCollectionBaseClient implementa CrudUseCase<D> e ValidationUseCase<D>.",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [],
+              "tests": [],
+              "code": []
+            }
+          },
+          "T-014": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-23T12:00:57Z",
+            "updated_at": "2026-12-23T12:00:57Z",
+            "evidence": "AttachmentUseCase e ConfigurationUseCase estendem CrudUseCase<T>.",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [],
+              "tests": [],
+              "code": []
+            }
+          },
+          "T-015": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-23T12:00:57Z",
+            "updated_at": "2026-12-23T12:00:57Z",
+            "evidence": "DefaultSecuredViewBaseMangerConfig recebendo CrudUseCase<D>; ia-core-security-view com 119 testes verdes.",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [],
+              "tests": [],
+              "code": []
+            }
+          },
+          "T-016": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-23T12:00:57Z",
+            "updated_at": "2026-12-23T12:00:57Z",
+            "evidence": "Javadoc de SaveBaseManager aponta para CrudUseCase#save.",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [],
+              "tests": [],
+              "code": []
+            }
+          },
+          "T-017": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-23T12:00:57Z",
+            "updated_at": "2026-12-23T12:00:57Z",
+            "evidence": "CrudService estende apenas CrudUseCase<D> (duplicata removida), mantendo HasRepository<T> e HasMapper<T,D>.",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [],
+              "tests": [],
+              "code": []
+            }
+          },
+          "T-020": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-23T12:00:57Z",
+            "updated_at": "2026-12-23T12:00:57Z",
+            "evidence": "UserUseCase/RoleUseCase/PrivilegeUseCase/LogOperationUseCase estendem CrudUseCase<DTO> sem importar entidades.",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [],
+              "tests": [],
+              "code": []
+            }
+          },
+          "T-021": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-23T12:00:57Z",
+            "updated_at": "2026-12-23T12:00:57Z",
+            "evidence": "ContatoMensagemUseCase/GrupoContatoUseCase/MensagemUseCase/ModeloMensagemUseCase migrados para CrudUseCase<DTO>.",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [],
+              "tests": [],
+              "code": []
+            }
+          },
+          "T-022": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-23T12:00:57Z",
+            "updated_at": "2026-12-23T12:00:57Z",
+            "evidence": "AgenteUseCase/ConstrucaoUseCase/DialogoUseCase/OntologiaUseCase/ValidacaoUseCase migrados para CrudUseCase<DTO>.",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [],
+              "tests": [],
+              "code": []
+            }
+          },
+          "T-023": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-23T12:00:57Z",
+            "updated_at": "2026-12-23T12:00:57Z",
+            "evidence": "QuartzJobUseCase/SchedulerUseCase migrados para CrudUseCase<DTO>.",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [],
+              "tests": [],
+              "code": []
+            }
+          },
+          "T-024": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-23T12:00:57Z",
+            "updated_at": "2026-12-23T12:00:57Z",
+            "evidence": "FlywayExecutionUseCase estende CrudUseCase<D>, mantendo T apenas no bound de D.",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [],
+              "tests": [],
+              "code": []
+            }
+          },
+          "T-030": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-23T12:00:57Z",
+            "updated_at": "2026-12-23T12:00:57Z",
+            "evidence": "LgpdMaskingRestTest.TestController ajustado para CrudUseCase<TestDTO>.",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [],
+              "tests": [],
+              "code": []
+            }
+          },
+          "T-031": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-23T12:00:57Z",
+            "updated_at": "2026-12-23T12:00:57Z",
+            "evidence": "BaseUseCase.java removido; grep em fontes Java retorna zero referências.",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [],
+              "tests": [],
+              "code": [
+                "BaseUseCase.java"
+              ]
+            }
+          },
+          "T-032": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-23T12:00:57Z",
+            "updated_at": "2026-12-23T12:00:57Z",
+            "evidence": "./mvnw -o -DskipTests compile no reactor completo: BUILD SUCCESS.",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [],
+              "tests": [],
+              "code": []
+            }
+          },
+          "T-033": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-23T12:00:57Z",
+            "updated_at": "2026-12-23T12:00:57Z",
+            "evidence": "./mvnw -o -pl ia-core-service-model,ia-core-service,ia-core-rest,ia-core-view,ia-core-security-service,ia-core-security-view -am test: BUILD SUCCESS (security-view 119 testes).",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [],
+              "tests": [],
+              "code": []
+            }
+          },
+          "T-040": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-23T12:00:58Z",
+            "updated_at": "2026-12-23T12:00:58Z",
+            "evidence": "UC-019 com hierarquia final, regra de capacidade e guia de migração.",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [
+                "UC-019"
+              ],
+              "tests": [],
+              "code": []
+            }
+          },
+          "T-041": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-23T12:00:58Z",
+            "updated_at": "2026-12-23T12:00:58Z",
+            "evidence": "RN-PA-001 com critérios de capacidade e ausência de BaseUseCase.",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [],
+              "tests": [],
+              "code": []
+            }
+          },
+          "T-042": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-23T12:00:58Z",
+            "updated_at": "2026-12-23T12:00:58Z",
+            "evidence": "TC-PA-001 com cenários e validações de CrudUseCase/ReadOnlyUseCase/ausência de BaseUseCase.",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [],
+              "tests": [],
+              "code": []
+            }
+          },
+          "T-043": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-23T12:00:58Z",
+            "updated_at": "2026-12-23T12:00:58Z",
+            "evidence": "openspec validate --strict válida; validate_change_readiness executado com tracking e blast radius.",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [],
+              "tests": [],
+              "code": []
+            }
+          }
+        },
+        "archive_approval": {
+          "status": "approved",
+          "updated_at": "2026-12-23T12:10:33Z",
+          "evidence": "Usuário autorizou explicitamente em 2026-12-23: 'ok, arquive a change e faça o commit'."
+        },
+        "blast_radius_gates": {
+          "classification": "HARD",
+          "reasons": [
+            "Root invariant: ADR-\\d{3}"
+          ],
+          "affected_components": [
+            "ADR-\\d{3}"
+          ],
+          "confidence": 0.9,
+          "classified_at": "2026-12-23T12:00:57Z",
+          "classified_by": "blast_radius.py"
+        },
+        "archived_at": "2026-12-23T12:10:39Z"
       }
     }
   }

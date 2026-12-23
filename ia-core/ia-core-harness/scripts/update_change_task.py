@@ -121,6 +121,30 @@ def change_directory(root: Path, change: str) -> Path:
     return directory
 
 
+def extract_traceability_links(evidence: str) -> dict[str, list[str]]:
+    """Extract spec, test, and code file references from evidence text."""
+    links: dict[str, list[str]] = {"specs": [], "tests": [], "code": []}
+
+    # Pattern for file paths (relative or absolute)
+    file_pattern = r'[\w/\\.-]+\.(java|md|sql|ts|tsx|py)'
+
+    # Pattern for spec IDs (UC-XXX, RN-XXX, TC-XXX)
+    spec_pattern = r'(UC-\d+|RN-\d+|TC-\d+|SPEC-\d+)'
+
+    # Extract spec IDs
+    links["specs"] = list(set(re.findall(spec_pattern, evidence, re.IGNORECASE)))
+
+    # Extract file paths and categorize
+    for match in re.finditer(file_pattern, evidence, re.IGNORECASE):
+        path = match.group(0)
+        if "test" in path.lower() or path.endswith("_test.java"):
+            links["tests"].append(path)
+        elif path.endswith((".java", ".sql", ".ts", ".tsx")):
+            links["code"].append(path)
+
+    return links
+
+
 def run(root: Path, change: str, initialize: bool, task_id: str | None,
         task_status: str | None, evidence: str | None,
         archive_approval: str | None = None) -> None:
@@ -223,6 +247,10 @@ def run(root: Path, change: str, initialize: bool, task_id: str | None,
     record["updated_at"] = timestamp
     if evidence:
         record["evidence"] = evidence
+        # Extract and store traceability links automatically (SGRM by construction)
+        if task_status == "done":
+            traceability_links = extract_traceability_links(evidence)
+            record["traceability"] = traceability_links
     if task_status == "in_progress" and record.get("started_at") is None:
         record["started_at"] = timestamp
     record["completed_at"] = timestamp if task_status == "done" else None
@@ -249,6 +277,20 @@ def run(root: Path, change: str, initialize: bool, task_id: str | None,
         json.dumps(state, ensure_ascii=False, indent=2) + "\n",
         tasks_text,
     )
+
+    # Generate traceability-links.json for CI consumption (SGRM by construction)
+    if task_status == "done" and evidence and "traceability" in record:
+        traceability_file = root / "rastreabilidade" / "traceability-links.json"
+        traceability_file.parent.mkdir(parents=True, exist_ok=True)
+        existing_links = {}
+        if traceability_file.exists():
+            existing_links = json.loads(traceability_file.read_text(encoding="utf-8"))
+        existing_links[f"{change}:{task_id}"] = {
+            "timestamp": timestamp,
+            "links": record["traceability"]
+        }
+        atomic_write(traceability_file, json.dumps(existing_links, ensure_ascii=False, indent=2) + "\n")
+
     print(f"[OK] {task_id}: {task_status}; state.json e tasks.md sincronizados.")
 
 

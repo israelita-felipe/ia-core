@@ -53,10 +53,10 @@ Implementar armazenamento persistente de metadados de tokens JWT com:
 ## Capabilities
 
 ### New Capabilities
-- `security/jwt-token-registry` - Registro persistente de tokens JWT com CRUD completo
-- `security/jwt-token-revocation` - Revogação por jti/sub/clientId/scope com propagação em cascata
-- `security/jwt-token-rotation` - Renovação/rotação de tokens com controle de prazo
-- `security/jwt-token-validation` - Validação offline com cache local + fallback DB
+- `jwt-token-registry` - Registro persistente de tokens JWT com CRUD completo
+- `jwt-token-revocation` - Revogação por jti/sub/clientId/scope com propagação em cascata
+- `jwt-token-rotation` - Renovação/rotação de tokens com controle de prazo
+- `jwt-token-validation` - Validação offline com cache local + fallback DB
 
 ### Modified Capabilities
 - `authentication/jwt-core` - Atualizado para consultar registry na validação
@@ -67,7 +67,7 @@ Implementar armazenamento persistente de metadados de tokens JWT com:
 - **Banco de dados**: Nova tabela `JWT_TOKEN_RECORD` + índices (jti, sub, clientId, status, exp)
 - **Cache**: Caffeine/Redis com TTL = `exp - now`
 - **Eventos**: Novos eventos de domínio para integração com outros módulos
-- **Risco**: Baixo — aditivo, não quebra compatibilidade com tokens existentes
+- **Risco**: Médio — aditivo, mas toca o caminho crítico de autenticação (filtro e validação); exige política de transição para tokens legados.
 
 ## Referências
 - RFC 7519 (JWT), RFC 7009 (Token Revocation), RFC 6749 (OAuth 2.0), RFC 7636 (PKCE)

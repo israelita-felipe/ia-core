@@ -109,7 +109,7 @@ Representa um token de design (cor, tipografia, espaçamento, tema) definido no 
 
 ## Regra
 
-Todas as regras VIW_001 a VIW_006 são obrigatórias para qualquer view Vaadin no ecossistema ia-core. Violação de regras com severidade ERRO bloqueia a liberação da view. Violação de regras com severidade AVISO requer justificativa documentada.
+Todas as regras VIW_001 a VIW_012 são obrigatórias para qualquer view Vaadin no ecossistema ia-core. Violação de regras com severidade ERRO bloqueia a liberação da view. Violação de regras com severidade AVISO requer justificativa documentada.
 
 ## Critérios
 
@@ -125,6 +125,8 @@ Todas as regras VIW_001 a VIW_006 são obrigatórias para qualquer view Vaadin n
 - [ ] Código de erro e trace-id exibidos no diálogo de exceção (VIW_008)
 - [ ] Diálogo de impressão exibe PDF com dados da tela (VIW_009)
 - [ ] ViewFactory.help() nunca retorna null (VIW_010)
+- [ ] Tema MD3 ativável por configuração, com Lumo como padrão, tokens na direção correta, dark mode sincronizado e carregamento idempotente (VIW_011)
+- [ ] Campos anotados com `@LgpdPersonalData(mask != NONE)` exibidos mascarados em listagens e logs, mantendo detalhe/edição completos (VIW_012)
 
 ##### VIW_007 - ErroSemTagsHtmlRule
 - **Nome**: Mensagem de Erro Sem Tags HTML
@@ -168,6 +170,32 @@ Todas as regras VIW_001 a VIW_006 são obrigatórias para qualquer view Vaadin n
   - Qualquer chamada a viewFactory.help() deve retornar HelpDialogViewFactory válido
   - Construtor de ViewFactory deve validar dependências não-nulas
   - Pages e Forms que usam viewFactory.help() devem estar protegidos contra null
+- **Severidade**: ERRO
+- **Referência CDU**: CDU085-MelhoriasVisuais
+
+##### VIW_011 - Md3AtivacaoRuntimeRule
+- **Nome**: Ativação do Tema MD3 em Runtime
+- **Descrição**: O tema MD3 deve ser ativável por configuração sem quebrar o Lumo padrão, com precedência de tokens correta, dark mode sincronizado e carregamento idempotente.
+- **Critérios**:
+  - `ia-core.view.theme` aceita `lumo` (default) e `md3`; valor inválido falha no startup
+  - Com MD3 ativo, `--md-sys-color-*` é a fonte dos tokens e `--lumo-*` espelha os valores MD3
+  - Alternar claro/escuro preserva a estratégia MD3 ativa e sincroniza `data-theme` e `theme`
+  - Aplicar o tema repetidamente não duplica `<link>`/`<style>`
+  - A classe `md3-theme` só altera componentes quando MD3 está ativo
+  - Pares de cor usados atendem WCAG 2.2 AA
+- **Severidade**: ERRO
+- **Referência CDU**: CDU085-MelhoriasVisuais
+
+##### VIW_012 - MascaramentoDeDadosPessoaisRule
+- **Nome**: Mascaramento de Dados Pessoais Anotados com LGPD
+- **Descrição**: Campos anotados com `@LgpdPersonalData(mask != NONE)` devem ser exibidos mascarados nas bordas de saída, sem alterar o dado persistido, o formulário de edição ou requisições de escrita.
+- **Critérios**:
+  - Colunas de listagem cujo campo está anotado exibem o valor mascarado; colunas não anotadas permanecem integrais
+  - O valor completo não trafega para o DOM (mascaramento no servidor)
+  - Respostas REST de listagem mascaram; respostas de detalhe/edição permanecem completas
+  - `oldValue`/`newValue` da trilha de auditoria mascaram apenas os campos anotados
+  - `MaskType.NONE` (default) mantém o comportamento anterior
+  - Um valor mascarado reenviado em uma operação de escrita não sobrescreve o valor real persistido
 - **Severidade**: ERRO
 - **Referência CDU**: CDU085-MelhoriasVisuais
 

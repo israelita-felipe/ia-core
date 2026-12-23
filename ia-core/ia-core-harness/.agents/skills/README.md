@@ -5,7 +5,7 @@
 This index is generated from the available `*/SKILL.md` files. Update the skill
 frontmatter, then regenerate this catalog; do not maintain a separate skill list.
 
-**Available skills: 82**
+**Available skills: 95**
 
 | Skill | Description |
 | --- | --- |
@@ -39,9 +39,22 @@ frontmatter, then regenerate this catalog; do not maintain a separate skill list
 | [migrate-openspec-to-aup](migrate-openspec-to-aup/SKILL.md) | Migra artefatos de domínio legados encontrados no OpenSpec para a estrutura canônica do AIUP em docs/. Use somente para migração explicitamente solicitada; após validação,... |
 | [next](next/SKILL.md) | Reads the state of an AI Unified Process project and names the next command with its reason: which documents are missing, which blocking questions wait for an answer, which use... |
 | [open-questions](open-questions/SKILL.md) | Keeps the log of open questions about the specification in docs/open_questions.md: records a question on a use case step, alternative flow, business rule, requirement, glossary... |
+| [openspec](openspec/SKILL.md) | The starting point for anything OpenSpec. Use when the user asks for OpenSpec work without naming a skill, is unsure how to do something in OpenSpec, asks where a change stands... |
+| [openspec-apply-change](openspec-apply-change/SKILL.md) | Implement tasks from an OpenSpec change. Use when the user wants to start implementing, continue implementation, or work through tasks. Also use when the user says "openspec... |
+| [openspec-archive-change](openspec-archive-change/SKILL.md) | Archive a completed OpenSpec change in the experimental workflow. Use when the user wants to finalize and archive a change after implementation is complete. Also use when the... |
 | [openspec-aup-cycle](openspec-aup-cycle/SKILL.md) | Orquestra o ciclo completo SDD (Specification-Driven Development) integrando OpenSpec (controle de changes e tasks), AIUP (fonte de verdade dos requisitos e artefatos de... |
+| [openspec-bulk-archive-change](openspec-bulk-archive-change/SKILL.md) | Archive multiple completed OpenSpec changes at once. Use when archiving several parallel changes. Also use for a plural archive request - "openspec bulk-archive", "opsx... |
+| [openspec-continue-change](openspec-continue-change/SKILL.md) | Continue working on an OpenSpec change by creating the next artifact. Use when the user wants to progress their change, create the next artifact, or continue their workflow.... |
 | [openspec-create-domain-artifacts](openspec-create-domain-artifacts/SKILL.md) | Legacy compatibility notice. Do not use in ia-core: create or update domain artifacts through the AIUP workflow in docs/, then link them from OpenSpec. |
+| [openspec-explore](openspec-explore/SKILL.md) | Enter OpenSpec explore mode - a thinking partner for exploring ideas, investigating problems, and clarifying requirements in a project that uses OpenSpec. Use when the user... |
+| [openspec-ff-change](openspec-ff-change/SKILL.md) | Fast-forward through OpenSpec artifact creation. Use when the user wants to quickly create all artifacts needed for implementation without stepping through each one... |
 | [openspec-implementation-cycle](openspec-implementation-cycle/SKILL.md) | Gate operacional para implementar uma task OpenSpec: Reversa, AIUP validado, progresso sincronizado, TDD, dispatch Alethe, revisão e encerramento consentido. |
+| [openspec-new-change](openspec-new-change/SKILL.md) | Start a new OpenSpec change using the experimental artifact workflow. Use when the user wants to create a new feature, fix, or modification with a structured step-by-step... |
+| [openspec-onboard](openspec-onboard/SKILL.md) | Guided onboarding for OpenSpec - walk through a complete workflow cycle with narration and real codebase work. Also use when the user says "openspec onboard" or "opsx onboard". |
+| [openspec-propose](openspec-propose/SKILL.md) | Propose a new OpenSpec change with all artifacts generated in one step. Use when the user wants to quickly describe what they want to build and get a complete proposal with... |
+| [openspec-sync-specs](openspec-sync-specs/SKILL.md) | Sync delta specs from an OpenSpec change to main specs. Use when the user wants to update main specs with changes from a delta spec, without archiving the change. Also use when... |
+| [openspec-update-change](openspec-update-change/SKILL.md) | Update an OpenSpec change by revising its existing planning artifacts and keeping them coherent with one another. Use when the user wants to revise a change's plan, fold new... |
+| [openspec-verify-change](openspec-verify-change/SKILL.md) | Verify implementation matches OpenSpec change artifacts. Use when the user wants to validate that implementation is complete, correct, and coherent before archiving. Also use... |
 | [owl-learning](owl-learning/SKILL.md) | This skill provides a comprehensive literature review and reference collection for building OWL 2 DL ontologies with LLMs, neuro-symbolic reasoning, and symbolic neural... |
 | [owl2-data-all-values-from](owl2-data-all-values-from/SKILL.md) | This skill provides a template and guidance for building OWL 2 DL DataAllValuesFrom class expressions (universal quantification over data properties). Use this skill when... |
 | [owl2-data-exact-cardinality](owl2-data-exact-cardinality/SKILL.md) | This skill provides a template and guidance for building OWL 2 DL DataExactCardinality class expressions (exact cardinality restriction on data properties). Use this skill when... |

@@ -36,7 +36,7 @@
 **Justificativa:** Segue o padrão estabelecido por `http://ia-core.org/harness/governance#` e `http://ia-core.org/audit/lgpd#`.
 
 ### D-02: Named Graph de Orquestração
-**Decisão:** `<http://ia-core.org/agent/orchestration>`
+**Decisão:** `urn:ia-core:{tenant}:agent:orchestration`
 **Justificativa:** Isola dados de orquestração de agentes no triple store Jena TDB.
 
 ### D-03: Agentes como Indivíduos OWL
@@ -71,7 +71,7 @@
 
 ### AgentOntologyLoader
 - Carrega `agent-orchestration.owl` para Jena TDB na inicialização
-- Cria named graph `<http://ia-core.org/agent/orchestration>`
+- Cria named graph `urn:ia-core:{tenant}:agent:orchestration`
 - Registra agentes existentes como indivíduos OWL
 - Loga métricas de carregamento
 
@@ -225,19 +225,19 @@ ORDER BY ?prioridade
 
 | Módulo | Impacto |
 |--------|---------|
-| `ia-core-llm-service` | Novo pacote `com.ia.core.llm.service.agent.ontology.*` (7 classes) |
+| `ia-core-llm-service` | Novo pacote `com.ia.core.llm.service.agente.ontology.*` (7 classes) |
 | `ia-core-harness` | Reuso de ontologia de governança (dados apenas) |
 | `ia-core-security-service` | Reuso de infraestrutura OWL (dados apenas) |
 | `ia-core-service` | Reuso de serviços de negócio (dados apenas) |
 
 ### Recursos
 - **Arquivo ontologia**: `ia-core-llm-service/src/main/resources/ontology/agent-orchestration.owl`
-- **Pacote Java**: `com.ia.core.llm.service.agent.ontology.*`
-- **Named graph**: `<http://ia-core.org/agent/orchestration>`
+- **Pacote Java**: `com.ia.core.llm.service.agente.ontology.*`
+- **Named graph**: `urn:ia-core:{tenant}:agent:orchestration`
 - **Configuração**: `ia-core.agent.ontology.*`
 
 ### Banco de Dados
-- **Triple Store**: Named graph `<http://ia-core.org/agent/orchestration>` no Jena TDB existente
+- **Triple Store**: Named graph `urn:ia-core:{tenant}:agent:orchestration` no Jena TDB existente
 - **Nenhuma tabela JPA necessária**
 
 ## Referências
@@ -248,3 +248,25 @@ ORDER BY ?prioridade
 - **Jena TDB** — Triple Database for Apache Jena
 - **Openllet** — OWL 2 DL Reasoner
 - **Alethe** — Orquestração de workers (Codex, Claude, Agy, Kimi)
+
+## Refinamento 2026-12-21 (ontologia)
+
+- **Stack faseado:** Fase 1 usa OWL API + Openllet (já no projeto); Jena TDB, SPARQL e SHACL entram na Fase 2.
+- **SHACL é complementar:** a semântica normativa é OWL 2 DL; SHACL valida a ABox.
+
+## Fluxo completo (panorama)
+
+**Entrada:** configuração de agentes/workers (Alethe) + tarefa submetida.
+1. **Bootstrap** - `AgentOntologyLoader` carrega `agent-orchestration.owl` no named graph; Openllet materializa a TBox.
+2. **ABox de runtime** - agentes, capacidades, ferramentas, prioridades e estados são assertados a partir da configuração.
+3. **Submissão** - chega uma `Tarefa` com capacidades requeridas, prioridade e condição.
+4. **Match** - `AgentCapabilityMatcher` consulta (SPARQL) agentes com `requerCapacidade ⊑ temCapacidade` e ferramentas disponíveis.
+5. **Planejamento** - `TaskPlanner` gera `PlanoExecucao` com `PassoPlano` e `CondicaoPlano`.
+6. **Roteamento** - `AgentRouter` escolhe o agente por passo (estado, prioridade, capacidade).
+7. **Delegação** - `DelegationRuleEngine` valida `delegarPara` (AGT-003: não OFFLINE).
+8. **Transição** - `StateTransitionValidator` valida `IDLE→BUSY→IDLE/ERROR` com SHACL e consistência com o reasoner.
+9. **Execução** - worker executa; `Decisao` com resultado é registrada.
+10. **Atualização** - ABox recebe novo estado, passo concluído e evento de auditoria.
+11. **Falhas** - violação SHACL rejeita a transição; agente vai a `ERROR`; replanejamento.
+**Saída:** plano, roteamento por passo e linha do tempo de estados.
+**Pontos a fechar:** fonte da ABox (runtime vs config), concorrência na reserva do agente (dois planos pegando o mesmo agente), identidade do agente vinda de Alethe.

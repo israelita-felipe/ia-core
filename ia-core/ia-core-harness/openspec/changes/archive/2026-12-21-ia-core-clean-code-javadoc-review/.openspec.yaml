@@ -1,0 +1,16 @@
+schema: spec-driven
+created: "2026-12-15"
+goal: Revisar clean code e Javadoc em todos os modulos ia-core-*, com checklist, ferramentas, relatorios por modulo e metricas finais.
+affected_areas:
+  - ia-core
+  - ia-core-harness
+x-change-id: ia-core-clean-code-javadoc-review
+x-version: 1.0.0
+x-status: in-progress
+x-title: Revisão de Clean Code e Javadoc em todos os módulos ia-core-*
+x-author: DevAssist
+x-tags:
+  - clean-code
+  - javadoc
+  - code-review
+  - all-modules

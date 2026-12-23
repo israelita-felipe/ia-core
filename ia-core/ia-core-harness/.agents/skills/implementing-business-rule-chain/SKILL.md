@@ -1,5 +1,5 @@
 ---
-name: implementing-business-rules-chain
+name: implementing-business-rule-chain
 description: >-
   Implementing reusable and composable business rules using the Business Rule Chain pattern
   to combine multiple validation rules with sequential execution, conditional stopping,

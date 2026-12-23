@@ -1,31 +1,7 @@
-changeId: ia-core-ontology-llm-bridge
-version: 1.0.0
-status: proposed
-title: LLM-Ontology Bridge para ia-core
-description: |
-  Ponte entre LLMs e ontologias OWL 2 DL do ia-core. Permite que LLMs gerem
-  consultas SPARQL, recebam validação semântica de saída via reasoner, e execute
-  Chain-of-Thought com validação ontológica a cada passo. Inclui tradução
-  linguagem natural → SPARQL, validação de axiomas gerados por LLM, e loop
-  LLM-reasoner-LLM para auto-correção.
-createdAt: "2026-12-15"
-updatedAt: "2026-12-15"
-author: DevAssist
-dependencies:
-  - sparql-client-integration
-  - owl-audit-model
-  - dl-business-rules-validation
-  - ia-core-ontology-harness-governance
-modules:
+schema: spec-driven
+created: 2026-12-15
+goal: LLM-Ontology Bridge para ia-core
+affected_areas:
   - ia-core-llm-service
   - ia-core-security-service
   - ia-core-harness
-tags:
-  - ontology
-  - llm
-  - bridge
-  - sparql
-  - chain-of-thought
-  - openllet
-  - jena
-  - neuro-symbolic

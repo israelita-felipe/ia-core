@@ -1,3 +1,5 @@
+
+> Refinamento 2026-12-21: stack faseado (Fase 1 OWL API+Openllet; Fase 2 Jena/SHACL); SHACL complementar; named graph padrão `urn:ia-core:{tenant}:{domínio}:{grafo}`. Paths e pacotes atualizados neste arquivo.
 # Tasks: Ontologia de Orquestração de Agentes Autônomos
 
 ## Fase 1: Ontologia e Modelo Base
@@ -23,18 +25,18 @@
 
 ## Fase 2: Serviços de Orquestração
 
-- [ ] T-020 Criar `AgentOntologyLoader` em `ia-core-llm-service/src/main/java/com/ia/core/llm/service/agent/ontology/loader/AgentOntologyLoader.java`:
+- [ ] T-020 Criar `AgentOntologyLoader` em `ia-core-llm-service/src/main/java/com/ia/core/llm/service/agente/ontology/loader/AgentOntologyLoader.java`:
   - Carrega `agent-orchestration.owl` para Jena TDB na inicialização
-  - Cria named graph `<http://ia-core.org/agent/orchestration>`
+  - Cria named graph `urn:ia-core:{tenant}:agent:orchestration`
   - Métricas de carregamento [CDU-AGENT-003] [RN-AGENT-003] [TC-AGENT-003]
-- [ ] T-021 Criar `AgentCapabilityMatcher` em `ia-core-llm-service/src/main/java/com/ia/core/llm/service/agent/ontology/matching/AgentCapabilityMatcher.java`:
+- [ ] T-021 Criar `AgentCapabilityMatcher` em `ia-core-llm-service/src/main/java/com/ia/core/llm/service/agente/ontology/matching/AgentCapabilityMatcher.java`:
   - Consulta SPARQL para encontrar agentes com capacidade requerida
   - Filtra por estado (IDLE, BUSY com capacidade)
   - Retorna lista ordenada por prioridade [CDU-AGENT-004] [RN-AGENT-004] [TC-AGENT-004]
-- [ ] T-022 Criar `TaskPlanner` em `ia-core-llm-service/src/main/java/com/ia/core/llm/service/agent/ontology/planning/TaskPlanner.java`:
+- [ ] T-022 Criar `TaskPlanner` em `ia-core-llm-service/src/main/java/com/ia/core/llm/service/agente/ontology/planning/TaskPlanner.java`:
   - Gera `PlanoExecucao` com `PassoPlano` e `CondicaoPlano`
   - Valida plano contra ontologia de negócio (DL) [CDU-AGENT-005] [RN-AGENT-005] [TC-AGENT-005]
-- [ ] T-023 Criar `AgentRouter` em `ia-core-llm-service/src/main/java/com/ia/core/llm/service/agent/ontology/routing/AgentRouter.java`:
+- [ ] T-023 Criar `AgentRouter` em `ia-core-llm-service/src/main/java/com/ia/core/llm/service/agente/ontology/routing/AgentRouter.java`:
   - Combina AgentCapabilityMatcher + StateTransitionValidator
   - Considera carga de trabalho e prioridade [CDU-AGENT-006] [RN-AGENT-006] [TC-AGENT-006]
 
@@ -42,10 +44,10 @@
 
 ## Fase 3: Validação de Estado e Delegação
 
-- [ ] T-030 Criar `StateTransitionValidator` em `ia-core-llm-service/src/main/java/com/ia/core/llm/service/agent/ontology/validation/StateTransitionValidator.java`:
+- [ ] T-030 Criar `StateTransitionValidator` em `ia-core-llm-service/src/main/java/com/ia/core/llm/service/agente/ontology/validation/StateTransitionValidator.java`:
   - Valida transições de estado (IDLE→BUSY, ERROR→IDLE requer intervenção, etc.)
   - SHACL shapes + Openllet reasoner [CDU-AGENT-007] [RN-AGENT-007] [TC-AGENT-007]
-- [ ] T-031 Criar `DelegationRuleEngine` em `ia-core-llm-service/src/main/java/com/ia/core/llm/service/agent/ontology/delegation/DelegationRuleEngine.java`:
+- [ ] T-031 Criar `DelegationRuleEngine` em `ia-core-llm-service/src/main/java/com/ia/core/llm/service/agente/ontology/delegation/DelegationRuleEngine.java`:
   - Regras de quando delegar (sem capacidade, BUSY com 3+ tarefas, etc.)
   - Retorna decisão com justificativa ontológica [CDU-AGENT-008] [RN-AGENT-008] [TC-AGENT-008]
 
@@ -53,7 +55,7 @@
 
 ## Fase 4: Configuração Spring Boot
 
-- [ ] T-040 Criar `AgentOrchestrationConfig` em `ia-core-llm-service/src/main/java/com/ia/core/llm/service/agent/ontology/config/AgentOrchestrationConfig.java`:
+- [ ] T-040 Criar `AgentOrchestrationConfig` em `ia-core-llm-service/src/main/java/com/ia/core/llm/service/agente/ontology/config/AgentOrchestrationConfig.java`:
   - `@ConfigurationProperties(prefix = "ia-core.agent.ontology")`
   - Beans para todos os componentes [CDU-AGENT-009] [RN-AGENT-009] [TC-AGENT-009]
 - [ ] T-041 Criar `AgentOrchestrationProperties` [CDU-AGENT-009] [RN-AGENT-009] [TC-AGENT-009]

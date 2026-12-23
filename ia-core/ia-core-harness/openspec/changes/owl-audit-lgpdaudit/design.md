@@ -771,3 +771,24 @@ ia-core-security-service/
 | TC-LGPD-013 | Bootstrap histórico: script processa 100k ops em < 30min, idempotente |
 | TC-LGPD-014 | Rollback ontologia: script rollback restaura versão anterior em < 5min |
 | TC-LGPD-015 | Disaster recovery: restore triple store em < 4h (RTO) |
+
+## Refinamento 2026-12-21 (ontologia)
+
+- **Stack faseado:** Fase 1 usa OWL API + Openllet (já no projeto); Jena TDB, SPARQL e SHACL entram na Fase 2.
+- **SHACL é complementar:** a semântica normativa é OWL 2 DL; SHACL valida a ABox.
+- **Núcleo OWL:** permanece em `ia-core-llm-service` (decisão de 2026-12-21); este módulo de segurança depende dele ou duplica a infraestrutura - risco registrado.
+
+## Fluxo completo (panorama)
+
+**Entrada:** gravação de `LgpdAuditAccess`/`LgpdConsent` no relacional.
+1. **Evento** - `LgpdOwlSyncService` recebe o evento de gravação.
+2. **Geração** - `LgpdOwlGenerator` cria axiomas (evento, controller, titular, base legal, categorias, finalidade, consentimento, retenção, escopo).
+3. **Persistência** - `LgpdOwlRepository` grava no named graph; status em `LGPD_AUDIT_OWL_SYNC`.
+4. **Validação** - `LgpdShaclValidator`: base legal do Art. 7º, sensível exige consentimento explícito ou interesse vital (art. 11), consentimento vigente, finalidade, transferência com adequação, minimização.
+5. **Consentimento** - `ConsentOwlSync` reflete concessão, revogação, expiração e escopo.
+6. **ROPA** - `RopaGenerator` gera o relatório do Art. 30 via SPARQL.
+7. **Direitos do titular** - `LgpdDataSubjectRightsService` registra pedido (acesso, eliminação, portabilidade, retificação) e status; eliminação propaga ao triple store preservando linhagem PROV-O.
+8. **Transferência internacional** - `LgpdInternationalTransferValidator` verifica mecanismo de adequação.
+9. **Falha** - violação SHACL marca a sincronização como falha e alerta; retry idempotente.
+**Saída:** grafo LGPD validado, ROPA e atendimento de direitos.
+**Pontos a fechar:** typo da tabela, pacote, retenção/minimização no triple store, PII.

@@ -1,4 +1,4 @@
-# TC-CDU075 - Governança do estado e catálogo de agentes do harness
+# TC-CDU075-harness-governance - Governança do estado e catálogo de agentes do harness
 
 ## Fonte
 Este caso de teste é mantido no AI Unified Process (AIUP). Baseado no caso de uso:

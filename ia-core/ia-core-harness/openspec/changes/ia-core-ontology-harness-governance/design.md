@@ -36,7 +36,7 @@
 **Justificativa:** Segue o padrão já estabelecido por `http://ia-core.org/audit/lgpd#` na change `owl-audit-lgpdaudit`.
 
 ### D-02: Named Graph de Governança
-**Decisão:** `<http://ia-core.org/harness/governance>`
+**Decisão:** `urn:ia-core:{tenant}:harness:governance`
 **Justificativa:** Isola os dados de governança dos dados de auditoria e negócio no mesmo triple store Jena TDB.
 
 ### D-03: Indivíduos de Módulo como Instâncias OWL
@@ -72,7 +72,7 @@
 ### HarnessGovernanceOntologyLoader
 - Carrega `harness-governance.owl` do classpath para Jena TDB
 - Executa na inicialização da aplicação (via `@PostConstruct` ou `ApplicationRunner`)
-- Cria named graph `<http://ia-core.org/harness/governance>`
+- Cria named graph `urn:ia-core:{tenant}:harness:governance`
 - Loga métricas de carregamento (número de indivíduos, axiomas)
 
 ### ModuleDependencyValidator
@@ -221,19 +221,19 @@ SELECT ?module ?removalDate WHERE {
 
 | Módulo | Impacto |
 |--------|---------|
-| `ia-core-harness` | Novo pacote `com.ia.core.harness.governance` com 6 classes principais |
+| `ia-core-harness` | Novo pacote `com.ia.core.service.governance` com 6 classes principais |
 | `ia-core-llm-service` | Reuso de infraestrutura OWL/Jena existente (sem alterações) |
 | `ia-core-security-service` | Indivíduo de módulo registrado na ontologia (dados apenas) |
 | `ia-core-service` | Indivíduo de módulo registrado na ontologia (dados apenas) |
 
 ### Recursos
-- **Arquivo ontologia**: `ia-core-harness/src/main/resources/ontology/harness-governance.owl`
-- **Pacote Java**: `com.ia.core.harness.governance.*`
-- **Named graph**: `<http://ia-core.org/harness/governance>`
+- **Arquivo ontologia**: `ia-core-service/src/main/resources/ontology/harness-governance.owl`
+- **Pacote Java**: `com.ia.core.service.governance.*`
+- **Named graph**: `urn:ia-core:{tenant}:harness:governance`
 - **Endpoint actuator**: `/actuator/harness/governance` (opcional, via flag)
 
 ### Banco de Dados
-- **Triple Store**: Named graph `<http://ia-core.org/harness/governance>` no Jena TDB existente
+- **Triple Store**: Named graph `urn:ia-core:{tenant}:harness:governance` no Jena TDB existente
 - **Nenhuma tabela JPA necessária**
 
 ## Referências
@@ -244,3 +244,23 @@ SELECT ?module ?removalDate WHERE {
 - **Jena TDB** — Triple Database for Apache Jena
 - **Openllet** — OWL 2 DL Reasoner
 - **Spring Boot ConfigurationProperties** — Tipagem de propriedades
+
+## Refinamento 2026-12-21 (ontologia)
+
+- **Stack faseado:** Fase 1 usa OWL API + Openllet (já no projeto); Jena TDB, SPARQL e SHACL entram na Fase 2.
+- **SHACL é complementar:** a semântica normativa é OWL 2 DL; SHACL valida a ABox.
+- **Núcleo OWL:** permanece em `ia-core-llm-service` (decisão de 2026-12-21); este módulo de segurança depende dele ou duplica a infraestrutura - risco registrado.
+- **Módulo Java:** `ia-core-harness` não tem `src/`; código e recursos ficam em `ia-core-service`.
+
+## Fluxo completo (panorama)
+
+**Entrada:** o conjunto de módulos Maven e seus metadados.
+1. **Enumeração** - ler `pom.xml` dos módulos e gerar indivíduos `Module` (artifactId, versão, dependências declaradas).
+2. **Carga** - `HarnessGovernanceOntologyLoader` carrega `harness-governance.owl`; reasoner infere tipos (`SecurityModule` etc.).
+3. **Validação de dependências** - `ModuleDependencyValidator`: SHACL (ciclos, versão, criticality, tenancy, equipe conhecida) + reasoner (classes insatisfatíveis quando duas criticality incompatíveis).
+4. **Ordem de deploy** - `DeployOrderCalculator`: ordenação topológica por `dependsOn`; `startupOrder` só desempata (se `startupOrder` violar a topologia, a topologia vence e o conflito é reportado).
+5. **Registro em runtime** - `ModuleRegistry` registra os módulos ativos.
+6. **Consultas** - `GovernanceSparqlService` responde dependentes, ordem, críticos sem health check, multi-tenancy.
+7. **Relatório CI** - violações geram relatório; falha de build apenas com flag.
+**Saída:** ordem de deploy, relatório de violações e catálogo de módulos.
+**Pontos a fechar:** onde o código mora (harness não tem `src/`), parsing do Maven model, drift de versão.

@@ -109,13 +109,23 @@ run_check "Prontidão OpenSpec + AIUP da change ativa" bash -c '
   ROOT="$1"
   state_file="$ROOT/state.json"
   [ -f "$state_file" ] || { echo "  [FALHA] state.json ausente"; exit 1; }
-  active_change=$(python3 -c '\''import json,sys; state=json.load(open(sys.argv[1], encoding="utf-8")); tracking=state.get("change_tracking") if isinstance(state,dict) else None; valid=isinstance(tracking,dict) and tracking.get("schema_version")==1 and isinstance(tracking.get("active_change"),str) and isinstance(tracking.get("changes"),dict); valid or sys.exit("state.json.change_tracking ausente ou inválido"); print(tracking["active_change"])'\'' "$state_file") || { echo "  [FALHA] state.json.change_tracking inválido"; exit 1; }
+  active_change=$(python3 -c '\''import json,sys; state=json.load(open(sys.argv[1], encoding="utf-8")); tracking=state.get("change_tracking") if isinstance(state,dict) else None; valid=isinstance(tracking,dict) and tracking.get("schema_version")>=1 and isinstance(tracking.get("active_change"),str) and isinstance(tracking.get("changes"),dict); valid or sys.exit("state.json.change_tracking ausente ou inválido"); print(tracking["active_change"])'\'' "$state_file") || { echo "  [FALHA] state.json.change_tracking inválido"; exit 1; }
   [ -n "$active_change" ] || { echo "  [OK] Nenhuma change ativa em acompanhamento"; exit 0; }
   python3 "$ROOT/scripts/validate_change_readiness.py" "$active_change" --root "$ROOT"
 ' _ "$ROOT"
 run_check "Skills" python3 "$ROOT/scripts/validate-skills.py" --check "$ROOT"
 run_check "Links" bash "$ROOT/scripts/validate-symlinks.sh" "$ROOT"
 run_check "Segredos" bash "$ROOT/scripts/scan-secrets.sh" "$ROOT"
+
+# --- Aging/prune: detector de orfaos (change harness-aging-prune-apply) ---
+# Modo relatorio: nao altera FAILED nem remove elementos.
+echo "[Aging/prune: orfaos do harness]"
+if [ -f "$ROOT/scripts/detect_harness_orphans.py" ]; then
+  python3 "$ROOT/scripts/detect_harness_orphans.py" --root "$ROOT" 2>/dev/null \
+    | grep -E "^Resumo:" || echo "  [INFO] detector executado sem resumo"
+else
+  echo "  [INFO] detect_harness_orphans.py ausente"
+fi
 
 if [ "$FAILED" -ne 0 ]; then
   echo "HARNESS COM FALHAS"

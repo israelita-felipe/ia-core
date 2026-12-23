@@ -1,29 +1,8 @@
-changeId: ia-core-ontology-harness-governance
-version: 1.0.0
-status: proposed
-title: Ontologia de Governança do Harness ia-core
-description: |
-  Cria uma ontologia de governança OWL 2 DL para o harness do ia-core, definindo
-  componentes, dependências, versões, contratos de interface, políticas de deploy,
-  SLAs e regras de governança do ecossistema de módulos ia-core-*.
-createdAt: "2026-12-15"
-updatedAt: "2026-12-15"
-author: DevAssist
-dependencies:
-  - sparql-client-integration
-  - owl-audit-model
-modules:
+schema: spec-driven
+created: 2026-12-15
+goal: Ontologia de Governança do Harness ia-core
+affected_areas:
   - ia-core-harness
   - ia-core-llm-service
   - ia-core-security-service
   - ia-core-service
-tags:
-  - ontology
-  - harness
-  - governance
-  - owl
-  - dl
-  - sparql
-  - shacl
-  - multi-tenancy
-  - lifecycle

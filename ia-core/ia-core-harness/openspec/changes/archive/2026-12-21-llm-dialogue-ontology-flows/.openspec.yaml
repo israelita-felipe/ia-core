@@ -1,0 +1,30 @@
+schema: spec-driven
+created: "2026-12-21"
+goal: Polir a camada de diálogo LLM em três fluxos encadeados (diálogo base, diálogo com ontologia de entendimento e construção de ontologia de domínio), com ACP como mecanismo padrão, OWL persistido em banco e testes Vaadin.
+affected_areas:
+  - ia-core-llm-model
+  - ia-core-llm-service-model
+  - ia-core-llm-service
+  - ia-core-llm-rest
+  - ia-core-llm-view
+  - ia-core-view-test
+  - ia-core-harness
+x-change-id: llm-dialogue-ontology-flows
+x-version: 1.0.0
+x-status: proposed
+x-title: Fluxos de Dialogue e Construcao de Ontologia via LLM
+x-author: Israel Araújo
+x-modules:
+  - ia-core-llm-model
+  - ia-core-llm-service-model
+  - ia-core-llm-service
+  - ia-core-llm-rest
+  - ia-core-llm-view
+  - ia-core-view-test
+  - ia-core-harness
+x-tags:
+  - llm
+  - dialogue
+  - ontology
+  - acp
+  - vaadin
