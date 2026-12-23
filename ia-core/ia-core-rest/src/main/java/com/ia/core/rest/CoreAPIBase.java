@@ -15,7 +15,9 @@ import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 /**
@@ -60,6 +62,9 @@ public abstract class CoreAPIBase extends CoreBaseUnitTest {
 
      protected MockMvc mockMvc;
 
+    /**
+     * Executa before each.
+     */
     @BeforeEach
     public void beforeEach() {
         mockMvc = MockMvcBuilders.standaloneSetup(createController()).addPlaceholderValue("api.version", this.apiVersion).build();
@@ -104,6 +109,10 @@ public abstract class CoreAPIBase extends CoreBaseUnitTest {
     }
 
 
+    /**
+     * Cria dto.
+     * @return dto criado
+     */
     protected AbstractBaseEntityDTO createDto() {
         return createFixture(AbstractBaseEntityDTO.class);
     }

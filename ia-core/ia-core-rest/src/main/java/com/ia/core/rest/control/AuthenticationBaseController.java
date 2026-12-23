@@ -20,8 +20,6 @@ import org.springframework.web.bind.annotation.RequestBody;
 /**
  * @author Israel Araújo
  */
-@Tag(name = "Autenticação",
-     description = "Endpoints para autenticação de usuários")
 /**
  * Classe que representa os endpoints REST para gerenciamento de authentication base.
  * <p>
@@ -30,6 +28,8 @@ import org.springframework.web.bind.annotation.RequestBody;
  *
  * @since 1.0
  */
+@Tag(name = "Autenticação",
+     description = "Endpoints para autenticação de usuários")
 public interface AuthenticationBaseController {
 
   /**

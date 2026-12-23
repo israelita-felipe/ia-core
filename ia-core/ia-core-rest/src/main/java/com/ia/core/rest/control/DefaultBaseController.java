@@ -1,7 +1,7 @@
 package com.ia.core.rest.control;
 
 import com.ia.core.model.BaseEntity;
-import com.ia.core.service.BaseService;
+import com.ia.core.service.usecase.CrudUseCase;
 import com.ia.core.service.dto.DTO;
 
 import java.util.Objects;
@@ -25,7 +25,7 @@ public abstract class DefaultBaseController<T extends BaseEntity, D extends DTO<
   /**
    * @param service
    */
-  public DefaultBaseController(BaseService<T, D> service) {
+  public DefaultBaseController(CrudUseCase<D> service) {
     // Validação fail-fast: impede inicialização com dependência nula
     super(Objects.requireNonNull(service, "Service não pode ser nulo"));
   }

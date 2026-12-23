@@ -20,7 +20,12 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.validation.annotation.Validated;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
 import java.util.stream.Collectors;
@@ -73,6 +78,12 @@ public class LgpdController {
       summary = "Registrar consentimento do titular",
       description = "Registra um novo consentimento conforme Artigo 7º, inciso I da LGPD",
       security = {}
+  /**
+   * Executa registrar consent.
+   *
+   * @param dto DTO
+   * @return registrar consent
+   */
   )
   @ApiResponses(value = {
       @ApiResponse(responseCode = "201", description = "Consentimento registrado",
@@ -101,6 +112,12 @@ public class LgpdController {
       summary = "Revogar consentimento",
       description = "Revoga o consentimento do titular conforme Artigo 18, inciso VI da LGPD",
       security = {}
+  /**
+   * Executa revoke consent.
+   *
+   * @param dataSubjectId parâmetro dataSubjectId
+   * @return revoke consent
+   */
   )
   @ApiResponses(value = {
       @ApiResponse(responseCode = "200", description = "Consentimento revogado",
@@ -126,6 +143,9 @@ public class LgpdController {
       summary = "Consultar consentimento",
       description = "Consulta o consentimento ativo de um titular de dados",
       security = {}
+  /**
+   * @return consent
+   */
   )
   @ApiResponses(value = {
       @ApiResponse(responseCode = "200", description = "Consentimento encontrado",
@@ -151,6 +171,9 @@ public class LgpdController {
       summary = "Gerar comprovante de consentimento",
       description = "Gera comprovante de consentimento conforme ISO/IEC TS 27560:2023",
       security = {}
+  /**
+   * @return consent receipt
+   */
   )
   @ApiResponses(value = {
       @ApiResponse(responseCode = "200", description = "Comprovante gerado"),
@@ -175,6 +198,12 @@ public class LgpdController {
       summary = "Solicitar eliminação de dados",
       description = "Solicita eliminação, anonimização ou bloqueio de dados pessoais conforme Artigo 18, inciso IV",
       security = {}
+  /**
+   * Executa request erasure.
+   *
+   * @param dto DTO
+   * @return request erasure
+   */
   )
   @ApiResponses(value = {
       @ApiResponse(responseCode = "200", description = "Eliminação executada"),
@@ -199,6 +228,12 @@ public class LgpdController {
       summary = "Solicitar acesso aos dados",
       description = "Solicita acesso aos dados pessoais do titular conforme Artigo 18, inciso II",
       security = {}
+  /**
+   * Executa request access.
+   *
+   * @param dto DTO
+   * @return request access
+   */
   )
   @ApiResponses(value = {
       @ApiResponse(responseCode = "200", description = "Dados do titular retornados")
@@ -221,6 +256,12 @@ public class LgpdController {
       summary = "Solicitar portabilidade de dados",
       description = "Solicita portabilidade de dados pessoais conforme Artigo 18, inciso V",
       security = {}
+  /**
+   * Executa request portability.
+   *
+   * @param dto DTO
+   * @return request portability
+   */
   )
   @ApiResponses(value = {
       @ApiResponse(responseCode = "200", description = "Dados em formato portável")
@@ -243,6 +284,12 @@ public class LgpdController {
       summary = "Validar transferência internacional",
       description = "Valida transferência internacional de dados conforme Artigo 33 da LGPD",
       security = {}
+  /**
+   * Executa validate transfer.
+   *
+   * @param dto DTO
+   * @return validate transfer
+   */
   )
   @ApiResponses(value = {
       @ApiResponse(responseCode = "200", description = "Transferência validada"),

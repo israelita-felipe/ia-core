@@ -28,10 +28,18 @@ public class ConfigurationBaseController<T extends ConfiguracaoSistema, D extend
         super(service);
     }
 
+    /**
+     * @return serviço
+     */
     public AbstractConfiguracaoService<T, D> getService() {
         return (AbstractConfiguracaoService<T, D>) super.getService();
     }
 
+    /**
+     * Executa list modulos.
+     *
+     * @return list modulos
+     */
     @Operation(
         summary = "Lista todos os módulos com configurações",
         description = "Retorna uma lista com os nomes dos módulos que possuem configurações cadastradas"
@@ -47,6 +55,12 @@ public class ConfigurationBaseController<T extends ConfiguracaoSistema, D extend
         return ResponseEntity.ok(getService().findModulos());
     }
 
+    /**
+     * Executa list por modulo.
+     *
+     * @param modulo parâmetro modulo
+     * @return list por modulo
+     */
     @Operation(
         summary = "Lista configurações de um módulo",
         description = "Retorna todas as configurações pertencentes ao módulo especificado, ordenadas por categoria"

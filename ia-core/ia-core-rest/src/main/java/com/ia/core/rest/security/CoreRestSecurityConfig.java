@@ -14,7 +14,7 @@ import com.ia.core.security.service.log.operation.UserDetailsConsumer;
 import com.ia.core.security.service.model.authentication.JwtUtil;
 import com.ia.core.security.service.model.user.UserPasswordEncoder;
 import com.ia.core.security.service.privilege.PrivilegeRepository;
-import com.ia.core.security.service.user.UserRepository;
+import com.ia.core.security.service.user.port.UserRepositoryPort;
 import io.swagger.v3.oas.models.OpenAPI;
 import io.swagger.v3.oas.models.info.Info;
 import io.swagger.v3.oas.models.security.SecurityRequirement;
@@ -402,7 +402,7 @@ public abstract class CoreRestSecurityConfig
      * @return UserDetailsService serviço de detalhes do usuário configurado
      */
     @Bean
-    UserDetailsService userDetailsService(UserRepository repository) {
+    UserDetailsService userDetailsService(UserRepositoryPort repository) {
         log.info(LOG_INICIALIZANDO_USER_DETAILS_SERVICE);
         CoreUserDetailsService userDetailsService = new CoreUserDetailsService(repository);
         configure(userDetailsService);

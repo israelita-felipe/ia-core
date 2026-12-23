@@ -1,6 +1,6 @@
 package com.ia.core.rest.control;
 
-import com.ia.core.service.BaseService;
+import com.ia.core.service.usecase.CrudUseCase;
 import com.ia.core.service.dto.DTO;
 
 import java.io.Serializable;
@@ -19,8 +19,8 @@ public interface BaseController<T extends Serializable, D extends DTO<?>> {
     /**
      * Serviço do controlador {@link BaseController}.
      *
-     * @param <R> Tipo do serviço: {@link BaseService}
-     * @return Um {@link BaseService} de <R>.
+     * @param <R> Tipo do serviço: {@link CrudUseCase}
+     * @return Um {@link CrudUseCase} de <R>.
      */
-    <R extends BaseService<?, D>> R getService();
+    <R extends CrudUseCase<D>> R getService();
 }

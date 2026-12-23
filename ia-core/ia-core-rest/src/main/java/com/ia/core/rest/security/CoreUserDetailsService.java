@@ -4,7 +4,7 @@ import com.ia.core.security.model.privilege.Privilege;
 import com.ia.core.security.model.role.RolePrivilege;
 import com.ia.core.security.model.user.User;
 import com.ia.core.security.model.user.UserPrivilege;
-import com.ia.core.security.service.user.UserRepository;
+import com.ia.core.security.service.user.port.UserRepositoryPort;
 import com.ia.core.service.annotations.TransactionalReadOnly;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
@@ -37,7 +37,7 @@ import java.util.stream.Stream;
 public class CoreUserDetailsService
   implements UserDetailsService {
 
-  private final UserRepository repository;
+  private final UserRepositoryPort repository;
 
   /**
    * Extrai privilégios de um usuário.

@@ -4,8 +4,6 @@ import com.ia.core.model.BaseEntity;
 import com.ia.core.service.SaveBaseService;
 import com.ia.core.service.dto.DTO;
 import com.ia.core.service.exception.ServiceException;
-import com.ia.core.resilience4j.annotation.Resilient;
-import com.ia.core.resilience4j.profile.ResilienceProfile;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;

@@ -1,6 +1,6 @@
 package com.ia.core.rest.control;
 
-import com.ia.core.service.BaseService;
+import com.ia.core.service.usecase.CrudUseCase;
 import com.ia.core.service.dto.DTO;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
@@ -22,6 +22,6 @@ public abstract class AbstractBaseController<T extends Serializable, D extends D
     /**
      * Serviço do controlador.
      */
-    protected final BaseService<T, D> service;
+    protected final CrudUseCase<D> service;
 
 }
