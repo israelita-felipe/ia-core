@@ -1,0 +1,80 @@
+<?xml version="1.0"?>
+<!DOCTYPE module PUBLIC
+    "-//Checkstyle//DTD Checkstyle Configuration 1.3//EN"
+    "https://checkstyle.org/dtds/configuration_1_3.dtd">
+<!--
+  Configuração canônica de Checkstyle do ecossistema ia-core.
+  Change ia-core-clean-code-javadoc-review (CC-007, CC-008, CC-009, JD-001..JD-003).
+
+  Uso: os módulos devem referenciar este arquivo no maven-checkstyle-plugin:
+    <configLocation>${maven.multiModuleProjectDirectory}/checkstyle/checkstyle.xml</configLocation>
+
+  Javadoc e estilo são warnings; imports e erros estruturais são errors.
+-->
+<module name="Checker">
+  <property name="charset" value="UTF-8"/>
+  <property name="severity" value="warning"/>
+  <property name="fileExtensions" value="java"/>
+
+  <module name="FileTabCharacter">
+    <property name="severity" value="error"/>
+  </module>
+
+  <module name="LineLength">
+    <property name="max" value="120"/>
+    <property name="ignorePattern" value="^package.*|^import.*|href|http://|https://"/>
+  </module>
+
+  <module name="TreeWalker">
+
+    <!-- Imports (CC-007, CC-008) -->
+    <module name="AvoidStarImport">
+      <property name="severity" value="error"/>
+    </module>
+    <module name="UnusedImports">
+      <property name="severity" value="error"/>
+      <property name="processJavadoc" value="true"/>
+    </module>
+    <module name="RedundantImport">
+      <property name="severity" value="error"/>
+    </module>
+    <module name="IllegalImport">
+      <property name="severity" value="error"/>
+      <property name="illegalPkgs" value="sun, com.sun"/>
+    </module>
+
+    <!-- Javadoc (JD-001..JD-003) -->
+    <module name="JavadocType">
+      <property name="authorFormat" value="\S"/>
+    </module>
+    <module name="JavadocMethod">
+      <property name="allowMissingParamTags" value="false"/>
+      <property name="allowMissingReturnTag" value="false"/>
+      <property name="allowedAnnotations" value="Override"/>
+    </module>
+    <module name="JavadocVariable"/>
+    <module name="MissingJavadocType"/>
+    <module name="MissingJavadocMethod">
+      <property name="allowedAnnotations" value="Override"/>
+    </module>
+
+    <!-- Boas práticas (CC-006, CC-009) -->
+    <module name="EmptyCatchBlock">
+      <property name="exceptionVariableName" value="expected|ignored"/>
+    </module>
+    <module name="IllegalCatch">
+      <property name="illegalClassNames" value="java.lang.Exception, java.lang.Throwable, java.lang.RuntimeException"/>
+    </module>
+    <module name="EqualsHashCode"/>
+    <module name="SimplifyBooleanExpression"/>
+    <module name="SimplifyBooleanReturn"/>
+    <module name="StringLiteralEquality"/>
+    <module name="NeedBraces"/>
+    <module name="OneStatementPerLine"/>
+    <module name="MultipleVariableDeclarations"/>
+    <module name="WhitespaceAfter"/>
+    <module name="WhitespaceAround"/>
+    <module name="LeftCurly"/>
+    <module name="RightCurly"/>
+  </module>
+</module>

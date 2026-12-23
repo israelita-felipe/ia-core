@@ -40,6 +40,10 @@
 		<mockito.version>5.11.0</mockito.version>
     <java.version>25</java.version>
     <jacoco.version>0.8.15</jacoco.version>
+    <!-- Meta final de cobertura (ADR-012). Cada modulo eleva seu piso em
+         coverage.minimum ate atingir coverage.target (change ia-core-test-coverage). -->
+    <coverage.target>0.85</coverage.target>
+    <coverage.minimum>0.0</coverage.minimum>
     <!-- Chave SOMENTE para testes: Base64 dos bytes sequenciais 0..31 (32 bytes).
          Injetada como USER_ENCRYPTION_KEY no JVM forkado pelo Surefire (ver
          maven-surefire-plugin abaixo). Nunca usar em producao: o codigo le a
@@ -175,9 +179,11 @@
 					<artifactId>maven-checkstyle-plugin</artifactId>
 					<version>3.3.0</version>
 					<configuration>
-						<configLocation>checkstyle.xml</configLocation>
+						<configLocation>${maven.multiModuleProjectDirectory}/checkstyle/checkstyle.xml</configLocation>
 						<consoleOutput>true</consoleOutput>
 						<failsOnError>true</failsOnError>
+						<!-- Gate opt-in (-Pcheckstyle): falha enquanto houver violacoes de severidade error. -->
+						<violationSeverity>error</violationSeverity>
 						<linkXRef>false</linkXRef>
 					</configuration>
 					<executions>
@@ -227,6 +233,16 @@
 					<groupId>org.jacoco</groupId>
 					<artifactId>jacoco-maven-plugin</artifactId>
           <version>${jacoco.version}</version>
+					<configuration>
+						<excludes>
+							<!-- Codigo gerado / sem logica de negocio (justificativa no design da change) -->
+							<exclude>**/*MapperImpl.class</exclude>
+							<exclude>**/*Translator.class</exclude>
+							<exclude>**/*Application.class</exclude>
+							<exclude>**/*Enum.class</exclude>
+							<exclude>**/*DTO$CAMPOS.class</exclude>
+						</excludes>
+					</configuration>
 					<executions>
 						<execution>
 							<goals>
@@ -239,6 +255,27 @@
 							<goals>
 								<goal>report</goal>
 							</goals>
+						</execution>
+						<execution>
+							<id>check</id>
+							<phase>verify</phase>
+							<goals>
+								<goal>check</goal>
+							</goals>
+							<configuration>
+								<rules>
+									<rule>
+										<element>BUNDLE</element>
+										<limits>
+											<limit>
+												<counter>INSTRUCTION</counter>
+												<value>COVEREDRATIO</value>
+												<minimum>${coverage.minimum}</minimum>
+											</limit>
+										</limits>
+									</rule>
+								</rules>
+							</configuration>
 						</execution>
 					</executions>
 				</plugin>
@@ -328,4 +365,18 @@
         <module>ia-core-resilience4j</module>
         <module>ia-core-harness</module>
     </modules>
+    <profiles>
+        <!-- Executa o Checkstyle canonico sob demanda: ./mvnw -Pcheckstyle validate -->
+        <profile>
+            <id>checkstyle</id>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.apache.maven.plugins</groupId>
+                        <artifactId>maven-checkstyle-plugin</artifactId>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+    </profiles>
 </project>
