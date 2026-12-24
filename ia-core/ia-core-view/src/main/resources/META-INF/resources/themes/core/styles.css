@@ -4,11 +4,15 @@
    Tema base para todos os projetos dependentes
    ============================================ */
 
+/* Camada semântica de tokens (--ia-*): o tema vem antes das customizações */
+@import url('./ia-tokens.css');
+
 /* Importação dos estilos existentes */
 @import url('./scroll-styles.css');
 @import url('./tab-sheet-styles.css');
 @import url('./responsive-styles.css');
 @import url('./component-styles.css');
+@import url('./view-styles.css');
 
 /* ============================================
    Component-Specific Styles
@@ -43,7 +47,7 @@ vaadin-custom-field input[type="color"]:focus {
 .skip-link {
     position: absolute;
     top: -40px;
-    left: 0;
+    inset-inline-start: 0;
     background: var(--lumo-primary-color);
     color: white;
     padding: 8px 16px;

@@ -1,7 +1,10 @@
 package com.ia.core.view.components.dialog.frame;
 
+import com.ia.core.service.translator.CoreApplicationTranslator;
 import com.ia.core.view.components.dialog.DialogHeaderBar;
 import com.ia.core.view.components.properties.HasTranslator;
+import com.ia.core.view.theme.DesignSystemApplier;
+import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.dialog.Dialog;
 import com.vaadin.flow.component.dialog.DialogVariant;
 import com.vaadin.flow.component.html.IFrame;
@@ -47,13 +50,23 @@ public class FrameDialogViewFactory
       return;
     }
     IFrame iframe = new IFrame(src);
-    iframe.getStyle().setBorder("0");
+    iframe.addClassName("frame-dialog-iframe");
     iframe.setSizeFull();
     Dialog dialog = new Dialog(iframe);
-    dialog.addThemeVariants(DialogVariant.LUMO_NO_PADDING);
+    // Variante estrutural agnóstica de tema (Vaadin 25): o nome de tema
+    // "no-padding" vale para Lumo e MD3, sem constante específica de tema.
+    dialog.addThemeVariants(DialogVariant.NO_PADDING);
+    dialog.addClassName("dialog-size-m");
+    DesignSystemApplier.applyToPage(dialog);
     DialogHeaderBar header = DialogHeaderBar.addTo(dialog);
     header.setMaximized(true);
     dialog.setHeaderTitle(title);
+
+    Button close = new Button($(CoreApplicationTranslator.ACTION.CANCEL),
+        click -> dialog.close());
+    close.addClassName("frame-dialog-close");
+    dialog.getFooter().add(close);
+
     dialog.open();
   }
 

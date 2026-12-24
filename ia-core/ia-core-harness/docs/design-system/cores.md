@@ -3,40 +3,28 @@
 Vinculado a: UC-085-melhorias-visuais (docs/use_cases/UC-085-melhorias-visuais.md)
 Regra: VIW_001 - IdentidadeVisualConsistenteRule (docs/business-rules/RN-VIEW-001-MelhoriasVisuais.md)
 
-## Cores Primárias
+> Visão da categoria **cor**. A lista canônica, com o valor Lumo e MD3 de cada
+> token, está em [tokens.md](tokens.md#cor); os valores executáveis ficam em
+> `ia-tokens.css`. Este documento não repete valores.
 
-| Token | Valor | Uso |
-|-------|-------|-----|
-| --ia-primary-color | #1976d2 | Cor primária da marca (botões principais, links ativos) |
-| --ia-primary-color-contrast | #ffffff | Texto sobre cor primária |
+## Famílias de tokens
 
-## Cores Secundárias
+| Família | Tokens | Uso |
+|---------|--------|-----|
+| Marca e ações | `--ia-color-primary`, `--ia-color-primary-text`, `--ia-color-primary-container`, `--ia-color-on-primary` | Marca, ações primárias, indicadores ativos e fundo suave de destaque. |
+| Secundária | `--ia-color-secondary`, `--ia-color-on-secondary` | Ações secundárias e texto auxiliar. |
+| Estados | `--ia-color-error`, `--ia-color-error-text`, `--ia-color-error-container`, `--ia-color-on-error`, `--ia-color-success`, `--ia-color-success-text`, `--ia-color-success-container`, `--ia-color-on-success`, `--ia-color-warning`, `--ia-color-warning-text`, `--ia-color-warning-container`, `--ia-color-on-warning`, `--ia-color-info`, `--ia-color-on-info` | Feedback, validação e indicadores. |
+| Superfícies, texto e contorno | `--ia-color-surface`, `--ia-color-surface-variant`, `--ia-color-surface-container`, `--ia-color-surface-container-high`, `--ia-color-text`, `--ia-color-text-header`, `--ia-color-text-secondary`, `--ia-color-text-tertiary`, `--ia-color-text-disabled`, `--ia-color-outline`, `--ia-color-outline-variant`, `--ia-color-scrim`, `--ia-color-focus-ring` | Fundos, hierarquia de texto, bordas, modal e anel de foco. |
+| Compatibilidade | `--ia-primary-color`, `--ia-primary-color-contrast`, `--ia-secondary-color`, `--ia-secondary-color-contrast`, `--ia-success-color`, `--ia-error-color`, `--ia-warning-color`, `--ia-info-color`, `--ia-base-color`, `--ia-contrast`, `--ia-secondary-text-color`, `--ia-tertiary-text-color`, `--ia-contrast-border`, `--ia-contrast-text`, `--ia-contrast-background` | Nomes publicados anteriormente. Novos usos devem preferir os nomes canônicos. |
 
-| Token | Valor | Uso |
-|-------|-------|-----|
-| --ia-secondary-color | #757575 | Cor secundária (botões secundários, texto auxiliar) |
-| --ia-secondary-color-contrast | #ffffff | Texto sobre cor secundária |
+## Regras de aplicação (VIW_001)
 
-## Cores de Estado
-
-| Token | Valor | Uso |
-|-------|-------|-----|
-| --ia-success-color | #2e7d32 | Mensagens de sucesso |
-| --ia-error-color | #c62828 | Mensagens de erro |
-| --ia-warning-color | #ed6c02 | Mensagens de aviso |
-| --ia-info-color | #1565c0 | Mensagens de informação |
-
-## Cores de Fundo e Texto
-
-| Token | Valor | Uso |
-|-------|-------|-----|
-| --ia-base-color | #ffffff | Fundo principal de telas e diálogos |
-| --ia-contrast | #212121 | Texto principal (alto contraste) |
-| --ia-secondary-text-color | #757575 | Texto secundário |
-| --ia-tertiary-text-color | #9e9e9e | Texto terciário / placeholders |
-
-## Regras de Aplicação (VIW_001)
-
-- Todas as cores de UI devem ser definidas via CSS custom properties acima.
-- Nenhuma cor hardcoded (hexadecimal direto) em CSS ou Java de view.
-- Contraste mínimo 4.5:1 para texto normal, 3:1 para texto grande (WCAG 2.2 AA).
+- Toda cor de UI usa um token `--ia-*`; nenhum hexadecimal ou `rgb()` direto em
+  CSS ou Java de view.
+- A intenção semântica (erro, sucesso, aviso, informação, primária, contraste)
+  passa por `ViewVariant`/`HasViewVariants`; não referencie variantes de um tema
+  específico em classes compartilhadas (VIW_017).
+- Contraste mínimo 4.5:1 para texto normal e 3:1 para texto grande
+  (WCAG 2.2 AA, VIW_002).
+- O valor muda com o tema (Lumo ou MD3) e a aparência (claro/escuro) sem
+  alterar a view: a resolução é do CSS, descrita em [tokens.md](tokens.md).

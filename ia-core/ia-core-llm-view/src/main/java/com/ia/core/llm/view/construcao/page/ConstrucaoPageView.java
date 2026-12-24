@@ -1,6 +1,9 @@
 package com.ia.core.llm.view.construcao.page;
 
 import com.ia.core.llm.service.model.agente.ResultadoConstrucaoOntologiaDTO;
+import com.ia.core.view.components.properties.HasButtonCreator;
+import com.ia.core.view.components.properties.HasTextAreaCreator;
+import com.ia.core.view.components.properties.HasTextFieldCreator;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.html.H2;
 import com.vaadin.flow.component.html.Pre;
@@ -22,15 +25,16 @@ import com.vaadin.flow.router.Route;
  * @see ConstrucaoPageViewModel
  */
 @Route("construcao-ontologia")
-public class ConstrucaoPageView extends VerticalLayout {
+public class ConstrucaoPageView extends VerticalLayout
+  implements HasButtonCreator, HasTextAreaCreator, HasTextFieldCreator {
 
   private final ConstrucaoPageViewModel viewModel;
-  private final TextField dominio = new TextField("Domínio");
-  private final Button iniciar = new Button("Iniciar");
-  private final TextArea mensagem = new TextArea("Mensagem");
-  private final Button enviar = new Button("Enviar");
-  private final Button atualizar = new Button("Atualizar progresso");
-  private final Button cancelar = new Button("Cancelar");
+  private final TextField dominio = createTextField("Domínio", null);
+  private final Button iniciar = createButton("Iniciar", null);
+  private final TextArea mensagem = createTextArea("Mensagem", null);
+  private final Button enviar = createButton("Enviar", null);
+  private final Button atualizar = createButton("Atualizar progresso", null);
+  private final Button cancelar = createButton("Cancelar", null);
   private final Pre progresso = new Pre("Inicie um job informando um domínio.");
 
   /**

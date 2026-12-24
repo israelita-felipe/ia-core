@@ -124,7 +124,7 @@ Fase 3 — Captura de imagem e export
 
 Fase 4 — Refinamento visual, testes e rollout
   - T4.1: Implementar estilos CSS do help (variáveis Lumo, classes `.ia-help-header`, `.ia-help-body`).
-  - T4.2: Testes unitários e integração: testar extração de metadata, renderização, sanitização, e botão de captura (testes e2e com Selenium/Playwright).
+  - T4.2: Testes unitários e integração: testar extração de metadata, renderização, sanitização, e botão de captura (testes e2e com Playwright).
   - T4.3: Documentação para desenvolvedores: como marcar um componente com `HasHelp`, como criar textos customizados e como prover componentes Vaadin reais dentro do help.
   - T4.4: Rollout incremental: habilitar em 3-5 views críticas, colher feedback.
 

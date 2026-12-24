@@ -911,5 +911,334 @@
       "tests": [],
       "code": []
     }
+  },
+  "ia-core-view-ui-standardization:T-001": {
+    "timestamp": "2026-12-23T19:21:51Z",
+    "links": {
+      "specs": [],
+      "tests": [],
+      "code": []
+    }
+  },
+  "ia-core-view-ui-standardization:T-003": {
+    "timestamp": "2026-12-23T18:53:30Z",
+    "links": {
+      "specs": [],
+      "tests": [],
+      "code": []
+    }
+  },
+  "ia-core-view-ui-standardization:T-002": {
+    "timestamp": "2026-12-23T19:07:16Z",
+    "links": {
+      "specs": [
+        "UC-085"
+      ],
+      "tests": [],
+      "code": []
+    }
+  },
+  "ia-core-view-ui-standardization:T-004": {
+    "timestamp": "2026-12-23T19:14:37Z",
+    "links": {
+      "specs": [],
+      "tests": [],
+      "code": []
+    }
+  },
+  "ia-core-view-ui-standardization:T-010": {
+    "timestamp": "2026-12-23T19:19:05Z",
+    "links": {
+      "specs": [],
+      "tests": [],
+      "code": []
+    }
+  },
+  "ia-core-view-ui-standardization:T-011": {
+    "timestamp": "2026-12-23T19:44:25Z",
+    "links": {
+      "specs": [],
+      "tests": [],
+      "code": []
+    }
+  },
+  "ia-core-view-ui-standardization:T-012": {
+    "timestamp": "2026-12-23T19:44:25Z",
+    "links": {
+      "specs": [],
+      "tests": [],
+      "code": []
+    }
+  },
+  "ia-core-view-ui-standardization:T-020": {
+    "timestamp": "2026-12-23T19:44:25Z",
+    "links": {
+      "specs": [],
+      "tests": [],
+      "code": []
+    }
+  },
+  "ia-core-view-ui-standardization:T-014": {
+    "timestamp": "2026-12-23T19:55:22Z",
+    "links": {
+      "specs": [],
+      "tests": [],
+      "code": []
+    }
+  },
+  "ia-core-view-ui-standardization:T-032": {
+    "timestamp": "2026-12-23T19:56:47Z",
+    "links": {
+      "specs": [],
+      "tests": [],
+      "code": []
+    }
+  },
+  "ia-core-view-ui-standardization:T-021": {
+    "timestamp": "2026-12-23T20:02:17Z",
+    "links": {
+      "specs": [],
+      "tests": [],
+      "code": []
+    }
+  },
+  "ia-core-view-ui-standardization:T-013": {
+    "timestamp": "2026-12-23T20:04:33Z",
+    "links": {
+      "specs": [],
+      "tests": [],
+      "code": []
+    }
+  },
+  "ia-core-view-ui-standardization:T-040": {
+    "timestamp": "2026-12-23T20:13:22Z",
+    "links": {
+      "specs": [],
+      "tests": [],
+      "code": []
+    }
+  },
+  "ia-core-view-ui-standardization:T-030": {
+    "timestamp": "2026-12-23T20:15:37Z",
+    "links": {
+      "specs": [],
+      "tests": [],
+      "code": []
+    }
+  },
+  "ia-core-view-ui-standardization:T-026": {
+    "timestamp": "2026-12-23T20:18:36Z",
+    "links": {
+      "specs": [],
+      "tests": [],
+      "code": []
+    }
+  },
+  "ia-core-view-ui-standardization:T-015": {
+    "timestamp": "2026-12-23T20:23:47Z",
+    "links": {
+      "specs": [],
+      "tests": [],
+      "code": []
+    }
+  },
+  "ia-core-view-ui-standardization:T-022": {
+    "timestamp": "2026-12-23T20:27:06Z",
+    "links": {
+      "specs": [],
+      "tests": [],
+      "code": []
+    }
+  },
+  "ia-core-view-ui-standardization:T-041": {
+    "timestamp": "2026-12-23T20:28:59Z",
+    "links": {
+      "specs": [],
+      "tests": [],
+      "code": []
+    }
+  },
+  "ia-core-view-ui-standardization:T-023": {
+    "timestamp": "2026-12-23T20:29:45Z",
+    "links": {
+      "specs": [],
+      "tests": [],
+      "code": []
+    }
+  },
+  "ia-core-view-ui-standardization:T-027": {
+    "timestamp": "2026-12-23T20:35:02Z",
+    "links": {
+      "specs": [],
+      "tests": [],
+      "code": []
+    }
+  },
+  "ia-core-view-ui-standardization:T-031": {
+    "timestamp": "2026-12-23T20:36:18Z",
+    "links": {
+      "specs": [],
+      "tests": [],
+      "code": []
+    }
+  },
+  "ia-core-view-ui-standardization:T-025": {
+    "timestamp": "2026-12-23T20:46:27Z",
+    "links": {
+      "specs": [],
+      "tests": [],
+      "code": []
+    }
+  },
+  "ia-core-view-ui-standardization:T-028": {
+    "timestamp": "2026-12-23T20:51:29Z",
+    "links": {
+      "specs": [],
+      "tests": [],
+      "code": []
+    }
+  },
+  "ia-core-view-ui-standardization:T-033": {
+    "timestamp": "2026-12-23T20:51:29Z",
+    "links": {
+      "specs": [],
+      "tests": [],
+      "code": []
+    }
+  },
+  "ia-core-view-ui-standardization:T-044": {
+    "timestamp": "2026-12-23T20:52:20Z",
+    "links": {
+      "specs": [],
+      "tests": [
+        "TESTBENCH_MIGRATION_MAP.md"
+      ],
+      "code": []
+    }
+  },
+  "ia-core-view-ui-standardization:T-029": {
+    "timestamp": "2026-12-23T20:57:52Z",
+    "links": {
+      "specs": [],
+      "tests": [],
+      "code": []
+    }
+  },
+  "ia-core-view-ui-standardization:T-042": {
+    "timestamp": "2026-12-23T21:19:54Z",
+    "links": {
+      "specs": [],
+      "tests": [],
+      "code": []
+    }
+  },
+  "ia-core-view-ui-standardization:T-036": {
+    "timestamp": "2026-12-23T21:38:51Z",
+    "links": {
+      "specs": [],
+      "tests": [],
+      "code": []
+    }
+  },
+  "ia-core-view-ui-standardization:T-043": {
+    "timestamp": "2026-12-23T21:52:33Z",
+    "links": {
+      "specs": [],
+      "tests": [],
+      "code": []
+    }
+  },
+  "ia-core-view-ui-standardization:T-050": {
+    "timestamp": "2026-12-23T21:54:37Z",
+    "links": {
+      "specs": [],
+      "tests": [],
+      "code": []
+    }
+  },
+  "ia-core-view-ui-standardization:T-037": {
+    "timestamp": "2026-12-23T22:08:31Z",
+    "links": {
+      "specs": [],
+      "tests": [],
+      "code": []
+    }
+  },
+  "ia-core-view-ui-standardization:T-045": {
+    "timestamp": "2026-12-23T22:09:09Z",
+    "links": {
+      "specs": [],
+      "tests": [],
+      "code": []
+    }
+  },
+  "ia-core-view-ui-standardization:T-047": {
+    "timestamp": "2026-12-24T11:36:41Z",
+    "links": {
+      "specs": [],
+      "tests": [
+        "UC085TabSheetBrowserlessTest.java",
+        "ViewResponsivenessMatrixTest.java"
+      ],
+      "code": []
+    }
+  },
+  "ia-core-view-ui-standardization:T-035": {
+    "timestamp": "2026-12-24T11:36:54Z",
+    "links": {
+      "specs": [],
+      "tests": [],
+      "code": []
+    }
+  },
+  "ia-core-view-ui-standardization:T-048": {
+    "timestamp": "2026-12-24T11:36:54Z",
+    "links": {
+      "specs": [],
+      "tests": [],
+      "code": [
+        "ViewResponsivenessValidator.java"
+      ]
+    }
+  },
+  "ia-core-view-ui-standardization:T-024": {
+    "timestamp": "2026-12-24T13:10:13Z",
+    "links": {
+      "specs": [],
+      "tests": [],
+      "code": []
+    }
+  },
+  "ia-core-view-ui-standardization:T-034": {
+    "timestamp": "2026-12-24T13:17:10Z",
+    "links": {
+      "specs": [],
+      "tests": [],
+      "code": []
+    }
+  },
+  "ia-core-view-ui-standardization:T-046": {
+    "timestamp": "2026-12-24T13:19:54Z",
+    "links": {
+      "specs": [],
+      "tests": [],
+      "code": []
+    }
+  },
+  "ia-core-view-ui-standardization:T-051": {
+    "timestamp": "2026-12-24T13:22:37Z",
+    "links": {
+      "specs": [],
+      "tests": [],
+      "code": []
+    }
+  },
+  "ia-core-view-ui-standardization:T-052": {
+    "timestamp": "2026-12-24T13:22:37Z",
+    "links": {
+      "specs": [],
+      "tests": [],
+      "code": []
+    }
   }
 }

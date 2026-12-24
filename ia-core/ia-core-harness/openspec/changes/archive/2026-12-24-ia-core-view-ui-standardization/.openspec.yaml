@@ -1,0 +1,15 @@
+schema: spec-driven
+created: 2026-12-23
+goal: >-
+  Padronizar a camada view do ia-core sobre os componentes gratuitos do Vaadin,
+  com uma camada semântica única de tokens, catálogo de componentes, fábricas
+  obrigatórias, hierarquia de abas limitada, responsividade mobile-first
+  verificável e gates automatizados de conformidade e acessibilidade.
+affected_areas:
+  - ia-core-view
+  - ia-core-view-test
+  - ia-core-security-view
+  - ia-core-llm-view
+  - ia-core-quartz-view
+  - ia-core-flyway-view
+  - ia-core-communication-view

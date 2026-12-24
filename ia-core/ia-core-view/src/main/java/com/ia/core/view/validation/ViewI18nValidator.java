@@ -4,9 +4,12 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import java.util.stream.Stream;
 
 /**
  * Validador de internacionalização de elementos visuais.
@@ -18,15 +21,39 @@ import java.util.regex.Pattern;
  * string que pareçam texto de interface (rótulos, mensagens, botões) e que
  * não estejam envolvidos pelo padrão {@code $(...)} do Translator.
  *
+ * <p>Ruído tratado: comentários (de linha, de bloco e Javadoc) e constantes
+ * de classe são ignorados; mensagens de log, valores de CSS, fragmentos de
+ * HTML/atributo e trechos de JavaScript não são texto de UI; cada literal é
+ * avaliado individualmente (um Translator na mesma linha não esconde outro
+ * literal) e violações repetidas são deduplicadas por arquivo, linha e valor.
+ * Literais vazios são tokenizados por inteiro, sem transformar a aspa de
+ * fechamento de um literal vazio na abertura do próximo. A varredura é
+ * idempotente.
+ *
+ * <p><b>Baseline ia-core-view (2026-12-23):</b> 25 literais detectados em
+ * {@code src/main/java} - 16 em {@code PageView}, 5 em {@code ViewFactory},
+ * 2 em {@code ConfigurationPageView}, 1 em {@code ConfigurationTabView} e
+ * 1 em {@code ExceptionDialogViewFactory}; antes das correções o mesmo
+ * validador reportava 33, incluindo valores de CSS, fragmentos de
+ * HTML/JavaScript, mensagens de log e texto de Javadoc.
+ *
  * @author Israel Araújo
  * @since 1.0.0
  */
 public class ViewI18nValidator {
 
-    private static final Pattern STRING_LITERAL = Pattern.compile("\"([^\"]{3,})\"");
-    private static final Pattern TRANSLATOR_CALL = Pattern.compile("\\$\\(\\s*[A-Za-z_][\\w.]*\\s*(\\([^)]*\\))?\\s*\\)");
+    private static final Pattern STRING_LITERAL =
+        Pattern.compile("\"((?:\\\\.|[^\"\\\\])*)\"");
+    private static final Pattern LOG_CALL =
+        Pattern.compile("\\blog\\.(?:trace|debug|info|warn|error)\\s*\\(");
+    private static final Pattern CSS_NUMERIC_VALUE =
+        Pattern.compile("^-?\\d+(?:\\.\\d+)?(?:px|rem|em|%|vh|vw|pt|ch|s|ms)?\\s.*");
+    private static final Pattern CSS_COLOR = Pattern.compile("^#[0-9a-fA-F]{3,8}$");
+    private static final Pattern ATTRIBUTE_FRAGMENT =
+        Pattern.compile("^\\s+[\\w-]+\\s*=.*");
 
     private final List<HardcodedString> hardcodedStrings = new ArrayList<>();
+    private final Set<String> reported = new HashSet<>();
     private final Path viewsRoot;
 
     /**
@@ -41,6 +68,8 @@ public class ViewI18nValidator {
     /**
      * Valida todos os arquivos .java sob o diretório raiz.
      *
+     * <p>A validação é idempotente: chamadas repetidas não duplicam violações.
+     *
      * @return este validador, para encadeamento
      * @throws IOException se ocorrer erro de leitura
      */
@@ -48,58 +77,85 @@ public class ViewI18nValidator {
         if (viewsRoot == null || !Files.isDirectory(viewsRoot)) {
             return this;
         }
-        Files.walk(viewsRoot)
-            .filter(p -> p.toString().endsWith(".java"))
-            .filter(p -> isViewFile(p))
-            .forEach(this::validateFile);
+        hardcodedStrings.clear();
+        reported.clear();
+        try (Stream<Path> files = Files.walk(viewsRoot)) {
+            files.filter(p -> p.toString().endsWith(".java"))
+                .filter(this::isViewFile)
+                .sorted()
+                .forEach(this::validateFile);
+        }
         return this;
     }
 
     private boolean isViewFile(Path path) {
         String name = path.getFileName().toString();
-        return name.endsWith("View.java") || name.endsWith("ViewFactory.java")
-            || name.endsWith("PageView.java") || name.endsWith("FormView.java")
-            || name.endsWith("ListView.java");
+        return name.endsWith("View.java") || name.endsWith("ViewFactory.java");
     }
 
     private void validateFile(Path file) {
+        JavaSource source;
         try {
-            List<String> lines = Files.readAllLines(file);
-            int lineNumber = 0;
-            for (String line : lines) {
-                lineNumber++;
-                String trimmed = line.trim();
-                // Pula linhas que são claramente não-UI (imports, package, annotations, comentários)
-                if (isNonUiLine(trimmed)) {
+            source = JavaSource.read(file);
+        } catch (IOException ignored) {
+            return;
+        }
+        List<String> code = source.code();
+        for (int index = 0; index < code.size(); index++) {
+            String line = code.get(index);
+            // Constantes de classe costumam ser chaves técnicas; texto de UI
+            // deve passar pelo Translator no ponto de uso.
+            if (source.isConstantDeclaration(index) || LOG_CALL.matcher(line).find()) {
+                continue;
+            }
+            List<int[]> translatorSpans = translatorSpans(line);
+            Matcher matcher = STRING_LITERAL.matcher(line);
+            while (matcher.find()) {
+                if (isInside(matcher.start(), translatorSpans)) {
                     continue;
                 }
-                Matcher matcher = STRING_LITERAL.matcher(trimmed);
-                while (matcher.find()) {
-                    String literal = matcher.group(1);
-                    if (isPotentialUiText(literal) && !isTranslatorCall(trimmed)) {
-                        hardcodedStrings.add(new HardcodedString(
-                            file.toString(), lineNumber, literal));
-                    }
+                String literal = matcher.group(1);
+                if (isPotentialUiText(literal) && !isNonUiFragment(literal)) {
+                    add(new HardcodedString(file.toString(), index + 1, literal));
                 }
             }
-        } catch (IOException ignored) {
-            // ignora arquivos não legíveis
         }
     }
 
-    private boolean isNonUiLine(String trimmed) {
-        return trimmed.startsWith("import ")
-            || trimmed.startsWith("package ")
-            || trimmed.startsWith("//")
-            || trimmed.startsWith("/*")
-            || trimmed.startsWith("*")
-            || trimmed.startsWith("@")
-            || trimmed.isEmpty()
-            || trimmed.equals("{")
-            || trimmed.equals("}")
-            || trimmed.startsWith("public class")
-            || trimmed.startsWith("abstract class")
-            || trimmed.startsWith("interface ");
+    /**
+     * Localiza os trechos {@code $(...)} da linha, com parênteses balanceados.
+     */
+    private List<int[]> translatorSpans(String line) {
+        List<int[]> spans = new ArrayList<>();
+        for (int i = 0; i + 1 < line.length(); i++) {
+            if (line.charAt(i) != '$' || line.charAt(i + 1) != '(') {
+                continue;
+            }
+            int depth = 0;
+            for (int j = i + 1; j < line.length(); j++) {
+                char c = line.charAt(j);
+                if (c == '(') {
+                    depth++;
+                } else if (c == ')') {
+                    depth--;
+                    if (depth == 0) {
+                        spans.add(new int[] {i, j + 1});
+                        i = j;
+                        break;
+                    }
+                }
+            }
+        }
+        return spans;
+    }
+
+    private boolean isInside(int position, List<int[]> spans) {
+        for (int[] span : spans) {
+            if (position >= span[0] && position < span[1]) {
+                return true;
+            }
+        }
+        return false;
     }
 
     private boolean isPotentialUiText(String literal) {
@@ -123,8 +179,27 @@ public class ViewI18nValidator {
         return Character.isUpperCase(literal.charAt(0)) || literal.contains(" ");
     }
 
-    private boolean isTranslatorCall(String line) {
-        return TRANSLATOR_CALL.matcher(line).find();
+    private boolean isNonUiFragment(String literal) {
+        // Valores de estilo CSS (cor, sombra, borda, espaçamento)
+        if (literal.contains("var(--") || CSS_NUMERIC_VALUE.matcher(literal).matches()
+                || CSS_COLOR.matcher(literal).matches()) {
+            return true;
+        }
+        // Fragmentos de HTML ou de atributos
+        if ((literal.contains("<") && literal.contains(">"))
+                || literal.contains("=\\\"") || ATTRIBUTE_FRAGMENT.matcher(literal).matches()) {
+            return true;
+        }
+        // Trechos de JavaScript
+        return literal.contains("document.") || literal.contains("querySelector")
+            || literal.contains("?.set") || literal.contains("=>");
+    }
+
+    private void add(HardcodedString hardcoded) {
+        String key = hardcoded.file + "|" + hardcoded.line + "|" + hardcoded.value;
+        if (reported.add(key)) {
+            hardcodedStrings.add(hardcoded);
+        }
     }
 
     /**

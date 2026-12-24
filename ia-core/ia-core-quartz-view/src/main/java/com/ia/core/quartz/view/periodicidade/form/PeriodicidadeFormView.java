@@ -4,11 +4,11 @@ import com.ia.core.quartz.service.model.periodicidade.dto.PeriodicidadeDTO;
 import com.ia.core.quartz.service.model.periodicidade.dto.PeriodicidadeTranslator;
 import com.ia.core.view.components.form.FormView;
 import com.ia.core.view.components.form.viewModel.IFormViewModel;
+import com.ia.core.view.properties.IaTabSheet;
 import com.vaadin.flow.component.checkbox.Checkbox;
 import com.vaadin.flow.component.combobox.ComboBox;
 import com.vaadin.flow.component.formlayout.FormLayout;
 import com.vaadin.flow.component.icon.VaadinIcon;
-import com.vaadin.flow.component.tabs.TabSheet;
 
 import java.time.ZoneId;
 import com.ia.core.view.components.dialog.factory.ViewFactory;
@@ -23,10 +23,14 @@ import com.ia.core.view.components.dialog.factory.ViewFactory;
 public class PeriodicidadeFormView
   extends FormView<PeriodicidadeDTO> {
 
-  private TabSheet mainTabSheet;
-  private FormLayout basicTabLayout;
-  private FormLayout recurrenceTabLayout;
-  private FormLayout exceptionsTabLayout;
+  /** Chave da aba Básico */
+  static final String BASIC_TAB = "basic";
+  /** Chave da aba Recorrência */
+  static final String RECURRENCE_TAB = "recurrence";
+  /** Chave da aba Exceções */
+  static final String EXCEPTIONS_TAB = "exceptions";
+
+  private IaTabSheet mainTabSheet;
 
   /**
    * @param viewModel
@@ -136,51 +140,87 @@ public class PeriodicidadeFormView
     createMainTabSheet();
   }
 
+  /**
+   * Cria as abas com uma chave estável e conteúdo sob demanda: só a aba
+   * selecionada é construída na abertura e as demais na primeira seleção
+   * (A-11). A seleção é preservada por chave quando as abas são recriadas.
+   */
   private void createMainTabSheet() {
     mainTabSheet = createTabSheet();
 
-    // Aba Básico (junta básico + intervalo)
-    createTab(mainTabSheet, VaadinIcon.COG.create(),
-              $(PeriodicidadeTranslator.TAB_BASIC),
-              basicTabLayout = createFormLayout());
-
-    // Aba Recorrência
-    createTab(mainTabSheet, VaadinIcon.REFRESH.create(),
-              $(PeriodicidadeTranslator.TAB_RECURRENCE),
-              recurrenceTabLayout = createFormLayout());
-
-    // Aba Exceções
-    createTab(mainTabSheet, VaadinIcon.WRENCH.create(),
-              $(PeriodicidadeTranslator.TAB_EXCEPTIONS),
-              exceptionsTabLayout = createFormLayout());
+    createLazyTab(mainTabSheet, BASIC_TAB, VaadinIcon.COG.create(),
+                  $(PeriodicidadeTranslator.TAB_BASIC), this::createBasicTab);
+    createLazyTab(mainTabSheet, RECURRENCE_TAB, VaadinIcon.REFRESH.create(),
+                  $(PeriodicidadeTranslator.TAB_RECURRENCE),
+                  this::createRecurrenceTab);
+    createLazyTab(mainTabSheet, EXCEPTIONS_TAB, VaadinIcon.WRENCH.create(),
+                  $(PeriodicidadeTranslator.TAB_EXCEPTIONS),
+                  this::createExceptionsTab);
 
     add(mainTabSheet, 6);
+  }
 
-    // Campos da aba Básico (junta ativo, zoneId e intervalo)
+  /**
+   * Aba Básico: ativo, fuso e intervalo base.
+   *
+   * @return layout da aba
+   */
+  private FormLayout createBasicTab() {
+    FormLayout layout = createFormLayout();
     createAtivoField($(PeriodicidadeTranslator.ATIVO),
-                     $(PeriodicidadeTranslator.HELP.ATIVO), basicTabLayout);
+                     $(PeriodicidadeTranslator.HELP.ATIVO), layout);
     createZoneIdField($(PeriodicidadeTranslator.ZONE_ID),
-                      $(PeriodicidadeTranslator.HELP.ZONE_ID),
-                      basicTabLayout);
+                      $(PeriodicidadeTranslator.HELP.ZONE_ID), layout);
     createIntervaloTemporalField($(PeriodicidadeTranslator.INTERVALO_BASE),
                                  $(PeriodicidadeTranslator.HELP.INTERVALO_BASE),
                                  getViewModel()
                                      .getIntervaloTemporalFormViewModel(),
-                                 basicTabLayout);
+                                 layout);
+    return applyReadOnly(layout);
+  }
 
-    // Campos da aba Recorrência
+  /**
+   * Aba Recorrência: regra de recorrência.
+   *
+   * @return layout da aba
+   */
+  private FormLayout createRecurrenceTab() {
+    FormLayout layout = createFormLayout();
     createRecorrenciaField($(PeriodicidadeTranslator.REGRA),
                            $(PeriodicidadeTranslator.HELP.REGRA),
                            getViewModel().getRecorrenciaFormViewModel(),
-                           recurrenceTabLayout);
+                           layout);
+    return applyReadOnly(layout);
+  }
 
-    // Campos da aba Exceções
+  /**
+   * Aba Exceções: datas incluídas e excluídas.
+   *
+   * @return layout da aba
+   */
+  private FormLayout createExceptionsTab() {
+    FormLayout layout = createFormLayout();
     createIncludeDatesField($(PeriodicidadeTranslator.INCLUDE_DATES),
                             $(PeriodicidadeTranslator.HELP.INCLUDE_DATES),
-                            exceptionsTabLayout);
+                            layout);
     createExceptionDatesField($(PeriodicidadeTranslator.EXCEPTION_DATES),
                               $(PeriodicidadeTranslator.HELP.EXCEPTION_DATES),
-                              exceptionsTabLayout);
+                              layout);
+    return applyReadOnly(layout);
+  }
+
+  /**
+   * Propaga o somente leitura aos campos criados depois do {@code Binder} ter
+   * sido marcado como somente leitura (o bind tardio não herda o estado).
+   *
+   * @param layout layout recém-construído
+   * @return o próprio layout
+   */
+  private FormLayout applyReadOnly(FormLayout layout) {
+    if (getViewModel().isReadOnly()) {
+      getBinder().setReadOnly(true);
+    }
+    return layout;
   }
 
   @Override

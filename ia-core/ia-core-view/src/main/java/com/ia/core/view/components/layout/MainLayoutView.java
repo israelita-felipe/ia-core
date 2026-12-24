@@ -8,6 +8,7 @@ import com.ia.core.view.components.properties.HasConfirmDialog;
 import com.ia.core.view.components.properties.HasMessageNotification;
 import com.ia.core.view.components.properties.HasTranslator;
 import com.ia.core.view.properties.HasErrorHandle;
+import com.ia.core.view.theme.DesignSystemApplier;
 import com.vaadin.flow.component.Component;
 import com.vaadin.flow.component.applayout.AppLayout;
 import com.vaadin.flow.component.applayout.DrawerToggle;
@@ -47,6 +48,7 @@ public abstract class MainLayoutView
                           ViewFactory viewFactory) {
         this.viewModel = viewModel;
         this.viewFactory = viewFactory;
+        DesignSystemApplier.applyToPage(this);
         init();
         createLayout();
         setPrimarySection(Section.DRAWER);

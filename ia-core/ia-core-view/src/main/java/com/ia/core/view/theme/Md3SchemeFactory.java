@@ -10,12 +10,22 @@ import java.util.Map;
  * A dependência {@code com.materialkolor:material-color-utilities-jvm} está disponível
  * para implementações futuras mais completas usando a biblioteca oficial do Google.</p>
  *
+ * <p>A paleta base vem de {@link Md3TokenRegistry}, que lê
+ * {@code md3-tokens.css}: a factory só calcula os derivados da cor fonte do
+ * usuário, sem repetir valores estáticos de paleta.</p>
+ *
  * <p>Implementa Factory Method (ADR-087) para criar esquemas de cor a partir de uma cor fonte.</p>
  */
 public final class Md3SchemeFactory {
 
     /** Id do bloco de estilo dinâmico injetado no documento. */
     public static final String DYNAMIC_STYLE_ID = "md3-dynamic";
+
+    /** Canal alfa opaco em ARGB. */
+    private static final int OPAQUE = 0xFF << 24;
+
+    /** Máscara dos 24 bits de cor RGB. */
+    private static final int RGB_MASK = 0xFFFFFF;
 
     private Md3SchemeFactory() {
         // Utility class
@@ -43,6 +53,8 @@ public final class Md3SchemeFactory {
      */
     public static Md3TokenRegistry generateTokens(int sourceColorArgb, boolean darkMode, double contrastLevel) {
         Md3TokenRegistry registry = new Md3TokenRegistry();
+        // Paleta base (erro, superfícies, contornos, containers, ...) vem do CSS.
+        registry.loadDefaults(darkMode);
 
         int r = (sourceColorArgb >> 16) & 0xFF;
         int g = (sourceColorArgb >> 8) & 0xFF;
@@ -56,8 +68,8 @@ public final class Md3SchemeFactory {
         }
 
         // Primary colors
-        String primary = toHex(0xFF000000 | (r << 16) | (g << 8) | b);
-        String onPrimary = darkMode ? "#FFFFFF" : "#000000";
+        String primary = toHex(OPAQUE | (r << 16) | (g << 8) | b);
+        String onPrimary = onColor(darkMode);
         String primaryContainer = lighten(primary, 0.85);
         String onPrimaryContainer = darken(primary, 0.85);
 
@@ -65,8 +77,8 @@ public final class Md3SchemeFactory {
         int sr = (int) (r * 0.7 + 128 * 0.3);
         int sg = (int) (g * 0.7 + 128 * 0.3);
         int sb = (int) (b * 0.7 + 128 * 0.3);
-        String secondary = toHex(0xFF000000 | (sr << 16) | (sg << 8) | sb);
-        String onSecondary = darkMode ? "#FFFFFF" : "#000000";
+        String secondary = toHex(OPAQUE | (sr << 16) | (sg << 8) | sb);
+        String onSecondary = onColor(darkMode);
         String secondaryContainer = lighten(secondary, 0.85);
         String onSecondaryContainer = darken(secondary, 0.85);
 
@@ -74,32 +86,12 @@ public final class Md3SchemeFactory {
         int tr = (int) (r * 0.5 + g * 0.3 + b * 0.2);
         int tg = (int) (r * 0.2 + g * 0.5 + b * 0.3);
         int tb = (int) (r * 0.3 + g * 0.2 + b * 0.5);
-        String tertiary = toHex(0xFF000000 | (tr << 16) | (tg << 8) | tb);
-        String onTertiary = darkMode ? "#FFFFFF" : "#000000";
+        String tertiary = toHex(OPAQUE | (tr << 16) | (tg << 8) | tb);
+        String onTertiary = onColor(darkMode);
         String tertiaryContainer = lighten(tertiary, 0.85);
         String onTertiaryContainer = darken(tertiary, 0.85);
 
-        // Error (fixed)
-        String error = darkMode ? "#F2B8B5" : "#B3261E";
-        String onError = darkMode ? "#601410" : "#FFFFFF";
-        String errorContainer = darkMode ? "#8C1D18" : "#F9DEDC";
-        String onErrorContainer = darkMode ? "#F9DEDC" : "#410E0B";
-
-        // Surface & Background
-        String background = darkMode ? "#1C1B1F" : "#FFFBFE";
-        String surface = darkMode ? "#1C1B1F" : "#FFFBFE";
-        String surfaceVariant = darkMode ? "#49454F" : "#E7E0EC";
-        String onSurface = darkMode ? "#E6E1E5" : "#1C1B1F";
-        String onSurfaceVariant = darkMode ? "#CAC4D0" : "#49454F";
-        String outline = darkMode ? "#938F99" : "#79747E";
-        String outlineVariant = darkMode ? "#49454F" : "#CAC4D0";
-
-        // Inverse
-        String inverseSurface = darkMode ? "#E6E1E5" : "#313033";
-        String inverseOnSurface = darkMode ? "#313033" : "#F4EFF4";
-        String inversePrimary = darkMode ? "#6750A4" : "#D0BCFF";
-
-        // Register all tokens
+        // Register os derivados da cor fonte, sobre a paleta base carregada do CSS
         registry.register("--md-sys-color-primary", primary);
         registry.register("--md-sys-color-on-primary", onPrimary);
         registry.register("--md-sys-color-primary-container", primaryContainer);
@@ -114,30 +106,6 @@ public final class Md3SchemeFactory {
         registry.register("--md-sys-color-on-tertiary", onTertiary);
         registry.register("--md-sys-color-tertiary-container", tertiaryContainer);
         registry.register("--md-sys-color-on-tertiary-container", onTertiaryContainer);
-
-        registry.register("--md-sys-color-error", error);
-        registry.register("--md-sys-color-on-error", onError);
-        registry.register("--md-sys-color-error-container", errorContainer);
-        registry.register("--md-sys-color-on-error-container", onErrorContainer);
-
-        registry.register("--md-sys-color-background", background);
-        registry.register("--md-sys-color-surface", surface);
-        registry.register("--md-sys-color-surface-variant", surfaceVariant);
-        registry.register("--md-sys-color-on-surface", onSurface);
-        registry.register("--md-sys-color-on-surface-variant", onSurfaceVariant);
-        registry.register("--md-sys-color-outline", outline);
-        registry.register("--md-sys-color-outline-variant", outlineVariant);
-
-        registry.register("--md-sys-color-inverse-surface", inverseSurface);
-        registry.register("--md-sys-color-inverse-on-surface", inverseOnSurface);
-        registry.register("--md-sys-color-inverse-primary", inversePrimary);
-
-        // Surface containers
-        registry.register("--md-sys-color-surface-container-lowest", darkMode ? "#161618" : "#FFFFFF");
-        registry.register("--md-sys-color-surface-container-low", darkMode ? "#1F1E21" : "#F7F2FA");
-        registry.register("--md-sys-color-surface-container", darkMode ? "#242326" : "#F3EDF7");
-        registry.register("--md-sys-color-surface-container-high", darkMode ? "#2E2D30" : "#ECE6F0");
-        registry.register("--md-sys-color-surface-container-highest", darkMode ? "#38373A" : "#E6E0E9");
 
         return registry;
     }
@@ -158,7 +126,7 @@ public final class Md3SchemeFactory {
     /**
      * Cria um ThemeStrategy dinâmico baseado em cor fonte.
      *
-     * @param sourceColor Cor fonte (ex: "#6750A4" ou "0xFF6750A4")
+     * @param sourceColor Cor fonte (ex: "#RRGGBB" ou "0xAARRGGBB")
      * @param darkMode    true para tema escuro
      * @return ThemeStrategy que injeta CSS dinâmico
      */
@@ -196,44 +164,68 @@ public final class Md3SchemeFactory {
 
     /**
      * Parse color string to ARGB int.
-     * Suporta: "#RRGGBB", "0xAARRGGBB", "0xRRGGBB"
+     * Suporta: "#RRGGBB", "0xAARRGGBB", "0xRRGGBB".
+     *
+     * <p>Sem cor válida, usa o primary do CSS de tokens MD3.</p>
      */
     private static int parseColor(String color) {
         if (color == null || color.isBlank()) {
-            return 0xFF6750A4; // Default MD3 primary
+            return defaultSourceColor();
         }
 
         String c = color.trim();
-        if (c.startsWith("#")) {
-            // #RRGGBB -> 0xFFRRGGBB
-            int rgb = Integer.parseInt(c.substring(1), 16);
-            return 0xFF000000 | rgb;
-        } else if (c.startsWith("0x") || c.startsWith("0X")) {
-            // 0xAARRGGBB or 0xRRGGBB
-            long val = Long.parseLong(c.substring(2), 16);
-            if (val <= 0xFFFFFF) {
-                return 0xFF000000 | (int) val;
-            }
-            return (int) val;
-        }
-
-        // Try parsing as hex without prefix
         try {
+            if (c.startsWith("#")) {
+                // #RRGGBB -> 0xFFRRGGBB
+                return OPAQUE | Integer.parseInt(c.substring(1), 16);
+            } else if (c.startsWith("0x") || c.startsWith("0X")) {
+                // 0xAARRGGBB or 0xRRGGBB
+                long val = Long.parseLong(c.substring(2), 16);
+                if (val <= RGB_MASK) {
+                    return OPAQUE | (int) val;
+                }
+                return (int) val;
+            }
+
+            // Try parsing as hex without prefix
             int rgb = Integer.parseInt(c, 16);
-            if (rgb <= 0xFFFFFF) {
-                return 0xFF000000 | rgb;
+            if (rgb <= RGB_MASK) {
+                return OPAQUE | rgb;
             }
             return rgb;
         } catch (NumberFormatException e) {
-            return 0xFF6750A4; // Default
+            return defaultSourceColor();
         }
+    }
+
+    /**
+     * Cor fonte padrão: o {@code --md-sys-color-primary} declarado no CSS.
+     */
+    private static int defaultSourceColor() {
+        String primary = Md3TokenRegistry.defaultTokens(false).get("--md-sys-color-primary");
+        if (primary == null || !primary.startsWith("#")) {
+            return OPAQUE;
+        }
+        try {
+            return OPAQUE | Integer.parseInt(primary.substring(1), 16);
+        } catch (NumberFormatException e) {
+            return OPAQUE;
+        }
+    }
+
+    /**
+     * On-color de um esquema: branco no tema escuro e preto no claro, mantendo
+     * o contraste escolhido pelo esquema gerado.
+     */
+    private static String onColor(boolean darkMode) {
+        return toHex(darkMode ? -1 : 0);
     }
 
     /**
      * Converte inteiro ARGB para string hexadecimal #RRGGBB.
      */
     private static String toHex(int argb) {
-        return String.format("#%06X", argb & 0xFFFFFF);
+        return String.format("#%06X", argb & RGB_MASK);
     }
 
     /**
@@ -248,7 +240,7 @@ public final class Md3SchemeFactory {
         g = (int) Math.min(255, g + (255 - g) * factor);
         b = (int) Math.min(255, b + (255 - b) * factor);
         
-        return toHex(0xFF000000 | (r << 16) | (g << 8) | b);
+        return toHex(OPAQUE | (r << 16) | (g << 8) | b);
     }
 
     /**
@@ -263,6 +255,6 @@ public final class Md3SchemeFactory {
         g = (int) (g * (1 - factor));
         b = (int) (b * (1 - factor));
         
-        return toHex(0xFF000000 | (r << 16) | (g << 8) | b);
+        return toHex(OPAQUE | (r << 16) | (g << 8) | b);
     }
 }

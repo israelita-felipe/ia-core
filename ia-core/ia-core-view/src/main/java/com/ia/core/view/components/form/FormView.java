@@ -122,7 +122,14 @@ public abstract class FormView<T extends Serializable>
     }
 
     /**
-     * Cria o binder do view model
+     * Cria o binder do view model.
+     * <p>
+     * O bean do binder é o view model e a propriedade {@code model} é
+     * genérica (tipo apagado em execução), por isso o
+     * {@link com.vaadin.flow.data.binder.BeanValidationBinder} padrão não
+     * enxerga as anotações do DTO. O {@link FormModelBinder} resolve o tipo do
+     * modelo e aplica {@code asRequired}/{@link jakarta.validation.Validator}
+     * por binding.
      *
      * @param viewModel {@link IFormViewModel}
      * @return {@link Binder}
@@ -130,7 +137,7 @@ public abstract class FormView<T extends Serializable>
     @SuppressWarnings({"rawtypes", "unchecked"})
     protected Binder<?> createBinder(IFormViewModel<T> viewModel) {
         var type = viewModel.getClass();
-        Binder binder = new Binder<>(type, true);
+        Binder binder = new FormModelBinder(type);
         binder.setBean(viewModel);
         binder.setReadOnly(viewModel.isReadOnly());
         return binder;
@@ -154,6 +161,13 @@ public abstract class FormView<T extends Serializable>
     }
 
     /**
+     * Passos responsivos do formulário: 1/2/4/6/6 colunas.
+     * <p>
+     * O {@link FormLayout} mede a largura do próprio formulário (não a
+     * viewport), então os passos respondem ao contêiner em que a view está
+     * embutida (aba, diálogo, editor) - o comportamento de container query
+     * exigido por B-05/D-17.
+     *
      * @return coleção de {@link ResponsiveStep} baseados no tamanho da tela.
      */
     protected List<ResponsiveStep> createResponsiveSteps() {
@@ -200,7 +214,7 @@ public abstract class FormView<T extends Serializable>
      * @return quantidade de colunas para tamanho médio
      */
     protected int md() {
-        return 6;
+        return 4;
     }
 
     @Override
@@ -226,7 +240,7 @@ public abstract class FormView<T extends Serializable>
      * @return quantidade de colunas para tamanho pequeno
      */
     protected int sm() {
-        return 6;
+        return 2;
     }
 
     /**
@@ -255,10 +269,8 @@ public abstract class FormView<T extends Serializable>
 
     @Override
     public String getHelpDescription() {
-        return String.format(
-            "Formulário para edição de %s. Preencha os campos conforme necessário.",
-            $(getViewModel().getModel().getClass())
-        );
+        return $(CoreApplicationTranslator.VIEW.FORM_EDITING_DESCRIPTION,
+            $(getViewModel().getModel().getClass()));
     }
 
     @Override

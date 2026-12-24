@@ -9,7 +9,7 @@ import com.ia.core.view.components.form.IFormView;
 import com.ia.core.view.components.form.viewModel.IFormViewModel;
 import com.ia.core.view.components.page.viewModel.IPageViewModel;
 import com.ia.core.view.utils.Size;
-import com.vaadin.flow.component.Unit;
+import com.ia.core.view.utils.ViewSizeTokens;
 
 import java.io.Serializable;
 import java.util.ArrayList;
@@ -198,19 +198,19 @@ public class PageEditor<T extends Serializable> {
     /**
      * Gets the editor width.
      *
-     * @return the width
+     * @return tamanho do token {@code --ia-size-editor-width}
      */
     protected Size getEditorWidth() {
-        return Size.builder().size(800).unit(Unit.PIXELS).build();
+        return ViewSizeTokens.editorWidth();
     }
 
     /**
      * Gets the editor height.
      *
-     * @return the height
+     * @return tamanho do token {@code --ia-size-editor-height}
      */
     protected Size getEditorHeight() {
-        return Size.builder().size(600).unit(Unit.PIXELS).build();
+        return ViewSizeTokens.editorHeight();
     }
 
     /**

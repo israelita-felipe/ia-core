@@ -1,79 +1,81 @@
-# Tokens de Design MD3 (Material Design 3)
+# Material Design 3 (MD3) - Tema Suportado
 
 Vinculado a: UC-085-melhorias-visuais (docs/use_cases/UC-085-melhorias-visuais.md)
-Regra: VIW_001 - IdentidadeVisualConsistenteRule (docs/business-rules/RN-VIEW-001-MelhoriasVisuais.md)
-RN: MD3_001 a MD3_004 (openspec/specs/ia-core/ia-core/view/specification/md3-design-tokens/README.md)
+Regras: VIW_001 - IdentidadeVisualConsistenteRule, VIW_013 - CamadaSemanticaTokensRule
+(docs/business-rules/RN-VIEW-001-MelhoriasVisuais.md), MD3_001 a MD3_004
+(openspec/specs/ia-core/ia-core/view/specification/md3-design-tokens/README.md)
 
-## Visão Geral
+## Status
 
-O tema Material Design 3 (MD3) está implementado na camada `ia-core-view` como infraestrutura de tema alternativo ao Lumo/Aura. A implementação fornece:
+O MD3 é um **tema suportado** da camada view, ao lado do Lumo (padrão), com
+paridade das variantes semânticas e testes nos dois temas (OQ-VIEW-004,
+respondida em 2026-12-23). `ia-core.view.theme` aceita `lumo` (padrão) ou `md3`,
+e a intenção semântica dos componentes é a mesma nos dois temas
+(`ViewVariant`/`HasViewVariants`, D-05).
 
-- **Tokens de design** (cores, tipografia, shape, elevation, motion) via CSS custom properties `--md-sys-*` e `--md3-*`
-- **Registro de tokens Java** (`Md3TokenRegistry` - padrão Composite)
-- **Factory de esquemas de cor** (`Md3SchemeFactory` - padrão Factory Method)
-- **Gerenciador de tema** (`Md3ThemeManager` - padrão Facade)
-- **Estratégia de tema** (`Md3ThemeStrategy` - padrão Strategy)
-- **CSS de componentes** (`md3-components.css`, `md3-utilities.css`, `md3-tokens.css`, `md3-bridge.css`)
+O Aura não foi adotado neste ciclo; a decisão continua em aberto
+(OQ-VIEW-001).
 
-## Tokens de Cor MD3
+## Fonte única de tokens
 
-| Token | Valor (Light) | Uso |
-|-------|--------------|-----|
-| `--md-sys-color-primary` | #6750A4 | Cor primária da marca |
-| `--md-sys-color-on-primary` | #FFFFFF | Texto sobre cor primária |
-| `--md-sys-color-secondary` | #625B71 | Cor secundária |
-| `--md-sys-color-on-secondary` | #FFFFFF | Texto sobre cor secundária |
-| `--md-sys-color-tertiary` | #7D5260 | Cor terciária |
-| `--md-sys-color-error` | #B3261E | Mensagens de erro |
-| `--md-sys-color-on-error` | #FFFFFF | Texto sobre cor de erro |
-| `--md-sys-color-background` | #FFFBFE | Fundo principal |
-| `--md-sys-color-surface` | #FFFBFE | Superfície de componentes |
-| `--md-sys-color-surface-variant` | #E7E0EC | Superfície variante |
-| `--md-sys-color-on-surface` | #1C1B1F | Texto sobre superfície |
-| `--md-sys-color-outline` | #79747E | Bordas e divisórias |
+A regra MD3_001 (fonte única de verdade) vale para o MD3:
 
-## Tokens de Shape (Borda)
+- `themes/core/md3-tokens.css` é a **única** fonte dos valores de paleta MD3
+  (`--md-sys-*` e `--md3-*`).
+- `Md3TokenRegistry` lê esse CSS do classpath (`MD3_TOKENS_RESOURCE`);
+  `Md3ThemeStrategy.getTokens()` delega ao registry e `Md3SchemeFactory` apenas
+  deriva esquemas da cor fonte. Nenhum valor de paleta é repetido em Java
+  (D-02).
+- A camada semântica `--ia-*` mapeia cada token para o `--md-sys-*`/`--md3-*`
+  correspondente no bloco `:root[data-md3-theme="active"]` de `ia-tokens.css`.
+  O mapeamento completo (Lumo x MD3 x uso) está em [tokens.md](tokens.md); os
+  valores não são repetidos aqui.
 
-| Token | Valor | Uso |
-|-------|-------|-----|
-| `--md3-shape-extra-small` | 4px | Bordas muito pequenas |
-| `--md3-shape-small` | 8px | Botões, campos de texto |
-| `--md3-shape-medium` | 12px | Cards |
-| `--md3-shape-large` | 16px | Diálogos |
-| `--md3-shape-extra-large` | 28px | Componentes grandes |
-| `--md3-shape-full` | 9999px | Elementos totalmente arredondados |
+## Componentes da implementação
 
-## Tokens de Elevation (Sombra)
+- **Tokens de design** (cor, tipografia, shape, elevation, motion) em
+  `md3-tokens.css`
+- **Registro de tokens Java** (`Md3TokenRegistry` - Composite, lê o CSS)
+- **Factory de esquemas de cor** (`Md3SchemeFactory` - deriva da cor fonte)
+- **Gerenciador de tema** (`Md3ThemeManager` - Facade; `setTheme()` troca o tema
+  em runtime)
+- **Estratégia de tema** (`Md3ThemeStrategy` - Strategy)
+- **CSS de componentes** (`md3-components.css`, `md3-utilities.css`,
+  `md3-tokens.css`, `md3-bridge.css`)
 
-| Token | Valor | Uso |
-|-------|-------|-----|
-| `--md3-elevation-0` | none | Sem elevação |
-| `--md3-elevation-1` | 0 1px 2px... | Elevação baixa (cards) |
-| `--md3-elevation-3` | 0 4px 8px... | Diálogos MD3 |
-| `--md3-elevation-5` | 0 8px 12px... | Elevação alta |
+## Precedência e bridge
 
-## Tokens de Tipografia e Motion
+A precedência da camada semântica está em [tokens.md](tokens.md):
 
-| Token | Valor | Uso |
-|-------|-------|-----|
-| `--md-sys-typescale-body-large-size` | 16px | Texto corporal grande |
-| `--md-sys-typescale-label-large-weight` | 500 | Peso de labels |
-| `--md3-motion-short` | 150ms | Animações curtas |
-| `--md3-motion-medium` | 250ms | Animações médias |
-| `--md3-easing-standard` | cubic-bezier(0.2, 0, 0, 1) | Easing padrão |
+```text
+--ia-* (semântico)
+  -> tokens do tema (--lumo-* no modo Lumo; --md-sys-* / --md3-* com data-md3-theme="active")
+  -> style properties de componente (--vaadin-*)
+```
 
-## Regras de Negócio MD3
+`md3-bridge.css` opera em duas direções **mutuamente exclusivas**, controladas
+pelo atributo `data-md3-theme` no `<html>`:
 
-| Regra | Nome | Severidade | Descrição |
-|-------|------|-----------|-----------|
-| MD3_001 | Tokens Únicos como Fonte Única de Verdade | ERRO | Todos os valores de design devem ser tokens CSS em `md3-tokens.css`. Nenhum valor hardcodado. |
-| MD3_002 | Compatibilidade WCAG 2.2 AA | ERRO | Contraste mínimo 4.5:1 texto normal, 3:1 texto grande. |
-| MD3_003 | Retrocompatibilidade com Temas Existentes | AVISO | MD3 não deve quebrar views que usam Lumo/Aura diretamente. |
-| MD3_004 | Alternância de Tema em Runtime | ERRO | `Md3ThemeManager.setTheme()` altera o tema sem reload. |
+| `data-md3-theme` | Fonte da verdade | Efeito |
+|------------------|------------------|--------|
+| `active` | MD3 | `--lumo-*` espelha `--md-sys-*` |
+| `inactive` | Lumo | `--md-sys-*` espelha `--lumo-*` (compatibilidade) |
 
-## Aplicação na Codificação
+Nunca as duas direções no mesmo escopo (evita ciclos de custom properties). O
+bridge existe para os componentes Vaadin que ainda consomem `--lumo-*`; a view
+consome sempre `--ia-*`.
 
-### Ativação do Tema MD3
+Para sobrescrever tokens no app consumidor, use especificidade igual ou maior
+que a dos assets carregados em runtime (eles entram no `<head>` depois do tema
+do app):
+
+```css
+html[data-md3-theme] {
+  --md-sys-color-primary: #0066CC;
+}
+```
+
+## Ativação
 
 Por configuração (recomendado):
 
@@ -85,8 +87,9 @@ ia-core:
 ```
 
 A auto-configuração `ThemeConfiguration` (`com.ia.core.view.theme`) registra o
-`ThemeRuntimeInitializer` (`VaadinServiceInitListener`), que aplica o tema em cada UI no `UIInitEvent`,
-antes da primeira resposta. O default continua sendo `lumo`.
+`ThemeRuntimeInitializer` (`VaadinServiceInitListener`), que aplica o tema em
+cada UI no `UIInitEvent`, antes da primeira resposta. O default continua sendo
+`lumo`.
 
 Programaticamente:
 
@@ -96,34 +99,33 @@ themeManager.applyTheme(new Md3ThemeStrategy());
 themeManager.toggleDarkMode(); // preserva o MD3 ativo
 ```
 
-### Precedência de Tokens
+## Dark Mode
 
-`md3-bridge.css` opera em duas direções **mutuamente exclusivas**, controladas pelo atributo
-`data-md3-theme` no `<html>`:
+`ThemeState.applyAttributes` define `data-theme="dark|light"` e mantém o
+atributo `theme` do Vaadin/Lumo sincronizado (preservando outras variantes). Os
+tokens MD3 respondem a `[data-theme="dark"]` e a `html[theme~="dark"]`, e
+`Md3TokenRegistry.defaultTokens(true)` sobrepõe o bloco escuro do CSS.
 
-| `data-md3-theme` | Fonte da verdade | Efeito |
-|------------------|------------------|--------|
-| `active` | MD3 | `--lumo-*` espelha `--md-sys-*` |
-| `inactive` | Lumo | `--md-sys-*` espelha `--lumo-*` (compatibilidade) |
+## Variantes semânticas (paridade Lumo/MD3)
 
-Nunca as duas direções no mesmo escopo (evita ciclos de custom properties).
+`ViewVariant` mapeia a intenção para a variante do tema ativo; nenhuma classe
+compartilhada referencia `LUMO_*` diretamente (VIW_017, D-05).
 
-Para sobrescrever tokens no app consumidor, use especificidade igual ou maior que a dos assets carregados em
-runtime (eles entram no `<head>` depois do tema do app):
+| Intenção | Variante nativa no Lumo | Variante nativa no MD3 | Classe semântica |
+|----------|-------------------------|------------------------|------------------|
+| `ERROR` | `NotificationVariant.LUMO_ERROR` | `NotificationVariant.ERROR` | `ia-variant-error` |
+| `SUCCESS` | `NotificationVariant.LUMO_SUCCESS` | `NotificationVariant.SUCCESS` | `ia-variant-success` |
+| `WARNING` | `NotificationVariant.LUMO_WARNING` | `NotificationVariant.WARNING` | `ia-variant-warning` |
+| `INFO` | `NotificationVariant.LUMO_PRIMARY` | `NotificationVariant.INFO` | `ia-variant-info` |
+| `PRIMARY` | `NotificationVariant.LUMO_PRIMARY` | sem variante (fallback CSS) | `ia-variant-primary` |
+| `CONTRAST` | `NotificationVariant.LUMO_CONTRAST` | sem variante (fallback CSS) | `ia-variant-contrast` |
 
-```css
-html[data-md3-theme] {
-  --md-sys-color-primary: #0066CC;
-}
-```
+A classe `ia-variant-<intenção>` é sempre aplicada, com o nome de tema `md3`
+no MD3; quando o tema não tem variante nativa, o CSS de fallback é o único
+estilo semântico. A matriz completa é verificada em teste parametrizado por
+intenção x tema x aparência (claro/escuro).
 
-### Dark Mode
-
-`ThemeState.applyAttributes` define `data-theme="dark|light"` e mantém o atributo `theme` do Vaadin/Lumo
-sincronizado (preservando outras variantes). Os tokens MD3 respondem a `[data-theme="dark"]` e a
-`html[theme~="dark"]`.
-
-### Classes CSS MD3 Disponíveis
+## Classes CSS MD3 Disponíveis
 
 - `md3-filled` - Botão preenchido MD3 (aplicar em `vaadin-button`)
 - `md3-outlined` - Campo de texto com contorno MD3 (aplicar em `vaadin-text-field`)
@@ -132,27 +134,38 @@ sincronizado (preservando outras variantes). Os tokens MD3 respondem a `[data-th
 - `md3-theme` - Aplicada por `DesignSystemApplier` nas views base; tem efeito somente com MD3 ativo
 - Utilitários: `md3-text-*`, `md3-bg-*`, `md3-rounded-*` (em `md3-utilities.css`)
 
-### Carregamento Idempotente
+## Carregamento idempotente
 
 Os stylesheets e o estilo dinâmico são carregados por `ThemeAssetLoader` com ids estáveis
 (`md3-tokens`, `md3-bridge`, `md3-components`, `md3-utilities`, `md3-dynamic`). Aplicar o tema N vezes
 atualiza os mesmos elementos em vez de duplicá-los; trocar para Lumo remove os assets MD3.
 
-### CSS Carregados pelo Md3ThemeStrategy
+### CSS carregados pelo Md3ThemeStrategy
 
 1. `themes/core/md3-tokens.css` - Tokens base de cor e tipografia
 2. `themes/core/md3-bridge.css` - Ponte entre MD3 e Vaadin
 3. `themes/core/md3-components.css` - Estilos de componentes Vaadin
 4. `themes/core/md3-utilities.css` - Utilitários de texto, fundo e borda
 
+## Regras de Negócio MD3
+
+| Regra | Nome | Severidade | Descrição |
+|-------|------|-----------|-----------|
+| MD3_001 | Tokens Únicos como Fonte Única de Verdade | ERRO | Todos os valores de design devem ser tokens CSS em `md3-tokens.css`. Nenhum valor hardcodado. |
+| MD3_002 | Compatibilidade WCAG 2.2 AA | ERRO | Contraste mínimo 4.5:1 texto normal, 3:1 texto grande. |
+| MD3_003 | Retrocompatibilidade com Temas Existentes | AVISO | MD3 não deve quebrar views que usam Lumo diretamente. |
+| MD3_004 | Alternância de Tema em Runtime | ERRO | `Md3ThemeManager.setTheme()` altera o tema sem reload. |
+
 ## Rastreabilidade
 
 - **UC**: UC-085-melhorias-visuais
-- **RN**: VIW_001 (Identidade Visual Consistente), MD3_001 a MD3_004
-- **TC**: TC-CDU085-001 (Identidade Visual Consistente), TC-CDU085-006 (Tokens de Design)
+- **RN**: VIW_001, VIW_013, MD3_001 a MD3_004
+- **TC**: TC-CDU085-001 (Identidade Visual Consistente), TC-CDU085-006 (Tokens de Design), TC-CDU085-013 (variantes agnósticas)
 - **Implementação Java**: `com.ia.core.view.theme.*` (pacote theme)
-- **CSS**: `src/main/resources/META-INF/resources/themes/core/md3-*.css`
+- **CSS**: `ia-core-view/src/main/resources/META-INF/resources/themes/core/md3-*.css`
+- **Documentos relacionados**: [tokens.md](tokens.md) (camada semântica e mapeamento), [temas.md](temas.md) (modos de tema), [components.md](components.md) (catálogo e alternativas gratuitas)
 
 ## Nível de Confiança
 
-🟢 CONFIRMED - Implementação MD3 confirmada em código-fonte (arquivos Java e CSS com referências a arquivo e linha).
+🟢 CONFIRMED - Implementação MD3 confirmada em código-fonte (arquivos Java e CSS
+com referências a arquivo e linha).

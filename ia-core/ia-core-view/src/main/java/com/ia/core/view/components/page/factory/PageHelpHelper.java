@@ -1,5 +1,6 @@
 package com.ia.core.view.components.page.factory;
 
+import com.ia.core.service.translator.CoreApplicationTranslator;
 import com.ia.core.service.translator.Translator;
 import com.ia.core.view.components.page.viewModel.IPageViewModel;
 
@@ -38,7 +39,8 @@ public class PageHelpHelper<T extends Serializable> {
      * @return the help title
      */
     public String getHelpTitle() {
-        return translator.getTranslation("core.view.page.listing", translator.getTranslation(viewModel.getType().getCanonicalName()));
+        return translator.getTranslation(CoreApplicationTranslator.VIEW.PAGE_LISTING,
+            translator.getTranslation(viewModel.getType().getCanonicalName()));
     }
 
     /**
@@ -48,12 +50,8 @@ public class PageHelpHelper<T extends Serializable> {
      */
     public String getHelpDescription() {
         String typeName = translator.getTranslation(viewModel.getType().getCanonicalName());
-        String actionsDescription = buildActionsDescription();
-        return String.format(
-            "Página de listagem de %s. %s",
-            typeName,
-            actionsDescription
-        );
+        return translator.getTranslation(CoreApplicationTranslator.VIEW.PAGE_LISTING_DESCRIPTION,
+            typeName, buildActionsDescription());
     }
 
     /**
@@ -62,27 +60,28 @@ public class PageHelpHelper<T extends Serializable> {
      * @return the actions description
      */
     private String buildActionsDescription() {
-        StringBuilder sb = new StringBuilder("Operações disponíveis: ");
+        StringBuilder sb = new StringBuilder(
+            translator.getTranslation(CoreApplicationTranslator.HELP.PAGE_AVAILABLE_ACTIONS)).append(": ");
         if (actionFactory.isNewButtonVisible()) {
-            sb.append("Novo, ");
+            sb.append(translator.getTranslation(CoreApplicationTranslator.ACTION.NEW)).append(", ");
         }
         if (actionFactory.isEditButtonVisible()) {
-            sb.append("Editar, ");
+            sb.append(translator.getTranslation(CoreApplicationTranslator.ACTION.EDIT)).append(", ");
         }
         if (actionFactory.isCopyButtonVisible()) {
-            sb.append("Copiar, ");
+            sb.append(translator.getTranslation(CoreApplicationTranslator.ACTION.COPY)).append(", ");
         }
         if (actionFactory.isViewButtonVisible()) {
-            sb.append("Visualizar, ");
+            sb.append(translator.getTranslation(CoreApplicationTranslator.ACTION.VIEW)).append(", ");
         }
         if (actionFactory.isDeleteButtonVisible()) {
-            sb.append("Excluir, ");
+            sb.append(translator.getTranslation(CoreApplicationTranslator.ACTION.DELETE)).append(", ");
         }
         if (actionFactory.isPrintButtonVisible()) {
-            sb.append("Imprimir, ");
+            sb.append(translator.getTranslation(CoreApplicationTranslator.ACTION.PRINT)).append(", ");
         }
         if (actionFactory.isFilterButtonVisible()) {
-            sb.append("Filtrar, ");
+            sb.append(translator.getTranslation(CoreApplicationTranslator.ACTION.FILTER)).append(", ");
         }
         if (sb.length() > 2) {
             sb.setLength(sb.length() - 2);

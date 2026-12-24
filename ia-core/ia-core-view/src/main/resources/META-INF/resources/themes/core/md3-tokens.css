@@ -205,6 +205,23 @@ html[theme~="dark"] {
 }
 
 /* ============================================
+   SPACE TOKENS (4dp grid)
+   Escala de espaço do tema MD3 sobre a grade de 4dp do Material.
+   Consumida pelos utilitários e componentes MD3; quando o MD3 está
+   inativo, o bridge espelha o Lumo.
+   ============================================ */
+:root {
+  --md3-spacing-base: 4px;
+  --md3-spacing-xxs: 4px;
+  --md3-spacing-xs: 8px;
+  --md3-spacing-s: 12px;
+  --md3-spacing-m: 16px;
+  --md3-spacing-l: 24px;
+  --md3-spacing-xl: 32px;
+  --md3-spacing-xxl: 48px;
+}
+
+/* ============================================
    ELEVATION TOKENS (Tonal + Shadow Hybrid)
    ============================================ */
 :root {

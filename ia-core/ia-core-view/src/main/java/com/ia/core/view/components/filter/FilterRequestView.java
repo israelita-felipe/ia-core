@@ -196,9 +196,7 @@ public class FilterRequestView
     layout.setAlignItems(Alignment.BASELINE);
     layout.setFlexWrap(FlexWrap.WRAP);
     createWrappers(layout);
-    layout.getStyle().setPadding("var(--lumo-space-s)");
-    layout.getStyle().setBorder("1px solid var(--lumo-contrast-20pct)");
-    layout.getStyle().setBorderRadius("5px");
+    layout.addClassName("filter-request-layout");
     add(layout);
     bindNegacao();
     bindField();

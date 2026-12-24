@@ -62,13 +62,6 @@ public class Md3ThemeStrategy implements ThemeStrategy {
 
     @Override
     public Map<String, String> getTokens() {
-        Map<String, String> tokens = new LinkedHashMap<>();
-        tokens.put("--md-sys-color-primary", "#6750A4");
-        tokens.put("--md-sys-color-on-primary", "#FFFFFF");
-        tokens.put("--md-sys-color-surface", "#FFFBFE");
-        tokens.put("--md-sys-color-on-surface", "#1C1B1F");
-        tokens.put("--md3-shape-small", "8px");
-        tokens.put("--md3-shape-medium", "12px");
-        return tokens;
+        return Md3TokenRegistry.defaultTokens(false);
     }
 }

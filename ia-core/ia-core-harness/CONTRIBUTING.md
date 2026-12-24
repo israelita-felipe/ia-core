@@ -8,6 +8,7 @@ Obrigado por considerar contribuir para o projeto IA Core! Este documento fornec
 - [Começando](#começando)
 - [Processo de Contribuição](#processo-de-contribuição)
 - [Padrões de Código](#padrões-de-código)
+- [Checklist de View](#checklist-de-view)
 - [Convenções de Commit](#convenções-de-commit)
 - [Testes](#testes)
 - [Documentação](#documentação)
@@ -200,6 +201,92 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import com.ia.core.llm.model.comando.ComandoSistema;
 import com.ia.core.service.repository.BaseEntityRepository;
 ```
+
+## Checklist de View
+
+Antes de abrir um PR que toca qualquer módulo `ia-core-*-view`, percorra o
+checklist abaixo. O padrão completo está em
+[`docs/design-system/README.md`](docs/design-system/README.md); as regras vêm de
+UC-085, RN-VIEW-001 (VIW_001 a VIW_025) e dos ADRs 003, 056, 057, 099, 100, 101 e
+105.
+
+### Tokens e tema
+
+- [ ] Uso apenas tokens semânticos `--ia-*`; nenhuma cor, fonte, espaço, raio,
+      sombra ou duração literal na view ([tokens.md](docs/design-system/tokens.md)).
+- [ ] Nenhum valor de token duplicado em Java: o CSS (`ia-tokens.css`) é a fonte
+      executável e `Md3TokenRegistry`/`ViewSizeTokens` leem dele.
+- [ ] O tema funciona em **Lumo (padrão)** e **MD3 (suportado)**, nas aparências
+      clara e escura ([md3.md](docs/design-system/md3.md)).
+- [ ] Token novo: entrada em `ia-tokens.css`, em `spec/tokens.json` e em
+      `tokens.md`, vinculada a UC/RN/TC.
+
+### Componentes e variantes
+
+- [ ] O componente está no catálogo gratuito
+      ([components.md](docs/design-system/components.md) e
+      `spec/components.yaml`); nenhum componente Pro e nenhuma dependência
+      TestBench.
+- [ ] O componente é criado por `Has*Creator`/fábrica; nenhuma view concreta
+      instancia componente Vaadin diretamente ([components.md](docs/design-system/components.md) R-05).
+- [ ] A intenção semântica usa `ViewVariant`/`HasViewVariants`; nenhum `LUMO_*`
+      em classe compartilhada.
+
+### Estilo, i18n e direcionalidade
+
+- [ ] A view segue a anatomia padrão: **página** = toolbar + filtro + lista +
+      editor; **formulário** = `FormLayout` com `ResponsiveStep`; **diálogo** =
+      `DialogHeaderBar` + conteúdo + rodapé de ações (D-08).
+- [ ] Nenhum estilo inline (`getStyle().set(...)`): as classes estão em
+      `themes/core/*.css` ([ADR-056](docs/architecture/decisions/)).
+- [ ] Propriedades lógicas (`margin-inline-*`, `padding-inline-*`,
+      `inset-inline-*`, `text-align: start/end`) e renderização verificada com
+      `dir="rtl"`.
+- [ ] Todo texto visível (label, help, placeholder, mensagem, descrição de ação)
+      vem do Translator; nenhuma string literal de UI
+      ([ADR-003](docs/architecture/decisions/)).
+
+### Abas
+
+- [ ] No máximo **2 níveis de abas de conteúdo** por jornada; toolbar não conta
+      como nível ([tabs.md](docs/design-system/tabs.md) A-01).
+- [ ] Um eixo por nível, no máximo 7 abas, conteúdo crítico na primeira aba
+      (A-02, A-04, A-05).
+- [ ] Toolbar de ações única por página, com variante própria (`ia-toolbar-tabs`)
+      e sem campos de formulário (A-03).
+- [ ] Rótulos de 1-2 palavras via Translator, sem caixa alta, ícone só com texto
+      (A-10).
+- [ ] Lazy-load do conteúdo pesado e seleção preservada (A-11).
+- [ ] Abaixo de 640 px: scroll horizontal e aninhamento substituído por
+      Accordion/Details (A-09).
+
+### Responsividade
+
+- [ ] Breakpoints canônicos 640/768/1024/1440 de `IFormView.ScreenSize`; nenhum
+      480/720/1080 ([responsividade.md](docs/design-system/responsividade.md) B-01).
+- [ ] `FormLayout` progressivo 1/2/4/6/6; nenhum override para uma única etapa
+      (B-03).
+- [ ] Larguras fluidas (`clamp()`/`min()`/`max()`); nenhuma largura fixa que
+      cause overflow em 320 px (B-04).
+- [ ] Container queries para componente embutido (B-05) e alvo de toque de no
+      mínimo 24x24 px (B-06).
+- [ ] Matriz validada: 320/360/640/768/1024/1440 px + 200% de zoom + `dir="rtl"`
+      (B-11), com a declaração de responsividade da view preenchida (B-12).
+
+### Gates e testes
+
+- [ ] `./mvnw -o -pl <módulo> -Pview-conformance verify` passa (validadores no
+      build, falhando em ERROR).
+- [ ] `python3 scripts/validate_tokens.py` e
+      `python3 scripts/validate_design_spec.py` passam (no `ia-core-harness`).
+- [ ] Testes de view com **Browserless Testing** (gratuito); TestBench não é
+      dependência obrigatória.
+- [ ] Gate de acessibilidade WCAG 2.2 AA (axe-core/checker oficial) verde e
+      revisão manual de teclado e leitor de tela registrada.
+- [ ] `components.md`/`spec` atualizados quando um componente ou token muda, e
+      o relatório de drift sem componente fora do catálogo ou token órfão.
+- [ ] Documentação e rastreabilidade: a spec de `docs/ui/` declara a
+      responsividade da view e o UC/RN/TC da mudança estão vinculados.
 
 ## Convenções de Commit
 

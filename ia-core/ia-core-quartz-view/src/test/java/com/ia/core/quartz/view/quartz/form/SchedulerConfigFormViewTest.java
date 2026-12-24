@@ -3,7 +3,13 @@ package com.ia.core.quartz.view.quartz.form;
 import com.ia.core.quartz.service.model.scheduler.dto.SchedulerConfigDTO;
 import com.ia.core.quartz.view.QuartzVaadinViewTestBase;
 import com.ia.core.quartz.view.quartz.QuartzManager;
+import com.ia.core.quartz.view.quartz.triggers.page.SchedulerConfigTriggerCollectionPageView;
+import com.ia.core.view.components.page.PageView;
+import com.ia.core.view.properties.IaTabSheet;
 import com.vaadin.flow.component.UI;
+import com.vaadin.flow.component.html.H3;
+import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
+import com.vaadin.flow.component.tabs.TabSheet;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -78,5 +84,36 @@ class SchedulerConfigFormViewTest extends QuartzVaadinViewTestBase {
     standalone.setModel(null);
 
     assertThat(standalone.getModel()).isNull();
+  }
+
+  @Test
+  @DisplayName("a única TabSheet é a de periodicidade, com um eixo e a principal primeiro")
+  void deveTerSomenteAbasDePeriodicidade() {
+    var sheets = descendantsOf(view, TabSheet.class);
+
+    assertThat(sheets).hasSize(1);
+    IaTabSheet sheet = (IaTabSheet) sheets.get(0);
+    assertThat(sheet.getTabCount()).isEqualTo(3);
+    assertThat(sheet.getSelectedKey()).contains("basic");
+  }
+
+  @Test
+  @DisplayName("triggers usam barra de ações simples em vez de segunda toolbar")
+  void triggersDevemUsarBarraDeAcoesSimples() {
+    assertThat(descendantsOf(view, SchedulerConfigTriggerCollectionPageView.class))
+        .hasSize(1);
+    assertThat(descendantsOf(view, TabSheet.class)).hasSize(1);
+    assertThat(descendantsOf(view, HorizontalLayout.class))
+        .anyMatch(bar -> bar.getClassNames()
+            .contains(PageView.INLINE_ACTION_BAR_CSS_CLASS));
+  }
+
+  @Test
+  @DisplayName("seções identificam job, triggers e periodicidade")
+  void secoesDevemIdentificarConteudos() {
+    assertThat(descendantsOf(view, H3.class))
+        .extracting(H3::getText)
+        .containsExactly("quartz.job", "scheduler.config.trigger.tab",
+                         "periodicidade");
   }
 }

@@ -14,6 +14,12 @@ import com.ia.core.security.view.role.privilege.page.RolePrivilegePageView;
 import com.ia.core.security.view.support.SecurityViewTestSupport;
 import com.ia.core.security.view.user.UserManager;
 import com.ia.core.service.dto.request.SearchRequestDTO;
+import com.ia.core.view.components.page.PageView;
+import com.ia.core.view.properties.IaTabSheet;
+import com.ia.core.view.properties.TabSheetLevel;
+import com.vaadin.flow.component.Component;
+import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
+import com.vaadin.flow.component.tabs.TabSheet;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -98,6 +104,52 @@ class RolePageViewTest extends SecurityViewTestSupport {
     RolePrivilegePageView privilegePage = formView.createPrivilegesField("privilégios", "ajuda",
         formViewModel.getRolePrivilegePageViewModel());
     assertThat(privilegePage).isNotNull();
+  }
+
+  @Test
+  @DisplayName("formulário de papel tem uma única TabSheet, com identificação primeiro")
+  void formularioDeveTerAbasConformes() {
+    RoleFormView formView = novoFormulario();
+
+    var sheets = descendantsOf(formView, TabSheet.class);
+
+    assertThat(sheets).hasSize(1);
+    IaTabSheet sheet = (IaTabSheet) sheets.get(0);
+    assertThat(sheet.getLevel()).isEqualTo(TabSheetLevel.CONTAINER);
+    assertThat(sheet.getTabCount()).isEqualTo(3);
+    assertThat(sheet.getSelectedKey()).contains("role");
+  }
+
+  @Test
+  @DisplayName("aba de privilégios carrega sob demanda e sem toolbar aninhada")
+  void abaDePrivilegiosDeveSerLazyESemToolbar() {
+    RoleFormView formView = novoFormulario();
+    IaTabSheet sheet = (IaTabSheet) descendantsOf(formView, TabSheet.class).get(0);
+    assertThat(descendantsOf(formView, RolePrivilegePageView.class)).isEmpty();
+
+    sheet.setSelectedTab(sheet.getTabAt(1));
+    Component privilegesTab = sheet.getComponent(sheet.getTabAt(1));
+
+    assertThat(descendantsOf(privilegesTab, RolePrivilegePageView.class))
+        .hasSize(1);
+    assertThat(descendantsOf(privilegesTab, TabSheet.class)).isEmpty();
+    assertThat(descendantsOf(privilegesTab, HorizontalLayout.class))
+        .anyMatch(bar -> bar.getClassNames()
+            .contains(PageView.INLINE_ACTION_BAR_CSS_CLASS));
+  }
+
+  /**
+   * Cria o formulário de papel com o modelo mínimo.
+   *
+   * @return formulário adicionado à UI
+   */
+  private RoleFormView novoFormulario() {
+    RoleFormViewModel formViewModel = new RoleFormViewModel(
+        new RoleFormViewModelConfig(false, userManager, privilegeManager));
+    formViewModel.setModel(RoleDTO.builder().name("papel").build());
+    RoleFormView formView = new RoleFormView(formViewModel, viewFactory);
+    addToUI(formView);
+    return formView;
   }
 
   @Test

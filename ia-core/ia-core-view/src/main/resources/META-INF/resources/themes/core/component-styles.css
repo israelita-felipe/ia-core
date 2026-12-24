@@ -12,11 +12,11 @@
 }
 
 .text-right {
-    text-align: right;
+    text-align: end;
 }
 
 .text-left {
-    text-align: left;
+    text-align: start;
 }
 
 .text-muted {
@@ -48,6 +48,7 @@
 }
 
 /* Spacing utilities */
+.m-2xs { margin: 2px; }
 .mt-0 { margin-top: 0; }
 .mt-s { margin-top: var(--lumo-space-s); }
 .mt-m { margin-top: var(--lumo-space-m); }
@@ -117,8 +118,8 @@
 .border { border: 1px solid var(--lumo-contrast-20pct); }
 .border-t { border-top: 1px solid var(--lumo-contrast-20pct); }
 .border-b { border-bottom: 1px solid var(--lumo-contrast-20pct); }
-.border-l { border-left: 1px solid var(--lumo-contrast-20pct); }
-.border-r { border-right: 1px solid var(--lumo-contrast-20pct); }
+.border-l { border-inline-start: 1px solid var(--lumo-contrast-20pct); }
+.border-r { border-inline-end: 1px solid var(--lumo-contrast-20pct); }
 .border-none { border: none; }
 
 /* Rounded utilities */
@@ -188,4 +189,45 @@ vaadin-dialog-overlay::part(dialog) {
         animation-duration: 0.01ms !important;
         transition-duration: 0.01ms !important;
     }
+}
+
+/* ============================================
+   Variantes semânticas de view (ViewVariant)
+   ============================================
+
+   Contrato estável: a classe .ia-variant-* é aplicada em ambos os temas
+   (Lumo e MD3) por HasViewVariants e expõe as cores da intenção pela
+   camada --ia-*, que resolve por tema e aparência (clara/escura) em
+   ia-tokens.css. O CSS específico de componente consome estas
+   propriedades; quando o tema não tem variante nativa, a classe é o
+   único estilo semântico (fallback documentado em ViewVariant). */
+
+.ia-variant-error {
+    --ia-variant-color: var(--ia-color-error);
+    --ia-variant-contrast-color: var(--ia-color-on-error);
+}
+
+.ia-variant-success {
+    --ia-variant-color: var(--ia-color-success);
+    --ia-variant-contrast-color: var(--ia-color-on-success);
+}
+
+.ia-variant-warning {
+    --ia-variant-color: var(--ia-color-warning);
+    --ia-variant-contrast-color: var(--ia-color-on-warning);
+}
+
+.ia-variant-info {
+    --ia-variant-color: var(--ia-color-info);
+    --ia-variant-contrast-color: var(--ia-color-on-info);
+}
+
+.ia-variant-primary {
+    --ia-variant-color: var(--ia-color-primary);
+    --ia-variant-contrast-color: var(--ia-color-on-primary);
+}
+
+.ia-variant-contrast {
+    --ia-variant-color: var(--ia-color-text);
+    --ia-variant-contrast-color: var(--ia-color-surface);
 }

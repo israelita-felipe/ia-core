@@ -16,13 +16,14 @@ import com.ia.core.view.components.form.FormView;
 import com.ia.core.view.components.form.viewModel.IFormViewModel;
 import com.ia.core.view.manager.DefaultBaseManager;
 import com.ia.core.view.help.dialog.HelpDialogViewFactory;
+import com.ia.core.view.properties.IaTabSheet;
 import com.ia.core.view.utils.DataProviderFactory;
 import com.ia.core.view.utils.ReportUtils;
 import com.vaadin.flow.component.ItemLabelGenerator;
 import com.vaadin.flow.component.checkbox.CheckboxGroup;
 import com.vaadin.flow.component.checkbox.CheckboxGroupVariant;
+import com.vaadin.flow.component.formlayout.FormLayout;
 import com.vaadin.flow.component.icon.VaadinIcon;
-import com.vaadin.flow.component.tabs.TabSheet;
 import com.vaadin.flow.component.textfield.TextField;
 
 /**
@@ -34,8 +35,14 @@ public class RoleFormView
   extends FormView<RoleDTO> {
   /** Serial UID */
   private static final long serialVersionUID = -1605967534164418961L;
+  /** Chave da aba de identificação */
+  static final String IDENTIFICATION_TAB = "role";
+  /** Chave da aba da coleção de privilégios */
+  static final String PRIVILEGES_TAB = "privileges";
+  /** Chave da aba da coleção de usuários */
+  static final String USERS_TAB = "users";
   /** Tab principal */
-  private TabSheet tabSheet;
+  private IaTabSheet tabSheet;
 
   /**
    * @param viewModel View Model do formulário
@@ -47,25 +54,46 @@ public class RoleFormView
   @Override
   public void createLayout() {
     super.createLayout();
-    bind("name", createNameField($(RoleTranslator.ROLE),
+    this.tabSheet = createTabSheet();
+    IaTabSheet sheet = this.tabSheet;
+
+    FormLayout identification = createFormLayout();
+    bind("name", createNameField(identification, $(RoleTranslator.ROLE),
                                  $(RoleTranslator.HELP.ROLE)));
-    add(this.tabSheet = createTabSheet(), 6);
-    createPrivilegesField($(PrivilegeTranslator.PRIVILEGE),
-                          $(PrivilegeTranslator.HELP.PRIVILEGE),
-                          getViewModel().getRolePrivilegePageViewModel());
-    bind("users",
-         createUsersField($(UserTranslator.USER), UserDTO::toString,
-                          getViewModel().getConfig().getUserService()));
+    sheet.addTab(IDENTIFICATION_TAB,
+                 createTab(VaadinIcon.FILE.create(), $(RoleTranslator.ROLE)),
+                 identification);
+
+    createLazyTab(sheet, PRIVILEGES_TAB, VaadinIcon.KEY.create(),
+                  $(PrivilegeTranslator.PRIVILEGE),
+                  () -> createPrivilegesField($(PrivilegeTranslator.PRIVILEGE),
+                                              $(PrivilegeTranslator.HELP.PRIVILEGE),
+                                              getViewModel().getRolePrivilegePageViewModel()));
+    createLazyTab(sheet, USERS_TAB, VaadinIcon.USER.create(),
+                  $(UserTranslator.USER),
+                  () -> {
+                    CheckboxGroup<UserDTO> field =
+                      createUsersField($(UserTranslator.USER), UserDTO::toString,
+                                       getViewModel().getConfig()
+                                           .getUserService());
+                    bind("users", field);
+                    if (getViewModel().isReadOnly()) {
+                      field.setReadOnly(true);
+                    }
+                    return field;
+                  });
+    add(sheet, 6);
   }
 
   /**
-   * @param label Título do campo
-   * @param help  Ajuda do campo
+   * @param layout layout da aba de identificação
+   * @param label  Título do campo
+   * @param help   Ajuda do campo
    * @return {@link TextField}
    */
-  public TextField createNameField(String label, String help) {
+  public TextField createNameField(FormLayout layout, String label, String help) {
     TextField field = createTextField(label, help);
-    add(field, 6);
+    layout.add(field, 6);
     return field;
   }
 
@@ -88,7 +116,6 @@ public class RoleFormView
                 new ReportUtils(new FrameDialogViewFactory())));
     field.setLabel(label);
     setHelp(field, help);
-    createTab(tabSheet, VaadinIcon.KEY.create(), label, field);
     return field;
   }
 
@@ -108,7 +135,6 @@ public class RoleFormView
         .withConfigurableFilter());
     field.setItemLabelGenerator(labelGenerator);
     field.addThemeVariants(CheckboxGroupVariant.LUMO_VERTICAL);
-    createTab(tabSheet, VaadinIcon.USER.create(), label, field);
     return field;
   }
 

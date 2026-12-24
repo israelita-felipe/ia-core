@@ -15,6 +15,7 @@ import com.ia.core.view.components.list.IListView;
 import com.ia.core.view.components.list.viewModel.IListViewModel;
 import com.ia.core.view.components.page.PageView;
 import com.ia.core.view.components.page.viewModel.IPageViewModel.PageAction;
+import com.ia.core.view.components.properties.HasComboBoxCreator;
 import com.ia.core.view.utils.DataProviderFactory;
 import com.vaadin.flow.component.combobox.ComboBox;
 import com.vaadin.flow.component.confirmdialog.ConfirmDialog;
@@ -33,7 +34,8 @@ import com.ia.core.view.components.dialog.factory.ViewFactory;
  * @since 1.0.0
  */
 
-public class ModeloMensagemPageView extends PageView<ModeloMensagemDTO> {
+public class ModeloMensagemPageView extends PageView<ModeloMensagemDTO>
+    implements HasComboBoxCreator {
   public static final String ROUTE = "modelo-mensagem";
 
   public ModeloMensagemPageView(ModeloMensagemPageViewModel viewModel,
@@ -117,8 +119,9 @@ public class ModeloMensagemPageView extends PageView<ModeloMensagemDTO> {
 
     GrupoContatoManager grupoContatoManager = getGrupoContatoManager();
 
-    ComboBox<GrupoContatoDTO> grupoComboBox = new ComboBox<>();
-    grupoComboBox.setLabel($(getGrupoContatoManager().getFunctionalityTypeName() + ".nome"));
+    ComboBox<GrupoContatoDTO> grupoComboBox =
+        createComboBox($(getGrupoContatoManager().getFunctionalityTypeName() + ".nome"),
+                       null);
     grupoComboBox.setPlaceholder($(getGrupoContatoManager().getFunctionalityTypeName() + ".selecione"));
     grupoComboBox.setItems(DataProviderFactory.createBaseDataProviderFromManager(grupoContatoManager, GrupoContatoDTO.propertyFilters()));
     grupoComboBox.setItemLabelGenerator(GrupoContatoDTO::getNome);
@@ -152,8 +155,9 @@ public class ModeloMensagemPageView extends PageView<ModeloMensagemDTO> {
 
     ContatoMensagemManager contatoMensagemManager = getContatoMensagemManager();
 
-    ComboBox<ContatoMensagemDTO> contatoComboBox = new ComboBox<>();
-    contatoComboBox.setLabel($(contatoMensagemManager.getFunctionalityTypeName() + ".nome"));
+    ComboBox<ContatoMensagemDTO> contatoComboBox =
+        createComboBox($(contatoMensagemManager.getFunctionalityTypeName() + ".nome"),
+                       null);
     contatoComboBox.setPlaceholder($(contatoMensagemManager.getFunctionalityTypeName() + ".selecione"));
     contatoComboBox.setItems(DataProviderFactory.createBaseDataProviderFromManager(contatoMensagemManager,ContatoMensagemDTO.propertyFilters()));
     contatoComboBox.setItemLabelGenerator(ContatoMensagemDTO::getNome);

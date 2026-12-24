@@ -150,10 +150,12 @@
 ## Configuração de Teste
 
 ### Dependências Necessárias
-- Selenium WebDriver
-- ChromeDriver (em modo headless)
-- Spring Boot Test
-- Vaadin TestBench
+- Vaadin Browserless Testing (`browserless-test-junit6`, gratuito) - ADR-105
+- JUnit 5
+- Playwright for Java apenas para E2E real de navegador (não há suíte hoje)
+
+> Migração de TestBench/Selenium concluída em T-044 (OQ-VIEW-002). Mapa
+> antes/depois: `ia-core-view/TESTBENCH_MIGRATION_MAP.md`.
 
 ### Execução
 ```bash
@@ -163,6 +165,10 @@ mvn test -Dtest=HelpDialogAccessibilityE2eTest
 mvn test -Dtest=HelpKeyboardNavigationE2eTest
 mvn test -Dtest=HelpHighContrastE2eTest
 ```
+
+Os casos que dependem de navegador real (ordem de Tab, Escape, focus trap,
+estilos computados) estão mapeados para Playwright no
+`TESTBENCH_MIGRATION_MAP.md`; os demais rodam no Browserless.
 
 ## Referências
 - [WCAG 2.2 Guidelines](https://www.w3.org/TR/WCAG22/)

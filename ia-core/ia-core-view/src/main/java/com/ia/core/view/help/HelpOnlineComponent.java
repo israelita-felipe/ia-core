@@ -72,7 +72,9 @@ public class HelpOnlineComponent extends Button implements HasTranslator {
   }
 
   private void initComponent() {
-    addThemeVariants(ButtonVariant.LUMO_SMALL, ButtonVariant.LUMO_TERTIARY);
+    // Variantes estruturais agnósticas de tema (Vaadin 25): tamanho e ênfase
+    // sem constante específica de tema.
+    addThemeVariants(ButtonVariant.SMALL, ButtonVariant.TERTIARY);
     getElement().setAttribute("aria-label", "Ajuda");
     // WCAG 2.2: aria-expanded reflete o estado do diálogo
     getElement().setAttribute("aria-expanded", "false");

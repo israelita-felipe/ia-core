@@ -17,17 +17,7 @@
 			<artifactId>ia-core-service-model-test</artifactId>
 			<version>${project.version}</version>
 		</dependency>
-    <!-- Vaadin TestBench para testes E2E (ADR-039) -->
-    <dependency>
-      <groupId>com.vaadin</groupId>
-      <artifactId>vaadin-testbench-junit5</artifactId>
-      <version>${vaadin.version}</version>
-    </dependency>
-    <dependency>
-      <groupId>org.seleniumhq.selenium</groupId>
-      <artifactId>selenium-java</artifactId>
-    </dependency>
-    <!-- Spring Boot Autoconfigure for E2E test application -->
+    <!-- Spring Boot Autoconfigure for test support classes -->
     <dependency>
       <groupId>org.springframework.boot</groupId>
       <artifactId>spring-boot-autoconfigure</artifactId>
@@ -35,11 +25,6 @@
     <dependency>
       <groupId>org.springframework.boot</groupId>
       <artifactId>spring-boot-test</artifactId>
-    </dependency>
-    <dependency>
-      <groupId>com.vaadin</groupId>
-      <artifactId>vaadin-testbench</artifactId>
-      <version>5.2.0</version>
     </dependency>
     <dependency>
       <groupId>com.vaadin</groupId>

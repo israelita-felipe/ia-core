@@ -1,5 +1,8 @@
 package com.ia.core.quartz.view.periodicidade.form;
 
+import com.ia.core.service.translator.CoreApplicationTranslator;
+import com.ia.core.view.components.properties.HasButtonCreator;
+import com.ia.core.view.components.properties.HasTextFieldCreator;
 import com.ia.core.view.components.properties.HasTranslator;
 import com.vaadin.flow.component.Component;
 import com.vaadin.flow.component.HasComponents;
@@ -28,12 +31,12 @@ import java.util.stream.Collectors;
 @Tag("integer-set-field")
 public class IntegerSetView
   extends CustomField<Set<Integer>>
-  implements HasTranslator {
+  implements HasTranslator, HasTextFieldCreator, HasButtonCreator {
 
   private static final long serialVersionUID = 1L;
 
   private final FlexLayout container = new FlexLayout();
-  private final TextField numberField = new TextField();
+  private final TextField numberField = createTextField(null, null);
 
   private Integer minValue;
   private Integer maxValue;
@@ -164,10 +167,11 @@ public class IntegerSetView
     chip.add(numberLabel);
 
     if (!isReadOnly()) {
-      Button removeButton = new Button(VaadinIcon.CLOSE.create());
+      Button removeButton = createIconButton(
+          $(CoreApplicationTranslator.ACTION.DELETE), null,
+          VaadinIcon.CLOSE.create(), ButtonVariant.LUMO_SMALL);
       removeButton.getElement()
           .setAttribute("style", "margin-left: 4px; padding: 0 4px;");
-      removeButton.addThemeVariants(ButtonVariant.LUMO_SMALL);
 
       removeButton.addClickListener(e -> {
         if (numbers != null) {

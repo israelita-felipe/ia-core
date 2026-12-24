@@ -1,0 +1,971 @@
+# Design spec - catálogo de componentes da camada view (legível por máquina)
+#
+# Fonte canônica legível por máquina do catálogo documentado em
+# docs/design-system/components.md. O documento em prosa continua sendo a
+# explicação para humanos; este arquivo é consumido por
+# scripts/validate_design_spec.py, pelo relatório de drift (T-045) e por agentes.
+#
+# Regras (VIW_015, R-01 a R-14 do components.md):
+#   - tier free: componente aprovado, com fábrica/creator ou justificativa.
+#   - tier pro: NUNCA aprovado (approved: false) e sempre com alternativa gratuita.
+#   - Todo tipo Vaadin instanciado no código deve resolver para uma entrada free
+#     (ou para um tipo listado em non_components).
+#   - Todo componente novo exige entrada aqui e em components.md.
+
+version: "1.0"
+source: docs/design-system/components.md
+governance:
+  use_case: UC-085
+  business_rule: RN-VIEW-001
+  test_case: TC-CDU085-017
+  change: ia-core-view-ui-standardization
+  task: T-025
+
+# Tipos do Vaadin (ou do ia-core) que não são componentes visuais e não exigem
+# entrada própria: interfaces, eventos, variantes, enums, anotações, mixins,
+# tipos de dados e classes infraestruturais (components.md §7.3).
+non_components:
+  - Component
+  - ComponentUtil
+  - ComponentEventListener
+  - UI
+  - Page
+  - Receiver
+  - Focusable
+  - ClickEvent
+  - KeyDownEvent
+  - ItemClickEvent
+  - ButtonVariant
+  - NotificationVariant
+  - CheckboxGroupVariant
+  - DialogVariant
+  - GridVariant
+  - AvatarVariant
+  - GridSortOrder
+  - Unit
+  - Tag
+  - JsModule
+  - NpmPackage
+  - ThemableLayout
+  - HasAllowedCharPattern
+  - GridDataView
+  - GridLazyDataView
+  - GridListDataView
+
+components:
+  # --- 3.1 Entrada de dados -------------------------------------------------
+  - id: text-field
+    name: TextField
+    category: data-entry
+    tier: free
+    approved: true
+    types: [TextField]
+    factory_status: E
+    factory: "HasTextFieldCreator.createTextField(label, help) (também createInteiroTextField, createNumeroTextField, createValorMonetarioTextField)"
+    purpose: "Texto curto, busca, filtro, código, telefone"
+    accessibility: "Label sempre visível (nunca placeholder como label); help via setHelp; erro do Binder anunciado; teclado nativo"
+    avoid_when: "Texto longo (TextArea), senha (PasswordField), rich text (RichTextArea)"
+
+  - id: text-area
+    name: TextArea
+    category: data-entry
+    tier: free
+    approved: true
+    types: [TextArea]
+    factory_status: E
+    factory: "HasTextAreaCreator.createTextArea(label, help)"
+    purpose: "Texto longo multilinha"
+    accessibility: "Label; limite de caracteres e contador; resize; erro anunciado"
+    avoid_when: "Rich text (RichTextArea); texto curto em formulário denso"
+
+  - id: rich-text-area
+    name: RichTextArea (ia-core)
+    category: data-entry
+    tier: free
+    approved: true
+    types: [RichTextArea]
+    factory_status: E
+    factory: "HasTextAreaCreator.createRichTextArea(label, help)"
+    purpose: "Texto rico/HTML em formulário"
+    accessibility: "Toolbar acessível por teclado; conteúdo não pode depender só de formatação visual; sanitizar antes de exibir"
+    avoid_when: "Conteúdo exibido como texto puro (risco de XSS); HTML estrutural da própria view"
+
+  - id: password-field
+    name: PasswordField
+    category: data-entry
+    tier: free
+    approved: true
+    types: [PasswordField]
+    factory_status: E
+    factory: "HasPasswordCreator.createPasswordField(label, help)"
+    purpose: "Senha e segredo"
+    accessibility: "Label; valor nunca logado; revelação opcional com botão nomeado; autocomplete apropriado"
+    avoid_when: "Dado sensível apenas exibido (mascarar na listagem, VIW_012/LGPD); valor que precisa ser lido"
+
+  - id: email-field
+    name: EmailField
+    category: data-entry
+    tier: free
+    approved: true
+    types: [EmailField]
+    factory_status: D
+    factory: "extensão de HasTextFieldCreator (a definir)"
+    purpose: "Endereço de e-mail"
+    accessibility: "type=email melhora o teclado mobile; validação anunciada"
+    avoid_when: "E-mail como seleção de entidade (ComboBox com DataProvider)"
+
+  - id: number-field
+    name: NumberField
+    category: data-entry
+    tier: free
+    approved: true
+    types: [NumberField]
+    factory_status: E
+    factory: "HasNumberFieldCreator.createNumberField(label, help)"
+    purpose: "Número decimal"
+    accessibility: "Label; min, max e step; mensagem de validação; não confiar no campo para regra de negócio"
+    avoid_when: "Dinheiro (TextField monetário com prefixo) e códigos com zeros à esquerda (TextField)"
+
+  - id: integer-field
+    name: IntegerField
+    category: data-entry
+    tier: free
+    approved: true
+    types: [IntegerField]
+    factory_status: E
+    factory: "HasNumberFieldCreator.createIntegerField(label, help)"
+    purpose: "Número inteiro"
+    accessibility: "Label; limites; mensagem de validação"
+    avoid_when: "Quantidades decimais ou monetárias"
+
+  - id: combo-box
+    name: ComboBox
+    category: data-entry
+    tier: free
+    approved: true
+    types: [ComboBox]
+    factory_status: E
+    factory: "HasComboBoxCreator.createComboBox(...) e createEnumComboBox(...)"
+    purpose: "Seleção com busca ou entidade relacionada"
+    accessibility: "Label; valor anunciado; teclado (setas, Enter, Esc); itemLabelGenerator traduzido"
+    avoid_when: "Conjunto fixo pequeno (Select ou RadioButtonGroup); múltipla escolha (MultiSelectComboBox); centenas de itens sem paginação"
+
+  - id: select
+    name: Select
+    category: data-entry
+    tier: free
+    approved: true
+    types: [Select]
+    factory_status: D
+    factory: "HasSelectCreator (a definir; hoje usar ComboBox)"
+    purpose: "Escolha única simples"
+    accessibility: "Label; teclado nativo; opções traduzidas"
+    avoid_when: "Lista longa que exige busca (ComboBox)"
+
+  - id: multi-select-combo-box
+    name: MultiSelectComboBox
+    category: data-entry
+    tier: free
+    approved: true
+    types: [MultiSelectComboBox]
+    factory_status: D
+    factory: "a definir"
+    purpose: "Múltipla escolha"
+    accessibility: "Label; chips anunciados; teclado"
+    avoid_when: "Poucas opções (CheckboxGroup); quando a ordem importa"
+
+  - id: checkbox
+    name: Checkbox
+    category: data-entry
+    tier: free
+    approved: true
+    types: [Checkbox]
+    factory_status: E
+    factory: "HasCheckBoxCreator.createCheckBoxField(label, help)"
+    purpose: "Booleano"
+    accessibility: "Label associado; não usar só cor; alvo de 24px"
+    avoid_when: "Ação destrutiva (Button + ConfirmDialog); item de menu"
+
+  - id: checkbox-group
+    name: CheckboxGroup
+    category: data-entry
+    tier: free
+    approved: true
+    types: [CheckboxGroup]
+    factory_status: E
+    factory: "HasCheckBoxCreator.createEnumCheckBox(...)"
+    purpose: "Conjunto de opções"
+    accessibility: "Label do grupo; ordem de tabulação; vertical em mobile via ViewVariant"
+    avoid_when: "Mais de ~10 opções (MultiSelectComboBox); escolha exclusiva (RadioButtonGroup)"
+
+  - id: radio-button-group
+    name: RadioButtonGroup
+    category: data-entry
+    tier: free
+    approved: true
+    types: [RadioButtonGroup]
+    factory_status: D
+    factory: "a definir"
+    purpose: "Escolha exclusiva pequena"
+    accessibility: "Label do grupo; setas entre opções; foco visível"
+    avoid_when: "Muitas opções; booleanos independentes"
+
+  - id: date-picker
+    name: DatePicker
+    category: data-entry
+    tier: free
+    approved: true
+    types: [DatePicker]
+    factory_status: E
+    factory: "HasDatePickerCreator.createDatePicker(label, help)"
+    purpose: "Data"
+    accessibility: "i18n de data (DatePickerI18n); formato anunciado; erro do Binder"
+    avoid_when: "Data e hora juntas (DateTimePicker); intervalo (dois campos com validação)"
+
+  - id: date-time-picker
+    name: DateTimePicker
+    category: data-entry
+    tier: free
+    approved: true
+    types: [DateTimePicker]
+    factory_status: E
+    factory: "HasDateTimeCreator.createDateTimePickerField(label, help)"
+    purpose: "Data e hora"
+    accessibility: "i18n; fuso documentado; erro anunciado"
+    avoid_when: "Apenas data (DatePicker) ou apenas hora (TimePicker)"
+
+  - id: time-picker
+    name: TimePicker
+    category: data-entry
+    tier: free
+    approved: true
+    types: [TimePicker]
+    factory_status: E
+    factory: "HasDateTimeCreator.createTimeField(label, help)"
+    purpose: "Hora"
+    accessibility: "Label; step; valor anunciado"
+    avoid_when: "Duração (NumberField); data e hora (DateTimePicker)"
+
+  - id: upload
+    name: Upload
+    category: data-entry
+    tier: free
+    approved: true
+    types: [Upload, UploadI18N]
+    factory_status: E
+    factory: "HasUploaderCreator.createUploadField(label, help, handler) e createUploaderI18N()"
+    purpose: "Anexos"
+    accessibility: "Label; erros i18n; status anunciado; limite de tipo e tamanho"
+    avoid_when: "Download ou visualização (Anchor, IFrame ou FrameDialog)"
+
+  - id: custom-field
+    name: CustomField
+    category: data-entry
+    tier: free
+    approved: true
+    types: [CustomField]
+    factory_status: E
+    factory: "base de HasColorPickerCreator.ColorPicker e usada por FormView; novos campos compostos estendem CustomField"
+    purpose: "Composição de campos"
+    accessibility: "Label do composto; cada subcampo com label; foco gerenciado"
+    avoid_when: "Quando um único componente Vaadin resolve"
+
+  - id: color-picker
+    name: ColorPicker (ia-core)
+    category: data-entry
+    tier: free
+    approved: true
+    types: [ColorPicker]
+    factory_status: E
+    factory: "HasColorPickerCreator.createColorPicker(label, help)"
+    purpose: "Cor hexadecimal"
+    accessibility: "Input type=color + texto; não depender só da prévia; contraste do valor"
+    avoid_when: "Cor como enum ou tema (Select)"
+
+  - id: list-box
+    name: ListBox
+    category: data-entry
+    tier: free
+    approved: true
+    types: [ListBox]
+    factory_status: D
+    factory: "a definir"
+    purpose: "Lista de seleção"
+    accessibility: "Label; teclado; opções traduzidas"
+    avoid_when: "Quando precisa de busca (ComboBox)"
+
+  - id: slider
+    name: Slider
+    category: data-entry
+    tier: free
+    approved: true
+    types: [Slider]
+    factory_status: D
+    factory: "a definir"
+    purpose: "Faixa numérica"
+    accessibility: "Label; valor anunciado; alternativa numérica para precisão"
+    avoid_when: "Valor exato ou obrigatório"
+
+  - id: message-input
+    name: MessageInput
+    category: data-entry
+    tier: free
+    approved: true
+    types: [MessageInput]
+    factory_status: D
+    factory: "a definir"
+    purpose: "Entrada de chat"
+    accessibility: "Label; envio por teclado; anúncio da mensagem"
+    avoid_when: "Formulário comum"
+
+  # --- 3.2.1 Ações e feedback ----------------------------------------------
+  - id: button
+    name: Button
+    category: actions-feedback
+    tier: free
+    approved: true
+    types: [Button]
+    factory_status: E
+    factory: "HasButtonCreator.createButton(label, help); createIconButton(ariaLabel, help, icon)"
+    purpose: "Ação"
+    accessibility: "Texto acessível; ícone sozinho com aria-label; foco visível; alvo de 24px; uma ação primária por contexto"
+    avoid_when: "Navegação (Anchor ou RouterLink); ação destrutiva sem confirmação"
+
+  - id: notification
+    name: Notification
+    category: actions-feedback
+    tier: free
+    approved: true
+    types: [Notification]
+    factory_status: E
+    factory: "HasMessageNotification.show*Message; HasNotificationCreator agnóstica"
+    purpose: "Feedback transitório"
+    accessibility: "Live region; não depender só de cor; erro com tempo suficiente; variante semântica"
+    avoid_when: "Erro de campo (mensagem inline no campo); conteúdo que exige ação (Dialog)"
+
+  - id: progress-bar
+    name: ProgressBar
+    category: actions-feedback
+    tier: free
+    approved: true
+    types: [ProgressBar]
+    factory_status: D
+    factory: "a definir"
+    purpose: "Progresso"
+    accessibility: "Valor anunciado; modo indeterminado quando não mensurável"
+    avoid_when: "Feedback pontual (Notification)"
+
+  - id: tooltip
+    name: Tooltip
+    category: actions-feedback
+    tier: free
+    approved: true
+    types: [Tooltip]
+    factory_status: D
+    factory: "a definir"
+    purpose: "Dica contextual"
+    accessibility: "Nunca conter informação essencial; não para conteúdo interativo; acessível por teclado e foco"
+    avoid_when: "Instrução obrigatória ou erro de validação"
+
+  - id: popover
+    name: Popover
+    category: actions-feedback
+    tier: free
+    approved: true
+    types: [Popover]
+    factory_status: D
+    factory: "a definir"
+    purpose: "Conteúdo flutuante"
+    accessibility: "Foco gerenciado; abrir e fechar por teclado; Esc fecha"
+    avoid_when: "Navegação principal"
+
+  - id: context-menu
+    name: ContextMenu
+    category: actions-feedback
+    tier: free
+    approved: true
+    types: [ContextMenu]
+    factory_status: D
+    factory: "a definir"
+    purpose: "Ações contextuais"
+    accessibility: "Acesso por teclado (Shift+F10); itens nomeados"
+    avoid_when: "Ações primárias escondidas"
+
+  # --- 3.2.2 Dados e listas -------------------------------------------------
+  - id: grid
+    name: Grid
+    category: data-display
+    tier: free
+    approved: true
+    types: [Grid]
+    factory_status: B
+    factory: "ListView e CollectionPageView; HasGridColumnCreator.addColumn(...)"
+    purpose: "Lista tabular"
+    accessibility: "Caption ou aria-label; headers; ordenação anunciada; teclado; mobile com colunas priorizadas ou modo Card"
+    avoid_when: "Lista curta não tabular; formulário de edição (FormView ou diálogo)"
+
+  - id: tree-grid
+    name: TreeGrid
+    category: data-display
+    tier: free
+    approved: true
+    types: [TreeGrid]
+    factory_status: D
+    factory: "a definir"
+    purpose: "Hierarquia em tabela"
+    accessibility: "Expandir e colapsar anunciados; níveis"
+    avoid_when: "Navegação (SideNav); hierarquia de menu"
+
+  - id: virtual-list
+    name: VirtualList
+    category: data-display
+    tier: free
+    approved: true
+    types: [VirtualList]
+    factory_status: D
+    factory: "a definir"
+    purpose: "Lista longa"
+    accessibility: "Item focado anunciado"
+    avoid_when: "Dados paginados do servidor (Grid com lazy data view)"
+
+  - id: scroller
+    name: Scroller
+    category: data-display
+    tier: free
+    approved: true
+    types: [Scroller]
+    factory_status: D
+    factory: "a definir"
+    purpose: "Área rolável"
+    accessibility: "Scroll por teclado; não esconder conteúdo essencial"
+    avoid_when: "Layout de página inteira; substituto de responsividade"
+
+  - id: message-list
+    name: MessageList
+    category: data-display
+    tier: free
+    approved: true
+    types: [MessageList]
+    factory_status: D
+    factory: "a definir"
+    purpose: "Log de mensagens"
+    accessibility: "Ordem cronológica; labels"
+    avoid_when: "Notificações transitórias; conteúdo crítico"
+
+  - id: avatar
+    name: Avatar
+    category: data-display
+    tier: free
+    approved: true
+    types: [Avatar]
+    factory_status: D
+    factory: "a definir (uso direto hoje)"
+    purpose: "Identificação"
+    accessibility: "Decorativo (aria-hidden) se o nome está ao lado; alt com o nome quando sozinho"
+    avoid_when: "Único identificador; imagem sem alt"
+
+  - id: badge
+    name: Badge
+    category: data-display
+    tier: free
+    approved: true
+    types: [Badge]
+    factory_status: E
+    factory: "HasBadgeCreator.createBadge(text, accessibleLabel, help)"
+    purpose: "Status ou contagem"
+    accessibility: "Cor + texto; aria-label com significado; não usar só cor"
+    avoid_when: "Status crítico sem explicação; contagem sem contexto"
+
+  - id: card
+    name: Card
+    category: data-display
+    tier: free
+    approved: true
+    types: [Card]
+    factory_status: D
+    factory: "vaadin-card-flow (dependência disponível)"
+    purpose: "Agrupamento"
+    accessibility: "Título semântico; não usar card para tudo"
+    avoid_when: "Formulários densos; cards aninhados"
+
+  # --- 3.2.3 Navegação e organização ---------------------------------------
+  - id: tabs
+    name: Tabs / Tab
+    category: navigation
+    tier: free
+    approved: true
+    types: [Tabs, Tab]
+    factory_status: D
+    factory: "Tabs (a definir); Tab via HasTabSheetCreator.createTab"
+    purpose: "Barra de abas sem painel"
+    accessibility: "Roles tablist/tab/tabpanel; setas/Home/End; label único; foco visível"
+    avoid_when: "Toolbar de formulário; comparação entre painéis"
+
+  - id: tab-sheet
+    name: TabSheet
+    category: navigation
+    tier: free
+    approved: true
+    types: [TabSheet]
+    factory_status: E
+    factory: "HasTabSheetCreator.createTabSheet() e createTab(...)"
+    purpose: "Abas com painel"
+    accessibility: "Máximo de 2 níveis de conteúdo; 5-7 abas; lazy-load; seleção preservada; scroll horizontal em menos de 640px; aninhamento substituído por Accordion"
+    avoid_when: "Formulário curto (menos de 10 campos, sem coleção); terceiro nível; toolbar que contém formulário"
+
+  - id: accordion
+    name: Accordion
+    category: navigation
+    tier: free
+    approved: true
+    types: [Accordion]
+    factory_status: D
+    factory: "a definir"
+    purpose: "Seções colapsáveis"
+    accessibility: "Cabeçalho botão; estado expandido anunciado"
+    avoid_when: "Conteúdo crítico escondido; primeiro nível de navegação (usar abas ou rota)"
+
+  - id: details
+    name: Details
+    category: navigation
+    tier: free
+    approved: true
+    types: [Details]
+    factory_status: D
+    factory: "uso direto atual em ExceptionDialogViewFactory; migrar para fábrica"
+    purpose: "Disclosure simples"
+    accessibility: "summary textual claro; estado anunciado"
+    avoid_when: "Navegação principal; conteúdo que precisa estar sempre visível"
+
+  - id: menu-bar
+    name: MenuBar
+    category: navigation
+    tier: free
+    approved: true
+    types: [MenuBar]
+    factory_status: D
+    factory: "a definir"
+    purpose: "Menu horizontal"
+    accessibility: "Roles de menu; teclado; itens traduzidos"
+    avoid_when: "Ações de página (toolbar); mobile (usar SideNav)"
+
+  - id: side-nav
+    name: SideNav / SideNavItem
+    category: navigation
+    tier: free
+    approved: true
+    types: [SideNav, SideNavItem]
+    factory_status: B
+    factory: "AbstractMenuLayoutView e SecuredMenuView"
+    purpose: "Navegação lateral"
+    accessibility: "Landmark nav; aria-current; foco visível; itens traduzidos"
+    avoid_when: "Toolbar de ações; abas de conteúdo"
+
+  - id: breadcrumbs
+    name: Breadcrumbs
+    category: navigation
+    tier: free
+    approved: true
+    types: [Breadcrumbs]
+    factory_status: D
+    factory: "a definir"
+    purpose: "Hierarquia de navegação"
+    accessibility: "Landmark; item atual não é link; labels"
+    avoid_when: "Fluxo linear curto; quando o menu já mostra a hierarquia"
+
+  # --- 3.2.4 Diálogos e sobreposições --------------------------------------
+  - id: dialog
+    name: Dialog
+    category: dialogs-overlays
+    tier: free
+    approved: true
+    types: [Dialog]
+    factory_status: B
+    factory: "ViewFactory.information(), .exception(), .help() e .frame()"
+    purpose: "Modal ou conteúdo"
+    accessibility: "Título ou aria-label; foco preso; Esc fecha; botão fechar nomeado; retorno de foco"
+    avoid_when: "Conteúdo permanente; fluxo longo multipassos (usar rota)"
+
+  - id: confirm-dialog
+    name: ConfirmDialog
+    category: dialogs-overlays
+    tier: free
+    approved: true
+    types: [ConfirmDialog]
+    factory_status: B
+    factory: "ViewFactory.confirm().show(action, title, message)"
+    purpose: "Confirmação"
+    accessibility: "Pergunta clara; botões nomeados (não OK); variante de erro para ação destrutiva"
+    avoid_when: "Informação simples (Notification ou InformationDialog); formulário (Dialog + FormView)"
+
+  # --- 3.2.5 Autenticação ---------------------------------------------------
+  - id: login-form
+    name: LoginForm
+    category: authentication
+    tier: free
+    approved: true
+    types: [LoginForm, LoginI18n]
+    factory_status: B
+    factory: "ia-core-security-view"
+    purpose: "Tela de login"
+    accessibility: "Labels automáticos; mensagem de erro; foco no erro; não customizar sem manter a semântica"
+    avoid_when: "Telas internas; formulário genérico"
+
+  # --- 3.3 Layouts ----------------------------------------------------------
+  - id: app-layout
+    name: AppLayout
+    category: layout
+    tier: free
+    approved: true
+    types: [AppLayout, DrawerToggle]
+    factory_status: B
+    factory: "MainLayoutView (createToggle, createNavbar)"
+    purpose: "Shell da aplicação"
+    accessibility: "Landmarks header/nav/main; toggle nomeado; skip link"
+    avoid_when: "Aninhar AppLayout; view sem MainLayout"
+
+  - id: form-layout
+    name: FormLayout
+    category: layout
+    tier: free
+    approved: true
+    types: [FormLayout]
+    factory_status: B
+    factory: "FormView.createFormLayout() e createResponsiveSteps()"
+    purpose: "Formulário responsivo"
+    accessibility: "Ordem de leitura; labels; progressão 1/2/4/6/6 colunas"
+    avoid_when: "Dados tabulares (Grid); layout de página"
+
+  - id: horizontal-layout
+    name: HorizontalLayout
+    category: layout
+    tier: free
+    approved: true
+    types: [HorizontalLayout]
+    factory_status: B
+    factory: "classes base"
+    purpose: "Composição em linha"
+    accessibility: "Contêiner neutro (div): não usar para semântica de seção"
+    avoid_when: "Quando FlexLayout ou FormLayout expressa melhor; estilos inline"
+
+  - id: vertical-layout
+    name: VerticalLayout
+    category: layout
+    tier: free
+    approved: true
+    types: [VerticalLayout]
+    factory_status: B
+    factory: "classes base"
+    purpose: "Composição em coluna"
+    accessibility: "Contêiner neutro (div)"
+    avoid_when: "Quando FormLayout resolve; estilos inline"
+
+  - id: flex-layout
+    name: FlexLayout
+    category: layout
+    tier: free
+    approved: true
+    types: [FlexLayout]
+    factory_status: B
+    factory: "classes base"
+    purpose: "Composição flexível"
+    accessibility: "Contêiner neutro (div)"
+    avoid_when: "Estilo de layout inline; semântica de conteúdo"
+
+  - id: split-layout
+    name: SplitLayout
+    category: layout
+    tier: free
+    approved: true
+    types: [SplitLayout]
+    factory_status: D
+    factory: "a definir"
+    purpose: "Mestre-detalhe simples"
+    accessibility: "Divisor acessível; ordem de foco"
+    avoid_when: "Mobile (MasterDetailLayout); layout complexo"
+
+  - id: master-detail-layout
+    name: MasterDetailLayout
+    category: layout
+    tier: free
+    approved: true
+    types: [MasterDetailLayout]
+    factory_status: D
+    factory: "a definir"
+    purpose: "Mestre-detalhe responsivo"
+    accessibility: "Foco entre painéis; modo empilhado em mobile"
+    avoid_when: "Quando a lista é uma página própria com rota"
+
+  # --- 3.4 Conteúdo, mídia e HTML semântico --------------------------------
+  - id: div
+    name: Div
+    category: content-html
+    tier: free
+    approved: true
+    types: [Div]
+    factory_status: N
+    factory: "nativo"
+    purpose: "Contêiner genérico"
+    accessibility: "Sem papel semântico; não usar para conteúdo interativo"
+    avoid_when: "Onde há componente Vaadin; div clicável"
+
+  - id: span
+    name: Span
+    category: content-html
+    tier: free
+    approved: true
+    types: [Span]
+    factory_status: N
+    factory: "nativo"
+    purpose: "Texto inline"
+    accessibility: "Sem papel semântico"
+    avoid_when: "Bloco de conteúdo"
+
+  - id: headings
+    name: H1 a H6
+    category: content-html
+    tier: free
+    approved: true
+    types: [H1, H2, H3, H4, H5, H6]
+    factory_status: N
+    factory: "nativo"
+    purpose: "Títulos e hierarquia"
+    accessibility: "Hierarquia sem saltos; um H1 por página"
+    avoid_when: "Apenas para estilo visual"
+
+  - id: paragraph
+    name: Paragraph
+    category: content-html
+    tier: free
+    approved: true
+    types: [Paragraph]
+    factory_status: N
+    factory: "nativo"
+    purpose: "Parágrafo"
+    accessibility: "Texto legível"
+    avoid_when: "Espaçador"
+
+  - id: pre
+    name: Pre
+    category: content-html
+    tier: free
+    approved: true
+    types: [Pre]
+    factory_status: N
+    factory: "nativo"
+    purpose: "Código ou stack trace"
+    accessibility: "Monoespaçado; scroll por teclado"
+    avoid_when: "Texto comum"
+
+  - id: hr
+    name: Hr
+    category: content-html
+    tier: free
+    approved: true
+    types: [Hr]
+    factory_status: N
+    factory: "nativo"
+    purpose: "Separador semântico"
+    accessibility: "Separa seções"
+    avoid_when: "Espaçador visual"
+
+  - id: native-label
+    name: NativeLabel
+    category: content-html
+    tier: free
+    approved: true
+    types: [NativeLabel]
+    factory_status: N
+    factory: "nativo (usado por HasTabSheetCreator)"
+    purpose: "Label nativo"
+    accessibility: "Associar ao controle (for/id)"
+    avoid_when: "Quando setLabel do campo resolve"
+
+  - id: input
+    name: Input
+    category: content-html
+    tier: free
+    approved: true
+    types: [Input]
+    factory_status: N
+    factory: "nativo (usado pelo ColorPicker)"
+    purpose: "Input HTML"
+    accessibility: "Label; tipo apropriado"
+    avoid_when: "Novos campos (preferir componente Vaadin)"
+
+  - id: html
+    name: Html
+    category: content-html
+    tier: free
+    approved: true
+    types: [Html]
+    factory_status: N
+    factory: "nativo (HelpDialog)"
+    purpose: "HTML bruto"
+    accessibility: "Sanitizar; semântica correta"
+    avoid_when: "Conteúdo interativo ou não confiável"
+
+  - id: icon
+    name: Icon / VaadinIcon
+    category: content-html
+    tier: free
+    approved: true
+    types: [Icon]
+    factory_status: N
+    factory: "VaadinIcon.X.create()"
+    purpose: "Ícones"
+    accessibility: "aria-hidden se decorativo; ação com ícone vira Button com aria-label"
+    avoid_when: "Ícone sem texto como única navegação"
+
+  - id: image
+    name: Image
+    category: content-html
+    tier: free
+    approved: true
+    types: [Image]
+    factory_status: N
+    factory: "nativo"
+    purpose: "Imagem"
+    accessibility: "alt obrigatório (vazio se decorativa)"
+    avoid_when: "Ícone (Icon)"
+
+  - id: iframe
+    name: IFrame
+    category: content-html
+    tier: free
+    approved: true
+    types: [IFrame]
+    factory_status: N
+    factory: "HTML IFrame ou FrameDialogViewFactory"
+    purpose: "Conteúdo embutido"
+    accessibility: "title obrigatório"
+    avoid_when: "Substituir rota ou navegação"
+
+  - id: anchor
+    name: Anchor
+    category: content-html
+    tier: free
+    approved: true
+    types: [Anchor]
+    factory_status: N
+    factory: "nativo"
+    purpose: "Link externo ou download"
+    accessibility: "Texto do link descritivo"
+    avoid_when: "Ação que não navega (Button)"
+
+  - id: router-link
+    name: RouterLink
+    category: content-html
+    tier: free
+    approved: true
+    types: [RouterLink]
+    factory_status: N
+    factory: "nativo"
+    purpose: "Link de rota interna"
+    accessibility: "Texto descritivo; rota traduzida"
+    avoid_when: "Ação sem navegação"
+
+  - id: markdown
+    name: Markdown
+    category: content-html
+    tier: free
+    approved: true
+    types: [Markdown]
+    factory_status: D
+    factory: "a definir"
+    purpose: "Renderizar Markdown"
+    accessibility: "Sanitizar; headings semânticos"
+    avoid_when: "HTML arbitrário (Html)"
+
+# --- 4. Componentes Pro (nunca aprovados) e alternativas gratuitas ---------
+# tier: pro + approved: false é obrigatório; alternativa gratuita é obrigatória.
+pro_components:
+  - id: charts
+    name: Charts
+    tier: pro
+    approved: false
+    types: [Chart]
+    offers: "Gráficos interativos"
+    alternative: "Relatório Jasper via ReportUtils (estático)"
+    note: "Gráfico em tela não tem add-on aprovado; exige entrada no catálogo e aprovação (R-03)"
+
+  - id: crud
+    name: CRUD
+    tier: pro
+    approved: false
+    types: [Crud]
+    offers: "Tela CRUD pronta"
+    alternative: "PageView + FormView + ListView (+ CollectionPageView)"
+    note: "ADR-101 e ADR-099"
+
+  - id: grid-pro
+    name: Grid Pro
+    tier: pro
+    approved: false
+    types: [GridPro]
+    offers: "Edição inline e filtros avançados"
+    alternative: "Grid com edição via diálogo FormEditorView"
+    note: "A edição acontece no formulário, não na célula"
+
+  - id: dashboard
+    name: Dashboard
+    tier: pro
+    approved: false
+    types: [Dashboard]
+    offers: "Painéis configuráveis"
+    alternative: "FlexLayout ou CSS Grid com Card"
+    note: "Layout responsivo por CSS"
+
+  - id: map
+    name: Map
+    tier: pro
+    approved: false
+    types: [Map]
+    offers: "Mapa interativo"
+    alternative: "Imagem estática; add-on gratuito (ex.: Leaflet) exige aprovação"
+    note: "Nenhum add-on de mapa aprovado hoje"
+
+  - id: rich-text-editor
+    name: Rich Text Editor
+    tier: pro
+    approved: false
+    types: [RichTextEditor]
+    offers: "Editor rico"
+    alternative: "RichTextArea (ia-core) e ckeditor-vaadin"
+    note: "Já disponível no módulo"
+
+  - id: spreadsheet
+    name: Spreadsheet
+    tier: pro
+    approved: false
+    types: [Spreadsheet]
+    offers: "Planilha interativa"
+    alternative: "Leitura/geração de arquivo (Apache POI na camada report) + Upload + download; prévia em Grid"
+    note: "Não editar planilha em tela"
+
+  - id: board
+    name: Board
+    tier: pro
+    approved: false
+    types: [Board]
+    offers: "Kanban"
+    alternative: "SplitLayout ou FlexLayout + Card"
+    note: "Composição gratuita"
+
+  - id: pdf-viewer
+    name: PDF Viewer
+    tier: pro
+    approved: false
+    types: [PdfViewer]
+    offers: "Visualizador de PDF"
+    alternative: "FrameDialogViewFactory (iframe/embedded)"
+    note: "ViewFactory.frame()"
+
+  - id: testbench
+    name: TestBench
+    tier: pro
+    approved: false
+    types: []
+    offers: "E2E com navegador real e licença comercial"
+    alternative: "Browserless Testing e Playwright for Java (E2E)"
+    note: "Remoção na T-044; sem licença válida (OQ-VIEW-002, D-11)"

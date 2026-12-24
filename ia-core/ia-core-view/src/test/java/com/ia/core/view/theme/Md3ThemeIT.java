@@ -104,4 +104,13 @@ class Md3ThemeIT {
         assertNotNull(registry.get("--md3-elevation-1"));
         assertNotNull(registry.get("--md3-motion-short"));
     }
+
+    @Test
+    void shouldLoadDarkTokensInRegistry() {
+        Md3TokenRegistry registry = new Md3TokenRegistry();
+        registry.loadDefaults(true);
+
+        assertEquals("#D0BCFF", registry.get("--md-sys-color-primary"));
+        assertEquals("#381E72", registry.get("--md-sys-color-on-primary"));
+    }
 }

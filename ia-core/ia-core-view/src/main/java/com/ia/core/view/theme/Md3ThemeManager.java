@@ -28,6 +28,7 @@ public class Md3ThemeManager {
         this.ui = ui;
         loadStrategy(currentStrategy);
         state.applyAttributes(ui);
+        syncViewThemeContext();
     }
 
     /**
@@ -72,6 +73,7 @@ public class Md3ThemeManager {
         currentStrategy = strategy;
         loadStrategy(strategy);
         state.applyAttributes(ui);
+        syncViewThemeContext();
     }
 
     /**
@@ -93,14 +95,23 @@ public class Md3ThemeManager {
         }
         this.state = state;
         reapply();
+        syncViewThemeContext();
     }
 
     /**
      * Executa toggle dark mode.
      */
     public void toggleDarkMode() {
-        state = state.toggle();
-        reapply();
+        setState(state.toggle());
+    }
+
+    /**
+     * Sincroniza o tema e a aparência correntes no
+     * {@link ViewThemeContext}, para resolução de variantes agnósticas.
+     */
+    private void syncViewThemeContext() {
+        ViewThemeContext.setTheme(ui, ViewTheme.fromName(currentStrategy.getName()));
+        ViewThemeContext.setAppearance(ui, state);
     }
 
     /**

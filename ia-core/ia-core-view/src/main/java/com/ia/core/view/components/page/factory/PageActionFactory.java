@@ -5,6 +5,7 @@ import com.ia.core.view.components.editor.viewModel.IEditorViewModel;
 import com.ia.core.view.components.page.viewModel.IPageViewModel;
 import com.ia.core.view.components.page.viewModel.IPageViewModel.PageAction;
 import com.ia.core.view.utils.Size;
+import com.ia.core.view.utils.ViewSizeTokens;
 import com.vaadin.flow.component.icon.VaadinIcon;
 
 import java.io.Serializable;
@@ -183,19 +184,19 @@ public class PageActionFactory<T extends Serializable> {
     /**
      * Gets the editor width.
      *
-     * @return the width
+     * @return tamanho do token {@code --ia-size-editor-width}
      */
     public Size getEditorWidth() {
-        return Size.builder().size(800).unit(com.vaadin.flow.component.Unit.PIXELS).build();
+        return ViewSizeTokens.editorWidth();
     }
 
     /**
      * Gets the editor height.
      *
-     * @return the height
+     * @return tamanho do token {@code --ia-size-editor-height}
      */
     public Size getEditorHeight() {
-        return Size.builder().size(600).unit(com.vaadin.flow.component.Unit.PIXELS).build();
+        return ViewSizeTokens.editorHeight();
     }
 
     // --- Visibility checks (delegated to viewModel) ---

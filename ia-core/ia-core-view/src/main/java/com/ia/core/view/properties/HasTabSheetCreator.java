@@ -7,6 +7,8 @@ import com.vaadin.flow.component.orderedlayout.ThemableLayout;
 import com.vaadin.flow.component.tabs.Tab;
 import com.vaadin.flow.component.tabs.TabSheet;
 
+import java.util.function.Supplier;
+
 /**
  * Contrato para criação de {@link TabSheet} e {@link Tab}
  *
@@ -109,10 +111,61 @@ public interface HasTabSheetCreator {
   }
 
   /**
-   * @return {@link TabSheet}
+   * Cria uma {@link TabSheet} de conteúdo com controle de hierarquia,
+   * lazy-load e preservação de seleção.
+   *
+   * <p>O nível efetivo é atribuído quando a aba é aninhada em outra
+   * {@code TabSheet}: no máximo dois níveis de conteúdo são permitidos
+   * (VIW_020).
+   *
+   * @return {@link IaTabSheet} no nível de contêiner
    */
-  default TabSheet createTabSheet() {
-    TabSheet tab = new TabSheet();
-    return tab;
+  default IaTabSheet createTabSheet() {
+    return new IaTabSheet(TabSheetLevel.CONTAINER);
+  }
+
+  /**
+   * Cria a {@link TabSheet} da toolbar de ações da página.
+   *
+   * <p>A toolbar não conta como nível de conteúdo, recebe a variante visual
+   * {@value IaTabSheet#TOOLBAR_CSS_CLASS} e não aceita conteúdo de formulário
+   * (A-03 / VIW_020).
+   *
+   * @return {@link IaTabSheet} na variante de toolbar
+   */
+  default IaTabSheet createToolBarTabSheet() {
+    return new IaTabSheet(TabSheetLevel.TOOLBAR);
+  }
+
+  /**
+   * Cria uma aba em uma {@link IaTabSheet} com o conteúdo carregado somente na
+   * primeira seleção (A-11).
+   *
+   * @param tabSheet        {@link IaTabSheet} onde será criada
+   * @param key             chave estável da aba
+   * @param label           título da aba
+   * @param contentSupplier fábrica do conteúdo, chamada no máximo uma vez
+   * @return {@link Tab} criada
+   */
+  default Tab createLazyTab(IaTabSheet tabSheet, String key, String label,
+                            Supplier<Component> contentSupplier) {
+    return tabSheet.addLazyTab(key, label, contentSupplier);
+  }
+
+  /**
+   * Cria uma aba com ícone em uma {@link IaTabSheet} com o conteúdo carregado
+   * somente na primeira seleção (A-11).
+   *
+   * @param tabSheet        {@link IaTabSheet} onde será criada
+   * @param key             chave estável da aba
+   * @param icon            ícone
+   * @param label           título da aba
+   * @param contentSupplier fábrica do conteúdo, chamada no máximo uma vez
+   * @return {@link Tab} criada
+   */
+  default Tab createLazyTab(IaTabSheet tabSheet, String key, Icon icon,
+                            String label,
+                            Supplier<Component> contentSupplier) {
+    return tabSheet.addLazyTab(key, createTab(icon, label), contentSupplier);
   }
 }

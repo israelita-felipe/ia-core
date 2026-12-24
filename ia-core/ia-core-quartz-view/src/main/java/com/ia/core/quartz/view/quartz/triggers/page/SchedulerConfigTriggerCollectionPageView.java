@@ -42,4 +42,17 @@ public class SchedulerConfigTriggerCollectionPageView
     return new SchedulerConfigTriggerListView(listViewModel);
   }
 
+  /**
+   * Desativa a toolbar de abas: esta página é embutida na seção de triggers de
+   * {@link com.ia.core.quartz.view.quartz.form.SchedulerConfigFormView} e a
+   * jornada já tem a toolbar da página de configuração do scheduler. As ações
+   * ficam na barra simples (A-03).
+   *
+   * @return {@code false}
+   */
+  @Override
+  protected boolean isTabToolBarEnabled() {
+    return false;
+  }
+
 }

@@ -10,8 +10,9 @@ import org.springframework.stereotype.Component;
 /**
  * Fábrica para diálogos de ajuda online.
  *
- * <p>Este factory cria diálogos com tamanho padrão 980px x 75vh e header bar
- * contendo botão de maximizar/restore, exibindo conteúdo HTML.
+ * <p>Este factory cria diálogos com tamanho padrão definido pelos tokens
+ * {@code --ia-size-dialog-width-l} x {@code --ia-size-dialog-height-l} e header
+ * bar contendo botão de maximizar/restore, exibindo conteúdo HTML.
  *
  * <p>Atributos de acessibilidade implementados conforme WCAG 2.2:
  * <ul>
@@ -44,8 +45,8 @@ public class HelpDialogViewFactory implements HasTranslator {
    *   <li>role="dialog" para semântica apropriada</li>
    * </ul>
    *
-   * <p>Configura tamanho padrão 980px x 75vh e habilita maximização via
-   * {@link DialogHeaderBar}.
+   * <p>Configura o tamanho padrão pelos tokens {@code --ia-size-dialog-*} e
+   * habilita maximização via {@link DialogHeaderBar}.
    *
    * @param title título do diálogo
    * @param htmlContent conteúdo HTML
@@ -55,9 +56,9 @@ public class HelpDialogViewFactory implements HasTranslator {
     Dialog dialog = new Dialog();
     dialog.setHeaderTitle(title);
 
-    // Configura tamanho padrão: 980px x 75vh
-    dialog.setWidth("980px");
-    dialog.setHeight("75vh");
+    // Configura tamanho padrão pelos tokens da camada semântica
+    dialog.setWidth("var(--ia-size-dialog-width-l)");
+    dialog.setHeight("var(--ia-size-dialog-height-l)");
 
     // WCAG 2.2: Configura atributos de acessibilidade do diálogo
     dialog.getElement().setAttribute("aria-modal", "true");

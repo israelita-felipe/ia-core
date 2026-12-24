@@ -44,8 +44,7 @@ public class DialogHeaderBar
      */
     public HeaderBarButton() {
       setSize("16px");
-      getElement().getStyle().set("margin", "8px");
-      getElement().getStyle().set("cursor", "pointer");
+      addClassName("dialog-header-button");
     }
 
     /**
@@ -129,15 +128,13 @@ public class DialogHeaderBar
    */
   public DialogHeaderBar(@NotNull Dialog dialog) {
     this.dialog = dialog;
-    getElement().getStyle().set("user-select", "none"); // prevent caption
-                                                        // selection when
-                                                        // dragging the dialog
+    // prevent caption selection when dragging the dialog
+    addClassName("dialog-header-bar");
     addClassName("draggable"); // in order for the Dialog to be draggable by the
                                // header bar
     setWidthFull();
     addAndExpand(caption);
-    caption.getStyle().set("font-size", "var(--lumo-font-size-l)");
-    caption.getStyle().set("padding", "4px 16px");
+    caption.addClassName("dialog-header-caption");
 
     add(maximizeRestoreButton);
     maximizeRestoreButton.addClickListener(e -> {
@@ -279,7 +276,11 @@ public class DialogHeaderBar
     }
     dialog.setDraggable(!maximized);
     dialog.setResizable(!maximized);
-    caption.getStyle().set("cursor", maximized ? "default" : "move");
+    if (maximized) {
+      caption.addClassName("dialog-header-caption--maximized");
+    } else {
+      caption.removeClassName("dialog-header-caption--maximized");
+    }
     center(dialog);
   }
 }

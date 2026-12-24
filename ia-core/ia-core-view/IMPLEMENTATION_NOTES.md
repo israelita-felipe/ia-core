@@ -275,7 +275,7 @@ Resultado: ✅ BUILD SUCCESS
 ```
 
 ### Testes Pendentes (Roadmap)
-- [ ] E2E com Playwright/Selenium
+- [ ] E2E com Playwright
 - [ ] Captura de screenshot em múltiplos navegadores
 - [ ] Teste de acessibilidade (axe-core)
 - [ ] Teste de performance (Lighthouse)

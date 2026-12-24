@@ -1,0 +1,67 @@
+# Design drift baseline - ratchet do profile `view-drift`
+#
+# Lista os tokens --ia-* documentados em
+# docs/design-system/spec/tokens.json e ainda sem uso nos módulos view.
+# O gate falha somente em tokens órfãos NOVOS; componente Pro e
+# componente fora do catálogo nunca entram aqui.
+#
+# REDUÇÃO (permitida e registrada): use o token (ou remova-o da spec) e rode
+#   python3 ia-core-harness/scripts/detect_design_drift.py --update-baseline
+# O piso do ratchet desce junto e trava a redução.
+#
+# CRESCIMENTO (somente com justificativa documentada): um token órfão novo
+# é drift e deve falhar; aceitá-lo exige justificativa na revisão e a
+# atualização consciente do baseline.
+#
+# NUNCA edite entradas à mão para "passar": o gate roda no build.
+# Relatório: ia-core-harness/docs/coverage/design-drift.md
+# ratchet-floor: ORPHAN_TOKEN=49
+ORPHAN_TOKEN --ia-base-color
+ORPHAN_TOKEN --ia-color-focus-ring
+ORPHAN_TOKEN --ia-color-primary-text
+ORPHAN_TOKEN --ia-color-scrim
+ORPHAN_TOKEN --ia-color-surface-container
+ORPHAN_TOKEN --ia-color-text-disabled
+ORPHAN_TOKEN --ia-contrast
+ORPHAN_TOKEN --ia-contrast-background
+ORPHAN_TOKEN --ia-contrast-border
+ORPHAN_TOKEN --ia-contrast-text
+ORPHAN_TOKEN --ia-elevation-0
+ORPHAN_TOKEN --ia-elevation-1
+ORPHAN_TOKEN --ia-elevation-3
+ORPHAN_TOKEN --ia-elevation-4
+ORPHAN_TOKEN --ia-elevation-5
+ORPHAN_TOKEN --ia-error-color
+ORPHAN_TOKEN --ia-font-family
+ORPHAN_TOKEN --ia-font-size-m
+ORPHAN_TOKEN --ia-font-size-xl
+ORPHAN_TOKEN --ia-font-size-xxl
+ORPHAN_TOKEN --ia-font-size-xxs
+ORPHAN_TOKEN --ia-font-size-xxxl
+ORPHAN_TOKEN --ia-font-weight-light
+ORPHAN_TOKEN --ia-font-weight-medium
+ORPHAN_TOKEN --ia-font-weight-normal
+ORPHAN_TOKEN --ia-info-color
+ORPHAN_TOKEN --ia-line-height-l
+ORPHAN_TOKEN --ia-line-height-m
+ORPHAN_TOKEN --ia-line-height-s
+ORPHAN_TOKEN --ia-line-height-xs
+ORPHAN_TOKEN --ia-motion-duration-long
+ORPHAN_TOKEN --ia-motion-duration-medium
+ORPHAN_TOKEN --ia-motion-duration-short
+ORPHAN_TOKEN --ia-motion-easing-emphasized
+ORPHAN_TOKEN --ia-motion-easing-legacy
+ORPHAN_TOKEN --ia-motion-easing-standard
+ORPHAN_TOKEN --ia-primary-color
+ORPHAN_TOKEN --ia-primary-color-contrast
+ORPHAN_TOKEN --ia-reduced-motion
+ORPHAN_TOKEN --ia-secondary-color
+ORPHAN_TOKEN --ia-secondary-color-contrast
+ORPHAN_TOKEN --ia-secondary-text-color
+ORPHAN_TOKEN --ia-shape-radius-full
+ORPHAN_TOKEN --ia-shape-radius-m
+ORPHAN_TOKEN --ia-space-l
+ORPHAN_TOKEN --ia-space-xl
+ORPHAN_TOKEN --ia-success-color
+ORPHAN_TOKEN --ia-tertiary-text-color
+ORPHAN_TOKEN --ia-warning-color

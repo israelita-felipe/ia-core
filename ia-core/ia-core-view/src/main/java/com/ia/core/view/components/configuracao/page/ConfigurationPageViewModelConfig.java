@@ -19,7 +19,6 @@ import java.util.ArrayList;
 public class ConfigurationPageViewModelConfig<T extends ConfiguracaoSistemaDTO<?>>
     extends FormViewModelConfig<ArrayList<T>> {
 
-    @Getter
     private final ConfigurationManager<T> configurationManager;
 
     /**
@@ -28,6 +27,10 @@ public class ConfigurationPageViewModelConfig<T extends ConfiguracaoSistemaDTO<?
     public ConfigurationPageViewModelConfig(boolean readOnly, ConfigurationManager<T> configurationManager) {
         super(readOnly);
         this.configurationManager = configurationManager;
+    }
+
+    public ConfigurationManager<T> getConfigurationManager() {
+        return configurationManager;
     }
 
     /**

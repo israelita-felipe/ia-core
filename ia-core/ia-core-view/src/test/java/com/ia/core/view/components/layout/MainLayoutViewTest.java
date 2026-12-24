@@ -10,6 +10,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.DisplayName;
 import org.mockito.Mockito;
 import static org.mockito.Mockito.*;
+import static org.junit.jupiter.api.Assertions.*;
 
 @DisplayName("Testes unitários para MainLayoutView (injeção de dependência)")
 class MainLayoutViewTest {
@@ -32,6 +33,20 @@ class MainLayoutViewTest {
     assertNotNull(layout.getViewModel());
 
     verify(viewModel, atLeastOnce()).getMenuViewModel();
+  }
+
+  @Test
+  @DisplayName("Deve aplicar DesignSystemApplier (ds-page e md3-theme)")
+  void deveAplicarDesignSystemApplier() {
+    ViewFactory factory = mock(ViewFactory.class);
+    MainLayoutViewModel viewModel = mock(MainLayoutViewModel.class);
+
+    MainLayoutView layout = new TestMainLayoutView(viewModel, factory);
+
+    assertTrue(layout.getElement().getClassList().contains("ds-page"),
+        "MainLayoutView deve ter classe ds-page");
+    assertTrue(layout.getElement().getClassList().contains("md3-theme"),
+        "MainLayoutView deve ter classe md3-theme");
   }
 
   @Test

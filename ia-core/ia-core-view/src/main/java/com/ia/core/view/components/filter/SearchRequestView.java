@@ -115,7 +115,7 @@ public class SearchRequestView
     Button button = new Button(VaadinIcon.PLUS_CIRCLE.create(), onClick -> {
       addFilter();
     });
-    button.getStyle().set("margin", "2px");
+    button.addClassName("m-2xs");
     return button;
   }
 
@@ -137,7 +137,7 @@ public class SearchRequestView
     Button button = new Button(VaadinIcon.CLOSE.create(), onClick -> {
       closeFilter();
     });
-    button.getStyle().set("margin", "2px");
+    button.addClassName("m-2xs");
     return button;
   }
 
@@ -157,7 +157,7 @@ public class SearchRequestView
     Button button = new Button(VaadinIcon.ERASER.create(), onClick -> {
       clearFilter();
     });
-    button.getStyle().set("margin", "2px");
+    button.addClassName("m-2xs");
     return button;
   }
 
@@ -228,7 +228,7 @@ public class SearchRequestView
     filters = new VerticalLayout();
     filters.setWidthFull();
     filters.setPadding(false);
-    filters.getStyle().set("gap", "var(--lumo-space-m)");
+    filters.addClassName("gap-m");
     return filters;
   }
 
@@ -272,13 +272,7 @@ public class SearchRequestView
   protected void createMainLayout() {
     add(createFilterToolBar());
     add(createFiltersBar());
-    getStyle().set("width", "60%").set("right", "8px")
-        .set("position", "absolute").set("padding", "8px").set("top", "8px")
-        .set("bottom", "8px").set("z-index", "2").set("overflow", "auto")
-        .set("border-radius", "var(--lumo-border-radius-l)")
-        .set("background-color", "white")
-        .set("box-shadow",
-             "-2px 0px var(--lumo-shade-5pct), var(--lumo-box-shadow-s)");
+    addClassName("search-request-panel");
   }
 
   /**
@@ -288,7 +282,7 @@ public class SearchRequestView
     Button button = new Button(VaadinIcon.SEARCH.create(), onClick -> {
       search();
     });
-    button.getStyle().set("margin", "2px");
+    button.addClassName("m-2xs");
     return button;
   }
 

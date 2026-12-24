@@ -4,7 +4,11 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
+import java.util.regex.Pattern;
+import java.util.stream.Stream;
 
 /**
  * Validador de padronização de componentes de view.
@@ -17,12 +21,28 @@ import java.util.List;
  *   <li>ListView estende ListView&lt;T&gt; com colunas tipadas</li>
  * </ul>
  *
+ * <p>As regras são aplicadas somente ao código: comentários e literais de
+ * string são ignorados, interfaces/enums/records e as próprias classes base
+ * não são validados como views, subclasses indiretas são aceitas e cada
+ * problema reporta arquivo e linha, sem duplicatas.
+ *
+ * <p><b>Baseline ia-core-view (2026-12-23):</b> 2 problemas reais em
+ * {@code src/main/java} - {@code ConfigurationPageView} (PageView que estende
+ * FormView) e {@code DefaultHomePageView} (PageView que estende
+ * VerticalLayout); antes das correções o mesmo validador reportava 24
+ * problemas, em sua maioria falsos positivos (interfaces, classes base e
+ * subclasses indiretas).
+ *
  * @author Israel Araújo
  * @since 1.0.0
  */
 public class ViewComponentValidator {
 
+    private static final Pattern ROUTE_ANNOTATION = Pattern.compile("@Route\\s*\\(");
+    private static final Pattern CAMPOS_USAGE = Pattern.compile("\\bCAMPOS\\s*\\.");
+
     private final List<ComponentIssue> issues = new ArrayList<>();
+    private final Set<String> reported = new HashSet<>();
     private final Path viewsRoot;
 
     /**
@@ -37,6 +57,8 @@ public class ViewComponentValidator {
     /**
      * Valida todos os arquivos .java sob o diretório raiz.
      *
+     * <p>A validação é idempotente: chamadas repetidas não duplicam problemas.
+     *
      * @return este validador, para encadeamento
      * @throws IOException se ocorrer erro de leitura
      */
@@ -44,48 +66,71 @@ public class ViewComponentValidator {
         if (viewsRoot == null || !Files.isDirectory(viewsRoot)) {
             return this;
         }
-        Files.walk(viewsRoot)
-            .filter(p -> p.toString().endsWith(".java"))
-            .forEach(this::validateFile);
+        issues.clear();
+        reported.clear();
+        try (Stream<Path> files = Files.walk(viewsRoot)) {
+            files.filter(p -> p.toString().endsWith(".java"))
+                .sorted()
+                .forEach(this::validateFile);
+        }
         return this;
     }
 
     private void validateFile(Path file) {
+        JavaSource source;
         try {
-            String content = Files.readString(file);
-            String className = file.getFileName().toString().replace(".java", "");
-
-            // Verifica se a classe estende a classe base correta com base no nome
-            if (className.endsWith("PageView") && !content.contains("extends PageView")) {
-                issues.add(new ComponentIssue(
-                    file.toString(), className,
-                    "PageView não estende a classe base PageView<T> (ADR-101 / VIW_005)"));
-            }
-            if (className.endsWith("FormView") && !content.contains("extends FormView")) {
-                issues.add(new ComponentIssue(
-                    file.toString(), className,
-                    "FormView não estende a classe base FormView<T> (ADR-101 / VIW_005)"));
-            }
-            if (className.endsWith("ListView") && !content.contains("extends ListView")) {
-                issues.add(new ComponentIssue(
-                    file.toString(), className,
-                    "ListView não estende a classe base ListView<T> (ADR-101 / VIW_005)"));
-            }
-
-            // Verifica uso de @Route em views de página
-            if (className.endsWith("PageView") && !content.contains("@Route")) {
-                issues.add(new ComponentIssue(
-                    file.toString(), className,
-                    "PageView sem anotação @Route (ADR-101 / VIW_005)"));
-            }
-
-            // Verifica uso de CAMPOS para binding em FormView
-            if (className.endsWith("FormView") && !content.contains("CAMPOS")) {
-                issues.add(new ComponentIssue(
-                    file.toString(), className,
-                    "FormView sem binding via DTO.CAMPOS (ADR-040 / VIW_005)"));
-            }
+            source = JavaSource.read(file);
         } catch (IOException ignored) {
+            return;
+        }
+        if (!source.isClassDeclaration()) {
+            return;
+        }
+        String className = source.typeName();
+        int line = source.typeDeclarationLine();
+
+        checkExtendedBase(source, className, "PageView", line);
+        checkExtendedBase(source, className, "FormView", line);
+        checkExtendedBase(source, className, "ListView", line);
+
+        // @Route só faz sentido em PageView concreta que realmente é uma PageView
+        if (className.endsWith("PageView")
+                && extendsBase(source, "PageView")
+                && !source.isAbstract()
+                && !source.contains(ROUTE_ANNOTATION)) {
+            report(file, className,
+                "PageView sem anotação @Route (ADR-101 / VIW_005)", line);
+        }
+
+        // Binding via DTO.CAMPOS é responsabilidade das FormViews concretas
+        if (className.endsWith("FormView")
+                && extendsBase(source, "FormView")
+                && !source.isAbstract()
+                && !source.contains(CAMPOS_USAGE)) {
+            report(file, className,
+                "FormView sem binding via DTO.CAMPOS (ADR-040 / VIW_005)", line);
+        }
+    }
+
+    private void checkExtendedBase(JavaSource source, String className, String base, int line) {
+        if (!className.endsWith(base) || source.isBaseClassType(base)) {
+            return;
+        }
+        if (!extendsBase(source, base)) {
+            report(source.file(), className,
+                base + " não estende a classe base " + base + "<T> (ADR-101 / VIW_005)", line);
+        }
+    }
+
+    private boolean extendsBase(JavaSource source, String base) {
+        String superType = source.superType();
+        return superType != null && (superType.equals(base) || superType.endsWith(base));
+    }
+
+    private void report(Path file, String className, String description, int line) {
+        String key = file + "|" + description;
+        if (reported.add(key)) {
+            issues.add(new ComponentIssue(file.toString(), className, description, line));
         }
     }
 
@@ -123,11 +168,17 @@ public class ViewComponentValidator {
         public final String file;
         public final String component;
         public final String description;
+        public final int line;
 
         public ComponentIssue(String file, String component, String description) {
+            this(file, component, description, 0);
+        }
+
+        public ComponentIssue(String file, String component, String description, int line) {
             this.file = file;
             this.component = component;
             this.description = description;
+            this.line = line;
         }
     }
 }

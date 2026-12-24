@@ -76,7 +76,11 @@ public interface IEditorView<T extends Serializable, V extends IView<T>>
   void setHeaderTitle(String title);
 
   /**
-   * Atribui o tamanho
+   * Atribui o tamanho.
+   * <p>
+   * A implementação aplica o limite de viewport sobre o tamanho base:
+   * {@code min(largura, 95vw)} e {@code min(altura, 85vh)}, sem overflow em
+   * 320px (B-04/D-17).
    *
    * @param width  largura
    * @param height altura

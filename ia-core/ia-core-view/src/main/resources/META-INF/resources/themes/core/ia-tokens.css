@@ -1,0 +1,433 @@
+/* ============================================
+   ia-core-view - Camada semântica de tokens
+   ============================================
+
+   Única camada pública semântica do design system.
+
+   Precedência documentada:
+     --ia-* (semântico)
+       -> tokens do tema (--lumo-* no modo Lumo;
+          --md-sys-* / --md3-* com data-md3-theme="active")
+       -> style properties de componente (--vaadin-*)
+
+   Fonte única de verdade: este arquivo.
+   Documentação: docs/design-system/tokens.md (ia-core-harness).
+   Regra: RN-VIEW-001 VIW_013; caso de uso UC-085; teste TC-CDU085-006.
+
+   Em Lumo, cada token referencia o --lumo-* correspondente. Quando não
+   existe equivalente Lumo exato, o valor semântico é usado como fallback
+   e registrado em tokens.md.
+
+   Com data-md3-theme="active", o bloco :root[data-md3-theme="active"]
+   sobrescreve cada token para o --md-sys-* / --md3-* correspondente. Quando
+   o MD3 não define equivalente, o fallback é mantido e registrado em
+   tokens.md. O bloco MD3 nunca referencia var(--ia-*): a direção é sempre
+   --ia-* -> --md-sys-* / --md3-*, sem ciclos de custom properties (o bridge
+   MD3 -> Lumo vive em md3-bridge.css).
+   ============================================ */
+
+:root {
+    /* ============================================
+       COR - Marca e ações primárias
+       ============================================ */
+    --ia-color-primary: var(--lumo-primary-color);
+    --ia-color-primary-text: var(--lumo-primary-text-color);
+    --ia-color-primary-container: var(--lumo-primary-color-10pct);
+    --ia-color-on-primary: var(--lumo-primary-contrast-color);
+
+    /* ============================================
+       COR - Secundária
+       Lumo não tem cor secundária de marca; o texto secundário é o
+       equivalente mais próximo (documentado em tokens.md).
+       ============================================ */
+    --ia-color-secondary: var(--lumo-secondary-text-color, var(--lumo-contrast-70pct));
+    --ia-color-on-secondary: var(--lumo-base-color);
+
+    /* ============================================
+       COR - Estados (erro, sucesso, aviso, informação)
+       ============================================ */
+    --ia-color-error: var(--lumo-error-color);
+    --ia-color-error-text: var(--lumo-error-text-color);
+    --ia-color-error-container: var(--lumo-error-color-10pct);
+    --ia-color-on-error: var(--lumo-error-contrast-color);
+
+    --ia-color-success: var(--lumo-success-color);
+    --ia-color-success-text: var(--lumo-success-text-color);
+    --ia-color-success-container: var(--lumo-success-color-10pct);
+    --ia-color-on-success: var(--lumo-success-contrast-color);
+
+    --ia-color-warning: var(--lumo-warning-color);
+    --ia-color-warning-text: var(--lumo-warning-text-color);
+    --ia-color-warning-container: var(--lumo-warning-color-10pct);
+    --ia-color-on-warning: var(--lumo-warning-contrast-color);
+
+    /* Lumo não tem cor de informação; a cor primária é o equivalente. */
+    --ia-color-info: var(--lumo-primary-color);
+    --ia-color-on-info: var(--lumo-primary-contrast-color);
+
+    /* ============================================
+       COR - Superfícies, texto e contorno
+       ============================================ */
+    --ia-color-surface: var(--lumo-base-color);
+    --ia-color-surface-variant: var(--lumo-contrast-5pct);
+    --ia-color-surface-container: var(--lumo-contrast-10pct);
+    --ia-color-surface-container-high: var(--lumo-contrast-20pct);
+
+    --ia-color-text: var(--lumo-body-text-color);
+    --ia-color-text-header: var(--lumo-header-text-color);
+    --ia-color-text-secondary: var(--lumo-secondary-text-color);
+    --ia-color-text-tertiary: var(--lumo-tertiary-text-color);
+    --ia-color-text-disabled: var(--lumo-disabled-text-color);
+
+    --ia-color-outline: var(--lumo-contrast-30pct);
+    --ia-color-outline-variant: var(--lumo-contrast-10pct);
+    --ia-color-scrim: var(--lumo-shade-50pct);
+    --ia-color-focus-ring: var(--lumo-primary-color);
+
+    /* ============================================
+       TIPOGRAFIA
+       Lumo define família, tamanhos e line-height; pesos e
+       line-height-l não têm token Lumo (fallback documentado).
+       ============================================ */
+    --ia-font-family: var(--lumo-font-family);
+
+    --ia-font-size-xxs: var(--lumo-font-size-xxs);
+    --ia-font-size-xs: var(--lumo-font-size-xs);
+    --ia-font-size-s: var(--lumo-font-size-s);
+    --ia-font-size-m: var(--lumo-font-size-m);
+    --ia-font-size-l: var(--lumo-font-size-l);
+    --ia-font-size-xl: var(--lumo-font-size-xl);
+    --ia-font-size-xxl: var(--lumo-font-size-xxl);
+    --ia-font-size-xxxl: var(--lumo-font-size-xxxl);
+
+    --ia-font-weight-light: 300;
+    --ia-font-weight-normal: 400;
+    --ia-font-weight-medium: 500;
+    --ia-font-weight-semibold: 600;
+    --ia-font-weight-bold: 700;
+
+    --ia-line-height-xs: var(--lumo-line-height-xs);
+    --ia-line-height-s: var(--lumo-line-height-s);
+    --ia-line-height-m: var(--lumo-line-height-m);
+    --ia-line-height-l: 1.75;
+
+    /* ============================================
+       ESPAÇO
+       ============================================ */
+    --ia-space-xs: var(--lumo-space-xs);
+    --ia-space-s: var(--lumo-space-s);
+    --ia-space-m: var(--lumo-space-m);
+    --ia-space-l: var(--lumo-space-l);
+    --ia-space-xl: var(--lumo-space-xl);
+
+    /* ============================================
+       TAMANHO
+       Lumo não define tokens de tamanho de diálogo ou editor; os
+       valores atuais são centralizados aqui (fallback documentado em
+       tokens.md). Os tokens de diálogo já carregam o limite de viewport
+       (min()); os do editor são o tamanho base, limitado à viewport no
+       uso (ViewSizeTokens) para não ultrapassar 95vw/85vh.
+       ============================================ */
+    --ia-size-editor-width: 800px;
+    --ia-size-editor-height: 600px;
+    --ia-size-dialog-width-m: min(700px, 95vw);
+    --ia-size-dialog-width-l: min(980px, 95vw);
+    --ia-size-dialog-height-m: min(500px, 80vh);
+    --ia-size-dialog-height-l: min(75vh, 90dvh);
+    --ia-size-text-area-s: 100px;
+    --ia-size-text-area-m: 120px;
+    --ia-size-text-area-l: 150px;
+
+    /* ============================================
+       SHAPE
+       ============================================ */
+    --ia-shape-radius-s: var(--lumo-border-radius-s);
+    --ia-shape-radius-m: var(--lumo-border-radius-m);
+    --ia-shape-radius-l: var(--lumo-border-radius-l);
+    --ia-shape-radius-full: 9999px;
+
+    /* ============================================
+       ELEVAÇÃO
+       ============================================ */
+    --ia-elevation-0: none;
+    --ia-elevation-1: var(--lumo-box-shadow-xs);
+    --ia-elevation-2: var(--lumo-box-shadow-s);
+    --ia-elevation-3: var(--lumo-box-shadow-m);
+    --ia-elevation-4: var(--lumo-box-shadow-l);
+    --ia-elevation-5: var(--lumo-box-shadow-xl);
+
+    /* ============================================
+       MOTION
+       Lumo não define tokens de movimento; os valores seguem a
+       escala do MD3 (fallback documentado).
+       ============================================ */
+    --ia-motion-duration-short: 150ms;
+    --ia-motion-duration-medium: 250ms;
+    --ia-motion-duration-long: 400ms;
+    --ia-motion-easing-standard: cubic-bezier(0.2, 0, 0, 1);
+    --ia-motion-easing-emphasized: cubic-bezier(0.05, 0.7, 0.1, 1);
+    --ia-motion-easing-legacy: cubic-bezier(0.4, 0, 0.2, 1);
+
+    /* ============================================
+       COMPATIBILIDADE
+       Nomes já documentados em cores.md, tipografia.md,
+       espacamento.md e temas.md. Mantidos como aliases da camada
+       canônica até a reconciliação textual da documentação (T-050).
+       ============================================ */
+    --ia-primary-color: var(--ia-color-primary);
+    --ia-primary-color-contrast: var(--ia-color-on-primary);
+    --ia-secondary-color: var(--ia-color-secondary);
+    --ia-secondary-color-contrast: var(--ia-color-on-secondary);
+    --ia-success-color: var(--ia-color-success);
+    --ia-error-color: var(--ia-color-error);
+    --ia-warning-color: var(--ia-color-warning);
+    --ia-info-color: var(--ia-color-info);
+    --ia-base-color: var(--ia-color-surface);
+    --ia-contrast: var(--ia-color-text);
+    --ia-secondary-text-color: var(--ia-color-text-secondary);
+    --ia-tertiary-text-color: var(--ia-color-text-tertiary);
+
+    --ia-contrast-border: 1px solid var(--ia-color-outline);
+    --ia-contrast-text: var(--ia-color-text);
+    --ia-contrast-background: var(--ia-color-surface);
+    --ia-reduced-motion: auto;
+}
+
+/* ============================================
+   PREFERÊNCIAS DO USUÁRIO
+   ============================================ */
+
+/* Alto contraste: reforça borda e texto com os tokens de contraste do
+   tema ativo (Lumo claro ou escuro), preservando o fundo do tema. */
+@media (prefers-contrast: high) {
+    :root {
+        --ia-contrast-border: 2px solid var(--lumo-contrast);
+        --ia-contrast-text: var(--lumo-contrast);
+        --ia-contrast-background: var(--lumo-base-color);
+    }
+}
+
+/* Movimento reduzido: flag para style queries/leitura via JS e
+   duração zerada para consumidores da camada de motion. */
+@media (prefers-reduced-motion: reduce) {
+    :root {
+        --ia-reduced-motion: none;
+        --ia-motion-duration-short: 0ms;
+        --ia-motion-duration-medium: 0ms;
+        --ia-motion-duration-long: 0ms;
+    }
+}
+
+/* ============================================
+   MD3 (data-md3-theme="active")
+   ============================================
+
+   Com o tema MD3 ativo, cada --ia-* referencia o --md-sys-* / --md3-*
+   correspondente. Este bloco NUNCA referencia var(--ia-*), o que elimina
+   ciclos de custom properties. Sem equivalente MD3, o fallback (token
+   Lumo ou literal) é mantido e registrado em tokens.md.
+
+   Especificidade: :root[data-md3-theme="active"] (0,2,0) vence :root
+   (0,1,0) do modo Lumo e das media queries de preferência acima. As
+   media queries MD3 abaixo (mesma especificidade, depois) reaplicam as
+   preferências do usuário quando necessário. */
+
+:root[data-md3-theme="active"] {
+    /* ============================================
+       COR - Marca e ações primárias
+       ============================================ */
+    --ia-color-primary: var(--md-sys-color-primary);
+    /* MD3 não tem variante de texto; a primária é o equivalente. */
+    --ia-color-primary-text: var(--md-sys-color-primary);
+    --ia-color-primary-container: var(--md-sys-color-primary-container);
+    --ia-color-on-primary: var(--md-sys-color-on-primary);
+
+    /* ============================================
+       COR - Secundária
+       ============================================ */
+    --ia-color-secondary: var(--md-sys-color-secondary);
+    --ia-color-on-secondary: var(--md-sys-color-on-secondary);
+
+    /* ============================================
+       COR - Estados (erro, sucesso, aviso, informação)
+       MD3 define error, mas não success/warning: fallback Lumo.
+       ============================================ */
+    --ia-color-error: var(--md-sys-color-error);
+    /* MD3 não tem variante de texto; a cor de erro é o equivalente. */
+    --ia-color-error-text: var(--md-sys-color-error);
+    --ia-color-error-container: var(--md-sys-color-error-container);
+    --ia-color-on-error: var(--md-sys-color-on-error);
+
+    --ia-color-success: var(--lumo-success-color);
+    --ia-color-success-text: var(--lumo-success-text-color);
+    --ia-color-success-container: var(--lumo-success-color-10pct);
+    --ia-color-on-success: var(--lumo-success-contrast-color);
+
+    --ia-color-warning: var(--lumo-warning-color);
+    --ia-color-warning-text: var(--lumo-warning-text-color);
+    --ia-color-warning-container: var(--lumo-warning-color-10pct);
+    --ia-color-on-warning: var(--lumo-warning-contrast-color);
+
+    /* MD3 não tem cor de informação; a primária é o equivalente,
+       como no modo Lumo. */
+    --ia-color-info: var(--md-sys-color-primary);
+    --ia-color-on-info: var(--md-sys-color-on-primary);
+
+    /* ============================================
+       COR - Superfícies, texto e contorno
+       ============================================ */
+    --ia-color-surface: var(--md-sys-color-surface);
+    --ia-color-surface-variant: var(--md-sys-color-surface-variant);
+    --ia-color-surface-container: var(--md-sys-color-surface-container);
+    --ia-color-surface-container-high: var(--md-sys-color-surface-container-high);
+
+    --ia-color-text: var(--md-sys-color-on-surface);
+    /* MD3 não distingue texto de cabeçalho; on-surface é o equivalente. */
+    --ia-color-text-header: var(--md-sys-color-on-surface);
+    --ia-color-text-secondary: var(--md-sys-color-on-surface-variant);
+    /* MD3 não tem token de texto terciário; outline é o equivalente
+       usado pelo bridge (md3-bridge.css). */
+    --ia-color-text-tertiary: var(--md-sys-color-outline);
+    /* MD3 não tem cor de texto desabilitado (usa opacidade de estado). */
+    --ia-color-text-disabled: var(--lumo-disabled-text-color);
+
+    --ia-color-outline: var(--md-sys-color-outline);
+    --ia-color-outline-variant: var(--md-sys-color-outline-variant);
+    /* O scrim MD3 é opaco; o semantic scrim preserva a opacidade de 50%
+       do Lumo (--lumo-shade-50pct) para o mesmo uso de sobreposição. */
+    --ia-color-scrim: color-mix(in srgb, var(--md-sys-color-scrim) 50%, transparent);
+    /* MD3 não tem token de anel de foco; a primária é o equivalente. */
+    --ia-color-focus-ring: var(--md-sys-color-primary);
+
+    /* ============================================
+       TIPOGRAFIA
+       MD3 usa tipos semânticos (typescale), não uma escala numérica:
+       passos com correspondência exata (ou 1px) são mapeados, os
+       demais mantêm o fallback Lumo.
+       ============================================ */
+    /* MD3 não define família em md3-tokens.css (o bridge publica
+       --md-ref-typeface-*); fallback mantém a família do tema. */
+    --ia-font-family: var(--lumo-font-family);
+
+    --ia-font-size-xxs: var(--md-sys-typescale-label-small-size);
+    --ia-font-size-xs: var(--md-sys-typescale-body-small-size);
+    --ia-font-size-s: var(--md-sys-typescale-body-medium-size);
+    --ia-font-size-m: var(--md-sys-typescale-body-large-size);
+    --ia-font-size-l: var(--lumo-font-size-l);
+    --ia-font-size-xl: var(--lumo-font-size-xl);
+    --ia-font-size-xxl: var(--md-sys-typescale-headline-small-size);
+    --ia-font-size-xxxl: var(--md-sys-typescale-headline-large-size);
+
+    --ia-font-weight-light: 300;
+    --ia-font-weight-normal: var(--md-sys-typescale-body-large-weight);
+    --ia-font-weight-medium: var(--md-sys-typescale-label-large-weight);
+    --ia-font-weight-semibold: 600;
+    --ia-font-weight-bold: 700;
+
+    /* MD3 acopla line-height ao tamanho do typescale (valor absoluto),
+       não a uma escala independente: fallback Lumo. */
+    --ia-line-height-xs: var(--lumo-line-height-xs);
+    --ia-line-height-s: var(--lumo-line-height-s);
+    --ia-line-height-m: var(--lumo-line-height-m);
+    --ia-line-height-l: 1.75;
+
+    /* ============================================
+       ESPAÇO
+       md3-tokens.css define a escala de espaço MD3 (grade de 4dp) como
+       --md3-spacing-*; o bridge só espelha Lumo quando MD3 está inativo.
+       ============================================ */
+    --ia-space-xs: var(--md3-spacing-xs);
+    --ia-space-s: var(--md3-spacing-s);
+    --ia-space-m: var(--md3-spacing-m);
+    --ia-space-l: var(--md3-spacing-l);
+    --ia-space-xl: var(--md3-spacing-xl);
+
+    /* ============================================
+       TAMANHO
+       MD3 não define escala de tamanho de diálogo ou editor: os
+       mesmos literais do modo Lumo são mantidos (fallback
+       documentado em tokens.md).
+       ============================================ */
+    --ia-size-editor-width: 800px;
+    --ia-size-editor-height: 600px;
+    --ia-size-dialog-width-m: min(700px, 95vw);
+    --ia-size-dialog-width-l: min(980px, 95vw);
+    --ia-size-dialog-height-m: min(500px, 80vh);
+    --ia-size-dialog-height-l: min(75vh, 90dvh);
+    --ia-size-text-area-s: 100px;
+    --ia-size-text-area-m: 120px;
+    --ia-size-text-area-l: 150px;
+
+    /* ============================================
+       SHAPE
+       ============================================ */
+    --ia-shape-radius-s: var(--md3-shape-extra-small);
+    --ia-shape-radius-m: var(--md3-shape-small);
+    --ia-shape-radius-l: var(--md3-shape-medium);
+    --ia-shape-radius-full: var(--md3-shape-full);
+
+    /* ============================================
+       ELEVAÇÃO
+       ============================================ */
+    --ia-elevation-0: var(--md3-elevation-0);
+    --ia-elevation-1: var(--md3-elevation-1);
+    --ia-elevation-2: var(--md3-elevation-2);
+    --ia-elevation-3: var(--md3-elevation-3);
+    --ia-elevation-4: var(--md3-elevation-4);
+    --ia-elevation-5: var(--md3-elevation-5);
+
+    /* ============================================
+       MOTION
+       ============================================ */
+    --ia-motion-duration-short: var(--md3-motion-short);
+    --ia-motion-duration-medium: var(--md3-motion-medium);
+    --ia-motion-duration-long: var(--md3-motion-long);
+    --ia-motion-easing-standard: var(--md3-easing-standard);
+    --ia-motion-easing-emphasized: var(--md3-easing-emphasized);
+    --ia-motion-easing-legacy: var(--md3-easing-legacy);
+
+    /* ============================================
+       COMPATIBILIDADE
+       Aliases mapeados direto ao MD3 (nunca a outro --ia-*).
+       ============================================ */
+    --ia-primary-color: var(--md-sys-color-primary);
+    --ia-primary-color-contrast: var(--md-sys-color-on-primary);
+    --ia-secondary-color: var(--md-sys-color-secondary);
+    --ia-secondary-color-contrast: var(--md-sys-color-on-secondary);
+    --ia-success-color: var(--lumo-success-color);
+    --ia-error-color: var(--md-sys-color-error);
+    --ia-warning-color: var(--lumo-warning-color);
+    --ia-info-color: var(--md-sys-color-primary);
+    --ia-base-color: var(--md-sys-color-surface);
+    --ia-contrast: var(--md-sys-color-on-surface);
+    --ia-secondary-text-color: var(--md-sys-color-on-surface-variant);
+    --ia-tertiary-text-color: var(--md-sys-color-outline);
+
+    --ia-contrast-border: 1px solid var(--md-sys-color-outline);
+    --ia-contrast-text: var(--md-sys-color-on-surface);
+    --ia-contrast-background: var(--md-sys-color-surface);
+    --ia-reduced-motion: auto;
+}
+
+/* ============================================
+   PREFERÊNCIAS DO USUÁRIO - MD3
+   Mesma especificidade do bloco MD3 acima e declaradas depois, para
+   reaplicar as preferências que ele sobrescreveria.
+   ============================================ */
+
+@media (prefers-contrast: high) {
+    :root[data-md3-theme="active"] {
+        --ia-contrast-border: 2px solid var(--md-sys-color-on-surface);
+        --ia-contrast-text: var(--md-sys-color-on-surface);
+        --ia-contrast-background: var(--md-sys-color-surface);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :root[data-md3-theme="active"] {
+        --ia-reduced-motion: none;
+        --ia-motion-duration-short: 0ms;
+        --ia-motion-duration-medium: 0ms;
+        --ia-motion-duration-long: 0ms;
+    }
+}

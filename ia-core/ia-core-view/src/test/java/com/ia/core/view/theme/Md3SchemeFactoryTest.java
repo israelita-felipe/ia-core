@@ -136,4 +136,17 @@ class Md3SchemeFactoryTest {
             darkRegistry.get("--md-sys-color-primary")
         );
     }
+
+    @Test
+    void shouldReadBasePaletteFromCssRegistry() {
+        Md3TokenRegistry light = Md3SchemeFactory.generateTokens(PURPLE_6750A4, false);
+        Md3TokenRegistry dark = Md3SchemeFactory.generateTokens(PURPLE_6750A4, true);
+
+        assertEquals("#B3261E", light.get("--md-sys-color-error"));
+        assertEquals("#F2B8B5", dark.get("--md-sys-color-error"));
+        assertEquals("#FFFBFE", light.get("--md-sys-color-surface"));
+        assertEquals("#1C1B1F", dark.get("--md-sys-color-surface"));
+        assertEquals("#161618", dark.get("--md-sys-color-surface-container-lowest"));
+        assertEquals("8px", light.get("--md3-shape-small"));
+    }
 }

@@ -22,6 +22,20 @@ Este módulo fornece um sistema de ajuda contextual para componentes Vaadin:
 - Diálogo limpo, foco no conteúdo
 - Acessibilidade WCAG 2.2 (role="dialog", aria-label, aria-expanded)
 
+## ⚠️ Versão e compatibilidade
+
+A padronização de view/UI (ADR-105, change `ia-core-view-ui-standardization`)
+introduz mudanças incompatíveis nas APIs públicas deste módulo:
+`HasTabSheetCreator.createTabSheet()`, `HasMessageNotification`,
+`IFormView.ScreenSize` e os defaults responsivos das classes base. Pela
+**ADR-037** (Semantic Versioning), a próxima release é **MAJOR**.
+
+- Antes/depois por API, mitigação e rollback: [MIGRATION_GUIDE.md](MIGRATION_GUIDE.md)
+- Histórico de mudanças: [CHANGELOG.md](CHANGELOG.md)
+
+A versão concreta da release é definida pelo processo de release; esta
+documentação não altera versões nos `pom.xml`.
+
 ## 🏗️ Estrutura
 
 ```
@@ -112,7 +126,7 @@ Utilizado por:
 | `src/main/resources/META-INF/resources/themes/core/scroll-styles.css` | Criado | Scrollbar oculta mas funcional |
 | `src/main/resources/META-INF/resources/themes/core/responsive-styles.css` | Criado | Estilos responsivos mobile-first |
 | `src/main/resources/META-INF/resources/themes/core/component-styles.css` | Criado | Design system de componentes |
-| `src/test/java/com/ia/core/view/help/e2e/HelpOnlineAccessibilityE2eTest.java` | Criado | Testes E2E de acessibilidade WCAG 2.2 |
+| `src/test/java/com/ia/core/view/help/e2e/HelpOnlineAccessibilityE2eTest.java` | Criado | Testes de acessibilidade WCAG 2.2 (Browserless Testing) |
 
 ## 🚀 Como Usar
 

@@ -1,28 +1,49 @@
-# Tokens de Tema
+# Temas e Preferências
 
 Vinculado a: UC-085-melhorias-visuais (docs/use_cases/UC-085-melhorias-visuais.md)
-Regra: VIW_001 - IdentidadeVisualConsistenteRule (docs/business-rules/RN-VIEW-001-MelhoriasVisuais.md)
+Regras: VIW_001 - IdentidadeVisualConsistenteRule, VIW_002 - AcessibilidadeWcagAaRule
+(docs/business-rules/RN-VIEW-001-MelhoriasVisuais.md)
 
-## Tema Padrão (Lumo/Aura)
+> Visão dos **modos de tema**. Os valores dos tokens ficam em `ia-tokens.css` e
+> estão documentados em [tokens.md](tokens.md); este documento descreve quando
+> cada modo é ativado.
 
-Os tokens de cor, tipografia e espaçamento definidos acima compõem o tema padrão da aplicação, aplicado sobre o tema Vaadin Lumo ou Aura (conforme ADR-056).
+## Temas base
 
-## Tema Alto Contraste (prefers-contrast: high)
+| Tema | Status | Ativação |
+|------|--------|----------|
+| Lumo | Padrão | `ia-core.view.theme=lumo` (default) |
+| MD3 | Suportado | `ia-core.view.theme=md3`; ver [md3.md](md3.md) |
+| Aura | Não adotado neste ciclo | Em avaliação (OQ-VIEW-001) |
 
-| Token | Valor | Uso |
-|-------|-------|-----|
-| --ia-contrast-border | 2px solid #000000 | Bordas mais grossas para elementos interativos |
-| --ia-contrast-text | #000000 | Texto em preto puro sobre fundo branco |
-| --ia-contrast-background | #ffffff | Fundo branco puro |
+As views consomem sempre a camada semântica `--ia-*`: trocar Lumo por MD3 não
+exige alteração no código da view.
 
-## Tema Movimento Reduzido (prefers-reduced-motion: reduce)
+## Aparência escura
 
-| Token | Valor | Uso |
-|-------|-------|-----|
-| --ia-reduced-motion | none | Animações e transições desabilitadas |
+Ativada por `ia-core.view.dark-mode` na inicialização ou por
+`Md3ThemeManager.toggleDarkMode()` em runtime. O atributo `data-theme="dark|light"`
+é aplicado ao documento e os tokens `--ia-*` (que referenciam o tema) respondem
+sem bloco próprio.
 
-## Regras de Aplicação (VIW_001 e VIW_002)
+## Alto contraste (`prefers-contrast: high`)
 
-- Temas alternativos são ativados automaticamente via media queries CSS (prefers-contrast, prefers-reduced-motion).
-- Alto contraste: bordas mais grossas (2px) e cores de contraste máximo.
-- Movimento reduzido: animações e transições instantâneas (desabilitadas).
+Os tokens `--ia-contrast-border`, `--ia-contrast-text` e
+`--ia-contrast-background` passam a usar os tokens de contraste do tema ativo
+(claro ou escuro), em vez de preto e branco fixos. Com MD3 ativo, o bloco MD3
+reaplica a preferência sobre `--md-sys-color-on-surface`/`--md-sys-color-surface`.
+
+## Movimento reduzido (`prefers-reduced-motion: reduce`)
+
+`--ia-reduced-motion` vira `none` e as durações de motion viram `0ms` (também
+com MD3 ativo, em bloco próprio). Animações e transições são desabilitadas.
+
+## Regras de aplicação (VIW_001 e VIW_002)
+
+- Temas alternativos e preferências são ativados automaticamente por media
+  queries CSS (`prefers-contrast`, `prefers-reduced-motion`) ou pela configuração
+  de tema, nunca por valor fixo na view.
+- Contraste mínimo de 4.5:1 para texto normal e 3:1 para texto grande
+  (WCAG 2.2 AA).
+- Nenhuma classe compartilhada referencia variante de um tema específico
+  (`LUMO_*`); a intenção passa por `ViewVariant`/`HasViewVariants`.

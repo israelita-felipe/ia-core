@@ -1,5 +1,9 @@
 package com.ia.core.quartz.view.periodicidade.form;
 
+import com.ia.core.service.translator.CoreApplicationTranslator;
+import com.ia.core.view.components.properties.HasButtonCreator;
+import com.ia.core.view.components.properties.HasDatePickerCreator;
+import com.ia.core.view.components.properties.HasTranslator;
 import com.vaadin.flow.component.Component;
 import com.vaadin.flow.component.HasComponents;
 import com.vaadin.flow.component.Tag;
@@ -25,12 +29,13 @@ import java.util.stream.Collectors;
  */
 @Tag("date-set-field")
 public class DateSetView
-  extends CustomField<Set<LocalDate>> {
+  extends CustomField<Set<LocalDate>>
+  implements HasTranslator, HasDatePickerCreator, HasButtonCreator {
 
   private static final long serialVersionUID = 1L;
 
   private final FlexLayout container = new FlexLayout();
-  private final DatePicker datePicker = new DatePicker();
+  private final DatePicker datePicker = createDatePicker(null, null);
 
   private static final DateTimeFormatter FORMATTER = DateTimeFormatter
       .ofPattern("dd/MM/yyyy");
@@ -113,10 +118,11 @@ public class DateSetView
     chip.add(dateLabel);
 
     if (!isReadOnly()) {
-      Button removeButton = new Button(VaadinIcon.CLOSE.create());
+      Button removeButton = createIconButton(
+          $(CoreApplicationTranslator.ACTION.DELETE), null,
+          VaadinIcon.CLOSE.create(), ButtonVariant.LUMO_SMALL);
       removeButton.getElement()
           .setAttribute("style", "margin-left: 4px; padding: 0 4px;");
-      removeButton.addThemeVariants(ButtonVariant.LUMO_SMALL);
 
       removeButton.addClickListener(e -> {
         if (dates != null) {

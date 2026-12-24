@@ -8,6 +8,7 @@ import com.ia.core.view.components.dialog.frame.FrameDialogViewFactory;
 import com.ia.core.view.components.dialog.information.InformationDialogViewFactory;
 import com.ia.core.view.help.dialog.HelpDialogViewFactory;
 import com.ia.core.view.utils.ReportUtils;
+import com.vaadin.flow.component.Component;
 import com.vaadin.flow.component.UI;
 import com.vaadin.flow.di.Instantiator;
 import com.vaadin.flow.i18n.I18NProvider;
@@ -16,6 +17,7 @@ import com.vaadin.flow.server.VaadinSession;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import java.util.concurrent.locks.ReentrantLock;
@@ -119,5 +121,23 @@ public abstract class SecurityViewTestSupport extends CoreVaadinViewBase {
     if (vaadinSession != null && vaadinSession.hasLock()) {
       vaadinSession.unlock();
     }
+  }
+
+  /**
+   * Coleta todos os descendentes de um tipo na árvore de componentes.
+   *
+   * @param root raiz da busca
+   * @param type tipo procurado
+   * @param <C>  tipo do componente
+   * @return descendentes encontrados, na ordem da árvore
+   */
+  protected static <C extends Component> List<C> descendantsOf(Component root,
+                                                               Class<C> type) {
+    List<C> result = new ArrayList<>();
+    if (type.isInstance(root)) {
+      result.add(type.cast(root));
+    }
+    root.getChildren().forEach(child -> result.addAll(descendantsOf(child, type)));
+    return result;
   }
 }

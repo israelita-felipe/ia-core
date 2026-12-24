@@ -17,14 +17,11 @@ public abstract class FormViewModel<T extends Serializable>
 
 
   /** Indicativo de somente leitura */
-  @Getter
   private boolean readOnly;
   /** Modelo do viewModel */
-  @Getter
   private T model;
   /** Suporte a mudança de propriedade */
   private final PropertyChangeSupport propertyChangeSupport = new PropertyChangeSupport(this);
-  @Getter
   private FormViewModelConfig<T> config;
 
   /** Constantes de campos */
@@ -39,6 +36,18 @@ public abstract class FormViewModel<T extends Serializable>
     this.config = config;
   }
 
+  public boolean isReadOnly() {
+    return readOnly;
+  }
+
+  public T getModel() {
+    return model;
+  }
+
+  public FormViewModelConfig<T> getConfig() {
+    return config;
+  }
+
   @Override
   public PropertyChangeSupport getPropertyChangeSupport() {
     return propertyChangeSupport;
@@ -46,8 +55,11 @@ public abstract class FormViewModel<T extends Serializable>
 
   @Override
   public void setModel(T model) {
-    firePropertyChange(CAMPO_MODEL, this.model, model);
+    T oldModel = this.model;
+    // O estado é atualizado antes do evento: listeners (ex.: refreshFields do
+    // FormView) releem o modelo atual e devem enxergar o novo valor.
     this.model = model;
+    firePropertyChange(CAMPO_MODEL, oldModel, model);
   }
 
   /**
@@ -55,7 +67,8 @@ public abstract class FormViewModel<T extends Serializable>
    */
   @Override
   public void setReadOnly(boolean readOnly) {
-    firePropertyChange(CAMPO_READ_ONLY, this.readOnly, readOnly);
+    boolean oldReadOnly = this.readOnly;
     this.readOnly = readOnly;
+    firePropertyChange(CAMPO_READ_ONLY, oldReadOnly, readOnly);
   }
 }

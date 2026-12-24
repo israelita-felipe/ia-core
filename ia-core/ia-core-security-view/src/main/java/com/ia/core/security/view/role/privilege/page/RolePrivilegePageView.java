@@ -38,4 +38,16 @@ public class RolePrivilegePageView
   public IListView<RolePrivilegeDTO> createListView(IListViewModel<RolePrivilegeDTO> listViewModel) {
     return new RolePrivilegeListView(listViewModel);
   }
+
+  /**
+   * Desativa a toolbar de abas: esta página é embutida na aba "Privilégios" de
+   * {@link com.ia.core.security.view.role.form.RoleFormView} e a jornada já tem
+   * a toolbar da página de papéis. As ações ficam na barra simples (A-03).
+   *
+   * @return {@code false}
+   */
+  @Override
+  protected boolean isTabToolBarEnabled() {
+    return false;
+  }
 }

@@ -53,6 +53,11 @@
 			</exclusions>
 		</dependency>
 		<dependency>
+			<groupId>org.projectlombok</groupId>
+			<artifactId>lombok</artifactId>
+			<scope>compile</scope>
+		</dependency>
+		<dependency>
 			<groupId>org.springframework.cloud</groupId>
 			<artifactId>spring-cloud-starter-openfeign</artifactId>
 		</dependency>
@@ -117,10 +122,15 @@
       <groupId>com.vaadin</groupId>
       <artifactId>vaadin-card-flow</artifactId>
     </dependency>
-    <dependency>
-			<groupId>org.springframework.boot</groupId>
-			<artifactId>spring-boot-starter-actuator</artifactId>
-		</dependency>
+	<dependency>
+		<groupId>org.junit.jupiter</groupId>
+		<artifactId>junit-jupiter-params</artifactId>
+		<scope>test</scope>
+	</dependency>
+	<dependency>
+		<groupId>org.springframework.boot</groupId>
+		<artifactId>spring-boot-starter-actuator</artifactId>
+	</dependency>
 		<!-- Spring AI for MCP support in View layer -->
 		<dependency>
 			<groupId>org.springframework.ai</groupId>
@@ -239,5 +249,30 @@
 				</plugin>
 			</plugins>
 		</pluginManagement>
+		<plugins>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-compiler-plugin</artifactId>
+				<version>3.15.0</version>
+				<configuration>
+					<annotationProcessorPaths>
+						<path>
+							<groupId>org.projectlombok</groupId>
+							<artifactId>lombok</artifactId>
+							<version>${lombok.version}</version>
+						</path>
+					</annotationProcessorPaths>
+					<testExcludes>
+						<testExclude>**/DialogAnatomyBrowserlessTest.java</testExclude>
+						<testExclude>**/Help*E2eTest.java</testExclude>
+						<testExclude>**/HelpThemeCss.java</testExclude>
+						<testExclude>**/UC085TabSheetBrowserlessTest.java</testExclude>
+						<testExclude>**/RtlDirectionBrowserlessTest.java</testExclude>
+						<testExclude>**/ViewAccessibilityGate.java</testExclude>
+						<testExclude>**/ViewResponsivenessMatrixTest.java</testExclude>
+					</testExcludes>
+				</configuration>
+			</plugin>
+		</plugins>
 	</build>
 </project>

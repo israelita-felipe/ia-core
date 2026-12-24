@@ -6,10 +6,10 @@ import com.ia.core.service.util.JsonUtil;
 import com.ia.core.view.components.form.FormView;
 import com.ia.core.view.components.dialog.factory.ViewFactory;
 import com.ia.core.view.components.form.viewModel.IFormViewModel;
+import com.ia.core.view.properties.IaTabSheet;
 import com.vaadin.flow.component.checkbox.Checkbox;
 import com.vaadin.flow.component.formlayout.FormLayout;
 import com.vaadin.flow.component.icon.VaadinIcon;
-import com.vaadin.flow.component.tabs.TabSheet;
 import com.vaadin.flow.component.textfield.TextArea;
 import com.vaadin.flow.component.textfield.TextField;
 
@@ -23,7 +23,14 @@ import com.vaadin.flow.component.textfield.TextField;
 public class QuartzJobFormView
   extends FormView<QuartzJobDTO> {
 
-  private TabSheet mainTabSheet;
+  /** Chave da aba Job */
+  static final String JOB_TAB = "job";
+  /** Chave da aba Estado */
+  static final String STATE_TAB = "state";
+  /** Chave da aba Dados */
+  static final String DATA_TAB = "data";
+
+  private IaTabSheet mainTabSheet;
   private FormLayout basicTabLayout;
   private FormLayout stateTabLayout;
   private FormLayout dataTabLayout;
@@ -47,20 +54,23 @@ public class QuartzJobFormView
   private void createMainTabSheet() {
     mainTabSheet = createTabSheet();
 
-    // Aba Básico
-    createTab(mainTabSheet, VaadinIcon.COG.create(),
-              $(QuartzJobTranslator.QUARTZ_JOB),
-              basicTabLayout = createFormLayout());
+    // Aba Job: identificação do job
+    mainTabSheet.addTab(JOB_TAB,
+                        createTab(VaadinIcon.COG.create(),
+                                  $(QuartzJobTranslator.QUARTZ_JOB)),
+                        basicTabLayout = createFormLayout());
 
     // Aba Estado
-    createTab(mainTabSheet, VaadinIcon.INFO.create(),
-              $(QuartzJobTranslator.JOB_STATE),
-              stateTabLayout = createFormLayout());
+    mainTabSheet.addTab(STATE_TAB,
+                        createTab(VaadinIcon.INFO.create(),
+                                  $(QuartzJobTranslator.JOB_STATE)),
+                        stateTabLayout = createFormLayout());
 
     // Aba Dados
-    createTab(mainTabSheet, VaadinIcon.DATABASE.create(),
-              $(QuartzJobTranslator.JOB_DATA),
-              dataTabLayout = createFormLayout());
+    mainTabSheet.addTab(DATA_TAB,
+                        createTab(VaadinIcon.DATABASE.create(),
+                                  $(QuartzJobTranslator.JOB_DATA)),
+                        dataTabLayout = createFormLayout());
 
     add(mainTabSheet, 6);
 
@@ -214,11 +224,9 @@ public class QuartzJobFormView
    */
   private void createJobDataField(String label, String help,
                                   FormLayout layout) {
-    TextArea field = new TextArea();
-    field.setLabel(label);
-    setHelp(field, help);
+    TextArea field = createTextArea(label, help);
     field.setReadOnly(true);
-    field.setHeight("150px");
+    field.addClassName("job-data-text-area");
     layout.add(field);
     // Campo jobData não será bindado diretamente devido à complexidade do Map
     // O valor pode ser visualizado através de outra implementação se necessário

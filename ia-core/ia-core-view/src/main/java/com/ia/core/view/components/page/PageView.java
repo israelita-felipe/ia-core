@@ -24,12 +24,13 @@ import com.ia.core.view.components.properties.HasHelp;
 import com.ia.core.view.theme.DesignSystemApplier;
 import com.ia.core.view.help.HelpOnlineComponent;
 import com.ia.core.view.properties.HasTabSheetCreator;
+import com.ia.core.view.properties.IaTabSheet;
 import com.ia.core.view.utils.DataProviderFactory;
 import com.ia.core.view.utils.Size;
+import com.ia.core.view.utils.ViewSizeTokens;
 import com.vaadin.flow.component.Component;
 import com.vaadin.flow.component.HasComponents;
 import com.vaadin.flow.component.HasValue;
-import com.vaadin.flow.component.Unit;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.icon.VaadinIcon;
 import com.vaadin.flow.component.orderedlayout.FlexLayout;
@@ -64,6 +65,12 @@ public abstract class PageView<T extends Serializable>
     private static final long serialVersionUID = -777141442460268806L;
 
     /**
+     * Classe CSS da barra de ações simples usada quando a toolbar de abas é
+     * desativada (página embutida em outra jornada).
+     */
+    public static final String INLINE_ACTION_BAR_CSS_CLASS = "ia-inline-actions";
+
+    /**
      * {@link IPageViewModel} da view
      */
     @Getter
@@ -88,6 +95,12 @@ public abstract class PageView<T extends Serializable>
      * Barra de tarefas
      */
     private TabSheet tabBar;
+
+    /**
+     * Barra de ações simples usada quando a toolbar de abas é desativada em
+     * páginas embutidas em outra jornada (A-03).
+     */
+    private HorizontalLayout inlineActionBar;
 
     /**
      * Barra de pesquisa
@@ -246,8 +259,14 @@ public abstract class PageView<T extends Serializable>
             action.getIcon().create(), click -> {
             executePageAction(action);
         });
-        actionButton.setTooltipText(action.getLabel());
-        actionButton.getStyle().set("margin", "2px");
+        // WCAG 4.1.2: botão somente com ícone precisa de nome acessível. O
+        // tooltip não conta como nome; o label/descrição da ação é o nome.
+        String accessibleName = getActionAccessibleName(action);
+        if (actionButton.getText() == null || actionButton.getText().isBlank()) {
+            actionButton.getElement().setAttribute("aria-label", accessibleName);
+        }
+        actionButton.setTooltipText(accessibleName);
+        actionButton.addClassName("m-2xs");
 
         // Adiciona help ao botão se disponível
         if (action.getHelpDescription() != null) {
@@ -257,9 +276,27 @@ public abstract class PageView<T extends Serializable>
         return actionButton;
     }
 
+    /**
+     * Nome acessível de um botão de ação: o label da ação, a descrição de
+     * ajuda ou o rótulo padrão de ação.
+     *
+     * @param action ação da página
+     * @return nome acessível não vazio
+     */
+    private String getActionAccessibleName(PageAction<T> action) {
+        if (action.getLabel() != null && !action.getLabel().isBlank()) {
+            return action.getLabel();
+        }
+        if (action.getHelpDescription() != null
+            && !action.getHelpDescription().isBlank()) {
+            return action.getHelpDescription();
+        }
+        return $(CoreApplicationTranslator.ACTION.DEFAULT_ACTION);
+    }
+
     @Override
     public TabSheet createToolBar() {
-        this.tabBar = createTabSheet();
+        this.tabBar = createToolBarTabSheet();
         this.tabBar.setWidthFull();
         this.actionButtonsMap.entrySet().forEach(entry -> {
             String group = entry.getKey().getGroup();
@@ -276,6 +313,13 @@ public abstract class PageView<T extends Serializable>
      * @param component componente que deve ser adicionado
      */
     public void addToolBarComponent(String group, Component component) {
+        IaTabSheet.requireActionContent(component);
+        if (tabBar == null) {
+            if (inlineActionBar != null) {
+                inlineActionBar.add(component);
+            }
+            return;
+        }
         HasComponents hasComponent = this.tabGroupsMap.get(group);
         if (hasComponent == null) {
             hasComponent = new FlexLayout();
@@ -301,7 +345,43 @@ public abstract class PageView<T extends Serializable>
      * @param dataWrapper {@link VerticalLayout} wrapper da aplicação
      */
     public void createButtonsBar(VerticalLayout dataWrapper) {
-        dataWrapper.add(createToolBar());
+        if (isTabToolBarEnabled()) {
+            dataWrapper.add(createToolBar());
+        } else {
+            dataWrapper.add(createInlineActionBar());
+        }
+    }
+
+    /**
+     * Indica se a toolbar de ações é exibida como {@link TabSheet}.
+     *
+     * <p>Uma página embutida em outra jornada (aba de formulário, seção de
+     * diálogo) desativa a toolbar de abas: a jornada já tem a toolbar da página
+     * externa e duas violam a unicidade (VIW_020 / A-03). As ações continuam
+     * disponíveis na barra simples de {@link #createInlineActionBar()}.
+     *
+     * @return {@code true} por padrão
+     */
+    protected boolean isTabToolBarEnabled() {
+        return true;
+    }
+
+    /**
+     * Cria a barra de ações simples para páginas embutidas: os mesmos botões da
+     * toolbar, em um {@link HorizontalLayout}, sem uma segunda {@link TabSheet}
+     * (VIW_020 / A-03).
+     *
+     * @return barra de ações
+     */
+    protected HorizontalLayout createInlineActionBar() {
+        HorizontalLayout bar = new HorizontalLayout();
+        bar.addClassName(INLINE_ACTION_BAR_CSS_CLASS);
+        bar.setPadding(false);
+        bar.setMargin(false);
+        bar.setSpacing(true);
+        actionButtonsMap.values().forEach(bar::add);
+        this.inlineActionBar = bar;
+        return bar;
     }
 
     @Override
@@ -688,19 +768,37 @@ public abstract class PageView<T extends Serializable>
     /**
      * Tamanho da altura do editor
      *
-     * @return 600
+     * @return tamanho do token {@code --ia-size-editor-height}
      */
     protected Size getEditorHeight() {
-        return Size.builder().size(600).unit(Unit.PIXELS).build();
+        return ViewSizeTokens.editorHeight();
     }
 
     /**
      * Tamanho da largura do editor
      *
-     * @return 800
+     * @return tamanho do token {@code --ia-size-editor-width}
      */
     protected Size getEditorWidth() {
-        return Size.builder().size(800).unit(Unit.PIXELS).build();
+        return ViewSizeTokens.editorWidth();
+    }
+
+    /**
+     * Largura do editor com limite de viewport ({@code min(800px, 95vw)}).
+     *
+     * @return expressão CSS de largura responsiva
+     */
+    protected String getEditorWidthCss() {
+        return ViewSizeTokens.editorWidthCss();
+    }
+
+    /**
+     * Altura do editor com limite de viewport ({@code min(600px, 85vh)}).
+     *
+     * @return expressão CSS de altura responsiva
+     */
+    protected String getEditorHeightCss() {
+        return ViewSizeTokens.editorHeightCss();
     }
 
     /**
@@ -921,7 +1019,7 @@ public abstract class PageView<T extends Serializable>
     public String getHelpTitle() {
         var vm = getViewModel();
         if (vm == null) {
-            return "Página de listagem";
+            return $(CoreApplicationTranslator.VIEW.PAGE_LISTING_TITLE);
         }
         return $(CoreApplicationTranslator.VIEW.PAGE_LISTING, $(vm.getType()));
     }
@@ -930,16 +1028,12 @@ public abstract class PageView<T extends Serializable>
     public String getHelpDescription() {
         var vm = getViewModel();
         if (vm == null) {
-            return "Página de listagem.";
+            return $(CoreApplicationTranslator.VIEW.PAGE_LISTING_DESCRIPTION_DEFAULT);
         }
         Class<T> type = vm.getType();
         String typeName = $(type);
         String actionsDescription = buildActionsDescription();
-        return String.format(
-            "Página de listagem de %s. %s",
-            typeName,
-            actionsDescription
-        );
+        return $(CoreApplicationTranslator.VIEW.PAGE_LISTING_DESCRIPTION, typeName, actionsDescription);
     }
 
     /**
@@ -948,27 +1042,27 @@ public abstract class PageView<T extends Serializable>
      * @return descrição das ações
      */
     private String buildActionsDescription() {
-        StringBuilder sb = new StringBuilder("Operações disponíveis: ");
+        StringBuilder sb = new StringBuilder($(CoreApplicationTranslator.HELP.PAGE_AVAILABLE_ACTIONS)).append(": ");
         if (isNewButtonVisible()) {
-            sb.append("Novo, ");
+            sb.append($(CoreApplicationTranslator.ACTION.NEW)).append(", ");
         }
         if (isEditButtonVisible()) {
-            sb.append("Editar, ");
+            sb.append($(CoreApplicationTranslator.ACTION.EDIT)).append(", ");
         }
         if (isCopyButtonVisible()) {
-            sb.append("Copiar, ");
+            sb.append($(CoreApplicationTranslator.ACTION.COPY)).append(", ");
         }
         if (isViewButtonVisible()) {
-            sb.append("Visualizar, ");
+            sb.append($(CoreApplicationTranslator.ACTION.VIEW)).append(", ");
         }
         if (isDeleteButtonVisible()) {
-            sb.append("Excluir, ");
+            sb.append($(CoreApplicationTranslator.ACTION.DELETE)).append(", ");
         }
         if (isPrintButtonVisible()) {
-            sb.append("Imprimir, ");
+            sb.append($(CoreApplicationTranslator.ACTION.PRINT)).append(", ");
         }
         if (isFilterButtonVisible()) {
-            sb.append("Filtrar, ");
+            sb.append($(CoreApplicationTranslator.ACTION.FILTER)).append(", ");
         }
         // Remove última vírgula e espaço
         if (sb.length() > 2) {

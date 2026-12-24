@@ -58,12 +58,12 @@ html[data-md3-theme="inactive"] {
   --md3-shape-extra-large: calc(var(--lumo-border-radius-l, 12px) * 2 + 4px);
 
   /* Spacing Bridge */
-  --md3-space-base: var(--lumo-space-xs, 0.25rem);
-  --md3-space-xs: var(--lumo-space-xs, 0.25rem);
-  --md3-space-s: var(--lumo-space-s, 0.5rem);
-  --md3-space-m: var(--lumo-space-m, 1rem);
-  --md3-space-l: var(--lumo-space-l, 1.5rem);
-  --md3-space-xl: var(--lumo-space-xl, 2rem);
+  --md3-spacing-base: var(--lumo-space-xs, 0.25rem);
+  --md3-spacing-xs: var(--lumo-space-xs, 0.25rem);
+  --md3-spacing-s: var(--lumo-space-s, 0.5rem);
+  --md3-spacing-m: var(--lumo-space-m, 1rem);
+  --md3-spacing-l: var(--lumo-space-l, 1.5rem);
+  --md3-spacing-xl: var(--lumo-space-xl, 2rem);
 }
 
 /* ============================================

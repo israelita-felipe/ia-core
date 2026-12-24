@@ -129,7 +129,7 @@ public class CadastroUsuarioView extends FormView {
 
 ---
 
-#### Task 7: E2E Tests com Selenium/Playwright
+#### Task 7: E2E Tests com Playwright
 - [ ] Criar testes automatizados para:
   - [ ] Abrir diálogo
   - [ ] Verificar renderização Markdown

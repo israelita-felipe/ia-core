@@ -50,8 +50,12 @@ public interface DefaultCollectionBaseClient<D extends Serializable>
     if (searchRequest == null) {
       searchRequest = SearchRequestDTO.builder().build();
     }
+    Collection<D> data = getData();
+    if (data == null) {
+      return 0;
+    }
     CollectionSearchSpecification<D> specification = new CollectionSearchSpecification<>(searchRequest);
-    return (int) getData().stream().filter(specification.toPredicate())
+    return (int) data.stream().filter(specification.toPredicate())
         .count();
   }
 
@@ -89,11 +93,14 @@ public interface DefaultCollectionBaseClient<D extends Serializable>
     if (request == null) {
       request = SearchRequestDTO.builder().build();
     }
+    Collection<D> data = getData();
+    if (data == null) {
+      return new PageImpl<>(Collections.emptyList());
+    }
     int inicio = request.getPage() * request.getSize();
-    int tamanho = inicio + request.getSize();
     CollectionSearchSpecification<D> specification = new CollectionSearchSpecification<>(request);
-    return new PageImpl<>(getData().stream()
-        .filter(specification.toPredicate()).skip(inicio).limit(tamanho)
+    return new PageImpl<>(data.stream()
+        .filter(specification.toPredicate()).skip(inicio).limit(request.getSize())
         .toList());
   }
 

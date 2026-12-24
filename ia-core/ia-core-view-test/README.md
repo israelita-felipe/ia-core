@@ -2,15 +2,25 @@
 
 ## Objetivo
 
-Módulo de testes para interfaces Vaadin contendo classes base para testes E2E de views e componentes UI.
+Módulo de testes para interfaces Vaadin contendo classes base para testes de views e componentes UI.
 
 ## Funcionalidades Principais
 
 - `CoreVaadinViewBase` - Base para testes de Views Vaadin (mockado, sem servidor)
 - `CoreBaseVaadinViewTest` - Base para testes de Views com ambiente mockado simples
 - `CoreVaadinManagerBase` - Base para testes de diálogos/managers
-- `CoreE2EBase` - Base para testes end-to-end (TestBench/Selenium)
-- `CoreBaseE2ETest` - Base para E2E tests com SpringBootTest
+
+Testes de view executáveis usam o **Vaadin Browserless Testing** (gratuito,
+ADR-105) diretamente do módulo da view, por exemplo:
+
+```java
+@ViewPackages(packages = "com.ia.core.view")
+class MinhaViewTest extends com.vaadin.browserless.BrowserlessTest {
+}
+```
+
+E2E real de navegador, quando estritamente necessário, usa **Playwright for Java**
+- nunca TestBench/Selenium (OQ-VIEW-002: sem licença TestBench válida).
 
 ## Tipos de Testes Aplicáveis
 
@@ -19,14 +29,14 @@ Módulo de testes para interfaces Vaadin contendo classes base para testes E2E d
 | Testes de View Vaadin | `CoreVaadinViewBase` | Testes de componentes UI (mockado) |
 | Testes de View Simples | `CoreBaseVaadinViewTest` | Testes com ambiente mockado básico |
 | Testes de Manager | `CoreVaadinManagerBase` | Testes de diálogos e forms |
-| Testes E2E | `CoreE2EBase` | Testes com Selenium/TestBench |
-| Testes E2E Spring | `CoreBaseE2ETest` | Testes E2E com contexto Spring |
+| Testes Browserless | `com.vaadin.browserless.BrowserlessTest` | Testes de view sem navegador (gratuito) |
+| Testes E2E | Playwright for Java | Somente para jornadas que exigem navegador real |
 
 ## Dependências Incluídas
 
-- Vaadin TestBench JUnit 5
-- Selenium WebDriver
-- WebDriverManager
+- Spring Test
+- Vaadin Dev (opcional, para desenvolvimento)
+- Nenhuma dependência de TestBench ou Selenium
 
 ## Uso
 
@@ -46,18 +56,16 @@ class PessoaViewTest extends CoreVaadinViewBase {
 }
 ```
 
-### Teste E2E com TestBench
+### Teste Browserless
 
 ```java
-@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
-class PessoaE2ETest extends CoreBaseE2ETest {
+@ViewPackages(classes = PessoaView.class)
+class PessoaViewBrowserlessTest extends BrowserlessTest {
 
     @Test
-    void testPessoaCrud() {
-        initDriver();
-        driver.get("http://localhost:8080/pessoa");
-
-        // Testes E2E com navegador real
+    void shouldRenderPessoaForm() {
+        PessoaView view = navigate(PessoaView.class);
+        test(view.getNomeField()).setValue("Maria");
     }
 }
 ```
@@ -69,8 +77,6 @@ class PessoaE2ETest extends CoreBaseE2ETest {
 | `CoreVaadinViewBase` | `com.ia.core.view` | Base para testes de Views Vaadin (mockado) |
 | `CoreBaseVaadinViewTest` | `com.ia.core.view` | Base para testes de Views com ambiente mockado simples |
 | `CoreVaadinManagerBase` | `com.ia.core.view` | Base para testes de diálogos/managers |
-| `CoreE2EBase` | `com.ia.core.view` | Base para testes E2E com Selenium/TestBench |
-| `CoreBaseE2ETest` | `com.ia.core.view` | Base para E2E tests com SpringBootTest |
 
 ## Hierarquia
 
@@ -84,5 +90,5 @@ ia-core-test
 ## ADRs Relevantes
 
 - ADR-012: Testing Patterns - Arquitetura de módulos em camadas
-- ADR-039: Vaadin E2E Tests
+- ADR-105: Padronização de view sobre componentes gratuitos do Vaadin (Browserless Testing)
 - ADR-008: Arquitetura MVVM com ViewModel

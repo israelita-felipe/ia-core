@@ -18,8 +18,8 @@
 	<properties>
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 		<project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
-    <lombok.version>1.18.38</lombok.version>
-		<mapstruct.version>1.6.3</mapstruct.version>
+    <lombok.version>1.18.48</lombok.version>
+    <mapstruct.version>1.6.3</mapstruct.version>
 		<mapstruct-lombok.version>0.2.0</mapstruct-lombok.version>
     <vaadin.version>25.4.0</vaadin.version>
 		<spring-cloud.version>2025.1.1</spring-cloud.version>
@@ -317,6 +317,20 @@
 					</environmentVariables>
 				</configuration>
 			</plugin>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-compiler-plugin</artifactId>
+				<version>3.15.0</version>
+				<configuration>
+					<source>${java.version}</source>
+					<target>${java.version}</target>
+					<compilerArgs>
+						<compilerArg>
+							-Amapstruct.defaultComponentModel=spring
+						</compilerArg>
+					</compilerArgs>
+				</configuration>
+			</plugin>
 		</plugins>
 	</build>
 	<repositories>
@@ -374,6 +388,46 @@
                     <plugin>
                         <groupId>org.apache.maven.plugins</groupId>
                         <artifactId>maven-checkstyle-plugin</artifactId>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+        <!--
+            Drift entre o design system documentado e o uso real (T-045 / UC-085 /
+            RN-VIEW-001 / VIW_023 / D-15). Profile opt-in: o build default nao muda.
+            Roda uma vez a partir da raiz do reator (execucao nao herdada) e analisa
+            os seis modulos view: componentes fora do catalogo, componentes Pro,
+            imports/dependencias Pro e tokens orfaos. Falha em componente proibido,
+            componente fora do catalogo e token orfao novo; o baseline ratchet vive
+            em ia-core-harness/config/design-drift-baseline.txt.
+            Uso: ./mvnw -o -N -Pview-drift validate
+            Relatorio: ia-core-harness/docs/coverage/design-drift.md
+        -->
+        <profile>
+            <id>view-drift</id>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.codehaus.mojo</groupId>
+                        <artifactId>exec-maven-plugin</artifactId>
+                        <version>3.6.4</version>
+                        <executions>
+                            <execution>
+                                <id>design-drift</id>
+                                <phase>validate</phase>
+                                <goals>
+                                    <goal>exec</goal>
+                                </goals>
+                                <inherited>false</inherited>
+                                <configuration>
+                                    <executable>python3</executable>
+                                    <workingDirectory>${project.basedir}</workingDirectory>
+                                    <arguments>
+                                        <argument>${project.basedir}/ia-core-harness/scripts/detect_design_drift.py</argument>
+                                    </arguments>
+                                </configuration>
+                            </execution>
+                        </executions>
                     </plugin>
                 </plugins>
             </build>

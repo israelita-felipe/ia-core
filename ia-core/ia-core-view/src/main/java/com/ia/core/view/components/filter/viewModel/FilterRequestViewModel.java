@@ -18,16 +18,31 @@ import java.util.Map;
 public class FilterRequestViewModel
   implements IFilterRequestViewModel {
   /** Filtros */
-  @Getter
   private Map<FilterProperty, Collection<FilterRequestDTO>> filterMap = new HashMap<>();
   /** Modelo */
-  @Getter
-  @Setter
   private FilterRequestDTO model;
   /** Indicativo somente leitura */
-  @Getter
-  @Setter
   private boolean readOnly = false;
+
+  public Map<FilterProperty, Collection<FilterRequestDTO>> getFilterMap() {
+    return filterMap;
+  }
+
+  public FilterRequestDTO getModel() {
+    return model;
+  }
+
+  public void setModel(FilterRequestDTO model) {
+    this.model = model;
+  }
+
+  public boolean isReadOnly() {
+    return readOnly;
+  }
+
+  public void setReadOnly(boolean readOnly) {
+    this.readOnly = readOnly;
+  }
   /**
    * Tipo do objeto
    */

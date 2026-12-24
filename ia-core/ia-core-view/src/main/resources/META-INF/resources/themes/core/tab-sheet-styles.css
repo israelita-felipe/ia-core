@@ -7,3 +7,34 @@ vaadin-tabsheet[part='content'] {
     padding: var(--lumo-space-s) 0;
     --vaadin-scroller-padding-inline: 0px;
 }
+
+/* ============================================
+   Toolbar de acoes (A-03 / VIW_020)
+   Variante distinta das abas de conteudo:
+   sem moldura de conteudo, faixa compacta.
+   ============================================ */
+
+vaadin-tabsheet.ia-toolbar-tabs {
+    background: transparent;
+}
+
+vaadin-tabsheet.ia-toolbar-tabs::part(tabs-container) {
+    background: transparent;
+    box-shadow: none;
+    border-bottom: 1px solid var(--ia-color-outline-variant);
+}
+
+vaadin-tabsheet.ia-toolbar-tabs::part(content) {
+    padding: var(--ia-space-xs) 0;
+    --vaadin-scroller-padding-inline: 0px;
+}
+
+vaadin-tabsheet.ia-toolbar-tabs vaadin-tab {
+    font-size: var(--ia-font-size-s);
+    color: var(--ia-color-text-secondary);
+}
+
+vaadin-tabsheet.ia-toolbar-tabs vaadin-tab[selected] {
+    color: var(--ia-color-primary);
+}
+

@@ -34,6 +34,12 @@ public class CoreApplicationTranslator {
         public static final String OK = "action.ok";
         public static final String YES = "action.yes";
         public static final String NO = "action.no";
+        public static final String NEW = "action.new";
+        public static final String EDIT = "action.edit";
+        public static final String COPY = "action.copy";
+        public static final String VIEW = "action.view";
+        public static final String PRINT = "action.print";
+        public static final String FILTER = "action.filter";
         public static final String DEFAULT_ACTION = "action.default";
     }
 
@@ -48,6 +54,7 @@ public class CoreApplicationTranslator {
         public static final String PAGE_DELETE = "help.page.delete";
         public static final String PAGE_PRINT = "help.page.print";
         public static final String PAGE_FILTER = "help.page.filter";
+        public static final String PAGE_AVAILABLE_ACTIONS = "help.page.available.actions";
     }
 
     /**
@@ -55,7 +62,11 @@ public class CoreApplicationTranslator {
      */
     public static final class VIEW {
         public static final String PAGE_LISTING = "view.page.listing";
+        public static final String PAGE_LISTING_TITLE = "view.page.listing.title";
+        public static final String PAGE_LISTING_DESCRIPTION = "view.page.listing.description";
+        public static final String PAGE_LISTING_DESCRIPTION_DEFAULT = "view.page.listing.description.default";
         public static final String FORM_EDITING = "view.form.editing";
+        public static final String FORM_EDITING_DESCRIPTION = "view.form.editing.description";
     }
 
     /**
@@ -106,6 +117,21 @@ public class CoreApplicationTranslator {
      */
     public static final class TITLE {
         public static final String ERROR = "title.error";
+    }
+
+    /**
+     * Chaves de tradução para o diálogo de exceção.
+     */
+    public static final class EXCEPTION {
+        public static final String TYPE = "error.dialog.type";
+        public static final String ERROR_CODE = "error.dialog.code";
+        public static final String TRACE_ID = "error.dialog.trace.id";
+        public static final String VALIDATION = "error.dialog.type.validation";
+        public static final String SERVICE = "error.dialog.type.service";
+        public static final String BUSINESS = "error.dialog.type.business";
+        public static final String ILLEGAL_ARGUMENT = "error.dialog.type.illegal.argument";
+        public static final String ILLEGAL_STATE = "error.dialog.type.illegal.state";
+        public static final String NULL_POINTER = "error.dialog.type.null.pointer";
     }
 
     // Backward compatibility - aliases for the new nested class structure

@@ -125,17 +125,15 @@ public class UserPageView
       if (canViewAudit(object)) {
         Dialog dialog = new Dialog();
         DialogHeaderBar.addTo(dialog);
-        dialog.getFooter().add(new Button($(LogOperationTranslator.ACTION.CLOSE), onClick -> {
-          dialog.close();
-        }));
+        Button closeButton = createButton($(LogOperationTranslator.ACTION.CLOSE), null);
+        closeButton.addClickListener(event -> dialog.close());
+        dialog.getFooter().add(closeButton);
         AuditOperationListViewModel logOperationListViewModel = getViewModel()
             .viewAudit(object);
         dialog.add(new AuditOperationListView(logOperationListViewModel));
         dialog.setHeaderTitle($(LogOperationTranslator.TITLE.AUDIT));
-        var width = getEditorWidth();
-        dialog.setWidth(width.getSize(), width.getUnit());
-        var height = getEditorHeight();
-        dialog.setHeight(height.getSize(), width.getUnit());
+        dialog.setWidth(getEditorWidthCss());
+        dialog.setHeight(getEditorHeightCss());
         dialog.open();
       }
     } catch (Exception e) {

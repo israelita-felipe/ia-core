@@ -304,7 +304,7 @@ public class MeuComponente extends VerticalLayout implements HasHelp {
 ## Próximas Etapas (Roadmap)
 
 ### Fase 2: Refinamento
-- [ ] Testes e2e com Selenium/Playwright
+- [ ] Testes e2e com Playwright
 - [ ] Validar captura de screenshot em diferentes navegadores
 - [ ] Melhorar estilos CSS (variáveis Lumo, responsividade)
 - [ ] Suporte a i18n (múltiplos idiomas)

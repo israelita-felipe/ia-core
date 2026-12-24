@@ -15,10 +15,6 @@ import com.vaadin.flow.component.login.LoginI18n;
 import com.vaadin.flow.component.login.LoginI18n.ErrorMessage;
 import com.vaadin.flow.component.login.LoginI18n.Form;
 import com.vaadin.flow.component.login.LoginI18n.Header;
-import com.vaadin.flow.dom.Style.AlignItems;
-import com.vaadin.flow.dom.Style.Display;
-import com.vaadin.flow.dom.Style.JustifyContent;
-import com.vaadin.flow.dom.Style.TextAlign;
 import com.vaadin.flow.router.BeforeEnterEvent;
 import com.vaadin.flow.router.BeforeEnterObserver;
 import com.ia.core.view.components.dialog.factory.ViewFactory;
@@ -45,9 +41,6 @@ public class LoginView
     super(viewModel, viewFactory);
     addClassName("login-view");
     setSizeFull();
-    getStyle().setAlignItems(AlignItems.CENTER);
-    getStyle().setJustifyContent(JustifyContent.CENTER);
-    getStyle().setDisplay(Display.FLEX);
     getViewModel().setModel(AuthenticationRequest.builder().build());
     bindForm();
   }
@@ -70,9 +63,7 @@ public class LoginView
   @Override
   protected FormLayout createFormLayout() {
     FormLayout formLayout = super.createFormLayout();
-    formLayout.getStyle().setDisplay(Display.FLEX);
-    formLayout.getStyle().setAlignItems(AlignItems.CENTER);
-    formLayout.getStyle().setJustifyContent(JustifyContent.CENTER);
+    formLayout.addClassName("login-view-form-layout");
     return formLayout;
   }
 
@@ -85,9 +76,7 @@ public class LoginView
   protected LoginForm createLoginForm(LoginI18n loginI18n) {
     this.login = new LoginForm();
     this.login.setI18n(loginI18n);
-    this.login.getStyle().setDisplay(Display.FLEX);
-    this.login.getStyle().setAlignItems(AlignItems.CENTER);
-    this.login.getStyle().setJustifyContent(JustifyContent.CENTER);
+    this.login.addClassName("login-view-login-form");
     this.login.addLoginListener(this);
     this.login.setForgotPasswordButtonVisible(false);
     add(this.login, 6);
@@ -102,7 +91,7 @@ public class LoginView
    */
   protected H1 createTitulo(String titulo) {
     H1 component = new H1(titulo);
-    component.getStyle().setTextAlign(TextAlign.CENTER);
+    component.addClassName("login-view-title");
     add(component, 1);
     return component;
   }

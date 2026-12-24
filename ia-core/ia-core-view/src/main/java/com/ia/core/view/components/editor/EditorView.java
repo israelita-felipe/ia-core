@@ -9,6 +9,7 @@ import com.ia.core.view.components.editor.viewModel.IEditorViewModel;
 import com.ia.core.view.components.editor.viewModel.IEditorViewModel.EditorAction;
 import com.ia.core.view.properties.HasCancelAction;
 import com.ia.core.view.utils.Size;
+import com.ia.core.view.utils.ViewSizeTokens;
 import com.vaadin.flow.component.Component;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.dialog.Dialog;
@@ -39,14 +40,12 @@ public abstract class EditorView<T extends Serializable, V extends IView<T>>
     /**
      * View Model do editor
      */
-    @Getter
     private IEditorViewModel<T> viewModel;
     /**
      * Mapa de botões do editor
      */
     private Map<EditorAction<T>, Button> editorButtons = new HashMap<>();
 
-    @Getter
     private final ViewFactory viewFactory;
     /**
      * Contrutor padrão
@@ -61,6 +60,14 @@ public abstract class EditorView<T extends Serializable, V extends IView<T>>
         this.viewFactory = viewFactory;
         createLayout();
         refreshButtons();
+    }
+
+    public IEditorViewModel<T> getViewModel() {
+        return viewModel;
+    }
+
+    public ViewFactory getViewFactory() {
+        return viewFactory;
     }
 
     @Override
@@ -115,8 +122,13 @@ public abstract class EditorView<T extends Serializable, V extends IView<T>>
         setResizable(true);
         setDraggable(true);
         DialogHeaderBar.addTo(this);
-        add(createContentView(viewModel.getContentViewModel())
-            .cast(Component.class));
+        Component content = createContentView(viewModel.getContentViewModel())
+            .cast(Component.class);
+        // Contêiner de consulta do editor: as regras de responsividade do
+        // conteúdo respondem à largura do editor, não à viewport (B-05/D-17).
+        content.addClassName("ia-editor-content");
+        add(content);
+        getFooter().getElement().getClassList().add("ia-editor-actions");
         addActions(createDefaultEditorActions());
     }
 
@@ -156,8 +168,8 @@ public abstract class EditorView<T extends Serializable, V extends IView<T>>
 
     @Override
     public void setSize(Size width, Size height) {
-        setWidth(width.getSize(), width.getUnit());
-        setHeight(height.getSize(), height.getUnit());
+        setWidth(ViewSizeTokens.fluid(width, ViewSizeTokens.EDITOR_MAX_WIDTH));
+        setHeight(ViewSizeTokens.fluid(height, ViewSizeTokens.EDITOR_MAX_HEIGHT));
     }
 
     @Override

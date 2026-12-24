@@ -96,6 +96,7 @@ public final class SchedulerConfigTriggerTranslator {
     /**
      * Field name constants
      */
+    public static final String TRIGGERS = "scheduler.config.trigger.tab";
     public static final String TRIGGER_NAME = "scheduler.config.trigger.triggerName";
     public static final String SCHEDULER_NAME = "scheduler.config.trigger.schedulerName";
     public static final String TRIGGER_GROUP = "scheduler.config.trigger.triggerGroup";

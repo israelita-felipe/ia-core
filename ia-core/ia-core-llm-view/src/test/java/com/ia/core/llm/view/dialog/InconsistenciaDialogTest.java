@@ -6,6 +6,7 @@ import com.vaadin.flow.component.Component;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.html.H3;
 import com.vaadin.flow.component.html.Span;
+import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
 import com.vaadin.flow.component.textfield.TextArea;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
@@ -45,6 +46,24 @@ class InconsistenciaDialogTest extends LlmVaadinViewTestBase {
   }
 
   @Test
+  @DisplayName("usa os tokens de tamanho do diálogo e das áreas de texto")
+  void deveUsarTokensDeTamanho() {
+    assertThat(dialog.getElement().getProperty("width"))
+        .isEqualTo("var(--ia-size-dialog-width-m)");
+    assertThat(dialog.getElement().getProperty("height"))
+        .isEqualTo("var(--ia-size-dialog-height-m)");
+    assertThat(textArea("Explicação").getClassNames())
+        .contains("inconsistencia-text-area");
+    assertThat(textArea("Axiomas Causadores").getClassNames())
+        .contains("inconsistencia-text-area--axiomas");
+    assertThat(textArea("Sugestões de Correção").getClassNames())
+        .contains("inconsistencia-text-area");
+    assertThat(descendants(dialog, HorizontalLayout.class))
+        .anyMatch(layout -> layout.getClassNames()
+            .contains("inconsistencia-actions"));
+  }
+
+  @Test
   @DisplayName("setExplicacao preenche os campos e a gravidade")
   void setExplicacao_devePreencherCampos() {
     dialog.setExplicacao(explicacao("ERROR"));
@@ -56,23 +75,22 @@ class InconsistenciaDialogTest extends LlmVaadinViewTestBase {
         .isEqualTo("Sugestão 1\nSugestão 2");
     Span gravidade = gravidade();
     assertThat(gravidade.getText()).isEqualTo("Gravidade: ERROR");
-    assertThat(gravidade.getElement().getStyle().get("color"))
-        .isEqualTo("var(--lumo-error-color)");
+    assertThat(gravidade.getClassNames()).contains("inconsistencia-gravidade--error");
   }
 
   @Test
-  @DisplayName("cores por gravidade: WARNING, INFO, desconhecida e nula")
-  void getCorGravidade_deveCobrirTodosOsCasos() {
-    assertCor("WARNING", "var(--lumo-warning-color)");
-    assertCor("INFO", "var(--lumo-primary-color)");
-    assertCor("DEBUG", "var(--lumo-body-text-color)");
-    assertCor(null, "var(--lumo-body-text-color)");
+  @DisplayName("classes por gravidade: WARNING, INFO, desconhecida e nula")
+  void getClasseGravidade_deveCobrirTodosOsCasos() {
+    assertClasse("WARNING", "inconsistencia-gravidade--warning");
+    assertClasse("INFO", "inconsistencia-gravidade--info");
+    assertClasse("DEBUG", null);
+    assertClasse(null, null);
   }
 
   @Test
   @DisplayName("gravidade em minúsculas é normalizada")
-  void getCorGravidade_deveNormalizarCaixa() {
-    assertCor("error", "var(--lumo-error-color)");
+  void getClasseGravidade_deveNormalizarCaixa() {
+    assertClasse("error", "inconsistencia-gravidade--error");
   }
 
   @Test
@@ -135,13 +153,20 @@ class InconsistenciaDialogTest extends LlmVaadinViewTestBase {
     assertThat(textArea("Sugestões de Correção").getValue()).isEmpty();
   }
 
-  private void assertCor(String gravidade, String cor) {
+  private void assertClasse(String gravidade, String classeEsperada) {
     dialog.setExplicacao(ExplicacaoInconsistenciaDTO.builder()
         .gravidade(gravidade)
         .explicacaoNatural("e")
         .build());
 
-    assertThat(gravidade().getElement().getStyle().get("color")).isEqualTo(cor);
+    if (classeEsperada == null) {
+      assertThat(gravidade().getClassNames()).doesNotContain(
+          "inconsistencia-gravidade--error",
+          "inconsistencia-gravidade--warning",
+          "inconsistencia-gravidade--info");
+    } else {
+      assertThat(gravidade().getClassNames()).contains(classeEsperada);
+    }
   }
 
   private ExplicacaoInconsistenciaDTO explicacao(String gravidade) {

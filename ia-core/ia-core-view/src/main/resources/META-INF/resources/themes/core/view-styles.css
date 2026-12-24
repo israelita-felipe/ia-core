@@ -1,0 +1,312 @@
+/* ============================================
+   View Styles - classes semânticas das views
+   ============================================
+
+   Substituem os estilos inline das classes de view
+   (`getStyle().set(...)`), conforme ADR-056 e RN-VIEW-001 VIW_018
+   (UC-085 / TC-CDU085-020). O Java apenas adiciona/remove estas
+   classes; nenhum valor é definido em código.
+
+   Nomes públicos e estáveis: consumidores podem sobrescrevê-los no
+   seu próprio tema. Direcionalidade usa propriedades lógicas
+   (VIW_019).
+
+   Importado por styles.css.
+   ============================================ */
+
+/* ============================================
+   DialogHeaderBar
+   ============================================ */
+
+/* Barra de cabeçalho do diálogo: impede selecionar o caption ao
+   arrastar a janela. */
+.dialog-header-bar {
+    user-select: none;
+}
+
+/* Botão (ícone) da barra de cabeçalho: fechar e maximizar/restaurar. */
+.dialog-header-button {
+    margin: var(--ia-space-s);
+    cursor: pointer;
+}
+
+/* Caption do cabeçalho do diálogo. Movível enquanto o diálogo pode
+   ser arrastado. */
+.dialog-header-caption {
+    font-size: var(--ia-font-size-l);
+    padding: var(--ia-space-xs) var(--ia-space-m);
+    cursor: move;
+}
+
+/* Diálogo maximizado: não há arraste, então o caption não é movível. */
+.dialog-header-caption--maximized {
+    cursor: default;
+}
+
+/* ============================================
+   FilterRequestView
+   ============================================ */
+
+/* Layout principal do filtro de requisição: espaçamento, contorno e
+   raio padrão (antes inline em createMainLayout). */
+.filter-request-layout {
+    padding: var(--ia-space-s);
+    border: 1px solid var(--ia-color-surface-container-high);
+    border-radius: var(--ia-shape-radius-s);
+}
+
+/* ============================================
+   FrameDialogViewFactory
+   ============================================ */
+
+/* IFrame do diálogo de frame: remove a borda padrão do navegador. */
+.frame-dialog-iframe {
+    border: 0;
+}
+
+/* ============================================
+   LoginView (ia-core-security-view)
+   ============================================ */
+
+/* Tela de login: centraliza o conteúdo no espaço disponível. */
+.login-view {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Layout do formulário e formulário nativo de login: mesma centralização. */
+.login-view-form-layout,
+.login-view-login-form {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Título da tela de login. */
+.login-view-title {
+    text-align: center;
+}
+
+/* ============================================
+   SecuredMenuView (ia-core-security-view)
+   ============================================ */
+
+/* Nome do usuário autenticado exibido no menu. */
+.menu-username {
+    text-align: center;
+}
+
+/* ============================================
+   SearchRequestView
+   ============================================ */
+
+/* Painel lateral de filtros de busca, sobreposto ao conteúdo.
+   O fundo vem do tema (surface) para acompanhar claro/escuro.
+   Mobile-first (B-02): ocupa a largura toda em tela pequena e 60% a
+   partir do breakpoint M (768px). */
+.search-request-panel {
+    position: absolute;
+    inset-inline-end: var(--ia-space-s);
+    top: var(--ia-space-s);
+    bottom: var(--ia-space-s);
+    z-index: 2;
+    width: 100%;
+    padding: var(--ia-space-s);
+    overflow: auto;
+    border-radius: var(--ia-shape-radius-l);
+    background-color: var(--ia-color-surface);
+    box-shadow: -2px 0 0 var(--lumo-shade-5pct), var(--ia-elevation-2);
+}
+
+@media (min-width: 768px) {
+    .search-request-panel {
+        width: 60%;
+    }
+}
+
+/* ============================================
+   ExceptionDialogViewFactory
+   ============================================ */
+
+/* Mensagem curta do erro, destacada acima dos detalhes. */
+.error-dialog-message {
+    color: var(--ia-color-error-text);
+    margin-top: var(--ia-space-s);
+    margin-bottom: 0;
+    white-space: pre-wrap;
+}
+
+/* Conteúdo técnico (stack trace) dentro do Details: área rolável
+   com largura limitada pelo diálogo. */
+.error-details-content {
+    padding: var(--ia-space-s);
+    background-color: var(--ia-color-surface);
+    font-size: var(--ia-font-size-xs);
+    white-space: pre-wrap;
+    word-break: break-word;
+    max-height: 200px;
+    overflow: auto;
+}
+
+/* Cabeçalho do erro (código + correlation ID). */
+.error-dialog-header {
+    font-weight: var(--ia-font-weight-bold);
+    white-space: pre-wrap;
+    margin-bottom: var(--ia-space-s);
+}
+
+/* Tipo de exceção traduzido. */
+.error-dialog-type {
+    font-weight: var(--ia-font-weight-bold);
+    margin-top: var(--ia-space-s);
+    margin-bottom: var(--ia-space-xs);
+}
+
+/* ============================================
+   Tamanho de diálogo por token (T-024)
+   ============================================
+
+   Classes que aplicam largura e altura do diálogo usando os tokens
+   --ia-size-dialog-*, sem literais fixos em CSS ou Java. Consumidas pelas
+   fábricas de diálogo (ExceptionDialogViewFactory, FrameDialogViewFactory,
+   ConfirmDialogViewFactory, InformationDialogViewFactory) para padronizar
+   a anatomia de diálogos (VIW_018, UC-085 / TC-CDU085-003).
+
+   M (médio): até 700px / 500px, ocupando no máximo 95vw / 80vh.
+   L (large): até 980px / 75vh, ocupando no máximo 95vw / 90dvh.
+   ============================================ */
+
+.dialog-size-m {
+    width: var(--ia-size-dialog-width-m);
+    max-width: var(--ia-size-dialog-width-m);
+    height: var(--ia-size-dialog-height-m);
+    max-height: var(--ia-size-dialog-height-m);
+}
+
+.dialog-size-l {
+    width: var(--ia-size-dialog-width-l);
+    max-width: var(--ia-size-dialog-width-l);
+    height: var(--ia-size-dialog-height-l);
+    max-height: var(--ia-size-dialog-height-l);
+}
+
+/* ============================================
+   InconsistenciaDialog
+   ============================================ */
+
+/* Rótulo de gravidade da inconsistência: o modificador define a cor
+   semântica (erro, aviso, informação). */
+.inconsistencia-gravidade {
+    font-weight: var(--ia-font-weight-bold);
+    color: var(--ia-color-text);
+}
+
+.inconsistencia-gravidade--error {
+    color: var(--ia-color-error);
+}
+
+.inconsistencia-gravidade--warning {
+    color: var(--ia-color-warning);
+}
+
+.inconsistencia-gravidade--info {
+    color: var(--ia-color-primary);
+}
+
+/* Áreas de texto do diálogo: altura padrão pequena (explicação e
+   sugestões). */
+.inconsistencia-text-area {
+    height: var(--ia-size-text-area-s);
+}
+
+/* Axiomas causadores: altura média. */
+.inconsistencia-text-area--axiomas {
+    height: var(--ia-size-text-area-m);
+}
+
+/* Linha de ações: quebra em vez de comprimir em telas estreitas
+   (B-09/DIV-RSP-06). */
+.inconsistencia-actions {
+    flex-wrap: wrap;
+}
+
+/* ============================================
+   QuartzJobFormView
+   ============================================ */
+
+/* Dados do job: área de texto longa e somente leitura, com altura
+   fluida entre o tamanho médio e o longo conforme a viewport
+   (DIV-RSP-13). */
+.job-data-text-area {
+    height: clamp(var(--ia-size-text-area-m), 20vh, var(--ia-size-text-area-l));
+}
+
+/* ============================================
+   VariableSidebarComponent
+   ============================================ */
+
+/* Container clicável de cada badge de variável. */
+.variable-badge-container {
+    margin: var(--ia-space-xs);
+    cursor: pointer;
+    display: inline-block;
+}
+
+/* ============================================
+   EditorView
+   ============================================ */
+
+/* Conteúdo do editor: contêiner de consulta para as regras responderem
+   à largura do próprio editor (diálogo/aba), nunca à viewport (B-05/D-17). */
+.ia-editor-content {
+    container-type: inline-size;
+    width: 100%;
+}
+
+/* Rodapé de ações do editor: quebra linha em vez de comprimir os
+   botões em editor estreito (B-09). */
+.ia-editor-actions {
+    flex-wrap: wrap;
+}
+
+/* Editor estreito: reduz o espaçamento entre colunas para os campos
+   manterem largura utilizável. */
+@container (max-width: 40em) {
+    .ia-editor-content vaadin-form-layout {
+        --vaadin-form-layout-column-spacing: var(--ia-space-s);
+    }
+}
+
+/* ============================================
+   ListView (modo Card)
+   ============================================ */
+
+/* Abaixo do breakpoint S (640px) a lista troca as colunas por um card
+   por item (B-08/D-17). A troca das colunas é feita em ListView; aqui
+   ficam apenas os estilos do conteúdo do card. */
+.list-view-card {
+    --vaadin-card-gap: var(--ia-space-xs);
+    width: 100%;
+}
+
+/* Cada linha do card: rótulo e valor lado a lado, quebrando quando o
+   valor é longo. */
+.list-view-card__row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--ia-space-xs);
+    align-items: baseline;
+}
+
+/* Rótulo da propriedade (mesmo texto do cabeçalho da coluna). */
+.list-view-card__label {
+    color: var(--ia-color-text-secondary);
+    font-weight: var(--ia-font-weight-semibold);
+}
+
+/* Valor da propriedade, sem estourar a largura do card. */
+.list-view-card__value {
+    color: var(--ia-color-text);
+    overflow-wrap: anywhere;
+}

@@ -1,8 +1,6 @@
 package com.ia.core.view.components.form.viewModel;
 
 import com.ia.core.view.properties.AutoCastable;
-import lombok.Getter;
-import lombok.RequiredArgsConstructor;
 
 import java.io.Serializable;
 
@@ -11,12 +9,18 @@ import java.io.Serializable;
  *
  * @author Israel Araújo
  */
-@RequiredArgsConstructor
-@Getter
 public class FormViewModelConfig<T extends Serializable>
   implements AutoCastable {
 
   private final boolean readOnly;
+
+  public FormViewModelConfig() {
+    this.readOnly = false;
+  }
+
+  public FormViewModelConfig(boolean readOnly) {
+    this.readOnly = readOnly;
+  }
 
   /**
    * Cria uma configuração padrão.
@@ -26,5 +30,9 @@ public class FormViewModelConfig<T extends Serializable>
    */
   public static <T extends Serializable> FormViewModelConfig<T> of(boolean readOnly) {
     return new FormViewModelConfig<>(readOnly);
+  }
+
+  public boolean isReadOnly() {
+    return readOnly;
   }
 }

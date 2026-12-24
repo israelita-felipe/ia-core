@@ -38,4 +38,16 @@ public class UserPrivilegePageView
   public IListView<UserPrivilegeDTO> createListView(IListViewModel<UserPrivilegeDTO> listViewModel) {
     return new UserPrivilegeListView(listViewModel);
   }
+
+  /**
+   * Desativa a toolbar de abas: esta página é embutida na aba "Privilégios" de
+   * {@link com.ia.core.security.view.user.form.UserFormView} e a jornada já tem
+   * a toolbar da página de usuários. As ações ficam na barra simples (A-03).
+   *
+   * @return {@code false}
+   */
+  @Override
+  protected boolean isTabToolBarEnabled() {
+    return false;
+  }
 }

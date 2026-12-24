@@ -5,6 +5,8 @@ import lombok.Data;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.SuperBuilder;
 
+import java.math.BigDecimal;
+
 /**
  * Representação de um tamanho;
  *
@@ -18,4 +20,15 @@ public class Size {
   private final float size;
   /** Unidade */
   private final Unit unit;
+
+  /**
+   * Valor deste tamanho em CSS, como {@code 800px}.
+   *
+   * @return valor numérico sem casas decimais desnecessárias seguido da
+   *         unidade CSS
+   */
+  public String toCss() {
+    return BigDecimal.valueOf(size).stripTrailingZeros().toPlainString()
+      + unit.getSymbol();
+  }
 }

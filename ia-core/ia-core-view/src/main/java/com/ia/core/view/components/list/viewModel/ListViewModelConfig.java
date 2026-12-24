@@ -16,8 +16,19 @@ import java.io.Serializable;
  * @since 1.0
  */
 @Getter
-@RequiredArgsConstructor
 public class ListViewModelConfig<T extends Serializable>
   implements AutoCastable {
   private final boolean readOnly;
+
+  public ListViewModelConfig() {
+    this.readOnly = false;
+  }
+
+  public ListViewModelConfig(boolean readOnly) {
+    this.readOnly = readOnly;
+  }
+
+  public boolean isReadOnly() {
+    return readOnly;
+  }
 }

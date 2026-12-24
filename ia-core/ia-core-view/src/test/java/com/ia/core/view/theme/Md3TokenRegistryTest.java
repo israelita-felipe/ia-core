@@ -1,5 +1,9 @@
 package com.ia.core.view.theme;
 
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
+import java.util.Map;
+
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -64,6 +68,41 @@ class Md3TokenRegistryTest {
     }
 
     @Test
+    void shouldLoadEveryCssSection_whenLoadDefaultsCalled() {
+        registry.loadDefaults();
+
+        assertEquals("57px", registry.get("--md-sys-typescale-display-large-size"));
+        assertEquals("4px", registry.get("--md3-shape-extra-small"));
+        assertNotNull(registry.get("--md3-elevation-5"));
+        assertEquals("cubic-bezier(0.2, 0, 0, 1)", registry.get("--md3-easing-standard"));
+        assertEquals("0.08", registry.get("--md-sys-state-hover"));
+    }
+
+    @Test
+    void shouldLoadDarkOverrides_whenLoadDefaultsInDarkMode() {
+        registry.loadDefaults(true);
+
+        assertEquals("#D0BCFF", registry.get("--md-sys-color-primary"));
+        assertEquals("#381E72", registry.get("--md-sys-color-on-primary"));
+        assertEquals("#1C1B1F", registry.get("--md-sys-color-surface"));
+        // Tokens não sobrescritos pelo bloco escuro continuam vindos do :root
+        assertEquals("8px", registry.get("--md3-shape-small"));
+    }
+
+    @Test
+    void shouldUseCssAsSingleSource_whenDefaultsLoaded() throws Exception {
+        String css = readTokensCss();
+
+        registry.loadDefaults();
+
+        Map<String, String> tokens = registry.asMap();
+        assertFalse(tokens.isEmpty());
+        tokens.forEach((name, value) ->
+            assertTrue(css.contains(name + ": " + value + ";"),
+                () -> "token ausente no CSS: " + name));
+    }
+
+    @Test
     void shouldNotAllowNullKey() {
         registry.register(null, "#FF0000");
 
@@ -89,5 +128,13 @@ class Md3TokenRegistryTest {
         assertTrue(map.containsKey("--first"));
         assertTrue(map.containsKey("--second"));
         assertTrue(map.containsKey("--third"));
+    }
+
+    private static String readTokensCss() throws Exception {
+        try (InputStream in = Md3TokenRegistryTest.class
+            .getResourceAsStream(Md3TokenRegistry.MD3_TOKENS_RESOURCE)) {
+            assertNotNull(in, Md3TokenRegistry.MD3_TOKENS_RESOURCE);
+            return new String(in.readAllBytes(), StandardCharsets.UTF_8);
+        }
     }
 }

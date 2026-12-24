@@ -1,6 +1,8 @@
 package com.ia.core.llm.view.dialog;
 
 import com.ia.core.llm.service.model.ontologia.ExplicacaoInconsistenciaDTO;
+import com.ia.core.view.components.properties.HasButtonCreator;
+import com.ia.core.view.components.properties.HasTextAreaCreator;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.button.ButtonVariant;
 import com.vaadin.flow.component.dialog.Dialog;
@@ -19,7 +21,8 @@ import java.util.List;
  * @author Israel Araújo
  * @since 1.0.0
  */
-public class InconsistenciaDialog extends Dialog {
+public class InconsistenciaDialog extends Dialog
+  implements HasButtonCreator, HasTextAreaCreator {
     private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(InconsistenciaDialog.class);
 
 
@@ -35,49 +38,51 @@ public class InconsistenciaDialog extends Dialog {
 
   public InconsistenciaDialog() {
     setSizeFull();
-    setWidth("700px");
-    setHeight("500px");
+    setWidth("var(--ia-size-dialog-width-m)");
+    setHeight("var(--ia-size-dialog-height-m)");
 
     // Header
     titulo = new H3("Inconsistência Detectada");
 
     gravidadeLabel = new Span();
-    gravidadeLabel.getElement().getStyle().set("font-weight", "bold");
+    gravidadeLabel.addClassName("inconsistencia-gravidade");
 
     HorizontalLayout headerLayout = new HorizontalLayout(titulo, gravidadeLabel);
     headerLayout.setWidthFull();
     headerLayout.setJustifyContentMode(FlexComponent.JustifyContentMode.BETWEEN);
 
     // Explicação em linguagem natural
-    explicacaoArea = new TextArea("Explicação");
+    explicacaoArea = createTextArea("Explicação", null);
     explicacaoArea.setReadOnly(true);
     explicacaoArea.setWidthFull();
-    explicacaoArea.setHeight("100px");
+    explicacaoArea.addClassName("inconsistencia-text-area");
 
     // Axiomas causadores
-    axiomasArea = new TextArea("Axiomas Causadores");
+    axiomasArea = createTextArea("Axiomas Causadores", null);
     axiomasArea.setReadOnly(true);
     axiomasArea.setWidthFull();
-    axiomasArea.setHeight("120px");
+    axiomasArea.addClassName("inconsistencia-text-area--axiomas");
 
     // Sugestões de correção
-    sugestoesArea = new TextArea("Sugestões de Correção");
+    sugestoesArea = createTextArea("Sugestões de Correção", null);
     sugestoesArea.setReadOnly(true);
     sugestoesArea.setWidthFull();
-    sugestoesArea.setHeight("100px");
+    sugestoesArea.addClassName("inconsistencia-text-area");
 
     // Botões
-    corrigirButton = new Button("Corrigir Automaticamente", VaadinIcon.WRENCH.create());
+    corrigirButton = createButton("Corrigir Automaticamente", null,
+                                  VaadinIcon.WRENCH.create());
     corrigirButton.addThemeVariants(ButtonVariant.LUMO_PRIMARY);
     corrigirButton.addClickListener(e -> corrigirInconsistencia());
 
-    fecharButton = new Button("Fechar", VaadinIcon.CLOSE.create());
+    fecharButton = createButton("Fechar", null, VaadinIcon.CLOSE.create());
     fecharButton.addThemeVariants(ButtonVariant.LUMO_TERTIARY);
     fecharButton.addClickListener(e -> close());
 
     HorizontalLayout buttonLayout = new HorizontalLayout(corrigirButton, fecharButton);
     buttonLayout.setWidthFull();
     buttonLayout.setJustifyContentMode(FlexComponent.JustifyContentMode.END);
+    buttonLayout.addClassName("inconsistencia-actions");
 
     // Layout principal
     VerticalLayout layout = new VerticalLayout(headerLayout, explicacaoArea,
@@ -97,7 +102,7 @@ public class InconsistenciaDialog extends Dialog {
 
     if (explicacao != null) {
       gravidadeLabel.setText("Gravidade: " + explicacao.getGravidade());
-      gravidadeLabel.getElement().getStyle().set("color", getCorGravidade(explicacao.getGravidade()));
+      applyGravidadeClass(explicacao.getGravidade());
 
       explicacaoArea.setValue(explicacao.getExplicacaoNatural());
 
@@ -110,16 +115,30 @@ public class InconsistenciaDialog extends Dialog {
   }
 
   /**
-   * Retorna a cor baseada na gravidade.
+   * Aplica a classe de cor da gravidade, removendo a anterior.
    */
-  private String getCorGravidade(String gravidade) {
-    if (gravidade == null) return "var(--lumo-body-text-color)";
+  private void applyGravidadeClass(String gravidade) {
+    gravidadeLabel.removeClassNames(
+        "inconsistencia-gravidade--error",
+        "inconsistencia-gravidade--warning",
+        "inconsistencia-gravidade--info");
+    String classe = getClasseGravidade(gravidade);
+    if (classe != null) {
+      gravidadeLabel.addClassName(classe);
+    }
+  }
+
+  /**
+   * Retorna a classe de cor baseada na gravidade.
+   */
+  private String getClasseGravidade(String gravidade) {
+    if (gravidade == null) return null;
 
     return switch (gravidade.toUpperCase()) {
-      case "ERROR" -> "var(--lumo-error-color)";
-      case "WARNING" -> "var(--lumo-warning-color)";
-      case "INFO" -> "var(--lumo-primary-color)";
-      default -> "var(--lumo-body-text-color)";
+      case "ERROR" -> "inconsistencia-gravidade--error";
+      case "WARNING" -> "inconsistencia-gravidade--warning";
+      case "INFO" -> "inconsistencia-gravidade--info";
+      default -> null;
     };
   }
 

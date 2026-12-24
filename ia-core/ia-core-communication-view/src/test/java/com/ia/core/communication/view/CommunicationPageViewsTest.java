@@ -30,7 +30,9 @@ import com.ia.core.view.components.dialog.information.InformationDialogViewFacto
 import com.ia.core.view.components.page.viewModel.IPageViewModel.PageAction;
 import com.ia.core.view.help.dialog.HelpDialogViewFactory;
 import com.ia.core.view.manager.DefaultBaseManager;
+import com.ia.core.view.translator.CoreViewTranslator;
 import com.ia.core.view.utils.ReportUtils;
+import com.vaadin.flow.component.UI;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -39,6 +41,8 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.mockito.junit.jupiter.MockitoSettings;
 import org.mockito.quality.Strictness;
+
+import java.util.Locale;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.any;
@@ -313,6 +317,11 @@ class CommunicationPageViewsTest extends CommunicationViewTestSupport {
   @DisplayName("getHelpTitle e getHelpDescription descrevem a página")
   void help_deveDescreverPagina() {
     assertThat(mensagemView.getHelpTitle()).isNotBlank();
+    // Atualização de expectativa pela mudança de i18n (T-032): usa o bundle real
+    // em pt-BR para validar o texto traduzido no lugar do literal hardcoded.
+    UI.getCurrent().setLocale(Locale.of("pt", "BR"));
+    when(vaadinService.getInstantiator().getI18NProvider())
+        .thenReturn(new CoreViewTranslator("i18n/translations_service_model"));
     assertThat(mensagemView.getHelpDescription()).contains("Operações disponíveis");
     assertThat(contatoView.getHelpDescription()).isNotBlank();
     assertThat(grupoView.getHelpDescription()).isNotBlank();

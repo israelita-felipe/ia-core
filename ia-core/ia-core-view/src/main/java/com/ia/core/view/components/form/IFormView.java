@@ -33,19 +33,25 @@ public interface IFormView<T extends Serializable>
   HasTabSheetCreator, HasBinder<IFormViewModel<T>>, IView<T> {
 
   /**
-   * Enum que representa os tamanhos de tela
+   * Enum que representa os tamanhos de tela.
+   * <p>
+   * Os valores são os breakpoints canônicos do Lumo/Vaadin e a fonte única de
+   * breakpoints da camada view: {@code XSM} é o passo base (abaixo de 640px),
+   * {@code SM} 640px, {@code MD} 768px, {@code LG} 1024px e {@code XLG}
+   * 1440px. A documentação em {@code docs/design-system/} referencia este enum
+   * em vez de repetir valores próprios.
    */
   public static enum ScreenSize {
-    /** Extra pequeno */
-    XSM(1, Unit.PIXELS),
-    /** Pequeno */
-    SM(480, Unit.PIXELS),
-    /** Médio */
-    MD(640, Unit.PIXELS),
-    /** Largo */
-    LG(720, Unit.PIXELS),
-    /** Extra largo */
-    XLG(1080, Unit.PIXELS);
+    /** Extra pequeno - passo base, abaixo de 640px */
+    XSM(0, Unit.PIXELS),
+    /** Pequeno - a partir de 640px */
+    SM(640, Unit.PIXELS),
+    /** Médio - a partir de 768px */
+    MD(768, Unit.PIXELS),
+    /** Largo - a partir de 1024px */
+    LG(1024, Unit.PIXELS),
+    /** Extra largo - a partir de 1440px */
+    XLG(1440, Unit.PIXELS);
 
     /** Largura */
     private final int width;
@@ -59,6 +65,14 @@ public interface IFormView<T extends Serializable>
     private ScreenSize(int width, Unit unit) {
       this.width = width;
       this.unit = unit;
+    }
+
+    /**
+     * @return largura em pixels do breakpoint. O passo base ({@code XSM}) é
+     *         zero, pois vale de 0px até o próximo breakpoint.
+     */
+    public int getWidth() {
+      return width;
     }
 
     /**

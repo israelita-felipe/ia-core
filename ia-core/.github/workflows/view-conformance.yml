@@ -1,0 +1,46 @@
+name: View conformance
+
+# Gate de conformidade da camada view (T-041 / UC-085 / RN-VIEW-001):
+# roda o profile `view-conformance` de ia-core-view, que executa os validadores
+# sobre src/main/java contra o baseline ratchet.
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  view-conformance:
+    name: Gate de conformidade da camada view
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 25
+        uses: actions/setup-java@v4
+        with:
+          java-version: '25'
+          distribution: 'temurin'
+          cache: maven
+
+      # Instala as dependências do reator (ia-core-view sem -am as resolve do
+      # repositório local). Os testes dos módulos a montante ficam para os jobs
+      # de teste: aqui interessa apenas o gate de ia-core-view.
+      - name: Build upstream modules
+        run: ./mvnw -B -pl ia-core-view -am -DskipTests install
+
+      - name: Run view-conformance profile
+        run: ./mvnw -B -pl ia-core-view -Pview-conformance verify
+
+      - name: Upload surefire reports
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: view-conformance-reports
+          path: ia-core-view/target/surefire-reports/
+          retention-days: 30

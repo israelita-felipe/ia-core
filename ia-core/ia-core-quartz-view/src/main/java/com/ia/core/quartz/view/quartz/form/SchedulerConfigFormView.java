@@ -1,5 +1,6 @@
 package com.ia.core.quartz.view.quartz.form;
 
+import com.ia.core.quartz.service.model.job.dto.QuartzJobTranslator;
 import com.ia.core.quartz.service.model.periodicidade.dto.PeriodicidadeDTO;
 import com.ia.core.quartz.service.model.scheduler.dto.SchedulerConfigDTO;
 import com.ia.core.quartz.service.model.scheduler.dto.SchedulerConfigTranslator;
@@ -16,27 +17,23 @@ import com.ia.core.view.components.form.viewModel.IFormViewModel;
 import com.ia.core.view.help.dialog.HelpDialogViewFactory;
 import com.ia.core.view.utils.ReportUtils;
 import com.vaadin.flow.component.combobox.ComboBox;
-import com.vaadin.flow.component.formlayout.FormLayout;
-import com.vaadin.flow.component.icon.VaadinIcon;
-import com.vaadin.flow.component.tabs.TabSheet;
+import com.vaadin.flow.component.html.H3;
 
 
 /**
  * View para exibição e manipulação de scheduler config form.
  * <p>
- * Responsável por gerenciar as funcionalidades relacionadas a SchedulerConfigFormView
- * dentro do sistema.
+ * Organizada em seções com título (identificação, triggers, periodicidade), sem
+ * {@code TabSheet} próprio: a única aba de conteúdo é a de
+ * {@link PeriodicidadeFormView}, que agrupa um eixo só (aspectos da
+ * periodicidade). A coleção de triggers é uma {@code PageView} embutida com
+ * barra de ações simples, sem segunda toolbar (VIW_020 / A-02, A-03).
  *
  * @since 1.0
  */
 
 public class SchedulerConfigFormView
   extends FormView<SchedulerConfigDTO> {
-
-  private TabSheet mainTabSheet;
-  private FormLayout mainTabLayout;
-  private FormLayout periodicidadeTabLayout;
-  private FormLayout tarefasTabLayout;
 
   /**
    * @param viewModel
@@ -48,48 +45,39 @@ public class SchedulerConfigFormView
   @Override
   public void createLayout() {
     super.createLayout();
-    createMainTabSheet();
+    addSectionTitle($(QuartzJobTranslator.QUARTZ_JOB));
     bind(SchedulerConfigDTO.CAMPOS.JOB_CLASS_NAME,
          createJobClassNameField());
+    addSectionTitle($(SchedulerConfigTriggerTranslator.TRIGGERS));
+    createTriggersPageView();
+    addSectionTitle($(SchedulerConfigTranslator.PERIODICIDADE));
     bind(SchedulerConfigDTO.CAMPOS.PERIODICIDADE,
          createPeriodicidadeField(getViewModel()
              .getPeriodicidadeFormViewModel()));
-    createTriggersPageView();
   }
-
 
   /**
-   * Cria main tab sheet.
+   * Adiciona um título de seção ocupando a largura do formulário.
+   *
+   * @param title título já traduzido
    */
-  public void createMainTabSheet() {
-    mainTabSheet = createTabSheet();
-    createTab(mainTabSheet, VaadinIcon.PENCIL.create(),
-              $(SchedulerConfigTranslator.JOB_CLASS_NAME),
-              mainTabLayout = createFormLayout());
-    createTab(mainTabSheet, VaadinIcon.TIMER.create(),
-              $(SchedulerConfigTranslator.PERIODICIDADE),
-              periodicidadeTabLayout = createFormLayout());
-    createTab(mainTabSheet, VaadinIcon.TASKS.create(),
-              $(SchedulerConfigTriggerTranslator.SCHEDULER_CONFIG_CLASS),
-              tarefasTabLayout = createFormLayout());
-    add(mainTabSheet, 6);
+  private void addSectionTitle(String title) {
+    add(new H3(title), 6);
   }
-
 
   /**
    * Cria a página de triggers do formulário.
    */
   public void createTriggersPageView() {
-    tarefasTabLayout
-        .add(new SchedulerConfigTriggerCollectionPageView(getViewModel()
-            .getSchedulerConfigTriggerCollectionPageViewModel(),
-            new ViewFactory(
-                new InformationDialogViewFactory(),
-                new FrameDialogViewFactory(),
-                new ExceptionDialogViewFactory(),
-                new ConfirmDialogViewFactory(),
-                new HelpDialogViewFactory(),
-                new ReportUtils(new FrameDialogViewFactory()))), 6);
+    add(new SchedulerConfigTriggerCollectionPageView(getViewModel()
+        .getSchedulerConfigTriggerCollectionPageViewModel(),
+        new ViewFactory(
+            new InformationDialogViewFactory(),
+            new FrameDialogViewFactory(),
+            new ExceptionDialogViewFactory(),
+            new ConfirmDialogViewFactory(),
+            new HelpDialogViewFactory(),
+            new ReportUtils(new FrameDialogViewFactory()))), 6);
   }
 
   /**
@@ -100,7 +88,7 @@ public class SchedulerConfigFormView
    */
   public PeriodicidadeFormView createPeriodicidadeField(IFormViewModel<PeriodicidadeDTO> viewModel) {
     PeriodicidadeFormView field = new PeriodicidadeFormView(viewModel, viewFactory);
-    periodicidadeTabLayout.add(field, 6);
+    add(field, 6);
     return field;
   }
 
@@ -113,7 +101,7 @@ public class SchedulerConfigFormView
                                             getViewModel()
                                                 .getJobClassNames(),
                                             this::$);
-    mainTabLayout.add(field, 6);
+    add(field, 6);
     return field;
   }
 

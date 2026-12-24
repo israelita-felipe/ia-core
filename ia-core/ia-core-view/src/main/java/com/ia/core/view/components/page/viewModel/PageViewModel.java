@@ -29,17 +29,13 @@ public abstract class PageViewModel<T extends Serializable>
   implements IPageViewModel<T> {
 
   /** ViewModel para a lista */
-  @Getter
   private IListViewModel<T> listViewModel;
   /** ViewModel para o editor */
-  @Getter
   private IFormEditorViewModel<T> editorViewModel;
   /** View Model para search request */
-  @Getter
   private ISearchRequestViewModel searchRequestViewModel;
 
   /** Indicativo somente leitura */
-  @Getter
   private boolean readOnly = false;
 
   /** Item selecionado */
@@ -47,7 +43,6 @@ public abstract class PageViewModel<T extends Serializable>
   @Setter
   private T selected;
 
-  @Getter
   private PageViewModelConfig<T> config;
 
   /**
@@ -60,6 +55,26 @@ public abstract class PageViewModel<T extends Serializable>
     this.listViewModel = createListViewModel(config
         .createListViewModelConfig(readOnly));
     this.searchRequestViewModel = createSearchRequestViewModel();
+  }
+
+  public IListViewModel<T> getListViewModel() {
+    return listViewModel;
+  }
+
+  public IFormEditorViewModel<T> getEditorViewModel() {
+    return editorViewModel;
+  }
+
+  public ISearchRequestViewModel getSearchRequestViewModel() {
+    return searchRequestViewModel;
+  }
+
+  public boolean isReadOnly() {
+    return readOnly;
+  }
+
+  public PageViewModelConfig<T> getConfig() {
+    return config;
   }
 
   @Override

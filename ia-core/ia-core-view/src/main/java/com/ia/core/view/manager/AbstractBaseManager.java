@@ -12,29 +12,34 @@ import java.io.Serializable;
  * @author Israel Araújo
  * @param <D> {@link Serializable}
  */
-@RequiredArgsConstructor
-@Getter
 public abstract class AbstractBaseManager<D extends Serializable>
   implements BaseManager<D> {
     private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(AbstractBaseManager.class);
 
+    /**
+     * Serviço do controlador.
+     */
+    protected final AbstractBaseManagerConfig<D> config;
 
-  /**
-   * Serviço do controlador.
-   */
-  protected final AbstractBaseManagerConfig<D> config;
+    public AbstractBaseManager(AbstractBaseManagerConfig<D> config) {
+        this.config = config;
+    }
 
-  /**
-   * Inicialização do serviço
-   */
-  @PostConstruct
-  public void initBaseService() {
-    log.info("{} inicializado com use case {}", this.getClass(),
-             config.getUseCase().getClass());
-  }
+    public AbstractBaseManagerConfig<D> getConfig() {
+        return config;
+    }
 
-  @Override
-  public CrudUseCase<D> getUseCase() {
-    return getConfig().getUseCase();
-  }
+    /**
+     * Inicialização do serviço
+     */
+    @PostConstruct
+    public void initBaseService() {
+        log.info("{} inicializado com use case {}", this.getClass(),
+                 config.getUseCase().getClass());
+    }
+
+    @Override
+    public CrudUseCase<D> getUseCase() {
+        return getConfig().getUseCase();
+    }
 }

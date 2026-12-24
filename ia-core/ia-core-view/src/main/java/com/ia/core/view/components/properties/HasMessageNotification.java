@@ -1,70 +1,92 @@
 package com.ia.core.view.components.properties;
 
 import com.vaadin.flow.component.notification.Notification;
-import com.vaadin.flow.component.notification.Notification.Position;
-import com.vaadin.flow.component.notification.NotificationVariant;
 
 /**
- * Propriedade de notificar por meio de mensagem
+ * Propriedade de notificar por meio de mensagem.
+ *
+ * <p>As mensagens usam {@link ViewVariant} em vez de variantes específicas do
+ * Lumo: a intenção semântica é resolvida para a variante/classe do tema ativo
+ * (Lumo ou MD3) por {@link HasViewVariants}, e a notificação é criada por
+ * {@link HasNotificationCreator}. Nenhuma classe base compartilhada referencia
+ * o tema diretamente.
  *
  * @author Israel Araújo
  */
-public interface HasMessageNotification {
+public interface HasMessageNotification
+  extends HasNotificationCreator, HasViewVariants {
+
   /**
-   * Exibe mensagem de erro
+   * Exibe mensagem de erro.
    *
    * @param message Mensagem a ser exibida
+   * @return a notificação criada e aberta
    */
-  default void showErrorMessage(String message) {
-    showMessage(NotificationVariant.LUMO_ERROR, message);
+  default Notification showErrorMessage(String message) {
+    return showMessage(ViewVariant.ERROR, message);
   }
 
   /**
-   * Exibe uma mensagem
+   * Exibe uma mensagem com a intenção semântica informada.
    *
-   * @param variant {@link NotificationVariant} da mensagem
+   * @param variant Intenção semântica da mensagem
    * @param message Texto da mensagem
+   * @return a notificação criada e aberta
    */
-  default void showMessage(NotificationVariant variant, String message) {
-    Notification notification = new Notification(message, 3000,
-                                                 Position.BOTTOM_END);
-    notification.addThemeVariants(variant);
+  default Notification showMessage(ViewVariant variant, String message) {
+    Notification notification = createNotification(message);
+    applyViewVariant(notification, variant);
     notification.open();
+    return notification;
   }
 
   /**
-   * Exibe mensagem padrão
+   * Exibe mensagem padrão (intenção de contraste).
    *
    * @param message Mensagem a ser exibida
+   * @return a notificação criada e aberta
    */
-  default void showMessage(String message) {
-    showMessage(NotificationVariant.LUMO_CONTRAST, message);
+  default Notification showMessage(String message) {
+    return showMessage(ViewVariant.CONTRAST, message);
   }
 
   /**
-   * Exibe mensagem primária
+   * Exibe mensagem primária.
    *
    * @param message Mensagem a ser exibida
+   * @return a notificação criada e aberta
    */
-  default void showPrimaryMessage(String message) {
-    showMessage(NotificationVariant.LUMO_PRIMARY, message);
+  default Notification showPrimaryMessage(String message) {
+    return showMessage(ViewVariant.PRIMARY, message);
   }
 
   /**
-   * Exibe mensagem de sucesso
+   * Exibe mensagem de sucesso.
    *
    * @param message Mensagem a ser exibida
+   * @return a notificação criada e aberta
    */
-  default void showSucessMessage(String message) {
-    showMessage(NotificationVariant.LUMO_SUCCESS, message);
+  default Notification showSucessMessage(String message) {
+    return showMessage(ViewVariant.SUCCESS, message);
   }
 
   /**
-   * Exibe mensagem de aviso
+   * Exibe mensagem de aviso.
    *
    * @param message Mensagem a ser exibida
+   * @return a notificação criada e aberta
    */
-  default void showWarnMessage(String message) {
-    showMessage(NotificationVariant.LUMO_WARNING, message);
+  default Notification showWarnMessage(String message) {
+    return showMessage(ViewVariant.WARNING, message);
+  }
+
+  /**
+   * Exibe mensagem de informação.
+   *
+   * @param message Mensagem a ser exibida
+   * @return a notificação criada e aberta
+   */
+  default Notification showInfoMessage(String message) {
+    return showMessage(ViewVariant.INFO, message);
   }
 }

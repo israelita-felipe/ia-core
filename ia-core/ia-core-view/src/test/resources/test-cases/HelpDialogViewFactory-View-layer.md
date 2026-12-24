@@ -29,8 +29,8 @@
 - **Pré-condições**: Diálogo criado
 - **Passos**:
   1. Criar diálogo
-  2. Verificar largura (980px)
-  3. Verificar altura (75vh)
+  2. Verificar largura (token --ia-size-dialog-width-l)
+  3. Verificar altura (token --ia-size-dialog-height-l)
 - **Resultado Esperado**: Tamanhos corretos aplicados
 - **Requisito Não Funcional**: RNF002
 

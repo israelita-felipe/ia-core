@@ -1,6 +1,7 @@
 package com.ia.core.communication.view.mensagem.component;
 
 import com.ia.core.communication.service.model.modelomensagem.dto.Variavel;
+import com.ia.core.view.components.properties.HasBadgeCreator;
 import com.vaadin.flow.component.badge.Badge;
 import com.vaadin.flow.component.html.Div;
 import com.vaadin.flow.component.orderedlayout.FlexLayout;
@@ -17,7 +18,8 @@ import java.util.function.Supplier;
  * @author Israel Araújo
  * @since 1.0.0
  */
-public class VariableSidebarComponent extends FlexLayout {
+public class VariableSidebarComponent extends FlexLayout
+    implements HasBadgeCreator {
 
     private final Supplier<List<Variavel>> variaveisSupplier;
     private VariableInsertListener insertListener;
@@ -55,11 +57,9 @@ public class VariableSidebarComponent extends FlexLayout {
         // Criar container clicável para o badge
         Div container = new Div();
 
-        // Criar badge com apenas a chave da variável
-        Badge badge = new Badge(variable.getChave());
-
-        // Configurar tooltip com a descrição usando elemento
-        badge.getElement().setProperty("title", variable.getDescricao());
+        // Criar badge com a chave da variável e a descrição como tooltip
+        Badge badge = createBadge(variable.getChave(), null,
+                                  variable.getDescricao());
 
         // Adicionar classe para estilização
         badge.addClassName("variable-badge");
@@ -73,9 +73,6 @@ public class VariableSidebarComponent extends FlexLayout {
 
         // Estilização do container
         container.addClassName("variable-badge-container");
-        container.getElement().getStyle().set("margin", "4px");
-        container.getElement().getStyle().set("cursor", "pointer");
-        container.getElement().getStyle().set("display", "inline-block");
         container.add(badge);
 
         return container;

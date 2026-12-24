@@ -9,6 +9,7 @@ import com.ia.core.view.components.dialog.factory.ViewFactory;
 import com.ia.core.view.components.page.PageView;
 import com.ia.core.view.components.page.viewModel.IPageViewModel;
 import com.ia.core.view.components.page.viewModel.IPageViewModel.PageAction;
+import com.ia.core.view.components.properties.HasButtonCreator;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.dialog.Dialog;
 import com.vaadin.flow.component.icon.VaadinIcon;
@@ -24,7 +25,7 @@ import java.util.Collection;
  */
 public abstract class EntityPageView<T extends AbstractBaseEntityDTO<? extends Serializable>>
   extends PageView<T>
-  implements HasViewHistoryAction<T> {
+  implements HasViewHistoryAction<T>, HasButtonCreator {
   /** Serial UID */
   private static final long serialVersionUID = -2144402990363908880L;
 
@@ -80,18 +81,16 @@ public abstract class EntityPageView<T extends AbstractBaseEntityDTO<? extends S
       if (canViewHistory(object)) {
         Dialog dialog = new Dialog();
         DialogHeaderBar.addTo(dialog);
-        dialog.getFooter().add(new Button($(LogOperationTranslator.ACTION.CLOSE), onClick -> {
-          dialog.close();
-        }));
+        Button closeButton = createButton($(LogOperationTranslator.ACTION.CLOSE), null);
+        closeButton.addClickListener(event -> dialog.close());
+        dialog.getFooter().add(closeButton);
         LogOperationListViewModel logOperationListViewModel = getViewModel()
             .viewHistory(object);
         dialog.add(new LogOperationListView(logOperationListViewModel));
         dialog
             .setHeaderTitle($(getViewModel().getType().getCanonicalName()));
-        var width = getEditorWidth();
-        dialog.setWidth(width.getSize(), width.getUnit());
-        var height = getEditorHeight();
-        dialog.setHeight(height.getSize(), width.getUnit());
+        dialog.setWidth(getEditorWidthCss());
+        dialog.setHeight(getEditorHeightCss());
         dialog.open();
       }
     } catch (Exception e) {

@@ -33,7 +33,7 @@ ia-core-test/
 - `CoreIntegrationBase` - Para testes de integração (TestContainers)
 - `CoreVaadinManagerBase` - Para testes de Vaadin Manager
 - `CoreVaadinViewBase` - Para testes de Vaadin View (componentes UI)
-- `CoreE2EBase` - Para testes end-to-end (Selenium WebDriver)
+- Testes de view rodam em **Browserless Testing** (gratuito, ADR-105); E2E real usa Playwright, não TestBench/Selenium
 
 ## 🛠️ Tecnologias Utilizadas
 

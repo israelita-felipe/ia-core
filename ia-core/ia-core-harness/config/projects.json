@@ -43,7 +43,7 @@
       "claude": false,
       "codex": false,
       "openclaw": false,
-      "opencode": true
+      "opencode": false
     },
     "skills_npx": false,
     "aiup": {

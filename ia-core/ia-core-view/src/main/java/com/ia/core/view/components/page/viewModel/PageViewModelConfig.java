@@ -4,7 +4,6 @@ import com.ia.core.view.components.form.viewModel.FormViewModelConfig;
 import com.ia.core.view.components.list.viewModel.ListViewModelConfig;
 import com.ia.core.view.manager.DefaultBaseManager;
 import com.ia.core.view.properties.AutoCastable;
-import lombok.Getter;
 
 import java.io.Serializable;
 
@@ -20,11 +19,8 @@ import java.io.Serializable;
 
 public abstract class PageViewModelConfig<D extends Serializable>
   implements AutoCastable {
-  @Getter
   private final DefaultBaseManager<D> service;
-  @Getter
   private ListViewModelConfig<D> listViewModelConfig;
-  @Getter
   private FormViewModelConfig<D> formViewModelConfig;
 
 
@@ -32,17 +28,29 @@ public abstract class PageViewModelConfig<D extends Serializable>
     this.service = service;
   }
 
+  public DefaultBaseManager<D> getService() {
+    return service;
+  }
+
+  public ListViewModelConfig<D> getListViewModelConfig() {
+    return listViewModelConfig;
+  }
+
+  public FormViewModelConfig<D> getFormViewModelConfig() {
+    return formViewModelConfig;
+  }
+
   /**
    * @return
    */
   protected FormViewModelConfig<D> createFormViewModelConfig(boolean readOnly) {
-    return this.formViewModelConfig = new FormViewModelConfig<>(readOnly);
+    return this.formViewModelConfig = new FormViewModelConfig<D>(readOnly);
   }
 
   /**
    * @return
    */
   protected ListViewModelConfig<D> createListViewModelConfig(boolean readOnly) {
-    return this.listViewModelConfig = new ListViewModelConfig<>(readOnly);
+    return this.listViewModelConfig = new ListViewModelConfig<D>(readOnly);
   }
 }

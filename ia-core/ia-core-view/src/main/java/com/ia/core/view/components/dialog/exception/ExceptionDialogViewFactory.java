@@ -5,13 +5,16 @@ import com.ia.core.service.exception.ServiceException;
 import com.ia.core.service.translator.CoreApplicationTranslator;
 import com.ia.core.view.components.dialog.DialogHeaderBar;
 import com.ia.core.view.components.properties.HasTranslator;
+import com.ia.core.view.components.properties.HasViewVariants;
+import com.ia.core.view.components.properties.ViewVariant;
+import com.ia.core.view.theme.DesignSystemApplier;
 import com.vaadin.flow.component.button.Button;
-import com.vaadin.flow.component.button.ButtonVariant;
 import com.vaadin.flow.component.details.Details;
 import com.vaadin.flow.component.dialog.Dialog;
 import com.vaadin.flow.component.html.Div;
 import com.vaadin.flow.component.html.Span;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
+import com.vaadin.flow.server.VaadinService;
 import org.springframework.stereotype.Component;
 
 /**
@@ -30,7 +33,7 @@ import org.springframework.stereotype.Component;
  */
 @Component
 public class ExceptionDialogViewFactory
-    implements HasTranslator {
+    implements HasTranslator, HasViewVariants {
     public ExceptionDialogViewFactory() {
     }
 
@@ -123,6 +126,8 @@ public class ExceptionDialogViewFactory
      */
     private void showDialogInternal(String errorCode, String correlationId, String message, String details, String translatedExceptionType) {
         Dialog dialog = new Dialog();
+        dialog.addClassName("dialog-size-m");
+        DesignSystemApplier.applyToPage(dialog);
         dialog.setCloseOnEsc(true);
 
         VerticalLayout layout = new VerticalLayout();
@@ -139,23 +144,13 @@ public class ExceptionDialogViewFactory
         if (message != null && !message.isEmpty()) {
             Div messageDiv = new Div();
             messageDiv.add(new Span(message));
-            messageDiv.getStyle().set("color", "var(--lumo-error-text-color)");
-            messageDiv.getStyle().set("margin-top", "var(--lumo-space-s)");
-            messageDiv.getStyle().set("margin-bottom", "0");
-            messageDiv.getStyle().set("white-space", "pre-wrap");
+            messageDiv.addClassName("error-dialog-message");
             contentDiv.add(messageDiv);
         }
 
         if (details != null && !details.isEmpty()) {
             Div detailsContent = new Div();
             detailsContent.addClassName("error-details-content");
-            detailsContent.getStyle().set("padding", "var(--lumo-space-s)");
-            detailsContent.getStyle().set("background-color", "var(--lumo-base-color)");
-            detailsContent.getStyle().set("font-size", "var(--lumo-font-size-xs)");
-            detailsContent.getStyle().set("white-space", "pre-wrap");
-            detailsContent.getStyle().set("word-break", "break-word");
-            detailsContent.getStyle().set("max-height", "200px");
-            detailsContent.getStyle().set("overflow", "auto");
 
             // Adiciona o cabeçalho do erro (código + correlation ID) nos detalhes
             String errorHeader = formatErrorHeader(errorCode, correlationId);
@@ -163,19 +158,14 @@ public class ExceptionDialogViewFactory
                 Div headerDiv = new Div();
                 headerDiv.addClassName("error-dialog-header");
                 headerDiv.add(new Span(errorHeader));
-                headerDiv.getStyle().set("font-weight", "var(--lumo-font-weight-bold)");
-                headerDiv.getStyle().set("white-space", "pre-wrap");
-                headerDiv.getStyle().set("margin-bottom", "var(--lumo-space-s)");
                 detailsContent.add(headerDiv);
             }
 
             // Adiciona o tipo de exceção traduzido
             if (translatedExceptionType != null && !translatedExceptionType.isEmpty()) {
                 Div typeDiv = new Div();
-                typeDiv.add(new Span("Tipo: " + translatedExceptionType));
-                typeDiv.getStyle().set("font-weight", "var(--lumo-font-weight-bold)");
-                typeDiv.getStyle().set("margin-top", "var(--lumo-space-s)");
-                typeDiv.getStyle().set("margin-bottom", "var(--lumo-space-xs)");
+                typeDiv.add(new Span($(CoreApplicationTranslator.EXCEPTION.TYPE, translatedExceptionType)));
+                typeDiv.addClassName("error-dialog-type");
                 detailsContent.add(typeDiv);
             }
 
@@ -191,7 +181,7 @@ public class ExceptionDialogViewFactory
 
         Button closeButton = new Button($(CoreApplicationTranslator.ACTION.OK),
             click -> dialog.close());
-        closeButton.addThemeVariants(ButtonVariant.LUMO_ERROR);
+        applyViewVariant(closeButton, ViewVariant.ERROR);
 
         dialog.getFooter().add(closeButton);
         dialog.add(contentDiv);
@@ -310,16 +300,33 @@ public class ExceptionDialogViewFactory
         StringBuilder sb = new StringBuilder();
 
         if (errorCode != null && !errorCode.isBlank()) {
-            sb.append("Código do erro: ").append(errorCode);
+            sb.append(translateOrValue(CoreApplicationTranslator.EXCEPTION.ERROR_CODE, errorCode));
         }
         if (correlationId != null && !correlationId.isBlank()) {
             if (sb.length() > 0) {
                 sb.append("\n");
             }
-            sb.append("Trace-ID: ").append(correlationId);
+            sb.append(translateOrValue(CoreApplicationTranslator.EXCEPTION.TRACE_ID, correlationId));
         }
 
         return sb.toString();
+    }
+
+    /**
+     * Traduz a chave com o valor informado.
+     *
+     * <p>Sem um {@link VaadinService} ativo (por exemplo, em testes unitários
+     * headless) não há {@code I18NProvider}; nesse caso retorna o valor bruto.
+     *
+     * @param key   chave de tradução
+     * @param value valor a ser formatado na tradução
+     * @return tradução formatada ou o valor bruto quando não há contexto Vaadin
+     */
+    private String translateOrValue(String key, String value) {
+        if (VaadinService.getCurrent() == null) {
+            return value;
+        }
+        return $(key, value);
     }
 
     /**
@@ -368,13 +375,13 @@ public class ExceptionDialogViewFactory
 
         // Mapeamento de exceções conhecidas para nomes amigáveis
         return switch (className) {
-            case "com.ia.core.view.exception.ValidationException" -> "Validação";
-            case "com.ia.core.service.exception.ServiceException" -> "Erro de Serviço";
-            case "com.ia.core.model.exception.DomainException" -> "Regra de Negócio";
-            case "com.ia.core.view.exception.BusinessException" -> "Regra de Negócio";
-            case "java.lang.IllegalArgumentException" -> "Argumento Inválido";
-            case "java.lang.IllegalStateException" -> "Estado Inválido";
-            case "java.lang.NullPointerException" -> "Referência Nula";
+            case "com.ia.core.view.exception.ValidationException" -> $(CoreApplicationTranslator.EXCEPTION.VALIDATION);
+            case "com.ia.core.service.exception.ServiceException" -> $(CoreApplicationTranslator.EXCEPTION.SERVICE);
+            case "com.ia.core.model.exception.DomainException" -> $(CoreApplicationTranslator.EXCEPTION.BUSINESS);
+            case "com.ia.core.view.exception.BusinessException" -> $(CoreApplicationTranslator.EXCEPTION.BUSINESS);
+            case "java.lang.IllegalArgumentException" -> $(CoreApplicationTranslator.EXCEPTION.ILLEGAL_ARGUMENT);
+            case "java.lang.IllegalStateException" -> $(CoreApplicationTranslator.EXCEPTION.ILLEGAL_STATE);
+            case "java.lang.NullPointerException" -> $(CoreApplicationTranslator.EXCEPTION.NULL_POINTER);
             default -> className.substring(className.lastIndexOf('.') + 1);
         };
     }

@@ -1,6 +1,7 @@
 package com.ia.core.quartz.view;
 
 import com.ia.core.view.CoreVaadinViewBase;
+import com.vaadin.flow.component.Component;
 import com.vaadin.flow.component.UI;
 import com.vaadin.flow.di.Instantiator;
 import com.vaadin.flow.i18n.I18NProvider;
@@ -8,6 +9,7 @@ import com.vaadin.flow.server.VaadinService;
 import com.vaadin.flow.server.VaadinSession;
 import org.junit.jupiter.api.BeforeEach;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
@@ -53,5 +55,23 @@ public abstract class QuartzVaadinViewTestBase extends CoreVaadinViewBase {
       }
     });
     return instantiator;
+  }
+
+  /**
+   * Coleta todos os descendentes de um tipo na árvore de componentes.
+   *
+   * @param root raiz da busca
+   * @param type tipo procurado
+   * @param <C>  tipo do componente
+   * @return descendentes encontrados, na ordem da árvore
+   */
+  protected static <C extends Component> List<C> descendantsOf(Component root,
+                                                               Class<C> type) {
+    List<C> result = new ArrayList<>();
+    if (type.isInstance(root)) {
+      result.add(type.cast(root));
+    }
+    root.getChildren().forEach(child -> result.addAll(descendantsOf(child, type)));
+    return result;
   }
 }

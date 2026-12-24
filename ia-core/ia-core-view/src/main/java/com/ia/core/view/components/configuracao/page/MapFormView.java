@@ -3,11 +3,8 @@ package com.ia.core.view.components.configuracao.page;
 import com.ia.core.view.components.dialog.factory.ViewFactory;
 import com.ia.core.view.components.form.FormView;
 import com.vaadin.flow.component.Component;
-import com.vaadin.flow.component.formlayout.FormLayout;
 
 import java.io.Serializable;
-import java.util.Arrays;
-import java.util.List;
 import java.util.TreeMap;
 
 /**
@@ -41,21 +38,21 @@ public abstract class MapFormView<K, V> extends FormView<TreeMap<K, V>>
         setSizeFull();
     }
 
-    @Override
-    protected List<FormLayout.ResponsiveStep> createResponsiveSteps() {
-        return Arrays.asList(step(ScreenSize.XSM, xsm()));
-    }
-
     /**
      * Cria o layout com os campos do mapa.
      * Implementação padrão itera sobre as chaves do mapa.
+     * <p>
+     * Cada entrada ocupa a largura total do formulário: os campos de mapa são
+     * compostos (ex.: um {@link com.vaadin.flow.component.formlayout.FormLayout}
+     * por categoria) e o layout responsivo 1/2/4/6/6 é aplicado dentro deles,
+     * não espremendo o composto em uma coluna.
      */
     @Override
     public void createLayout() {
         getViewModel().getModel().forEach((key, value) -> {
             Component field = createFieldForKey(key, value);
             if (field != null) {
-                add(field);
+                add(field, maxColumnSize());
             }
         });
     }

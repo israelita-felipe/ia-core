@@ -1,13 +1,28 @@
 package com.ia.core.view.theme;
 
+import java.io.IOException;
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
+import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
 /**
  * Registry para tokens MD3 - Composite Pattern.
  * Trata tokens individuais e sistemas compostos de forma uniforme.
+ *
+ * <p>A paleta padrão tem uma única fonte de verdade: o recurso
+ * {@value #MD3_TOKENS_RESOURCE}, o mesmo CSS carregado pelo tema MD3. Nenhum
+ * valor de token é repetido em Java.</p>
  */
 public class Md3TokenRegistry {
+
+    /** Recurso de classpath com os tokens MD3 (fonte única de verdade). */
+    public static final String MD3_TOKENS_RESOURCE =
+        "/META-INF/resources/themes/core/md3-tokens.css";
+
+    private static Map<String, String> cssTokens;
+    private static Map<String, String> cssDarkTokens;
 
     private final Map<String, String> tokens = new LinkedHashMap<>();
 
@@ -61,65 +76,101 @@ public class Md3TokenRegistry {
     }
 
     /**
-     * Executa carregar padrões.
+     * Carrega os tokens padrão (tema claro) definidos em {@value #MD3_TOKENS_RESOURCE}.
      */
     public void loadDefaults() {
-        // Color tokens
-        register("--md-sys-color-primary", "#6750A4");
-        register("--md-sys-color-on-primary", "#FFFFFF");
-        register("--md-sys-color-primary-container", "#EADDFF");
-        register("--md-sys-color-on-primary-container", "#21005D");
-        register("--md-sys-color-secondary", "#625B71");
-        register("--md-sys-color-on-secondary", "#FFFFFF");
-        register("--md-sys-color-secondary-container", "#E8DEF8");
-        register("--md-sys-color-on-secondary-container", "#1C1B1F");
-        register("--md-sys-color-tertiary", "#7D5260");
-        register("--md-sys-color-on-tertiary", "#FFFFFF");
-        register("--md-sys-color-tertiary-container", "#FFD8E4");
-        register("--md-sys-color-on-tertiary-container", "#31111D");
-        register("--md-sys-color-error", "#B3261E");
-        register("--md-sys-color-on-error", "#FFFFFF");
-        register("--md-sys-color-error-container", "#F9DEDC");
-        register("--md-sys-color-on-error-container", "#410E0B");
-        register("--md-sys-color-background", "#FFFBFE");
-        register("--md-sys-color-surface", "#FFFBFE");
-        register("--md-sys-color-surface-variant", "#E7E0EC");
-        register("--md-sys-color-on-surface", "#1C1B1F");
-        register("--md-sys-color-on-surface-variant", "#49454F");
-        register("--md-sys-color-outline", "#79747E");
-        register("--md-sys-color-outline-variant", "#CAC4D0");
+        loadDefaults(false);
+    }
 
-        // Shape tokens
-        register("--md3-shape-extra-small", "4px");
-        register("--md3-shape-small", "8px");
-        register("--md3-shape-medium", "12px");
-        register("--md3-shape-large", "16px");
-        register("--md3-shape-extra-large", "28px");
-        register("--md3-shape-full", "9999px");
+    /**
+     * Carrega os tokens padrão definidos em {@value #MD3_TOKENS_RESOURCE}.
+     *
+     * @param darkMode quando {@code true}, sobrepõe o bloco escuro do CSS ao tema claro
+     */
+    public void loadDefaults(boolean darkMode) {
+        tokens.putAll(defaultTokens(darkMode));
+    }
 
-        // Elevation tokens
-        register("--md3-elevation-0", "none");
-        register("--md3-elevation-1", "0 1px 2px rgba(0,0,0,0.3), 0 1px 3px 1px rgba(0,0,0,0.15)");
-        register("--md3-elevation-2", "0 1px 2px rgba(0,0,0,0.3), 0 2px 6px 2px rgba(0,0,0,0.15)");
-        register("--md3-elevation-3", "0 4px 8px 3px rgba(0,0,0,0.15), 0 1px 3px rgba(0,0,0,0.3)");
-        register("--md3-elevation-4", "0 6px 10px 4px rgba(0,0,0,0.15), 0 2px 3px rgba(0,0,0,0.3)");
-        register("--md3-elevation-5", "0 8px 12px 6px rgba(0,0,0,0.15), 0 4px 4px rgba(0,0,0,0.3)");
+    /**
+     * Retorna os tokens padrão declarados no CSS de tokens MD3.
+     *
+     * @param darkMode quando {@code true}, sobrepõe o bloco escuro do CSS ao tema claro
+     * @return mapa imutável de tokens na ordem de declaração do CSS
+     */
+    public static Map<String, String> defaultTokens(boolean darkMode) {
+        loadCssSource();
+        if (!darkMode) {
+            return cssTokens;
+        }
+        Map<String, String> merged = new LinkedHashMap<>(cssTokens);
+        merged.putAll(cssDarkTokens);
+        return Collections.unmodifiableMap(merged);
+    }
 
-        // Typography tokens
-        register("--md-sys-typescale-headline-medium-size", "28px");
-        register("--md-sys-typescale-headline-medium-line-height", "36px");
-        register("--md-sys-typescale-title-large-size", "22px");
-        register("--md-sys-typescale-title-large-line-height", "28px");
-        register("--md-sys-typescale-body-large-size", "16px");
-        register("--md-sys-typescale-body-large-line-height", "24px");
-        register("--md-sys-typescale-label-large-size", "14px");
-        register("--md-sys-typescale-label-large-weight", "500");
+    private static synchronized void loadCssSource() {
+        if (cssTokens != null) {
+            return;
+        }
+        Map<String, String> light = new LinkedHashMap<>();
+        Map<String, String> dark = new LinkedHashMap<>();
+        parseBlocks(readCss(), light, dark);
+        cssTokens = Collections.unmodifiableMap(light);
+        cssDarkTokens = Collections.unmodifiableMap(dark);
+    }
 
-        // Motion tokens
-        register("--md3-motion-short", "150ms");
-        register("--md3-motion-medium", "250ms");
-        register("--md3-motion-long", "400ms");
-        register("--md3-easing-standard", "cubic-bezier(0.2, 0, 0, 1)");
-        register("--md3-easing-emphasized", "cubic-bezier(0.05, 0.7, 0.1, 1)");
+    private static String readCss() {
+        try (InputStream input = Md3TokenRegistry.class.getResourceAsStream(MD3_TOKENS_RESOURCE)) {
+            if (input == null) {
+                throw new IllegalStateException(
+                    "MD3 token source not found on classpath: " + MD3_TOKENS_RESOURCE);
+            }
+            return new String(input.readAllBytes(), StandardCharsets.UTF_8);
+        } catch (IOException e) {
+            throw new IllegalStateException(
+                "Unable to read MD3 token source: " + MD3_TOKENS_RESOURCE, e);
+        }
+    }
+
+    private static void parseBlocks(String css, Map<String, String> light, Map<String, String> dark) {
+        String source = css.replaceAll("(?s)/\\*.*?\\*/", "");
+        int index = 0;
+        while (index < source.length()) {
+            int open = source.indexOf('{', index);
+            int close = open < 0 ? -1 : source.indexOf('}', open);
+            if (close < 0) {
+                return;
+            }
+            Map<String, String> target = targetFor(source.substring(index, open).trim(), light, dark);
+            if (target != null) {
+                parseDeclarations(source.substring(open + 1, close), target);
+            }
+            index = close + 1;
+        }
+    }
+
+    private static Map<String, String> targetFor(String selector,
+                                                 Map<String, String> light,
+                                                 Map<String, String> dark) {
+        if (selector.contains("dark")) {
+            return dark;
+        }
+        if (selector.contains(":root")) {
+            return light;
+        }
+        return null;
+    }
+
+    private static void parseDeclarations(String block, Map<String, String> target) {
+        for (String declaration : block.split(";")) {
+            int colon = declaration.indexOf(':');
+            if (colon < 0) {
+                continue;
+            }
+            String name = declaration.substring(0, colon).trim();
+            String value = declaration.substring(colon + 1).trim();
+            if (name.startsWith("--") && !value.isEmpty()) {
+                target.put(name, value);
+            }
+        }
     }
 }

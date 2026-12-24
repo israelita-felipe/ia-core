@@ -18,6 +18,11 @@ import com.ia.core.security.view.user.page.UserPageViewModel;
 import com.ia.core.security.view.user.page.UserPageViewModelConfig;
 import com.ia.core.security.view.user.privilege.page.UserPrivilegePageView;
 import com.ia.core.service.dto.request.SearchRequestDTO;
+import com.ia.core.view.components.page.PageView;
+import com.ia.core.view.properties.IaTabSheet;
+import com.vaadin.flow.component.Component;
+import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
+import com.vaadin.flow.component.tabs.TabSheet;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -101,6 +106,56 @@ class UserPageViewTest extends SecurityViewTestSupport {
     assertThat(privilegePage).isNotNull();
     assertThat(formView.createRolesField("papéis", role -> role.toString(),
         formViewModel.getConfig().getUserRoleManager())).isNotNull();
+  }
+
+  @Test
+  @DisplayName("formulário de usuário tem uma única TabSheet, com identificação primeiro")
+  void formularioDeveTerAbasConformes() {
+    UserFormView formView = novoFormulario();
+
+    var sheets = descendantsOf(formView, TabSheet.class);
+
+    assertThat(sheets).hasSize(1);
+    IaTabSheet sheet = (IaTabSheet) sheets.get(0);
+    assertThat(sheet.getTabCount()).isEqualTo(3);
+    assertThat(sheet.getSelectedKey()).contains("user");
+    // coleções em ordem alfabética: papéis antes de privilégios
+    sheet.setSelectedTab(sheet.getTabAt(1));
+    assertThat(sheet.getSelectedKey()).contains("roles");
+    sheet.setSelectedTab(sheet.getTabAt(2));
+    assertThat(sheet.getSelectedKey()).contains("privileges");
+  }
+
+  @Test
+  @DisplayName("aba de privilégios carrega sob demanda e sem toolbar aninhada")
+  void abaDePrivilegiosDeveSerLazyESemToolbar() {
+    UserFormView formView = novoFormulario();
+    IaTabSheet sheet = (IaTabSheet) descendantsOf(formView, TabSheet.class).get(0);
+    assertThat(descendantsOf(formView, UserPrivilegePageView.class)).isEmpty();
+
+    sheet.setSelectedTab(sheet.getTabAt(2));
+    Component privilegesTab = sheet.getComponent(sheet.getTabAt(2));
+
+    assertThat(descendantsOf(privilegesTab, UserPrivilegePageView.class))
+        .hasSize(1);
+    assertThat(descendantsOf(privilegesTab, TabSheet.class)).isEmpty();
+    assertThat(descendantsOf(privilegesTab, HorizontalLayout.class))
+        .anyMatch(bar -> bar.getClassNames()
+            .contains(PageView.INLINE_ACTION_BAR_CSS_CLASS));
+  }
+
+  /**
+   * Cria o formulário de usuário com o modelo mínimo.
+   *
+   * @return formulário adicionado à UI
+   */
+  private UserFormView novoFormulario() {
+    UserFormViewModel formViewModel = new UserFormViewModel(
+        new UserFormViewModelConfig(false, privilegeManager, roleManager));
+    formViewModel.setModel(UserDTO.builder().userName("usuario").build());
+    UserFormView formView = new UserFormView(formViewModel, viewFactory);
+    addToUI(formView);
+    return formView;
   }
 
   @Test

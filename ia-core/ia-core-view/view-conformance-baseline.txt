@@ -1,0 +1,44 @@
+# View conformance baseline - ratchet do profile `view-conformance` (ia-core-view)
+#
+# Lista as violacoes aceitas pelos validadores estaticos da camada view.
+# O gate ViewConformanceGate falha somente em violacoes NOVAS.
+#
+# REDUCAO (permitida e registrada): corrija a violacao e rode
+#   ./mvnw -o -pl ia-core-view -Pview-conformance verify -Dview.conformance.updateBaseline=true
+# O piso do ratchet desce junto e trava a reducao.
+#
+# CRESCIMENTO (somente com justificativa documentada):
+#   1) adicione ao cabecalho: # JUSTIFICATION(<I18N|COMPONENT|RESPONSIVENESS>): <motivo>
+#   2) rode o comando de atualizacao acima.
+#
+# NUNCA edite entradas a mao para "passar": o gate roda no CI.
+# Como executar e atualizar: view-conformance.md
+# ratchet-floor: I18N=25 COMPONENT=2 RESPONSIVENESS=1
+I18N src/main/java/com/ia/core/view/components/configuracao/page/ConfigurationPageView.java:77 Configurações
+I18N src/main/java/com/ia/core/view/components/configuracao/page/ConfigurationPageView.java:72 Página de configurações do sistema. Permite visualizar e editar configurações por módulo.
+I18N src/main/java/com/ia/core/view/components/configuracao/page/ConfigurationTabView.java:125 Configurações do módulo:
+I18N src/main/java/com/ia/core/view/components/dialog/exception/ExceptionDialogViewFactory.java:352 Correlation ID:
+I18N src/main/java/com/ia/core/view/components/dialog/factory/ViewFactory.java:73 confirmDialogViewFactory não pode ser nulo
+I18N src/main/java/com/ia/core/view/components/dialog/factory/ViewFactory.java:71 exceptionDialogViewFactory não pode ser nulo
+I18N src/main/java/com/ia/core/view/components/dialog/factory/ViewFactory.java:69 frameDialogViewFactory não pode ser nulo
+I18N src/main/java/com/ia/core/view/components/dialog/factory/ViewFactory.java:67 informationDialogViewFactory não pode ser nulo
+I18N src/main/java/com/ia/core/view/components/dialog/factory/ViewFactory.java:77 reportUtils não pode ser nulo
+I18N src/main/java/com/ia/core/view/components/page/PageView.java:892 Lista de dados não disponível para impressão
+I18N src/main/java/com/ia/core/view/components/page/PageView.java:205 View model não disponível
+I18N src/main/java/com/ia/core/view/components/page/PageView.java:224 View model não disponível
+I18N src/main/java/com/ia/core/view/components/page/PageView.java:310 View model não disponível
+I18N src/main/java/com/ia/core/view/components/page/PageView.java:441 View model não disponível
+I18N src/main/java/com/ia/core/view/components/page/PageView.java:555 View model não disponível
+I18N src/main/java/com/ia/core/view/components/page/PageView.java:613 View model não disponível
+I18N src/main/java/com/ia/core/view/components/page/PageView.java:624 View model não disponível
+I18N src/main/java/com/ia/core/view/components/page/PageView.java:646 View model não disponível
+I18N src/main/java/com/ia/core/view/components/page/PageView.java:659 View model não disponível
+I18N src/main/java/com/ia/core/view/components/page/PageView.java:675 View model não disponível
+I18N src/main/java/com/ia/core/view/components/page/PageView.java:714 View model não disponível
+I18N src/main/java/com/ia/core/view/components/page/PageView.java:822 View model não disponível
+I18N src/main/java/com/ia/core/view/components/page/PageView.java:884 View model não disponível
+I18N src/main/java/com/ia/core/view/components/page/PageView.java:907 View model não disponível
+I18N src/main/java/com/ia/core/view/components/page/PageView.java:888 ViewFactory não disponível
+COMPONENT src/main/java/com/ia/core/view/components/configuracao/page/ConfigurationPageView.java:22 PageView não estende a classe base PageView<T> (ADR-101 / VIW_005)
+COMPONENT src/main/java/com/ia/core/view/components/layout/homePage/DefaultHomePageView.java:10 PageView não estende a classe base PageView<T> (ADR-101 / VIW_005)
+RESPONSIVENESS src/main/java/com/ia/core/view/components/attachment/form/AttachmentFormView.java:26 FormView sem responsive steps no FormLayout (VIW_003 - Responsividade Mobile-First)

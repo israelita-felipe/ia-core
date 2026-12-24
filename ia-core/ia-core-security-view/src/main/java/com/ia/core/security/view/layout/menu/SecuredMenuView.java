@@ -17,6 +17,7 @@ import com.ia.core.view.components.editor.viewModel.IEditorViewModel;
 import com.ia.core.view.components.form.IFormView;
 import com.ia.core.view.components.layout.menu.AbstractMenuLayoutView;
 import com.ia.core.view.components.layout.menu.AbstractMenuLayoutViewModel;
+import com.ia.core.view.components.properties.HasButtonCreator;
 import com.vaadin.flow.component.Component;
 import com.vaadin.flow.component.UI;
 import com.vaadin.flow.component.avatar.Avatar;
@@ -28,7 +29,6 @@ import com.vaadin.flow.component.orderedlayout.FlexLayout;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.component.sidenav.SideNav;
 import com.vaadin.flow.component.sidenav.SideNavItem;
-import com.vaadin.flow.dom.Style;
 import lombok.Getter;
 import lombok.extern.slf4j.Slf4j;
 
@@ -41,7 +41,8 @@ import java.util.Collection;
  */
 @Slf4j
 public abstract class SecuredMenuView
-  extends AbstractMenuLayoutView {
+  extends AbstractMenuLayoutView
+  implements HasButtonCreator {
 
   private VerticalLayout userInformationLayout;
   private VerticalLayout userDetailsLayout;
@@ -141,10 +142,9 @@ public abstract class SecuredMenuView
    * @return
    */
   protected Component createChangePasswordButton(Runnable action) {
-    Button button = new Button($(UserTranslator.ACTION.CHANGE_PASSWORD),
-                               VaadinIcon.PASSWORD.create(), onClick -> {
-                                 action.run();
-                               });
+    Button button = createButton($(UserTranslator.ACTION.CHANGE_PASSWORD), null,
+                                 VaadinIcon.PASSWORD.create());
+    button.addClickListener(onClick -> action.run());
     userActionsLayout.add(button);
     return button;
   }
@@ -182,10 +182,9 @@ public abstract class SecuredMenuView
    * @return logout botão criado
    */
   protected Component createLogoutButton(Runnable action) {
-    Button button = new Button($(UserTranslator.ACTION.LOGOUT), VaadinIcon.SIGN_OUT.create(),
-                               onClick -> {
-                                 action.run();
-                               });
+    Button button = createButton($(UserTranslator.ACTION.LOGOUT), null,
+                                 VaadinIcon.SIGN_OUT.create());
+    button.addClickListener(onClick -> action.run());
     this.userActionsLayout.add(button);
     return button;
   }
@@ -226,7 +225,7 @@ public abstract class SecuredMenuView
    */
   protected Component createUsernameField(String userName) {
     Span span = new Span(userName);
-      span.getStyle().setTextAlign(Style.TextAlign.CENTER);
+    span.addClassName("menu-username");
     span.setWidthFull();
     this.userDetailsLayout.add(span);
     return span;

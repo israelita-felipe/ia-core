@@ -160,7 +160,7 @@ vaadin-select[theme~="md3-outlined"]:focus-within::part(input-field) {
   color: var(--md-sys-color-on-surface);
   border-radius: var(--md3-shape-medium);
   box-shadow: var(--md3-elevation-1);
-  padding: var(--md3-space-m);
+  padding: var(--md3-spacing-m);
   transition: box-shadow var(--md3-motion-medium) var(--md3-easing-standard);
 }
 
@@ -197,7 +197,7 @@ vaadin-dialog-overlay[theme~="md3"]::part(overlay) {
 
 /* Dialog header */
 vaadin-dialog-overlay[theme~="md3"]::part(header) {
-  padding: var(--md3-space-m) var(--md3-space-l);
+  padding: var(--md3-spacing-m) var(--md3-spacing-l);
   border-bottom: 1px solid var(--md-sys-color-outline-variant);
 }
 
@@ -210,15 +210,15 @@ vaadin-dialog-overlay[theme~="md3"]::part(title) {
 
 /* Dialog content */
 vaadin-dialog-overlay[theme~="md3"]::part(content) {
-  padding: var(--md3-space-m) var(--md3-space-l);
+  padding: var(--md3-spacing-m) var(--md3-spacing-l);
 }
 
 /* Dialog actions */
 vaadin-dialog-overlay[theme~="md3"]::part(actions) {
-  padding: var(--md3-space-s) var(--md3-space-l) var(--md3-space-l);
+  padding: var(--md3-spacing-s) var(--md3-spacing-l) var(--md3-spacing-l);
   border-top: 1px solid var(--md-sys-color-outline-variant);
   justify-content: flex-end;
-  gap: var(--md3-space-s);
+  gap: var(--md3-spacing-s);
 }
 
 /* ============================================
@@ -363,9 +363,8 @@ vaadin-slider[theme~="md3"]::part(thumb) {
 vaadin-slider[theme~="md3"]::part(thumb)::before {
   content: '';
   position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
+  inset: 0;
+  margin: auto;
   width: 12px;
   height: 12px;
   background: var(--md-sys-color-on-primary);
@@ -401,7 +400,7 @@ vaadin-notification[theme~="md3"]::part(overlay) {
   color: var(--md-sys-color-inverse-on-surface);
   border-radius: var(--md3-shape-medium);
   box-shadow: var(--md3-elevation-3);
-  padding: var(--md3-space-m) var(--md3-space-l);
+  padding: var(--md3-spacing-m) var(--md3-spacing-l);
 }
 
 vaadin-notification[theme~="md3"][theme~="error"]::part(overlay) {
@@ -414,6 +413,31 @@ vaadin-notification[theme~="md3"][theme~="success"]::part(overlay) {
   color: var(--md-sys-color-on-tertiary-container);
 }
 
+/* Paridade das variantes semânticas (ViewVariant): o MD3 não define aviso,
+   informação, primária nem contraste; o fallback usa a classe própria
+   .ia-variant-* e os tokens MD3 (que resolvem em claro e escuro). */
+vaadin-notification[theme~="md3"][theme~="warning"]::part(overlay),
+vaadin-notification[theme~="md3"].ia-variant-warning::part(overlay) {
+  background: color-mix(in srgb, var(--lumo-warning-color) 16%, var(--md-sys-color-surface));
+  color: var(--md-sys-color-on-surface);
+}
+
+vaadin-notification[theme~="md3"][theme~="info"]::part(overlay),
+vaadin-notification[theme~="md3"].ia-variant-info::part(overlay) {
+  background: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+}
+
+vaadin-notification[theme~="md3"].ia-variant-primary::part(overlay) {
+  background: var(--ia-variant-color);
+  color: var(--ia-variant-contrast-color);
+}
+
+vaadin-notification[theme~="md3"].ia-variant-contrast::part(overlay) {
+  background: var(--ia-variant-color);
+  color: var(--ia-variant-contrast-color);
+}
+
 /* ============================================
    TOOLTIP
    ============================================ */
@@ -422,7 +446,7 @@ vaadin-tooltip[theme~="md3"]::part(tooltip) {
   background: var(--md-sys-color-inverse-surface);
   color: var(--md-sys-color-inverse-on-surface);
   border-radius: var(--md3-shape-small);
-  padding: var(--md3-space-xs) var(--md3-space-s);
+  padding: var(--md3-spacing-xs) var(--md3-spacing-s);
   font-size: var(--md-sys-typescale-body-small-size);
   line-height: var(--md-sys-typescale-body-small-line-height);
   box-shadow: var(--md3-elevation-3);
@@ -457,8 +481,8 @@ vaadin-button[theme~="md3-fab"]:active:not([disabled]) {
 vaadin-button[theme~="md3-extended-fab"] {
   border-radius: var(--md3-shape-full);
   height: 48px;
-  padding: 0 var(--md3-space-l);
-  gap: var(--md3-space-s);
+  padding: 0 var(--md3-spacing-l);
+  gap: var(--md3-spacing-s);
   box-shadow: var(--md3-elevation-3);
   background: var(--md-sys-color-primary);
   color: var(--md-sys-color-on-primary);

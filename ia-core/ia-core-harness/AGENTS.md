@@ -153,7 +153,8 @@ GAPs devem ser registrados como questões em aberto em `docs/open_questions.md`.
 ### Test types
 - **Unit tests**: JUnit 5 com Mockito
 - **Integration tests**: Testcontainers para banco de dados
-- **E2E tests**: Selenium/WebDriver para Vaadin views
+- **View/UI tests**: Vaadin Browserless Testing (gratuito, ADR-105)
+- **E2E tests**: Playwright for Java para jornadas em navegador real (TestBench/Selenium não são mais usados)
 
 ## Build
 

@@ -2,6 +2,9 @@ package com.ia.core.llm.view.dialogo.page;
 
 import com.ia.core.llm.service.model.dialogo.DialogoResponseDTO;
 import com.ia.core.llm.service.model.dialogo.FlowMode;
+import com.ia.core.view.components.properties.HasButtonCreator;
+import com.ia.core.view.components.properties.HasComboBoxCreator;
+import com.ia.core.view.components.properties.HasTextAreaCreator;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.combobox.ComboBox;
 import com.vaadin.flow.component.html.H2;
@@ -19,12 +22,13 @@ import com.vaadin.flow.router.Route;
  * @see DialogoPageViewModel
  */
 @Route("dialogo")
-public class DialogoPageView extends VerticalLayout {
+public class DialogoPageView extends VerticalLayout
+  implements HasButtonCreator, HasComboBoxCreator, HasTextAreaCreator {
 
   private final DialogoPageViewModel viewModel;
-  private final TextArea texto = new TextArea("Mensagem");
-  private final ComboBox<FlowMode> flowMode = new ComboBox<>("Modo do fluxo");
-  private final Button enviar = new Button("Enviar");
+  private final TextArea texto = createTextArea("Mensagem", null);
+  private final ComboBox<FlowMode> flowMode = createComboBox("Modo do fluxo", null);
+  private final Button enviar = createButton("Enviar", null);
   private final Pre resposta = new Pre();
   private final Span aviso = new Span();
 

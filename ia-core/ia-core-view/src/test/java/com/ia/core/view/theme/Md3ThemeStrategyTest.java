@@ -2,9 +2,11 @@ package com.ia.core.view.theme;
 
 import com.vaadin.flow.component.UI;
 import com.vaadin.flow.component.page.Page;
+import java.util.Map;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.mock;
@@ -51,5 +53,18 @@ class Md3ThemeStrategyTest {
         verify(page).executeJs(eq(ThemeAssetLoader.JS_REMOVE), eq(Md3ThemeStrategy.UTILITIES_ID));
         verify(page).executeJs(eq(ThemeAssetLoader.JS_SET_ATTRIBUTE),
             eq(Md3ThemeManager.DOCUMENT_THEME_ATTRIBUTE), eq("inactive"));
+    }
+
+    @Test
+    void shouldReturnTokensFromCssSource() {
+        Map<String, String> tokens = new Md3ThemeStrategy().getTokens();
+
+        assertEquals("#6750A4", tokens.get("--md-sys-color-primary"));
+        assertEquals("#FFFFFF", tokens.get("--md-sys-color-on-primary"));
+        assertEquals("#FFFBFE", tokens.get("--md-sys-color-surface"));
+        assertEquals("#1C1B1F", tokens.get("--md-sys-color-on-surface"));
+        assertEquals("8px", tokens.get("--md3-shape-small"));
+        assertEquals("12px", tokens.get("--md3-shape-medium"));
+        assertEquals(Md3TokenRegistry.defaultTokens(false), tokens);
     }
 }

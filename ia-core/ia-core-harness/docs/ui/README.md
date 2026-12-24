@@ -10,6 +10,8 @@ Este diretório armazena especificações de interface extraídas da camada Vaad
 - Formato: `docs/ui/<UC-ID>-<nome-da-view>.md`
 - Conteúdo: descrição da view, campos, botões, grids, diálogos, validações, mensagens, navegação
 - Rastreabilidade: vinculado ao UC correspondente em `docs/use_cases/`
+- Padrão: cada spec referencia o design system em `docs/design-system/` (tokens, catálogo, abas, responsividade) e declara a responsividade da view
+- Checklist de contribuição: [CONTRIBUTING.md](../../CONTRIBUTING.md#checklist-de-view)
 
 ## Quando aplicar
 

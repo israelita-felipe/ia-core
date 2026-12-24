@@ -7,6 +7,7 @@ import com.ia.core.view.components.properties.HasMessageNotification;
 import com.ia.core.view.components.properties.HasTranslator;
 import com.ia.core.view.properties.AutoCastable;
 import com.ia.core.view.properties.HasErrorHandle;
+import com.ia.core.view.theme.DesignSystemApplier;
 import com.vaadin.flow.component.Component;
 import com.vaadin.flow.component.html.Hr;
 import com.vaadin.flow.component.icon.Icon;
@@ -60,6 +61,7 @@ public class AbstractMenuLayoutView
     public AbstractMenuLayoutView(AbstractMenuLayoutViewModel viewModel,
                                   ViewFactory viewFactory) {
         super();
+        DesignSystemApplier.applyToPage(this);
         menuMap.put(null, new ArrayList<>());
         this.viewModel = viewModel;
         this.viewFactory = viewFactory;
@@ -151,7 +153,7 @@ public class AbstractMenuLayoutView
      */
     protected Icon createMenuIcon(VaadinIcon viewIcon) {
         Icon icon = viewIcon.create();
-        icon.getStyle().set("padding", "0");
+        icon.addClassName("p-0");
         return icon;
     }
 
