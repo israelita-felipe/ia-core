@@ -1240,5 +1240,77 @@
       "tests": [],
       "code": []
     }
+  },
+  "ia-core-logoperation-read-audit:T-001": {
+    "timestamp": "2026-12-28T14:16:50Z",
+    "links": {
+      "specs": [],
+      "tests": [],
+      "code": []
+    }
+  },
+  "ia-core-logoperation-read-audit:T-002": {
+    "timestamp": "2026-12-28T14:16:58Z",
+    "links": {
+      "specs": [],
+      "tests": [],
+      "code": []
+    }
+  },
+  "ia-core-logoperation-read-audit:T-010": {
+    "timestamp": "2026-12-28T14:16:59Z",
+    "links": {
+      "specs": [],
+      "tests": [],
+      "code": []
+    }
+  },
+  "ia-core-logoperation-read-audit:T-011": {
+    "timestamp": "2026-12-28T14:16:59Z",
+    "links": {
+      "specs": [],
+      "tests": [],
+      "code": []
+    }
+  },
+  "ia-core-logoperation-read-audit:T-020": {
+    "timestamp": "2026-12-28T14:48:15Z",
+    "links": {
+      "specs": [],
+      "tests": [],
+      "code": []
+    }
+  },
+  "ia-core-logoperation-read-audit:T-021": {
+    "timestamp": "2026-12-28T14:48:15Z",
+    "links": {
+      "specs": [],
+      "tests": [],
+      "code": []
+    }
+  },
+  "ia-core-logoperation-read-audit:T-022": {
+    "timestamp": "2026-12-28T14:17:08Z",
+    "links": {
+      "specs": [],
+      "tests": [],
+      "code": []
+    }
+  },
+  "ia-core-logoperation-read-audit:T-030": {
+    "timestamp": "2026-12-28T14:17:15Z",
+    "links": {
+      "specs": [],
+      "tests": [],
+      "code": []
+    }
+  },
+  "ia-core-logoperation-read-audit:T-031": {
+    "timestamp": "2026-12-28T14:17:15Z",
+    "links": {
+      "specs": [],
+      "tests": [],
+      "code": []
+    }
   }
 }

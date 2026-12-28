@@ -3,9 +3,13 @@ package com.ia.core.security.service;
 import com.ia.core.model.BaseEntity;
 import com.ia.core.model.filter.FieldType;
 import com.ia.core.model.filter.SearchRequest;
+import com.ia.core.model.operation.OperationType;
 import com.ia.core.security.model.functionality.Functionality;
+import com.ia.core.security.service.lgpd.AuditContext;
 import com.ia.core.security.service.lgpd.LgpdReadAuditSupport;
 import com.ia.core.security.service.lgpd.ReadAuditScope;
+import com.ia.core.security.service.log.operation.LogOperationService;
+import com.ia.core.security.service.model.log.operation.LogOperationDTO;
 import com.ia.core.security.service.model.functionality.FunctionalityManager;
 import com.ia.core.service.FindBaseService;
 import com.ia.core.service.annotations.TransactionalReadOnly;
@@ -16,6 +20,8 @@ import com.ia.core.service.dto.filter.OperatorDTO;
 import com.ia.core.service.dto.request.SearchRequestDTO;
 import com.ia.core.service.repository.BaseEntityRepository;
 import org.springframework.util.ClassUtils;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.io.Serializable;
 import java.util.Collections;
@@ -48,6 +54,8 @@ import java.util.stream.Collectors;
 public interface FindSecuredBaseService<T extends Serializable, D extends DTO<?>>
     extends BaseSecuredService<T, D>, FindBaseService<T, D> {
 
+    Logger log = LoggerFactory.getLogger(FindSecuredBaseService.class);
+
     @TransactionalReadOnly
     @Override
     default D find(Long id) {
@@ -75,6 +83,7 @@ public interface FindSecuredBaseService<T extends Serializable, D extends DTO<?>
                         .map(this::toDTO).stream().findFirst().orElse(null);
                 if (outermostRead && dto != null) {
                     auditReadItem(dto);
+                    auditReadLogOperation(dto);
                 }
                 return dto;
             } finally {
@@ -98,6 +107,55 @@ public interface FindSecuredBaseService<T extends Serializable, D extends DTO<?>
         }
         support.auditItem(ClassUtils.getUserClass(this), dto,
                 getContextBuilder(), getAuditHandlerChain());
+    }
+
+    /**
+     * Grava a trilha t\u00e9cnica de leitura ({@link LogOperation}) para
+     * opera\u00e7\u00e3o READ, montando um {@link AuditContext} com o DTO lido
+     * e executando a cadeia de handlers de auditoria.
+     *
+     * @param dto DTO lido pela opera\u00e7\u00e3o find
+     */
+    private void auditReadLogOperation(D dto) {
+        if (getContextBuilder() == null) {
+            return;
+        }
+        // apenas a leitura mais externa audita (evita recursão em chamadas aninhadas)
+        if (ReadAuditScope.currentDepth() > 1) {
+            return;
+        }
+        Long entityId = extractId(dto);
+        AuditContext<D> context = getContextBuilder().newContext(
+            null, dto, dto.getClass().getCanonicalName(), entityId,
+            () -> OperationType.READ);
+        try {
+            LogOperationDTO log = getLogOperationService().log(context);
+            if (log != null) {
+                context.setLogOperationId(log.getId());
+            }
+        } catch (RuntimeException e) {
+            log.error("Falha ao gravar auditoria de leitura (failure-mode=LOG); a leitura prossegue: {}",
+                e.getMessage(), e);
+        }
+    }
+
+    private static Long extractId(Object dto) {
+        if (dto == null) {
+            return null;
+        }
+        if (dto instanceof AbstractBaseEntityDTO<?> baseEntityDTO) {
+            Object id = baseEntityDTO.getId();
+            if (id instanceof Long value) {
+                return value;
+            }
+        }
+        try {
+            java.lang.reflect.Method getId = dto.getClass().getMethod("getId");
+            Object id = getId.invoke(dto);
+            return id instanceof Long value ? value : null;
+        } catch (Exception e) {
+            return null;
+        }
     }
 
     /**

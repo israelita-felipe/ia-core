@@ -13,7 +13,7 @@ Caso de uso para registro e consulta de operações de tratamento de dados pesso
 - Fonte: change lgpd-spec (openspec/changes/lgpd-spec/)
 - Regra de negocio: RN-LGPD-002 (Registro de operações de tratamento deve ser mantido)
 - ADR vinculado: ADR-005 (Domain Events), ADR-018 (Business Rule Chain Pattern)
-- Change OpenSpec: lgpd-spec
+- Change OpenSpec: lgpd-spec, lgpd-read-access-audit
 - Documento AUP: este arquivo
 
 ## Atores
@@ -54,8 +54,8 @@ Garantir a rastreabilidade de todas as operações de tratamento de dados pessoa
 |-------|-------|
 | Status | Approved |
 | Regra de negocio | RN-LGPD-002 |
-| Caso de teste vinculado | TC-LGPD-002 |
-| Change OpenSpec | lgpd-spec |
+| Caso de teste vinculado | TC-LGPD-002, TC-AUDIT-001 |
+| Change OpenSpec | lgpd-spec, lgpd-read-access-audit |
 
 ---
 *Este documento segue o padrao AI Unified Process (AIUP).*

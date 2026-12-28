@@ -414,8 +414,6 @@ class LgpdReadAuditIntegrationTest {
         assertThat(registro.getDataAffected()).startsWith("ids=[").contains("total=2");
         assertThat(registro.getExecutionContext()).endsWith("#findAll");
         assertThat(registro.getOperationTimestamp()).isNotNull();
-        // READ não grava trilha técnica (D-03)
-        assertThat(registro.getLogOperationId()).isNull();
     }
 
     @Test

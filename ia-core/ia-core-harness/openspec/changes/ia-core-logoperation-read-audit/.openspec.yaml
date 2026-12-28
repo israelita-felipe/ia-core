@@ -1,0 +1,9 @@
+schema: spec-driven
+created: 2026-12-28
+goal: Gravar operacoes de leitura (READ) no LogOperation
+affected_areas:
+  - ia-core-security-service
+  - ia-core-security-service-model
+  - ia-core-security-view
+  - ia-core-harness
+skip_specs: true

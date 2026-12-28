@@ -79,6 +79,15 @@ public class LgpdReadAuditSupport {
     }
 
     /**
+     * Indica se a auditoria de leitura est\u00e1 habilitada.
+     *
+     * @return true quando a auditoria de leitura est\u00e1 ativada
+     */
+    public boolean isEnabled() {
+        return properties.isEnabled();
+    }
+
+    /**
      * Audita a leitura de um item ({@code find}).
      *
      * @param serviceClass   classe do serviço seguro que executou a leitura

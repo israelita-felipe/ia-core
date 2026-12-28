@@ -856,8 +856,8 @@
   },
   "change_tracking": {
     "schema_version": 2,
-    "active_change": "",
-    "updated_at": "2026-12-24T18:21:23Z",
+    "active_change": "ia-core-logoperation-read-audit",
+    "updated_at": "2026-12-28T14:48:15Z",
     "changes": {
       "2026-12-05-gate-codificacao-metodologia": {
         "tasks": {
@@ -10532,6 +10532,151 @@
           }
         },
         "archived_at": "2026-12-24T18:21:23Z"
+      },
+      "ia-core-logoperation-read-audit": {
+        "tasks": {
+          "T-001": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-28T14:16:50Z",
+            "updated_at": "2026-12-28T14:16:50Z",
+            "evidence": "LogOperationHandler.modificado para gravar READ; LogOperationHandlerReadTest atualizado e passando (4 testes)",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [],
+              "tests": [],
+              "code": []
+            }
+          },
+          "T-002": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-28T14:16:58Z",
+            "updated_at": "2026-12-28T14:16:58Z",
+            "evidence": "LogOperationHandlerReadTest atualizado: READ grava LogOperation; 4 testes passando",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [],
+              "tests": [],
+              "code": []
+            }
+          },
+          "T-010": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-28T14:16:59Z",
+            "updated_at": "2026-12-28T14:16:59Z",
+            "evidence": "LogOperationService.log() ja suporta READ sem oldValue (mapOperationType mapeia READ -> OperationEnum.READ)",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [],
+              "tests": [],
+              "code": []
+            }
+          },
+          "T-011": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-28T14:16:59Z",
+            "updated_at": "2026-12-28T14:16:59Z",
+            "evidence": "LogOperationHandlerTest cobre READ sem oldValue; 11 testes passando",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [],
+              "tests": [],
+              "code": []
+            }
+          },
+          "T-020": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-28T14:48:15Z",
+            "updated_at": "2026-12-28T14:48:15Z",
+            "evidence": "Corrigido: LogOperation grava READ independentemente de LgpdReadAuditSupport.isEnabled(); FindSecuredBaseService.find() chama getLogOperationService().log() sem depender do suporte LGPD",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [],
+              "tests": [],
+              "code": []
+            }
+          },
+          "T-021": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-28T14:48:15Z",
+            "updated_at": "2026-12-28T14:48:15Z",
+            "evidence": "Corrigido: ListSecuredBaseService.findAll() grava READ independentemente de LgpdReadAuditSupport.isEnabled()",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [],
+              "tests": [],
+              "code": []
+            }
+          },
+          "T-022": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-28T14:17:08Z",
+            "updated_at": "2026-12-28T14:17:08Z",
+            "evidence": "SecuredBaseServiceReadAuditTest atualizado: chain 1 vez (LGPD) + logOperationService 1 vez (LogOperation); 6 testes passando",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [],
+              "tests": [],
+              "code": []
+            }
+          },
+          "T-030": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-28T14:17:15Z",
+            "updated_at": "2026-12-28T14:17:15Z",
+            "evidence": "LgpdReadAuditIntegrationTest atualizado: 7 testes passando; READ grava LogOperation sem duplicar LgpdAuditAccess",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [],
+              "tests": [],
+              "code": []
+            }
+          },
+          "T-031": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-28T14:17:15Z",
+            "updated_at": "2026-12-28T14:17:15Z",
+            "evidence": "mvn test -pl ia-core-security-service: 586 testes passando, 0 falhas",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [],
+              "tests": [],
+              "code": []
+            }
+          }
+        },
+        "active": true,
+        "updated_at": "2026-12-28T13:15:00Z",
+        "blast_radius_gates": {
+          "classification": "SOFT",
+          "reasons": [
+            "Additive contract: new.*DTO"
+          ],
+          "affected_components": [
+            "new.*DTO"
+          ],
+          "confidence": 0.85,
+          "classified_at": "2026-12-28T13:15:00Z",
+          "classified_by": "blast_radius.py",
+          "approval": {
+            "approved": true,
+            "approver": "engine_policy",
+            "timestamp": "2026-12-28T13:15:00Z",
+            "rationale": "Classificacao SOFT por engine policy; review assincrono nao bloqueia merge."
+          }
+        },
+        "archive_approval": {
+          "status": "pending",
+          "evidence": "Change ainda nao implementada; aguardando conclusao das tasks e validacao."
+        }
       }
     }
   }

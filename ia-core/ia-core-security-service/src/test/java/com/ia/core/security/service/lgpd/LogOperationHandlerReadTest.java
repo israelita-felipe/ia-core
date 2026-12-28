@@ -2,22 +2,24 @@ package com.ia.core.security.service.lgpd;
 
 import com.ia.core.model.operation.OperationType;
 import com.ia.core.security.service.log.operation.LogOperationService;
+import com.ia.core.security.service.model.log.operation.LogOperationDTO;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.ArgumentCaptor;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.io.Serializable;
-import java.util.ArrayList;
-import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.mockito.Mockito.verifyNoInteractions;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
 
 /**
- * Testes do tratamento de {@code READ} no {@link LogOperationHandler} (T-011):
- * a leitura não grava trilha técnica e a cadeia continua até o handler LGPD.
+ * Testes do tratamento de {@code READ} no {@link LogOperationHandler} (T-001):
+ * a leitura grava trilha técnica ({@link LogOperation}) com operation=READ e
+ * a cadeia continua até o handler LGPD.
  *
  * @author Israel Araújo
  * @since 1.0.0
@@ -30,38 +32,53 @@ class LogOperationHandlerReadTest {
     private LogOperationService logOperationService;
 
     @Test
-    @DisplayName("READ sem valores não grava LogOperation e retorna true")
-    void readNaoGravaLogOperation() {
+    @DisplayName("READ sem valores grava LogOperation e retorna true")
+    void readGravaLogOperation() {
         LogOperationHandler handler = new LogOperationHandler(logOperationService, null);
         AuditContext<Serializable> context = new AuditContext<>();
         context.setOperationType(() -> OperationType.READ);
+        context.setEntityType("Pessoa");
+        context.setEntityId(1L);
+        LogOperationDTO saved = LogOperationDTO.builder().id(42L).build();
+        when(logOperationService.log(context)).thenReturn(saved);
 
         boolean result = handler.handle(context);
 
         assertThat(result).isTrue();
-        verifyNoInteractions(logOperationService);
+        assertThat(context.getLogOperationId()).isEqualTo(42L);
+        verify(logOperationService).log(context);
     }
 
     @Test
-    @DisplayName("READ com DTO no contexto também não grava LogOperation")
-    void readComValorNaoGravaLogOperation() {
+    @DisplayName("READ com DTO no contexto grava LogOperation com newValue")
+    void readComValorGravaLogOperation() {
         LogOperationHandler handler = new LogOperationHandler(logOperationService, null);
         AuditContext<String> context = new AuditContext<>();
         context.setOperationType(() -> OperationType.READ);
+        context.setEntityType("Pessoa");
+        context.setEntityId(1L);
         context.setNewValue("valor");
+        LogOperationDTO saved = LogOperationDTO.builder().id(43L).build();
+        when(logOperationService.log(context)).thenReturn(saved);
 
         boolean result = handler.handle(context);
 
         assertThat(result).isTrue();
-        verifyNoInteractions(logOperationService);
+        assertThat(context.getLogOperationId()).isEqualTo(43L);
+        ArgumentCaptor<AuditContext<?>> captor = ArgumentCaptor.forClass(AuditContext.class);
+        verify(logOperationService).log(captor.capture());
+        assertThat(captor.getValue().getNewValue()).isEqualTo("valor");
     }
 
     @Test
     @DisplayName("READ continua a cadeia e executa o handler LGPD")
     void readExecutaHandlerLgpd() {
         AuditHandlerChain chain = new AuditHandlerChain();
-        new LogOperationHandler(logOperationService, chain);
-        List<String> executados = new ArrayList<>();
+        LogOperationService service = org.mockito.Mockito.mock(LogOperationService.class);
+        org.mockito.Mockito.when(service.log(org.mockito.Mockito.any()))
+            .thenReturn(LogOperationDTO.builder().id(1L).build());
+        new LogOperationHandler(service, chain);
+        java.util.List<String> executados = new java.util.ArrayList<>();
         chain.addHandler(new AuditHandler() {
             @Override
             public <D extends Serializable> boolean handle(AuditContext<D> context) {
@@ -71,12 +88,14 @@ class LogOperationHandlerReadTest {
         });
         AuditContext<Serializable> context = new AuditContext<>();
         context.setOperationType(() -> OperationType.READ);
+        context.setEntityType("Pessoa");
+        context.setEntityId(1L);
 
         boolean result = chain.execute(context);
 
         assertThat(result).isTrue();
         assertThat(executados).containsExactly("lgpd");
-        verifyNoInteractions(logOperationService);
+        org.mockito.Mockito.verify(service).log(context);
     }
 
     @Test

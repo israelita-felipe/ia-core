@@ -7,10 +7,12 @@ TC-AUDIT-001
 Consolidacao da auditoria LGPD na cadeia de handlers
 
 ## CDU Relacionado
+UC-077 - Gerenciar Auditoria de Acesso a Dados Pessoais
 UC-090 - Consolidacao da Auditoria LGPD na Cadeia de Handlers
 
 ## RN Relacionada
 RN-AUDIT-001 - Consolidacao da escrita de auditoria LGPD na cadeia de handlers
+RN-READ-AUDIT-001 - Exibicao de operacoes de leitura na pagina de auditoria do usuario
 
 ## Descrição
 Verificar que o `LgpdAuditHandler` apenas delega ao `LgpdAuditService`, que o servico processa o `AuditContext`, persiste o `LgpdAuditAccessDTO` via `save(dto)` com correlacao ao `logOperationId` e que `AuditSink`/`AuditRecord` e suas implementacoes foram removidos.
@@ -152,13 +154,13 @@ Handler apenas delega; servico persiste o DTO com correlacao; leituras anotadas 
 - [ ] Chamada aninhada gera um registro, leitura repetida e deduplicada e tipos de auditoria excluidos (RN-AUDIT-001)
 - [ ] `dataAffected` contem apenas ids/contagem, sem valores pessoais (RN-AUDIT-001)
 - [ ] Testes do pacote `lgpd` e de mascaramento passam (RN-AUDIT-001)
-
 ## Rastreabilidade
 
-Este caso de teste realiza o caso de uso **UC-090** e valida a regra de negocio **RN-AUDIT-001**.
+Este caso de teste realiza os casos de uso **UC-077** e **UC-090** e valida as regras de negocio **RN-AUDIT-001**.
 
 ## Resultado Esperado
-Todos os cenarios passam, com o handler delegando ao servico e a porta `AuditSink` removida da base de codigo.
+
+Todos os cenarios passam, com o handler delegando ao servico e a porta `AuditSink` removida da base de codigo. Operacoes de leitura (READ) sao gravadas como `LgpdAuditAccess`.
 
 ## Metadados
 | Campo | Valor |
