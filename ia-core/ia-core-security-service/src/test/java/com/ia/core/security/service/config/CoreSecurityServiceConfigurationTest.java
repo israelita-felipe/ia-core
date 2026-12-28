@@ -12,7 +12,10 @@ import com.ia.core.security.service.lgpd.ContextBuilder;
 import com.ia.core.security.service.lgpd.LgpdAuditHandler;
 import com.ia.core.security.service.lgpd.LgpdAuditService;
 import com.ia.core.security.service.lgpd.LgpdReadAuditService;
-import com.ia.core.security.service.lgpd.LogOperationHandler;
+import com.ia.core.security.service.lgpd.LogOperationDeleteHandler;
+import com.ia.core.security.service.lgpd.LogOperationListHandler;
+import com.ia.core.security.service.lgpd.LogOperationReadHandler;
+import com.ia.core.security.service.lgpd.LogOperationSaveHandler;
 import com.ia.core.security.service.log.operation.LogOperationService;
 import com.ia.core.security.service.log.operation.UserDetailsConsumer;
 import com.ia.core.security.service.log.operation.UserDetailsKeys;
@@ -141,11 +144,41 @@ class CoreSecurityServiceConfigurationTest {
     }
 
     @Test
-    @DisplayName("logOperationHandler se registra na cadeia")
-    void logOperationHandler() {
+    @DisplayName("logOperationSaveHandler se registra na cadeia")
+    void logOperationSaveHandler() {
         AuditHandlerChain chain = configuration.auditHandlerChain();
 
-        LogOperationHandler handler = configuration.logOperationHandler(logOperationService, chain);
+        LogOperationSaveHandler handler = configuration.logOperationSaveHandler(logOperationService, chain);
+
+        assertThat(chain.getHandlers()).containsExactly(handler);
+    }
+
+    @Test
+    @DisplayName("logOperationDeleteHandler se registra na cadeia")
+    void logOperationDeleteHandler() {
+        AuditHandlerChain chain = configuration.auditHandlerChain();
+
+        LogOperationDeleteHandler handler = configuration.logOperationDeleteHandler(logOperationService, chain);
+
+        assertThat(chain.getHandlers()).containsExactly(handler);
+    }
+
+    @Test
+    @DisplayName("logOperationReadHandler se registra na cadeia")
+    void logOperationReadHandler() {
+        AuditHandlerChain chain = configuration.auditHandlerChain();
+
+        LogOperationReadHandler handler = configuration.logOperationReadHandler(logOperationService, chain);
+
+        assertThat(chain.getHandlers()).containsExactly(handler);
+    }
+
+    @Test
+    @DisplayName("logOperationListHandler se registra na cadeia")
+    void logOperationListHandler() {
+        AuditHandlerChain chain = configuration.auditHandlerChain();
+
+        LogOperationListHandler handler = configuration.logOperationListHandler(logOperationService, chain);
 
         assertThat(chain.getHandlers()).containsExactly(handler);
     }

@@ -8,8 +8,6 @@ import com.ia.core.security.model.functionality.Functionality;
 import com.ia.core.security.service.lgpd.AuditContext;
 import com.ia.core.security.service.lgpd.LgpdReadAuditSupport;
 import com.ia.core.security.service.lgpd.ReadAuditScope;
-import com.ia.core.security.service.log.operation.LogOperationService;
-import com.ia.core.security.service.model.log.operation.LogOperationDTO;
 import com.ia.core.security.service.model.functionality.FunctionalityManager;
 import com.ia.core.service.FindBaseService;
 import com.ia.core.service.annotations.TransactionalReadOnly;
@@ -112,7 +110,9 @@ public interface FindSecuredBaseService<T extends Serializable, D extends DTO<?>
     /**
      * Grava a trilha t\u00e9cnica de leitura ({@link LogOperation}) para
      * opera\u00e7\u00e3o READ, montando um {@link AuditContext} com o DTO lido
-     * e executando a cadeia de handlers de auditoria.
+     * e executando a cadeia de handlers de auditoria (delegando ao
+     * {@link LogOperationReadHandler} com transa\u00e7\u00e3o independente via
+     * {@link LogOperationService#logRead(AuditContext)}).
      *
      * @param dto DTO lido pela opera\u00e7\u00e3o find
      */
@@ -120,7 +120,7 @@ public interface FindSecuredBaseService<T extends Serializable, D extends DTO<?>
         if (getContextBuilder() == null) {
             return;
         }
-        // apenas a leitura mais externa audita (evita recursão em chamadas aninhadas)
+        // apenas a leitura mais externa audita (evita recurs\u00e3o em chamadas aninhadas)
         if (ReadAuditScope.currentDepth() > 1) {
             return;
         }
@@ -128,10 +128,11 @@ public interface FindSecuredBaseService<T extends Serializable, D extends DTO<?>
         AuditContext<D> context = getContextBuilder().newContext(
             null, dto, dto.getClass().getCanonicalName(), entityId,
             () -> OperationType.READ);
+        context.setReadScope(AuditContext.ReadScope.ITEM);
         try {
-            LogOperationDTO log = getLogOperationService().logRead(context);
-            if (log != null) {
-                context.setLogOperationId(log.getId());
+            var auditChain = getAuditHandlerChain();
+            if (auditChain != null) {
+                auditChain.execute(context);
             }
         } catch (RuntimeException e) {
             log.error("Falha ao gravar auditoria de leitura (failure-mode=LOG); a leitura prossegue: {}",

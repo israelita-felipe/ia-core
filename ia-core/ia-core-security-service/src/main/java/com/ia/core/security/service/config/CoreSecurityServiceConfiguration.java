@@ -14,7 +14,10 @@ import com.ia.core.security.service.lgpd.LgpdReadAuditService;
 import com.ia.core.security.service.lgpd.AuditHandlerChain;
 import com.ia.core.security.service.lgpd.ContextBuilder;
 import com.ia.core.security.service.lgpd.DefaultContextBuilder;
-import com.ia.core.security.service.lgpd.LogOperationHandler;
+import com.ia.core.security.service.lgpd.LogOperationSaveHandler;
+import com.ia.core.security.service.lgpd.LogOperationDeleteHandler;
+import com.ia.core.security.service.lgpd.LogOperationReadHandler;
+import com.ia.core.security.service.lgpd.LogOperationListHandler;
 import com.ia.core.security.service.lgpd.AuditContext;
 import com.ia.core.security.service.model.user.UserDTO;
 import com.ia.core.security.service.privilege.port.PrivilegeRepositoryPort;
@@ -78,11 +81,31 @@ public abstract class CoreSecurityServiceConfiguration {
     }
 
     @Bean
-    LogOperationHandler logOperationHandler(LogOperationService logOperationService,
-                                            AuditHandlerChain auditHandlerChain) {
-        log.info("INICIALIZANDO LOG OPERATION HANDLER");
-        // Auto-registra-se na cadeia ao ser construído (ver LogOperationHandler)
-        return new LogOperationHandler(logOperationService, auditHandlerChain);
+    LogOperationSaveHandler logOperationSaveHandler(LogOperationService logOperationService,
+                                                    AuditHandlerChain auditHandlerChain) {
+        log.info("INICIALIZANDO LOG OPERATION SAVE HANDLER");
+        return new LogOperationSaveHandler(logOperationService, auditHandlerChain);
+    }
+
+    @Bean
+    LogOperationDeleteHandler logOperationDeleteHandler(LogOperationService logOperationService,
+                                                        AuditHandlerChain auditHandlerChain) {
+        log.info("INICIALIZANDO LOG OPERATION DELETE HANDLER");
+        return new LogOperationDeleteHandler(logOperationService, auditHandlerChain);
+    }
+
+    @Bean
+    LogOperationReadHandler logOperationReadHandler(LogOperationService logOperationService,
+                                                    AuditHandlerChain auditHandlerChain) {
+        log.info("INICIALIZANDO LOG OPERATION READ HANDLER");
+        return new LogOperationReadHandler(logOperationService, auditHandlerChain);
+    }
+
+    @Bean
+    LogOperationListHandler logOperationListHandler(LogOperationService logOperationService,
+                                                    AuditHandlerChain auditHandlerChain) {
+        log.info("INICIALIZANDO LOG OPERATION LIST HANDLER");
+        return new LogOperationListHandler(logOperationService, auditHandlerChain);
     }
 
     @Bean

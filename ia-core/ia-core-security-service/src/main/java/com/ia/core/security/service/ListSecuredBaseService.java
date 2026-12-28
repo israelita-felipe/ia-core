@@ -3,13 +3,10 @@ package com.ia.core.security.service;
 import com.ia.core.model.BaseEntity;
 import com.ia.core.model.operation.OperationType;
 import com.ia.core.security.model.functionality.Functionality;
-import com.ia.core.security.model.log.operation.LogOperation;
 import com.ia.core.security.service.lgpd.AuditContext;
 import com.ia.core.security.service.lgpd.LgpdReadAuditSupport;
 import com.ia.core.security.service.lgpd.ReadAuditScope;
 import com.ia.core.security.service.lgpd.masking.LgpdMaskingContext;
-import com.ia.core.security.service.log.operation.LogOperationService;
-import com.ia.core.security.service.model.log.operation.LogOperationDTO;
 import com.ia.core.security.service.model.functionality.FunctionalityManager;
 import com.ia.core.service.ListBaseService;
 import com.ia.core.service.annotations.TransactionalReadOnly;
@@ -91,7 +88,9 @@ public interface ListSecuredBaseService<T extends Serializable, D extends DTO<?>
     /**
      * Grava a trilha t\u00e9cnica de leitura ({@link LogOperation}) para
      * opera\u00e7\u00e3o READ de listagem, montando um {@link AuditContext}
-     * com a p\u00e1gina lida e executando a cadeia de handlers de auditoria.
+     * com a p\u00e1gina lida e executando a cadeia de handlers de auditoria
+     * (delegando ao {@link LogOperationListHandler} com transa\u00e7\u00e3o
+     * independente via {@link LogOperationService#logRead(AuditContext)}).
      *
      * @param page p\u00e1gina retornada pela listagem
      */
@@ -120,10 +119,11 @@ public interface ListSecuredBaseService<T extends Serializable, D extends DTO<?>
             null, newValueJson,
             content.isEmpty() ? null : content.get(0).getClass().getCanonicalName(),
             null, () -> OperationType.READ);
+        context.setReadScope(AuditContext.ReadScope.LIST);
         try {
-            LogOperationDTO log = getLogOperationService().logRead(context);
-            if (log != null) {
-                context.setLogOperationId(log.getId());
+            var auditChain = getAuditHandlerChain();
+            if (auditChain != null) {
+                auditChain.execute(context);
             }
         } catch (RuntimeException e) {
             log.error("Falha ao gravar auditoria de leitura (failure-mode=LOG); a leitura prossegue: {}",

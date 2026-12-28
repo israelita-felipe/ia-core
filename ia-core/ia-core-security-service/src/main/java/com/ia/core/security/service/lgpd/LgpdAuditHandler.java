@@ -42,7 +42,7 @@ import java.io.Serializable;
  * @see LgpdLegalBasis
  */
 @Component
-@Order(Ordered.HIGHEST_PRECEDENCE + 1)
+@Order(Ordered.HIGHEST_PRECEDENCE + 5)
 public class LgpdAuditHandler implements AuditHandler {
 
     private final LgpdAuditService lgpdAuditService;
@@ -66,11 +66,13 @@ public class LgpdAuditHandler implements AuditHandler {
 
     /**
      * Construtor completo. Auto-registra este handler na cadeia recebida
-     * (quando não nula), executando logo após o {@link LogOperationHandler}
-     * que gera o {@code logOperationId} de correlação.
+     * (quando n\u00e3o nula), executando ap\u00f3s todos os handlers de
+     * {@link LogOperationSaveHandler}, {@link LogOperationDeleteHandler},
+     * {@link LogOperationReadHandler} e {@link LogOperationListHandler} que
+     * geram o {@code logOperationId} de correla\u00e7\u00e3o.
      *
-     * @param lgpdAuditService      serviço que processa e grava os registros LGPD
-     * @param lgpdReadAuditService  serviço que grava leituras em transação própria
+     * @param lgpdAuditService      servi\u00e7o que processa e grava os registros LGPD
+     * @param lgpdReadAuditService  servi\u00e7o que grava leituras em transa\u00e7\u00e3o pr\u00f3pria
      * @param auditHandlerChain     cadeia na qual este handler se registra
      */
     @Autowired
@@ -100,6 +102,13 @@ public class LgpdAuditHandler implements AuditHandler {
      */
     @Override
     public <D extends Serializable> boolean handle(AuditContext<D> context) {
+        // Contextos de leitura com newValue != null vêm de
+        // auditReadLogOperation/auditReadLogList (contexto de LogOperation);
+        // a auditoria LGPD de leitura já é feita por LgpdReadAuditSupport
+        // com newValue == null, então este handler ignora para evitar duplicação.
+        if (isRead(context) && context.getNewValue() != null) {
+            return true;
+        }
         LgpdAuditAccessDTO record = isRead(context)
             ? readAudit(context)
             : lgpdAuditService.log(context);

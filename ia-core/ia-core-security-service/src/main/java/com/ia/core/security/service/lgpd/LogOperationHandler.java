@@ -12,38 +12,29 @@ import org.springframework.stereotype.Component;
 import java.io.Serializable;
 
 /**
- * Handler genérico da cadeia de responsabilidade de auditoria.
+ * Handler gen\u00e9rico da cadeia de responsabilidade de auditoria (LEGADO).
  * <p>
- * Delega a gravação da trilha técnica genérica ({@link LogOperation}) para a
- * porta de persistência ({@link LogOperationRepositoryPort}) e seta o
- * {@code logOperationId} gerado no {@link AuditContext}, permitindo que o
- * handler LGPD subsequente correlacione o registro de conformidade com o log
- * genérico.
+ * {@code Deprecated}: substitu\u00eddo pelos handlers específicos
+ * {@link LogOperationSaveHandler} (INSERT/UPDATE), {@link LogOperationDeleteHandler}
+ * (DELETE), {@link LogOperationReadHandler} (READ ITEM) e
+ * {@link LogOperationListHandler} (READ LIST). Mantido somente para
+ * compatibilidade de testes unit\u00e1rios que o exercitam isoladamente.
  * <p>
- * Grava também {@code oldValue}/{@code newValue} (JSON) capturados pelo serviço
- * de CRUD seguro e colocados no contexto antes/depois da modificação da entidade
- * — substituindo a captura legada do {@code LogOperationService} nos fluxos
- * {@code SaveSecuredBaseService}/{@code DeleteSecuredBaseService}, agora na mesma
- * transação/sessão da escrita. Nome/código do usuário vêm prioritariamente do
- * mapa de detalhes do contexto (populado pela configuração de autenticação),
- * com fallback para os campos do contexto.
- * <p>
- * Este handler é usado pelo fluxo de CRUD seguro
- * ({@link com.ia.core.security.service.CrudSecuredBaseService}) para gravar a
- * trilha técnica após cada operação de salvar/atualizar/deletar. Ao ser
- * construído, auto-registra-se na {@link AuditHandlerChain} recebida e executa
- * primeiro na cadeia ({@link Order} {@link Ordered#HIGHEST_PRECEDENCE}), pois é
- * ele quem gera o {@code logOperationId} de correlação.
+ * N\u00e3o \u00e9 mais anotado com {@link Component} para n\u00e3o ser auto-registrado
+ * na {@link AuditHandlerChain} por component-scan, evitando grava\u00e7\u00e3o
+ * duplicada de {@link LogOperation} junto aos handlers divididos por opera\u00e7\u00e3o.
  *
- * @author Israel Araújo
+ * @author Israel Ara\u00fajo
  * @since 1.0.0
+ * @deprecated Use {@link LogOperationSaveHandler}, {@link LogOperationDeleteHandler},
+ *             {@link LogOperationReadHandler} ou {@link LogOperationListHandler} em vez deste.
  * @see AuditHandler
  * @see AuditContext
  * @see LogOperation
  * @see LogOperationRepositoryPort
  * @see AuditHandlerChain
  */
-@Component
+@Deprecated
 @Order(Ordered.HIGHEST_PRECEDENCE)
 public class LogOperationHandler implements AuditHandler {
 
