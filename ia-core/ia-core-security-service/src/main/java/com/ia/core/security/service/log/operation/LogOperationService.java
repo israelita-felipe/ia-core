@@ -6,6 +6,7 @@ import com.ia.core.security.model.log.operation.LogOperation;
 import com.ia.core.security.service.lgpd.AuditContext;
 import com.ia.core.security.service.lgpd.masking.LgpdMaskingTypeAdapterFactory;
 import com.ia.core.security.service.model.log.operation.LogOperationDTO;
+import com.ia.core.service.annotations.TransactionalWriteIndependent;
 import com.ia.core.service.CrudBaseService;
 import com.ia.core.service.util.JsonUtil;
 import com.google.gson.Gson;
@@ -86,6 +87,17 @@ public class LogOperationService
      * Constrói um {@link LogOperationDTO} com os dados do {@link AuditContext}
      * e delega para o método {@link #log(LogOperationDTO)}.
      * <p>
+     * Executa em transação existente ({@code Propagation.REQUIRED}), participando
+     * da transação do chamador. Isso permite que escritas (INSERT/UPDATE/DELETE)
+     * façam rollback conjunto da entidade e do log de auditoria quando um handler
+     * subsequente na cadeia falhar.
+     * <p>
+     * Quando chamado de dentro de uma transação de leitura
+     * ({@code @TransactionalReadOnly}), como ocorre em
+     * {@code FindSecuredBaseService.find()} e
+     * {@code ListSecuredBaseService.findAll()}, use {@link #logRead(AuditContext)}
+     * que executa em transação independente.
+     * <p>
      * A semântica dos valores do AuditContext segue o padrão:
      * <ul>
      *   <li>INSERT: {@code newValue} = entidade inserida, {@code oldValue} = null</li>
@@ -115,6 +127,60 @@ public class LogOperationService
         } catch (IOException e) {
             log.error("Erro ao serializar DTO para JSON no log de auditoria: {}", e.getLocalizedMessage(), e);
             throw new RuntimeException("Erro ao serializar DTO para JSON no log de auditoria", e);
+        }
+
+        LogOperationDTO logOperation = LogOperationDTO.builder()
+            .dateTimeOperation(auditContext.getTimestamp() != null
+                ? auditContext.getTimestamp()
+                : LocalDateTime.now())
+            .operation(operationEnum)
+            .type(auditContext.getEntityType())
+            .valueId(auditContext.getEntityId())
+            .oldValue(oldValueJson)
+            .newValue(newValueJson)
+            .userCode(auditContext.getUserCode())
+            .userName(auditContext.getUserName())
+            .build();
+
+        return log(logOperation);
+    }
+
+    /**
+     * Realiza a operação de log de leitura a partir de um contexto de auditoria.
+     * <p>
+     * Executa em transação independente ({@link TransactionalWriteIndependent})
+     * para garantir que a gravação do log de leitura não falhe quando chamada
+     * de dentro de uma transação de leitura ({@code @TransactionalReadOnly}),
+     * como ocorre em {@code FindSecuredBaseService.find()} e
+     * {@code ListSecuredBaseService.findAll()}.
+     * <p>
+     * Como a transação é independente, a gravação do log de leitura não faz
+     * rollback junto com a transação principal. Isso é intencional: a leitura
+     * nunca deve ser revertida por falha na gravação de auditoria.
+     *
+     * @param auditContext contexto de auditoria contendo dados da operação de leitura
+     * @return {@link LogOperationDTO} salvo
+     */
+    @TransactionalWriteIndependent
+    public <D extends Serializable> LogOperationDTO logRead(final AuditContext<D> auditContext) {
+        if (auditContext == null) {
+            throw new IllegalArgumentException("AuditContext não pode ser nulo");
+        }
+
+        OperationEnum operationEnum = mapOperationType(auditContext.getOperationType());
+
+        String oldValueJson = null;
+        String newValueJson = null;
+        try {
+            if (auditContext.getOldValue() != null) {
+                oldValueJson = toJson(auditContext.getOldValue());
+            }
+            if (auditContext.getNewValue() != null) {
+                newValueJson = toJson(auditContext.getNewValue());
+            }
+        } catch (IOException e) {
+            log.error("Erro ao serializar DTO para JSON no log de auditoria de leitura: {}", e.getLocalizedMessage(), e);
+            throw new RuntimeException("Erro ao serializar DTO para JSON no log de auditoria de leitura", e);
         }
 
         LogOperationDTO logOperation = LogOperationDTO.builder()

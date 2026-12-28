@@ -107,7 +107,7 @@ public interface ListSecuredBaseService<T extends Serializable, D extends DTO<?>
             newValue != null ? newValue.getClass().getCanonicalName() : null,
             extractId(newValue), () -> OperationType.READ);
         try {
-            LogOperationDTO log = getLogOperationService().log(context);
+            LogOperationDTO log = getLogOperationService().logRead(context);
             if (log != null) {
                 context.setLogOperationId(log.getId());
             }

@@ -129,7 +129,7 @@ public interface FindSecuredBaseService<T extends Serializable, D extends DTO<?>
             null, dto, dto.getClass().getCanonicalName(), entityId,
             () -> OperationType.READ);
         try {
-            LogOperationDTO log = getLogOperationService().log(context);
+            LogOperationDTO log = getLogOperationService().logRead(context);
             if (log != null) {
                 context.setLogOperationId(log.getId());
             }

@@ -210,10 +210,10 @@ class SecuredBaseServiceReadAuditTest {
         assertThat(lgpdCtx.getDataAffected()).isEqualTo("id=99");
         assertThat(lgpdCtx.getAffectedIds()).containsExactly(99L);
         assertThat(lgpdCtx.getExecutionContext()).isEqualTo("TestableCrudSecuredService#find");
-        // 1 chamada a LogOperationService.log() para a trilha técnica de leitura
-        verify(logOperationService, times(1)).log(org.mockito.ArgumentMatchers.any());
+        // 1 chamada a LogOperationService.logRead() para a trilha técnica de leitura
+        verify(logOperationService, times(1)).logRead(org.mockito.ArgumentMatchers.any());
         ArgumentCaptor<AuditContext> logCaptor = ArgumentCaptor.forClass(AuditContext.class);
-        verify(logOperationService).log(logCaptor.capture());
+        verify(logOperationService).logRead(logCaptor.capture());
         AuditContext logOpCtx = logCaptor.getValue();
         assertThat(logOpCtx.getOperationType().value()).isEqualTo(OperationType.READ);
         assertThat(logOpCtx.getReadScope()).isNull();
@@ -237,9 +237,9 @@ class SecuredBaseServiceReadAuditTest {
         // LGPD não audita DTO não anotado: chain nunca executada
         verify(chain, never()).execute(any());
         // Mas a trilha técnica LogOperation ainda grava a leitura READ
-        verify(logOperationService, times(1)).log(org.mockito.ArgumentMatchers.any());
+        verify(logOperationService, times(1)).logRead(org.mockito.ArgumentMatchers.any());
         ArgumentCaptor<AuditContext> captor = ArgumentCaptor.forClass(AuditContext.class);
-        verify(logOperationService).log(captor.capture());
+        verify(logOperationService).logRead(captor.capture());
         AuditContext context = captor.getValue();
         assertThat(context.getReadScope()).isNull();
         assertThat(context.getOperationType().value()).isEqualTo(OperationType.READ);
@@ -283,10 +283,10 @@ class SecuredBaseServiceReadAuditTest {
         assertThat(lgpdCtx.getAffectedIds()).containsExactly(1L, 2L);
         assertThat(lgpdCtx.getDataAffected()).isEqualTo("ids=[1,2] total=2");
         assertThat(lgpdCtx.getExecutionContext()).isEqualTo("TestableCrudSecuredService#findAll");
-        // 1 chamada a LogOperationService.log() para a trilha técnica de leitura
-        verify(logOperationService, times(1)).log(org.mockito.ArgumentMatchers.any());
+        // 1 chamada a LogOperationService.logRead() para a trilha técnica de leitura
+        verify(logOperationService, times(1)).logRead(org.mockito.ArgumentMatchers.any());
         ArgumentCaptor<AuditContext> logCaptor = ArgumentCaptor.forClass(AuditContext.class);
-        verify(logOperationService).log(logCaptor.capture());
+        verify(logOperationService).logRead(logCaptor.capture());
         AuditContext logOpCtx = logCaptor.getValue();
         assertThat(logOpCtx.getOperationType().value()).isEqualTo(OperationType.READ);
         assertThat(logOpCtx.getReadScope()).isNull();
@@ -344,6 +344,6 @@ class SecuredBaseServiceReadAuditTest {
         // enabled=false desabilita apenas a auditoria de conformidade LGPD;
         // a trilha técnica LogOperation continua gravando a leitura READ.
         verify(chain, never()).execute(any());
-        verify(logOperationService, times(1)).log(org.mockito.ArgumentMatchers.any());
+        verify(logOperationService, times(1)).logRead(org.mockito.ArgumentMatchers.any());
     }
 }
