@@ -89,4 +89,32 @@ class LogOperationDetailsTest {
     assertThat(cloned).isNotSameAs(details);
     assertThat(cloned.getLogOperation()).isSameAs(details.getLogOperation());
   }
+
+  @Test
+  @DisplayName("Deve exibir propriedades lidas em operacao de leitura")
+  void deveExibirPropriedadesLidasEmOperacaoDeLeitura() {
+    LogOperationDTO operation = LogOperationDTO.builder()
+        .userName("usuario")
+        .userCode("USR")
+        .type("User")
+        .valueId(1L)
+        .operation(OperationEnum.READ)
+        .newValue("{\"name\":\"João\",\"email\":\"joao@example.com\"}")
+        .build();
+
+    LogOperationDetailsDTO details = new LogOperationDetailsDTO(operation);
+
+    // Leitura: newValue preenchido com propriedades do DTO lido
+    assertThat(details.getAllProperties()).containsExactlyInAnyOrder("name", "email");
+    assertThat(details.getDiffProperties()).containsExactlyInAnyOrder("name", "email");
+    assertThat(details.getDiffNewValue()).containsEntry("name", "João")
+        .containsEntry("email", "joao@example.com");
+    assertThat(details.getDiffOldValue()).isEmpty();
+    assertThat(details.getItens()).extracting(OperationItemDetailsDTO::getProperty)
+        .containsExactlyInAnyOrder("name", "email");
+    assertThat(details.getItens()).extracting(OperationItemDetailsDTO::getOldValue)
+        .containsExactlyInAnyOrder(null, null);
+    assertThat(details.getItens()).extracting(OperationItemDetailsDTO::getNewValue)
+        .containsExactlyInAnyOrder("João", "joao@example.com");
+  }
 }

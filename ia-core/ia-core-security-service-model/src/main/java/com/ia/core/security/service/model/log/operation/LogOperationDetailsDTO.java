@@ -88,13 +88,17 @@ public class LogOperationDetailsDTO
     } else if (OperationEnum.DELETE.equals(logOperation.getOperation())) {
       this.oldValue
           .putAll(JsonUtil.getProperties(logOperation.getOldValue()));
+    } else if (OperationEnum.READ.equals(logOperation.getOperation())) {
+      // Leitura: exibe o valor lido (newValue) como detalhe da operação
+      this.newValue
+          .putAll(JsonUtil.getProperties(logOperation.getNewValue()));
     }
     this.diffNewValue
         .putAll(getLogOperationDiffFromNewValue(this.oldValue,
-                                                  (this.newValue)));
+                                                (this.newValue)));
     this.diffOldValue
         .putAll(getLogOperationDiffFromOldValue(this.oldValue,
-                                                  (this.newValue)));
+                                                (this.newValue)));
 
     this.getDiffProperties().forEach(property -> {
       OperationItemDetailsDTO logOperationItemDetailsDTO = new OperationItemDetailsDTO(property,
