@@ -5,6 +5,7 @@ import com.ia.core.security.model.lgpd.annotations.LgpdPersonalData;
 import com.ia.core.security.model.lgpd.annotations.MaskType;
 import com.ia.core.security.model.log.operation.LogOperation;
 import com.ia.core.security.service.lgpd.AuditContext;
+import com.ia.core.security.service.lgpd.LogOperationSaveHandler;
 import com.ia.core.security.service.log.port.LogOperationRepositoryPort;
 import com.ia.core.security.service.model.log.operation.LogOperationDTO;
 import com.ia.core.service.mapper.SearchRequestMapper;
@@ -29,12 +30,16 @@ import static org.mockito.Mockito.when;
  * Testes de mascaramento LGPD na trilha de auditoria: {@code oldValue} e
  * {@code newValue} não guardam o valor cru de campos anotados, preservam os
  * demais campos e cobrem DTO aninhado e campo herdado.
+ * <p>
+ * O mascaramento agora é executado pelo {@link LogOperationSaveHandler} (via
+ * {@link com.ia.core.security.service.lgpd.AbstractLogOperationHandler#toJson(Serializable)},
+ * que usa um Gson com máscara LGPD) em vez do serviço de log.
  *
- * @author Israel Araújo
+ * @author Israel Araujo
  * @since 1.0.0
  */
 @ExtendWith(MockitoExtension.class)
-@DisplayName("LogOperationService (mascaramento LGPD)")
+@DisplayName("LogOperationSaveHandler (mascaramento LGPD)")
 class LogOperationMaskingTest {
 
     static class ContatoAuditoria implements Serializable {
@@ -86,12 +91,13 @@ class LogOperationMaskingTest {
     @Mock
     private Translator translator;
 
-    private LogOperationService service;
+    private LogOperationSaveHandler handler;
 
     @BeforeEach
     void setUp() {
-        service = new LogOperationService(
+        LogOperationService service = new LogOperationService(
             new LogOperationServiceConfig(repository, mapper, searchRequestMapper, translator, List.of()));
+        handler = new LogOperationSaveHandler(service, null);
     }
 
     @Test
@@ -119,7 +125,7 @@ class LogOperationMaskingTest {
         context.setUserCode("COD");
         context.setUserName("Nome");
 
-        service.log(context);
+        handler.handle(context);
 
         ArgumentCaptor<LogOperationDTO> captor = ArgumentCaptor.forClass(LogOperationDTO.class);
         verify(mapper).toModel(captor.capture());

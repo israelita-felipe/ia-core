@@ -1,6 +1,7 @@
 package com.ia.core.security.service.lgpd;
 
 import com.ia.core.model.operation.OperationType;
+import com.ia.core.security.model.functionality.OperationEnum;
 import com.ia.core.security.model.log.operation.LogOperation;
 import com.ia.core.security.service.log.operation.LogOperationService;
 import com.ia.core.security.service.log.port.LogOperationRepositoryPort;
@@ -10,6 +11,10 @@ import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 
 import java.io.Serializable;
+
+import static com.ia.core.security.service.lgpd.AbstractLogOperationHandler.mapOperationType;
+import static com.ia.core.security.service.lgpd.AbstractLogOperationHandler.toJson;
+import static com.ia.core.security.service.lgpd.AbstractLogOperationHandler.toJsonIfNotString;
 
 /**
  * Handler gen\u00e9rico da cadeia de responsabilidade de auditoria (LEGADO).
@@ -68,13 +73,24 @@ public class LogOperationHandler implements AuditHandler {
         OperationType operationType = context.getOperationType();
 
         if (operationType != null && OperationType.READ.equals(operationType.value())) {
-            // Leitura: grava LogOperation com newValue (DTO lido) ou sem payload.
-            // Usa logRead() com transacao independente (@TransactionalWriteIndependent)
-            // para nao falhar quando chamado dentro de transacao de leitura
-            // (@TransactionalReadOnly) de FindSecuredBaseService/ListSecuredBaseService.
-            LogOperationDTO log = logOperationService.logRead(context);
-            if (log != null) {
-                context.setLogOperationId(log.getId());
+            // Leitura: constroi LogOperation manualmente e grava com
+            // transacao independente (@TransactionalWriteIndependent).
+            OperationEnum operation = mapOperationType(context.getOperationType());
+            LogOperationDTO log = LogOperationDTO.builder()
+                .dateTimeOperation(context.getTimestamp() != null
+                    ? context.getTimestamp()
+                    : java.time.LocalDateTime.now())
+                .operation(operation)
+                .type(context.getEntityType())
+                .valueId(context.getEntityId())
+                .newValue(toJsonIfNotString(context.getNewValue()))
+                .sourceIp(context.getSourceIp())
+                .userCode(context.getUserCode())
+                .userName(context.getUserName())
+                .build();
+            LogOperationDTO saved = logOperationService.logRead(log);
+            if (saved != null) {
+                context.setLogOperationId(saved.getId());
             }
             return true;
         }
@@ -86,11 +102,25 @@ public class LogOperationHandler implements AuditHandler {
             return false;
         }
 
-        // Delega para o LogOperationService que serializa oldValue/newValue
-        // para JSON e persiste o LogOperation
-        LogOperationDTO log = logOperationService.log(context);
-        if (log != null) {
-            context.setLogOperationId(log.getId());
+        // Constrói LogOperationDTO manualmente e delega para
+        // LogOperationService.log(LogOperationDTO)
+        OperationEnum operation = mapOperationType(context.getOperationType());
+        LogOperationDTO log = LogOperationDTO.builder()
+            .dateTimeOperation(context.getTimestamp() != null
+                ? context.getTimestamp()
+                : java.time.LocalDateTime.now())
+            .operation(operation)
+            .type(context.getEntityType())
+            .valueId(context.getEntityId())
+            .oldValue(toJson(context.getOldValue()))
+            .newValue(toJsonIfNotString(context.getNewValue()))
+            .sourceIp(context.getSourceIp())
+            .userCode(context.getUserCode())
+            .userName(context.getUserName())
+            .build();
+        LogOperationDTO saved = logOperationService.log(log);
+        if (saved != null) {
+            context.setLogOperationId(saved.getId());
         }
         return true;
     }

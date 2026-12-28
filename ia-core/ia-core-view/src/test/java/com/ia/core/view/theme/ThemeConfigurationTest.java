@@ -37,8 +37,18 @@ class ThemeConfigurationTest {
     }
 
     @Test
-    void shouldFailStartupForInvalidTheme() {
+    void shouldBindAuraTheme() {
         runner.withPropertyValues("ia-core.view.theme=aura")
+            .run(context -> {
+                IaCoreViewThemeProperties properties =
+                    context.getBean(IaCoreViewThemeProperties.class);
+                assertEquals(IaCoreViewThemeProperties.THEME_AURA, properties.getTheme());
+            });
+    }
+
+    @Test
+    void shouldFailStartupForInvalidTheme() {
+        runner.withPropertyValues("ia-core.view.theme=invalido")
             .run(context -> assertNotNull(context.getStartupFailure()));
     }
 }

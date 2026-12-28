@@ -34,11 +34,15 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 /**
- * Testes unitários para {@link LogOperationHandler}.
+ * Testes unitários para {@link LogOperationHandler} (deprecated).
  * <p>
- * Cobre a delegação para {@link LogOperationService#log(AuditContext)} e a
- * gravação efetiva do {@link LogOperation} (serviço real, repositório/mapper
- * mockados) para INSERT, UPDATE e DELETE.
+ * Cobre a delegação para {@link LogOperationService#log(LogOperationDTO)} e
+ * {@link LogOperationService#logRead(LogOperationDTO)} e a gravação efetiva do
+ * {@link LogOperation} (serviço real, repositório/mapper mockados) para INSERT,
+ * UPDATE e DELETE.
+ *
+ * @author Israel Araujo
+ * @since 1.0.0
  */
 @ExtendWith(MockitoExtension.class)
 class LogOperationHandlerTest {
@@ -75,13 +79,13 @@ class LogOperationHandlerTest {
     void handle_comValorParaLogar_deveDelegarEDefinirLogOperationId() {
         AuditContext<PessoaDTO> context = contexto();
         LogOperationDTO saved = LogOperationDTO.builder().id(42L).build();
-        when(logOperationService.log(context)).thenReturn(saved);
+        when(logOperationService.log(any(LogOperationDTO.class))).thenReturn(saved);
 
         boolean result = handler.handle(context);
 
         assertThat(result).isTrue();
         assertThat(context.getLogOperationId()).isEqualTo(42L);
-        verify(logOperationService).log(context);
+        verify(logOperationService).log(any(LogOperationDTO.class));
     }
 
     @Test
@@ -91,13 +95,13 @@ class LogOperationHandlerTest {
         boolean result = handler.handle(context);
 
         assertThat(result).isFalse();
-        verify(logOperationService, never()).log(any(AuditContext.class));
+        verify(logOperationService, never()).log(any(LogOperationDTO.class));
     }
 
     @Test
     void handle_logNulo_naoDeveDefinirLogOperationId() {
         AuditContext<PessoaDTO> context = contexto();
-        when(logOperationService.log(context)).thenReturn(null);
+        when(logOperationService.log(any(LogOperationDTO.class))).thenReturn(null);
 
         handler.handle(context);
 

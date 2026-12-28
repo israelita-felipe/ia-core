@@ -1,7 +1,7 @@
 package com.ia.core.security.service.lgpd;
 
 import com.ia.core.model.operation.OperationType;
-import com.ia.core.security.model.log.operation.LogOperation;
+import com.ia.core.security.model.functionality.OperationEnum;
 import com.ia.core.security.service.log.operation.LogOperationService;
 import com.ia.core.security.service.model.log.operation.LogOperationDTO;
 import org.springframework.core.Ordered;
@@ -14,24 +14,23 @@ import java.io.Serializable;
  * Handler de gravação de operações de exclusão (DELETE) na cadeia de
  * responsabilidade de auditoria.
  * <p>
- * Delega a gravação da trilha técnica genérica ({@link LogOperation}) para a
- * porta de persistência ({@link LogOperationRepositoryPort}) e seta o
- * {@code logOperationId} gerado no {@link AuditContext}, permitindo que o
- * handler LGPD subsequente correlacione o registro de conformidade com o log
- * genérico.
+ * Estende {@link AbstractLogOperationHandler} e constrói o
+ * {@link LogOperationDTO} a partir do {@link AuditContext}, delegando a
+ * persistência para {@link LogOperationService#log(LogOperationDTO)}.
  * <p>
- * Este handler processa apenas operações de exclusão ({@link OperationType#DELETE}).
+ * Processa apenas operações de exclusão ({@link OperationType#DELETE}).
  * Operações de gravação ({@link OperationType#INSERT}/{@link OperationType#UPDATE})
  * são delegadas ao {@link LogOperationSaveHandler} e operações de leitura
  * ({@link OperationType#READ}) aos handlers específicos
  * ({@link LogOperationReadHandler} e {@link LogOperationListHandler}).
  *
- * @author Israel Araújo
+ * @author Israel Araujo
  * @since 1.0.0
+ * @see AbstractLogOperationHandler
  * @see AuditHandler
  * @see AuditContext
- * @see LogOperation
- * @see LogOperationRepositoryPort
+ * @see LogOperationDTO
+ * @see LogOperationService
  * @see AuditHandlerChain
  * @see LogOperationSaveHandler
  * @see LogOperationReadHandler
@@ -39,51 +38,43 @@ import java.io.Serializable;
  */
 @Component
 @Order(Ordered.HIGHEST_PRECEDENCE + 1)
-public class LogOperationDeleteHandler implements AuditHandler {
-
-    private final LogOperationService logOperationService;
+public class LogOperationDeleteHandler
+    extends AbstractLogOperationHandler<Serializable> {
 
     public LogOperationDeleteHandler(LogOperationService logOperationService,
                                      AuditHandlerChain auditHandlerChain) {
-        this.logOperationService = logOperationService;
-        if (auditHandlerChain != null) {
-            auditHandlerChain.addHandler(this);
-        }
+        super(logOperationService, auditHandlerChain);
     }
 
-    /**
-     * Processa o contexto de auditoria gravando a trilha técnica genérica
-     * para operações de exclusão (DELETE).
-     * <p>
-     * Usa {@code oldValue} como referência principal (entidade excluída) para
-     * determinar se há entidade a logar. Delegar para
-     * {@link LogOperationService#log(AuditContext)} que constrói o
-     * {@link LogOperationDTO} a partir do contexto e persiste na mesma transação.
-     *
-     * @param context contexto de auditoria com dados da operação
-     * @return {@code true} para continuar a cadeia
-     */
     @Override
-    public <D extends Serializable> boolean handle(AuditContext<D> context) {
+    protected boolean supports(AuditContext<?> context) {
         OperationType operationType = context.getOperationType();
+        return operationType != null
+            && OperationType.DELETE.equals(operationType.value());
+    }
 
-        // Este handler trata apenas operações de exclusão (DELETE)
-        if (operationType == null || !OperationType.DELETE.equals(operationType.value())) {
-            return true;
-        }
-
+    @Override
+    protected LogOperationDTO buildLogOperation(AuditContext<?> context) {
         // Para DELETE, usa oldValue como referência (entidade excluída)
         Object reference = context.getOldValue();
         if (reference == null) {
-            return true;
+            return null;
         }
 
-        // Delega para o LogOperationService que serializa oldValue/newValue
-        // para JSON e persiste o LogOperation
-        LogOperationDTO log = logOperationService.log(context);
-        if (log != null) {
-            context.setLogOperationId(log.getId());
-        }
-        return true;
+        OperationEnum operation = mapOperationType(context.getOperationType());
+
+        return LogOperationDTO.builder()
+            .dateTimeOperation(context.getTimestamp() != null
+                ? context.getTimestamp()
+                : java.time.LocalDateTime.now())
+            .operation(operation)
+            .type(context.getEntityType())
+            .valueId(context.getEntityId())
+            .oldValue(toJson(context.getOldValue()))
+            .newValue(toJsonIfNotString(context.getNewValue()))
+            .sourceIp(context.getSourceIp())
+            .userCode(context.getUserCode())
+            .userName(context.getUserName())
+            .build();
     }
 }

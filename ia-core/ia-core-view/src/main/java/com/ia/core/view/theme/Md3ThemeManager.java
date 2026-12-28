@@ -51,6 +51,7 @@ public class Md3ThemeManager {
         ThemeStrategy strategy = switch (themeName.toLowerCase()) {
             case Md3ThemeStrategy.NAME -> new Md3ThemeStrategy();
             case "lumo" -> new LumoThemeStrategy();
+            case "aura" -> new AuraThemeStrategy();
             default -> throw new IllegalArgumentException("Unknown theme: " + themeName);
         };
 

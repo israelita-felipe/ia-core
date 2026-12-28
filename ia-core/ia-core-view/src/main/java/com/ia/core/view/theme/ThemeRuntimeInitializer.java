@@ -60,9 +60,14 @@ public class ThemeRuntimeInitializer implements VaadinServiceInitListener {
      * @return estratégia correspondente ao tema configurado
      */
     ThemeStrategy createStrategy() {
-        if (properties != null
-            && IaCoreViewThemeProperties.THEME_MD3.equalsIgnoreCase(properties.getTheme())) {
-            return new Md3ThemeStrategy();
+        if (properties != null) {
+            String theme = properties.getTheme();
+            if (IaCoreViewThemeProperties.THEME_MD3.equalsIgnoreCase(theme)) {
+                return new Md3ThemeStrategy();
+            }
+            if (IaCoreViewThemeProperties.THEME_AURA.equalsIgnoreCase(theme)) {
+                return new AuraThemeStrategy();
+            }
         }
         return new LumoThemeStrategy();
     }

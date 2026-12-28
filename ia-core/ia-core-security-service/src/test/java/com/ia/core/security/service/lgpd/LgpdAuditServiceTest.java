@@ -160,7 +160,7 @@ class LgpdAuditServiceTest {
     @Test
     @DisplayName("Contexto nulo é rejeitado")
     void logContextoNulo() {
-        assertThatThrownBy(() -> service.log(null))
+        assertThatThrownBy(() -> service.log((AuditContext<?>) null))
             .isInstanceOf(IllegalArgumentException.class);
     }
 

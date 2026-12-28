@@ -1,9 +1,7 @@
 package com.ia.core.security.service.log.operation;
 
-import com.ia.core.model.operation.OperationType;
 import com.ia.core.security.model.functionality.OperationEnum;
 import com.ia.core.security.model.log.operation.LogOperation;
-import com.ia.core.security.service.lgpd.AuditContext;
 import com.ia.core.security.service.model.log.operation.LogOperationDTO;
 import com.ia.core.service.mapper.SearchRequestMapper;
 import com.ia.core.service.translator.Translator;
@@ -26,10 +24,15 @@ import static org.mockito.Mockito.when;
 import com.ia.core.security.service.log.port.LogOperationRepositoryPort;
 
 /**
- * Testes de {@link LogOperationService}: serialização, gravação a partir de um
- * {@link AuditContext} e mapeamento do tipo de operação.
+ * Testes de {@link LogOperationService}: gravação de {@link LogOperationDTO}
+ * e propagação de exceções.
+ * <p>
+ * O serviço agora expõe apenas {@link #log(LogOperationDTO)} e
+ * {@link #logRead(LogOperationDTO)}; a construção do DTO a partir de
+ * {@link com.ia.core.security.service.lgpd.AuditContext} é responsabilidade
+ * dos handlers da cadeia de auditoria.
  *
- * @author Israel Araújo
+ * @author Israel Araujo
  * @since 1.0.0
  */
 @ExtendWith(MockitoExtension.class)
@@ -86,14 +89,6 @@ class LogOperationServiceTest {
     }
 
     @Test
-    @DisplayName("toJson serializa o DTO")
-    void toJson() throws java.io.IOException {
-        String json = service.toJson(dtoCompleto());
-
-        assertThat(json).contains("\"userCode\":\"COD\"").contains("\"type\":\"Tipo\"");
-    }
-
-    @Test
     @DisplayName("Grava o log de um DTO válido")
     void logDto() {
         stubSave();
@@ -116,109 +111,39 @@ class LogOperationServiceTest {
     }
 
     @Test
-    @DisplayName("Contexto nulo é rejeitado")
-    void logContextoNulo() {
-        assertThatThrownBy(() -> service.log((AuditContext<?>) null))
+    @DisplayName("DTO nulo é rejeitado")
+    void logDtoNulo() {
+        assertThatThrownBy(() -> service.log((LogOperationDTO) null))
             .isInstanceOf(IllegalArgumentException.class);
     }
 
     @Test
-    @DisplayName("Grava old/newValue, usuário e timestamp do contexto")
-    void logContexto() {
+    @DisplayName("Grava leitura em transação independente (logRead)")
+    void logReadDto() {
         stubSave();
-        AuditContext<String> context = new AuditContext<>();
-        context.setOldValue("antes");
-        context.setNewValue("depois");
-        context.setOperationType(() -> OperationType.UPDATE);
-        context.setEntityType("Entidade");
-        context.setEntityId(5L);
-        context.setUserCode("COD");
-        context.setUserName("Nome");
-        LocalDateTime timestamp = LocalDateTime.of(2026, 1, 1, 12, 0);
-        context.setTimestamp(timestamp);
+        LogOperationDTO dto = LogOperationDTO.builder()
+            .userName("Nome")
+            .userCode("COD")
+            .type("Tipo")
+            .valueId(5L)
+            .dateTimeOperation(LocalDateTime.of(2026, 1, 1, 12, 0))
+            .operation(OperationEnum.READ)
+            .newValue("{\"id\":5}")
+            .build();
 
-        LogOperationDTO result = service.log(context);
+        LogOperationDTO result = service.logRead(dto);
 
         assertThat(result).isSameAs(saved);
-        ArgumentCaptor<LogOperationDTO> captor = ArgumentCaptor.forClass(LogOperationDTO.class);
-        verify(mapper).toModel(captor.capture());
-        assertThat(captor.getValue().getOperation()).isEqualTo(OperationEnum.UPDATE);
-        assertThat(captor.getValue().getType()).isEqualTo("Entidade");
-        assertThat(captor.getValue().getValueId()).isEqualTo(5L);
-        assertThat(captor.getValue().getOldValue()).contains("antes");
-        assertThat(captor.getValue().getNewValue()).contains("depois");
-        assertThat(captor.getValue().getDateTimeOperation()).isEqualTo(timestamp);
+        verify(repository).save(entity);
     }
 
     @Test
-    @DisplayName("Contexto sem timestamp usa o instante atual")
-    void logContextoSemTimestamp() {
-        stubSave();
-        AuditContext<String> context = new AuditContext<>();
-        context.setNewValue("depois");
-        context.setEntityType("Entidade");
-        context.setEntityId(5L);
-        context.setUserCode("COD");
-        context.setUserName("Nome");
+    @DisplayName("Falha ao persistir leitura propaga exceção")
+    void logReadDtoComFalha() {
+        when(mapper.toModel(any(LogOperationDTO.class))).thenReturn(entity);
+        when(repository.save(entity)).thenThrow(new IllegalStateException("falha"));
 
-        service.log(context);
-
-        ArgumentCaptor<LogOperationDTO> captor = ArgumentCaptor.forClass(LogOperationDTO.class);
-        verify(mapper).toModel(captor.capture());
-        assertThat(captor.getValue().getDateTimeOperation()).isNotNull();
-        assertThat(captor.getValue().getOperation()).isEqualTo(OperationEnum.UPDATE);
-    }
-
-    @Test
-    @DisplayName("Operação nula mapeia para UPDATE")
-    void logContextoOperacaoNula() {
-        stubSave();
-        AuditContext<String> context = new AuditContext<>();
-        context.setNewValue("depois");
-        context.setEntityType("Entidade");
-        context.setEntityId(5L);
-        context.setOperationType(null);
-        context.setUserCode("COD");
-        context.setUserName("Nome");
-
-        service.log(context);
-
-        ArgumentCaptor<LogOperationDTO> captor = ArgumentCaptor.forClass(LogOperationDTO.class);
-        verify(mapper).toModel(captor.capture());
-        assertThat(captor.getValue().getOperation()).isEqualTo(OperationEnum.UPDATE);
-    }
-
-    @Test
-    @DisplayName("Operações padronizadas são mapeadas para o enum técnico")
-    void mapeamentoDeOperacoes() {
-        stubSave();
-        List<OperationType> operacoes = List.of(
-            () -> OperationType.INSERT,
-            () -> "CREATE",
-            () -> "CREATED",
-            () -> OperationType.UPDATE,
-            () -> "UPDATED",
-            () -> OperationType.DELETE,
-            () -> "DELETED",
-            () -> OperationType.READ,
-            () -> "DESCONHECIDA");
-        for (OperationType operacao : operacoes) {
-            AuditContext<String> context = new AuditContext<>();
-            context.setNewValue("valor");
-            context.setEntityType("Entidade");
-            context.setEntityId(5L);
-            context.setOperationType(operacao);
-            context.setUserCode("COD");
-            context.setUserName("Nome");
-            service.log(context);
-        }
-
-        ArgumentCaptor<LogOperationDTO> captor = ArgumentCaptor.forClass(LogOperationDTO.class);
-        verify(mapper, org.mockito.Mockito.times(operacoes.size())).toModel(captor.capture());
-        assertThat(captor.getAllValues()).extracting(LogOperationDTO::getOperation).containsExactly(
-            OperationEnum.CREATE, OperationEnum.CREATE, OperationEnum.CREATE,
-            OperationEnum.UPDATE, OperationEnum.UPDATE,
-            OperationEnum.DELETE, OperationEnum.DELETE,
-            OperationEnum.READ, OperationEnum.UPDATE);
+        assertThatThrownBy(() -> service.logRead(dtoCompleto()))
+            .isInstanceOf(RuntimeException.class);
     }
 }

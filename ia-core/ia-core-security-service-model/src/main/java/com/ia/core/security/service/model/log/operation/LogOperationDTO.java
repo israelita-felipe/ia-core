@@ -105,6 +105,15 @@ public class LogOperationDTO
   private String newValue;
 
   /**
+   * Endereço IP de origem da operação.
+   * <p>
+   * Capturado do contexto de auditoria quando disponível, permitindo que a
+   * view de auditoria exiba de onde a operação foi realizada.
+   */
+  @Size(max = 45)
+  private String sourceIp;
+
+  /**
    * Data e hora da operação.
    * <p>
    * Padrão é {@link LocalDateTime#now()} e não pode ser nula.
@@ -151,6 +160,7 @@ public class LogOperationDTO
     public static final String VALUE_ID = "valueId";
     public static final String OLD_VALUE = "oldValue";
     public static final String NEW_VALUE = "newValue";
+    public static final String SOURCE_IP = "sourceIp";
 
     /**
      * Retorna todos os nomes de campos deste DTO incluindo os da superclasse.
@@ -159,7 +169,7 @@ public class LogOperationDTO
      */
     public static Set<String> values() {
       var baseValues = AbstractBaseEntityDTO.CAMPOS.values();
-      var currentValues = Set.of(USER_CODE, OPERATION, TYPE, DATE_TIME_OPERATION, USER_NAME, VALUE_ID, OLD_VALUE, NEW_VALUE);
+      var currentValues = Set.of(USER_CODE, OPERATION, TYPE, DATE_TIME_OPERATION, USER_NAME, VALUE_ID, OLD_VALUE, NEW_VALUE, SOURCE_IP);
       var allValues = new java.util.HashSet<String>();
       allValues.addAll(baseValues);
       allValues.addAll(currentValues);

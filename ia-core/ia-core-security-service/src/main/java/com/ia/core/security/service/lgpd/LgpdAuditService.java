@@ -147,6 +147,43 @@ public class LgpdAuditService
      */
     @Transactional
     public LgpdAuditAccessDTO log(AuditContext<?> context) {
+        LgpdAuditAccessDTO record = buildRecord(context);
+        if (record == null) {
+            return null;
+        }
+        return log(record);
+    }
+
+    /**
+     * Grava um registro de conformidade LGPD já construído.
+     * <p>
+     * Este é o ponto de entrada principal do serviço: não conhece
+     * {@link AuditContext}, apenas persiste o DTO recebido. A construção do DTO
+     * a partir do contexto é responsabilidade dos chamadores
+     * ({@link #log(AuditContext)} ou handlers da cadeia de auditoria).
+     *
+     * @param record DTO de auditoria LGPD já construído
+     * @return registro persistido
+     */
+    @Transactional
+    public LgpdAuditAccessDTO log(LgpdAuditAccessDTO record) {
+        if (record == null) {
+            throw new IllegalArgumentException("LgpdAuditAccessDTO não pode ser nulo");
+        }
+        return save(record);
+    }
+
+    /**
+     * Constrói um {@link LgpdAuditAccessDTO} a partir de um {@link AuditContext}.
+     * <p>
+     * Resolve a classe auditável, verifica anotações LGPD, infere base legal e
+     * monta o DTO. Retorna {@code null} quando a classe não possui dado pessoal
+     * a registrar.
+     *
+     * @param context contexto de auditoria
+     * @return DTO pronto para persistência, ou null quando não há tratamento LGPD
+     */
+    public LgpdAuditAccessDTO buildRecord(AuditContext<?> context) {
         if (context == null) {
             throw new IllegalArgumentException("AuditContext não pode ser nulo");
         }
@@ -178,7 +215,7 @@ public class LgpdAuditService
             executionContext = "CrudSecuredBaseService";
         }
 
-        LgpdAuditAccessDTO record = LgpdAuditAccessDTO.builder()
+        return LgpdAuditAccessDTO.builder()
             .userId(resolveUserId(context))
             .operacao(mapOperationType(context.getOperationType()))
             .dataAffected(dataAffected)
@@ -188,8 +225,6 @@ public class LgpdAuditService
             .operationTimestamp(context.getTimestamp() != null ? context.getTimestamp() : LocalDateTime.now())
             .logOperationId(context.getLogOperationId())
             .build();
-
-        return save(record);
     }
 
     /**

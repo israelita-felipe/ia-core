@@ -130,7 +130,7 @@ class LgpdAuditHandlerTest {
             OperationEnum.CREATE, "dados", "CONSENT", "ctx", "127.0.0.1");
 
         assertThat(result).isNull();
-        verify(lgpdAuditService, never()).log(any());
+        verify(lgpdAuditService, never()).log(any(AuditContext.class));
     }
 
     /**

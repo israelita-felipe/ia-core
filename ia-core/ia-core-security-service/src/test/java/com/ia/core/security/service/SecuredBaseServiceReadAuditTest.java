@@ -218,7 +218,7 @@ class SecuredBaseServiceReadAuditTest {
         when(repository.findAll(any(SearchRequest.class)))
             .thenReturn(new PageImpl<>(List.of(entityComId(99L))));
         when(mapper.toDTO(any(TestEntity.class))).thenReturn(dto);
-        when(lgpdAuditService.log(any())).thenReturn(null);
+        when(lgpdAuditService.log(any(AuditContext.class))).thenReturn(null);
 
         TestDTO result = service.find(99L);
 
@@ -292,7 +292,7 @@ class SecuredBaseServiceReadAuditTest {
         when(repository.findAll(any(SearchRequest.class)))
             .thenReturn(new PageImpl<>(List.of(entityComId(1L), entityComId(2L))));
         when(mapper.toDTO(any(TestEntity.class))).thenReturn(dto1, dto2);
-        when(lgpdAuditService.log(any())).thenReturn(null);
+        when(lgpdAuditService.log(any(AuditContext.class))).thenReturn(null);
 
         var page = service.findAll(SearchRequestDTO.builder().build());
 
@@ -327,7 +327,7 @@ class SecuredBaseServiceReadAuditTest {
         when(repository.findAll(any(SearchRequest.class)))
             .thenReturn(new PageImpl<>(List.of(entityComId(1L))));
         when(mapper.toDTO(any(TestEntity.class))).thenReturn(dto);
-        when(lgpdAuditService.log(any())).thenReturn(null);
+        when(lgpdAuditService.log(any(AuditContext.class))).thenReturn(null);
 
         service.findAll(SearchRequestDTO.builder().build());
 

@@ -1,7 +1,7 @@
 package com.ia.core.security.service.lgpd;
 
 import com.ia.core.model.operation.OperationType;
-import com.ia.core.security.model.log.operation.LogOperation;
+import com.ia.core.security.model.functionality.OperationEnum;
 import com.ia.core.security.service.log.operation.LogOperationService;
 import com.ia.core.security.service.model.log.operation.LogOperationDTO;
 import org.springframework.core.Ordered;
@@ -14,32 +14,32 @@ import java.io.Serializable;
  * Handler de gravação de operações de leitura de lista (findAll) na cadeia de
  * responsabilidade de auditoria.
  * <p>
- * Delega a gravação da trilha técnica genérica ({@link LogOperation}) para a
- * porta de persistência ({@link LogOperationRepositoryPort}) e seta o
- * {@code logOperationId} gerado no {@link AuditContext}, permitindo que o
- * handler LGPD subsequente correlacione o registro de conformidade com o log
- * genérico.
+ * Estende {@link AbstractLogOperationHandler} e constrói o
+ * {@link LogOperationDTO} a partir do {@link AuditContext}, delegando a
+ * persistência para {@link LogOperationService#logRead(LogOperationDTO)}
+ * (transação independente).
  * <p>
- * Este handler processa apenas operações de leitura de lista
- * ({@link OperationType#READ} com escopo de leitura {@code LIST}). O {@code
- * newValue} é esperado como uma coleção/lista serializada em JSON (array), e
- * a view de auditoria exibe cada elemento como um item separado na lista de
- * detalhes.
+ * Processa apenas operações de leitura de lista
+ * ({@link OperationType#READ} com escopo de leitura {@code LIST}). O
+ * {@code newValue} é esperado como uma coleção/lista serializada em JSON
+ * (array), e a view de auditoria exibe cada elemento como um item separado na
+ * lista de detalhes.
  * <p>
  * Operações de gravação são delegadas ao {@link LogOperationSaveHandler} e
  * {@link LogOperationDeleteHandler}, e leituras únicas ao
  * {@link LogOperationReadHandler}.
  * <p>
- * Executa em transação independente ({@link LogOperationService#logRead(AuditContext)}
+ * Executa em transação independente ({@link LogOperationService#logRead(LogOperationDTO)}
  * com {@code @TransactionalWriteIndependent}) para não falhar quando chamado
  * dentro de uma transação de leitura ({@code @TransactionalReadOnly}).
  *
- * @author Israel Araújo
+ * @author Israel Araujo
  * @since 1.0.0
+ * @see AbstractLogOperationHandler
  * @see AuditHandler
  * @see AuditContext
- * @see LogOperation
- * @see LogOperationRepositoryPort
+ * @see LogOperationDTO
+ * @see LogOperationService
  * @see AuditHandlerChain
  * @see LogOperationSaveHandler
  * @see LogOperationDeleteHandler
@@ -47,58 +47,52 @@ import java.io.Serializable;
  */
 @Component
 @Order(Ordered.HIGHEST_PRECEDENCE + 3)
-public class LogOperationListHandler implements AuditHandler {
-
-    private final LogOperationService logOperationService;
+public class LogOperationListHandler
+    extends AbstractLogOperationHandler<Serializable> {
 
     public LogOperationListHandler(LogOperationService logOperationService,
                                    AuditHandlerChain auditHandlerChain) {
-        this.logOperationService = logOperationService;
-        if (auditHandlerChain != null) {
-            auditHandlerChain.addHandler(this);
-        }
+        super(logOperationService, auditHandlerChain);
     }
 
-    /**
-     * Processa o contexto de auditoria gravando a trilha técnica genérica
-     * para operações de leitura de lista (findAll).
-     * <p>
-     * Grava a trilha técnica com {@code newValue} (lista serializada em JSON)
-     * e sem {@code oldValue}, permitindo que a view de auditoria exiba todos
-     * os itens visualizados na operação de leitura de lista.
-     * <p>
-     * Usa {@link LogOperationService#logRead(AuditContext)} com transação
-     * independente para garantir que a gravação não falhe quando chamada dentro
-     * de uma transação de leitura somente.
-     *
-     * @param context contexto de auditoria com dados da operação
-     * @return {@code true} para continuar a cadeia
-     */
     @Override
-    public <D extends Serializable> boolean handle(AuditContext<D> context) {
+    protected boolean supports(AuditContext<?> context) {
         OperationType operationType = context.getOperationType();
-
-        // Este handler trata apenas operações de leitura de lista (READ com escopo LIST)
         if (operationType == null || !OperationType.READ.equals(operationType.value())) {
-            return true;
+            return false;
         }
-        if (context.getReadScope() != AuditContext.ReadScope.LIST) {
-            return true;
+        return context.getReadScope() == AuditContext.ReadScope.LIST;
+    }
+
+    @Override
+    protected LogOperationDTO buildLogOperation(AuditContext<?> context) {
+        // Leitura de lista: grava LogOperation com newValue (array JSON) ou sem
+        // payload. Contextos com newValue == null vêm do LgpdReadAuditSupport
+        // (auditoria LGPD de leitura); este handler só grava quando há payload.
+        if (context.getNewValue() == null) {
+            return null;
         }
 
-        // Leitura de lista: grava LogOperation com newValue (array JSON) ou sem payload.
-        // Usa logRead() com transacao independente para nao falhar quando chamado
-        // dentro de transacao de leitura (@TransactionalReadOnly).
-        // Contextos com newValue == null vêm do LgpdReadAuditSupport (auditoria
-        // LGPD de leitura); este handler só grava a trilha técnica LogOperation
-        // quando há payload (lista serializada).
-        if (context.getNewValue() == null) {
-            return true;
-        }
-        LogOperationDTO log = logOperationService.logRead(context);
-        if (log != null) {
-            context.setLogOperationId(log.getId());
-        }
-        return true;
+        OperationEnum operation = mapOperationType(context.getOperationType());
+
+        return LogOperationDTO.builder()
+            .dateTimeOperation(context.getTimestamp() != null
+                ? context.getTimestamp()
+                : java.time.LocalDateTime.now())
+            .operation(operation)
+            .type(context.getEntityType())
+            .valueId(context.getEntityId())
+            .newValue(toJsonIfNotString(context.getNewValue()))
+            .sourceIp(context.getSourceIp())
+            .userCode(context.getUserCode())
+            .userName(context.getUserName())
+            .build();
+    }
+
+    @Override
+    protected LogOperationDTO persist(LogOperationDTO logOperation, AuditContext<?> context) {
+        // Leitura de lista: usa transação independente para não falhar dentro
+        // de transação somente-leitura (@TransactionalReadOnly).
+        return persistRead(logOperation, context);
     }
 }

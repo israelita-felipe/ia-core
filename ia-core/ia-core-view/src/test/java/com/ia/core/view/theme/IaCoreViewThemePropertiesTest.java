@@ -26,10 +26,19 @@ class IaCoreViewThemePropertiesTest {
     }
 
     @Test
+    void shouldAcceptAuraTheme() {
+        IaCoreViewThemeProperties properties = new IaCoreViewThemeProperties();
+
+        properties.setTheme("AURA");
+
+        assertEquals(IaCoreViewThemeProperties.THEME_AURA, properties.getTheme());
+    }
+
+    @Test
     void shouldRejectUnknownTheme() {
         IaCoreViewThemeProperties properties = new IaCoreViewThemeProperties();
 
-        assertThrows(IllegalArgumentException.class, () -> properties.setTheme("aura"));
+        assertThrows(IllegalArgumentException.class, () -> properties.setTheme("invalido"));
     }
 
     @Test

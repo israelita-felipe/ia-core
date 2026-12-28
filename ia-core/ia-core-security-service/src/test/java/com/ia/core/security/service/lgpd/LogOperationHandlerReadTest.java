@@ -13,15 +13,16 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import java.io.Serializable;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 /**
- * Testes do tratamento de {@code READ} no {@link LogOperationHandler} (T-001):
- * a leitura grava trilha técnica ({@link LogOperation}) com operation=READ e
+ * Testes do tratamento de {@code READ} no {@link LogOperationHandler} (deprecated).
+ * A leitura grava trilha técnica ({@link LogOperation}) com operation=READ e
  * a cadeia continua até o handler LGPD.
  *
- * @author Israel Araújo
+ * @author Israel Araujo
  * @since 1.0.0
  */
 @ExtendWith(MockitoExtension.class)
@@ -40,13 +41,13 @@ class LogOperationHandlerReadTest {
         context.setEntityType("Pessoa");
         context.setEntityId(1L);
         LogOperationDTO saved = LogOperationDTO.builder().id(42L).build();
-        when(logOperationService.logRead(context)).thenReturn(saved);
+        when(logOperationService.logRead(any(LogOperationDTO.class))).thenReturn(saved);
 
         boolean result = handler.handle(context);
 
         assertThat(result).isTrue();
         assertThat(context.getLogOperationId()).isEqualTo(42L);
-        verify(logOperationService).logRead(context);
+        verify(logOperationService).logRead(any(LogOperationDTO.class));
     }
 
     @Test
@@ -59,13 +60,13 @@ class LogOperationHandlerReadTest {
         context.setEntityId(1L);
         context.setNewValue("valor");
         LogOperationDTO saved = LogOperationDTO.builder().id(43L).build();
-        when(logOperationService.logRead(context)).thenReturn(saved);
+        when(logOperationService.logRead(any(LogOperationDTO.class))).thenReturn(saved);
 
         boolean result = handler.handle(context);
 
         assertThat(result).isTrue();
         assertThat(context.getLogOperationId()).isEqualTo(43L);
-        ArgumentCaptor<AuditContext<?>> captor = ArgumentCaptor.forClass(AuditContext.class);
+        ArgumentCaptor<LogOperationDTO> captor = ArgumentCaptor.forClass(LogOperationDTO.class);
         verify(logOperationService).logRead(captor.capture());
         assertThat(captor.getValue().getNewValue()).isEqualTo("valor");
     }
@@ -75,7 +76,7 @@ class LogOperationHandlerReadTest {
     void readExecutaHandlerLgpd() {
         AuditHandlerChain chain = new AuditHandlerChain();
         LogOperationService service = org.mockito.Mockito.mock(LogOperationService.class);
-        org.mockito.Mockito.when(service.logRead(org.mockito.Mockito.any()))
+        org.mockito.Mockito.when(service.logRead(org.mockito.Mockito.any(LogOperationDTO.class)))
             .thenReturn(LogOperationDTO.builder().id(1L).build());
         new LogOperationHandler(service, chain);
         java.util.List<String> executados = new java.util.ArrayList<>();
@@ -95,7 +96,7 @@ class LogOperationHandlerReadTest {
 
         assertThat(result).isTrue();
         assertThat(executados).containsExactly("lgpd");
-        org.mockito.Mockito.verify(service).logRead(context);
+        org.mockito.Mockito.verify(service).logRead(org.mockito.Mockito.any(LogOperationDTO.class));
     }
 
     @Test
@@ -106,10 +107,10 @@ class LogOperationHandlerReadTest {
         AuditContext<String> context = new AuditContext<>();
         context.setOperationType(() -> OperationType.INSERT);
         context.setNewValue("valor");
-        org.mockito.Mockito.when(service.log(context))
+        org.mockito.Mockito.when(service.log(org.mockito.Mockito.any(LogOperationDTO.class)))
             .thenReturn(com.ia.core.security.service.model.log.operation.LogOperationDTO.builder().id(1L).build());
 
         assertThat(handler.handle(context)).isTrue();
-        org.mockito.Mockito.verify(service).log(context);
+        org.mockito.Mockito.verify(service).log(org.mockito.Mockito.any(LogOperationDTO.class));
     }
 }
