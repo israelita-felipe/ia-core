@@ -59,7 +59,22 @@ public class LogOperationService
         // UC-085 VIW_012: oldValue/newValue nunca guardam o valor cru de campos
         // anotados com @LgpdPersonalData(mask != NONE).
         return JsonUtil.toJson(dto, MASKING_GSON);
+    }
 
+    /**
+     * Converte um valor para JSON, a menos que já seja uma String (ex.: JSON
+     * já serializado externamente, como uma lista de leitura de lista).
+     *
+     * @param valor valor a ser convertido
+     * @return representação JSON do valor
+     * @throws IOException caso ocorra exceção ao converter o objeto para JSON.
+     */
+    private String toJsonIfNotString(Serializable valor)
+        throws IOException {
+        if (valor instanceof String) {
+            return (String) valor;
+        }
+        return toJson(valor);
     }
 
     /**
@@ -122,7 +137,7 @@ public class LogOperationService
                 oldValueJson = toJson(auditContext.getOldValue());
             }
             if (auditContext.getNewValue() != null) {
-                newValueJson = toJson(auditContext.getNewValue());
+                newValueJson = toJsonIfNotString(auditContext.getNewValue());
             }
         } catch (IOException e) {
             log.error("Erro ao serializar DTO para JSON no log de auditoria: {}", e.getLocalizedMessage(), e);
@@ -176,7 +191,7 @@ public class LogOperationService
                 oldValueJson = toJson(auditContext.getOldValue());
             }
             if (auditContext.getNewValue() != null) {
-                newValueJson = toJson(auditContext.getNewValue());
+                newValueJson = toJsonIfNotString(auditContext.getNewValue());
             }
         } catch (IOException e) {
             log.error("Erro ao serializar DTO para JSON no log de auditoria de leitura: {}", e.getLocalizedMessage(), e);

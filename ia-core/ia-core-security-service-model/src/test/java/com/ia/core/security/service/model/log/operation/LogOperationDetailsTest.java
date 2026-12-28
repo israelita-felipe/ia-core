@@ -4,6 +4,8 @@ import com.ia.core.security.model.functionality.OperationEnum;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
+import java.util.Map;
+
 import static org.assertj.core.api.Assertions.assertThat;
 
 @DisplayName("LogOperationDetailsDTO")
@@ -116,5 +118,35 @@ class LogOperationDetailsTest {
         .containsExactlyInAnyOrder(null, null);
     assertThat(details.getItens()).extracting(OperationItemDetailsDTO::getNewValue)
         .containsExactlyInAnyOrder("João", "joao@example.com");
+  }
+
+  @Test
+  @DisplayName("Deve exibir propriedades lidas em operacao de leitura de lista")
+  void deveExibirPropriedadesLidasEmOperacaoDeLeituraDeLista() {
+    LogOperationDTO operation = LogOperationDTO.builder()
+        .userName("usuario")
+        .userCode("USR")
+        .type("User")
+        .valueId(null)
+        .operation(OperationEnum.READ)
+        .newValue("[{\"name\":\"João\",\"email\":\"joao@example.com\"},{\"name\":\"Maria\",\"email\":\"maria@example.com\"}]")
+        .build();
+
+    LogOperationDetailsDTO details = new LogOperationDetailsDTO(operation);
+
+    // Leitura de lista: newValue preenchido com cada item como propriedade [0], [1], etc.
+    assertThat(details.getDiffProperties()).containsExactlyInAnyOrder("[0]", "[1]");
+    assertThat(details.getDiffNewValue())
+        .containsEntry("[0]", Map.of("name", "João", "email", "joao@example.com"))
+        .containsEntry("[1]", Map.of("name", "Maria", "email", "maria@example.com"));
+    assertThat(details.getDiffOldValue()).isEmpty();
+    assertThat(details.getItens()).extracting(OperationItemDetailsDTO::getProperty)
+        .containsExactlyInAnyOrder("[0]", "[1]");
+    assertThat(details.getItens()).extracting(OperationItemDetailsDTO::getOldValue)
+        .containsExactlyInAnyOrder(null, null);
+    assertThat(details.getItens()).extracting(OperationItemDetailsDTO::getNewValue)
+        .containsExactlyInAnyOrder(
+            Map.of("name", "João", "email", "joao@example.com"),
+            Map.of("name", "Maria", "email", "maria@example.com"));
   }
 }

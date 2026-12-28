@@ -78,7 +78,10 @@ public class LogOperationHandler implements AuditHandler {
 
         if (operationType != null && OperationType.READ.equals(operationType.value())) {
             // Leitura: grava LogOperation com newValue (DTO lido) ou sem payload.
-            LogOperationDTO log = logOperationService.log(context);
+            // Usa logRead() com transacao independente (@TransactionalWriteIndependent)
+            // para nao falhar quando chamado dentro de transacao de leitura
+            // (@TransactionalReadOnly) de FindSecuredBaseService/ListSecuredBaseService.
+            LogOperationDTO log = logOperationService.logRead(context);
             if (log != null) {
                 context.setLogOperationId(log.getId());
             }

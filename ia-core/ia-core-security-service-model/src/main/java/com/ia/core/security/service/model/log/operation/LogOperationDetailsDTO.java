@@ -3,12 +3,16 @@ package com.ia.core.security.service.model.log.operation;
 import com.ia.core.security.model.functionality.OperationEnum;
 import com.ia.core.service.dto.DTO;
 import com.ia.core.service.util.JsonUtil;
+import com.google.gson.Gson;
+import com.google.gson.JsonSyntaxException;
 import lombok.Data;
 import lombok.experimental.SuperBuilder;
 
+import java.util.ArrayList;
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
@@ -89,9 +93,31 @@ public class LogOperationDetailsDTO
       this.oldValue
           .putAll(JsonUtil.getProperties(logOperation.getOldValue()));
     } else if (OperationEnum.READ.equals(logOperation.getOperation())) {
-      // Leitura: exibe o valor lido (newValue) como detalhe da operação
-      this.newValue
-          .putAll(JsonUtil.getProperties(logOperation.getNewValue()));
+      // Leitura: exibe o valor lido (newValue) como detalhe da operação.
+      // Se newValue for um array JSON (leitura de lista/findAll), processa
+      // cada elemento como um item separado na lista de detalhes.
+      String newValueJson = logOperation.getNewValue();
+      if (newValueJson != null && newValueJson.trim().startsWith("[")) {
+        // Array JSON: processa cada elemento como item de detalhe
+        try {
+          Gson gson = new Gson();
+          List<Map<String, Object>> list = gson.fromJson(newValueJson, List.class);
+          if (list != null) {
+            for (int i = 0; i < list.size(); i++) {
+              Map<String, Object> item = list.get(i);
+              String property = "[" + i + "]";
+              this.newValue.put(property, item);
+              this.diffNewValue.put(property, item);
+            }
+          }
+        } catch (JsonSyntaxException e) {
+          // Se falhar ao parsear array, tenta como objeto simples
+          this.newValue.putAll(JsonUtil.getProperties(newValueJson));
+        }
+      } else {
+        // Objeto simples (leitura única/find)
+        this.newValue.putAll(JsonUtil.getProperties(newValueJson));
+      }
     }
     this.diffNewValue
         .putAll(getLogOperationDiffFromNewValue(this.oldValue,

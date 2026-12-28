@@ -3,6 +3,7 @@ package com.ia.core.security.service;
 import com.ia.core.model.BaseEntity;
 import com.ia.core.model.operation.OperationType;
 import com.ia.core.security.model.functionality.Functionality;
+import com.ia.core.security.model.log.operation.LogOperation;
 import com.ia.core.security.service.lgpd.AuditContext;
 import com.ia.core.security.service.lgpd.LgpdReadAuditSupport;
 import com.ia.core.security.service.lgpd.ReadAuditScope;
@@ -15,6 +16,7 @@ import com.ia.core.service.annotations.TransactionalReadOnly;
 import com.ia.core.service.dto.DTO;
 import com.ia.core.service.dto.request.SearchRequestDTO;
 import com.ia.core.service.repository.BaseEntityRepository;
+import com.ia.core.service.util.JsonUtil;
 import org.springframework.data.domain.Page;
 import org.springframework.util.ClassUtils;
 import org.slf4j.Logger;
@@ -101,11 +103,23 @@ public interface ListSecuredBaseService<T extends Serializable, D extends DTO<?>
             return;
         }
         List<D> content = page.getContent();
-        D newValue = content.isEmpty() ? null : content.get(0);
-        AuditContext<D> context = getContextBuilder().newContext(
-            null, newValue,
-            newValue != null ? newValue.getClass().getCanonicalName() : null,
-            extractId(newValue), () -> OperationType.READ);
+        // Serializa toda a lista de conteudos como newValue (array JSON),
+        // nao apenas o primeiro elemento. Assim a view de auditoria exibe
+        // todos os itens visualizados na operacao de leitura de lista.
+        // A serializacao e feita com mascaramento LGPD via Gson.
+        String newValueJson;
+        try {
+            newValueJson = JsonUtil.toJson(content,
+                com.ia.core.security.service.lgpd.masking.LgpdMaskingTypeAdapterFactory.maskingGson());
+        } catch (Exception e) {
+            log.error("Falha ao serializar lista para auditoria de leitura: {}",
+                e.getMessage(), e);
+            newValueJson = null;
+        }
+        AuditContext<String> context = getContextBuilder().newContext(
+            null, newValueJson,
+            content.isEmpty() ? null : content.get(0).getClass().getCanonicalName(),
+            null, () -> OperationType.READ);
         try {
             LogOperationDTO log = getLogOperationService().logRead(context);
             if (log != null) {

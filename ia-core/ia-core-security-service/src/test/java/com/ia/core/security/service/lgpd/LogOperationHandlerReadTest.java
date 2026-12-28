@@ -40,13 +40,13 @@ class LogOperationHandlerReadTest {
         context.setEntityType("Pessoa");
         context.setEntityId(1L);
         LogOperationDTO saved = LogOperationDTO.builder().id(42L).build();
-        when(logOperationService.log(context)).thenReturn(saved);
+        when(logOperationService.logRead(context)).thenReturn(saved);
 
         boolean result = handler.handle(context);
 
         assertThat(result).isTrue();
         assertThat(context.getLogOperationId()).isEqualTo(42L);
-        verify(logOperationService).log(context);
+        verify(logOperationService).logRead(context);
     }
 
     @Test
@@ -59,14 +59,14 @@ class LogOperationHandlerReadTest {
         context.setEntityId(1L);
         context.setNewValue("valor");
         LogOperationDTO saved = LogOperationDTO.builder().id(43L).build();
-        when(logOperationService.log(context)).thenReturn(saved);
+        when(logOperationService.logRead(context)).thenReturn(saved);
 
         boolean result = handler.handle(context);
 
         assertThat(result).isTrue();
         assertThat(context.getLogOperationId()).isEqualTo(43L);
         ArgumentCaptor<AuditContext<?>> captor = ArgumentCaptor.forClass(AuditContext.class);
-        verify(logOperationService).log(captor.capture());
+        verify(logOperationService).logRead(captor.capture());
         assertThat(captor.getValue().getNewValue()).isEqualTo("valor");
     }
 
@@ -75,7 +75,7 @@ class LogOperationHandlerReadTest {
     void readExecutaHandlerLgpd() {
         AuditHandlerChain chain = new AuditHandlerChain();
         LogOperationService service = org.mockito.Mockito.mock(LogOperationService.class);
-        org.mockito.Mockito.when(service.log(org.mockito.Mockito.any()))
+        org.mockito.Mockito.when(service.logRead(org.mockito.Mockito.any()))
             .thenReturn(LogOperationDTO.builder().id(1L).build());
         new LogOperationHandler(service, chain);
         java.util.List<String> executados = new java.util.ArrayList<>();
@@ -95,7 +95,7 @@ class LogOperationHandlerReadTest {
 
         assertThat(result).isTrue();
         assertThat(executados).containsExactly("lgpd");
-        org.mockito.Mockito.verify(service).log(context);
+        org.mockito.Mockito.verify(service).logRead(context);
     }
 
     @Test
