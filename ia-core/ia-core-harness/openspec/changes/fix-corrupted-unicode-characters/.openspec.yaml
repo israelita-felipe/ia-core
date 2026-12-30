@@ -1,0 +1,12 @@
+schema: spec-driven
+created: 2026-12-30
+goal: Normalizar fontes Java para UTF-8 real, restaurar caracteres corrompidos
+  (U+FFFD) e prevenir reincidência de escapes Unicode literais
+affected_areas:
+  - ia-core-llm-model
+  - ia-core-llm-service
+  - ia-core-security-service-model
+  - ia-core-security-service
+  - ia-core-rest
+  - ia-core-harness
+skip_specs: true

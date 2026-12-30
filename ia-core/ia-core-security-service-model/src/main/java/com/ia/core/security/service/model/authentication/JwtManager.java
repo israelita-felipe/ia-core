@@ -6,16 +6,16 @@ import java.util.Collection;
 /**
  * Interface que define o contrato para gerenciamento de JWT.
  * <p>
- * Respons\u00e1vel por gerenciar as funcionalidades relacionadas a JwtManager
- * dentro do sistema: gera\u00e7\u00e3o de tokens de acesso e de refresh, extra\u00e7\u00e3o
- * de claims (c\u00f3digo do usu\u00e1rio, nome do usu\u00e1rio e funcionalidades)
- * e valida\u00e7\u00e3o de tokens JWT.
+ * Responsável por gerenciar as funcionalidades relacionadas a JwtManager
+ * dentro do sistema: geração de tokens de acesso e de refresh, extração
+ * de claims (código do usuário, nome do usuário e funcionalidades)
+ * e validação de tokens JWT.
  * <p>
- * Cont\u00e9m m\u00e9todos {@code default} que delegam para {@link JwtUtil},
+ * Contém métodos {@code default} que delegam para {@link JwtUtil},
  * centralizando a lógica de baixo nível de manipulação de JJWT e reduzindo
  * a duplicação de código nas implementações concretas.
  * <p>
- * A interface est\u00e1 localizada em {@code security-service-model} para que
+ * A interface está localizada em {@code security-service-model} para que
  * possa ser usada tanto pela camada service quanto pela camada view sem
  * depender de classes concretas de outras camadas.
  *

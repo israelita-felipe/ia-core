@@ -12,19 +12,19 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 
 /**
- * Ferramenta gen\u00e9rica para execu��o de opera��es OWL 2 DL.
+ * Ferramenta genérica para execução de operações OWL 2 DL.
  * <p>
- * Substitui as 60+ classes antigas {@code Owl*Tool} atrav\u00e9s de uma \u00fanica classe
- * parametrizada pelo tipo de opera��o {@link OwlToolType}. Encapsula o
- * identificador da ferramenta, o tipo da opera��o OWL, os par\u2011metros de entrada
- * e o resultado da execu��o.
+ * Substitui as 60+ classes antigas {@code Owl*Tool} através de uma única classe
+ * parametrizada pelo tipo de operação {@link OwlToolType}. Encapsula o
+ * identificador da ferramenta, o tipo da operação OWL, os par-metros de entrada
+ * e o resultado da execução.
  * <p>
- * Os m\u00e9todos de f\u00e1brica est\u00e1ticos pr\u00e9-configuram o tipo e os par\u2011metros
- * para cada opera��o OWL suportada. O m\u00e9todo {@link #execute()} delega para a OWL API
- * (Apache OWL API / Openllet) quando dispon\u00edvel; caso contr\u00e1rio, retorna um
+ * Os métodos de fábrica estáticos pré-configuram o tipo e os par-metros
+ * para cada operação OWL suportada. O método {@link #execute()} delega para a OWL API
+ * (Apache OWL API / Openllet) quando disponível; caso contrário, retorna um
  * resultado simulado e registra o ocorrido via log.
  *
- * @author Israel Ara\u00fajo
+ * @author Israel Araújo
  * @since 1.0.0
  * @see OwlToolType
  * @see <a href="https://owlcs.github.io/owlapi/">Apache OWL API</a>
@@ -40,15 +40,15 @@ public class OwlTool {
   /** Identificador da ferramenta. */
   private String id;
 
-  /** Tipo da opera��o OWL a ser executada. */
+  /** Tipo da operação OWL a ser executada. */
   private OwlToolType tipo;
 
-  /** Par\u2011metros da opera��o OWL. */
+  /** Par-metros da operação OWL. */
   private Map<String, Object> parametros;
 
   /**
-   * Resultado da execu��o. Preenchido ap\u00f3s a invoca��o de {@link #execute()}.
-   * Pode ser {@code null} at\u00e9 que a execu��o seja realizada.
+   * Resultado da execução. Preenchido após a invocação de {@link #execute()}.
+   * Pode ser {@code null} até que a execução seja realizada.
    */
   private Map<String, Object> resultado;
 
@@ -60,14 +60,14 @@ public class OwlTool {
   }
 
   // ------------------------------------------------------------------------
-  // M\u00e9todos de f\u00e1brica
+  // Métodos de fábrica
   // ------------------------------------------------------------------------
 
   /**
    * Cria uma ferramenta para o axioma de subclasse (SubClassOf).
    *
-   * @param subClass  a subclasse (n\u00e3o pode ser null)
-   * @param superClass a superclasse (n\u00e3o pode ser null)
+   * @param subClass  a subclasse (não pode ser null)
+   * @param superClass a superclasse (não pode ser null)
    * @return uma nova {@link OwlTool} configurada com tipo {@link OwlToolType#SUBCLASS_OF}
    */
   public static OwlTool subclassOf(String subClass, String superClass) {
@@ -81,8 +81,8 @@ public class OwlTool {
   /**
    * Cria uma ferramenta para o axioma de classes equivalentes (EquivalentClasses).
    *
-   * @param class1 a primeira classe (n\u00e3o pode ser null)
-   * @param class2 a segunda classe (n\u00e3o pode ser null)
+   * @param class1 a primeira classe (não pode ser null)
+   * @param class2 a segunda classe (não pode ser null)
    * @return uma nova {@link OwlTool} configurada com tipo {@link OwlToolType#EQUIVALENT_CLASSES}
    */
   public static OwlTool equivalentClasses(String class1, String class2) {
@@ -94,11 +94,11 @@ public class OwlTool {
   }
 
   /**
-   * Cria uma ferramenta para o axioma de dom\u00ednio de propriedade de objeto
+   * Cria uma ferramenta para o axioma de domínio de propriedade de objeto
    * (ObjectPropertyDomain).
    *
-   * @param property a propriedade de objeto (n\u00e3o pode ser null)
-   * @param domain   o dom\u00ednio da propriedade (n\u00e3o pode ser null)
+   * @param property a propriedade de objeto (não pode ser null)
+   * @param domain   o domínio da propriedade (não pode ser null)
    * @return uma nova {@link OwlTool} configurada com tipo
    *         {@link OwlToolType#OBJECT_PROPERTY_DOMAIN}
    */
@@ -114,8 +114,8 @@ public class OwlTool {
    * Cria uma ferramenta para o axioma de intervalo (range) de propriedade de objeto
    * (ObjectPropertyRange).
    *
-   * @param property a propriedade de objeto (n\u00e3o pode ser null)
-   * @param range    o intervalo da propriedade (n\u00e3o pode ser null)
+   * @param property a propriedade de objeto (não pode ser null)
+   * @param range    o intervalo da propriedade (não pode ser null)
    * @return uma nova {@link OwlTool} configurada com tipo
    *         {@link OwlToolType#OBJECT_PROPERTY_RANGE}
    */
@@ -131,8 +131,8 @@ public class OwlTool {
    * Cria uma ferramenta para o axioma de subpropriedade de objeto
    * (SubObjectPropertyOf).
    *
-   * @param subProperty   a subpropriedade (n\u00e3o pode ser null)
-   * @param superProperty a superpropriedade (n\u00e3o pode ser null)
+   * @param subProperty   a subpropriedade (não pode ser null)
+   * @param superProperty a superpropriedade (não pode ser null)
    * @return uma nova {@link OwlTool} configurada com tipo
    *         {@link OwlToolType#SUB_OBJECT_PROPERTY}
    */
@@ -148,8 +148,8 @@ public class OwlTool {
    * Cria uma ferramenta para o axioma de propriedades equivalentes
    * (EquivalentObjectProperties).
    *
-   * @param prop1 a primeira propriedade (n\u00e3o pode ser null)
-   * @param prop2 a segunda propriedade (n\u00e3o pode ser null)
+   * @param prop1 a primeira propriedade (não pode ser null)
+   * @param prop2 a segunda propriedade (não pode ser null)
    * @return uma nova {@link OwlTool} configurada com tipo
    *         {@link OwlToolType#EQUIVALENT_PROPERTIES}
    */
@@ -165,8 +165,8 @@ public class OwlTool {
    * Cria uma ferramenta para o axioma de propriedades inversas
    * (InverseObjectProperties).
    *
-   * @param prop1 a primeira propriedade (n\u00e3o pode ser null)
-   * @param prop2 a segunda propriedade (n\u00e3o pode ser null)
+   * @param prop1 a primeira propriedade (não pode ser null)
+   * @param prop2 a segunda propriedade (não pode ser null)
    * @return uma nova {@link OwlTool} configurada com tipo
    *         {@link OwlToolType#INVERSE_PROPERTIES}
    */
@@ -182,7 +182,7 @@ public class OwlTool {
    * Cria uma ferramenta para o axioma de propriedade transitiva
    * (TransitiveObjectProperty).
    *
-   * @param property a propriedade de objeto (n\u00e3o pode ser null)
+   * @param property a propriedade de objeto (não pode ser null)
    * @return uma nova {@link OwlTool} configurada com tipo
    *         {@link OwlToolType#TRANSITIVE_PROPERTY}
    */
@@ -195,10 +195,10 @@ public class OwlTool {
   }
 
   /**
-   * Cria uma ferramenta para o axioma de propriedade sim\u00e9trica
+   * Cria uma ferramenta para o axioma de propriedade simétrica
    * (SymmetricObjectProperty).
    *
-   * @param property a propriedade de objeto (n\u00e3o pode ser null)
+   * @param property a propriedade de objeto (não pode ser null)
    * @return uma nova {@link OwlTool} configurada com tipo
    *         {@link OwlToolType#SYMMETRIC_PROPERTY}
    */
@@ -211,10 +211,10 @@ public class OwlTool {
   }
 
   /**
-   * Cria uma ferramenta para o axioma de propriedade assim\u00e9trica
+   * Cria uma ferramenta para o axioma de propriedade assimétrica
    * (AsymmetricObjectProperty).
    *
-   * @param property a propriedade de objeto (n\u00e3o pode ser null)
+   * @param property a propriedade de objeto (não pode ser null)
    * @return uma nova {@link OwlTool} configurada com tipo
    *         {@link OwlToolType#ASYMMETRIC_PROPERTY}
    */
@@ -230,7 +230,7 @@ public class OwlTool {
    * Cria uma ferramenta para o axioma de propriedade reflexiva
    * (ReflexiveObjectProperty).
    *
-   * @param property a propriedade de objeto (n\u00e3o pode ser null)
+   * @param property a propriedade de objeto (não pode ser null)
    * @return uma nova {@link OwlTool} configurada com tipo
    *         {@link OwlToolType#REFLEXIVE_PROPERTY}
    */
@@ -246,7 +246,7 @@ public class OwlTool {
    * Cria uma ferramenta para o axioma de propriedade irreflexiva
    * (IrreflexiveObjectProperty).
    *
-   * @param property a propriedade de objeto (n\u00e3o pode ser null)
+   * @param property a propriedade de objeto (não pode ser null)
    * @return uma nova {@link OwlTool} configurada com tipo
    *         {@link OwlToolType#IRREFLEXIVE_PROPERTY}
    */
@@ -262,7 +262,7 @@ public class OwlTool {
    * Cria uma ferramenta para o axioma de propriedade funcional
    * (FunctionalObjectProperty).
    *
-   * @param property a propriedade de objeto (n\u00e3o pode ser null)
+   * @param property a propriedade de objeto (não pode ser null)
    * @return uma nova {@link OwlTool} configurada com tipo
    *         {@link OwlToolType#FUNCTIONAL_PROPERTY}
    */
@@ -278,7 +278,7 @@ public class OwlTool {
    * Cria uma ferramenta para o axioma de propriedade inversamente funcional
    * (InverseFunctionalObjectProperty).
    *
-   * @param property a propriedade de objeto (n\u00e3o pode ser null)
+   * @param property a propriedade de objeto (não pode ser null)
    * @return uma nova {@link OwlTool} configurada com tipo
    *         {@link OwlToolType#INVERSE_FUNCTIONAL_PROPERTY}
    */
@@ -293,8 +293,8 @@ public class OwlTool {
   /**
    * Cria uma ferramenta para o axioma de chave (HasKey).
    *
-   * @param className o nome da classe (n\u00e3o pode ser null)
-   * @param keys      as propriedades que formam a chave (n\u00e3o pode ser null nem vazio)
+   * @param className o nome da classe (não pode ser null)
+   * @param keys      as propriedades que formam a chave (não pode ser null nem vazio)
    * @return uma nova {@link OwlTool} configurada com tipo {@link OwlToolType#HAS_KEY}
    */
   public static OwlTool hasKey(String className, java.util.List<String> keys) {
@@ -306,10 +306,10 @@ public class OwlTool {
   }
 
   /**
-   * Cria uma ferramenta para o axioma de mesmo indiv\u00edduo (SameIndividual).
+   * Cria uma ferramenta para o axioma de mesmo indivíduo (SameIndividual).
    *
-   * @param ind1 o primeiro indiv\u00edduo (n\u00e3o pode ser null)
-   * @param ind2 o segundo indiv\u00edduo (n\u00e3o pode ser null)
+   * @param ind1 o primeiro indivíduo (não pode ser null)
+   * @param ind2 o segundo indivíduo (não pode ser null)
    * @return uma nova {@link OwlTool} configurada com tipo {@link OwlToolType#SAME_INDIVIDUAL}
    */
   public static OwlTool sameIndividual(String ind1, String ind2) {
@@ -321,11 +321,11 @@ public class OwlTool {
   }
 
   /**
-   * Cria uma ferramenta para o axioma de indiv\u00edduos diferentes
+   * Cria uma ferramenta para o axioma de indivíduos diferentes
    * (DifferentIndividuals).
    *
-   * @param ind1 o primeiro indiv\u00edduo (n\u00e3o pode ser null)
-   * @param ind2 o segundo indiv\u00edduo (n\u00e3o pode ser null)
+   * @param ind1 o primeiro indivíduo (não pode ser null)
+   * @param ind2 o segundo indivíduo (não pode ser null)
    * @return uma nova {@link OwlTool} configurada com tipo
    *         {@link OwlToolType#DIFFERENT_INDIVIDUAL}
    */
@@ -338,11 +338,11 @@ public class OwlTool {
   }
 
   /**
-   * Cria uma ferramenta para o axioma de asser\u00e7\u00e3o de classe
+   * Cria uma ferramenta para o axioma de asserção de classe
    * (ClassAssertion).
    *
-   * @param individual o indiv\u00edduo (n\u00e3o pode ser null)
-   * @param className  o nome da classe (n\u00e3o pode ser null)
+   * @param individual o indivíduo (não pode ser null)
+   * @param className  o nome da classe (não pode ser null)
    * @return uma nova {@link OwlTool} configurada com tipo
    *         {@link OwlToolType#CLASS_ASSERTION}
    */
@@ -355,12 +355,12 @@ public class OwlTool {
   }
 
   /**
-   * Cria uma ferramenta para o axioma de asser\u00e7\u00e3o de propriedade
+   * Cria uma ferramenta para o axioma de asserção de propriedade
    * (PropertyAssertion).
    *
-   * @param individual o indiv\u00edduo (n\u00e3o pode ser null)
-   * @param property   a propriedade (n\u00e3o pode ser null)
-   * @param value      o valor da asser\u00e7\u00e3o (n\u00e3o pode ser null)
+   * @param individual o indivíduo (não pode ser null)
+   * @param property   a propriedade (não pode ser null)
+   * @param value      o valor da asserção (não pode ser null)
    * @return uma nova {@link OwlTool} configurada com tipo
    *         {@link OwlToolType#PROPERTY_ASSERTION}
    */
@@ -373,12 +373,12 @@ public class OwlTool {
   }
 
   /**
-   * Cria uma ferramenta para o axioma de asser\u00e7\u00e3o negativa de propriedade
+   * Cria uma ferramenta para o axioma de asserção negativa de propriedade
    * (NegativePropertyAssertion).
    *
-   * @param individual o indiv\u00edduo (n\u00e3o pode ser null)
-   * @param property   a propriedade (n\u00e3o pode ser null)
-   * @param value      o valor da asser\u00e7\u00e3o negativa (n\u00e3o pode ser null)
+   * @param individual o indivíduo (não pode ser null)
+   * @param property   a propriedade (não pode ser null)
+   * @param value      o valor da asserção negativa (não pode ser null)
    * @return uma nova {@link OwlTool} configurada com tipo
    *         {@link OwlToolType#NEGATIVE_PROPERTY_ASSERTION}
    */
@@ -391,18 +391,18 @@ public class OwlTool {
   }
 
   // ------------------------------------------------------------------------
-  // Execu��o
+  // Execução
   // ------------------------------------------------------------------------
 
   /**
-   * Executa a opera��o OWL configurada nesta ferramenta.
+   * Executa a operação OWL configurada nesta ferramenta.
    * <p>
-   * Valida os campos obrigat\u00f3rios ({@code id}, {@code tipo} e
-   * {@code parametros}) e delega para a OWL API quando dispon\u00edvel. Em caso de
-   * indisponibilidade da OWL API ou falha na execu��o, retorna um resultado
+   * Valida os campos obrigatórios ({@code id}, {@code tipo} e
+   * {@code parametros}) e delega para a OWL API quando disponível. Em caso de
+   * indisponibilidade da OWL API ou falha na execução, retorna um resultado
    * simulado e registra o ocorrido via log.
    *
-   * @return o resultado da execu��o (tamb\u00e9m armazenado no campo {@code resultado})
+   * @return o resultado da execução (também armazenado no campo {@code resultado})
    * @throws IllegalArgumentException se {@code id}, {@code tipo} ou
    *                                  {@code parametros} for null
    */
@@ -412,10 +412,10 @@ public class OwlTool {
     try {
       Map<String, Object> resultadoOwlApi = executarComOwlApi();
       this.resultado = resultadoOwlApi;
-      log.info("Opera\u00e7\u00e3o OWL '{}' executada com sucesso via OWL API para a ferramenta '{}'.", tipo, id);
+      log.info("Operação OWL '{}' executada com sucesso via OWL API para a ferramenta '{}'.", tipo, id);
       return resultadoOwlApi;
     } catch (ClassNotFoundException | RuntimeException ex) {
-      log.warn("OWL API indispon\u00edvel ou falha na execu\u00e7\u00e3o da opera\u00e7\u00e3o '{}' (ferramenta '{}'). Retornando resultado simulado.", tipo, id, ex);
+      log.warn("OWL API indisponível ou falha na execução da operação '{}' (ferramenta '{}'). Retornando resultado simulado.", tipo, id, ex);
       Map<String, Object> resultadoSimulado = resultadoSimulado(ex);
       this.resultado = resultadoSimulado;
       return resultadoSimulado;
@@ -423,33 +423,33 @@ public class OwlTool {
   }
 
   /**
-   * Valida os campos obrigat\u00f3rios da ferramenta antes da execu��o.
+   * Valida os campos obrigatórios da ferramenta antes da execução.
    *
    * @throws IllegalArgumentException se {@code id}, {@code tipo} ou {@code parametros} for null
    */
   private void validarCamposObrigatorios() {
     if (id == null || id.isBlank()) {
-      throw new IllegalArgumentException("O campo 'id' \u00e9 obrigat\u00f3rio para execu\u00e7\u00e3o da ferramenta OWL.");
+      throw new IllegalArgumentException("O campo 'id' é obrigatório para execução da ferramenta OWL.");
     }
     if (tipo == null) {
-      throw new IllegalArgumentException("O campo 'tipo' \u00e9 obrigat\u00f3rio para execu\u00e7\u00e3o da ferramenta OWL.");
+      throw new IllegalArgumentException("O campo 'tipo' é obrigatório para execução da ferramenta OWL.");
     }
     if (parametros == null || parametros.isEmpty()) {
-      throw new IllegalArgumentException("O campo 'parametros' \u00e9 obrigat\u00f3rio para execu\u00e7\u00e3o da ferramenta OWL.");
+      throw new IllegalArgumentException("O campo 'parametros' é obrigatório para execução da ferramenta OWL.");
     }
   }
 
   /**
-   * Executa a opera��o utilizando a OWL API (Apache OWL API / Openllet).
+   * Executa a operação utilizando a OWL API (Apache OWL API / Openllet).
    * <p>
-   * Constr\u00f3i a express\u00e3o/axioma OWL correspondente ao tipo configurado a partir
-   * dos par\u2011metros informados e retorna um mapa descritivo com o resultado. Como a
-   * ferramenta n\u00e3o mant\u00e9m uma {@link org.semanticweb.owlapi.model.OWLOntology}
-   * carregada, o m\u00e9todo monta a representa\u00e7\u00e3o do axioma que seria aplicado.
+   * Constrói a expressão/axioma OWL correspondente ao tipo configurado a partir
+   * dos par-metros informados e retorna um mapa descritivo com o resultado. Como a
+   * ferramenta não mantém uma {@link org.semanticweb.owlapi.model.OWLOntology}
+   * carregada, o método monta a representação do axioma que seria aplicado.
    *
-   * @return um mapa descritivo contendo status, tipo, axioma gerado, par\u2011metros e
-   *         timestamp da execu��o
-   * @throws ClassNotFoundException se a OWL API n\u00e3o estiver no classpath
+   * @return um mapa descritivo contendo status, tipo, axioma gerado, par-metros e
+   *         timestamp da execução
+   * @throws ClassNotFoundException se a OWL API não estiver no classpath
    */
   private Map<String, Object> executarComOwlApi() throws ClassNotFoundException {
     // Verifica disponibilidade da OWL API antes de utilizar suas classes.
@@ -471,10 +471,10 @@ public class OwlTool {
   }
 
   /**
-   * Monta a representa\u00e7\u00e3o textual do axioma OWL correspondente ao tipo configurado.
+   * Monta a representação textual do axioma OWL correspondente ao tipo configurado.
    *
-   * @param factory a f\u00e1brica de objetos OWL
-   * @return a representa\u00e7\u00e3o textual do axioma gerado
+   * @param factory a fábrica de objetos OWL
+   * @return a representação textual do axioma gerado
    */
   private String montarAxioma(org.semanticweb.owlapi.model.OWLDataFactory factory) {
     return switch (tipo) {
@@ -513,7 +513,7 @@ public class OwlTool {
       case NEGATIVE_PROPERTY_ASSERTION ->
           axioma("NegativeObjectPropertyAssertion", propriedade(factory, "property"),
               individuo(factory, "individual"), obterValor("value"));
-      default -> "Axioma OWL n\u00e3o mapeado para o tipo " + tipo;
+      default -> "Axioma OWL não mapeado para o tipo " + tipo;
     };
   }
 
@@ -536,8 +536,8 @@ public class OwlTool {
   }
 
   /**
-   * @param factory f\u00e1brica OWL
-   * @param chave   chave do par\u00e2metro com o nome da classe
+   * @param factory fábrica OWL
+   * @param chave   chave do parâmetro com o nome da classe
    * @return IRI da classe
    */
   private org.semanticweb.owlapi.model.IRI classe(
@@ -546,8 +546,8 @@ public class OwlTool {
   }
 
   /**
-   * @param factory f\u00e1brica OWL
-   * @param chave   chave do par\u00e2metro com o nome da propriedade
+   * @param factory fábrica OWL
+   * @param chave   chave do parâmetro com o nome da propriedade
    * @return IRI da propriedade de objeto
    */
   private org.semanticweb.owlapi.model.IRI propriedade(
@@ -557,9 +557,9 @@ public class OwlTool {
   }
 
   /**
-   * @param factory f\u00e1brica OWL
-   * @param chave   chave do par\u00e2metro com o nome do indiv\u00edduo
-   * @return IRI do indiv\u00edduo
+   * @param factory fábrica OWL
+   * @param chave   chave do parâmetro com o nome do indivíduo
+   * @return IRI do indivíduo
    */
   private org.semanticweb.owlapi.model.IRI individuo(
       org.semanticweb.owlapi.model.OWLDataFactory factory, String chave) {
@@ -568,9 +568,9 @@ public class OwlTool {
   }
 
   /**
-   * Retorna o valor de um par\u2011metro como {@link String}, ou {@code null} se ausente.
+   * Retorna o valor de um par-metro como {@link String}, ou {@code null} se ausente.
    *
-   * @param chave a chave do par\u2011metro
+   * @param chave a chave do par-metro
    * @return o valor associado, ou null
    */
   private String obterString(String chave) {
@@ -579,9 +579,9 @@ public class OwlTool {
   }
 
   /**
-   * Retorna o valor de um par\u2011metro como lista de strings, ou lista vazia se ausente.
+   * Retorna o valor de um par-metro como lista de strings, ou lista vazia se ausente.
    *
-   * @param chave a chave do par\u2011metro
+   * @param chave a chave do par-metro
    * @return a lista de valores, nunca null
    */
   private java.util.List<String> obterLista(String chave) {
@@ -597,9 +597,9 @@ public class OwlTool {
   }
 
   /**
-   * Retorna o valor bruto de um par\u2011metro, ou {@code null} se ausente.
+   * Retorna o valor bruto de um par-metro, ou {@code null} se ausente.
    *
-   * @param chave a chave do par\u2011metro
+   * @param chave a chave do par-metro
    * @return o valor associado, ou null
    */
   private Object obterValor(String chave) {
@@ -607,10 +607,10 @@ public class OwlTool {
   }
 
   /**
-   * Gera um resultado simulado quando a OWL API n\u00e3o est\u00e1 dispon\u00edvel ou houve
-   * falha na execu��o.
+   * Gera um resultado simulado quando a OWL API não está disponível ou houve
+   * falha na execução.
    *
-   * @param ex a exce\u00e7\u00e3o capturada (pode ser null)
+   * @param ex a exceção capturada (pode ser null)
    * @return um mapa descritivo com status simulado
    */
   private Map<String, Object> resultadoSimulado(Throwable ex) {
@@ -620,15 +620,15 @@ public class OwlTool {
     resultado.put("parametros", new LinkedHashMap<>(parametros == null ? Map.of() : parametros));
     resultado.put("timestamp", Instant.now().toString());
     resultado.put("owlApiDisponivel", false);
-    resultado.put("motivo", ex == null ? "OWL API n\u00e3o dispon\u00edvel" : ex.getMessage());
+    resultado.put("motivo", ex == null ? "OWL API não disponível" : ex.getMessage());
     return resultado;
   }
 
   /**
-   * Constr\u00f3i um mapa de par\u2011metros a partir de pares chave-valor.
+   * Constrói um mapa de par-metros a partir de pares chave-valor.
    *
    * @param pares chave e valor alternados
-   * @return um mapa imut\u00e1vel contendo os pares informados
+   * @return um mapa imutável contendo os pares informados
    */
   @SafeVarargs
   private static final Map<String, Object> parametros(Object... pares) {

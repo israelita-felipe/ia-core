@@ -48,20 +48,20 @@ import static org.mockito.Mockito.when;
 /**
  * Testes dos hooks de auditoria de leitura em {@link FindSecuredBaseService} e
  * {@link ListSecuredBaseService} (T-020/T-021/T-023): DTO anotado gera registro
- * LGPD e trilha LogOperation, DTO n\u00e3o anotado gera apenas trilha LogOperation,
- * e o resultado da leitura \u00e9 preservado.
+ * LGPD e trilha LogOperation, DTO não anotado gera apenas trilha LogOperation,
+ * e o resultado da leitura é preservado.
  * <p>
  * As leituras atravessam a {@link AuditHandlerChain} (via
  * {@link LogOperationReadHandler}/{@link LogOperationListHandler} para a trilha
- * t\u00e9cnica LogOperation e via os handlers LGPD para a auditoria LGPD).
- * Cada leitura resulta em duas execu\u00e7\u00f5es da chain: uma com contexto LogOperation
+ * técnica LogOperation e via os handlers LGPD para a auditoria LGPD).
+ * Cada leitura resulta em duas execuções da chain: uma com contexto LogOperation
  * (newValue preenchido) e outra com contexto LGPD (newValue null, entityType do DTO).
  *
- * @author Israel Ara\u00fajo
+ * @author Israel Araújo
  * @since 1.0.0
  */
 @ExtendWith(MockitoExtension.class)
-@DisplayName("Servi\u00e7os seguros (auditoria de leitura)")
+@DisplayName("Serviços seguros (auditoria de leitura)")
 class SecuredBaseServiceReadAuditTest {
 
     @Mock
@@ -166,7 +166,7 @@ class SecuredBaseServiceReadAuditTest {
         lenient().when(configSemAnotacao.getContextBuilder()).thenReturn(contextBuilder);
         lenient().when(configSemAnotacao.getValidators()).thenReturn(List.of());
 
-        // Cadeia real com os handlers divididos por opera\u00e7\u00e3o + LGPD.
+        // Cadeia real com os handlers divididos por operação + LGPD.
         chain = org.mockito.Mockito.spy(new AuditHandlerChain());
         new LogOperationReadHandler(logOperationService, chain);
         new LogOperationListHandler(logOperationService, chain);
@@ -197,7 +197,7 @@ class SecuredBaseServiceReadAuditTest {
     }
 
     @Test
-    @DisplayName("find de DTO anotado audita READ na trilha t\u00e9cnica e na LGPD e mant\u00e9m o retorno")
+    @DisplayName("find de DTO anotado audita READ na trilha técnica e na LGPD e mantém o retorno")
     void findAnotadoAudita() {
         TestDTO dto = new TestDTO();
         dto.setId(99L);
@@ -211,10 +211,10 @@ class SecuredBaseServiceReadAuditTest {
         TestDTO result = service.find(99L);
 
         assertThat(result).isSameAs(dto);
-        // 2 execu\u00e7\u00f5es da chain: LogOperation (newValue preenchido) + LGPD (newValue null)
+        // 2 execuções da chain: LogOperation (newValue preenchido) + LGPD (newValue null)
         List<AuditContext> contexts = captureChainContexts(2);
 
-        // Primeira execu\u00e7\u00e3o: LogOperation (newValue = DTO)
+        // Primeira execução: LogOperation (newValue = DTO)
         AuditContext logOpCtx = contexts.get(0);
         assertThat(logOpCtx.getOperationType().value()).isEqualTo(OperationType.READ);
         assertThat(logOpCtx.getNewValue()).isSameAs(dto);
@@ -223,7 +223,7 @@ class SecuredBaseServiceReadAuditTest {
         assertThat(logOpCtx.getExecutionContext()).isEqualTo("TESTE");
         assertThat(logOpCtx.getLogOperationId()).isEqualTo(42L);
 
-        // Segunda execu\u00e7\u00e3o: LGPD (newValue null, entityType do DTO, logOperationId propagado)
+        // Segunda execução: LGPD (newValue null, entityType do DTO, logOperationId propagado)
         AuditContext lgpdCtx = contexts.get(1);
         assertThat(lgpdCtx.getNewValue()).isNull();
         assertThat(lgpdCtx.getEntityType()).isEqualTo(TestDTO.class.getCanonicalName());
@@ -231,13 +231,13 @@ class SecuredBaseServiceReadAuditTest {
         assertThat(lgpdCtx.getExecutionContext()).isEqualTo("TESTE");
         assertThat(lgpdCtx.getLogOperationId()).isEqualTo(42L);
 
-        // 1 chamada a LogOperationService.logRead() e 1 persist\u00eancia LGPD
+        // 1 chamada a LogOperationService.logRead() e 1 persistência LGPD
         verify(logOperationService, times(1)).logRead(any());
         verify(lgpdAuditService, times(1)).log(any());
     }
 
     @Test
-    @DisplayName("find de DTO n\u00e3o anotado n\u00e3o audita LGPD, mas grava trilha t\u00e9cnica")
+    @DisplayName("find de DTO não anotado não audita LGPD, mas grava trilha técnica")
     void findNaoAnotadoNaoAudita() {
         SemAnotacaoDTO dto = new SemAnotacaoDTO();
         dto.setId(1L);
@@ -248,7 +248,7 @@ class SecuredBaseServiceReadAuditTest {
         when(mapperSemAnotacao.toDTO(any(TestEntity.class))).thenReturn(dto);
 
         assertThat(serviceSemAnotacao.find(1L)).isSameAs(dto);
-        // 2 execu\u00e7\u00f5es da chain; a guarda LGPD retorna null para DTO n\u00e3o anotado
+        // 2 execuções da chain; a guarda LGPD retorna null para DTO não anotado
         List<AuditContext> contexts = captureChainContexts(2);
         AuditContext logOpContext = contexts.get(0);
         assertThat(logOpContext.getNewValue()).isSameAs(dto);
@@ -256,13 +256,13 @@ class SecuredBaseServiceReadAuditTest {
         AuditContext lgpdContext = contexts.get(1);
         assertThat(lgpdContext.getNewValue()).isNull();
 
-        // 1 chamada a LogOperationService.logRead() atrav\u00e9s do LogOperationReadHandler
+        // 1 chamada a LogOperationService.logRead() através do LogOperationReadHandler
         verify(logOperationService, times(1)).logRead(any());
         verifyNoInteractions(lgpdAuditService);
     }
 
     @Test
-    @DisplayName("find sem resultado n\u00e3o audita")
+    @DisplayName("find sem resultado não audita")
     void findSemResultadoNaoAudita() {
         when(authorizationManager.canRead(eq(service), any(SearchRequestDTO.class))).thenReturn(true);
         when(searchRequestMapper.toModel(any(SearchRequestDTO.class))).thenReturn(modelRequest());
@@ -275,7 +275,7 @@ class SecuredBaseServiceReadAuditTest {
     }
 
     @Test
-    @DisplayName("findAll audita READ na trilha t\u00e9cnica e na LGPD e retorna a mesma p\u00e1gina")
+    @DisplayName("findAll audita READ na trilha técnica e na LGPD e retorna a mesma página")
     void findAllAudita() {
         TestDTO dto1 = new TestDTO();
         dto1.setId(1L);
@@ -291,10 +291,10 @@ class SecuredBaseServiceReadAuditTest {
         var page = service.findAll(SearchRequestDTO.builder().build());
 
         assertThat(page.getContent()).containsExactly(dto1, dto2);
-        // 2 execu\u00e7\u00f5es da chain: LogOperation (newValue = p\u00e1gina) + LGPD (newValue null)
+        // 2 execuções da chain: LogOperation (newValue = página) + LGPD (newValue null)
         List<AuditContext> contexts = captureChainContexts(2);
 
-        // Primeira execu\u00e7\u00e3o: LogOperation (newValue = p\u00e1gina)
+        // Primeira execução: LogOperation (newValue = página)
         AuditContext logOpCtx = contexts.get(0);
         assertThat(logOpCtx.getOperationType().value()).isEqualTo(OperationType.READ);
         assertThat(logOpCtx.getNewValue()).isSameAs(page);
@@ -302,14 +302,14 @@ class SecuredBaseServiceReadAuditTest {
         assertThat(logOpCtx.getExecutionContext()).isEqualTo("TESTE");
         assertThat(logOpCtx.getLogOperationId()).isEqualTo(43L);
 
-        // Segunda execu\u00e7\u00e3o: LGPD (newValue null, entityType do DTO, logOperationId propagado)
+        // Segunda execução: LGPD (newValue null, entityType do DTO, logOperationId propagado)
         AuditContext lgpdCtx = contexts.get(1);
         assertThat(lgpdCtx.getNewValue()).isNull();
         assertThat(lgpdCtx.getEntityType()).isEqualTo(TestDTO.class.getCanonicalName());
         assertThat(lgpdCtx.getExecutionContext()).isEqualTo("TESTE");
         assertThat(lgpdCtx.getLogOperationId()).isEqualTo(43L);
 
-        // 1 chamada a LogOperationService.logRead() e 1 persist\u00eancia LGPD
+        // 1 chamada a LogOperationService.logRead() e 1 persistência LGPD
         verify(logOperationService, times(1)).logRead(any());
         verify(lgpdAuditService, times(1)).log(any());
     }

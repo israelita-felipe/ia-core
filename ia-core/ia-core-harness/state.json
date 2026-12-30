@@ -2,7 +2,7 @@
   "projeto": "ia-core",
   "versao": "1.0.0",
   "fase_atual": "code_review",
-  "ultima_atualizacao": "2026-12-07T14:24:08Z",
+  "ultima_atualizacao": "2026-12-30T15:18:25.265757+00:00",
   "caminhos": {
     "raiz": "/home/israel/git/ia-core-apps/ia-core/ia-core-harness",
     "docs": "/home/israel/git/ia-core-apps/ia-core/ia-core-harness/docs",
@@ -220,6 +220,21 @@
       "fase": "code_review",
       "timestamp": "2026-12-08T11:05:00Z",
       "descricao": "CodeReview APROVADO para change 2026-12-07-remocao-legado-llm-fase-2 e 2026-12-07-bugfix-seguranca-ia-core. Gate metodologico validado (Reversa/AIUP/OpenSpec/Alethe). Rastreabilidade AIUP->task->teste->codigo confirmada. Nivel de confianca: 22 regras CONFIRMED, 0 INFERRED, 0 GAP. Testes de 5 modulos ia-core-llm-* aprovados. Nao-destrutividade: apenas arquivos no escopo autorizado modificados. Workers nao fazem commit."
+    },
+    {
+      "fase": "implementar",
+      "timestamp": "2026-12-30T15:10:43.662778+00:00",
+      "descricao": "T-001: Blast radius HARD aprovado (ADR, JWT, JwtToken). Coordenação com change ativa refactor-token-management-controller confirmada. Iniciando implementação dos 11 arquivos Java."
+    },
+    {
+      "fase": "implementar",
+      "timestamp": "2026-12-30T15:16:31.084477+00:00",
+      "descricao": "T-002 a T-013 concluídas: 11 arquivos Java normalizados (487 escapes removidos, 40 U+FFFD restaurados), compilação e 398 testes verdes em 5 módulos. Iniciando T-014 (validador preventivo)."
+    },
+    {
+      "fase": "implementar",
+      "timestamp": "2026-12-30T15:18:25.265757+00:00",
+      "descricao": "T-014 concluída: validador validate_source_encoding.py criado com 10 testes de unidade passando. Execução sobre o repositório retorna zero violações. Todas as 14 tasks da change fix-corrupted-unicode-characters concluídas."
     }
   ],
   "resumo": {
@@ -856,8 +871,8 @@
   },
   "change_tracking": {
     "schema_version": 2,
-    "active_change": "",
-    "updated_at": "2026-12-29T23:13:36Z",
+    "active_change": "fix-corrupted-unicode-characters",
+    "updated_at": "2026-12-30T15:18:25.265757+00:00",
     "changes": {
       "2026-12-05-gate-codificacao-metodologia": {
         "tasks": {
@@ -13051,6 +13066,395 @@
             "approved": false,
             "status": "pending",
             "timestamp": "2026-12-29T20:20:56Z",
+            "rationale": "Change criada para planejamento; classificação HARD exige aprovação humana explícita antes da implementação e do arquivamento."
+          }
+        }
+      },
+      "fix-corrupted-unicode-characters": {
+        "blast_radius_gates": {
+          "classification": "HARD",
+          "reasons": [
+            "Root invariant: ADR-\\d{3}",
+            "Security/Auth: JWT",
+            "Security/Auth: JwtToken"
+          ],
+          "affected_components": [
+            "ADR-\\d{3}",
+            "JwtToken",
+            "JWT"
+          ],
+          "confidence": 0.9,
+          "classified_at": "2026-12-30T15:10:43.662778+00:00",
+          "classified_by": "blast_radius.py",
+          "human_approval": true,
+          "approved_by": "user",
+          "approved_at": "2026-12-30T15:10:43.662778+00:00"
+        },
+        "tasks": {
+          "T-001": {
+            "status": "done",
+            "started_at": "2026-12-30T15:10:43.662778+00:00",
+            "completed_at": "2026-12-30T15:10:43.662778+00:00",
+            "updated_at": "2026-12-30T15:10:43.662778+00:00",
+            "evidence": "Blast radius HARD classificado via scripts/blast_radius.py; aprovação humana explícita registrada; coordenação com change ativa refactor-token-management-controller confirmada.",
+            "markdown_sync": true
+          },
+          "T-002": {
+            "status": "done",
+            "started_at": "2026-12-30T15:16:31.084477+00:00",
+            "completed_at": "2026-12-30T15:16:31.084477+00:00",
+            "updated_at": "2026-12-30T15:16:31.084477+00:00",
+            "evidence": "Arquivo normalizado: zero escapes \\uXXXX, zero U+FFFD, compilacao e testes verdes.",
+            "markdown_sync": true
+          },
+          "T-003": {
+            "status": "done",
+            "started_at": "2026-12-30T15:16:31.084477+00:00",
+            "completed_at": "2026-12-30T15:16:31.084477+00:00",
+            "updated_at": "2026-12-30T15:16:31.084477+00:00",
+            "evidence": "Arquivo normalizado: zero escapes \\uXXXX, zero U+FFFD, compilacao e testes verdes.",
+            "markdown_sync": true
+          },
+          "T-004": {
+            "status": "done",
+            "started_at": "2026-12-30T15:16:31.084477+00:00",
+            "completed_at": "2026-12-30T15:16:31.084477+00:00",
+            "updated_at": "2026-12-30T15:16:31.084477+00:00",
+            "evidence": "Arquivo normalizado: zero escapes \\uXXXX, zero U+FFFD, compilacao e testes verdes.",
+            "markdown_sync": true
+          },
+          "T-005": {
+            "status": "done",
+            "started_at": "2026-12-30T15:16:31.084477+00:00",
+            "completed_at": "2026-12-30T15:16:31.084477+00:00",
+            "updated_at": "2026-12-30T15:16:31.084477+00:00",
+            "evidence": "Arquivo normalizado: zero escapes \\uXXXX, zero U+FFFD, compilacao e testes verdes.",
+            "markdown_sync": true
+          },
+          "T-006": {
+            "status": "done",
+            "started_at": "2026-12-30T15:16:31.084477+00:00",
+            "completed_at": "2026-12-30T15:16:31.084477+00:00",
+            "updated_at": "2026-12-30T15:16:31.084477+00:00",
+            "evidence": "Arquivo normalizado: zero escapes \\uXXXX, zero U+FFFD, compilacao e testes verdes.",
+            "markdown_sync": true
+          },
+          "T-007": {
+            "status": "done",
+            "started_at": "2026-12-30T15:16:31.084477+00:00",
+            "completed_at": "2026-12-30T15:16:31.084477+00:00",
+            "updated_at": "2026-12-30T15:16:31.084477+00:00",
+            "evidence": "Arquivo normalizado: zero escapes \\uXXXX, zero U+FFFD, compilacao e testes verdes.",
+            "markdown_sync": true
+          },
+          "T-008": {
+            "status": "done",
+            "started_at": "2026-12-30T15:16:31.084477+00:00",
+            "completed_at": "2026-12-30T15:16:31.084477+00:00",
+            "updated_at": "2026-12-30T15:16:31.084477+00:00",
+            "evidence": "Arquivo normalizado: zero escapes \\uXXXX, zero U+FFFD, compilacao e testes verdes.",
+            "markdown_sync": true
+          },
+          "T-009": {
+            "status": "done",
+            "started_at": "2026-12-30T15:16:31.084477+00:00",
+            "completed_at": "2026-12-30T15:16:31.084477+00:00",
+            "updated_at": "2026-12-30T15:16:31.084477+00:00",
+            "evidence": "Arquivo normalizado: zero escapes \\uXXXX, zero U+FFFD, compilacao e testes verdes.",
+            "markdown_sync": true
+          },
+          "T-010": {
+            "status": "done",
+            "started_at": "2026-12-30T15:16:31.084477+00:00",
+            "completed_at": "2026-12-30T15:16:31.084477+00:00",
+            "updated_at": "2026-12-30T15:16:31.084477+00:00",
+            "evidence": "Arquivo normalizado: zero escapes \\uXXXX, zero U+FFFD, compilacao e testes verdes.",
+            "markdown_sync": true
+          },
+          "T-011": {
+            "status": "done",
+            "started_at": "2026-12-30T15:16:31.084477+00:00",
+            "completed_at": "2026-12-30T15:16:31.084477+00:00",
+            "updated_at": "2026-12-30T15:16:31.084477+00:00",
+            "evidence": "Arquivo normalizado: zero escapes \\uXXXX, zero U+FFFD, compilacao e testes verdes.",
+            "markdown_sync": true
+          },
+          "T-012": {
+            "status": "done",
+            "started_at": "2026-12-30T15:16:31.084477+00:00",
+            "completed_at": "2026-12-30T15:16:31.084477+00:00",
+            "updated_at": "2026-12-30T15:16:31.084477+00:00",
+            "evidence": "Arquivo normalizado: zero escapes \\uXXXX, zero U+FFFD, compilacao e testes verdes.",
+            "markdown_sync": true
+          },
+          "T-013": {
+            "status": "done",
+            "started_at": "2026-12-30T15:16:31.084477+00:00",
+            "completed_at": "2026-12-30T15:16:31.084477+00:00",
+            "updated_at": "2026-12-30T15:16:31.084477+00:00",
+            "evidence": "Arquivo normalizado: zero escapes \\uXXXX, zero U+FFFD, compilacao e testes verdes.",
+            "markdown_sync": true
+          },
+          "T-014": {
+            "status": "done",
+            "started_at": "2026-12-30T15:18:25.265757+00:00",
+            "completed_at": "2026-12-30T15:18:25.265757+00:00",
+            "updated_at": "2026-12-30T15:18:25.265757+00:00",
+            "evidence": "Criado scripts/validate_source_encoding.py e scripts/test_validate_source_encoding.py. 10 testes de unidade passam. Execução no repositório: zero violações, código de saída 0.",
+            "markdown_sync": true
+          }
+        },
+        "archive_approval": null,
+        "archived_at": null
+      },
+      "reduce-boilerplate-with-lombok": {
+        "tasks": {
+          "T-001": {
+            "status": "pending",
+            "started_at": null,
+            "completed_at": null,
+            "updated_at": "2026-12-30T14:38:12Z",
+            "evidence": "",
+            "markdown_sync": true
+          },
+          "T-002": {
+            "status": "pending",
+            "started_at": null,
+            "completed_at": null,
+            "updated_at": "2026-12-30T14:38:12Z",
+            "evidence": "",
+            "markdown_sync": true
+          },
+          "T-003": {
+            "status": "pending",
+            "started_at": null,
+            "completed_at": null,
+            "updated_at": "2026-12-30T14:38:12Z",
+            "evidence": "",
+            "markdown_sync": true
+          },
+          "T-004": {
+            "status": "pending",
+            "started_at": null,
+            "completed_at": null,
+            "updated_at": "2026-12-30T14:38:12Z",
+            "evidence": "",
+            "markdown_sync": true
+          },
+          "T-005": {
+            "status": "pending",
+            "started_at": null,
+            "completed_at": null,
+            "updated_at": "2026-12-30T14:38:12Z",
+            "evidence": "",
+            "markdown_sync": true
+          },
+          "T-006": {
+            "status": "pending",
+            "started_at": null,
+            "completed_at": null,
+            "updated_at": "2026-12-30T14:38:12Z",
+            "evidence": "",
+            "markdown_sync": true
+          },
+          "T-007": {
+            "status": "pending",
+            "started_at": null,
+            "completed_at": null,
+            "updated_at": "2026-12-30T14:38:12Z",
+            "evidence": "",
+            "markdown_sync": true
+          },
+          "T-010": {
+            "status": "pending",
+            "started_at": null,
+            "completed_at": null,
+            "updated_at": "2026-12-30T14:38:12Z",
+            "evidence": "",
+            "markdown_sync": true
+          },
+          "T-011": {
+            "status": "pending",
+            "started_at": null,
+            "completed_at": null,
+            "updated_at": "2026-12-30T14:38:12Z",
+            "evidence": "",
+            "markdown_sync": true
+          },
+          "T-012": {
+            "status": "pending",
+            "started_at": null,
+            "completed_at": null,
+            "updated_at": "2026-12-30T14:38:12Z",
+            "evidence": "",
+            "markdown_sync": true
+          },
+          "T-013": {
+            "status": "pending",
+            "started_at": null,
+            "completed_at": null,
+            "updated_at": "2026-12-30T14:38:12Z",
+            "evidence": "",
+            "markdown_sync": true
+          },
+          "T-014": {
+            "status": "pending",
+            "started_at": null,
+            "completed_at": null,
+            "updated_at": "2026-12-30T14:38:12Z",
+            "evidence": "",
+            "markdown_sync": true
+          },
+          "T-015": {
+            "status": "pending",
+            "started_at": null,
+            "completed_at": null,
+            "updated_at": "2026-12-30T14:38:12Z",
+            "evidence": "",
+            "markdown_sync": true
+          },
+          "T-016": {
+            "status": "pending",
+            "started_at": null,
+            "completed_at": null,
+            "updated_at": "2026-12-30T14:38:12Z",
+            "evidence": "",
+            "markdown_sync": true
+          }
+        },
+        "archive_approval": {
+          "status": "not_requested"
+        },
+        "blast_radius_gates": {
+          "classification": "HARD",
+          "reasons": [
+            "Root invariant: TSID",
+            "Root invariant: ADR-\\d{3}",
+            "Root invariant: state\\.json",
+            "Security/Auth: JWT",
+            "Security/Auth: JwtToken",
+            "Security/Auth: authentication",
+            "Security/Auth: SecurityContext"
+          ],
+          "affected_components": [
+            "ADR-\\d{3}",
+            "JWT",
+            "SecurityContext",
+            "state\\.json",
+            "authentication",
+            "TSID",
+            "JwtToken"
+          ],
+          "confidence": 0.9,
+          "classified_at": "2026-12-30T14:38:17Z",
+          "classified_by": "blast_radius.py",
+          "approval": {
+            "approved": false,
+            "status": "pending",
+            "timestamp": "2026-12-30T14:38:17Z",
+            "rationale": "Change criada para planejamento; classificação HARD exige aprovação humana explícita antes da implementação e do arquivamento."
+          }
+        }
+      },
+      "standardize-transaction-annotations": {
+        "tasks": {
+          "T-001": {
+            "status": "pending",
+            "started_at": null,
+            "completed_at": null,
+            "updated_at": "2026-12-30T15:02:38Z",
+            "evidence": "",
+            "markdown_sync": true
+          },
+          "T-002": {
+            "status": "pending",
+            "started_at": null,
+            "completed_at": null,
+            "updated_at": "2026-12-30T15:02:38Z",
+            "evidence": "",
+            "markdown_sync": true
+          },
+          "T-003": {
+            "status": "pending",
+            "started_at": null,
+            "completed_at": null,
+            "updated_at": "2026-12-30T15:02:38Z",
+            "evidence": "",
+            "markdown_sync": true
+          },
+          "T-004": {
+            "status": "pending",
+            "started_at": null,
+            "completed_at": null,
+            "updated_at": "2026-12-30T15:02:38Z",
+            "evidence": "",
+            "markdown_sync": true
+          },
+          "T-005": {
+            "status": "pending",
+            "started_at": null,
+            "completed_at": null,
+            "updated_at": "2026-12-30T15:02:38Z",
+            "evidence": "",
+            "markdown_sync": true
+          },
+          "T-006": {
+            "status": "pending",
+            "started_at": null,
+            "completed_at": null,
+            "updated_at": "2026-12-30T15:02:38Z",
+            "evidence": "",
+            "markdown_sync": true
+          },
+          "T-007": {
+            "status": "pending",
+            "started_at": null,
+            "completed_at": null,
+            "updated_at": "2026-12-30T15:02:38Z",
+            "evidence": "",
+            "markdown_sync": true
+          },
+          "T-008": {
+            "status": "pending",
+            "started_at": null,
+            "completed_at": null,
+            "updated_at": "2026-12-30T15:02:38Z",
+            "evidence": "",
+            "markdown_sync": true
+          },
+          "T-009": {
+            "status": "pending",
+            "started_at": null,
+            "completed_at": null,
+            "updated_at": "2026-12-30T15:02:38Z",
+            "evidence": "",
+            "markdown_sync": true
+          }
+        },
+        "archive_approval": {
+          "status": "not_requested"
+        },
+        "blast_radius_gates": {
+          "classification": "HARD",
+          "reasons": [
+            "Root invariant: ADR-\\d{3}",
+            "Root invariant: state\\.json",
+            "Security/Auth: JWT",
+            "Security/Auth: JwtToken"
+          ],
+          "affected_components": [
+            "JWT",
+            "JwtToken",
+            "state\\.json",
+            "ADR-\\d{3}"
+          ],
+          "confidence": 0.9,
+          "classified_at": "2026-12-30T15:02:41Z",
+          "classified_by": "blast_radius.py",
+          "approval": {
+            "approved": false,
+            "status": "pending",
+            "timestamp": "2026-12-30T15:02:41Z",
             "rationale": "Change criada para planejamento; classificação HARD exige aprovação humana explícita antes da implementação e do arquivamento."
           }
         }

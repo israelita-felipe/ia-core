@@ -15,17 +15,17 @@ import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
 
 /**
- * Utilit\u00e1rio est\u00e1tico centralizado para opera\u00e7\u00f5es comuns de JWT (JJWT).
+ * Utilitário estático centralizado para operações comuns de JWT (JJWT).
  * <p>
- * Fornece m\u00e9todos est\u00e1ticos para constru\u00e7\u00e3o de {@link SecretKey},
- * extra\u00e7\u00e3o de claims (subject, claim gen\u00e9rica, expira\u00e7\u00e3o),
- * valida\u00e7\u00e3o de assinatura e verifica\u00e7\u00e3o de expira\u00e7\u00e3o de tokens JWT.
+ * Fornece métodos estáticos para construção de {@link SecretKey},
+ * extração de claims (subject, claim genérica, expiração),
+ * validação de assinatura e verificação de expiração de tokens JWT.
  * <p>
- * Esta classe n\u00e3o tem depend\u00eancia do Spring: construtor privado e todos
- * os m\u00e9todos s\u00e3o est\u00e1ticos p\u00fablicos, podendo ser usada por qualquer
- * camada (model, service, view, rest) sem acoplamento ao cont\u00eainer.
+ * Esta classe não tem dependência do Spring: construtor privado e todos
+ * os métodos são estáticos públicos, podendo ser usada por qualquer
+ * camada (model, service, view, rest) sem acoplamento ao contêiner.
  *
- * @author Israel Ara\u00fajo
+ * @author Israel Araújo
  * @since 1.0
  */
 public final class JwtUtil {
@@ -41,7 +41,7 @@ public final class JwtUtil {
     public static final String JWT_SECRET_ENV = "JWT_SECRET";
 
     private JwtUtil() {
-        // Classe utilit\u00e1ria - construtor privado para prevenir instancia\u00e7\u00e3o
+        // Classe utilitária - construtor privado para prevenir instanciação
     }
 
     // -----------------------------------------------------------------------
@@ -129,31 +129,31 @@ public final class JwtUtil {
     }
 
     /**
-     * Constr\u00f2i uma {@link SecretKey} a partir de um segredo em Base64.
+     * Constrói uma {@link SecretKey} a partir de um segredo em Base64.
      * <p>
-     * O segredo deve decodificar para ao menos 32 bytes (256 bits), m\u00ednimo
+     * O segredo deve decodificar para ao menos 32 bytes (256 bits), mínimo
      * exigido pelo algoritmo HS256 do JJWT.
      *
      * @param base64Secret segredo JWT codificado em Base64
      * @return {@link SecretKey} gerada a partir do segredo decodificado
      * @throws IllegalArgumentException se o segredo for nulo, estiver em branco
-     *                                  ou n\u00e3o for Base64 v\u00e1lido
+     *                                  ou não for Base64 válido
      * @since 1.0
      */
     public static SecretKey buildSecretKey(String base64Secret) {
         if (base64Secret == null || base64Secret.isBlank()) {
-            throw new IllegalArgumentException("Segredo JWT n\u00e3o pode ser nulo ou em branco");
+            throw new IllegalArgumentException("Segredo JWT não pode ser nulo ou em branco");
         }
         byte[] bytes = Decoders.BASE64.decode(base64Secret);
         return Keys.hmacShaKeyFor(bytes);
     }
 
     /**
-     * Extrai o subject (c\u00f3digo do usu\u00e1rio) de um token JWT.
+     * Extrai o subject (código do usuário) de um token JWT.
      *
      * @param token token JWT
-     * @param key   chave secreta para verifica\u00e7\u00e3o de assinatura
-     * @return subject do token, ou null se n\u00e3o puder ser extra\u00eddo
+     * @param key   chave secreta para verificação de assinatura
+     * @return subject do token, ou null se não puder ser extraído
      * @since 1.0
      */
     public static String extractSubject(String token, SecretKey key) {
@@ -177,10 +177,10 @@ public final class JwtUtil {
      *
      * @param <T>        tipo da claim
      * @param token      token JWT
-     * @param key        chave secreta para verifica\u00e7\u00e3o de assinatura
-     * @param claimName  nome da claim a ser extra\u00edda
+     * @param key        chave secreta para verificação de assinatura
+     * @param claimName  nome da claim a ser extraída
      * @param claimType  classe do tipo da claim
-     * @return valor da claim, ou null se n\u00e3o puder ser extra\u00eddo
+     * @return valor da claim, ou null se não puder ser extraído
      * @since 1.0
      */
     public static <T> T extractClaim(String token, SecretKey key, String claimName, Class<T> claimType) {
@@ -203,12 +203,12 @@ public final class JwtUtil {
      * Valida a assinatura de um token JWT.
      * <p>
      * Retorna {@code true} se o token estiver assinado com a chave fornecida,
-     * {@code false} caso a assinatura seja inv\u00e1la, o token esteja malformado,
-     * expirado, n\u00e3o suportado ou qualquer outra exce\u00e7\u00e3o JWT ocorrer.
+     * {@code false} caso a assinatura seja invála, o token esteja malformado,
+     * expirado, não suportado ou qualquer outra exceção JWT ocorrer.
      *
      * @param token token JWT
-     * @param key   chave secreta para verifica\u00e7\u00e3o de assinatura
-     * @return {@code true} se a assinatura for v\u00e1lida, {@code false} caso contr\u00e1rio
+     * @param key   chave secreta para verificação de assinatura
+     * @return {@code true} se a assinatura for válida, {@code false} caso contrário
      * @since 1.0
      */
     public static boolean validateSignature(String token, SecretKey key) {
@@ -222,34 +222,34 @@ public final class JwtUtil {
                 .parseSignedClaims(token);
             return true;
         } catch (SignatureException e) {
-            // Assinatura inv\u00e1lida
+            // Assinatura inválida
             return false;
         } catch (MalformedJwtException e) {
             // Token malformado
             return false;
         } catch (ExpiredJwtException e) {
-            // Token expirado (assinatura v\u00e1lida, mas expirado)
+            // Token expirado (assinatura válida, mas expirado)
             return false;
         } catch (UnsupportedJwtException e) {
-            // Token n\u00e3o suportado
+            // Token não suportado
             return false;
         } catch (io.jsonwebtoken.JwtException e) {
-            // Outras exce\u00e7\u00f5es JWT
+            // Outras exceções JWT
             return false;
         }
     }
 
     /**
-     * Extrai a data de expira\u00e7\u00e3o de um token JWT.
+     * Extrai a data de expiração de um token JWT.
      * <p>
-     * Retorna o timestamp de expira\u00e7\u00e3o em milissegundos. Se o token est\u00e1
-     * expirado, retorna a data de expira\u00e7\u00e3o mesmo assim (extra\u00edda
-     * da exce\u00e7\u00e3o {@link ExpiredJwtException}). Retorna -1 se n\u00e3o
-     * conseguir extrair a expira\u00e7\u00e3o.
+     * Retorna o timestamp de expiração em milissegundos. Se o token está
+     * expirado, retorna a data de expiração mesmo assim (extraída
+     * da exceção {@link ExpiredJwtException}). Retorna -1 se não
+     * conseguir extrair a expiração.
      *
      * @param token token JWT
-     * @param key   chave secreta para verifica\u00e7\u00e3o de assinatura
-     * @return timestamp de expira\u00e7\u00e3o em ms, ou -1 em caso de erro
+     * @param key   chave secreta para verificação de assinatura
+     * @return timestamp de expiração em ms, ou -1 em caso de erro
      * @since 1.0
      */
     public static long extractExpiration(String token, SecretKey key) {
@@ -265,7 +265,7 @@ public final class JwtUtil {
             java.util.Date expiration = claims.getExpiration();
             return expiration != null ? expiration.getTime() : -1;
         } catch (ExpiredJwtException e) {
-            // Token expirado - retorna a data de expira\u00e7\u00e3o mesmo assim
+            // Token expirado - retorna a data de expiração mesmo assim
             java.util.Date expiration = e.getClaims().getExpiration();
             return expiration != null ? expiration.getTime() : -1;
         } catch (JwtException | IllegalArgumentException e) {
@@ -274,15 +274,15 @@ public final class JwtUtil {
     }
 
     /**
-     * Verifica se um token JWT est\u00e1 expirado.
+     * Verifica se um token JWT está expirado.
      * <p>
-     * Retorna {@code true} se o token est\u00e1 expirado ou se n\u00e3o puder
-     * ser extra\u00eddo (erro de assinatura, token malformado, etc.).
+     * Retorna {@code true} se o token está expirado ou se não puder
+     * ser extraído (erro de assinatura, token malformado, etc.).
      *
      * @param token token JWT
-     * @param key   chave secreta para verifica\u00e7\u00e3o de assinatura
-     * @return {@code true} se o token est\u00e1 expirado ou inv\u00e1lido,
-     *         {@code false} se est\u00e1 v\u00e1lido e n\u00e3o expirado
+     * @param key   chave secreta para verificação de assinatura
+     * @return {@code true} se o token está expirado ou inválido,
+     *         {@code false} se está válido e não expirado
      * @since 1.0
      */
     public static boolean isTokenExpired(String token, SecretKey key) {
