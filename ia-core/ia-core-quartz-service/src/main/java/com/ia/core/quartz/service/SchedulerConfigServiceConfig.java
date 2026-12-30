@@ -4,7 +4,6 @@ import com.ia.core.quartz.model.scheduler.SchedulerConfig;
 import com.ia.core.quartz.service.model.scheduler.dto.SchedulerConfigDTO;
 import com.ia.core.security.service.CrudSecuredBaseService.CrudSecuredBaseServiceConfig;
 import com.ia.core.security.service.log.operation.LogOperationService;
-import com.ia.core.security.service.lgpd.LgpdAuditHandler;
 import com.ia.core.security.service.lgpd.AuditHandlerChain;
 import com.ia.core.security.service.lgpd.ContextBuilder;
 import com.ia.core.security.service.authorization.CoreAuthorizationManager;
@@ -53,15 +52,14 @@ public class SchedulerConfigServiceConfig
      * @param translator           tradutor para internacionalização
      * @param authorizationManager gerenciador de autorização
      * @param logOperationService  serviço de operação de log
-     * @param lgpdAuditHandler     handler LGPD para detecção de dados pessoais em DTOs
      * @param auditHandlerChain    cadeia de handlers de auditoria
      * @param contextBuilder       builder para criar contextos de auditoria
      * @param iServiceValidators   lista de validadores
      * @param eventPublisher       publicador de eventos de aplicação
      * @param quartzScheduler      scheduler Quartz
      */
-    public SchedulerConfigServiceConfig(SchedulerConfigRepositoryPort repository, Mapper<SchedulerConfig, SchedulerConfigDTO> mapper, SearchRequestMapper searchRequestMapper, Translator translator, CoreAuthorizationManager authorizationManager, LogOperationService logOperationService, LgpdAuditHandler lgpdAuditHandler, AuditHandlerChain auditHandlerChain, ContextBuilder contextBuilder, List<IServiceValidator<SchedulerConfigDTO>> iServiceValidators, ApplicationEventPublisher eventPublisher, Scheduler quartzScheduler) {
-        super(repository, mapper, searchRequestMapper, translator, authorizationManager, logOperationService, lgpdAuditHandler, auditHandlerChain, contextBuilder, iServiceValidators, eventPublisher);
+    public SchedulerConfigServiceConfig(SchedulerConfigRepositoryPort repository, Mapper<SchedulerConfig, SchedulerConfigDTO> mapper, SearchRequestMapper searchRequestMapper, Translator translator, CoreAuthorizationManager authorizationManager, LogOperationService logOperationService, AuditHandlerChain auditHandlerChain, ContextBuilder contextBuilder, List<IServiceValidator<SchedulerConfigDTO>> iServiceValidators, ApplicationEventPublisher eventPublisher, Scheduler quartzScheduler) {
+        super(repository, mapper, searchRequestMapper, translator, authorizationManager, logOperationService, auditHandlerChain, contextBuilder, iServiceValidators, eventPublisher);
         this.quartzScheduler = quartzScheduler;
     }
 
