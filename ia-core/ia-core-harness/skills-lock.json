@@ -49,6 +49,13 @@
       "source": "AI-Unified-Process/marketplace",
       "sourceType": "github"
     },
+    "java-junit": {
+      "commit": "ea868734db309b254d2aad21a2e6bc04b71f2304",
+      "computedHash": "53d2be39e3fe25b0d3b5f2aa5fee78689b8e1c63d31bb96150190d31429b60fd",
+      "skillPath": "skills/java-junit/SKILL.md",
+      "source": "github/awesome-copilot",
+      "sourceType": "github"
+    },
     "jooq-persistence": {
       "commit": "a382904a57f58e0710db5f62fcd6954141a18d39",
       "computedHash": "fc6b495a359644ff83cffdba849b460434fd3192532496b10d69f31270bf39fd",
@@ -105,6 +112,13 @@
       "source": "AI-Unified-Process/marketplace",
       "sourceType": "github"
     },
+    "spring-boot-testing": {
+      "commit": "ea868734db309b254d2aad21a2e6bc04b71f2304",
+      "computedHash": "00b15f274b55e37a903c037e9919c359c703d26a7f474017febde24025079c23",
+      "skillPath": "skills/spring-boot-testing/SKILL.md",
+      "source": "github/awesome-copilot",
+      "sourceType": "github"
+    },
     "spring-client": {
       "commit": "a382904a57f58e0710db5f62fcd6954141a18d39",
       "computedHash": "92657fe87a666a55529c8c83a1d67d33a95544f8f13a62b332071b6d9f1ddc8d",
@@ -152,6 +166,13 @@
       "computedHash": "cab5081a7a3a912dce3626cafe67cc7c3c8a3d6d2bfcc00ebd07d9d04b225bc5",
       "skillPath": "aiup-core/skills/stack/SKILL.md",
       "source": "AI-Unified-Process/marketplace",
+      "sourceType": "github"
+    },
+    "tdd": {
+      "commit": "558baad362af1352fb24c7998d758ba15ed8d581",
+      "computedHash": "bffd3030bb0bf970d839dbff3e643492a45932d2a33e61edc8f193f4f69159a1",
+      "skillPath": "skills/engineering/tdd/SKILL.md",
+      "source": "mattpocock/skills",
       "sourceType": "github"
     },
     "test-case": {

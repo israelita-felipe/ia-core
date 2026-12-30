@@ -1,0 +1,7 @@
+schema: spec-driven
+created: 2026-12-28
+goal: Exibir labels traduzidos dos campos auditados na view de detalhes do log de operação
+affected_areas:
+  - ia-core-security-service-model
+  - ia-core-security-view
+  - ia-core-harness

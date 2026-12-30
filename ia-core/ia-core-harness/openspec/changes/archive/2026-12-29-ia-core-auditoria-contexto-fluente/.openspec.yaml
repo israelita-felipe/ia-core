@@ -1,0 +1,8 @@
+schema: spec-driven
+created: 2026-12-28
+goal: Redesenhar ContextBuilder como interface fluente com create()/copy() (builder novo por contexto) e eliminar toda lógica de auditoria dos serviços (FindSecuredBaseService, ListSecuredBaseService, SaveSecuredBaseService, DeleteSecuredBaseService), que passam a apenas montar AuditContext e executar a AuditHandlerChain. resolveUserName/resolveUserCode são removidos do ContextBuilder; tudo é resolvido via UserDetailsConsumer. Leituras executam dois contextos (LogOperation com payload e LGPD sem payload).
+affected_areas:
+  - ia-core-security-service
+  - ia-core-rest
+  - ia-core-harness
+skip_specs: true

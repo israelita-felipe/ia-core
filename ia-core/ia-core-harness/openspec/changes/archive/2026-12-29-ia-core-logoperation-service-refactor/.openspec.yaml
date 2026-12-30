@@ -1,0 +1,8 @@
+schema: spec-driven
+created: 2026-12-28
+goal: Separar LogOperationService (persistência de LogOperationDTO) dos handlers de construção a partir de AuditContext, propagando sourceIp
+affected_areas:
+  - ia-core-security-service
+  - ia-core-security-service-model
+  - ia-core-harness
+skip_specs: true

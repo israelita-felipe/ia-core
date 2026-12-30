@@ -1,0 +1,9 @@
+schema: spec-driven
+created: 2026-12-28
+goal: Emitir certificado autoassinado EC P-256 no cadastro de usuário, armazená-lo criptografado conforme LGPD e assinar cada LogOperation com JWS encadeado para garantir integridade da trilha
+affected_areas:
+  - ia-core-security-model
+  - ia-core-security-service-model
+  - ia-core-security-service
+  - ia-core-security-view
+  - ia-core-harness

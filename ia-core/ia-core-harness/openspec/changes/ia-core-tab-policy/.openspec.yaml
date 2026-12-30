@@ -1,0 +1,7 @@
+schema: spec-driven
+created: 2026-12-28
+goal: Estabelecer política de título, rótulos semânticos e agrupamento por domínio para abas de formulários
+affected_areas:
+  - ia-core-view
+  - ia-core-security-view
+  - ia-core-harness

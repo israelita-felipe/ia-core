@@ -1,0 +1,8 @@
+schema: spec-driven
+created: 2026-12-28
+goal: Remover LgpdReadAuditSupport; o AuditContext (via ContextBuilder) passa a ser suficiente para o contexto de auditoria de leitura; a captura de IP via RequestContextHolder (tecnologia REST) sai do módulo service e passa a ser responsabilidade de uma implementação de ContextBuilder no módulo rest.
+affected_areas:
+  - ia-core-security-service
+  - ia-core-rest
+  - ia-core-harness
+skip_specs: true

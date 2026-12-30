@@ -1,5 +1,7 @@
 # RN-READ-AUDIT-EXIBICAO-Exibicao-Leituras-Auditoria
 
+ID: RN-READ-AUDIT-EXIBICAO
+
 ## Visao Geral
 
 Define que operacoes de leitura (READ) de DTOs anotados devem ser exibidas na pagina de auditoria do usuario no menu de segurança, ao lado das operacoes de gravacao (INSERT/UPDATE/DELETE) ja exibidas via LogOperation.
@@ -20,13 +22,13 @@ Define que operacoes de leitura (READ) de DTOs anotados devem ser exibidas na pa
 - **Severidade**: MEDIA
 - **Referencia CDU**: UC-077-Gerenciar-Auditoria-Acesso, UC-090-Consolidacao-Auditoria-LGPD
 
-## Criterios
+## Critérios
 
 - Existe serviço/caso de uso para buscar leituras de auditoria por usuario (`LgpdReadAuditUseCase.findReadByUserId`)
 - Existe endpoint REST `GET /audit/read/user/{userId}` para consultar leituras por usuario
 - A view de auditoria do usuario (`AuditOperationListViewModel`) carrega leituras junto com operacoes de gravacao
-- Leituras exibidas incluem: usuario, operacao (READ), dados afetados (ids/contagem), contexto de execucao, IP de origem, timestamp
-- Nao modifica `LogOperationHandler` (READ continua sem gravar trilha tecnica LogOperation)
+- Leituras exibidas incluem: usuario, operacao (READ), dados afetados (`dataAffected` = canonical name do DTO auditado), contexto de execucao (`getFunctionalityTypeName()` montado pelo servico), IP de origem e timestamp
+- Nao duplica a trilha tecnica: `LogOperationReadHandler`/`LogOperationListHandler` gravam READ com payload no contexto tecnico e `LgpdAuditReadHandler` grava o registro de conformidade LGPD no contexto sem payload (`newValue = null`), correlacionado pelo `logOperationId` propagado
 - Nao substitui `LogOperation` por `LgpdAuditAccess` (coexistência)
 - Projeto compila com `mvn -DskipTests compile` e testes de auditoria passam
 
@@ -42,13 +44,13 @@ Caso de uso `LgpdReadAuditUseCase` injeta `LgpdAuditAccessRepositoryPort`, busca
 - Classe: `com.ia.core.security.service.lgpd.port.LgpdAuditAccessRepositoryPort`
 - Classe: `com.ia.core.security.service.lgpd.LgpdAuditAccess`
 - Classe: `com.ia.core.security.view.log.operation.list.AuditOperationListViewModel`
-- Nivel de confianca: 🟡 INFERRED (baseado em analise de codigo existente; implementacao a ser validada)
+- Nivel de confianca: 🟢 CONFIRMED (baseado em analise de codigo existente)
 
 ## Metadados
 
 | Campo | Valor |
 |-------|-------|
 | Status | Approved |
-| Versao | 1.0 |
+| Versao | 1.1 |
 | Modulo | ia-core-security-service, ia-core-security-service-model, ia-core-security-view |
-| Linked OpenSpec change | ia-core-security-view-read-audit; lgpd-read-access-audit |
+| Linked OpenSpec change | ia-core-security-view-read-audit; lgpd-read-audit; ia-core-auditoria-contexto-fluente |

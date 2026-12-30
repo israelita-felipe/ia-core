@@ -13,74 +13,88 @@ UC-111 - Auditar Operacoes de Leitura no LogOperation
 RN-LOGOP-READ-001 - LogOperation grava operacoes de leitura
 
 ## Descricao
-Verificar que o `LogOperationHandler` grava `LogOperation` para operacoes de leitura (find/findAll), e que os services montam o `AuditContext` com `operationType=READ`.
+Verificar que os handlers de `LogOperation` gravam `LogOperation` para operacoes de leitura (find/findAll) quando ha payload no contexto, e que os services montam o `AuditContext` tecnico com `operationType=READ` usando builder novo, executando a cadeia tambem no contexto LGPD (`newValue = null`, `logOperationId` propagado).
 
 ## Pre-condicoes
 - Modulo `ia-core-security-service` compilado
-- `AuditHandlerChain` com `LogOperationHandler` e `LgpdAuditHandler` registrados
+- `AuditHandlerChain` com `LogOperationReadHandler`/`LogOperationListHandler` e `LgpdAuditReadHandler` registrados
 - `LogOperationService` funcional
 - DTOs de teste anotados com `@LgpdPersonalData` (opcional, para leitura)
 
 ## Dados de Teste
-- `LogOperationHandler` instanciado com `LogOperationService` mock
-- `AuditContext` com `operationType=READ`, `entityType="PessoaDTO"`, `entityId=1L`, `newValue` preenchido
-- `AuditContext` com `operationType=READ`, sem `newValue` (find sem resultado)
-- `FindSecuredBaseService` mock com repository retornando DTO
-- `ListSecuredBaseService` mock com repository retornando pagina
+- `LogOperationReadHandler` instanciado com `LogOperationService` mock
+- `AuditContext` com `operationType=READ`, `entityType` = canonical name do DTO, `entityId=1L`, `newValue` preenchido
+- `AuditContext` com `operationType=READ`, sem `newValue` (contexto LGPD de leitura)
+- `FindSecuredBaseService` com repository retornando DTO
+- `ListSecuredBaseService` com repository retornando pagina
+- `ContextBuilder` configurado com `UserDetailsConsumer` para `newContextBuilder()`
 
 ## Cenários de Teste
 
-### Cenario de Sucesso - LogOperationHandler grava READ com DTO
-**Dado** um `AuditContext` com `operationType=READ` e `newValue` preenchido
-**Quando** `LogOperationHandler.handle(context)` e executado
-**Então** `LogOperationService.log(context)` e chamado uma vez
-**E** o `LogOperationDTO` retornado tem `operation=READ`
+### Cenario de Sucesso - LogOperationReadHandler grava READ com DTO
+**Dado** um `AuditContext` com `operationType=READ`, `entityType` canonical do DTO e `newValue` preenchido
+**Quando** `LogOperationReadHandler.handle(context)` e executado
+**Então** `LogOperationService.logRead(dto)` e chamado uma vez
+**E** o `LogOperationDTO` retornado tem `operation=READ`, `type` = canonical name do DTO e `newValue` com o payload
 **E** `context.getLogOperationId()` e setado com o id do log gravado
 
-### Cenario de Sucesso - LogOperationHandler grava READ sem DTO
-**Dado** um `AuditContext` com `operationType=READ` e sem `newValue`
-**Quando** `LogOperationHandler.handle(context)` e executado
-**Então** `LogOperationService.log(context)` e chamado (ou log gravado sem payload)
+### Cenario de Sucesso - LogOperationReadHandler nao grava READ sem DTO
+**Dado** um `AuditContext` com `operationType=READ` e `newValue` nulo
+**Quando** `LogOperationReadHandler.handle(context)` e executado
+**Então** `LogOperationService.logRead` nao e chamado (sem payload, cadeia continua)
+
+### Cenario de Sucesso - LogOperationListHandler grava READ com pagina
+**Dado** um `AuditContext` com `operationType=READ`, `entityType` canonical do DTO e `newValue` = pagina
+**Quando** `LogOperationListHandler.handle(context)` e executado
+**Então** `LogOperationService.logRead(dto)` e chamado uma vez
+**E** `context.getLogOperationId()` e setado
 
 ### Cenario de Sucesso - Cadeia continua apos gravar READ
-**Dado** `AuditHandlerChain` com `LogOperationHandler` e um handler subsequente
-**Quando** `chain.execute(context)` com `operationType=READ`
-**Então** `LogOperationHandler` grava `LogOperation`
+**Dado** `AuditHandlerChain` com `LogOperationReadHandler` e um handler subsequente
+**Quando** `chain.execute(context)` com `operationType=READ` e payload
+**Então** `LogOperationReadHandler` grava `LogOperation`
 **E** o handler subsequente tambem e executado
 
-### Cenario de Sucesso - Find monta AuditContext READ
+### Cenario de Sucesso - Find monta AuditContext READ em dois contextos
 **Dado** `FindSecuredBaseService.find(id)` executado com resultado
-**Quando** o service monta o contexto de auditoria
-**Então** `AuditContext.operationType` e `READ`
-**E** `AuditContext.entityType` e o tipo do DTO
-**E** `AuditContext.entityId` e o id do registro
+**Quando** o service monta os contextos de auditoria
+**Então** o contexto tecnico tem `operationType=READ`, `entityType` canonical do DTO, `entityId=id` e `newValue=dto`
+**E** o contexto LGPD tem `operationType=READ`, `newValue=null`, mesmo `entityType` e `logOperationId` propagado do tecnico
 
-### Cenario de Sucesso - FindAll monta AuditContext READ
+### Cenario de Sucesso - FindAll monta AuditContext READ em dois contextos
 **Dado** `ListSecuredBaseService.findAll(request)` executado com pagina
-**Quando** o service monta o contexto de auditoria
-**Então** `AuditContext.operationType` e `READ`
-**E** `AuditContext.entityType` e o tipo do DTO da pagina
+**Quando** o service monta os contextos de auditoria
+**Então** o contexto tecnico tem `operationType=READ`, `entityType` canonical do DTO (do primeiro item ou tipo generico) e `newValue=page`
+**E** o contexto LGPD tem `operationType=READ`, `newValue=null`, mesmo `entityType` e `logOperationId` propagado
+**E** ambos usam `executionContext = getFunctionalityTypeName()` e builders novos
+
+### Cenario de Sucesso - Falha na auditoria nao interrompe a leitura
+**Dado** que o handler de READ lanca excecao
+**Quando** o service executa `find`/`findAll`
+**Então** `BaseSecuredService.audit` registra o erro em log
+**E** o resultado da leitura e retornado normalmente
 
 ## Validacoes Esperadas
-- [ ] `LogOperationHandler` grava `LogOperation` para `READ` (RN-LOGOP-READ-001)
+- [ ] `LogOperationReadHandler`/`LogOperationListHandler` gravam `LogOperation` para `READ` somente com payload (RN-LOGOP-READ-001)
 - [ ] `LogOperationDTO.operation` e `READ` para operacoes de leitura (RN-LOGOP-READ-001)
 - [ ] `logOperationId` correlacionado no contexto apos gravar READ (RN-LOGOP-READ-001)
-- [ ] `FindSecuredBaseService.find()` monta `AuditContext` com `operationType=READ` (RN-LOGOP-READ-001)
-- [ ] `ListSecuredBaseService.findAll()` monta `AuditContext` com `operationType=READ` (RN-LOGOP-READ-001)
-- [ ] `LogOperationService.log()` lida com `READ` sem `oldValue` (RN-LOGOP-READ-001)
-- [ ] Auditoria de conformidade LGPD (`LgpdAuditHandler`) continua inalterada (RN-LOGOP-READ-001)
+- [ ] `FindSecuredBaseService.find()` monta contexto tecnico `operationType=READ` com `newValue=dto` (RN-LOGOP-READ-001)
+- [ ] `ListSecuredBaseService.findAll()` monta contexto tecnico `operationType=READ` com `newValue=page` (RN-LOGOP-READ-001)
+- [ ] `entityType` dos contextos e o canonical name do DTO (RN-LOGOP-READ-001)
+- [ ] `LogOperationService.logRead()` lida com `READ` sem `oldValue` (RN-LOGOP-READ-001)
+- [ ] Auditoria de conformidade LGPD (`LgpdAuditReadHandler`) continua correlacionada via segundo contexto (RN-LOGOP-READ-001)
 - [ ] Testes de unidade e integracao passam (RN-LOGOP-READ-001)
 
 ## Rastreabilidade
 Este caso de teste realiza o caso de uso **UC-111** e valida a regra de negocio **RN-LOGOP-READ-001**.
 
 ## Resultado Esperado
-Todos os cenarios passam, com `LogOperationHandler` gravando `LogOperation` para operacoes de leitura e os services montando o `AuditContext` de leitura.
+Todos os cenarios passam, com `LogOperationReadHandler`/`LogOperationListHandler` gravando `LogOperation` para operacoes de leitura com payload e os services montando os contextos tecnicos de leitura com builders novos.
 
 ## Metadados
 | Campo | Valor |
 |-------|-------|
 | Status | Approved |
-| Versao | 1.0 |
+| Versao | 1.1 |
 | Modulo | ia-core-security-service |
-| Linked OpenSpec change | ia-core-logoperation-read-audit |
+| Linked OpenSpec change | ia-core-logoperation-read-audit; ia-core-auditoria-contexto-fluente |

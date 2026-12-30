@@ -1,0 +1,18 @@
+schema: spec-driven
+created: 2026-12-29
+goal: Refatorar hierarquias *ServiceConfig e *ManagerConfig para Lombok SuperBuilder com hierarquia canônica top-level, validação no build e 8 fábricas Spring (26 beans), removendo construtores telescópicos, classes aninhadas duplicadas e @Component sem shims de compatibilidade
+affected_areas:
+  - ia-core-service
+  - ia-core-security-service
+  - ia-core-communication-service
+  - ia-core-communication-view
+  - ia-core-flyway-service
+  - ia-core-flyway-view
+  - ia-core-quartz-service
+  - ia-core-quartz-view
+  - ia-core-llm-view
+  - ia-core-view
+  - ia-core-security-view
+  - ia-core-rest
+  - ia-core-harness
+skip_specs: true
