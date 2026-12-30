@@ -1,14 +1,27 @@
 package com.ia.core.security.service.config;
 
 import com.ia.core.security.service.authentication.JwtCoreManager;
+import com.ia.core.security.service.authentication.event.TokenIssuedEventPublisher;
 import com.ia.core.security.model.user.User;
 import com.ia.core.security.service.authentication.AuthenticationService;
 import com.ia.core.security.service.authentication.CoreJwtAuthenticationService;
 import com.ia.core.security.service.functionality.DefaultFunctionalityManager;
+import com.ia.core.security.service.jwt.JwtTokenRecordRepository;
+import com.ia.core.security.service.jwt.JwtTokenRegistry;
+import com.ia.core.security.service.jwt.JwtTokenRegistryService;
+import com.ia.core.security.service.jwt.JwtTokenRevocationService;
+import com.ia.core.security.service.jwt.JwtTokenRotationService;
+import com.ia.core.security.service.jwt.JwtTokenValidationService;
+
+import com.ia.core.security.service.authentication.event.TokenIssuedEventListener;
+import com.ia.core.security.service.authentication.event.TokenRevokedEventListener;
+import com.ia.core.security.service.authentication.event.TokenIssuedEventListener;
+import com.ia.core.security.service.authentication.event.TokenRevokedEventListener;
 import com.ia.core.security.service.model.functionality.FunctionalityManager;
 import com.ia.core.security.service.model.functionality.FunctionalityMapper;
 import com.ia.core.security.service.model.functionality.HasFunctionality;
-import com.ia.core.security.service.lgpd.LgpdAuditHandler;
+import com.ia.core.security.service.lgpd.LgpdAuditSaveHandler;
+import com.ia.core.security.service.lgpd.LgpdAuditReadHandler;
 import com.ia.core.security.service.lgpd.LgpdAuditService;
 import com.ia.core.security.service.lgpd.LgpdReadAuditService;
 import com.ia.core.security.service.lgpd.AuditHandlerChain;
@@ -27,7 +40,10 @@ import com.ia.core.security.service.log.operation.LogOperationService;
 import com.ia.core.security.service.log.operation.UserDetailsConsumer;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+
 
 import java.util.Collection;
 
@@ -72,12 +88,18 @@ public abstract class CoreSecurityServiceConfiguration {
     }
 
     @Bean
-    LgpdAuditHandler lgpdAuditHandler(LgpdAuditService lgpdAuditService,
-                                      LgpdReadAuditService lgpdReadAuditService,
-                                      AuditHandlerChain auditHandlerChain) {
-        log.info("INICIALIZANDO LGPD AUDIT HANDLER");
-        // Auto-registra-se na cadeia ao ser construído (ver LgpdAuditHandler)
-        return new LgpdAuditHandler(lgpdAuditService, lgpdReadAuditService, auditHandlerChain);
+    LgpdAuditSaveHandler lgpdAuditSaveHandler(LgpdAuditService lgpdAuditService,
+                                              AuditHandlerChain auditHandlerChain) {
+        log.info("INICIALIZANDO LGPD AUDIT SAVE HANDLER");
+        return new LgpdAuditSaveHandler(lgpdAuditService, auditHandlerChain);
+    }
+
+    @Bean
+    LgpdAuditReadHandler lgpdAuditReadHandler(LgpdAuditService lgpdAuditService,
+                                              LgpdReadAuditService lgpdReadAuditService,
+                                              AuditHandlerChain auditHandlerChain) {
+        log.info("INICIALIZANDO LGPD AUDIT READ HANDLER");
+        return new LgpdAuditReadHandler(lgpdAuditService, lgpdReadAuditService, auditHandlerChain);
     }
 
     @Bean
@@ -136,4 +158,65 @@ public abstract class CoreSecurityServiceConfiguration {
      *         fallback baseado em {@code SecurityContextHolder}
      */
     protected abstract UserDetailsConsumer userDetailsConsumer();
+
+    // -----------------------------------------------------------------------
+    // Beans do change token-storage-management
+    // -----------------------------------------------------------------------
+
+    /**
+     * Registro de tokens JWT (contrato), implementado por
+     * {@link JwtTokenRegistryService}.
+     */
+    @Bean
+    JwtTokenRegistry jwtTokenRegistry(JwtTokenRecordRepository repository) {
+        log.info("REGISTRANDO JWT TOKEN REGISTRY");
+        return new JwtTokenRegistryService(repository);
+    }
+
+    /**
+     * Serviço de revogação de tokens JWT.
+     */
+    @Bean
+    JwtTokenRevocationService jwtTokenRevocationService(JwtTokenRegistry registry,
+                                                        ApplicationEventPublisher eventPublisher) {
+        log.info("REGISTRANDO JWT TOKEN REVOCATION SERVICE");
+        return new JwtTokenRevocationService(registry, eventPublisher);
+    }
+
+    /**
+     * Publicador de eventos de token emitido.
+     */
+    @Bean
+    TokenIssuedEventPublisher tokenIssuedEventPublisher(ApplicationEventPublisher eventPublisher) {
+        log.info("REGISTRANDO TOKEN ISSUED EVENT PUBLISHER");
+        return new TokenIssuedEventPublisher(eventPublisher);
+    }
+
+    /**
+     * Listener que persiste o registro do token ap\u00f3s a emissão.
+     */
+    @Bean
+    TokenIssuedEventListener tokenIssuedEventListener(JwtTokenRegistry registry) {
+        log.info("REGISTRANDO TOKEN ISSUED EVENT LISTENER");
+        return new TokenIssuedEventListener(registry);
+    }
+
+    /**
+     * Listener que invalida o cache e audita a revogação de token.
+     */
+    @Bean
+    TokenRevokedEventListener tokenRevokedEventListener(JwtTokenValidationService validationService) {
+        log.info("REGISTRANDO TOKEN REVOKED EVENT LISTENER");
+        return new TokenRevokedEventListener(validationService);
+    }
+
+    /**
+     * Servico de rotacao de tokens JWT.
+     */
+    @Bean
+    JwtTokenRotationService jwtTokenRotationService(JwtTokenRegistry registry,
+                                                    ApplicationEventPublisher eventPublisher) {
+        log.info("REGISTRANDO JWT TOKEN ROTATION SERVICE");
+        return new JwtTokenRotationService(registry, eventPublisher);
+    }
 }

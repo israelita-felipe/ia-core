@@ -72,6 +72,12 @@
 			<groupId>com.google.code.gson</groupId>
 			<artifactId>gson</artifactId>
 		</dependency>
+		<!-- Cache local (Caffeine) para validação offline de tokens JWT
+		     (change token-storage-management). Versão gerenciada pelo Spring Boot. -->
+		<dependency>
+			<groupId>com.github.ben-manes.caffeine</groupId>
+			<artifactId>caffeine</artifactId>
+		</dependency>
 		<!-- Spring AI for @Tool annotations -->
 		<dependency>
 			<groupId>org.springframework.ai</groupId>
