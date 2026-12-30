@@ -8,6 +8,8 @@ import com.ia.core.service.repository.BaseEntityRepository;
 import com.ia.core.resilience4j.annotation.Resilient;
 import com.ia.core.resilience4j.profile.ResilienceProfile;
 
+import java.io.Serializable;
+
 /**
  * Interface que deleta um {@link BaseEntity} por meio de um
  * {@link BaseEntityRepository}
@@ -23,7 +25,7 @@ import com.ia.core.resilience4j.profile.ResilienceProfile;
  * @param <T> {@link BaseEntity}
  * @param <D> {@link DTO}
  */
-public interface DeleteBaseService<T extends BaseEntity, D extends DTO<?>>
+public interface DeleteBaseService<T extends Serializable, D extends DTO<?>>
   extends BaseService<T, D> {
 
   /**
