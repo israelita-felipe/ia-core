@@ -31,6 +31,7 @@ import java.util.concurrent.CopyOnWriteArrayList;
 public final class JwtUtil {
     public static final String CLAIM_FUNCTIONALITIES_KEY = "claim.functionalities";
     public static final String CLAIM_USER_NAME_KEY = "claim.userName";
+    public static final String CLAIM_JTI_KEY = "jti";
 
     /**
      * Nome da variavel de ambiente que contem o segredo JWT.

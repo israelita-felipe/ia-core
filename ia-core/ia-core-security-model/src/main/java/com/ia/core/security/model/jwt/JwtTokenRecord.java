@@ -77,6 +77,12 @@ public class JwtTokenRecord extends BaseEntity implements Serializable {
     private String clientId;
 
     /**
+     * Tipo do token (ACCESS ou REFRESH).
+     */
+    @Column(name = "tipo", length = 20)
+    private String tipo;
+
+    /**
      * Issued At (claim "iat").
      */
     @Column(name = "iat", nullable = false)

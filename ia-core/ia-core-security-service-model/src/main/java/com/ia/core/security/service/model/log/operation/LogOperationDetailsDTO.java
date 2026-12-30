@@ -131,7 +131,8 @@ public class LogOperationDetailsDTO
                                                                                       getDiffOldValue()
                                                                                           .get(property),
                                                                                       getDiffNewValue()
-                                                                                          .get(property));
+                                                                                          .get(property),
+                                                                                      logOperation.getType());
       this.itens.add(logOperationItemDetailsDTO);
     });
   }

@@ -74,6 +74,74 @@ class LogOperationDetailsTest {
   }
 
   @Test
+  @DisplayName("Deve propagar entityType do log para itens de CREATE, UPDATE, DELETE e READ")
+  void devePropagarEntityTypeParaOsItens() {
+    String entityType = "com.ia.core.security.service.model.user.UserDTO";
+
+    LogOperationDTO create = LogOperationDTO.builder()
+        .userName("usuario")
+        .userCode("USR")
+        .type(entityType)
+        .valueId(1L)
+        .operation(OperationEnum.CREATE)
+        .newValue("{\"name\":\"João\",\"enabled\":true}")
+        .build();
+    LogOperationDTO update = LogOperationDTO.builder()
+        .userName("usuario")
+        .userCode("USR")
+        .type(entityType)
+        .valueId(1L)
+        .operation(OperationEnum.UPDATE)
+        .oldValue("{\"name\":\"João\"}")
+        .newValue("{\"name\":\"José\"}")
+        .build();
+    LogOperationDTO delete = LogOperationDTO.builder()
+        .userName("usuario")
+        .userCode("USR")
+        .type(entityType)
+        .valueId(1L)
+        .operation(OperationEnum.DELETE)
+        .oldValue("{\"name\":\"João\"}")
+        .build();
+    LogOperationDTO read = LogOperationDTO.builder()
+        .userName("usuario")
+        .userCode("USR")
+        .type(entityType)
+        .valueId(1L)
+        .operation(OperationEnum.READ)
+        .newValue("{\"name\":\"João\",\"email\":\"joao@example.com\"}")
+        .build();
+
+    for (LogOperationDTO operation : java.util.List.of(create, update, delete, read)) {
+      LogOperationDetailsDTO details = new LogOperationDetailsDTO(operation);
+      assertThat(details.getItens()).isNotEmpty();
+      assertThat(details.getItens())
+          .allMatch(item -> entityType.equals(item.getEntityType()));
+    }
+  }
+
+  @Test
+  @DisplayName("Deve preservar construtor de 3 argumentos, CAMPOS e clone com entityType")
+  void devePreservarConstrutorECampos() {
+    OperationItemDetailsDTO semEntityType = new OperationItemDetailsDTO("userName", "a", "b");
+    OperationItemDetailsDTO comEntityType = new OperationItemDetailsDTO(
+        "userName", "a", "b",
+        "com.ia.core.security.service.model.user.UserDTO");
+
+    assertThat(semEntityType.getProperty()).isEqualTo("userName");
+    assertThat(semEntityType.getOldValue()).isEqualTo("a");
+    assertThat(semEntityType.getNewValue()).isEqualTo("b");
+    assertThat(semEntityType.getEntityType()).isNull();
+    assertThat(comEntityType.getEntityType())
+        .isEqualTo("com.ia.core.security.service.model.user.UserDTO");
+    assertThat(OperationItemDetailsDTO.CAMPOS.ENTITY_TYPE).isEqualTo("entityType");
+    assertThat(comEntityType.cloneObject()).isEqualTo(comEntityType);
+    assertThat(comEntityType.cloneObject().getEntityType())
+        .isEqualTo(comEntityType.getEntityType());
+    assertThat(comEntityType.toString()).contains("entityType=");
+  }
+
+  @Test
   @DisplayName("Deve clonar detalhes")
   void deveClonarDetalhes() {
     LogOperationDTO operation = LogOperationDTO.builder()
