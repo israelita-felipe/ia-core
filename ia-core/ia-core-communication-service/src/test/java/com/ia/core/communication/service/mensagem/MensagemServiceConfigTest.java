@@ -11,7 +11,6 @@ import com.ia.core.communication.service.contatomensagem.ContatoMensagemMapper;
 import com.ia.core.security.service.authorization.CoreAuthorizationManager;
 import com.ia.core.security.service.lgpd.AuditHandlerChain;
 import com.ia.core.security.service.lgpd.ContextBuilder;
-import com.ia.core.security.service.lgpd.LgpdAuditHandler;
 import com.ia.core.security.service.log.operation.LogOperationService;
 import com.ia.core.service.mapper.Mapper;
 import com.ia.core.service.mapper.SearchRequestMapper;
@@ -47,7 +46,6 @@ class MensagemServiceConfigTest {
     private Translator translator;
     private CoreAuthorizationManager authorizationManager;
     private LogOperationService logOperationService;
-    private LgpdAuditHandler lgpdAuditHandler;
     private AuditHandlerChain auditHandlerChain;
     private ContextBuilder contextBuilder;
     private ApplicationEventPublisher eventPublisher;
@@ -69,7 +67,6 @@ class MensagemServiceConfigTest {
         translator = Mockito.mock(Translator.class);
         authorizationManager = Mockito.mock(CoreAuthorizationManager.class);
         logOperationService = Mockito.mock(LogOperationService.class);
-        lgpdAuditHandler = Mockito.mock(LgpdAuditHandler.class);
         auditHandlerChain = Mockito.mock(AuditHandlerChain.class);
         contextBuilder = Mockito.mock(ContextBuilder.class);
         eventPublisher = Mockito.mock(ApplicationEventPublisher.class);
@@ -84,7 +81,7 @@ class MensagemServiceConfigTest {
         MensagemServiceConfig config = new MensagemServiceConfig(
                 repository, mapper, searchRequestMapper, translator,
                 authorizationManager, logOperationService,
-                lgpdAuditHandler, auditHandlerChain, contextBuilder,
+                auditHandlerChain, contextBuilder,
                 Collections.singletonList(validator), eventPublisher,
                 estrategiaEnvioFactory, grupoContatoRepository,
                 contatoMensagemRepository, modeloMensagemRepository,
@@ -131,7 +128,6 @@ class MensagemServiceConfigTest {
             assertThat(result.getTranslator()).isEqualTo(translator);
             assertThat(result.getAuthorizationManager()).isEqualTo(authorizationManager);
             assertThat(result.getLogOperationService()).isEqualTo(logOperationService);
-            assertThat(result.getLgpdAuditHandler()).isEqualTo(lgpdAuditHandler);
             assertThat(result.getAuditHandlerChain()).isEqualTo(auditHandlerChain);
             assertThat(result.getContextBuilder()).isEqualTo(contextBuilder);
             assertThat(result.getValidators()).hasSize(1);

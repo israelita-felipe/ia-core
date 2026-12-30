@@ -6,7 +6,6 @@ import com.ia.core.communication.service.model.contatomensagem.dto.ContatoMensag
 import com.ia.core.security.service.authorization.CoreAuthorizationManager;
 import com.ia.core.security.service.lgpd.AuditHandlerChain;
 import com.ia.core.security.service.lgpd.ContextBuilder;
-import com.ia.core.security.service.lgpd.LgpdAuditHandler;
 import com.ia.core.security.service.log.operation.LogOperationService;
 import com.ia.core.service.mapper.Mapper;
 import com.ia.core.service.mapper.SearchRequestMapper;
@@ -48,8 +47,6 @@ class ContatoMensagemServiceTest {
   @Mock
   private LogOperationService logOperationService;
   @Mock
-  private LgpdAuditHandler lgpdAuditHandler;
-  @Mock
   private AuditHandlerChain auditHandlerChain;
   @Mock
   private ContextBuilder contextBuilder;
@@ -64,8 +61,7 @@ class ContatoMensagemServiceTest {
   @BeforeEach
   void setUp() {
     config = new ContatoMensagemServiceConfig(repository, mapper, searchRequestMapper,
-        translator, authorizationManager, logOperationService, lgpdAuditHandler,
-        auditHandlerChain, contextBuilder, List.of(validator), eventPublisher);
+        translator, authorizationManager, logOperationService, auditHandlerChain, contextBuilder, List.of(validator), eventPublisher);
     service = new ContatoMensagemService(config);
   }
 

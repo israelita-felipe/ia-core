@@ -20,7 +20,6 @@ import com.ia.core.communication.service.modelomensagem.port.ModeloMensagemRepos
 import com.ia.core.security.service.authorization.CoreAuthorizationManager;
 import com.ia.core.security.service.lgpd.AuditHandlerChain;
 import com.ia.core.security.service.lgpd.ContextBuilder;
-import com.ia.core.security.service.lgpd.LgpdAuditHandler;
 import com.ia.core.security.service.log.operation.LogOperationService;
 import com.ia.core.service.exception.ServiceException;
 import com.ia.core.service.mapper.Mapper;
@@ -71,8 +70,6 @@ class MensagemServiceEnvioTest {
   @Mock
   private LogOperationService logOperationService;
   @Mock
-  private LgpdAuditHandler lgpdAuditHandler;
-  @Mock
   private AuditHandlerChain auditHandlerChain;
   @Mock
   private ContextBuilder contextBuilder;
@@ -107,7 +104,7 @@ class MensagemServiceEnvioTest {
       GrupoContatoRepositoryPort grupoRepo, ModeloMensagemRepositoryPort modeloRepo,
       ContatoMensagemMapper contatoMapper, ProcessadorVariaveis processador) {
     return new MensagemServiceConfig(repository, mapper, searchRequestMapper, translator,
-        authorizationManager, logOperationService, lgpdAuditHandler, auditHandlerChain,
+        authorizationManager, logOperationService, auditHandlerChain,
         contextBuilder, List.of(validator), eventPublisher, factory, grupoRepo,
         contatoMensagemRepository, modeloRepo, processador, contatoMapper);
   }

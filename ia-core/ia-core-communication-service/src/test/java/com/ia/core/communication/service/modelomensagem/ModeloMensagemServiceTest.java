@@ -13,7 +13,6 @@ import com.ia.core.communication.service.model.modelomensagem.dto.ProcessadorVar
 import com.ia.core.security.service.authorization.CoreAuthorizationManager;
 import com.ia.core.security.service.lgpd.AuditHandlerChain;
 import com.ia.core.security.service.lgpd.ContextBuilder;
-import com.ia.core.security.service.lgpd.LgpdAuditHandler;
 import com.ia.core.security.service.log.operation.LogOperationService;
 import com.ia.core.service.exception.ServiceException;
 import com.ia.core.service.mapper.Mapper;
@@ -66,8 +65,6 @@ class ModeloMensagemServiceTest {
   @Mock
   private LogOperationService logOperationService;
   @Mock
-  private LgpdAuditHandler lgpdAuditHandler;
-  @Mock
   private AuditHandlerChain auditHandlerChain;
   @Mock
   private ContextBuilder contextBuilder;
@@ -110,7 +107,7 @@ class ModeloMensagemServiceTest {
   void setUp() {
     ModeloMensagemServiceConfig config = new ModeloMensagemServiceConfig(repository,
         mapper, searchRequestMapper, translator, authorizationManager,
-        logOperationService, lgpdAuditHandler, auditHandlerChain, contextBuilder,
+        logOperationService, auditHandlerChain, contextBuilder,
         List.of(validator), eventPublisher, mensagemService,
         contatoMensagemRepository, processadorVariaveis, contatoMensagemMapper);
     service = new TestModeloMensagemService(config);
