@@ -2,7 +2,7 @@
   "projeto": "ia-core",
   "versao": "1.0.0",
   "fase_atual": "code_review",
-  "ultima_atualizacao": "2026-12-30T15:18:25.265757+00:00",
+  "ultima_atualizacao": "2026-12-30T15:25:45.938237+00:00",
   "caminhos": {
     "raiz": "/home/israel/git/ia-core-apps/ia-core/ia-core-harness",
     "docs": "/home/israel/git/ia-core-apps/ia-core/ia-core-harness/docs",
@@ -235,6 +235,11 @@
       "fase": "implementar",
       "timestamp": "2026-12-30T15:18:25.265757+00:00",
       "descricao": "T-014 concluída: validador validate_source_encoding.py criado com 10 testes de unidade passando. Execução sobre o repositório retorna zero violações. Todas as 14 tasks da change fix-corrupted-unicode-characters concluídas."
+    },
+    {
+      "fase": "code_review",
+      "timestamp": "2026-12-30T15:25:45.938237+00:00",
+      "descricao": "Todas as 14 tasks da change fix-corrupted-unicode-characters concluídas. 11 arquivos Java normalizados (487 escapes removidos, 40 U+FFFD restaurados), validador preventivo criado com 10 testes passando, compilacao e 398 testes verdes em 5 modulos, openspec validate aprovado. Commit 1a51417e criado. Aguardando aprovacao do usuario para arquivamento."
     }
   ],
   "resumo": {
@@ -13094,118 +13099,119 @@
           "T-001": {
             "status": "done",
             "started_at": "2026-12-30T15:10:43.662778+00:00",
-            "completed_at": "2026-12-30T15:10:43.662778+00:00",
-            "updated_at": "2026-12-30T15:10:43.662778+00:00",
+            "completed_at": "2026-12-30T15:25:45.938237+00:00",
+            "updated_at": "2026-12-30T15:25:45.938237+00:00",
             "evidence": "Blast radius HARD classificado via scripts/blast_radius.py; aprovação humana explícita registrada; coordenação com change ativa refactor-token-management-controller confirmada.",
             "markdown_sync": true
           },
           "T-002": {
             "status": "done",
             "started_at": "2026-12-30T15:16:31.084477+00:00",
-            "completed_at": "2026-12-30T15:16:31.084477+00:00",
-            "updated_at": "2026-12-30T15:16:31.084477+00:00",
+            "completed_at": "2026-12-30T15:25:45.938237+00:00",
+            "updated_at": "2026-12-30T15:25:45.938237+00:00",
             "evidence": "Arquivo normalizado: zero escapes \\uXXXX, zero U+FFFD, compilacao e testes verdes.",
             "markdown_sync": true
           },
           "T-003": {
             "status": "done",
             "started_at": "2026-12-30T15:16:31.084477+00:00",
-            "completed_at": "2026-12-30T15:16:31.084477+00:00",
-            "updated_at": "2026-12-30T15:16:31.084477+00:00",
+            "completed_at": "2026-12-30T15:25:45.938237+00:00",
+            "updated_at": "2026-12-30T15:25:45.938237+00:00",
             "evidence": "Arquivo normalizado: zero escapes \\uXXXX, zero U+FFFD, compilacao e testes verdes.",
             "markdown_sync": true
           },
           "T-004": {
             "status": "done",
             "started_at": "2026-12-30T15:16:31.084477+00:00",
-            "completed_at": "2026-12-30T15:16:31.084477+00:00",
-            "updated_at": "2026-12-30T15:16:31.084477+00:00",
+            "completed_at": "2026-12-30T15:25:45.938237+00:00",
+            "updated_at": "2026-12-30T15:25:45.938237+00:00",
             "evidence": "Arquivo normalizado: zero escapes \\uXXXX, zero U+FFFD, compilacao e testes verdes.",
             "markdown_sync": true
           },
           "T-005": {
             "status": "done",
             "started_at": "2026-12-30T15:16:31.084477+00:00",
-            "completed_at": "2026-12-30T15:16:31.084477+00:00",
-            "updated_at": "2026-12-30T15:16:31.084477+00:00",
+            "completed_at": "2026-12-30T15:25:45.938237+00:00",
+            "updated_at": "2026-12-30T15:25:45.938237+00:00",
             "evidence": "Arquivo normalizado: zero escapes \\uXXXX, zero U+FFFD, compilacao e testes verdes.",
             "markdown_sync": true
           },
           "T-006": {
             "status": "done",
             "started_at": "2026-12-30T15:16:31.084477+00:00",
-            "completed_at": "2026-12-30T15:16:31.084477+00:00",
-            "updated_at": "2026-12-30T15:16:31.084477+00:00",
+            "completed_at": "2026-12-30T15:25:45.938237+00:00",
+            "updated_at": "2026-12-30T15:25:45.938237+00:00",
             "evidence": "Arquivo normalizado: zero escapes \\uXXXX, zero U+FFFD, compilacao e testes verdes.",
             "markdown_sync": true
           },
           "T-007": {
             "status": "done",
             "started_at": "2026-12-30T15:16:31.084477+00:00",
-            "completed_at": "2026-12-30T15:16:31.084477+00:00",
-            "updated_at": "2026-12-30T15:16:31.084477+00:00",
+            "completed_at": "2026-12-30T15:25:45.938237+00:00",
+            "updated_at": "2026-12-30T15:25:45.938237+00:00",
             "evidence": "Arquivo normalizado: zero escapes \\uXXXX, zero U+FFFD, compilacao e testes verdes.",
             "markdown_sync": true
           },
           "T-008": {
             "status": "done",
             "started_at": "2026-12-30T15:16:31.084477+00:00",
-            "completed_at": "2026-12-30T15:16:31.084477+00:00",
-            "updated_at": "2026-12-30T15:16:31.084477+00:00",
+            "completed_at": "2026-12-30T15:25:45.938237+00:00",
+            "updated_at": "2026-12-30T15:25:45.938237+00:00",
             "evidence": "Arquivo normalizado: zero escapes \\uXXXX, zero U+FFFD, compilacao e testes verdes.",
             "markdown_sync": true
           },
           "T-009": {
             "status": "done",
             "started_at": "2026-12-30T15:16:31.084477+00:00",
-            "completed_at": "2026-12-30T15:16:31.084477+00:00",
-            "updated_at": "2026-12-30T15:16:31.084477+00:00",
+            "completed_at": "2026-12-30T15:25:45.938237+00:00",
+            "updated_at": "2026-12-30T15:25:45.938237+00:00",
             "evidence": "Arquivo normalizado: zero escapes \\uXXXX, zero U+FFFD, compilacao e testes verdes.",
             "markdown_sync": true
           },
           "T-010": {
             "status": "done",
             "started_at": "2026-12-30T15:16:31.084477+00:00",
-            "completed_at": "2026-12-30T15:16:31.084477+00:00",
-            "updated_at": "2026-12-30T15:16:31.084477+00:00",
+            "completed_at": "2026-12-30T15:25:45.938237+00:00",
+            "updated_at": "2026-12-30T15:25:45.938237+00:00",
             "evidence": "Arquivo normalizado: zero escapes \\uXXXX, zero U+FFFD, compilacao e testes verdes.",
             "markdown_sync": true
           },
           "T-011": {
             "status": "done",
             "started_at": "2026-12-30T15:16:31.084477+00:00",
-            "completed_at": "2026-12-30T15:16:31.084477+00:00",
-            "updated_at": "2026-12-30T15:16:31.084477+00:00",
+            "completed_at": "2026-12-30T15:25:45.938237+00:00",
+            "updated_at": "2026-12-30T15:25:45.938237+00:00",
             "evidence": "Arquivo normalizado: zero escapes \\uXXXX, zero U+FFFD, compilacao e testes verdes.",
             "markdown_sync": true
           },
           "T-012": {
             "status": "done",
             "started_at": "2026-12-30T15:16:31.084477+00:00",
-            "completed_at": "2026-12-30T15:16:31.084477+00:00",
-            "updated_at": "2026-12-30T15:16:31.084477+00:00",
+            "completed_at": "2026-12-30T15:25:45.938237+00:00",
+            "updated_at": "2026-12-30T15:25:45.938237+00:00",
             "evidence": "Arquivo normalizado: zero escapes \\uXXXX, zero U+FFFD, compilacao e testes verdes.",
             "markdown_sync": true
           },
           "T-013": {
             "status": "done",
             "started_at": "2026-12-30T15:16:31.084477+00:00",
-            "completed_at": "2026-12-30T15:16:31.084477+00:00",
-            "updated_at": "2026-12-30T15:16:31.084477+00:00",
+            "completed_at": "2026-12-30T15:25:45.938237+00:00",
+            "updated_at": "2026-12-30T15:25:45.938237+00:00",
             "evidence": "Arquivo normalizado: zero escapes \\uXXXX, zero U+FFFD, compilacao e testes verdes.",
             "markdown_sync": true
           },
           "T-014": {
             "status": "done",
             "started_at": "2026-12-30T15:18:25.265757+00:00",
-            "completed_at": "2026-12-30T15:18:25.265757+00:00",
-            "updated_at": "2026-12-30T15:18:25.265757+00:00",
+            "completed_at": "2026-12-30T15:25:45.938237+00:00",
+            "updated_at": "2026-12-30T15:25:45.938237+00:00",
             "evidence": "Criado scripts/validate_source_encoding.py e scripts/test_validate_source_encoding.py. 10 testes de unidade passam. Execução no repositório: zero violações, código de saída 0.",
             "markdown_sync": true
           }
         },
         "archive_approval": null,
-        "archived_at": null
+        "archived_at": null,
+        "updated_at": "2026-12-30T15:25:45.938237+00:00"
       },
       "reduce-boilerplate-with-lombok": {
         "tasks": {
