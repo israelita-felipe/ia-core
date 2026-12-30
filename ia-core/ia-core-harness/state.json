@@ -876,8 +876,8 @@
   },
   "change_tracking": {
     "schema_version": 2,
-    "active_change": "fix-jwt-login-logout-flow",
-    "updated_at": "2026-12-30T22:08:31Z",
+    "active_change": "",
+    "updated_at": "2026-12-30T22:12:19Z",
     "changes": {
       "2026-12-05-gate-codificacao-metodologia": {
         "tasks": {
@@ -13649,7 +13649,9 @@
           }
         },
         "archive_approval": {
-          "status": "not_requested"
+          "status": "approved",
+          "updated_at": "2026-12-30T22:12:14Z",
+          "evidence": "Aprovação explícita do usuário: 'comite as mudanças atuais e arquive a change' (2026-12-30). Todas as 12 tasks done/sincronizadas; blast radius HARD aprovado; gates (validate_change_readiness, openspec validate) verdes; suites 420/147/632 + reactor BUILD SUCCESS."
         },
         "blast_radius_gates": {
           "classification": "HARD",
@@ -13665,7 +13667,8 @@
           ],
           "confidence": 0.9,
           "timestamp": "2026-12-30T18:26:31Z"
-        }
+        },
+        "archived_at": "2026-12-30T22:12:19Z"
       }
     }
   }
