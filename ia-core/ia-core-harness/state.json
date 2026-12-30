@@ -877,7 +877,7 @@
   "change_tracking": {
     "schema_version": 2,
     "active_change": "fix-corrupted-unicode-characters",
-    "updated_at": "2026-12-30T15:18:25.265757+00:00",
+    "updated_at": "2026-12-30T15:32:19.329270+00:00",
     "changes": {
       "2026-12-05-gate-codificacao-metodologia": {
         "tasks": {
@@ -13209,7 +13209,11 @@
             "markdown_sync": true
           }
         },
-        "archive_approval": null,
+        "archive_approval": {
+          "status": "approved",
+          "updated_at": "2026-12-30T15:32:19.329270+00:00",
+          "evidence": "Usuario autorizou arquivamento da change fix-corrupted-unicode-characters. Todas as 14 tasks concluídas, 398 testes aprovados em 5 modulos, openspec validate aprovado, validador preventivo criado com 10 testes passando, commit 1a51417e e 36291331 criados."
+        },
         "archived_at": null,
         "updated_at": "2026-12-30T15:25:45.938237+00:00"
       },
