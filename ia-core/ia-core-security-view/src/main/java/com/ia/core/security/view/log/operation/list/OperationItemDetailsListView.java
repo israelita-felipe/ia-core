@@ -2,6 +2,7 @@ package com.ia.core.security.view.log.operation.list;
 
 import com.ia.core.security.service.model.log.operation.LogOperationTranslator;
 import com.ia.core.security.service.model.log.operation.OperationItemDetailsDTO;
+import com.ia.core.security.view.utils.FieldTranslatorResolver;
 import com.ia.core.view.components.list.ListView;
 import com.ia.core.view.components.list.viewModel.IListViewModel;
 /**
@@ -27,7 +28,11 @@ public class OperationItemDetailsListView
   @Override
   protected void createColumns() {
     super.createColumns();
-    addColumn("property").setHeader($(LogOperationTranslator.PROPERTY));
+    addColumn(item -> FieldTranslatorResolver.resolve(item.getEntityType(),
+                                                      item.getProperty(),
+                                                      this::$))
+        .setKey(OperationItemDetailsDTO.CAMPOS.PROPERTY)
+        .setHeader($(LogOperationTranslator.PROPERTY));
     addColumn("oldValue").setHeader($(LogOperationTranslator.OLD_VALUE));
     addColumn("newValue").setHeader($(LogOperationTranslator.NEW_VALUE));
   }

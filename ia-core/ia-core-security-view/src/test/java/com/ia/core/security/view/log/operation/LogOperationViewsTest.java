@@ -3,6 +3,8 @@ package com.ia.core.security.view.log.operation;
 import com.ia.core.security.model.functionality.OperationEnum;
 import com.ia.core.security.service.model.log.operation.LogOperationDTO;
 import com.ia.core.security.service.model.log.operation.LogOperationDetailsDTO;
+import com.ia.core.security.service.model.log.operation.OperationItemDetailsDTO;
+import com.ia.core.security.service.model.user.UserDTO;
 import com.ia.core.security.view.log.operation.form.LogOperationDetailsFormView;
 import com.ia.core.security.view.log.operation.form.LogOperationDetailsFormViewModel;
 import com.ia.core.security.view.log.operation.form.LogOperationFormView;
@@ -18,7 +20,14 @@ import com.ia.core.security.view.log.operation.list.OperationItemDetailsListView
 import com.ia.core.security.view.log.operation.list.OperationItemDetailsListViewModelConfig;
 import com.ia.core.security.view.support.SecurityViewTestSupport;
 import com.ia.core.service.dto.request.SearchRequestDTO;
+import com.ia.core.view.translator.CoreViewTranslator;
 import com.ia.core.view.components.form.viewModel.FormViewModelConfig;
+import com.vaadin.flow.component.UI;
+import com.vaadin.flow.component.grid.Grid;
+import com.vaadin.flow.data.renderer.Rendering;
+import com.vaadin.flow.data.renderer.Renderer;
+import com.vaadin.flow.dom.Element;
+import com.vaadin.flow.internal.JacksonUtils;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -26,12 +35,16 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.data.domain.Page;
+import tools.jackson.databind.node.ObjectNode;
 
 import java.time.LocalDateTime;
+import java.util.Locale;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.lenient;
+import static org.mockito.Mockito.when;
 
 /**
  * Testes das views e view models de log de operações.
@@ -171,5 +184,54 @@ class LogOperationViewsTest extends SecurityViewTestSupport {
     addToUI(view);
 
     assertThat(view.getColumns()).hasSize(3);
+  }
+
+  @Test
+  @DisplayName("OperationItemDetailsListView traduz property pelo DTO de origem e mantém fallback")
+  void deveTraduzirPropertyNaOperationItemDetailsListView() {
+    CoreViewTranslator translator = new CoreViewTranslator("i18n/translations_security_service_model");
+    UI.getCurrent().setLocale(Locale.of("pt", "BR"));
+    when(i18nProvider.getTranslation(anyString(), any(Locale.class), any(Object[].class)))
+        .thenAnswer(invocation -> {
+          String key = invocation.getArgument(0);
+          Locale locale = invocation.getArgument(1);
+          return translator.getTranslation(key, locale);
+        });
+
+    OperationItemDetailsListViewModel viewModel = new OperationItemDetailsListViewModel(
+        new OperationItemDetailsListViewModelConfig(true));
+    OperationItemDetailsListView view = new OperationItemDetailsListView(viewModel);
+    addToUI(view);
+
+    OperationItemDetailsDTO translated = OperationItemDetailsDTO.builder()
+        .property(UserDTO.CAMPOS.USER_NAME)
+        .oldValue("antigo")
+        .newValue("novo")
+        .entityType(UserDTO.class.getCanonicalName())
+        .build();
+    OperationItemDetailsDTO fallback = OperationItemDetailsDTO.builder()
+        .property(UserDTO.CAMPOS.USER_NAME)
+        .oldValue("antigo")
+        .newValue("novo")
+        .entityType("User")
+        .build();
+
+    assertThat(view.getColumns()).hasSize(3);
+    assertThat(view.getColumnByKey(OperationItemDetailsDTO.CAMPOS.PROPERTY)).isNotNull();
+    assertThat(renderProperty(view, translated)).isEqualTo("Nome do usuário");
+    assertThat(renderProperty(view, fallback)).isEqualTo(UserDTO.CAMPOS.USER_NAME);
+  }
+
+  @SuppressWarnings("unchecked")
+  private String renderProperty(OperationItemDetailsListView view,
+                                OperationItemDetailsDTO item) {
+    Grid.Column<OperationItemDetailsDTO> column =
+        view.getColumnByKey(OperationItemDetailsDTO.CAMPOS.PROPERTY);
+    Renderer<OperationItemDetailsDTO> renderer = column.getRenderer();
+    Rendering<OperationItemDetailsDTO> rendering =
+        renderer.render(new Element("div"), null, "property-column");
+    ObjectNode node = JacksonUtils.createObjectNode();
+    rendering.getDataGenerator().orElseThrow().generateData(item, node);
+    return node.properties().iterator().next().getValue().asString();
   }
 }
