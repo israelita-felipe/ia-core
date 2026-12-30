@@ -1,6 +1,7 @@
 package com.ia.core.rest.filter;
 
 import com.ia.core.security.service.authentication.JwtCoreManager;
+import com.ia.core.security.model.exception.InvalidTokenException;
 import com.ia.core.security.service.exception.UserNotFountException;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
@@ -40,6 +41,10 @@ public class CoreJwtAuthenticationFilter
     throws UserNotFountException {
     String token = getTokenFromRequest(request);
     token = token ==null?getRefreshTokenFromRequest(request):token;
+    if (token != null && !jwtCoreManager.validateToken(token)) {
+      // Token revogado, expirado ou sem registro (fail-closed): rejeita 401.
+      throw new InvalidTokenException("Token revogado, expirado ou sem registro");
+    }
     UsernamePasswordAuthenticationToken userDetailsFromToken = getUserDetailsFromToken(token);
     userDetailsFromToken.setDetails(new WebAuthenticationDetails(request));
     return userDetailsFromToken;
