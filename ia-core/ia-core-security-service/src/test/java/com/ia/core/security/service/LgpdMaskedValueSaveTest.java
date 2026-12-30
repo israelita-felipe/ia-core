@@ -7,7 +7,6 @@ import com.ia.core.security.service.authorization.CoreAuthorizationManager;
 import com.ia.core.security.service.lgpd.AuditHandlerChain;
 import com.ia.core.security.service.lgpd.ContextBuilder;
 import com.ia.core.security.service.lgpd.DefaultContextBuilder;
-import com.ia.core.security.service.lgpd.LgpdAuditHandler;
 import com.ia.core.security.service.log.operation.LogOperationService;
 import com.ia.core.service.dto.entity.AbstractBaseEntityDTO;
 import com.ia.core.service.dto.request.SearchRequestDTO;
@@ -65,9 +64,6 @@ class LgpdMaskedValueSaveTest {
 
     @Mock
     private LogOperationService logOperationService;
-
-    @Mock
-    private LgpdAuditHandler lgpdAuditHandler;
 
     @Mock
     private AuditHandlerChain auditHandlerChain;
@@ -141,7 +137,6 @@ class LgpdMaskedValueSaveTest {
         lenient().when(config.getLogOperationService()).thenReturn(logOperationService);
         lenient().when(config.getAuditHandlerChain()).thenReturn(auditHandlerChain);
         lenient().when(config.getContextBuilder()).thenReturn(contextBuilder);
-        lenient().when(config.getLgpdAuditHandler()).thenReturn(lgpdAuditHandler);
         lenient().when(config.getValidators()).thenReturn(List.of());
 
         service = new TestableCrudSecuredService(config);

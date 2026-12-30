@@ -9,7 +9,8 @@ import com.ia.core.security.service.functionality.DefaultFunctionalityManager;
 import com.ia.core.security.service.lgpd.AuditContext;
 import com.ia.core.security.service.lgpd.AuditHandlerChain;
 import com.ia.core.security.service.lgpd.ContextBuilder;
-import com.ia.core.security.service.lgpd.LgpdAuditHandler;
+import com.ia.core.security.service.lgpd.LgpdAuditSaveHandler;
+import com.ia.core.security.service.lgpd.LgpdAuditReadHandler;
 import com.ia.core.security.service.lgpd.LgpdAuditService;
 import com.ia.core.security.service.lgpd.LgpdReadAuditService;
 import com.ia.core.security.service.lgpd.LogOperationDeleteHandler;
@@ -21,6 +22,7 @@ import com.ia.core.security.service.log.operation.UserDetailsConsumer;
 import com.ia.core.security.service.log.operation.UserDetailsKeys;
 import com.ia.core.security.service.model.functionality.FunctionalityManager;
 import com.ia.core.security.service.model.functionality.FunctionalityMapper;
+import com.ia.core.security.model.functionality.OperationEnum;
 import com.ia.core.security.service.model.user.UserDTO;
 import com.ia.core.security.service.privilege.port.PrivilegeRepositoryPort;
 import com.ia.core.security.service.user.port.UserRepositoryPort;
@@ -133,14 +135,16 @@ class CoreSecurityServiceConfigurationTest {
     }
 
     @Test
-    @DisplayName("lgpdAuditHandler se registra na cadeia")
-    void lgpdAuditHandler() {
+    @DisplayName("handlers LGPD de escrita e leitura se registram na cadeia")
+    void lgpdAuditHandlers() {
         AuditHandlerChain chain = configuration.auditHandlerChain();
 
-        LgpdAuditHandler handler = configuration.lgpdAuditHandler(
+        LgpdAuditSaveHandler saveHandler = configuration.lgpdAuditSaveHandler(
+            lgpdAuditService, chain);
+        LgpdAuditReadHandler readHandler = configuration.lgpdAuditReadHandler(
             lgpdAuditService, lgpdReadAuditService, chain);
 
-        assertThat(chain.getHandlers()).containsExactly(handler);
+        assertThat(chain.getHandlers()).containsExactly(saveHandler, readHandler);
     }
 
     @Test
@@ -186,10 +190,15 @@ class CoreSecurityServiceConfigurationTest {
     @Test
     @DisplayName("contextBuilder resolve os detalhes do usuário pelo consumidor configurado")
     void contextBuilder() {
-        ContextBuilder builder = configuration.contextBuilder();
+        ContextBuilder<TestDTO> builder = configuration.contextBuilder();
 
-        AuditContext<TestDTO> context = builder.newContext(
-            null, new TestDTO(), "Teste", 1L, () -> OperationType.INSERT);
+        AuditContext<TestDTO> context = builder
+            .oldValue(null)
+            .newValue(new TestDTO())
+            .entityType("Teste")
+            .entityId(1L)
+            .operation((OperationType) () -> "INSERT")
+            .build();
 
         assertThat(context.getUserDetails())
             .containsEntry(UserDetailsKeys.USER_CODE_PARAMETER, "COD")
@@ -199,7 +208,7 @@ class CoreSecurityServiceConfigurationTest {
     }
 
     @Test
-    @DisplayName("contextBuilder usa o fallback do SecurityContextHolder sem consumidor")
+    @DisplayName("contextBuilder sem consumidor: userName/userCode nulos")
     void contextBuilderSemConsumidor() {
         CoreSecurityServiceConfiguration semConsumidor =
             new CoreSecurityServiceConfiguration(securityConfigurationProvider) {
@@ -211,10 +220,15 @@ class CoreSecurityServiceConfigurationTest {
         org.springframework.security.core.context.SecurityContextHolder.clearContext();
 
         AuditContext<TestDTO> context = semConsumidor.contextBuilder()
-            .newContext(null, new TestDTO(), "Teste", 1L, () -> OperationType.INSERT);
+            .oldValue(null)
+            .newValue(new TestDTO())
+            .entityType("Teste")
+            .entityId(1L)
+            .operation((OperationType) () -> "INSERT")
+            .build();
 
-        assertThat(context.getUserCode()).isEqualTo("anonymous");
-        assertThat(context.getUserName()).isEqualTo("anonymous");
+        assertThat(context.getUserCode()).isNull();
+        assertThat(context.getUserName()).isNull();
     }
 
     @Test

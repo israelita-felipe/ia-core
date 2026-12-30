@@ -1,5 +1,7 @@
 package com.ia.core.security.service.authentication;
 
+import com.ia.core.security.service.authentication.event.TokenIssuedEventPublisher;
+import com.ia.core.security.service.jwt.JwtTokenValidationService;
 import com.ia.core.security.service.config.SecurityConfigurationProvider;
 import com.ia.core.security.service.config.SecurityProperties;
 import org.junit.jupiter.api.BeforeEach;
@@ -13,6 +15,7 @@ import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.mockito.Mockito.anyString;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
@@ -37,6 +40,7 @@ class JwtCoreManagerCoverageTest {
     }
 
     private JwtCoreManager manager;
+    private JwtTokenValidationService validationService;
 
     @BeforeEach
     void setUp() {
@@ -44,7 +48,10 @@ class JwtCoreManagerCoverageTest {
         properties.getJwt().setSecret(SECRET);
         SecurityConfigurationProvider provider = mock(SecurityConfigurationProvider.class);
         when(provider.getSecurityProperties()).thenReturn(properties);
-        manager = new JwtCoreManager(provider);
+        TokenIssuedEventPublisher publisher = mock(TokenIssuedEventPublisher.class);
+        validationService = mock(JwtTokenValidationService.class);
+        when(validationService.isValid(anyString())).thenReturn(true);
+        manager = new JwtCoreManager(provider, publisher, validationService);
     }
 
     @Test
@@ -102,7 +109,7 @@ class JwtCoreManagerCoverageTest {
         properties.getJwt().setSecret(Base64.getEncoder().encodeToString(outraChave));
         SecurityConfigurationProvider provider = mock(SecurityConfigurationProvider.class);
         when(provider.getSecurityProperties()).thenReturn(properties);
-        JwtCoreManager outroManager = new JwtCoreManager(provider);
+        JwtCoreManager outroManager = new JwtCoreManager(provider, mock(TokenIssuedEventPublisher.class), mock(JwtTokenValidationService.class));
 
         String token = outroManager.generateToken("usuario", "Nome", 60_000L, List.of());
 

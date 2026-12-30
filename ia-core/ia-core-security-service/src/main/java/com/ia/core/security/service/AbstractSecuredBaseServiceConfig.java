@@ -2,7 +2,6 @@ package com.ia.core.security.service;
 
 import com.ia.core.model.BaseEntity;
 import com.ia.core.security.service.authorization.CoreAuthorizationManager;
-import com.ia.core.security.service.lgpd.LgpdAuditHandler;
 import com.ia.core.security.service.lgpd.AuditHandlerChain;
 import com.ia.core.security.service.lgpd.ContextBuilder;
 import com.ia.core.security.service.log.operation.LogOperationService;
@@ -42,16 +41,6 @@ public class AbstractSecuredBaseServiceConfig<T extends Serializable, D extends 
     private final LogOperationService logOperationService;
 
     /**
-     * Handler LGPD para detecção automática de dados pessoais via anotações
-     * {@link com.ia.core.security.model.lgpd.annotations.LgpdPersonalData} e
-     * {@link com.ia.core.security.model.lgpd.annotations.LgpdLegalBasis} em DTOs.
-     * Usado para disparar gravação de {@link com.ia.core.security.model.lgpd.LgpdAuditAccess}
-     * quando uma operação de CRUD envolve tratamento de dado pessoal.
-     */
-    @Getter
-    private final LgpdAuditHandler lgpdAuditHandler;
-
-    /**
      * Cadeia de responsabilidade para handlers de auditoria (LogOperation + LGPD).
      */
     @Getter
@@ -74,7 +63,6 @@ public class AbstractSecuredBaseServiceConfig<T extends Serializable, D extends 
      * @param translator           Tradutor de mensagens
      * @param authorizationManager Gerenciador de autorização
      * @param logOperationService  Serviço de log de operações
-     * @param lgpdAuditHandler     Handler LGPD para detecção de dados pessoais em DTOs
      * @param auditHandlerChain    Cadeia de handlers de auditoria
      * @param contextBuilder       Builder para criar contextos de auditoria
      * @param eventPublisher       Publicador de eventos (opcional)
@@ -85,7 +73,6 @@ public class AbstractSecuredBaseServiceConfig<T extends Serializable, D extends 
                                             Translator translator,
                                             CoreAuthorizationManager authorizationManager,
                                             LogOperationService logOperationService,
-                                            LgpdAuditHandler lgpdAuditHandler,
                                             AuditHandlerChain auditHandlerChain,
                                             ContextBuilder contextBuilder,
                                             ApplicationEventPublisher eventPublisher) {
@@ -101,7 +88,6 @@ public class AbstractSecuredBaseServiceConfig<T extends Serializable, D extends 
         }
         this.authorizationManager = authorizationManager;
         this.logOperationService = logOperationService;
-        this.lgpdAuditHandler = lgpdAuditHandler;
         this.auditHandlerChain = auditHandlerChain;
         this.contextBuilder = contextBuilder;
     }

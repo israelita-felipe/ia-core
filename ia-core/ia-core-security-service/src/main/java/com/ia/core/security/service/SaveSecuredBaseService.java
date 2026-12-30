@@ -7,6 +7,8 @@ import com.ia.core.security.model.functionality.Functionality;
 import com.ia.core.security.model.functionality.OperationEnum;
 import com.ia.core.security.service.model.functionality.FunctionalityManager;
 import com.ia.core.security.service.lgpd.AuditContext;
+import com.ia.core.security.service.lgpd.ContextBuilder;
+import com.ia.core.security.service.lgpd.DefaultContextBuilder;
 import com.ia.core.security.service.model.lgpd.masking.LgpdMaskingIntrospector;
 import com.ia.core.service.SaveBaseService;
 import com.ia.core.service.annotations.TransactionalWrite;
@@ -18,73 +20,129 @@ import com.ia.core.service.dto.request.SearchRequestDTO;
 import com.ia.core.service.exception.ServiceException;
 import com.ia.core.service.repository.BaseEntityRepository;
 
+import java.io.Serializable;
 import java.util.Collections;
 import java.util.Set;;
 
 /**
- * Interface que salva um {@link BaseEntity} por meio de um
- * {@link BaseEntityRepository}
+ * Interface base para serviços seguros de salvamento de entidades com controle
+ * de autorização, auditoria de escrita e restauração de valores mascarados.
+ * <p>
+ * Estende {@link BaseSecuredService} adicionando as operações de criação e
+ * atualização ({@link #save(Object)}) com verificação de permissão,
+ * restauração de valores mascarados recebidos do cliente e registro de
+ * auditoria para operações de create e update.
+ * <p>
+ * Principais responsabilidades:
+ * <ul>
+ *   <li>Verificação de autorização para operações de criação e atualização</li>
+ *   <li>Restauração de valores mascarados para integridade de escrita</li>
+ *   <li>Registro de auditoria de create e update</li>
+ *   <li>Registro de funcionalidades do serviço</li>
+ * </ul>
  *
+ * @param <T> tipo da entidade que estende {@link BaseEntity}
+ * @param <D> tipo do DTO que estende {@link DTO} ou tipo serializável
  * @author Israel Araújo
- * @param <T> {@link BaseEntity}
- * @param <D> {@link DTO} ou tipo serializável
  */
 public interface SaveSecuredBaseService<T extends BaseEntity, D extends DTO<?>>
   extends BaseSecuredService<T, D>, SaveBaseService<T, D> {
   /**
-   * @param toSave
-   * @return
+   * Verifica se o usuário atual possui autorização para criar uma nova entidade
+   * com base nos dados do DTO informado.
+   *
+   * @param toSave DTO com os dados da entidade a ser criada
+   * @return true se o usuário possuir autorização para criar, false caso contrário
    */
   @Override
   default boolean canCreate(D toSave) {
       return canCreate(createSaveSearchRequest(toSave));
   }
 
-    default boolean canCreate(SearchRequestDTO saveSearchRequest) {
-        return getAuthorizationManager().canCreate(this, saveSearchRequest);
+  /**
+   * Verifica se o usuário atual possui autorização para criar com base no
+   * critério de busca informado.
+   *
+   * @param saveSearchRequest critério de busca para verificação de criação
+   * @return true se autorizado para criar, false caso contrário
+   */
+  default boolean canCreate(SearchRequestDTO saveSearchRequest) {
+      return getAuthorizationManager().canCreate(this, saveSearchRequest);
   }
 
   /**
-   * @param toSave
-   * @return
+   * Verifica se o usuário atual possui autorização para atualizar a entidade
+   * representada pelo DTO informado.
+   *
+   * @param toSave DTO com os dados da entidade a ser atualizada
+   * @return true se o usuário possuir autorização para atualizar, false caso contrário
    */
   @Override
   default boolean canUpdate(D toSave) {
       return canUpdate(createSaveSearchRequest(toSave));
   }
 
-    default boolean canUpdate(SearchRequestDTO saveSearchRequest) {
-        return getAuthorizationManager().canUpdate(this, saveSearchRequest);
-    }
-
-    default SearchRequestDTO createSaveSearchRequest(D toSave) {
-        SearchRequestDTO request;
-        Long id = toModel(toSave).getId();
-        if (id == null) {
-            // Para create, não precisa de filtro específico
-            request = SearchRequestDTO.builder()
-                .filters(Collections.emptyList())
-                .page(0)
-                .size(1)
-                .build();
-        } else {
-            // Para update, usa filtro por ID para verificar acesso ao registro específico
-            FilterRequestDTO filter = FilterRequestDTO.builder()
-                .key(AbstractBaseEntityDTO.CAMPOS.ID)
-                .fieldType(FieldType.LONG)
-                .operator(OperatorDTO.EQUAL)
-                .value(id)
-                .build();
-            request = SearchRequestDTO.builder()
-                .filters(Collections.singletonList(filter))
-                .page(0)
-                .size(1)
-                .build();
-        }
-        getAuthorizationManager().createContext(getFunctionalityTypeName(), request);
-        return request;
+  /**
+   * Verifica se o usuário atual possui autorização para atualizar com base no
+   * critério de busca informado.
+   *
+   * @param saveSearchRequest critério de busca para verificação de atualização
+   * @return true se autorizado para atualizar, false caso contrário
+   */
+  default boolean canUpdate(SearchRequestDTO saveSearchRequest) {
+      return getAuthorizationManager().canUpdate(this, saveSearchRequest);
   }
 
+  /**
+   * Constrói o critério de busca para operações de salvamento (create ou
+   * update) com base no DTO informado.
+   * <p>
+     Para create (ID null), usa critério vazio. Para update (ID não null),
+   * usa filtro por ID para verificar acesso ao registro específico.
+   *
+   * @param toSave DTO da entidade a ser salva
+   * @return critério de busca montado com base no DTO
+   */
+  default SearchRequestDTO createSaveSearchRequest(D toSave) {
+      SearchRequestDTO request;
+      Long id = toModel(toSave).getId();
+      if (id == null) {
+          // Para create, não precisa de filtro específico
+          request = SearchRequestDTO.builder()
+              .filters(Collections.emptyList())
+              .page(0)
+              .size(1)
+              .build();
+      } else {
+          // Para update, usa filtro por ID para verificar acesso ao registro específico
+          FilterRequestDTO filter = FilterRequestDTO.builder()
+              .key(AbstractBaseEntityDTO.CAMPOS.ID)
+              .fieldType(FieldType.LONG)
+              .operator(OperatorDTO.EQUAL)
+              .value(id)
+              .build();
+          request = SearchRequestDTO.builder()
+              .filters(Collections.singletonList(filter))
+              .page(0)
+              .size(1)
+              .build();
+      }
+      getAuthorizationManager().createContext(getFunctionalityTypeName(), request);
+      return request;
+  }
+
+  /**
+   * Registra a funcionalidade do serviço de salvamento no gerenciador de
+   * funcionalidades.
+   * <p>
+   * Adiciona a funcionalidade principal deste serviço ao gerenciador,
+   * permitindo o controle de acesso baseado em funcionalidades para as
+   * operações de criação e atualização.
+   *
+   * @param functionalityManager o gerenciador de funcionalidades responsável
+   *                             pelo registro (não pode ser null)
+   * @return conjunto contendo a funcionalidade registrada, nunca null
+   */
   @Override
   default Set<Functionality> registryFunctionalities(FunctionalityManager functionalityManager) {
     return Set.of(functionalityManager.addFunctionality(this));
@@ -94,20 +152,24 @@ public interface SaveSecuredBaseService<T extends BaseEntity, D extends DTO<?>>
   @Override
   default D save(D toSave)
     throws ServiceException {
-      SearchRequestDTO saveSearchRequest = createSaveSearchRequest(toSave);
-      Long id = toModel(toSave).getId();
-      if (id == null) {
-          if (canCreate(saveSearchRequest)) {
-              return performSave(toSave, OperationEnum.CREATE);
-          }
-      } else {
-          if (canUpdate(saveSearchRequest)) {
-              // UC-085 VIW_012: integridade de escrita (REQ-MASK-007) - valor
-              // mascarado recebido de volta do cliente nunca sobrescreve o real.
-              return performSave(restoreMaskedValues(toSave), OperationEnum.UPDATE);
-          }
-      }
-      return null;
+    SearchRequestDTO saveSearchRequest = createSaveSearchRequest(toSave);
+    Long id = toModel(toSave).getId();
+    if (id == null) {
+        if (canCreate(saveSearchRequest)) {
+            D saved = performSave(toSave, OperationEnum.CREATE);
+            auditSave(toModel(saved).getId(), saved);
+            return saved;
+        }
+    } else {
+        if (canUpdate(saveSearchRequest)) {
+            // UC-085 VIW_012: integridade de escrita (REQ-MASK-007) - valor
+            // mascarado recebido de volta do cliente nunca sobrescreve o real.
+            D saved = performSave(restoreMaskedValues(toSave), OperationEnum.UPDATE);
+            auditUpdate(id, toDTO(getRepository().findById(id).orElse(null)), saved);
+            return saved;
+        }
+    }
+    return null;
   }
 
   /**
@@ -136,57 +198,68 @@ public interface SaveSecuredBaseService<T extends BaseEntity, D extends DTO<?>>
         .orElse(toSave);
   }
 
-    private D performSave(D toSave, OperationType operation) throws ServiceException {
+  /**
+   * Executa a operação de persistência (create ou update) delegando ao
+   * serviço base, capturando e agregando exceções para lançamento consolidado.
+   *
+   * @param toSave    DTO a ser persistido
+   * @param operation tipo de operação (CREATE ou UPDATE)
+   * @return o DTO persistido
+   * @throws ServiceException se ocorrer erro durante a persistência
+   */
+  private D performSave(D toSave, OperationType operation) throws ServiceException {
     ServiceException ex = new ServiceException();
     D saved = null;
     try {
-      var auditChain = getAuditHandlerChain();
-      boolean willAudit = auditChain != null && getContextBuilder() != null;
-
-      // Captura do DTO anterior (mesma captura do antigo logBeforeSave do
-      // LogOperationService) ANTES da modificação, somente em update e somente
-      // quando a cadeia de auditoria será executada.
-      D oldDto = null;
-      if (operation == OperationEnum.UPDATE && willAudit) {
-        Long id = toModel(toSave).getId();
-        T oldModel = getRepository().findById(id)
-            .orElseThrow(() -> new IllegalArgumentException("Entity not found with id: " + id));
-        oldDto = getMapper().toDTO(oldModel);
-      }
-
       saved = SaveBaseService.super.save(toSave);
-
-      // Executa cadeia de handlers de auditoria (LogOperation + LGPD) na mesma
-      // transação/sessão do save (@TransactionalWrite REQUIRED em save()): se qualquer
-      // handler falhar, a exceção é coletada abaixo e relançada como ServiceException
-      // (RuntimeException), desfazendo entidade + logs conjuntamente. O
-      // LogOperationHandler grava old/newValue a partir do contexto — substitui
-      // as chamadas legadas logBeforeSave/logAfterSave, sem trilha duplicada.
-      if (auditChain != null && saved != null && getContextBuilder() != null) {
-        T model = toModel(saved);
-        Long entityId = model != null ? model.getId() : null;
-
-        AuditContext<D> context = getContextBuilder().newContext(
-            oldDto,  // oldValue = entidade antiga (null em INSERT)
-            saved,   // newValue = entidade salva/atualizada
-            // O histórico da view (LogOperationListViewModel) filtra pelo tipo do
-            // DTO; mantém o mesmo valor usado pela trilha legada de logInsert.
-            saved.getClass().getCanonicalName(),
-            entityId,
-            operation
-        );
-        context.setOldValue(oldDto);
-        context.setNewValue(saved);
-        context.setDataAffected(null);
-        context.setLegalBasis(null);
-        context.setExecutionContext(getClass().getCanonicalName());
-        context.setSourceIp(null);
-        auditChain.execute(context);
-      }
     } catch (Exception e) {
       ex.add(e);
     }
     throwIfHasErrors(ex);
     return saved;
+  }
+
+  /**
+   * Constrói o contexto de auditoria de criação e executa a cadeia de handlers.
+   *
+   * @param id  identificador da entidade criada
+   * @param dto DTO da entidade criada
+   */
+  default void auditSave(Long id,D dto) {
+      if(dto==null){
+          return;
+      }
+      AuditContext<Serializable> auditContext = newContextBuilder()
+          .oldValue(null)
+          .newValue((Serializable) dto)
+          .entityId(id)
+          .entityType(dto.getClass().getCanonicalName())
+          .executionContext(getFunctionalityTypeName())
+          .operation(OperationEnum.CREATE)
+          .build();
+      audit(auditContext);
+  }
+
+  /**
+   * Constrói o contexto de auditoria de atualização e executa a cadeia de
+   * handlers, informando os valores antigo e novo.
+   *
+   * @param id     identificador da entidade atualizada
+   * @param dtoOld DTO da entidade antes da atualização
+   * @param dtoNew DTO da entidade após a atualização
+   */
+  default void auditUpdate(Long id,D dtoOld, D dtoNew){
+    if(dtoOld==null||dtoNew==null){
+        return;
+    }
+      AuditContext<Serializable> auditContext = newContextBuilder()
+          .oldValue((Serializable) dtoOld)
+          .newValue((Serializable) dtoNew)
+          .entityId(id)
+          .entityType(dtoNew.getClass().getCanonicalName())
+          .executionContext(getFunctionalityTypeName())
+          .operation(OperationEnum.UPDATE)
+          .build();
+      audit(auditContext);
   }
 }

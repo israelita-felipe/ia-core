@@ -9,7 +9,6 @@ import com.ia.core.security.service.authorization.CoreAuthorizationManager;
 import com.ia.core.security.service.lgpd.AuditContext;
 import com.ia.core.security.service.lgpd.AuditHandlerChain;
 import com.ia.core.security.service.lgpd.ContextBuilder;
-import com.ia.core.security.service.lgpd.LgpdAuditHandler;
 import com.ia.core.security.service.log.operation.LogOperationService;
 import com.ia.core.security.service.model.functionality.FunctionalityManager;
 import com.ia.core.security.service.model.functionality.HasFunctionality;
@@ -28,6 +27,7 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.context.ApplicationEventPublisher;
+import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.domain.Specification;
@@ -81,8 +81,6 @@ class SecuredBaseServiceDefaultsTest {
     @Mock
     private LogOperationService logOperationService;
 
-    @Mock
-    private LgpdAuditHandler lgpdAuditHandler;
 
     @Mock
     private AuditHandlerChain auditHandlerChain;
@@ -130,7 +128,6 @@ class SecuredBaseServiceDefaultsTest {
         lenient().when(config.getLogOperationService()).thenReturn(logOperationService);
         lenient().when(config.getAuditHandlerChain()).thenReturn(auditHandlerChain);
         lenient().when(config.getContextBuilder()).thenReturn(contextBuilder);
-        lenient().when(config.getLgpdAuditHandler()).thenReturn(lgpdAuditHandler);
         lenient().when(config.getValidators()).thenReturn(List.of());
 
         service = new TestableCrudSecuredService(config);
@@ -251,6 +248,37 @@ class SecuredBaseServiceDefaultsTest {
             assertThat(service.canList(SearchRequestDTO.builder().build())).isFalse();
             assertThat(service.canCount(SearchRequestDTO.builder().build())).isFalse();
         }
+
+        @Test
+        @DisplayName("auditList com page null não lança exceção")
+        void auditList_pageNull() {
+            service.auditList(null);
+        }
+
+        @Test
+        @DisplayName("resolveAuditDtoClass com page null usa argumentos genéricos")
+        void resolveAuditDtoClass_pageNull() {
+            Class<?> clazz = service.resolveAuditDtoClass(null);
+            assertThat(clazz).isEqualTo(TestDTO.class);
+        }
+
+        @Test
+        @DisplayName("resolveAuditDtoClass com pagina vazia usa argumentos genéricos")
+        void resolveAuditDtoClass_paginaVazia() {
+            Page<TestDTO> emptyPage = new PageImpl<>(List.of());
+            Class<?> clazz = service.resolveAuditDtoClass(emptyPage);
+            assertThat(clazz).isEqualTo(TestDTO.class);
+        }
+
+        @Test
+        @DisplayName("resolveAuditDtoClass com item null na pagina usa argumentos genericos")
+        void resolveAuditDtoClass_itemNull() {
+            java.util.List<TestDTO> content = new java.util.ArrayList<>();
+            content.add(null);
+            Page<TestDTO> pageWithNull = new PageImpl<>(content);
+            Class<?> clazz = service.resolveAuditDtoClass(pageWithNull);
+            assertThat(clazz).isEqualTo(TestDTO.class);
+        }
     }
 
     @Nested
@@ -264,7 +292,7 @@ class SecuredBaseServiceDefaultsTest {
             TestEntity modelo = new TestEntity();
 
             when(authorizationManager.canCreate(eq(service), any(SearchRequestDTO.class))).thenReturn(true);
-            when(mapper.toModel(novo)).thenReturn(modelo);
+            lenient().when(mapper.toModel(any())).thenReturn(modelo);
             when(repository.save(modelo)).thenReturn(entity);
             when(mapper.toDTO(entity)).thenReturn(dto);
             when(auditHandlerChain.execute(any())).thenReturn(true);
@@ -298,8 +326,8 @@ class SecuredBaseServiceDefaultsTest {
         }
 
         @Test
-        @DisplayName("Atualização de entidade inexistente falha com ServiceException")
-        void save_update_inexistente() {
+        @DisplayName("Atualização de entidade inexistente prossegue sem exceção (oldValue nulo)")
+        void save_update_inexistente() throws ServiceException {
             TestEntity modelo = new TestEntity();
             modelo.setId(99L);
             TestDTO alterado = new TestDTO();
@@ -308,8 +336,12 @@ class SecuredBaseServiceDefaultsTest {
             when(authorizationManager.canUpdate(eq(service), any(SearchRequestDTO.class))).thenReturn(true);
             when(mapper.toModel(alterado)).thenReturn(modelo);
             when(repository.findById(99L)).thenReturn(Optional.empty());
+            when(repository.save(modelo)).thenReturn(entity);
+            when(mapper.toDTO(entity)).thenReturn(dto);
 
-            assertThatThrownBy(() -> service.save(alterado)).isInstanceOf(ServiceException.class);
+            TestDTO result = service.save(alterado);
+
+            assertThat(result).isSameAs(dto);
         }
 
         @Test
@@ -340,7 +372,7 @@ class SecuredBaseServiceDefaultsTest {
             TestEntity modelo = new TestEntity();
             when(config.getAuditHandlerChain()).thenReturn(null);
             when(authorizationManager.canCreate(eq(service), any(SearchRequestDTO.class))).thenReturn(true);
-            when(mapper.toModel(novo)).thenReturn(modelo);
+            lenient().when(mapper.toModel(any())).thenReturn(modelo);
             when(repository.save(modelo)).thenReturn(entity);
             when(mapper.toDTO(entity)).thenReturn(dto);
 
@@ -356,9 +388,7 @@ class SecuredBaseServiceDefaultsTest {
         @DisplayName("Remove pelo id encontrado e executa a cadeia de auditoria")
         void delete() throws ServiceException {
             when(authorizationManager.canDelete(eq(service), any(SearchRequestDTO.class))).thenReturn(true);
-            when(searchRequestMapper.toModel(any(SearchRequestDTO.class))).thenReturn(modelRequest());
-            when(repository.findAll(any(SearchRequest.class)))
-                .thenReturn(new PageImpl<>(List.of(entity)));
+            lenient().when(searchRequestMapper.toModel(any(SearchRequestDTO.class))).thenReturn(modelRequest());
             when(repository.findById(1L)).thenReturn(Optional.of(entity));
             when(mapper.toDTO(entity)).thenReturn(dto);
             when(auditHandlerChain.execute(any())).thenReturn(true);
@@ -383,9 +413,7 @@ class SecuredBaseServiceDefaultsTest {
         @DisplayName("Entidade não encontrada não remove")
         void delete_entidadeNaoEncontrada() throws ServiceException {
             when(authorizationManager.canDelete(eq(service), any(SearchRequestDTO.class))).thenReturn(true);
-            when(searchRequestMapper.toModel(any(SearchRequestDTO.class))).thenReturn(modelRequest());
-            when(repository.findAll(any(SearchRequest.class)))
-                .thenReturn(new PageImpl<>(List.of()));
+            lenient().when(searchRequestMapper.toModel(any(SearchRequestDTO.class))).thenReturn(modelRequest());
 
             service.delete(1L);
 
@@ -396,9 +424,7 @@ class SecuredBaseServiceDefaultsTest {
         @DisplayName("Falha na remoção é relançada como ServiceException")
         void delete_falha() {
             when(authorizationManager.canDelete(eq(service), any(SearchRequestDTO.class))).thenReturn(true);
-            when(searchRequestMapper.toModel(any(SearchRequestDTO.class))).thenReturn(modelRequest());
-            when(repository.findAll(any(SearchRequest.class)))
-                .thenReturn(new PageImpl<>(List.of(entity)));
+            lenient().when(searchRequestMapper.toModel(any(SearchRequestDTO.class))).thenReturn(modelRequest());
             when(repository.findById(1L)).thenReturn(Optional.of(entity));
             when(mapper.toDTO(entity)).thenReturn(dto);
             org.mockito.Mockito.doThrow(new IllegalStateException("falha"))
@@ -412,9 +438,7 @@ class SecuredBaseServiceDefaultsTest {
         void delete_semCadeiaDeAuditoria() throws ServiceException {
             when(config.getAuditHandlerChain()).thenReturn(null);
             when(authorizationManager.canDelete(eq(service), any(SearchRequestDTO.class))).thenReturn(true);
-            when(searchRequestMapper.toModel(any(SearchRequestDTO.class))).thenReturn(modelRequest());
-            when(repository.findAll(any(SearchRequest.class)))
-                .thenReturn(new PageImpl<>(List.of(entity)));
+            lenient().when(searchRequestMapper.toModel(any(SearchRequestDTO.class))).thenReturn(modelRequest());
             when(repository.findById(1L)).thenReturn(Optional.of(entity));
             when(mapper.toDTO(entity)).thenReturn(dto);
 
@@ -451,7 +475,7 @@ class SecuredBaseServiceDefaultsTest {
         void defaultConfig() {
             var defaultConfig = new DefaultCrudSecuredBaseServiceConfig<>(
                 repository, mapper, searchRequestMapper, translator, authorizationManager,
-                logOperationService, lgpdAuditHandler, auditHandlerChain, contextBuilder,
+                logOperationService, auditHandlerChain, contextBuilder,
                 List.of(), eventPublisher);
 
             assertThat(defaultConfig.getRepository()).isSameAs(repository);
@@ -460,7 +484,6 @@ class SecuredBaseServiceDefaultsTest {
             assertThat(defaultConfig.getTranslator()).isSameAs(translator);
             assertThat(defaultConfig.getAuthorizationManager()).isSameAs(authorizationManager);
             assertThat(defaultConfig.getLogOperationService()).isSameAs(logOperationService);
-            assertThat(defaultConfig.getLgpdAuditHandler()).isSameAs(lgpdAuditHandler);
             assertThat(defaultConfig.getAuditHandlerChain()).isSameAs(auditHandlerChain);
             assertThat(defaultConfig.getContextBuilder()).isSameAs(contextBuilder);
             assertThat(defaultConfig.getValidators()).isEmpty();
@@ -474,7 +497,7 @@ class SecuredBaseServiceDefaultsTest {
 
             assertThatThrownBy(() -> new AbstractSecuredBaseServiceConfig<>(
                 repository, mapper, searchRequestMapper, translator, null,
-                logOperationService, lgpdAuditHandler, auditHandlerChain, contextBuilder, eventPublisher))
+                logOperationService, auditHandlerChain, contextBuilder, eventPublisher))
                 .isInstanceOf(IllegalStateException.class)
                 .hasMessage("mensagem");
         }
@@ -486,7 +509,7 @@ class SecuredBaseServiceDefaultsTest {
 
             assertThatThrownBy(() -> new AbstractSecuredBaseServiceConfig<>(
                 repository, mapper, searchRequestMapper, translator, authorizationManager,
-                null, lgpdAuditHandler, auditHandlerChain, contextBuilder, eventPublisher))
+                null, auditHandlerChain, contextBuilder, eventPublisher))
                 .isInstanceOf(IllegalStateException.class)
                 .hasMessage("mensagem");
         }
@@ -496,7 +519,6 @@ class SecuredBaseServiceDefaultsTest {
         void acessoresDoServico() {
             assertThat(service.getAuthorizationManager()).isSameAs(authorizationManager);
             assertThat(service.getLogOperationService()).isSameAs(logOperationService);
-            assertThat(service.getLgpdAuditHandler()).isSameAs(lgpdAuditHandler);
             assertThat(service.getAuditHandlerChain()).isSameAs(auditHandlerChain);
             assertThat(service.getContextBuilder()).isSameAs(contextBuilder);
             assertThat(service.getConfig()).isSameAs(config);

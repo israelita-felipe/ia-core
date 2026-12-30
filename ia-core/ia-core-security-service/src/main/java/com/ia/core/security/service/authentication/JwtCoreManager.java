@@ -1,5 +1,8 @@
 package com.ia.core.security.service.authentication;
 
+import com.ia.core.security.service.authentication.event.TokenIssuedEvent;
+import com.ia.core.security.service.authentication.event.TokenIssuedEventPublisher;
+import com.ia.core.security.service.jwt.JwtTokenValidationService;
 import com.ia.core.security.service.model.authentication.JwtManager;
 import com.ia.core.security.service.model.authentication.JwtUtil;
 import com.ia.core.security.service.config.SecurityConfigurationProvider;
@@ -10,9 +13,11 @@ import io.jsonwebtoken.security.Keys;
 import org.springframework.stereotype.Service;
 
 import javax.crypto.SecretKey;
+import java.time.Instant;
 import java.util.Collection;
 import java.util.Date;
 import java.util.Objects;
+import java.util.UUID;
 
 /**
  * Gerenciador de JWT core.
@@ -50,6 +55,8 @@ public class JwtCoreManager
     implements JwtManager {
 
     private final SecretKey signingKey;
+    private final TokenIssuedEventPublisher eventPublisher;
+    private final JwtTokenValidationService validationService;
 
     /**
      * Construtor público para injeção de dependência via Spring.
@@ -62,6 +69,7 @@ public class JwtCoreManager
      *
      * @param securityConfigurationProvider provedor de configuração de segurança
      *                                      de onde o segredo JWT é obtido
+     * @param eventPublisher                publicador de eventos de token emitido
      * @throws NullPointerException     se o provedor, suas propriedades, a
      *                                  configuração JWT ou o segredo forem nulos
      * @throws IllegalArgumentException se o segredo JWT estiver em branco
@@ -69,8 +77,12 @@ public class JwtCoreManager
      *                                  {@code ia-core.security.jwt.secret}
      *                                  não sobrescrito)
      */
-    public JwtCoreManager(SecurityConfigurationProvider securityConfigurationProvider) {
+    public JwtCoreManager(SecurityConfigurationProvider securityConfigurationProvider,
+                          TokenIssuedEventPublisher eventPublisher,
+                          JwtTokenValidationService validationService) {
         Objects.requireNonNull(securityConfigurationProvider, "securityConfigurationProvider não pode ser null");
+        Objects.requireNonNull(eventPublisher, "eventPublisher não pode ser null");
+        Objects.requireNonNull(validationService, "validationService não pode ser null");
         String secret = Objects.requireNonNull(
             securityConfigurationProvider.getSecurityProperties().getJwt().getSecret(),
             "secret não pode ser null");
@@ -80,6 +92,8 @@ public class JwtCoreManager
         }
         byte[] bytes = Decoders.BASE64.decode(secret);
         this.signingKey = Keys.hmacShaKeyFor(bytes);
+        this.eventPublisher = eventPublisher;
+        this.validationService = validationService;
     }
 
     @Override
@@ -94,15 +108,20 @@ public class JwtCoreManager
 
         Date currentDate = new Date();
         Date expirationDate = new Date(currentDate.getTime() + expiration);
+        String jti = UUID.randomUUID().toString();
 
         String token = Jwts.builder()
             .claim(getClaimFunctionalitiesKey(), functionalities)
             .claim(getClaimUserCodeKey(), userName)
+            .claim(JwtUtil.CLAIM_JTI_KEY, jti)
             .subject(userCode)
             .issuedAt(currentDate)
             .expiration(expirationDate)
             .signWith(signingKey)
             .compact();
+
+        eventPublisher.publish(this, jti, userCode,
+            TokenIssuedEvent.TokenType.ACCESS, currentDate.toInstant(), expirationDate.toInstant());
         return token;
     }
 
@@ -113,14 +132,19 @@ public class JwtCoreManager
 
         Date currentDate = new Date();
         Date expirationDate = new Date(currentDate.getTime() + expiration);
+        String jti = UUID.randomUUID().toString();
 
         String token = Jwts.builder()
             .claim(getClaimUserCodeKey(), userName)
+            .claim(JwtUtil.CLAIM_JTI_KEY, jti)
             .subject(userCode)
             .issuedAt(currentDate)
             .expiration(expirationDate)
             .signWith(signingKey)
             .compact();
+
+        eventPublisher.publish(this, jti, userCode,
+            TokenIssuedEvent.TokenType.REFRESH, currentDate.toInstant(), expirationDate.toInstant());
         return token;
     }
 
@@ -161,12 +185,20 @@ public class JwtCoreManager
         if (token == null) {
             return false;
         }
-        return JwtUtil.validateSignature(token, signingKey);
+        if (!JwtUtil.validateSignature(token, signingKey)) {
+            return false;
+        }
+        String jti = JwtUtil.extractClaim(token, signingKey, JwtUtil.CLAIM_JTI_KEY, String.class);
+        if (jti == null || jti.isBlank()) {
+            // Token legado sem jti: fail-closed imediato (T-014 / OQ-JWT-008).
+            return false;
+        }
+        return validationService.isValid(jti);
     }
 
     @Override
     public boolean validateRefreshToken(String token) {
-        // Refresh tokens use the same validation logic as access tokens
+        // Refresh tokens usam a mesma validação de tokens de acesso
         return validateToken(token);
     }
 

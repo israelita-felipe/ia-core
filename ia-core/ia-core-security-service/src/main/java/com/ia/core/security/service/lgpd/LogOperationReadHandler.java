@@ -4,8 +4,10 @@ import com.ia.core.model.operation.OperationType;
 import com.ia.core.security.model.functionality.OperationEnum;
 import com.ia.core.security.service.log.operation.LogOperationService;
 import com.ia.core.security.service.model.log.operation.LogOperationDTO;
+import com.ia.core.service.dto.DTO;
 import org.springframework.core.Ordered;
 import org.springframework.core.annotation.Order;
+import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Component;
 
 import java.io.Serializable;
@@ -44,7 +46,7 @@ import java.io.Serializable;
 @Component
 @Order(Ordered.HIGHEST_PRECEDENCE + 2)
 public class LogOperationReadHandler
-    extends AbstractLogOperationHandler<Serializable> {
+    extends AbstractLogOperationHandler<DTO<?>> {
 
     public LogOperationReadHandler(LogOperationService logOperationService,
                                    AuditHandlerChain auditHandlerChain) {
@@ -57,14 +59,15 @@ public class LogOperationReadHandler
         if (operationType == null || !OperationType.READ.equals(operationType.value())) {
             return false;
         }
-        return context.getReadScope() == AuditContext.ReadScope.ITEM;
+        Class<?> auditClass = context.resolveAuditClass();
+        return auditClass != null && DTO.class.isAssignableFrom(auditClass);
     }
 
     @Override
     protected LogOperationDTO buildLogOperation(AuditContext<?> context) {
-        // Contextos com newValue == null vêm do LgpdReadAuditSupport (auditoria
-        // LGPD de leitura); este handler só grava a trilha técnica LogOperation
-        // quando há payload (DTO lido).
+        // Contextos com newValue == null vêm dos hooks de leitura dos serviços
+        // seguros (auditoria LGPD de leitura); este handler só grava a trilha
+        // técnica LogOperation quando há payload (DTO lido).
         if (context.getNewValue() == null) {
             return null;
         }

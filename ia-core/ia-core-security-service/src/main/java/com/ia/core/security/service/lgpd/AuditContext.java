@@ -53,32 +53,14 @@ public class AuditContext<D extends Serializable> {
      */
     private static final Set<String> WARNED_UNKNOWN_TYPES = ConcurrentHashMap.newKeySet();
 
-    /**
-     * Escopo da leitura auditada: item único ({@code find}) ou listagem
-     * ({@code findAll}).
-     */
-    public enum ReadScope {
-        /**
-         * Leitura de um item único.
-         */
-        ITEM,
-        /**
-         * Leitura de uma página/listagem.
-         */
-        LIST
-    }
-
     private String userName;
     private String userCode;
-    private String userId;
-    private Object entity;
     private OperationType operationType;
     private Long logOperationId;
     private boolean personalDataProcessing;
     private boolean lgpdProcessed;
     private Long entityId;
     private String entityType;
-    private String dataAffected;
     private String legalBasis;
     private String executionContext;
     private String sourceIp;
@@ -86,16 +68,6 @@ public class AuditContext<D extends Serializable> {
     private D oldValue;
     private D newValue;
     private Map<String, Object> userDetails = new ConcurrentHashMap<>();
-    /**
-     * Escopo da leitura auditada ({@code ITEM}/{@code LIST}); nulo nas
-     * operações de escrita.
-     */
-    private ReadScope readScope;
-    /**
-     * Identificadores dos registros afetados pela leitura (limitados pela
-     * configuração de auditoria de leitura), nunca valores de campos.
-     */
-    private List<Long> affectedIds = new ArrayList<>();
 
     /**
      * Verifica se o DTO possui campos (ou o tipo) anotados com {@code @LgpdPersonalData}
@@ -124,8 +96,8 @@ public class AuditContext<D extends Serializable> {
      *   <li>{@code entityType} como canonical name, via {@link Class#forName(String)}
      *       com cache concorrente.</li>
      * </ol>
-     * Em leituras ({@code ITEM}/{@code LIST}) não há instância do DTO no
-     * contexto, por isso o terceiro caso. Um tipo desconhecido retorna
+     * No contexto LGPD de uma leitura não há instância do DTO no contexto,
+     * por isso o terceiro caso. Um tipo desconhecido retorna
      * {@code null} (e um WARN único) e nenhum registro LGPD é gerado.
      *
      * @return classe auditável, ou {@code null} quando não foi possível resolver
@@ -201,14 +173,7 @@ public class AuditContext<D extends Serializable> {
         this.lgpdProcessed = true;
     }
 
-    /**
-     * Define os identificadores afetados pela leitura (nunca nulo).
-     *
-     * @param affectedIds ids afetados
-     */
-    public void setAffectedIds(List<Long> affectedIds) {
-        this.affectedIds = affectedIds != null ? affectedIds : new ArrayList<>();
-    }
+
 
     /**
      * Valor do DTO antes da modificação (entidade antiga em UPDATE, entidade excluída em DELETE).

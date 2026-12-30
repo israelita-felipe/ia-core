@@ -26,30 +26,27 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.lenient;
 import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
 /**
- * Testes unitários para {@link LgpdAuditHandler}.
- * <p>
- * Cobre a delegação para {@link LgpdAuditService#log(AuditContext)} e a
- * gravação efetiva do registro LGPD (serviço real, repositório/mapper
- * mockados), incluindo correlação com {@code logOperationId}.
+ * Testes unitários para {@link LgpdAuditSaveHandler}: construção do
+ * {@link LgpdAuditAccessDTO} a partir do {@link AuditContext} e delegação da
+ * persistência a {@link LgpdAuditService#log(LgpdAuditAccessDTO)}.
  */
 @ExtendWith(MockitoExtension.class)
-class LgpdAuditHandlerTest {
+class LgpdAuditSaveHandlerTest {
 
     @Mock
     private LgpdAuditService lgpdAuditService;
 
-    private LgpdAuditHandler handler;
+    private LgpdAuditSaveHandler handler;
 
     @BeforeEach
     void setUp() {
         // chain null: exercita handle() isoladamente, sem auto-registro
-        handler = new LgpdAuditHandler(lgpdAuditService, null);
+        handler = new LgpdAuditSaveHandler(lgpdAuditService, null);
     }
 
     static class PessoaDTO implements DTO<Long> {
@@ -80,70 +77,51 @@ class LgpdAuditHandlerTest {
 
     @Test
     void handle_registroPersistido_deveMarcarContextoEDelegar() {
-        AuditContext<PessoaDTO> context = contexto();
-        when(lgpdAuditService.log(context)).thenReturn(new LgpdAuditAccessDTO());
+        AuditContext<ComBaseLegalAnotadaDTO> context = new AuditContext<>();
+        context.setNewValue(new ComBaseLegalAnotadaDTO());
+        LgpdAuditAccessDTO saved = LgpdAuditAccessDTO.builder().userId("user-123").build();
+        when(lgpdAuditService.log(any(LgpdAuditAccessDTO.class))).thenReturn(saved);
 
         boolean result = handler.handle(context);
 
         assertThat(result).isTrue();
         assertThat(context.isPersonalDataProcessing()).isTrue();
         assertThat(context.isLgpdProcessed()).isTrue();
-        verify(lgpdAuditService).log(context);
+        verify(lgpdAuditService).log(any(LgpdAuditAccessDTO.class));
     }
 
     @Test
     void handle_semTratamentoDeDadoPessoal_naoDeveMarcarContexto() {
         AuditContext<PessoaDTO> context = contexto();
-        when(lgpdAuditService.log(context)).thenReturn(null);
 
         boolean result = handler.handle(context);
 
         assertThat(result).isTrue();
         assertThat(context.isPersonalDataProcessing()).isFalse();
         assertThat(context.isLgpdProcessed()).isFalse();
-        verify(lgpdAuditService).log(context);
+        verifyNoInteractions(lgpdAuditService);
     }
 
     @Test
-    void handleIfPersonalData_deveMontarContextoEDelegar() {
-        PessoaDTO dto = new PessoaDTO();
+    void handle_operacaoRead_naoDeveSerProcessado() {
+        AuditContext<ComBaseLegalAnotadaDTO> context = new AuditContext<>();
+        context.setNewValue(new ComBaseLegalAnotadaDTO());
+        context.setOperationType(OperationEnum.READ);
 
-        Long result = handler.handleIfPersonalData(dto, "Pessoa", 7L,
-            OperationEnum.CREATE, "dados", "CONSENT", "ctx", "127.0.0.1");
-
-        assertThat(result).isNull();
-        ArgumentCaptor<AuditContext> captor = ArgumentCaptor.forClass(AuditContext.class);
-        verify(lgpdAuditService).log(captor.capture());
-        AuditContext<?> context = captor.getValue();
-        assertThat(context.getNewValue()).isEqualTo(dto);
-        assertThat(context.getEntityType()).isEqualTo("Pessoa");
-        assertThat(context.getEntityId()).isEqualTo(7L);
-        assertThat(context.getOperationType()).isEqualTo(OperationEnum.CREATE);
-        assertThat(context.getLegalBasis()).isEqualTo("CONSENT");
-        assertThat(context.getExecutionContext()).isEqualTo("ctx");
-        assertThat(context.getSourceIp()).isEqualTo("127.0.0.1");
-    }
-
-    @Test
-    void handleIfPersonalData_comValorNaoSerializavel_naoDeveDelegar() {
-        Long result = handler.handleIfPersonalData(new Object(), "Pessoa", 7L,
-            OperationEnum.CREATE, "dados", "CONSENT", "ctx", "127.0.0.1");
-
-        assertThat(result).isNull();
-        verify(lgpdAuditService, never()).log(any(AuditContext.class));
+        assertThat(handler.handle(context)).isTrue();
+        verifyNoInteractions(lgpdAuditService);
     }
 
     /**
-     * Exercita o serviço real de LGPD sobre infraestrutura mockada,
-     * verificando o DTO que chega ao mapper (ou seja, o registro que seria
-     * persistido em LGPD_AUDIT_ACCESS).
+     * Exercita o serviço real de LGPD sobre infraestrutura mockada, verificando
+     * o DTO que chega ao mapper.
      */
     @Nested
     class GravacaoDoRegistroLgpd {
 
         private com.ia.core.security.service.lgpd.port.LgpdAuditAccessRepositoryPort repository;
         private BaseEntityMapper<LgpdAuditAccess, LgpdAuditAccessDTO> mapper;
-        private LgpdAuditHandler realHandler;
+        private LgpdAuditSaveHandler realHandler;
 
         @SuppressWarnings("unchecked")
         @BeforeEach
@@ -151,12 +129,13 @@ class LgpdAuditHandlerTest {
             repository = mock(com.ia.core.security.service.lgpd.port.LgpdAuditAccessRepositoryPort.class);
             mapper = (BaseEntityMapper<LgpdAuditAccess, LgpdAuditAccessDTO>) mock(BaseEntityMapper.class);
             Translator translator = mock(Translator.class);
+            lenient().when(translator.getTranslation(org.mockito.ArgumentMatchers.anyString(), any(Object[].class))).thenReturn("mensagem");
             LgpdAuditServiceConfig config = mock(LgpdAuditServiceConfig.class);
             when(config.getRepository()).thenReturn(repository);
             when(config.getMapper()).thenReturn(mapper);
             when(config.getTranslator()).thenReturn(translator);
             lenient().when(config.getValidators()).thenReturn(List.of());
-            realHandler = new LgpdAuditHandler(new LgpdAuditService(config), null);
+            realHandler = new LgpdAuditSaveHandler(new LgpdAuditService(config), null);
         }
 
         private LgpdAuditAccessDTO captureSavedDto() {
@@ -178,7 +157,7 @@ class LgpdAuditHandlerTest {
             LocalDateTime timestamp = LocalDateTime.of(2026, 12, 19, 9, 30);
             AuditContext<ComBaseLegalAnotadaDTO> context = new AuditContext<>();
             context.setNewValue(new ComBaseLegalAnotadaDTO());
-            context.setUserId("user-123");
+            context.setUserCode("user-123");
             context.setLogOperationId(42L);
             context.setOperationType(OperationEnum.CREATE);
             context.setTimestamp(timestamp);
@@ -228,7 +207,7 @@ class LgpdAuditHandlerTest {
                 .thenThrow(new RuntimeException("DB error"));
             AuditContext<ComBaseLegalAnotadaDTO> context = new AuditContext<>();
             context.setNewValue(new ComBaseLegalAnotadaDTO());
-            context.setUserId("user-123");
+            context.setUserCode("user-123");
             context.setOperationType(OperationEnum.CREATE);
 
             assertThatThrownBy(() -> realHandler.handle(context))

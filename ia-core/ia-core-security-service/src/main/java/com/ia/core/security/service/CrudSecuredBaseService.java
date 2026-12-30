@@ -1,18 +1,19 @@
 package com.ia.core.security.service;
 
 import com.ia.core.model.BaseEntity;
+import com.ia.core.model.operation.OperationType;
 import com.ia.core.security.service.authorization.CoreAuthorizationManager;
-import com.ia.core.security.service.lgpd.LgpdAuditHandler;
 import com.ia.core.security.service.lgpd.AuditHandlerChain;
 import com.ia.core.security.service.lgpd.ContextBuilder;
 import com.ia.core.security.service.log.operation.LogOperationService;
+import com.ia.core.security.service.model.functionality.FunctionalityManager;
 import com.ia.core.service.dto.DTO;
-import com.ia.core.model.operation.OperationType;
 import com.ia.core.service.exception.ServiceException;
 import com.ia.core.service.mapper.Mapper;
 import com.ia.core.service.mapper.SearchRequestMapper;
 import com.ia.core.service.translator.Translator;
 import com.ia.core.service.validators.IServiceValidator;
+import com.ia.core.service.port.RepositoryPort;
 import lombok.Getter;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -20,7 +21,6 @@ import org.springframework.context.ApplicationEventPublisher;
 
 import java.io.Serializable;
 import java.util.List;
-import com.ia.core.service.port.RepositoryPort;
 
 /**
  * Classe base de um serviço com todas as funcionalidades de um CRUD.
@@ -47,7 +47,10 @@ public abstract class CrudSecuredBaseService<T extends BaseEntity, D extends DTO
     private final CrudSecuredBaseServiceConfig<T, D> config;
 
     /**
+     * Construtor que inicializa o serviço seguro com a configuração informada
+     * e registra os validadores fornecidos.
      *
+     * @param config configuração do serviço seguro CRUD
      */
     public CrudSecuredBaseService(CrudSecuredBaseServiceConfig<T, D> config) {
         super(config);
@@ -56,7 +59,11 @@ public abstract class CrudSecuredBaseService<T extends BaseEntity, D extends DTO
     }
 
 
-    // ========== IMPLEMENTAÇÃO DE PUBLICAÇÃO AUTOMÁTICA DE EVENTOS ==========
+    /**
+     * Retorna a lista de validadores de serviço registrados nesta instância.
+     *
+     * @return lista de validadores {@link IServiceValidator}
+     */
     @Override
     public List<IServiceValidator<D>> getValidators() {
         return getConfig().getValidators();
@@ -97,6 +104,9 @@ public abstract class CrudSecuredBaseService<T extends BaseEntity, D extends DTO
         extends AbstractSecuredBaseServiceConfig<T, D> {
 
         @Getter
+        /**
+         * Lista de validadores de serviço associados a este serviço seguro CRUD.
+         */
         private final List<IServiceValidator<D>> validators;
 
         /**
@@ -108,7 +118,6 @@ public abstract class CrudSecuredBaseService<T extends BaseEntity, D extends DTO
          * @param translator           tradutor para internacionalização
          * @param authorizationManager gerenciador de autorização
          * @param logOperationService  serviço de operação de log
-         * @param lgpdAuditHandler     handler LGPD para detecção de dados pessoais em DTOs
          * @param auditHandlerChain    cadeia de handlers de auditoria
          * @param contextBuilder       builder para criar contextos de auditoria
          * @param validators           lista de validadores
@@ -120,14 +129,13 @@ public abstract class CrudSecuredBaseService<T extends BaseEntity, D extends DTO
                                             Translator translator,
                                             CoreAuthorizationManager authorizationManager,
                                             LogOperationService logOperationService,
-                                            LgpdAuditHandler lgpdAuditHandler,
                                             AuditHandlerChain auditHandlerChain,
                                             ContextBuilder contextBuilder,
                                             List<IServiceValidator<D>> validators,
                                             ApplicationEventPublisher eventPublisher) {
             super(repository, mapper, searchRequestMapper, translator,
                 authorizationManager,
-                logOperationService, lgpdAuditHandler, auditHandlerChain, contextBuilder, eventPublisher);
+                logOperationService, auditHandlerChain, contextBuilder, eventPublisher);
             this.validators = validators;
         }
 

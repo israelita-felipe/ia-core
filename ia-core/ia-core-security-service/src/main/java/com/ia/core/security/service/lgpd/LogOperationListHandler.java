@@ -6,9 +6,12 @@ import com.ia.core.security.service.log.operation.LogOperationService;
 import com.ia.core.security.service.model.log.operation.LogOperationDTO;
 import org.springframework.core.Ordered;
 import org.springframework.core.annotation.Order;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
 import org.springframework.stereotype.Component;
 
 import java.io.Serializable;
+import java.util.Objects;
 
 /**
  * Handler de gravação de operações de leitura de lista (findAll) na cadeia de
@@ -48,7 +51,7 @@ import java.io.Serializable;
 @Component
 @Order(Ordered.HIGHEST_PRECEDENCE + 3)
 public class LogOperationListHandler
-    extends AbstractLogOperationHandler<Serializable> {
+    extends AbstractLogOperationHandler<PageImpl<? extends Serializable>> {
 
     public LogOperationListHandler(LogOperationService logOperationService,
                                    AuditHandlerChain auditHandlerChain) {
@@ -61,14 +64,16 @@ public class LogOperationListHandler
         if (operationType == null || !OperationType.READ.equals(operationType.value())) {
             return false;
         }
-        return context.getReadScope() == AuditContext.ReadScope.LIST;
+        Class<?> auditClass = context.resolveAuditClass();
+        return auditClass != null && Page.class.isAssignableFrom(auditClass);
     }
 
     @Override
     protected LogOperationDTO buildLogOperation(AuditContext<?> context) {
         // Leitura de lista: grava LogOperation com newValue (array JSON) ou sem
-        // payload. Contextos com newValue == null vêm do LgpdReadAuditSupport
-        // (auditoria LGPD de leitura); este handler só grava quando há payload.
+        // payload. Contextos com newValue == null vêm dos hooks de leitura dos
+        // serviços seguros (auditoria LGPD de leitura); este handler só grava
+        // quando há payload.
         if (context.getNewValue() == null) {
             return null;
         }

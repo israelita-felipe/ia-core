@@ -40,14 +40,11 @@ class AuditContextCoverageTest {
 
         context.setUserName("Nome");
         context.setUserCode("COD");
-        context.setUserId("USER");
-        context.setEntity("entidade");
         context.setOperationType(() -> OperationType.INSERT);
         context.setLogOperationId(7L);
         context.setPersonalDataProcessing(true);
         context.setEntityId(3L);
         context.setEntityType("Tipo");
-        context.setDataAffected("cpf");
         context.setLegalBasis("CONSENT");
         context.setExecutionContext("Servico");
         context.setSourceIp("127.0.0.1");
@@ -57,14 +54,11 @@ class AuditContextCoverageTest {
 
         assertThat(context.getUserName()).isEqualTo("Nome");
         assertThat(context.getUserCode()).isEqualTo("COD");
-        assertThat(context.getUserId()).isEqualTo("USER");
-        assertThat(context.getEntity()).isEqualTo("entidade");
         assertThat(context.getOperationType().value()).isEqualTo(OperationType.INSERT);
         assertThat(context.getLogOperationId()).isEqualTo(7L);
         assertThat(context.isPersonalDataProcessing()).isTrue();
         assertThat(context.getEntityId()).isEqualTo(3L);
         assertThat(context.getEntityType()).isEqualTo("Tipo");
-        assertThat(context.getDataAffected()).isEqualTo("cpf");
         assertThat(context.getLegalBasis()).isEqualTo("CONSENT");
         assertThat(context.getExecutionContext()).isEqualTo("Servico");
         assertThat(context.getSourceIp()).isEqualTo("127.0.0.1");

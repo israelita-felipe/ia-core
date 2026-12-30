@@ -2,7 +2,6 @@ package com.ia.core.security.service;
 
 import com.ia.core.model.BaseEntity;
 import com.ia.core.security.service.authorization.CoreAuthorizationManager;
-import com.ia.core.security.service.lgpd.LgpdAuditHandler;
 import com.ia.core.security.service.lgpd.AuditHandlerChain;
 import com.ia.core.security.service.lgpd.ContextBuilder;
 import com.ia.core.security.service.log.operation.LogOperationService;
@@ -40,13 +39,12 @@ public class DefaultCrudSecuredBaseServiceConfig<T extends BaseEntity, D extends
      * @param translator           tradutor para internacionalização
      * @param authorizationManager gerenciador de autorização
      * @param logOperationService  serviço de operação de log
-     * @param lgpdAuditHandler     handler LGPD para detecção de dados pessoais em DTOs
      * @param auditHandlerChain    cadeia de handlers de auditoria
      * @param contextBuilder       builder para criar contextos de auditoria
      * @param iServiceValidators   lista de validadores
      * @param eventPublisher       publicador de eventos de aplicação
      */
-    public DefaultCrudSecuredBaseServiceConfig(RepositoryPort<T, Long> repository, Mapper<T, D> mapper, SearchRequestMapper searchRequestMapper, Translator translator, CoreAuthorizationManager authorizationManager, LogOperationService logOperationService, LgpdAuditHandler lgpdAuditHandler, AuditHandlerChain auditHandlerChain, ContextBuilder contextBuilder, List<IServiceValidator<D>> iServiceValidators, ApplicationEventPublisher eventPublisher) {
-        super(repository, mapper, searchRequestMapper, translator, authorizationManager, logOperationService, lgpdAuditHandler, auditHandlerChain, contextBuilder, iServiceValidators, eventPublisher);
+    public DefaultCrudSecuredBaseServiceConfig(RepositoryPort<T, Long> repository, Mapper<T, D> mapper, SearchRequestMapper searchRequestMapper, Translator translator, CoreAuthorizationManager authorizationManager, LogOperationService logOperationService, AuditHandlerChain auditHandlerChain, ContextBuilder contextBuilder, List<IServiceValidator<D>> iServiceValidators, ApplicationEventPublisher eventPublisher) {
+        super(repository, mapper, searchRequestMapper, translator, authorizationManager, logOperationService, auditHandlerChain, contextBuilder, iServiceValidators, eventPublisher);
     }
 }

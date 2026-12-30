@@ -109,24 +109,4 @@ class AuditContextReadTest {
 
         assertThat(context.hasPersonalDataAnnotations()).isFalse();
     }
-
-    @Test
-    @DisplayName("Escopo de leitura e ids afetados são expostos")
-    void escopoEIdsAfetados() {
-        AuditContext<java.io.Serializable> context = new AuditContext<>();
-        context.setReadScope(AuditContext.ReadScope.LIST);
-        context.setAffectedIds(java.util.List.of(1L, 2L));
-
-        assertThat(context.getReadScope()).isEqualTo(AuditContext.ReadScope.LIST);
-        assertThat(context.getAffectedIds()).containsExactly(1L, 2L);
-    }
-
-    @Test
-    @DisplayName("setAffectedIds nulo mantém lista vazia não nula")
-    void idsAfetadosNulo() {
-        AuditContext<java.io.Serializable> context = new AuditContext<>();
-        context.setAffectedIds(null);
-
-        assertThat(context.getAffectedIds()).isNotNull().isEmpty();
-    }
 }

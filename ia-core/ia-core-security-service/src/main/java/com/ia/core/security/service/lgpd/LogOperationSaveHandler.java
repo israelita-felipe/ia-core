@@ -4,6 +4,7 @@ import com.ia.core.model.operation.OperationType;
 import com.ia.core.security.model.functionality.OperationEnum;
 import com.ia.core.security.service.log.operation.LogOperationService;
 import com.ia.core.security.service.model.log.operation.LogOperationDTO;
+import com.ia.core.service.dto.DTO;
 import org.springframework.core.Ordered;
 import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
@@ -38,7 +39,7 @@ import java.io.Serializable;
 @Component
 @Order(Ordered.HIGHEST_PRECEDENCE)
 public class LogOperationSaveHandler
-    extends AbstractLogOperationHandler<Serializable> {
+    extends AbstractLogOperationHandler<DTO<?>> {
 
     public LogOperationSaveHandler(LogOperationService logOperationService,
                                    AuditHandlerChain auditHandlerChain) {
@@ -50,7 +51,10 @@ public class LogOperationSaveHandler
         OperationType operationType = context.getOperationType();
         return operationType != null
             && (OperationType.INSERT.equals(operationType.value())
-                || OperationType.UPDATE.equals(operationType.value()));
+                || "CREATE".equals(operationType.value())
+                || "CREATED".equals(operationType.value())
+                || OperationType.UPDATE.equals(operationType.value())
+                || "UPDATED".equals(operationType.value()));
     }
 
     @Override

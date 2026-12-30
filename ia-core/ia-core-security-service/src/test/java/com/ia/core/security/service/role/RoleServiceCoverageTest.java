@@ -75,7 +75,7 @@ class RoleServiceCoverageTest {
     void setUp() {
         RoleServiceConfig config = new RoleServiceConfig(
             repository, roleMapper, searchRequestMapper, translator, authorizationManager,
-            logOperationService, null, null, null, List.of(), null, userRoleMapper);
+            logOperationService, null, null, List.of(), null, userRoleMapper);
         service = new RoleService(config);
     }
 

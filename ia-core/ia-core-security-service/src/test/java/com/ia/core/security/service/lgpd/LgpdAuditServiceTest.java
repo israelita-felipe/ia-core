@@ -30,7 +30,10 @@ import java.util.stream.Stream;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.Mockito.lenient;
 import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
 /**
@@ -58,6 +61,7 @@ class LgpdAuditServiceTest {
 
     private LgpdAuditServiceConfig config;
     private LgpdAuditService service;
+    private LgpdAuditSaveHandler handler;
 
     @LgpdLegalBasis(LgpdLegalBasis.LawfulBasis.CONSENT)
     static class DadosPessoaisDTO implements DTO<Long> {
@@ -83,6 +87,8 @@ class LgpdAuditServiceTest {
     void setUp() {
         config = new LgpdAuditServiceConfig(repository, mapper, searchRequestMapper, translator, List.of());
         service = new LgpdAuditService(config);
+        handler = new LgpdAuditSaveHandler(service, null);
+        lenient().when(translator.getTranslation(anyString(), any(Object[].class))).thenReturn("mensagem");
     }
 
     private LgpdAuditAccessDTO stubSaveFlow(AtomicReference<LgpdAuditAccessDTO> capturado) {
@@ -101,6 +107,7 @@ class LgpdAuditServiceTest {
     private static AuditContext<DadosPessoaisDTO> context(DadosPessoaisDTO dto) {
         AuditContext<DadosPessoaisDTO> context = new AuditContext<>();
         context.setNewValue(dto);
+        context.setEntityType(DadosPessoaisDTO.class.getCanonicalName());
         context.setEntityId(5L);
         context.setOperationType(() -> OperationType.INSERT);
         context.setUserCode("usuario");
@@ -160,14 +167,17 @@ class LgpdAuditServiceTest {
     @Test
     @DisplayName("Contexto nulo é rejeitado")
     void logContextoNulo() {
-        assertThatThrownBy(() -> service.log((AuditContext<?>) null))
+        assertThatThrownBy(() -> service.log((LgpdAuditAccessDTO) null))
             .isInstanceOf(IllegalArgumentException.class);
     }
 
     @Test
     @DisplayName("Contexto sem valores não grava auditoria")
     void logSemValores() {
-        assertThat(service.log(new AuditContext<>())).isNull();
+        AuditContext<DadosPessoaisDTO> context = new AuditContext<>();
+        assertThat(handler.handle(context)).isTrue();
+        assertThat(context.isLgpdProcessed()).isFalse();
+        verifyNoInteractions(repository);
     }
 
     @Test
@@ -176,7 +186,7 @@ class LgpdAuditServiceTest {
         AuditContext<SemAnotacoesDTO> context = new AuditContext<>();
         context.setNewValue(new SemAnotacoesDTO());
 
-        assertThat(service.log(context)).isNull();
+        assertThat(handler.handle(context)).isTrue();
     }
 
     @Test
@@ -186,13 +196,14 @@ class LgpdAuditServiceTest {
         stubSaveFlow(capturado);
         AuditContext<DadosPessoaisDTO> context = new AuditContext<>();
         context.setOldValue(new DadosPessoaisDTO());
+        context.setEntityType(DadosPessoaisDTO.class.getCanonicalName());
         context.setOperationType(() -> OperationType.DELETE);
         context.setUserCode("usuario");
 
-        service.log(context);
+        handler.handle(context);
 
         assertThat(capturado.get().getOperacao()).isEqualTo(LgpdAuditAccess.OperationType.DELETE);
-        assertThat(capturado.get().getDataAffected()).isEqualTo("DadosPessoaisDTO");
+        assertThat(capturado.get().getDataAffected()).isEqualTo(DadosPessoaisDTO.class.getCanonicalName());
         assertThat(capturado.get().getExecutionContext()).isEqualTo("CrudSecuredBaseService");
         assertThat(capturado.get().getLegalBasis()).isEqualTo("CONSENT");
         assertThat(capturado.get().getOperationTimestamp()).isNotNull();
@@ -204,19 +215,18 @@ class LgpdAuditServiceTest {
         AtomicReference<LgpdAuditAccessDTO> capturado = new AtomicReference<>();
         stubSaveFlow(capturado);
         AuditContext<DadosPessoaisDTO> context = context(new DadosPessoaisDTO());
-        context.setUserId(" ");
+        context.setUserCode(" ");
         context.setUserCode(null);
         context.setUserDetails(Map.of(UserDetailsKeys.USER_CODE_PARAMETER, "COD-DETALHE"));
         context.setLegalBasis("LEGITIMATE_INTEREST");
-        context.setDataAffected("cpf");
         context.setExecutionContext("MeuContexto");
 
-        service.log(context);
+        handler.handle(context);
 
         LgpdAuditAccessDTO registro = capturado.get();
         assertThat(registro.getUserId()).isEqualTo("COD-DETALHE");
         assertThat(registro.getLegalBasis()).isEqualTo("LEGITIMATE_INTEREST");
-        assertThat(registro.getDataAffected()).isEqualTo("cpf");
+        assertThat(registro.getDataAffected()).isEqualTo(DadosPessoaisDTO.class.getCanonicalName());
         assertThat(registro.getExecutionContext()).isEqualTo("MeuContexto");
         assertThat(registro.getSourceIp()).isEqualTo("10.0.0.1");
         assertThat(registro.getLogOperationId()).isEqualTo(99L);
@@ -229,9 +239,8 @@ class LgpdAuditServiceTest {
         AtomicReference<LgpdAuditAccessDTO> capturado = new AtomicReference<>();
         stubSaveFlow(capturado);
         AuditContext<DadosPessoaisDTO> context = context(new DadosPessoaisDTO());
-        context.setUserId(null);
 
-        service.log(context);
+        handler.handle(context);
 
         assertThat(capturado.get().getUserId()).isEqualTo("usuario");
     }
@@ -244,7 +253,7 @@ class LgpdAuditServiceTest {
         AuditContext<DadosPessoaisDTO> context = context(new DadosPessoaisDTO());
         context.setLegalBasis(" ");
 
-        service.log(context);
+        handler.handle(context);
 
         assertThat(capturado.get().getLegalBasis()).isEqualTo("CONSENT");
     }
@@ -258,7 +267,7 @@ class LgpdAuditServiceTest {
         context.setNewValue(new SoDadosPessoaisDTO());
         context.setUserCode("usuario");
 
-        service.log(context);
+        handler.handle(context);
 
         assertThat(capturado.get().getLegalBasis()).isEqualTo("LEGITIMATE_INTEREST");
     }
@@ -296,7 +305,13 @@ class LgpdAuditServiceTest {
         AuditContext<DadosPessoaisDTO> context = context(new DadosPessoaisDTO());
         context.setOperationType(operationType);
 
-        service.log(context);
+        if (esperado == LgpdAuditAccess.OperationType.READ) {
+            context.setNewValue(null);
+            new LgpdAuditReadHandler(service, new LgpdReadAuditService(service), null)
+                .handle(context);
+        } else {
+            handler.handle(context);
+        }
 
         assertThat(capturado.get().getOperacao()).isEqualTo(esperado);
     }

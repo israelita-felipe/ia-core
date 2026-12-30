@@ -16,26 +16,23 @@ import java.util.concurrent.TimeUnit;
  * Serviço de escrita da auditoria de acesso de leitura LGPD.
  * <p>
  * As consultas seguras ({@code find}/{@code findAll}) executam em transação
- * somente leitura; gravar o registro de acesso na mesma transação seria
- * inválido ou ignorado. Este serviço abre uma transação própria
+ * somente leitura; gravar o registro na mesma transação seria inválido ou
+ * ignorado. Este serviço abre uma transação própria
  * ({@code REQUIRES_NEW}, leitura/escrita) para persistir o
  * {@link com.ia.core.security.model.lgpd.LgpdAuditAccess} com operação
- * {@code READ}, delegando a montagem do registro ao
- * {@link LgpdAuditService#log(AuditContext)} (mesma regra de detecção e
- * preenchimento usada nas escritas).
+ * {@code READ}, a partir de um {@link LgpdAuditAccessDTO} já construído por
+ * {@link LgpdAuditReadHandler}.
  * <p>
  * A política de falha ({@code LOG}/{@code FAIL}) é aplicada pelo chamador
- * ({@link LgpdReadAuditSupport}), fora desta transação: uma exceção capturada
+ * ({@link LgpdAuditReadHandler}), fora desta transação: uma exceção capturada
  * dentro do método transacional deixaria a transação marcada como
  * rollback-only e o commit seguinte falharia com
- * {@code UnexpectedRollbackException}. Assim, {@code LOG} mantém a leitura
- * quando a exceção é registrada em log/métrica pelo chamador, e {@code FAIL}
- * propaga a exceção e interrompe a leitura.
+ * {@code UnexpectedRollbackException}.
  *
  * @author Israel Araújo
  * @since 1.0.0
  * @see LgpdAuditService
- * @see LgpdReadAuditSupport
+ * @see LgpdAuditReadHandler
  */
 @Service
 public class LgpdReadAuditService {
@@ -57,7 +54,7 @@ public class LgpdReadAuditService {
     /**
      * Construtor sem métricas (testes e contextos sem registro de métricas).
      *
-     * @param lgpdAuditService serviço que monta e persiste o registro LGPD
+     * @param lgpdAuditService serviço que persiste o registro LGPD
      */
     public LgpdReadAuditService(LgpdAuditService lgpdAuditService) {
         this(lgpdAuditService, (MeterRegistry) null);
@@ -66,7 +63,7 @@ public class LgpdReadAuditService {
     /**
      * Construtor com registro de métricas explícito (testes).
      *
-     * @param lgpdAuditService serviço que monta e persiste o registro LGPD
+     * @param lgpdAuditService serviço que persiste o registro LGPD
      * @param meterRegistry    registro de métricas (pode ser nulo)
      */
     LgpdReadAuditService(LgpdAuditService lgpdAuditService, MeterRegistry meterRegistry) {
@@ -77,7 +74,7 @@ public class LgpdReadAuditService {
     /**
      * Construtor com métricas opcionais.
      *
-     * @param lgpdAuditService      serviço que monta e persiste o registro LGPD
+     * @param lgpdAuditService      serviço que persiste o registro LGPD
      * @param meterRegistryProvider registro de métricas (pode não existir no contexto)
      */
     @Autowired
@@ -93,20 +90,18 @@ public class LgpdReadAuditService {
      * Grava o registro de acesso LGPD de uma leitura em transação própria.
      * <p>
      * Suspende a transação somente leitura da consulta
-     * ({@code REQUIRES_NEW}, {@code readOnly = false}) e delega a montagem e a
-     * persistência ao {@link LgpdAuditService#log(AuditContext)}. Erros são
-     * propagados para que o chamador aplique o modo de falha fora da
-     * transação.
+     * ({@code REQUIRES_NEW}, {@code readOnly = false}) e delega a persistência
+     * ao {@link LgpdAuditService#log(LgpdAuditAccessDTO)}. Erros são propagados
+     * para que o chamador aplique o modo de falha fora da transação.
      *
-     * @param context contexto de leitura (operação READ, tipo, ids, usuário, execução)
-     * @return registro LGPD persistido, ou {@code null} quando o tipo auditado não
-     * possui anotações LGPD
+     * @param record DTO de auditoria LGPD já construído pelo handler de leitura
+     * @return registro LGPD persistido
      */
     @Transactional(propagation = Propagation.REQUIRES_NEW, readOnly = false)
-    public LgpdAuditAccessDTO logRead(AuditContext<?> context) {
+    public LgpdAuditAccessDTO logRead(LgpdAuditAccessDTO record) {
         long start = System.nanoTime();
         try {
-            return lgpdAuditService.log(context);
+            return lgpdAuditService.log(record);
         } catch (RuntimeException e) {
             registerFailure();
             throw e;

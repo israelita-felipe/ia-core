@@ -88,20 +88,19 @@ class LgpdReadAuditIntegrationTest {
     static class TestConfig {
 
         @Bean
-        AuditHandlerChain auditHandlerChain() {
-            return new AuditHandlerChain();
+        AuditHandlerChain auditHandlerChain(LogOperationService service) {
+            AuditHandlerChain chain = new AuditHandlerChain();
+            new LogOperationSaveHandler(service, chain);
+            new LogOperationDeleteHandler(service, chain);
+            new LogOperationReadHandler(service, chain);
+            new LogOperationListHandler(service, chain);
+            return chain;
         }
 
         @Bean
         LogOperationService logOperationService() {
             // READ não usa a trilha técnica; o mock prova a não-interação.
             return mock(LogOperationService.class);
-        }
-
-        @Bean
-        LogOperationHandler logOperationHandler(LogOperationService service,
-                                                AuditHandlerChain chain) {
-            return new LogOperationHandler(service, chain);
         }
 
         @Bean
@@ -115,25 +114,21 @@ class LgpdReadAuditIntegrationTest {
         }
 
         @Bean
-        LgpdReadAuditProperties lgpdReadAuditProperties() {
-            return new LgpdReadAuditProperties();
-        }
-
-        @Bean
-        LgpdReadAuditSupport lgpdReadAuditSupport(LgpdReadAuditProperties properties) {
-            return new LgpdReadAuditSupport(properties);
-        }
-
-        @Bean
         LgpdReadAuditService lgpdReadAuditService(LgpdAuditService lgpdAuditService) {
             return new LgpdReadAuditService(lgpdAuditService);
         }
 
         @Bean
-        LgpdAuditHandler lgpdAuditHandler(LgpdAuditService lgpdAuditService,
-                                          LgpdReadAuditService lgpdReadAuditService,
-                                          AuditHandlerChain chain) {
-            return new LgpdAuditHandler(lgpdAuditService, lgpdReadAuditService, chain);
+        LgpdAuditSaveHandler lgpdAuditSaveHandler(LgpdAuditService lgpdAuditService,
+                                                  AuditHandlerChain chain) {
+            return new LgpdAuditSaveHandler(lgpdAuditService, chain);
+        }
+
+        @Bean
+        LgpdAuditReadHandler lgpdAuditReadHandler(LgpdAuditService lgpdAuditService,
+                                                  LgpdReadAuditService lgpdReadAuditService,
+                                                  AuditHandlerChain chain) {
+            return new LgpdAuditReadHandler(lgpdAuditService, lgpdReadAuditService, chain);
         }
 
         @Bean
@@ -188,13 +183,11 @@ class LgpdReadAuditIntegrationTest {
 
         @Bean
         ReadAuditTestService readAuditTestService(ReadAuditTestRepository repository,
-                                                  CoreAuthorizationManager authorizationManager,
-                                                  LogOperationService logOperationService,
-                                                  LgpdAuditHandler lgpdAuditHandler,
-                                                  AuditHandlerChain chain,
-                                                  DefaultContextBuilder contextBuilder,
-                                                  SearchRequestMapper searchRequestMapper,
-                                                  LgpdReadAuditSupport support) {
+                                                   CoreAuthorizationManager authorizationManager,
+                                                   LogOperationService logOperationService,
+                                                   AuditHandlerChain chain,
+                                                   DefaultContextBuilder contextBuilder,
+                                                   SearchRequestMapper searchRequestMapper) {
             var config = new CrudSecuredBaseService.CrudSecuredBaseServiceConfig
                 <ReadAuditTestEntity, ReadAuditTestDTO>(
                 repository,
@@ -203,13 +196,11 @@ class LgpdReadAuditIntegrationTest {
                 mock(Translator.class),
                 authorizationManager,
                 logOperationService,
-                lgpdAuditHandler,
                 chain,
                 contextBuilder,
                 List.of(),
                 null);
             ReadAuditTestService service = new ReadAuditTestService(config);
-            service.setLgpdReadAuditSupport(support);
             return service;
         }
 
@@ -217,11 +208,9 @@ class LgpdReadAuditIntegrationTest {
         SemAnotacaoTestService semAnotacaoTestService(ReadAuditTestRepository repository,
                                                       CoreAuthorizationManager authorizationManager,
                                                       LogOperationService logOperationService,
-                                                      LgpdAuditHandler lgpdAuditHandler,
                                                       AuditHandlerChain chain,
                                                       DefaultContextBuilder contextBuilder,
-                                                      SearchRequestMapper searchRequestMapper,
-                                                      LgpdReadAuditSupport support) {
+                                                      SearchRequestMapper searchRequestMapper) {
             var config = new CrudSecuredBaseService.CrudSecuredBaseServiceConfig
                 <ReadAuditTestEntity, SemAnotacaoTestDTO>(
                 repository,
@@ -230,13 +219,11 @@ class LgpdReadAuditIntegrationTest {
                 mock(Translator.class),
                 authorizationManager,
                 logOperationService,
-                lgpdAuditHandler,
                 chain,
                 contextBuilder,
                 List.of(),
                 null);
             SemAnotacaoTestService service = new SemAnotacaoTestService(config);
-            service.setLgpdReadAuditSupport(support);
             return service;
         }
     }
@@ -368,9 +355,6 @@ class LgpdReadAuditIntegrationTest {
     private AuditHandlerChain chain;
 
     @Autowired
-    private LgpdReadAuditProperties properties;
-
-    @Autowired
     private PlatformTransactionManager transactionManager;
 
     @BeforeEach
@@ -381,8 +365,7 @@ class LgpdReadAuditIntegrationTest {
 
     @AfterEach
     void restaurar() {
-        properties.setEnabled(true);
-        properties.setFailureMode(LgpdReadAuditProperties.FailureMode.LOG);
+        // Sem LgpdReadAuditProperties: não há estado global a restaurar.
     }
 
     private Long criarEntidade(String nome) {
@@ -398,7 +381,7 @@ class LgpdReadAuditIntegrationTest {
     }
 
     @Test
-    @DisplayName("T-040: findAll grava READ com userId, dataAffected, executionContext e timestamp")
+    @DisplayName("T-040: findAll grava READ com userId, dataAffected (tipo), executionContext e timestamp")
     void findAllGravaRegistroRead() {
         criarEntidade("Maria");
         criarEntidade("João");
@@ -411,13 +394,13 @@ class LgpdReadAuditIntegrationTest {
         LgpdAuditAccess registro = registros.getFirst();
         assertThat(registro.getUserId()).isEqualTo("COD-IT");
         assertThat(registro.getOperacao()).isEqualTo(LgpdAuditAccess.OperationType.READ);
-        assertThat(registro.getDataAffected()).startsWith("ids=[").contains("total=2");
-        assertThat(registro.getExecutionContext()).endsWith("#findAll");
+        assertThat(registro.getDataAffected()).isEqualTo(ReadAuditTestDTO.class.getCanonicalName());
+        assertThat(registro.getExecutionContext()).isEqualTo("READ_AUDIT_TESTE");
         assertThat(registro.getOperationTimestamp()).isNotNull();
     }
 
     @Test
-    @DisplayName("T-040: find grava READ com dataAffected id=Y")
+    @DisplayName("T-040: find grava READ com dataAffected (tipo)")
     void findGravaRegistroRead() {
         Long id = criarEntidade("Maria");
 
@@ -427,8 +410,8 @@ class LgpdReadAuditIntegrationTest {
         assertThat(dto.getId()).isEqualTo(id);
         List<LgpdAuditAccess> registros = registrosRead();
         assertThat(registros).hasSize(1);
-        assertThat(registros.getFirst().getDataAffected()).isEqualTo("id=" + id);
-        assertThat(registros.getFirst().getExecutionContext()).endsWith("#find");
+        assertThat(registros.getFirst().getDataAffected()).isEqualTo(ReadAuditTestDTO.class.getCanonicalName());
+        assertThat(registros.getFirst().getExecutionContext()).isEqualTo("READ_AUDIT_TESTE");
         assertThat(registros.getFirst().getUserId()).isEqualTo("COD-IT");
     }
 
@@ -459,30 +442,18 @@ class LgpdReadAuditIntegrationTest {
     }
 
     @Test
-    @DisplayName("T-042: failure-mode FAIL propaga a exceção")
-    void failureModeFailPropaga() {
+    @DisplayName("T-042: failure-mode LOG não propaga a falha (leitura prossegue)")
+    void failureModeLogNaoPropaga() {
         criarEntidade("Maria");
-        properties.setFailureMode(LgpdReadAuditProperties.FailureMode.FAIL);
         FalhaHandler falha = new FalhaHandler();
         chain.addHandler(falha);
         try {
-            assertThatThrownBy(() -> service.findAll(SearchRequestDTO.builder().build()))
-                .isInstanceOf(IllegalStateException.class)
-                .hasMessageContaining("falha simulada");
+            Page<ReadAuditTestDTO> page = service.findAll(SearchRequestDTO.builder().build());
+            assertThat(page.getContent()).hasSize(1);
         } finally {
             chain.removeHandler(falha);
         }
-    }
-
-    @Test
-    @DisplayName("T-042: enabled=false não gera registro")
-    void desabilitadoNaoGeraRegistro() {
-        criarEntidade("Maria");
-        properties.setEnabled(false);
-
-        Page<ReadAuditTestDTO> page = service.findAll(SearchRequestDTO.builder().build());
-
-        assertThat(page.getContent()).hasSize(1);
+        // Falha capturada: nenhum registro LGPD gravado (handler falhou antes)
         assertThat(lgpdAuditAccessRepository.count()).isZero();
     }
 

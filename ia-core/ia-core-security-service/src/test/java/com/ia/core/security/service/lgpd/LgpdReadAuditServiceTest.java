@@ -15,7 +15,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.Mockito.when;
 
 /**
- * Testes de {@link LgpdReadAuditService} (T-013): delegação ao
+ * Testes de {@link LgpdReadAuditService}: delegação ao
  * {@link LgpdAuditService}, propagação de falha, fronteira transacional própria
  * e métricas.
  *
@@ -30,24 +30,24 @@ class LgpdReadAuditServiceTest {
     private LgpdAuditService lgpdAuditService;
 
     @Test
-    @DisplayName("logRead delega a montagem/persistência ao LgpdAuditService")
+    @DisplayName("logRead delega a persistência do DTO ao LgpdAuditService")
     void delegaAoAuditService() {
         LgpdReadAuditService service = new LgpdReadAuditService(lgpdAuditService);
-        AuditContext<java.io.Serializable> context = new AuditContext<>();
+        LgpdAuditAccessDTO record = LgpdAuditAccessDTO.builder().userId("u").build();
         LgpdAuditAccessDTO esperado = LgpdAuditAccessDTO.builder().userId("u").build();
-        when(lgpdAuditService.log(context)).thenReturn(esperado);
+        when(lgpdAuditService.log(record)).thenReturn(esperado);
 
-        assertThat(service.logRead(context)).isSameAs(esperado);
+        assertThat(service.logRead(record)).isSameAs(esperado);
     }
 
     @Test
     @DisplayName("Falha é propagada para o chamador aplicar o modo de falha")
     void propagaFalha() {
         LgpdReadAuditService service = new LgpdReadAuditService(lgpdAuditService);
-        AuditContext<java.io.Serializable> context = new AuditContext<>();
-        when(lgpdAuditService.log(context)).thenThrow(new IllegalStateException("falha"));
+        LgpdAuditAccessDTO record = LgpdAuditAccessDTO.builder().userId("u").build();
+        when(lgpdAuditService.log(record)).thenThrow(new IllegalStateException("falha"));
 
-        assertThatThrownBy(() -> service.logRead(context))
+        assertThatThrownBy(() -> service.logRead(record))
             .isInstanceOf(IllegalStateException.class)
             .hasMessage("falha");
     }
@@ -56,7 +56,7 @@ class LgpdReadAuditServiceTest {
     @DisplayName("logRead roda em REQUIRES_NEW e fora de transação somente leitura")
     void transacaoPropriaForaDeReadOnly() throws NoSuchMethodException {
         Transactional transactional = LgpdReadAuditService.class
-            .getMethod("logRead", AuditContext.class)
+            .getMethod("logRead", LgpdAuditAccessDTO.class)
             .getAnnotation(Transactional.class);
 
         assertThat(transactional).isNotNull();
@@ -69,10 +69,10 @@ class LgpdReadAuditServiceTest {
     void registraMetricas() {
         SimpleMeterRegistry registry = new SimpleMeterRegistry();
         LgpdReadAuditService service = new LgpdReadAuditService(lgpdAuditService, registry);
-        AuditContext<java.io.Serializable> context = new AuditContext<>();
-        when(lgpdAuditService.log(context)).thenThrow(new IllegalStateException("falha"));
+        LgpdAuditAccessDTO record = LgpdAuditAccessDTO.builder().userId("u").build();
+        when(lgpdAuditService.log(record)).thenThrow(new IllegalStateException("falha"));
 
-        assertThatThrownBy(() -> service.logRead(context))
+        assertThatThrownBy(() -> service.logRead(record))
             .isInstanceOf(IllegalStateException.class);
 
         assertThat(registry.find(LgpdReadAuditService.DURATION_METRIC).timer()).isNotNull();

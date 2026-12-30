@@ -24,8 +24,11 @@ import java.util.concurrent.atomic.AtomicReference;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.lenient;
 import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
 /**
@@ -53,6 +56,7 @@ class LgpdAuditServiceReadTest {
     private Translator translator;
 
     private LgpdAuditService service;
+    private LgpdAuditReadHandler handler;
 
     @LgpdLegalBasis(LgpdLegalBasis.LawfulBasis.CONSENT)
     static class DadosPessoaisDTO implements DTO<Long> {
@@ -79,6 +83,8 @@ class LgpdAuditServiceReadTest {
         LgpdAuditServiceConfig config =
             new LgpdAuditServiceConfig(repository, mapper, searchRequestMapper, translator, List.of());
         service = new LgpdAuditService(config);
+        handler = new LgpdAuditReadHandler(service, new LgpdReadAuditService(service), null);
+        lenient().when(translator.getTranslation(anyString(), any(Object[].class))).thenReturn("mensagem");
     }
 
     private void stubPersistencia(AtomicReference<LgpdAuditAccessDTO> capturado) {
@@ -100,17 +106,16 @@ class LgpdAuditServiceReadTest {
         AuditContext<java.io.Serializable> context = new AuditContext<>();
         context.setEntityType(DadosPessoaisDTO.class.getCanonicalName());
         context.setOperationType(() -> OperationType.READ);
-        context.setUserId("usuario");
-        context.setDataAffected("ids=[7,9] total=2");
+        context.setUserCode("usuario");
         context.setExecutionContext("UserService#findAll");
         context.setTimestamp(LocalDateTime.of(2026, 12, 22, 9, 0));
 
-        service.log(context);
+        handler.handle(context);
 
         LgpdAuditAccessDTO registro = capturado.get();
         assertThat(registro.getOperacao()).isEqualTo(LgpdAuditAccess.OperationType.READ);
         assertThat(registro.getUserId()).isEqualTo("usuario");
-        assertThat(registro.getDataAffected()).isEqualTo("ids=[7,9] total=2");
+        assertThat(registro.getDataAffected()).isEqualTo(DadosPessoaisDTO.class.getCanonicalName());
         assertThat(registro.getExecutionContext()).isEqualTo("UserService#findAll");
         // Base legal inferida da anotação da classe resolvida por entityType
         assertThat(registro.getLegalBasis()).isEqualTo("CONSENT");
@@ -118,18 +123,18 @@ class LgpdAuditServiceReadTest {
     }
 
     @Test
-    @DisplayName("Sem dataAffected usa o nome simples da classe resolvida")
+    @DisplayName("dataAffected recebe o entityType do contexto")
     void dataAffectedPadrao() {
         AtomicReference<LgpdAuditAccessDTO> capturado = new AtomicReference<>();
         stubPersistencia(capturado);
         AuditContext<java.io.Serializable> context = new AuditContext<>();
         context.setEntityType(DadosPessoaisDTO.class.getCanonicalName());
         context.setOperationType(() -> OperationType.READ);
-        context.setUserId("usuario");
+        context.setUserCode("usuario");
 
-        service.log(context);
+        handler.handle(context);
 
-        assertThat(capturado.get().getDataAffected()).isEqualTo("DadosPessoaisDTO");
+        assertThat(capturado.get().getDataAffected()).isEqualTo(DadosPessoaisDTO.class.getCanonicalName());
     }
 
     @Test
@@ -139,7 +144,7 @@ class LgpdAuditServiceReadTest {
         context.setEntityType(SemAnotacoesDTO.class.getCanonicalName());
         context.setOperationType(() -> OperationType.READ);
 
-        assertThat(service.log(context)).isNull();
+        assertThat(handler.handle(context)).isTrue();
         verify(repository, never()).save(any());
     }
 
@@ -150,25 +155,20 @@ class LgpdAuditServiceReadTest {
         context.setEntityType("com.ia.inexistente.Desconhecido");
         context.setOperationType(() -> OperationType.READ);
 
-        assertThat(service.log(context)).isNull();
+        assertThat(handler.handle(context)).isTrue();
         verify(repository, never()).save(any());
     }
 
     @Test
-    @DisplayName("Instância em newValue continua prevalecendo sobre entityType")
-    void instanciaPrevalece() {
-        AtomicReference<LgpdAuditAccessDTO> capturado = new AtomicReference<>();
-        stubPersistencia(capturado);
+    @DisplayName("Contexto técnico de READ com newValue não gera registro LGPD")
+    void leituraComNewValueNaoGeraRegistroLgpd() {
         AuditContext<DadosPessoaisDTO> context = new AuditContext<>();
         context.setNewValue(new DadosPessoaisDTO());
         context.setEntityType(SemAnotacoesDTO.class.getCanonicalName());
         context.setOperationType(() -> OperationType.READ);
         context.setUserCode("usuario");
 
-        service.log(context);
-
-        ArgumentCaptor<LgpdAuditAccessDTO> captor = ArgumentCaptor.forClass(LgpdAuditAccessDTO.class);
-        verify(mapper).toModel(captor.capture());
-        assertThat(captor.getValue().getLegalBasis()).isEqualTo("CONSENT");
+        assertThat(handler.handle(context)).isTrue();
+        verifyNoInteractions(repository);
     }
 }

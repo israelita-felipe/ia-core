@@ -4,6 +4,7 @@ import com.ia.core.model.operation.OperationType;
 import com.ia.core.security.model.functionality.OperationEnum;
 import com.ia.core.security.service.log.operation.LogOperationService;
 import com.ia.core.security.service.model.log.operation.LogOperationDTO;
+import com.ia.core.service.dto.DTO;
 import org.springframework.core.Ordered;
 import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
@@ -39,7 +40,7 @@ import java.io.Serializable;
 @Component
 @Order(Ordered.HIGHEST_PRECEDENCE + 1)
 public class LogOperationDeleteHandler
-    extends AbstractLogOperationHandler<Serializable> {
+    extends AbstractLogOperationHandler<DTO<?>> {
 
     public LogOperationDeleteHandler(LogOperationService logOperationService,
                                      AuditHandlerChain auditHandlerChain) {
@@ -50,7 +51,8 @@ public class LogOperationDeleteHandler
     protected boolean supports(AuditContext<?> context) {
         OperationType operationType = context.getOperationType();
         return operationType != null
-            && OperationType.DELETE.equals(operationType.value());
+            && (OperationType.DELETE.equals(operationType.value())
+                || "DELETED".equals(operationType.value()));
     }
 
     @Override

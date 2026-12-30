@@ -34,7 +34,7 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 /**
- * Testes unitários para {@link LogOperationHandler} (deprecated).
+ * Testes unitários para os handlers concretos de {@link LogOperation}.
  * <p>
  * Cobre a delegação para {@link LogOperationService#log(LogOperationDTO)} e
  * {@link LogOperationService#logRead(LogOperationDTO)} e a gravação efetiva do
@@ -45,17 +45,25 @@ import static org.mockito.Mockito.when;
  * @since 1.0.0
  */
 @ExtendWith(MockitoExtension.class)
-class LogOperationHandlerTest {
+class LogOperationHandlersTest {
 
     @Mock
     private LogOperationService logOperationService;
 
-    private LogOperationHandler handler;
+    private AuditHandlerChain chain;
 
     @BeforeEach
     void setUp() {
-        // chain null: exercita handle() isoladamente, sem auto-registro
-        handler = new LogOperationHandler(logOperationService, null);
+        chain = newChain(logOperationService);
+    }
+
+    private static AuditHandlerChain newChain(LogOperationService service) {
+        AuditHandlerChain result = new AuditHandlerChain();
+        new LogOperationSaveHandler(service, result);
+        new LogOperationDeleteHandler(service, result);
+        new LogOperationReadHandler(service, result);
+        new LogOperationListHandler(service, result);
+        return result;
     }
 
     static class PessoaDTO implements DTO<Long> {
@@ -71,6 +79,7 @@ class LogOperationHandlerTest {
         AuditContext<PessoaDTO> context = new AuditContext<>();
         context.setEntityType("Pessoa");
         context.setEntityId(7L);
+        context.setOperationType(OperationEnum.CREATE);
         context.setNewValue(new PessoaDTO());
         return context;
     }
@@ -81,7 +90,7 @@ class LogOperationHandlerTest {
         LogOperationDTO saved = LogOperationDTO.builder().id(42L).build();
         when(logOperationService.log(any(LogOperationDTO.class))).thenReturn(saved);
 
-        boolean result = handler.handle(context);
+        boolean result = chain.execute(context);
 
         assertThat(result).isTrue();
         assertThat(context.getLogOperationId()).isEqualTo(42L);
@@ -92,9 +101,9 @@ class LogOperationHandlerTest {
     void handle_semValorParaLogar_naoDeveDelegar() {
         AuditContext<PessoaDTO> context = new AuditContext<>();
 
-        boolean result = handler.handle(context);
+        boolean result = chain.execute(context);
 
-        assertThat(result).isFalse();
+        assertThat(result).isTrue();
         verify(logOperationService, never()).log(any(LogOperationDTO.class));
     }
 
@@ -103,7 +112,7 @@ class LogOperationHandlerTest {
         AuditContext<PessoaDTO> context = contexto();
         when(logOperationService.log(any(LogOperationDTO.class))).thenReturn(null);
 
-        handler.handle(context);
+        chain.execute(context);
 
         assertThat(context.getLogOperationId()).isNull();
     }
@@ -117,7 +126,7 @@ class LogOperationHandlerTest {
 
         private LogOperationRepository repository;
         private BaseEntityMapper<LogOperation, LogOperationDTO> mapper;
-        private LogOperationHandler realHandler;
+        private AuditHandlerChain realChain;
 
         @SuppressWarnings("unchecked")
         @BeforeEach
@@ -131,7 +140,7 @@ class LogOperationHandlerTest {
             when(config.getTranslator()).thenReturn(translator);
             lenient().when(config.getSearchRequestMapper()).thenReturn(mock(SearchRequestMapper.class));
             lenient().when(config.getValidators()).thenReturn(List.of());
-            realHandler = new LogOperationHandler(new LogOperationService(config), null);
+            realChain = newChain(new LogOperationService(config));
         }
 
         private LogOperationDTO captureSavedDto() {
@@ -156,7 +165,7 @@ class LogOperationHandlerTest {
             LocalDateTime timestamp = LocalDateTime.of(2026, 12, 18, 10, 0);
             context.setTimestamp(timestamp);
 
-            realHandler.handle(context);
+            realChain.execute(context);
 
             LogOperationDTO saved = captureSavedDto();
             assertThat(saved.getOperation()).isEqualTo(OperationEnum.CREATE);
@@ -178,7 +187,7 @@ class LogOperationHandlerTest {
             context.setUserCode("COD-USER");
             context.setUserName("Nome USER");
 
-            realHandler.handle(context);
+            realChain.execute(context);
 
             assertThat(captureSavedDto().getOperation()).isEqualTo(OperationEnum.CREATE);
         }
@@ -192,15 +201,20 @@ class LogOperationHandlerTest {
                 map.put(userNameLabel, "Nome CONSUMER");
             });
 
-            AuditContext<PessoaDTO> context = contextBuilder.newContext(
-                null, new PessoaDTO(), "Pessoa", 7L, OperationEnum.CREATE);
+            AuditContext<PessoaDTO> context = contextBuilder
+                .oldValue(null)
+                .newValue(new PessoaDTO())
+                .entityType("Pessoa")
+                .entityId(7L)
+                .operation(OperationEnum.CREATE)
+                .build();
 
             // O consumer popula o mapa de detalhes do contexto...
             assertThat(context.getUserDetails())
                 .containsEntry(UserDetailsKeys.USER_CODE_PARAMETER, "COD-CONSUMER")
                 .containsEntry(UserDetailsKeys.USER_NAME_PARAMETER, "Nome CONSUMER");
             // ...e o handler captura esses valores ao gravar o log
-            realHandler.handle(context);
+            realChain.execute(context);
 
             LogOperationDTO saved = captureSavedDto();
             assertThat(saved.getUserCode()).isEqualTo("COD-CONSUMER");
@@ -221,7 +235,7 @@ class LogOperationHandlerTest {
             context.setUserCode("COD-USER");
             context.setUserName("Nome USER");
 
-            realHandler.handle(context);
+            realChain.execute(context);
 
             LogOperationDTO saved = captureSavedDto();
             assertThat(saved.getOperation()).isEqualTo(OperationEnum.UPDATE);
@@ -243,7 +257,7 @@ class LogOperationHandlerTest {
             context.setUserCode("COD-USER");
             context.setUserName("Nome USER");
 
-            realHandler.handle(context);
+            realChain.execute(context);
 
             LogOperationDTO saved = captureSavedDto();
             assertThat(saved.getOperation()).isEqualTo(OperationEnum.DELETE);
@@ -255,9 +269,9 @@ class LogOperationHandlerTest {
 
         @Test
         void semValorAuditado_naoDeveGravar() {
-            boolean result = realHandler.handle(new AuditContext<>());
+            boolean result = realChain.execute(new AuditContext<>());
 
-            assertThat(result).isFalse();
+            assertThat(result).isTrue();
             verify(repository, never()).save(any());
         }
 
@@ -267,7 +281,7 @@ class LogOperationHandlerTest {
             context.setOperationType(OperationEnum.CREATE);
             context.setUserCode("COD-USER");
 
-            assertThatThrownBy(() -> realHandler.handle(context))
+            assertThatThrownBy(() -> realChain.execute(context))
                 .isInstanceOf(ServiceException.class);
             verify(repository, never()).save(any());
         }
@@ -278,7 +292,7 @@ class LogOperationHandlerTest {
             context.setOperationType(OperationEnum.CREATE);
             context.setUserName("Nome USER");
 
-            assertThatThrownBy(() -> realHandler.handle(context))
+            assertThatThrownBy(() -> realChain.execute(context))
                 .isInstanceOf(ServiceException.class);
             verify(repository, never()).save(any());
         }

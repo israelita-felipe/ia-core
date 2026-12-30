@@ -16,7 +16,6 @@ import java.util.Map;
  * @param <ignored> parâmetro de tipo não utilizado (interface funcional)
  * @author Israel Araújo
  * @since 1.0.0
- * @see LogOperationService#setUserDetails(UserDetailsConsumer)
  * @see com.ia.core.security.service.lgpd.ContextBuilder#setUserDetails(UserDetailsConsumer)
  * @see com.ia.core.security.service.lgpd.DefaultContextBuilder
  */

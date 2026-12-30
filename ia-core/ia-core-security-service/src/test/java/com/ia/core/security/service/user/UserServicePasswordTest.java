@@ -3,6 +3,8 @@ package com.ia.core.security.service.user;
 import com.ia.core.model.filter.SearchRequest;
 import com.ia.core.security.model.user.User;
 import com.ia.core.security.service.authorization.CoreAuthorizationManager;
+import com.ia.core.security.service.lgpd.ContextBuilder;
+import com.ia.core.security.service.lgpd.DefaultContextBuilder;
 import com.ia.core.security.service.log.operation.LogOperationService;
 import com.ia.core.security.service.model.user.UserDTO;
 import com.ia.core.security.service.model.user.UserPasswordChangeDTO;
@@ -74,6 +76,7 @@ class UserServicePasswordTest {
     private UserService service;
     private User user;
     private UserDTO dto;
+    private final ContextBuilder contextBuilder = new DefaultContextBuilder<>();
 
     @BeforeEach
     void setUp() {
@@ -84,6 +87,7 @@ class UserServicePasswordTest {
         lenient().when(config.getTranslator()).thenReturn(translator);
         lenient().when(config.getAuthorizationManager()).thenReturn(authorizationManager);
         lenient().when(config.getLogOperationService()).thenReturn(logOperationService);
+        lenient().when(config.getContextBuilder()).thenReturn(contextBuilder);
         lenient().when(config.getValidators()).thenReturn(List.of());
         service = new UserService(config);
 
@@ -182,7 +186,7 @@ class UserServicePasswordTest {
     @DisplayName("UserServiceConfig expõe o codificador de senha")
     void userServiceConfig() {
         UserServiceConfig realConfig = new UserServiceConfig(repository, mapper, searchRequestMapper, translator,
-            authorizationManager, logOperationService, null, null, null, List.of(), null, passwordEncoder);
+            authorizationManager, logOperationService, null, null, List.of(), null, passwordEncoder);
 
         org.assertj.core.api.Assertions.assertThat(realConfig.getPasswordEncoder()).isSameAs(passwordEncoder);
     }

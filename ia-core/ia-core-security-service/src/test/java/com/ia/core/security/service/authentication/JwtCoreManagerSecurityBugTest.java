@@ -1,5 +1,7 @@
 package com.ia.core.security.service.authentication;
 
+import com.ia.core.security.service.authentication.event.TokenIssuedEventPublisher;
+import com.ia.core.security.service.jwt.JwtTokenValidationService;
 import com.ia.core.security.service.config.SecurityConfigurationProvider;
 import com.ia.core.security.service.config.SecurityProperties;
 import org.junit.jupiter.api.DisplayName;
@@ -52,14 +54,14 @@ class JwtCoreManagerSecurityBugTest {
         assertThat(chaveHardcoded.length()).isGreaterThan(0);
 
         // Verifica que a chave vinda do provider pode criar um JwtCoreManager (base64 valida)
-        JwtCoreManager manager = new JwtCoreManager(providerComSecret(chaveHardcoded));
+        JwtCoreManager manager = new JwtCoreManager(providerComSecret(chaveHardcoded), mock(TokenIssuedEventPublisher.class), mock(JwtTokenValidationService.class));
         assertThat(manager).isNotNull();
     }
 
     @Test
     @DisplayName("S3: Deve rejeitar provedor nulo no construtor")
     void deveRejeitarProvedorNulo() {
-        assertThatThrownBy(() -> new JwtCoreManager(null))
+        assertThatThrownBy(() -> new JwtCoreManager(null, mock(TokenIssuedEventPublisher.class), mock(JwtTokenValidationService.class)))
             .isInstanceOf(NullPointerException.class)
             .hasMessage("securityConfigurationProvider não pode ser null");
     }
@@ -67,7 +69,7 @@ class JwtCoreManagerSecurityBugTest {
     @Test
     @DisplayName("S3: Deve rejeitar chave nula obtida do provedor")
     void deveRejeitarChaveNula() {
-        assertThatThrownBy(() -> new JwtCoreManager(providerComSecret(null)))
+        assertThatThrownBy(() -> new JwtCoreManager(providerComSecret(null), mock(TokenIssuedEventPublisher.class), mock(JwtTokenValidationService.class)))
             .isInstanceOf(NullPointerException.class)
             .hasMessage("secret não pode ser null");
     }
@@ -75,7 +77,7 @@ class JwtCoreManagerSecurityBugTest {
     @Test
     @DisplayName("S3: Deve rejeitar chave em branco (default vazio de ia-core.security.jwt.secret)")
     void deveRejeitarChaveEmBranco() {
-        assertThatThrownBy(() -> new JwtCoreManager(providerComSecret("")))
+        assertThatThrownBy(() -> new JwtCoreManager(providerComSecret(""), mock(TokenIssuedEventPublisher.class), mock(JwtTokenValidationService.class)))
             .isInstanceOf(IllegalArgumentException.class)
             .hasMessage("ia-core.security.jwt.secret não pode estar em branco");
     }

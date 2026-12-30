@@ -6,98 +6,156 @@ import com.ia.core.security.service.log.operation.UserDetailsConsumer;
 import java.io.Serializable;
 
 /**
- * Builder para criar instâncias de {@link AuditContext} com informações de usuário
+ * Builder fluente para criar instâncias de {@link AuditContext} com informações de usuário
  * extraídas do contexto de segurança (Spring Security + JWT).
  * <p>
- * Desacopla a criação do contexto de auditoria da lógica de negócio,
- * permitindo que a extração de informações do usuário (nome, código, IP, etc.)
- * seja centralizada e reutilizável.
+ * Uso típico em um serviço seguro:
+ * <pre>{@code
+ * getAuditHandlerChain().execute(
+ *     newContextBuilder()
+ *         .oldValue(null)
+ *         .newValue(dto)
+ *         .entityType(dto.getClass().getCanonicalName())
+ *         .entityId(id)
+ *         .operation(OperationType.READ)
+ *         .build()
+ * );
+ * }</pre>
  * <p>
- * A semântica dos valores segue o padrão:
- * <ul>
- *   <li>INSERT: {@code newValue} = entidade inserida, {@code oldValue} = null</li>
- *   <li>UPDATE: {@code oldValue} = entidade antiga, {@code newValue} = entidade nova</li>
- *   <li>DELETE: {@code oldValue} = entidade excluída, {@code newValue} = null</li>
- * </ul>
+ * O {@code build()} resolve o usuário exclusivamente via {@link UserDetailsConsumer}
+ * (registrado pela configuração de autenticação, ex.: {@code CoreRestSecurityConfig}
+ * para REST/JWT). Não existem {@code resolveUserName()} nem {@code resolveUserCode()};
+ * sem consumidor registrado, {@code userName} e {@code userCode} ficam nulos.
+ * <p>
+ * Cada contexto deve ser construído por um builder novo: {@link #create()} cria um
+ * builder sem estado de construção e {@link #copy()} cria uma cópia limpa com a mesma
+ * configuração (ex.: {@code UserDetailsConsumer}) do builder atual. O builder não é
+ * thread-safe e acumula estado entre chamadas fluent até {@link #build()}; reutilizá-lo
+ * para outro contexto poderia misturar valores de operações distintas.
+ * <p>
+ * O {@code build()} não aplica guardas de domínio: a guarda de anotações LGPD fica nos
+ * handlers da cadeia ({@link AbstractLgpdAuditHandler#buildRecord(AuditContext)}).
  *
+ * @param <D> tipo do DTO
  * @author Israel Araújo
- * @since 1.0.0
+ * @since 2.0.0
  * @see AuditContext
- * @see com.ia.core.rest.security.CoreRestSecurityConfig#configureUserDetails(String, String, java.util.Map)
+ * @see DefaultContextBuilder
+ * @see UserDetailsConsumer
  */
-public interface ContextBuilder {
+public interface ContextBuilder<D extends Serializable> {
 
     /**
-     * Cria um novo {@link AuditContext} pré-preenchido com informações do usuário
-     * autenticado extraídas do contexto de segurança (Spring Security + JWT).
+     * Cria um novo builder fluente sem configuração de resolvedor de usuário.
      *
-     * @param <D>        tipo do DTO
-     * @param oldValue   DTO da entidade antes da operação (null em INSERT)
-     * @param newValue   DTO da entidade após a operação (null em DELETE)
-     * @param entityType tipo/nome da entidade afetada
-     * @param entityId   identificador do registro afetado (PK)
-     * @param operation  tipo de operação CRUD
-     * @return instância de {@link AuditContext} pré-preenchida
+     * @param <D> tipo do DTO
+     * @return novo builder fluente
      */
-     <D extends Serializable> AuditContext<D> newContext(
-            D oldValue,
-            D newValue,
-            String entityType,
-            Long entityId,
-            OperationType operation);
+    static <D extends Serializable> ContextBuilder<D> create() {
+        return new DefaultContextBuilder<>();
+    }
 
     /**
-     * Cria um {@link AuditContext} com todos os campos explícitos.
+     * Cria um novo builder limpo (sem estado de construção) com a mesma
+     * configuração deste builder, incluindo o {@link UserDetailsConsumer}
+     * registrado.
      *
-     * @param <D>              tipo do DTO
-     * @param oldValue         DTO da entidade antes da operação (null em INSERT)
-     * @param newValue         DTO da entidade após a operação (null em DELETE)
-     * @param entityType       tipo/nome da entidade
-     * @param entityId         ID da entidade
-     * @param operationType    tipo de operação CRUD
-     * @param userName         nome do usuário (já resolvido)
-     * @param userCode         código do usuário (já resolvido)
-     * @param userId           ID do usuário no domínio LGPD
-     * @param operationType    tipo de operação LGPD
-     * @param dataAffected     dados afetados
-     * @param legalBasis       base legal LGPD
+     * @return novo builder configurado
+     */
+    ContextBuilder<D> copy();
+
+    /**
+     * Define o valor antes da operação (entidade antiga em UPDATE, entidade excluída em DELETE).
+     *
+     * @param oldValue valor anterior
+     * @return este builder
+     */
+    ContextBuilder<D> oldValue(D oldValue);
+
+    /**
+     * Define o valor após a operação (entidade inserida em INSERT, entidade atualizada em UPDATE).
+     *
+     * @param newValue valor novo
+     * @return este builder
+     */
+    ContextBuilder<D> newValue(D newValue);
+
+    /**
+     * Define o tipo/nome da entidade afetada (canonical name recomendado).
+     *
+     * @param entityType tipo da entidade
+     * @return este builder
+     */
+    ContextBuilder<D> entityType(String entityType);
+
+    /**
+     * Define o identificador do registro afetado (PK).
+     *
+     * @param entityId ID da entidade
+     * @return este builder
+     */
+    ContextBuilder<D> entityId(Long entityId);
+
+    /**
+     * Define o tipo de operação CRUD.
+     *
+     * @param operation operação CRUD
+     * @return este builder
+     */
+    ContextBuilder<D> operation(OperationType operation);
+
+    /**
+     * Define a base legal LGPD para a operação.
+     *
+     * @param legalBasis base legal
+     * @return este builder
+     */
+    ContextBuilder<D> legalBasis(String legalBasis);
+
+    /**
+     * Define o contexto de execução da operação (módulo, funcionalidade, etc.).
+     *
      * @param executionContext contexto de execução
-     * @param sourceIp         IP de origem
-     * @return instância de {@link AuditContext} totalmente preenchida
+     * @return este builder
      */
-     <D extends Serializable> AuditContext<D> newContext(
-            D oldValue,
-            D newValue,
-            String entityType,
-            Long entityId,
-            OperationType crudOperation,
-            String userName,
-            String userCode,
-            String userId,
-            com.ia.core.security.model.lgpd.LgpdAuditAccess.OperationType lgpdOperation,
-            String dataAffected,
-            String legalBasis,
-            String executionContext,
-            String sourceIp);
+    ContextBuilder<D> executionContext(String executionContext);
+
+    /**
+     * Define o endereço IP de origem da operação.
+     * <p>
+     * A resolução via {@code RequestContextHolder} (tecnologia REST/servlet) não
+     * ocorre neste módulo service; preencha aqui quando o IP estiver disponível
+     * (ex.: implementação de {@link ContextBuilder} no módulo rest).
+     *
+     * @param sourceIp IP de origem
+     * @return este builder
+     */
+    ContextBuilder<D> sourceIp(String sourceIp);
+
+    /**
+     * Constrói o {@link AuditContext} preenchendo todos os campos definidos,
+     * resolvendo o usuário via {@link UserDetailsConsumer} e definindo o
+     * timestamp. Sempre retorna uma instância; a decisão de auditar ou não
+     * (anotações LGPD, tipo desconhecido) pertence aos handlers da cadeia.
+     *
+     * @return instância de {@link AuditContext} preenchida
+     */
+    AuditContext<D> build();
 
     /**
      * Registra o resolvedor de detalhes do usuário (mesmo contrato funcional do
      * {@code LogOperationService.setUserDetails}): ao criar um novo contexto, o
      * resolvedor popula o mapa {@link AuditContext#getUserDetails()} com código
-     * e nome do usuário autenticado, e esses valores prevalecem sobre os
-     * defaults de segurança deste builder. A implementação concreta do
-     * resolvedor fica na configuração de cada mecanismo de autenticação
-     * (ex.: {@code CoreRestSecurityConfig} para REST/JWT), de modo que trocar
-     * o mecanismo não exige tocar nos handlers.
+     * e nome do usuário autenticado. A implementação concreta fica na configuração
+     * de cada mecanismo de autenticação (ex.: {@code CoreRestSecurityConfig} para
+     * REST/JWT).
      * <p>
-     * Default vazio (no-op): builders sem resolvedor mantêm o comportamento
-     * baseado em {@code SecurityContextHolder} de {@link #resolveUserName()} /
-     * {@link #resolveUserCode()}.
+     * Default vazio (no-op): builders sem resolvedor mantêm userName/userCode nulos.
      *
      * @param userDetailsConsumer consumidor que popula o mapa de detalhes do usuário
      */
     default void setUserDetails(UserDetailsConsumer userDetailsConsumer) {
-        // sem resolvedor: mantém o fallback de SecurityContextHolder
+        // sem resolvedor: userName/userCode ficam nulos
     }
 
     /**
@@ -109,35 +167,5 @@ public interface ContextBuilder {
      */
     default boolean hasPersonalDataAnnotations(Object dto) {
         return dto != null && LgpdAnnotationScanner.hasAny(dto.getClass());
-    }
-
-    /**
-     * Resolve o nome do usuário autenticado no contexto de segurança.
-     */
-    default String resolveUserName() {
-        var authentication = org.springframework.security.core.context.SecurityContextHolder.getContext().getAuthentication();
-        if (authentication == null || !authentication.isAuthenticated()) {
-            return "anonymous";
-        }
-        var principal = authentication.getPrincipal();
-        if (principal instanceof org.springframework.security.core.userdetails.UserDetails ud) {
-            return ud.getUsername();
-        }
-        return String.valueOf(principal);
-    }
-
-    /**
-     * Resolve o código do usuário autenticado.
-     */
-    default String resolveUserCode() {
-        var authentication = org.springframework.security.core.context.SecurityContextHolder.getContext().getAuthentication();
-        if (authentication == null || !authentication.isAuthenticated()) {
-            return "anonymous";
-        }
-        var principal = authentication.getPrincipal();
-        if (principal instanceof org.springframework.security.core.userdetails.UserDetails ud) {
-            return ud.getUsername();
-        }
-        return String.valueOf(principal);
     }
 }

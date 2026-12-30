@@ -6,10 +6,7 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.context.SecurityContextHolder;
-import org.springframework.security.core.userdetails.User;
-import org.springframework.security.core.userdetails.UserDetails;
 
 import java.util.List;
 
@@ -19,11 +16,11 @@ import static org.mockito.Mockito.withSettings;
 import static org.mockito.Mockito.CALLS_REAL_METHODS;
 
 /**
- * Testes dos métodos default de {@link ContextBuilder}: resolução do usuário
- * via {@code SecurityContextHolder} e detecção de anotações LGPD.
+ * Testes dos métodos default de {@link ContextBuilder}: detecção de anotações
+ * LGPD e comportamento do {@code setUserDetails} padrão (no-op).
  *
  * @author Israel Araújo
- * @since 1.0.0
+ * @since 2.0.0
  */
 @DisplayName("ContextBuilder (defaults)")
 class ContextBuilderDefaultsTest {
@@ -47,7 +44,7 @@ class ContextBuilderDefaultsTest {
         }
     }
 
-    private ContextBuilder builder;
+    private ContextBuilder<DadosPessoaisDTO> builder;
 
     @BeforeEach
     void setUp() {
@@ -61,41 +58,43 @@ class ContextBuilderDefaultsTest {
     }
 
     @Test
-    @DisplayName("Sem autenticação resolve como anonymous")
-    void semAutenticacao() {
-        assertThat(builder.resolveUserName()).isEqualTo("anonymous");
-        assertThat(builder.resolveUserCode()).isEqualTo("anonymous");
+    @DisplayName("Sem autenticação: sem consumer, userName/userCode ficam nulos")
+    void semAutenticacaoSemConsumer() {
+        DefaultContextBuilder<DadosPessoaisDTO> cb = new DefaultContextBuilder<>();
+        // sem consumer registrado: userName e userCode ficam nulos
+        var ctx = cb
+            .oldValue(null)
+            .newValue(new DadosPessoaisDTO())
+            .entityType("DadosPessoais")
+            .entityId(1L)
+            .operation(com.ia.core.security.model.functionality.OperationEnum.READ)
+            .build();
+
+        assertThat(ctx).isNotNull();
+        assertThat(ctx.getUserName()).isNull();
+        assertThat(ctx.getUserCode()).isNull();
     }
 
     @Test
-    @DisplayName("Autenticação não autenticada resolve como anonymous")
-    void naoAutenticado() {
-        SecurityContextHolder.getContext().setAuthentication(
-            new UsernamePasswordAuthenticationToken("joao", "senha"));
+    @DisplayName("Com consumer: valores do mapa prevalecem")
+    void comConsumerValoresDoMapa() {
+        DefaultContextBuilder<DadosPessoaisDTO> cb = new DefaultContextBuilder<>();
+        cb.setUserDetails((codeLabel, nameLabel, map) -> {
+            map.put(codeLabel, "COD-123");
+            map.put(nameLabel, "João Silva");
+        });
 
-        assertThat(builder.resolveUserName()).isEqualTo("anonymous");
-        assertThat(builder.resolveUserCode()).isEqualTo("anonymous");
-    }
+        var ctx = cb
+            .oldValue(null)
+            .newValue(new DadosPessoaisDTO())
+            .entityType("DadosPessoais")
+            .entityId(1L)
+            .operation(com.ia.core.security.model.functionality.OperationEnum.READ)
+            .build();
 
-    @Test
-    @DisplayName("Principal UserDetails usa o username")
-    void principalUserDetails() {
-        UserDetails user = new User("joao", "senha", List.of());
-        SecurityContextHolder.getContext().setAuthentication(
-            new UsernamePasswordAuthenticationToken(user, "senha", user.getAuthorities()));
-
-        assertThat(builder.resolveUserName()).isEqualTo("joao");
-        assertThat(builder.resolveUserCode()).isEqualTo("joao");
-    }
-
-    @Test
-    @DisplayName("Principal simples usa String.valueOf")
-    void principalSimples() {
-        SecurityContextHolder.getContext().setAuthentication(
-            new UsernamePasswordAuthenticationToken("joao", "senha", List.of()));
-
-        assertThat(builder.resolveUserName()).isEqualTo("joao");
-        assertThat(builder.resolveUserCode()).isEqualTo("joao");
+        assertThat(ctx).isNotNull();
+        assertThat(ctx.getUserName()).isEqualTo("João Silva");
+        assertThat(ctx.getUserCode()).isEqualTo("COD-123");
     }
 
     @Test

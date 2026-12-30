@@ -1,44 +1,62 @@
 package com.ia.core.security.service;
 
 import com.ia.core.model.BaseEntity;
-import com.ia.core.model.operation.OperationType;
 import com.ia.core.security.model.functionality.Functionality;
+import com.ia.core.security.model.functionality.OperationEnum;
 import com.ia.core.security.service.lgpd.AuditContext;
-import com.ia.core.security.service.lgpd.LgpdReadAuditSupport;
-import com.ia.core.security.service.lgpd.ReadAuditScope;
+import com.ia.core.security.service.lgpd.ContextBuilder;
 import com.ia.core.security.service.lgpd.masking.LgpdMaskingContext;
 import com.ia.core.security.service.model.functionality.FunctionalityManager;
 import com.ia.core.service.ListBaseService;
 import com.ia.core.service.annotations.TransactionalReadOnly;
 import com.ia.core.service.dto.DTO;
 import com.ia.core.service.dto.request.SearchRequestDTO;
-import com.ia.core.service.repository.BaseEntityRepository;
-import com.ia.core.service.util.JsonUtil;
+import org.springframework.core.GenericTypeResolver;
 import org.springframework.data.domain.Page;
 import org.springframework.util.ClassUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.io.Serializable;
-import java.util.List;
 import java.util.Set;
 
 /**
- * Interface que busca uma {@link BaseEntity} por meio de um
- * {@link BaseEntityRepository}
+ * Interface base para serviços seguros de listagem de entidades com controle
+ * de autorização e auditoria de leitura.
+ * <p>
+ * Estende {@link BaseSecuredService} adicionando a operação de listagem
+ * paginada ({@link #findAll(SearchRequestDTO)}) com verificação de permissão
+ * de leitura e registro de auditoria para cada listagem realizada.
+ * <p>
+ * Principais responsabilidades:
+ * <ul>
+ *   <li>Verificação de autorização para operações de listagem</li>
+ *   <li>Listagem paginada de entidades com controle de acesso</li>
+ *   <li>Registro de auditoria de leitura em massa</li>
+ *   <li>Registro de funcionalidades do serviço</li>
+ * </ul>
  *
- * @param <T> {@link BaseEntity}
- * @param <D> {@link DTO}
+ * @param <T> tipo da entidade que estende {@link BaseEntity}
+ * @param <D> tipo do DTO que estende {@link DTO}
  * @author Israel Araújo
  */
 public interface ListSecuredBaseService<T extends Serializable, D extends DTO<?>>
     extends BaseSecuredService<T, D>, ListBaseService<T, D> {
 
+    /**
+     * Logger da interface para registro de eventos internos e depuração.
+     */
     Logger log = LoggerFactory.getLogger(ListSecuredBaseService.class);
 
     /**
-     * @param requestDTO {@link SearchRequestDTO}
-     * @return se pode listar
+     * Verifica se o usuário atual possui autorização para listar as entidades
+     * conforme o critério de busca informado.
+     * <p>
+     * Cria o contexto de autorização e delega ao gerenciador de autorizações
+     * a verificação de permissão de leitura.
+     *
+     * @param requestDTO critério de busca e paginação
+     * @return true se o usuário possuir autorização para listar, false caso contrário
      */
     @Override
     default boolean canList(SearchRequestDTO requestDTO) {
@@ -54,103 +72,102 @@ public interface ListSecuredBaseService<T extends Serializable, D extends DTO<?>
         // desativado no finally e, durante uma requisição HTTP, permanece como
         // atributo até o fim dela para cobrir a serialização da resposta.
         LgpdMaskingContext.activate();
-        // UC-090: guarda de leitura — apenas a leitura mais externa audita.
-        boolean outermostRead = ReadAuditScope.enter();
         try {
             Page<D> page = ListBaseService.super.findAll(requestDTO);
-            if (outermostRead) {
-                auditReadList(page);
-                auditReadLogList(page);
+            // UC-090: auditoria de leitura — contexto construído via ContextBuilder fluente;
+            // nenhuma lógica de montagem, guarda ou deduplicação permanece no serviço.
+            if (page != null) {
+                auditList(page);
             }
             return page;
         } finally {
-            ReadAuditScope.close();
             LgpdMaskingContext.deactivate();
         }
     }
 
     /**
-     * Registra o acesso de leitura da página na cadeia de auditoria LGPD
-     * quando o suporte está disponível. O retorno da leitura nunca é alterado:
-     * falhas seguem o modo configurado em {@link LgpdReadAuditSupport}.
+     * Constrói os contextos de auditoria de leitura de lista via
+     * {@link ContextBuilder} fluente e executa a cadeia de handlers para cada um.
+     * Nenhuma lógica de guarda ou deduplicação permanece no serviço: a guarda de
+     * anotações LGPD fica no
+     * {@link com.ia.core.security.service.lgpd.AbstractLgpdAuditHandler#buildRecord(AuditContext)}
+     * e os handlers de {@code LogOperation} gravam a trilha técnica quando há payload.
+     * <p>
+     * São construídos dois contextos com builders novos:
+     * <ul>
+     *   <li>trilha técnica ({@code LogOperation}): {@code newValue = página} lida;</li>
+     *   <li>conformidade LGPD: {@code newValue = null} e {@code entityType} com o
+     *       canonical name do DTO da página (resolvido pelo primeiro item ou pelos
+     *       argumentos genéricos do serviço quando a página está vazia).</li>
+     * </ul>
+     * O {@code logOperationId} gerado pela trilha técnica é propagado ao contexto LGPD.
      *
      * @param page página retornada pela listagem
      */
-    private void auditReadList(Page<D> page) {
-        LgpdReadAuditSupport support = getLgpdReadAuditSupport();
-        if (support == null) {
+    default void auditList(Page<D> page) {
+        if (page == null) {
             return;
         }
-        support.auditList(ClassUtils.getUserClass(this), page,
-            getContextBuilder(), getAuditHandlerChain());
+        Class<?> dtoClass = resolveAuditDtoClass(page);
+        String entityType = dtoClass != null
+                ? dtoClass.getCanonicalName()
+                : page.getClass().getCanonicalName();
+        String executionContext = getFunctionalityTypeName();
+
+        AuditContext<Serializable> logContext = newContextBuilder()
+                .oldValue(null)
+                .newValue((Serializable) page)
+                .entityType(entityType)
+                .operation(OperationEnum.READ)
+                .executionContext(executionContext)
+                .build();
+        audit(logContext);
+
+        AuditContext<Serializable> lgpdContext = newContextBuilder()
+                .oldValue(null)
+                .newValue(null)
+                .entityType(entityType)
+                .operation(OperationEnum.READ)
+                .executionContext(executionContext)
+                .build();
+        lgpdContext.setLogOperationId(logContext.getLogOperationId());
+        audit(lgpdContext);
     }
 
     /**
-     * Grava a trilha t\u00e9cnica de leitura ({@link LogOperation}) para
-     * opera\u00e7\u00e3o READ de listagem, montando um {@link AuditContext}
-     * com a p\u00e1gina lida e executando a cadeia de handlers de auditoria
-     * (delegando ao {@link LogOperationListHandler} com transa\u00e7\u00e3o
-     * independente via {@link LogOperationService#logRead(AuditContext)}).
+     * Resolve a classe do DTO exibido pela página: usa o primeiro item não nulo
+     * quando houver conteúdo; em página vazia usa o argumento genérico do DTO do
+     * serviço ({@code ListSecuredBaseService<T, D>}).
      *
-     * @param page p\u00e1gina retornada pela listagem
+     * @param page página consultada
+     * @return classe do DTO, ou {@code null} quando não resolvível
      */
-    private void auditReadLogList(Page<D> page) {
-        if (getContextBuilder() == null) {
-            return;
-        }
-        if (ReadAuditScope.currentDepth() > 1) {
-            return;
-        }
-        List<D> content = page.getContent();
-        // Serializa toda a lista de conteudos como newValue (array JSON),
-        // nao apenas o primeiro elemento. Assim a view de auditoria exibe
-        // todos os itens visualizados na operacao de leitura de lista.
-        // A serializacao e feita com mascaramento LGPD via Gson.
-        String newValueJson;
-        try {
-            newValueJson = JsonUtil.toJson(content,
-                com.ia.core.security.service.lgpd.masking.LgpdMaskingTypeAdapterFactory.maskingGson());
-        } catch (Exception e) {
-            log.error("Falha ao serializar lista para auditoria de leitura: {}",
-                e.getMessage(), e);
-            newValueJson = null;
-        }
-        AuditContext<String> context = getContextBuilder().newContext(
-            null, newValueJson,
-            content.isEmpty() ? null : content.get(0).getClass().getCanonicalName(),
-            null, () -> OperationType.READ);
-        context.setReadScope(AuditContext.ReadScope.LIST);
-        try {
-            var auditChain = getAuditHandlerChain();
-            if (auditChain != null) {
-                auditChain.execute(context);
-            }
-        } catch (RuntimeException e) {
-            log.error("Falha ao gravar auditoria de leitura (failure-mode=LOG); a leitura prossegue: {}",
-                e.getMessage(), e);
-        }
-    }
-
-    private static Long extractId(Object dto) {
-        if (dto == null) {
-            return null;
-        }
-        if (dto instanceof com.ia.core.service.dto.entity.AbstractBaseEntityDTO<?> baseEntityDTO) {
-            Object id = baseEntityDTO.getId();
-            if (id instanceof Long value) {
-                return value;
+    default Class<?> resolveAuditDtoClass(Page<D> page) {
+        if (page != null) {
+            for (D item : page.getContent()) {
+                if (item != null) {
+                    return ClassUtils.getUserClass(item);
+                }
             }
         }
-        try {
-            java.lang.reflect.Method getId = dto.getClass().getMethod("getId");
-            Object id = getId.invoke(dto);
-            return id instanceof Long value ? value : null;
-        } catch (Exception e) {
-            return null;
-        }
+        Class<?>[] arguments = GenericTypeResolver.resolveTypeArguments(
+                ClassUtils.getUserClass(this), ListSecuredBaseService.class);
+        return arguments != null && arguments.length > 1 ? arguments[1] : null;
     }
 
 
+    /**
+     * Registra a funcionalidade do serviço de listagem no gerenciador de
+     * funcionalidades.
+     * <p>
+     * Adiciona a funcionalidade principal deste serviço ao gerenciador,
+     * permitindo o controle de acesso baseado em funcionalidades para a
+     * operação de listagem.
+     *
+     * @param functionalityManager o gerenciador de funcionalidades responsável
+     *                             pelo registro (não pode ser null)
+     * @return conjunto contendo a funcionalidade registrada, nunca null
+     */
     @Override
     default Set<Functionality> registryFunctionalities(FunctionalityManager functionalityManager) {
         return Set.of(functionalityManager.addFunctionality(this));

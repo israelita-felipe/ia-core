@@ -3,11 +3,9 @@ package com.ia.core.security.service;
 import com.ia.core.model.BaseEntity;
 import com.ia.core.model.filter.FieldType;
 import com.ia.core.model.filter.SearchRequest;
-import com.ia.core.model.operation.OperationType;
 import com.ia.core.security.model.functionality.Functionality;
-import com.ia.core.security.service.lgpd.AuditContext;
-import com.ia.core.security.service.lgpd.LgpdReadAuditSupport;
-import com.ia.core.security.service.lgpd.ReadAuditScope;
+import com.ia.core.security.model.functionality.OperationEnum;
+import com.ia.core.security.service.lgpd.*;
 import com.ia.core.security.service.model.functionality.FunctionalityManager;
 import com.ia.core.service.FindBaseService;
 import com.ia.core.service.annotations.TransactionalReadOnly;
@@ -17,14 +15,12 @@ import com.ia.core.service.dto.filter.FilterRequestDTO;
 import com.ia.core.service.dto.filter.OperatorDTO;
 import com.ia.core.service.dto.request.SearchRequestDTO;
 import com.ia.core.service.repository.BaseEntityRepository;
-import org.springframework.util.ClassUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.io.Serializable;
 import java.util.Collections;
 import java.util.Set;
-import java.util.stream.Collectors;
 
 /**
  * Interface base para serviços seguros de busca de entidades com controle de autorização.
@@ -40,6 +36,11 @@ import java.util.stream.Collectors;
  *   <li>Registro de funcionalidades do serviço</li>
  *   <li>Integração com o gerenciador de autorizações</li>
  * </ul>
+ * <p>
+ * Auditoria de leitura: após obter o DTO, o serviço apenas constrói um
+ * {@link AuditContext} via {@link ContextBuilder} fluente e executa a
+ * {@link com.ia.core.security.service.lgpd.AuditHandlerChain}; nenhuma lógica
+ * de montagem, guarda ou deduplicação de auditoria permanece no serviço.
  *
  * @param <T> tipo da entidade que estende {@link BaseEntity}
  * @param <D> tipo do DTO que estende {@link DTO}
@@ -52,16 +53,31 @@ import java.util.stream.Collectors;
 public interface FindSecuredBaseService<T extends Serializable, D extends DTO<?>>
     extends BaseSecuredService<T, D>, FindBaseService<T, D> {
 
+    /**
+     * Logger da interface para registro de eventos internos e depuração.
+     */
     Logger log = LoggerFactory.getLogger(FindSecuredBaseService.class);
 
     @TransactionalReadOnly
     @Override
     default D find(Long id) {
         SearchRequestDTO findSearchRequest = createFindSearchRequest(id);
-        return find(findSearchRequest);
+        return find(id,findSearchRequest);
     }
 
-    private D find(SearchRequestDTO findSearchRequest) {
+    /**
+     * Executa a busca da entidade por ID usando o critério de busca já montado,
+     * após verificação de autorização de leitura.
+     * <p>
+     * Realiza a consulta no repositório, converte o resultado para DTO e,
+     * se encontrado, dispara a auditoria de leitura via
+     * {@link #audit(Long, Object)}.
+     *
+     * @param id                 identificador único da entidade
+     * @param findSearchRequest  critério de busca já montado com filtro por ID
+     * @return o DTO da entidade encontrada, ou null se não existir ou sem autorização
+     */
+    private D find(Long id,SearchRequestDTO findSearchRequest) {
         if (canFind(findSearchRequest)) {
             SearchRequest request = getSearchRequestMapper().toModel(findSearchRequest);
             request.setFilters(
@@ -69,94 +85,68 @@ public interface FindSecuredBaseService<T extends Serializable, D extends DTO<?>
                             ? request.getFilters().stream()
                             .filter(filter -> filter.getKey() != null
                                     && filter.getOperator() != null)
-                            .collect(Collectors.toList())
+                            .collect(java.util.stream.Collectors.toList())
                             : null
             );
-            // UC-090: guarda de leitura — apenas a leitura mais externa audita
-            // (chamadas aninhadas de outros serviços seguros não duplicam).
-            boolean outermostRead = ReadAuditScope.enter();
-            try {
-                // realiza a busca convertendo para o dto (porta neutra).
-                D dto = getRepository().findAll(request)
-                        .map(this::toDTO).stream().findFirst().orElse(null);
-                if (outermostRead && dto != null) {
-                    auditReadItem(dto);
-                    auditReadLogOperation(dto);
-                }
-                return dto;
-            } finally {
-                ReadAuditScope.close();
+            // realiza a busca convertendo para o dto (porta neutra).
+            D dto = getRepository().findAll(request)
+                    .map(this::toDTO).stream().findFirst().orElse(null);
+            // UC-090: auditoria de leitura — contexto construído via ContextBuilder fluente;
+            // nenhuma lógica de auditoria permanece no serviço.
+            if (dto != null) {
+                auditFind(id,dto);
             }
+            return dto;
         }
         return null;
     }
 
     /**
-     * Registra o acesso de leitura do item na cadeia de auditoria LGPD quando
-     * o suporte está disponível. O retorno da leitura nunca é alterado: falhas
-     * seguem o modo configurado em {@link LgpdReadAuditSupport}.
+     * Constrói os contextos de auditoria de leitura via {@link ContextBuilder} fluente
+     * e executa a cadeia de handlers para cada um. Nenhuma lógica de guarda ou
+     * deduplicação permanece no serviço: a guarda de anotações LGPD fica no
+     * {@link AbstractLgpdAuditHandler#buildRecord(AuditContext)} e os handlers de
+     * {@code LogOperation} gravam a trilha técnica quando há payload.
+     * <p>
+     * São construídos dois contextos com builders novos:
+     * <ul>
+     *   <li>trilha técnica ({@code LogOperation}): {@code newValue = DTO} lido;</li>
+     *   <li>conformidade LGPD: {@code newValue = null} e {@code entityType} com o
+     *       canonical name do DTO, para o {@link LgpdAuditReadHandler} resolver a
+     *       classe e gravar o registro READ em transação própria.</li>
+     * </ul>
+     * O {@code logOperationId} gerado pela trilha técnica é propagado ao contexto LGPD.
      *
+     * @param id  identificador do DTO retornado
      * @param dto DTO retornado pela leitura
      */
-    private void auditReadItem(D dto) {
-        LgpdReadAuditSupport support = getLgpdReadAuditSupport();
-        if (support == null) {
-            return;
-        }
-        support.auditItem(ClassUtils.getUserClass(this), dto,
-                getContextBuilder(), getAuditHandlerChain());
-    }
-
-    /**
-     * Grava a trilha t\u00e9cnica de leitura ({@link LogOperation}) para
-     * opera\u00e7\u00e3o READ, montando um {@link AuditContext} com o DTO lido
-     * e executando a cadeia de handlers de auditoria (delegando ao
-     * {@link LogOperationReadHandler} com transa\u00e7\u00e3o independente via
-     * {@link LogOperationService#logRead(AuditContext)}).
-     *
-     * @param dto DTO lido pela opera\u00e7\u00e3o find
-     */
-    private void auditReadLogOperation(D dto) {
-        if (getContextBuilder() == null) {
-            return;
-        }
-        // apenas a leitura mais externa audita (evita recurs\u00e3o em chamadas aninhadas)
-        if (ReadAuditScope.currentDepth() > 1) {
-            return;
-        }
-        Long entityId = extractId(dto);
-        AuditContext<D> context = getContextBuilder().newContext(
-            null, dto, dto.getClass().getCanonicalName(), entityId,
-            () -> OperationType.READ);
-        context.setReadScope(AuditContext.ReadScope.ITEM);
-        try {
-            var auditChain = getAuditHandlerChain();
-            if (auditChain != null) {
-                auditChain.execute(context);
-            }
-        } catch (RuntimeException e) {
-            log.error("Falha ao gravar auditoria de leitura (failure-mode=LOG); a leitura prossegue: {}",
-                e.getMessage(), e);
-        }
-    }
-
-    private static Long extractId(Object dto) {
+    default void auditFind(Long id, D dto) {
         if (dto == null) {
-            return null;
+            return;
         }
-        if (dto instanceof AbstractBaseEntityDTO<?> baseEntityDTO) {
-            Object id = baseEntityDTO.getId();
-            if (id instanceof Long value) {
-                return value;
-            }
-        }
-        try {
-            java.lang.reflect.Method getId = dto.getClass().getMethod("getId");
-            Object id = getId.invoke(dto);
-            return id instanceof Long value ? value : null;
-        } catch (Exception e) {
-            return null;
-        }
+        String entityType = dto.getClass().getCanonicalName();
+        String executionContext = getFunctionalityTypeName();
+
+        AuditContext<Serializable> logContext = newContextBuilder()
+                .oldValue(null)
+                .newValue((Serializable) dto)
+                .entityType(entityType)
+                .entityId(id)
+                .operation(OperationEnum.READ)
+                .executionContext(executionContext)
+                .build();
+        audit(logContext);
+
+        AuditContext<Serializable> lgpdContext = newContextBuilder()
+                .oldValue(null)
+                .newValue(null)
+                .entityType(entityType)
+                .entityId(id)
+                .operation(OperationEnum.READ)
+                .executionContext(executionContext)
+                .build();
+        lgpdContext.setLogOperationId(logContext.getLogOperationId());
+        audit(lgpdContext);
     }
 
     /**

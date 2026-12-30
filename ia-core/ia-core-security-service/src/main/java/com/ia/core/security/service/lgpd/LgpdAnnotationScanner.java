@@ -9,9 +9,9 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentMap;
 
 /**
- * Scanner único de anotações LGPD em DTOs (substitui as detecções duplicadas
- * em {@code AuditContext}, {@code ContextBuilder}, {@code LogOperationHandler}
- * e {@code LgpdAuditHandler}).
+ * Scanner único de anotações LGPD em DTOs, utilizado por
+ * {@link AbstractLgpdAuditHandler} e pelos adaptadores de máscara da trilha de
+ * auditoria.
  * <p>
  * Varre a hierarquia de classes do DTO verificando:
  * <ul>

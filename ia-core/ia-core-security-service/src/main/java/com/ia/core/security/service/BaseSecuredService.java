@@ -2,11 +2,13 @@ package com.ia.core.security.service;
 
 import com.ia.core.model.BaseEntity;
 import com.ia.core.security.service.authorization.HasAuthorizationManager;
+import com.ia.core.security.service.lgpd.AuditContext;
 import com.ia.core.security.service.lgpd.AuditHandlerChain;
 import com.ia.core.security.service.lgpd.ContextBuilder;
 import com.ia.core.security.service.model.functionality.HasFunctionality;
 import com.ia.core.service.BaseService;
 import com.ia.core.service.dto.DTO;
+import lombok.extern.slf4j.Slf4j;
 
 import java.io.Serializable;
 
@@ -38,6 +40,10 @@ import java.io.Serializable;
 public interface BaseSecuredService<T extends Serializable, D extends DTO<?>>
     extends BaseService<T, D>, HasFunctionality, HasLogOperation,
     HasAuthorizationManager {
+    /**
+     * Logger da interface para registro de eventos internos e depuração.
+     */
+    final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(BaseSecuredService.class);
 
     /**
      * Obtém a cadeia de handlers de auditoria (LogOperation + LGPD).
@@ -47,24 +53,49 @@ public interface BaseSecuredService<T extends Serializable, D extends DTO<?>>
     AuditHandlerChain getAuditHandlerChain();
 
     /**
-     * Obtém o builder para criar contextos de auditoria com informações de usuário.
+     * Obtém o builder configurado (protótipo) para criar contextos de auditoria.
      *
      * @return {@link ContextBuilder}
      */
     ContextBuilder getContextBuilder();
 
     /**
-     * Obtém o suporte à auditoria de acesso de leitura LGPD.
-     * <p>
-     * Implementações sem o suporte (ou serviços fora da hierarquia
-     * {@link AbstractSecuredBaseService}) retornam {@code null} e a leitura
-     * permanece sem auditoria, como antes da change de auditoria de leitura.
+     * Cria um builder novo e limpo para um único contexto de auditoria,
+     * copiando a configuração do builder do serviço (ex.: {@link
+     * com.ia.core.security.service.log.operation.UserDetailsConsumer}).
+     * Quando o serviço não possui builder configurado, usa
+     * {@link ContextBuilder#create()}.
      *
-     * @return {@link com.ia.core.security.service.lgpd.LgpdReadAuditSupport},
-     * ou {@code null} quando indisponível
+     * @return builder novo para um contexto
      */
-    default com.ia.core.security.service.lgpd.LgpdReadAuditSupport getLgpdReadAuditSupport() {
-        return null;
+    @SuppressWarnings({"unchecked", "rawtypes"})
+    default ContextBuilder<Serializable> newContextBuilder() {
+        ContextBuilder configured = getContextBuilder();
+        if (configured == null) {
+            return ContextBuilder.create();
+        }
+        return (ContextBuilder<Serializable>) configured.copy();
+    }
+
+    /**
+     * Executa a cadeia de handlers de auditoria para o contexto informado.
+     * <p>
+     * Em caso de falha na execução da cadeia, o erro é registrado em log
+     * (failure-mode=LOG) e a operação prossegue sem interromper a chamada do
+     * chamador.
+     *
+     * @param context contexto de auditoria a ser executado
+     */
+    default void audit(AuditContext<?> context) {
+        if (context == null) {
+            return;
+        }
+        try {
+            getAuditHandlerChain().execute(context);
+        } catch (RuntimeException e) {
+            log.error("Falha ao gravar auditoria (failure-mode=LOG); a operação prossegue: {}",
+                e.getMessage(), e);
+        }
     }
 }
 

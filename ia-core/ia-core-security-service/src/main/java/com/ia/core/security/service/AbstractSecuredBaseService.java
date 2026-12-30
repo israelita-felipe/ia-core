@@ -2,10 +2,8 @@ package com.ia.core.security.service;
 
 import com.ia.core.model.BaseEntity;
 import com.ia.core.security.service.authorization.CoreAuthorizationManager;
-import com.ia.core.security.service.lgpd.LgpdAuditHandler;
 import com.ia.core.security.service.lgpd.AuditHandlerChain;
 import com.ia.core.security.service.lgpd.ContextBuilder;
-import com.ia.core.security.service.lgpd.LgpdReadAuditSupport;
 import com.ia.core.security.service.log.operation.LogOperationService;
 import com.ia.core.service.AbstractBaseService;
 import com.ia.core.service.dto.DTO;
@@ -17,6 +15,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.ApplicationEventPublisher;
 
 import java.io.Serializable;
+
 import com.ia.core.service.port.RepositoryPort;
 
 /**
@@ -35,20 +34,13 @@ import com.ia.core.service.port.RepositoryPort;
 public abstract class AbstractSecuredBaseService<T extends BaseEntity, D extends DTO<?>>
     extends AbstractBaseService<T, D>
     implements BaseSecuredService<T, D> {
+    /**
+     * Logger da classe para registro de eventos internos e depuração.
+     */
     private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(AbstractSecuredBaseService.class);
-
 
     @Getter
     private final AbstractSecuredBaseServiceConfig<T, D> config;
-
-    /**
-     * Suporte à auditoria de leitura LGPD (opcional). Injetado pela
-     * configuração Spring quando o bean está presente; testes que instanciam o
-     * serviço diretamente podem defini-lo via
-     * {@link #setLgpdReadAuditSupport(LgpdReadAuditSupport)}.
-     */
-    @Autowired(required = false)
-    private LgpdReadAuditSupport lgpdReadAuditSupport;
 
     /**
      * Construtor que inicializa o serviço com configuração de segurança.
@@ -81,15 +73,6 @@ public abstract class AbstractSecuredBaseService<T extends BaseEntity, D extends
     }
 
     /**
-     * Obtém o handler LGPD para detecção automática de dados pessoais em DTOs.
-     *
-     * @return {@link LgpdAuditHandler}
-     */
-    public LgpdAuditHandler getLgpdAuditHandler() {
-        return getConfig().getLgpdAuditHandler();
-    }
-
-    /**
      * Obtém a cadeia de handlers de auditoria (LogOperation + LGPD).
      *
      * @return {@link AuditHandlerChain}
@@ -105,26 +88,6 @@ public abstract class AbstractSecuredBaseService<T extends BaseEntity, D extends
      */
     public ContextBuilder getContextBuilder() {
         return getConfig().getContextBuilder();
-    }
-
-    /**
-     * {@inheritDoc}
-     * <p>
-     * Retorna o suporte injetado (pode ser {@code null} em contextos sem o
-     * bean de auditoria de leitura).
-     */
-    @Override
-    public LgpdReadAuditSupport getLgpdReadAuditSupport() {
-        return lgpdReadAuditSupport;
-    }
-
-    /**
-     * Define o suporte à auditoria de leitura LGPD (injeção opcional e testes).
-     *
-     * @param lgpdReadAuditSupport suporte à auditoria de leitura
-     */
-    public void setLgpdReadAuditSupport(LgpdReadAuditSupport lgpdReadAuditSupport) {
-        this.lgpdReadAuditSupport = lgpdReadAuditSupport;
     }
 
 
@@ -152,16 +115,6 @@ public abstract class AbstractSecuredBaseService<T extends BaseEntity, D extends
         private final LogOperationService logOperationService;
 
         /**
-         * Handler LGPD para detecção automática de dados pessoais via anotações
-         * {@link com.ia.core.security.model.lgpd.annotations.LgpdPersonalData} e
-         * {@link com.ia.core.security.model.lgpd.annotations.LgpdLegalBasis} em DTOs.
-         * Usado para disparar gravação de {@link com.ia.core.security.model.lgpd.LgpdAuditAccess}
-         * quando uma operação de CRUD envolve tratamento de dado pessoal.
-         */
-        @Getter
-        private final LgpdAuditHandler lgpdAuditHandler;
-
-        /**
          * Cadeia de responsabilidade para handlers de auditoria (LogOperation + LGPD).
          */
         @Getter
@@ -184,7 +137,6 @@ public abstract class AbstractSecuredBaseService<T extends BaseEntity, D extends
          * @param translator           Tradutor de mensagens
          * @param authorizationManager Gerenciador de autorização
          * @param logOperationService  Serviço de log de operações
-         * @param lgpdAuditHandler     Handler LGPD para detecção de dados pessoais em DTOs
          * @param auditHandlerChain    Cadeia de handlers de auditoria
          * @param contextBuilder       Builder para criar contextos de auditoria
          * @param eventPublisher       Publicador de eventos (opcional)
@@ -195,7 +147,6 @@ public abstract class AbstractSecuredBaseService<T extends BaseEntity, D extends
                                                 Translator translator,
                                                 CoreAuthorizationManager authorizationManager,
                                                 LogOperationService logOperationService,
-                                                LgpdAuditHandler lgpdAuditHandler,
                                                 AuditHandlerChain auditHandlerChain,
                                                 ContextBuilder contextBuilder,
                                                 ApplicationEventPublisher eventPublisher) {
@@ -211,7 +162,6 @@ public abstract class AbstractSecuredBaseService<T extends BaseEntity, D extends
             }
             this.authorizationManager = authorizationManager;
             this.logOperationService = logOperationService;
-            this.lgpdAuditHandler = lgpdAuditHandler;
             this.auditHandlerChain = auditHandlerChain;
             this.contextBuilder = contextBuilder;
         }
