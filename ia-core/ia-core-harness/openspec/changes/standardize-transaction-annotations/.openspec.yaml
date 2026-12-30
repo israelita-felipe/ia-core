@@ -1,0 +1,13 @@
+schema: spec-driven
+created: 2026-12-30
+goal: Remover usos diretos de @Transactional em métodos de negócio do ia-core,
+  adotando exclusivamente as anotações transacionais personalizadas existentes
+  em com.ia.core.service.annotations, preservando propagação, leitura/escrita
+  e comportamento transacional
+affected_areas:
+  - ia-core-service
+  - ia-core-security-service
+  - ia-core-flyway-service-model
+  - ia-core-flyway-service
+  - ia-core-harness
+skip_specs: true

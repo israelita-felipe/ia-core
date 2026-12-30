@@ -3,6 +3,7 @@ package com.ia.core.rest.filter;
 import com.ia.core.security.service.authentication.JwtCoreManager;
 import com.ia.core.security.model.exception.InvalidTokenException;
 import com.ia.core.security.service.exception.UserNotFountException;
+import io.jsonwebtoken.ExpiredJwtException;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -40,10 +41,22 @@ public class CoreJwtAuthenticationFilter
   public Authentication getAuthentication(HttpServletRequest request)
     throws UserNotFountException {
     String token = getTokenFromRequest(request);
-    token = token ==null?getRefreshTokenFromRequest(request):token;
-    if (token != null && !jwtCoreManager.validateToken(token)) {
-      // Token revogado, expirado ou sem registro (fail-closed): rejeita 401.
-      throw new InvalidTokenException("Token revogado, expirado ou sem registro");
+    if (token == null || token.isBlank()) {
+      token = getRefreshTokenFromRequest(request);
+    }
+    if (token == null || token.isBlank()) {
+      // Sem token: deixa a cadeia do Spring Security responder 401.
+      return null;
+    }
+    if (!jwtCoreManager.validateToken(token)) {
+      if (jwtCoreManager.isTokenExpired(token)) {
+        // Assinatura válida e expiração passou: falha específica de expiração,
+        // mapeada pelo filtro para o header de token expirado.
+        throw new ExpiredJwtException(null, null, "Token expirado");
+      }
+      // Token revogado, sem registro ou de tipo divergente (ex.: REFRESH usado
+      // como ACCESS), fail-closed: rejeita 401 como inválido.
+      throw new InvalidTokenException("Token revogado, sem registro ou de tipo divergente");
     }
     UsernamePasswordAuthenticationToken userDetailsFromToken = getUserDetailsFromToken(token);
     userDetailsFromToken.setDetails(new WebAuthenticationDetails(request));

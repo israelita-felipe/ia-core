@@ -2,7 +2,7 @@
   "projeto": "ia-core",
   "versao": "1.0.0",
   "fase_atual": "code_review",
-  "ultima_atualizacao": "2026-12-30T15:25:45.938237+00:00",
+  "ultima_atualizacao": "2026-12-30T15:42:03Z",
   "caminhos": {
     "raiz": "/home/israel/git/ia-core-apps/ia-core/ia-core-harness",
     "docs": "/home/israel/git/ia-core-apps/ia-core/ia-core-harness/docs",
@@ -876,8 +876,8 @@
   },
   "change_tracking": {
     "schema_version": 2,
-    "active_change": "fix-corrupted-unicode-characters",
-    "updated_at": "2026-12-30T15:32:19.329270+00:00",
+    "active_change": "fix-jwt-login-logout-flow",
+    "updated_at": "2026-12-30T22:08:31Z",
     "changes": {
       "2026-12-05-gate-codificacao-metodologia": {
         "tasks": {
@@ -13214,7 +13214,7 @@
           "updated_at": "2026-12-30T15:32:19.329270+00:00",
           "evidence": "Usuario autorizou arquivamento da change fix-corrupted-unicode-characters. Todas as 14 tasks concluídas, 398 testes aprovados em 5 modulos, openspec validate aprovado, validador preventivo criado com 10 testes passando, commit 1a51417e e 36291331 criados."
         },
-        "archived_at": null,
+        "archived_at": "2026-12-30T15:32:32Z",
         "updated_at": "2026-12-30T15:25:45.938237+00:00"
       },
       "reduce-boilerplate-with-lombok": {
@@ -13467,6 +13467,204 @@
             "timestamp": "2026-12-30T15:02:41Z",
             "rationale": "Change criada para planejamento; classificação HARD exige aprovação humana explícita antes da implementação e do arquivamento."
           }
+        }
+      },
+      "fix-jwt-login-logout-flow": {
+        "tasks": {
+          "T-001": {
+            "status": "done",
+            "started_at": "2026-12-30T15:42:04Z",
+            "completed_at": "2026-12-30T18:26:16Z",
+            "updated_at": "2026-12-30T18:26:16Z",
+            "evidence": "Change fix-jwt-login-logout-flow (UC-120 / RN-JWT-007 / TC-JWT-001). Correcao do bug de token expirado: ExpiredTokenFeignInvocationHandler, ExpiredTokenFeignInvocationHandlerFactory, FeignConfig e SecurityFeignConfig passaram de ObjectProvider<TokenExpiredHandler>.getIfAvailable() (lança NoUniqueBeanDefinitionException com 2+ beans) para List<TokenExpiredHandler>, acionando todos os handlers registrados com try/catch por handler. Testes: ExpiredTokenFeignInvocationHandlerTest (8), SecurityFeignConfigTest (2), FeignConfigTest (3) verdes; suites ia-core-view (420) e ia-core-security-view (145) verdes, sem regressao. Blast radius HARD aprovado (seguranca/autenticacao: TokenExpiredHandler, AuthenticationDetails, SecurityContext, clearAuthentication, Logout, 401, JWT/TokenRefresh).",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [
+                "UC-120"
+              ],
+              "tests": [],
+              "code": []
+            }
+          },
+          "T-002": {
+            "status": "done",
+            "started_at": "2026-12-30T15:42:12Z",
+            "completed_at": "2026-12-30T18:26:16Z",
+            "updated_at": "2026-12-30T18:26:16Z",
+            "evidence": "Change fix-jwt-login-logout-flow (UC-120 / RN-JWT-007 / TC-JWT-001). Correcao do bug de token expirado: ExpiredTokenFeignInvocationHandler, ExpiredTokenFeignInvocationHandlerFactory, FeignConfig e SecurityFeignConfig passaram de ObjectProvider<TokenExpiredHandler>.getIfAvailable() (lança NoUniqueBeanDefinitionException com 2+ beans) para List<TokenExpiredHandler>, acionando todos os handlers registrados com try/catch por handler. Testes: ExpiredTokenFeignInvocationHandlerTest (8), SecurityFeignConfigTest (2), FeignConfigTest (3) verdes; suites ia-core-view (420) e ia-core-security-view (145) verdes, sem regressao. Blast radius HARD aprovado (seguranca/autenticacao: TokenExpiredHandler, AuthenticationDetails, SecurityContext, clearAuthentication, Logout, 401, JWT/TokenRefresh).",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [
+                "UC-120"
+              ],
+              "tests": [],
+              "code": []
+            }
+          },
+          "T-003": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-30T18:26:16Z",
+            "updated_at": "2026-12-30T18:26:16Z",
+            "evidence": "Change fix-jwt-login-logout-flow (UC-120 / RN-JWT-007 / TC-JWT-001). Correcao do bug de token expirado: ExpiredTokenFeignInvocationHandler, ExpiredTokenFeignInvocationHandlerFactory, FeignConfig e SecurityFeignConfig passaram de ObjectProvider<TokenExpiredHandler>.getIfAvailable() (lança NoUniqueBeanDefinitionException com 2+ beans) para List<TokenExpiredHandler>, acionando todos os handlers registrados com try/catch por handler. Testes: ExpiredTokenFeignInvocationHandlerTest (8), SecurityFeignConfigTest (2), FeignConfigTest (3) verdes; suites ia-core-view (420) e ia-core-security-view (145) verdes, sem regressao. Blast radius HARD aprovado (seguranca/autenticacao: TokenExpiredHandler, AuthenticationDetails, SecurityContext, clearAuthentication, Logout, 401, JWT/TokenRefresh).",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [
+                "UC-120"
+              ],
+              "tests": [],
+              "code": []
+            }
+          },
+          "T-004": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-30T18:26:16Z",
+            "updated_at": "2026-12-30T18:26:16Z",
+            "evidence": "Change fix-jwt-login-logout-flow (UC-120 / RN-JWT-007 / TC-JWT-001). Correcao do bug de token expirado: ExpiredTokenFeignInvocationHandler, ExpiredTokenFeignInvocationHandlerFactory, FeignConfig e SecurityFeignConfig passaram de ObjectProvider<TokenExpiredHandler>.getIfAvailable() (lança NoUniqueBeanDefinitionException com 2+ beans) para List<TokenExpiredHandler>, acionando todos os handlers registrados com try/catch por handler. Testes: ExpiredTokenFeignInvocationHandlerTest (8), SecurityFeignConfigTest (2), FeignConfigTest (3) verdes; suites ia-core-view (420) e ia-core-security-view (145) verdes, sem regressao. Blast radius HARD aprovado (seguranca/autenticacao: TokenExpiredHandler, AuthenticationDetails, SecurityContext, clearAuthentication, Logout, 401, JWT/TokenRefresh).",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [
+                "UC-120"
+              ],
+              "tests": [],
+              "code": []
+            }
+          },
+          "T-005": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-30T18:26:16Z",
+            "updated_at": "2026-12-30T18:26:16Z",
+            "evidence": "Change fix-jwt-login-logout-flow (UC-120 / RN-JWT-007 / TC-JWT-001). Correcao do bug de token expirado: ExpiredTokenFeignInvocationHandler, ExpiredTokenFeignInvocationHandlerFactory, FeignConfig e SecurityFeignConfig passaram de ObjectProvider<TokenExpiredHandler>.getIfAvailable() (lança NoUniqueBeanDefinitionException com 2+ beans) para List<TokenExpiredHandler>, acionando todos os handlers registrados com try/catch por handler. Testes: ExpiredTokenFeignInvocationHandlerTest (8), SecurityFeignConfigTest (2), FeignConfigTest (3) verdes; suites ia-core-view (420) e ia-core-security-view (145) verdes, sem regressao. Blast radius HARD aprovado (seguranca/autenticacao: TokenExpiredHandler, AuthenticationDetails, SecurityContext, clearAuthentication, Logout, 401, JWT/TokenRefresh).",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [
+                "UC-120"
+              ],
+              "tests": [],
+              "code": []
+            }
+          },
+          "T-006": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-30T18:26:16Z",
+            "updated_at": "2026-12-30T18:26:16Z",
+            "evidence": "Change fix-jwt-login-logout-flow (UC-120 / RN-JWT-007 / TC-JWT-001). Correcao do bug de token expirado: ExpiredTokenFeignInvocationHandler, ExpiredTokenFeignInvocationHandlerFactory, FeignConfig e SecurityFeignConfig passaram de ObjectProvider<TokenExpiredHandler>.getIfAvailable() (lança NoUniqueBeanDefinitionException com 2+ beans) para List<TokenExpiredHandler>, acionando todos os handlers registrados com try/catch por handler. Testes: ExpiredTokenFeignInvocationHandlerTest (8), SecurityFeignConfigTest (2), FeignConfigTest (3) verdes; suites ia-core-view (420) e ia-core-security-view (145) verdes, sem regressao. Blast radius HARD aprovado (seguranca/autenticacao: TokenExpiredHandler, AuthenticationDetails, SecurityContext, clearAuthentication, Logout, 401, JWT/TokenRefresh).",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [
+                "UC-120"
+              ],
+              "tests": [],
+              "code": []
+            }
+          },
+          "T-007": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-30T18:26:16Z",
+            "updated_at": "2026-12-30T18:26:16Z",
+            "evidence": "Change fix-jwt-login-logout-flow (UC-120 / RN-JWT-007 / TC-JWT-001). Correcao do bug de token expirado: ExpiredTokenFeignInvocationHandler, ExpiredTokenFeignInvocationHandlerFactory, FeignConfig e SecurityFeignConfig passaram de ObjectProvider<TokenExpiredHandler>.getIfAvailable() (lança NoUniqueBeanDefinitionException com 2+ beans) para List<TokenExpiredHandler>, acionando todos os handlers registrados com try/catch por handler. Testes: ExpiredTokenFeignInvocationHandlerTest (8), SecurityFeignConfigTest (2), FeignConfigTest (3) verdes; suites ia-core-view (420) e ia-core-security-view (145) verdes, sem regressao. Blast radius HARD aprovado (seguranca/autenticacao: TokenExpiredHandler, AuthenticationDetails, SecurityContext, clearAuthentication, Logout, 401, JWT/TokenRefresh).",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [
+                "UC-120"
+              ],
+              "tests": [],
+              "code": []
+            }
+          },
+          "T-008": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-30T18:26:16Z",
+            "updated_at": "2026-12-30T18:26:16Z",
+            "evidence": "Change fix-jwt-login-logout-flow (UC-120 / RN-JWT-007 / TC-JWT-001). Correcao do bug de token expirado: ExpiredTokenFeignInvocationHandler, ExpiredTokenFeignInvocationHandlerFactory, FeignConfig e SecurityFeignConfig passaram de ObjectProvider<TokenExpiredHandler>.getIfAvailable() (lança NoUniqueBeanDefinitionException com 2+ beans) para List<TokenExpiredHandler>, acionando todos os handlers registrados com try/catch por handler. Testes: ExpiredTokenFeignInvocationHandlerTest (8), SecurityFeignConfigTest (2), FeignConfigTest (3) verdes; suites ia-core-view (420) e ia-core-security-view (145) verdes, sem regressao. Blast radius HARD aprovado (seguranca/autenticacao: TokenExpiredHandler, AuthenticationDetails, SecurityContext, clearAuthentication, Logout, 401, JWT/TokenRefresh).",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [
+                "UC-120"
+              ],
+              "tests": [],
+              "code": []
+            }
+          },
+          "T-009": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-30T18:26:16Z",
+            "updated_at": "2026-12-30T18:26:16Z",
+            "evidence": "Change fix-jwt-login-logout-flow (UC-120 / RN-JWT-007 / TC-JWT-001). Correcao do bug de token expirado: ExpiredTokenFeignInvocationHandler, ExpiredTokenFeignInvocationHandlerFactory, FeignConfig e SecurityFeignConfig passaram de ObjectProvider<TokenExpiredHandler>.getIfAvailable() (lança NoUniqueBeanDefinitionException com 2+ beans) para List<TokenExpiredHandler>, acionando todos os handlers registrados com try/catch por handler. Testes: ExpiredTokenFeignInvocationHandlerTest (8), SecurityFeignConfigTest (2), FeignConfigTest (3) verdes; suites ia-core-view (420) e ia-core-security-view (145) verdes, sem regressao. Blast radius HARD aprovado (seguranca/autenticacao: TokenExpiredHandler, AuthenticationDetails, SecurityContext, clearAuthentication, Logout, 401, JWT/TokenRefresh).",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [
+                "UC-120"
+              ],
+              "tests": [],
+              "code": []
+            }
+          },
+          "T-010": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-30T18:26:17Z",
+            "updated_at": "2026-12-30T18:26:17Z",
+            "evidence": "Change fix-jwt-login-logout-flow (UC-120 / RN-JWT-007 / TC-JWT-001). Correcao do bug de token expirado: ExpiredTokenFeignInvocationHandler, ExpiredTokenFeignInvocationHandlerFactory, FeignConfig e SecurityFeignConfig passaram de ObjectProvider<TokenExpiredHandler>.getIfAvailable() (lança NoUniqueBeanDefinitionException com 2+ beans) para List<TokenExpiredHandler>, acionando todos os handlers registrados com try/catch por handler. Testes: ExpiredTokenFeignInvocationHandlerTest (8), SecurityFeignConfigTest (2), FeignConfigTest (3) verdes; suites ia-core-view (420) e ia-core-security-view (145) verdes, sem regressao. Blast radius HARD aprovado (seguranca/autenticacao: TokenExpiredHandler, AuthenticationDetails, SecurityContext, clearAuthentication, Logout, 401, JWT/TokenRefresh).",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [
+                "UC-120"
+              ],
+              "tests": [],
+              "code": []
+            }
+          },
+          "T-011": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-30T19:30:52Z",
+            "updated_at": "2026-12-30T19:30:52Z",
+            "evidence": "Testes de servico/REST: JwtTokenRegistroAposAutenticacaoIntegrationTest (1) e JwtTokenValidationOfflineRestartIntegrationTest (4) verdes; suite completa ia-core-security-service 632 testes, 0 falhas, 0 erros, 2 skipped. JwtTestIntegrationConfig publica DataSource/Hibernate/JPA/beans repo adapter + JwtTokenRegistryService + JwtTokenValidationService para H2; assertions tolerantes em Instant (microssegundos). Registrado via update_change_task.py.",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [],
+              "tests": [],
+              "code": []
+            }
+          },
+          "T-012": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-30T22:08:31Z",
+            "updated_at": "2026-12-30T22:08:31Z",
+            "evidence": "Teste 3 de deslogon: ExpiredTokenFeignInvocationHandlerDeslogonTest (2) em ia-core-security-view (SecurityTokenExpiredHandler -> TokenRefreshManager -> AuthenticationDetails.clearAuthentication; SecurityContextHolder.getContext().getAuthentication()==null; excecao original ExpiredJwtException propaga). Suites: ia-core-view 420, ia-core-security-view 147 (inclui deslogon 2, TokenRefreshManager ciclo/logout 9), ia-core-security-service 632 (0 falhas, 0 erros, 2 skipped). Reactor completo mvn -o test: BUILD SUCCESS. validate_change_readiness OK; openspec validate OK; archive_approval=not_requested.",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [],
+              "tests": [],
+              "code": []
+            }
+          }
+        },
+        "archive_approval": {
+          "status": "not_requested"
+        },
+        "blast_radius_gates": {
+          "classification": "HARD",
+          "approved": true,
+          "approval_basis": "solicitacao explícita do usuário para corrigir o bug relatado (token expirado não desloga na view Vaadin)",
+          "reasons": [
+            "Afeta seguranca/autenticacao: TokenExpiredHandler, AuthenticationDetails, SecurityContext, clearAuthentication, Logout, 401, JWT/TokenRefresh",
+            "Modifica SecurityFeignConfig, FeignConfig e ExpiredTokenFeignInvocationHandler (caminho de logout ante expiracao de token)"
+          ],
+          "affected_components": [
+            "ia-core-view: ExpiredTokenFeignInvocationHandler, ExpiredTokenFeignInvocationHandlerFactory, FeignConfig",
+            "ia-core-security-view: SecurityFeignConfig, SecurityTokenExpiredHandler, TokenRefreshManager"
+          ],
+          "confidence": 0.9,
+          "timestamp": "2026-12-30T18:26:31Z"
         }
       }
     }

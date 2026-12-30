@@ -44,15 +44,17 @@ class AuthenticationDetailsTest {
         AuthenticationDetails details = new AuthenticationDetails(
             null, tokenRefreshManager
         );
-        // Simular autenticação definida via reflexão ou diretamente
-        // Não há setter público para authentication, então testamos apenas que clearAuthentication não lança exceção
-        // e que getCurrent() retorna null após limpeza
+        org.springframework.security.core.context.SecurityContextHolder.getContext()
+            .setAuthentication(new org.springframework.security.authentication
+                .UsernamePasswordAuthenticationToken("u", null, java.util.List.of()));
 
         // Act
         details.clearAuthentication();
 
         // Assert
         assertThat(AuthenticationDetails.getCurrent()).isNull();
+        assertThat(org.springframework.security.core.context.SecurityContextHolder
+            .getContext().getAuthentication()).isNull();
     }
 
     @Test

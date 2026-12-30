@@ -3,6 +3,7 @@ package com.ia.core.security.service.jwt;
 import com.ia.core.security.model.jwt.JwtTokenRecord;
 import com.ia.core.security.model.jwt.JwtTokenStatus;
 import com.ia.core.security.service.authentication.event.TokenRotatedEvent;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -38,15 +39,9 @@ public class JwtTokenRotationService {
 
     public JwtTokenRotationService(JwtTokenRegistry registry,
                                    ApplicationEventPublisher eventPublisher) {
-        this(registry, eventPublisher, DEFAULT_MAX_EXTENSION_MINUTES);
-    }
-
-    public JwtTokenRotationService(JwtTokenRegistry registry,
-                                   ApplicationEventPublisher eventPublisher,
-                                   int maxExtensionMinutes) {
         this.registry = registry;
         this.eventPublisher = eventPublisher;
-        this.maxExtensionMinutes = maxExtensionMinutes;
+        this.maxExtensionMinutes = DEFAULT_MAX_EXTENSION_MINUTES;
     }
 
     /**

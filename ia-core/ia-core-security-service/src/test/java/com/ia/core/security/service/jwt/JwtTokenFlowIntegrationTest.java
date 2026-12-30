@@ -64,7 +64,7 @@ class JwtTokenFlowIntegrationTest {
         assertThat(registrado.getStatus()).isEqualTo(JwtTokenStatus.ACTIVE);
 
         // 2. Validacao offline aceita o token ativo e nao expirado
-        assertThat(validation.isValid(JTI_ANTIGO)).isTrue();
+        assertThat(validation.isValid(JTI_ANTIGO, JwtTokenValidationService.TIPO_ACCESS)).isTrue();
 
         // 3. Revogacao invalida o token (propaga para cache via listener)
         assertThat(revocation.revokeByJti(JTI_ANTIGO, "logout", "user")).isTrue();
@@ -72,7 +72,7 @@ class JwtTokenFlowIntegrationTest {
         antigo.setStatus(JwtTokenStatus.REVOKED);
 
         // 4. Validacao apos revogacao rejeita (cache foi invalidado)
-        assertThat(validation.isValid(JTI_ANTIGO)).isFalse();
+        assertThat(validation.isValid(JTI_ANTIGO, JwtTokenValidationService.TIPO_ACCESS)).isFalse();
 
         // 5. Rotacao emite novo token com novo jti
         JwtTokenRecord rotacionado = rotation.rotateNewJti(JTI_ANTIGO, JTI_NOVO, SUB,
@@ -80,7 +80,7 @@ class JwtTokenFlowIntegrationTest {
         assertThat(rotacionado.getJti()).isEqualTo(JTI_NOVO);
 
         // 6. Validacao aceita o novo token
-        assertThat(validation.isValid(JTI_NOVO)).isTrue();
+        assertThat(validation.isValid(JTI_NOVO, JwtTokenValidationService.TIPO_ACCESS)).isTrue();
 
         verify(registry, atLeastOnce()).findByJti(JTI_ANTIGO);
         verify(registry, atLeastOnce()).findByJti(JTI_NOVO);
@@ -100,7 +100,7 @@ class JwtTokenFlowIntegrationTest {
         expirado.setExp(Instant.now().minusSeconds(3600));
         when(registry.findByJti(JTI_ANTIGO)).thenReturn(Optional.of(expirado));
 
-        assertThat(validation.isValid(JTI_ANTIGO)).isFalse();
+        assertThat(validation.isValid(JTI_ANTIGO, JwtTokenValidationService.TIPO_ACCESS)).isFalse();
         verify(registry).findByJti(JTI_ANTIGO);
     }
 }

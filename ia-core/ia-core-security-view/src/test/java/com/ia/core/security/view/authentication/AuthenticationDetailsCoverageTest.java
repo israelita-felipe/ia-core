@@ -123,6 +123,7 @@ class AuthenticationDetailsCoverageTest {
     assertThat(authenticationToken.getAuthorities()).hasSize(2);
     assertThat(SecurityContextHolder.getContext().getAuthentication()
         .getAuthorities()).hasSize(2);
+    verify(tokenRefreshManager).startProactiveRefresh();
     SecurityContextHolder.clearContext();
   }
 
@@ -157,6 +158,36 @@ class AuthenticationDetailsCoverageTest {
 
     verify(authenticationManager).refreshAccessToken(any(AuthenticationRequest.class),
         any(AuthenticationDetails.class));
+    SecurityContextHolder.clearContext();
+  }
+
+  @Test
+  @DisplayName("renovação usa o refresh token do request quando informado")
+  void refreshDeveUsarRefreshTokenDoRequest() {
+    details.setAuthentication(response("refresh-armazenado"));
+    org.mockito.ArgumentCaptor<AuthenticationRequest> captor =
+        org.mockito.ArgumentCaptor.forClass(AuthenticationRequest.class);
+
+    details.refreshAccessToken(new AuthenticationRequest("refresh-do-request"));
+
+    verify(authenticationManager).refreshAccessToken(captor.capture(),
+        any(AuthenticationDetails.class));
+    assertThat(captor.getValue().getRefreshToken()).isEqualTo("refresh-do-request");
+    SecurityContextHolder.clearContext();
+  }
+
+  @Test
+  @DisplayName("renovação usa o refresh token armazenado quando request é nulo ou vazio")
+  void refreshDeveUsarRefreshTokenArmazenado() {
+    details.setAuthentication(response("refresh-armazenado"));
+    org.mockito.ArgumentCaptor<AuthenticationRequest> captor =
+        org.mockito.ArgumentCaptor.forClass(AuthenticationRequest.class);
+
+    details.refreshAccessToken(new AuthenticationRequest(""));
+
+    verify(authenticationManager).refreshAccessToken(captor.capture(),
+        any(AuthenticationDetails.class));
+    assertThat(captor.getValue().getRefreshToken()).isEqualTo("refresh-armazenado");
     SecurityContextHolder.clearContext();
   }
 
@@ -206,12 +237,15 @@ class AuthenticationDetailsCoverageTest {
     details.setAuthentication(response("refresh"));
     HttpSession session = request.getSession(false);
 
+    assertThat(SecurityContextHolder.getContext().getAuthentication()).isNotNull();
+
     details.clearAuthentication();
 
     verify(tokenRefreshManager).clearTokens();
     verify(session).invalidate();
     assertThat(details.isAuthenticated()).isFalse();
     assertThat(AuthenticationDetails.getCurrent()).isNull();
+    assertThat(SecurityContextHolder.getContext().getAuthentication()).isNull();
     SecurityContextHolder.clearContext();
   }
 

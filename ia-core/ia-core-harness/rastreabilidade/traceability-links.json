@@ -2376,5 +2376,121 @@
       "tests": [],
       "code": []
     }
+  },
+  "fix-jwt-login-logout-flow:T-001": {
+    "timestamp": "2026-12-30T18:26:16Z",
+    "links": {
+      "specs": [
+        "UC-120"
+      ],
+      "tests": [],
+      "code": []
+    }
+  },
+  "fix-jwt-login-logout-flow:T-002": {
+    "timestamp": "2026-12-30T18:26:16Z",
+    "links": {
+      "specs": [
+        "UC-120"
+      ],
+      "tests": [],
+      "code": []
+    }
+  },
+  "fix-jwt-login-logout-flow:T-003": {
+    "timestamp": "2026-12-30T18:26:16Z",
+    "links": {
+      "specs": [
+        "UC-120"
+      ],
+      "tests": [],
+      "code": []
+    }
+  },
+  "fix-jwt-login-logout-flow:T-004": {
+    "timestamp": "2026-12-30T18:26:16Z",
+    "links": {
+      "specs": [
+        "UC-120"
+      ],
+      "tests": [],
+      "code": []
+    }
+  },
+  "fix-jwt-login-logout-flow:T-005": {
+    "timestamp": "2026-12-30T18:26:16Z",
+    "links": {
+      "specs": [
+        "UC-120"
+      ],
+      "tests": [],
+      "code": []
+    }
+  },
+  "fix-jwt-login-logout-flow:T-006": {
+    "timestamp": "2026-12-30T18:26:16Z",
+    "links": {
+      "specs": [
+        "UC-120"
+      ],
+      "tests": [],
+      "code": []
+    }
+  },
+  "fix-jwt-login-logout-flow:T-007": {
+    "timestamp": "2026-12-30T18:26:16Z",
+    "links": {
+      "specs": [
+        "UC-120"
+      ],
+      "tests": [],
+      "code": []
+    }
+  },
+  "fix-jwt-login-logout-flow:T-008": {
+    "timestamp": "2026-12-30T18:26:16Z",
+    "links": {
+      "specs": [
+        "UC-120"
+      ],
+      "tests": [],
+      "code": []
+    }
+  },
+  "fix-jwt-login-logout-flow:T-009": {
+    "timestamp": "2026-12-30T18:26:16Z",
+    "links": {
+      "specs": [
+        "UC-120"
+      ],
+      "tests": [],
+      "code": []
+    }
+  },
+  "fix-jwt-login-logout-flow:T-010": {
+    "timestamp": "2026-12-30T18:26:17Z",
+    "links": {
+      "specs": [
+        "UC-120"
+      ],
+      "tests": [],
+      "code": []
+    }
+  },
+  "fix-jwt-login-logout-flow:T-011": {
+    "timestamp": "2026-12-30T19:30:52Z",
+    "links": {
+      "specs": [],
+      "tests": [],
+      "code": []
+    }
+  },
+  "fix-jwt-login-logout-flow:T-012": {
+    "timestamp": "2026-12-30T22:08:31Z",
+    "links": {
+      "specs": [],
+      "tests": [],
+      "code": []
+    }
   }
 }

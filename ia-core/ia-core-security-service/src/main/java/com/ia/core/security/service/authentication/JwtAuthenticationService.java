@@ -8,7 +8,7 @@ import com.ia.core.security.service.exception.UserNotFountException;
 import com.ia.core.security.service.model.authentication.JwtAuthenticationResponseDTO;
 import com.ia.core.security.service.model.privilege.PrivilegeDTO;
 import com.ia.core.security.service.model.user.UserDTO;
-import com.ia.core.service.annotations.TransactionalReadOnly;
+import com.ia.core.service.annotations.TransactionalWrite;
 
 import java.util.function.BiFunction;
 import java.util.stream.Collectors;
@@ -49,6 +49,7 @@ public interface JwtAuthenticationService
             .build();
     }
 
+    @TransactionalWrite
     default AuthenticationResponse refreshToken(AuthenticationRequest request)
         throws InvalidPasswordException, UserNotFountException {
         String token = request.getRefreshToken();
@@ -100,7 +101,7 @@ public interface JwtAuthenticationService
     UserDTO getUser(AuthenticationRequest request)
         throws UserNotFountException;
 
-    @TransactionalReadOnly
+    @TransactionalWrite
     @Override
     default AuthenticationResponse login(AuthenticationRequest request,
                                          BiFunction<String, String, Boolean> passwordChecker)

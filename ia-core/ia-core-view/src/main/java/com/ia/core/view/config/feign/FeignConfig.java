@@ -90,10 +90,10 @@ public class FeignConfig {
     }
 
     /**
-     * @return {@link ObjectProvider} para {@link TokenExpiredHandler}.
+     * @return lista de {@link TokenExpiredHandler} (vazia se nenhum bean registrado).
      */
-    protected ObjectProvider<TokenExpiredHandler> tokenExpiredHandlerProvider() {
-        return null;
+    protected List<TokenExpiredHandler> tokenExpiredHandlerProvider() {
+        return List.of();
     }
 
     /**
@@ -119,9 +119,9 @@ public class FeignConfig {
                 .client(new ApacheHttpClient());
 
         ObjectProvider<RefreshTokenHandler> refreshProvider = refreshTokenHandlerProvider();
-        ObjectProvider<TokenExpiredHandler> expiredProvider = tokenExpiredHandlerProvider();
+        List<TokenExpiredHandler> expiredProviders = tokenExpiredHandlerProvider();
 
-        if (refreshProvider != null || expiredProvider != null) {
+        if (refreshProvider != null || expiredProviders != null && !expiredProviders.isEmpty()) {
             InvocationHandlerFactory defaultFactory = new InvocationHandlerFactory.Default();
 
             if (refreshProvider != null) {
@@ -133,11 +133,11 @@ public class FeignConfig {
                 defaultFactory = refreshFactory;
             }
 
-            if (expiredProvider != null) {
+            if (expiredProviders != null && !expiredProviders.isEmpty()) {
                 ExpiredTokenFeignInvocationHandlerFactory expiredFactory =
                     new ExpiredTokenFeignInvocationHandlerFactory(
                         defaultFactory,
-                        expiredProvider
+                        expiredProviders
                     );
                 defaultFactory = expiredFactory;
             }

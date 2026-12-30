@@ -47,19 +47,35 @@ public class SecurityRefreshTokenHandler implements RefreshTokenHandler {
     }
 
     /**
-     * Realiza o refresh do access token usando o refresh token armazenado.
-     * A renovação é executada com controle de concorrência via
-     * {@link TokenRefreshManager#refreshAccessTokenWithLock()}.
+     * Realiza o refresh do access token usando o refresh token real do request
+     * (quando presente) ou o refresh token armazenado no
+     * {@link AuthenticationDetails}.
      *
-     * @param request requisição contendo o refresh token (não utilizado diretamente,
-     *                o refresh token é obtido do {@link AuthenticationDetails})
+     * @param request requisição contendo o refresh token
      */
     @Override
     public void refreshAccessToken(AuthenticationRequest request) {
         AuthenticationDetails authenticationDetails = authenticationDetailsProvider.getIfAvailable();
-        if (authenticationDetails != null) {
+        if (authenticationDetails == null) {
+            return;
+        }
+        if (request != null && request.getRefreshToken() != null
+            && !request.getRefreshToken().isBlank()) {
+            authenticationDetails.refreshAccessToken(request);
+        } else {
             authenticationDetails.refreshAccessToken();
         }
+    }
+
+    /**
+     * Retorna o refresh token atual do {@link AuthenticationDetails}.
+     *
+     * @return refresh token atual ou {@code null} se não houver
+     */
+    @Override
+    public String getRefreshToken() {
+        AuthenticationDetails authenticationDetails = authenticationDetailsProvider.getIfAvailable();
+        return authenticationDetails != null ? authenticationDetails.getRefreshToken() : null;
     }
 
     /**

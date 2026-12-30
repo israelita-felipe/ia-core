@@ -39,7 +39,7 @@ class SecurityRefreshTokenHandlerTest {
         handler.refreshAccessToken(request);
 
         // Assert
-        verify(details).refreshAccessToken();
+        verify(details).refreshAccessToken(request);
     }
 
     @Test

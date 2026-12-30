@@ -3,13 +3,15 @@ package com.ia.core.security.view.authentication;
 import com.ia.core.security.service.model.authentication.JwtUtil;
 import com.ia.core.service.translator.Translator;
 import com.vaadin.flow.component.UI;
+import org.springframework.beans.factory.ObjectProvider;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.stereotype.Component;
+
 import java.util.Timer;
 import java.util.TimerTask;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.locks.ReentrantLock;
-import org.springframework.beans.factory.ObjectProvider;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Component;
 
 /**
  * Gerenciador de refresh token para a camada view.
@@ -23,10 +25,13 @@ import org.springframework.stereotype.Component;
  * <p>
  * O {@link AuthenticationDetails} é resolvido via {@link ObjectProvider} para
  * permitir que este gerenciador seja um bean singleton enquanto o
- * {@code BibliaAuthenticationDetails} tem escopo {@code @VaadinSessionScope}.
+ * {@code AuthenticationDetails} tem escopo de sessão Vaadin.
  * <p>
- * A chave de assinatura JWT é obtida via {@link JwtUtil#getSigningKey()},
- * que lê o segredo da variável de ambiente {@code JWT_SECRET}.
+ * O timer de verificação periódica é recriável: após um logout (que para o
+ * monitoramento) um novo login reagenda o timer sem {@code IllegalStateException}.
+ * <p>
+ * A expiração é extraída do claim {@code exp} real do JWT via
+ * {@link JwtUtil#extractExpiration(String, javax.crypto.SecretKey)}.
  *
  * @author Israel Araújo
  */
@@ -36,12 +41,14 @@ public class TokenRefreshManager {
 
     private static final long REFRESH_THRESHOLD_MINUTES = 5;
     private static final long REFRESH_CHECK_INTERVAL_MINUTES = 1;
+    private static final String LOGIN_LOCATION = "/login";
 
     private final ObjectProvider<AuthenticationDetails> authenticationDetailsProvider;
     private final Translator translator;
-    private final Timer refreshTimer;
     private final ReentrantLock refreshLock = new ReentrantLock();
+    private final Object timerLock = new Object();
 
+    private volatile Timer refreshTimer;
     private volatile long accessTokenExpirationMillis = -1;
 
     /**
@@ -56,7 +63,6 @@ public class TokenRefreshManager {
                                Translator translator) {
         this.authenticationDetailsProvider = authenticationDetailsProvider;
         this.translator = translator;
-        this.refreshTimer = new Timer("TokenRefreshTimer", true);
     }
 
     private AuthenticationDetails getAuthenticationDetails() {
@@ -64,7 +70,11 @@ public class TokenRefreshManager {
     }
 
     /**
-     * Inicia o monitoramento proativo de refresh token.
+     * Inicia o monitoramento proativo de refresh token de forma idempotente.
+     * <p>
+     * Se o monitoramento já estiver ativo, não cria uma nova tarefa. Após uma
+     * parada ({@link #stopProactiveRefresh()} / {@link #clearTokens()}), cria um
+     * novo {@link Timer} permitindo novo login.
      */
     public void startProactiveRefresh() {
         AuthenticationDetails authenticationDetails = getAuthenticationDetails();
@@ -73,31 +83,58 @@ public class TokenRefreshManager {
             return;
         }
 
-        long checkInterval = TimeUnit.MINUTES.toMillis(REFRESH_CHECK_INTERVAL_MINUTES);
-        refreshTimer.schedule(new TimerTask() {
-            @Override
-            public void run() {
-                try {
-                    if (shouldRefreshToken()) {
-                        log.info("Iniciando refresh proativo do access token");
-                        refreshAccessTokenWithLock();
-                        log.info("Access token renovado com sucesso");
-                    }
-                } catch (Exception e) {
-                    log.error("Erro ao renovar access token proativamente: {}", e.getLocalizedMessage(), e);
-                    stopProactiveRefresh();
-                }
+        synchronized (timerLock) {
+            if (refreshTimer != null) {
+                log.debug("Monitoramento proativo de refresh token já está ativo");
+                return;
             }
-        }, checkInterval, checkInterval);
+
+            Timer timer = new Timer("TokenRefreshTimer", true);
+            long checkInterval = TimeUnit.MINUTES.toMillis(REFRESH_CHECK_INTERVAL_MINUTES);
+            timer.schedule(new TimerTask() {
+                @Override
+                public void run() {
+                    runScheduledRefresh();
+                }
+            }, checkInterval, checkInterval);
+            refreshTimer = timer;
+        }
 
         log.info("Monitoramento proativo de refresh token iniciado");
     }
 
     /**
-     * Para o monitoramento proativo de refresh token.
+     * Executa uma verificação periódica do refresh proativo.
+     * <p>
+     * Renova o access token quando dentro do threshold e aciona o logout
+     * automático limpo em caso de falha.
+     */
+    void runScheduledRefresh() {
+        try {
+            if (shouldRefreshToken()) {
+                log.info("Iniciando refresh proativo do access token");
+                refreshAccessTokenWithLock();
+                log.info("Access token renovado com sucesso");
+            }
+        } catch (Exception e) {
+            log.error("Erro ao renovar access token proativamente: {}", e.getLocalizedMessage(), e);
+            handleRefreshFailure(currentUiOrNull(), null);
+        }
+    }
+
+    /**
+     * Para o monitoramento proativo de refresh token, liberando o timer para
+     * ser recriado em um próximo login.
      */
     public void stopProactiveRefresh() {
-        refreshTimer.cancel();
+        Timer timer;
+        synchronized (timerLock) {
+            timer = refreshTimer;
+            refreshTimer = null;
+        }
+        if (timer != null) {
+            timer.cancel();
+        }
         log.info("Monitoramento proativo de refresh token parado");
     }
 
@@ -189,6 +226,7 @@ public class TokenRefreshManager {
             return true;
         } catch (Exception e) {
             log.error("Erro ao renovar access token reativamente: {}", e.getLocalizedMessage(), e);
+            handleRefreshFailure(currentUiOrNull(), null);
             return false;
         }
     }
@@ -203,14 +241,22 @@ public class TokenRefreshManager {
     }
 
     /**
-     * Trata a falha de renovação de token, forçando logout limpo.
+     * Trata a falha de renovação de token, executando logout automático limpo.
+     * <p>
+     * Limpa o {@link AuthenticationDetails} (via provedor) quando disponível,
+     * removendo {@code SecurityContextHolder}, invalidando a {@code HttpSession}
+     * existente e parando o monitoramento. Fora da thread/contexto da UI não
+     * lança exceção; quando há UI, notifica o usuário e redireciona para
+     * {@code /login}.
      *
-     * @param ui interface do usuário para notificação e redirecionamento
+     * @param ui       interface do usuário para notificação e redirecionamento
      * @param mensagem mensagem opcional para exibir ao usuário
      */
     public void handleRefreshFailure(UI ui, String mensagem) {
         stopProactiveRefresh();
-        clearTokens();
+        accessTokenExpirationMillis = -1;
+
+        clearAuthenticationState();
 
         String msg;
         if (mensagem != null && !mensagem.isEmpty()) {
@@ -225,12 +271,39 @@ public class TokenRefreshManager {
         log.warn(msg);
 
         if (ui != null) {
-            com.vaadin.flow.component.notification.Notification.show(
-                msg,
-                5000,
-                com.vaadin.flow.component.notification.Notification.Position.TOP_CENTER
-            );
-            ui.getPage().setLocation("login");
+            try {
+                com.vaadin.flow.component.notification.Notification.show(
+                    msg,
+                    5000,
+                    com.vaadin.flow.component.notification.Notification.Position.TOP_CENTER
+                );
+                ui.getPage().setLocation(LOGIN_LOCATION);
+            } catch (Exception e) {
+                log.warn("Não foi possível notificar ou redirecionar a UI: {}", e.getLocalizedMessage());
+            }
+        }
+    }
+
+    private void clearAuthenticationState() {
+        try {
+            AuthenticationDetails authenticationDetails = getAuthenticationDetails();
+            if (authenticationDetails != null) {
+                authenticationDetails.clearAuthentication();
+            }
+        } catch (Exception e) {
+            log.warn("Não foi possível limpar AuthenticationDetails: {}",
+                e.getLocalizedMessage());
+        } finally {
+            // Garante a limpeza do contexto mesmo sem AuthenticationDetails ou em falha.
+            SecurityContextHolder.clearContext();
+        }
+    }
+
+    private UI currentUiOrNull() {
+        try {
+            return UI.getCurrent();
+        } catch (Exception e) {
+            return null;
         }
     }
 

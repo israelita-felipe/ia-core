@@ -40,7 +40,7 @@ import java.util.List;
  * @author Israel Araújo
  */
 @RequiredArgsConstructor
-@Import(SpringSecurityAutoConfiguration.class)
+@Import({SpringSecurityAutoConfiguration.class, SecurityFeignConfig.class})
 public abstract class CoreSecurityViewConfiguration {
     private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(CoreSecurityViewConfiguration.class);
 

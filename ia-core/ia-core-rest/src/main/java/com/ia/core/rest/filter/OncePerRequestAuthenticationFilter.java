@@ -1,6 +1,8 @@
 package com.ia.core.rest.filter;
 
+import com.ia.core.security.model.exception.InvalidTokenException;
 import com.ia.core.security.service.exception.UserNotFountException;
+import com.ia.core.security.service.model.jwt.JwtTokenErrorHeaders;
 import io.jsonwebtoken.ExpiredJwtException;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
@@ -22,8 +24,6 @@ public abstract class OncePerRequestAuthenticationFilter
 
 
   private boolean enabled = true;
-  /** Token inválido */
-  private static final String HEADER_INVALID_TOKEN = "x-service-error-invalid-token";
 
 
   public OncePerRequestAuthenticationFilter() {
@@ -45,12 +45,22 @@ public abstract class OncePerRequestAuthenticationFilter
       } catch (UserNotFountException e) {
         log.info("Autenticação falhou para o usuário {}", e.getUserCode());
         response.setStatus(HttpStatus.UNAUTHORIZED.value());
-        response.addHeader(HEADER_INVALID_TOKEN, "Usuário não localizado");
+        response.addHeader(JwtTokenErrorHeaders.HEADER_INVALID_TOKEN,
+            JwtTokenErrorHeaders.CODE_USER_NOT_FOUND);
         return;
       } catch (ExpiredJwtException e) {
         log.info("Autenticação falhou, token expirado");
         response.setStatus(HttpStatus.UNAUTHORIZED.value());
-        response.addHeader(HEADER_INVALID_TOKEN, "Token expirado");
+        response.addHeader(JwtTokenErrorHeaders.HEADER_INVALID_TOKEN,
+            JwtTokenErrorHeaders.CODE_INVALID_TOKEN);
+        response.addHeader(JwtTokenErrorHeaders.HEADER_EXPIRED_TOKEN,
+            JwtTokenErrorHeaders.CODE_EXPIRED_TOKEN);
+        return;
+      } catch (InvalidTokenException e) {
+        log.info("Autenticação falhou, token inválido: {}", e.getMessage());
+        response.setStatus(HttpStatus.UNAUTHORIZED.value());
+        response.addHeader(JwtTokenErrorHeaders.HEADER_INVALID_TOKEN,
+            JwtTokenErrorHeaders.CODE_INVALID_TOKEN);
         return;
       } catch (Exception e) {
         log.error(e.getLocalizedMessage(), e);

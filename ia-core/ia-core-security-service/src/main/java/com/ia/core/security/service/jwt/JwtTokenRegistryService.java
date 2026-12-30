@@ -2,6 +2,7 @@ package com.ia.core.security.service.jwt;
 
 import com.ia.core.security.model.jwt.JwtTokenRecord;
 import com.ia.core.security.model.jwt.JwtTokenStatus;
+import com.ia.core.security.service.jwt.port.JwtTokenRecordRepositoryPort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -11,7 +12,7 @@ import java.util.Optional;
 
 /**
  * Implementação do contrato {@link JwtTokenRegistry} sobre
- * {@link JwtTokenRecordRepository}.
+ * {@link JwtTokenRecordRepositoryPort}.
  * <p>
  * Persiste e consulta registros de tokens JWT emitidos, fornecendo a base para
  * revogação, rotação e validação offline. A camada de cache (Caffeine) é
@@ -21,15 +22,15 @@ import java.util.Optional;
  * @author Israel Araújo
  * @since 1.0.0
  * @see JwtTokenRegistry
- * @see JwtTokenRecordRepository
+ * @see JwtTokenRecordRepositoryPort
  * @see JwtTokenRecord
  */
 @Service
 public class JwtTokenRegistryService implements JwtTokenRegistry {
 
-    private final JwtTokenRecordRepository repository;
+    private final JwtTokenRecordRepositoryPort repository;
 
-    public JwtTokenRegistryService(JwtTokenRecordRepository repository) {
+    public JwtTokenRegistryService(JwtTokenRecordRepositoryPort repository) {
         this.repository = repository;
     }
 

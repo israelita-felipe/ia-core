@@ -117,7 +117,7 @@ class TokenRefreshManagerCoverageTest extends SecurityViewTestSupport {
 
     manager.handleRefreshFailure(ui, "Sessão expirada");
 
-    verify(page).setLocation("login");
+    verify(page).setLocation("/login");
     assertThat(manager.getAccessTokenExpirationMillis()).isEqualTo(-1);
   }
 
@@ -133,7 +133,7 @@ class TokenRefreshManagerCoverageTest extends SecurityViewTestSupport {
 
     manager.handleRefreshFailure(ui, null);
 
-    verify(page).setLocation("login");
+    verify(page).setLocation("/login");
   }
 
   @Test

@@ -1,0 +1,15 @@
+schema: spec-driven
+created: 2026-12-30
+goal: Corrigir o fluxo JWT de login, refresh e logout para persistir os
+  registros de token em transação de escrita, validar expiração persistida
+  e tipo do token via port/adapter, propagar 401 com marcador de token
+  inválido, renovar o access token de forma automática e transparente
+  enquanto o refresh token estiver válido e executar logout limpo quando o
+  refresh token expirar ou falhar
+affected_areas:
+  - ia-core-security-service-model
+  - ia-core-security-service
+  - ia-core-security-view
+  - ia-core-view
+  - ia-core-rest
+  - ia-core-harness

@@ -7,6 +7,8 @@ import com.ia.core.security.service.model.authentication.JwtManager;
 import com.ia.core.security.service.model.authentication.JwtUtil;
 import com.ia.core.security.service.config.SecurityConfigurationProvider;
 import com.ia.core.security.service.config.SecurityProperties;
+import io.jsonwebtoken.ExpiredJwtException;
+import io.jsonwebtoken.JwtException;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.io.Decoders;
 import io.jsonwebtoken.security.Keys;
@@ -182,6 +184,15 @@ public class JwtCoreManager
 
     @Override
     public boolean validateToken(String token) {
+        return validarTokenDoTipo(token, JwtTokenValidationService.TIPO_ACCESS);
+    }
+
+    @Override
+    public boolean validateRefreshToken(String token) {
+        return validarTokenDoTipo(token, JwtTokenValidationService.TIPO_REFRESH);
+    }
+
+    private boolean validarTokenDoTipo(String token, String tipoEsperado) {
         if (token == null) {
             return false;
         }
@@ -193,13 +204,40 @@ public class JwtCoreManager
             // Token legado sem jti: fail-closed imediato (T-014 / OQ-JWT-008).
             return false;
         }
-        return validationService.isValid(jti);
+        return validationService.isValid(jti, tipoEsperado);
     }
 
-    @Override
-    public boolean validateRefreshToken(String token) {
-        // Refresh tokens usam a mesma validação de tokens de acesso
-        return validateToken(token);
+    /**
+     * Verifica se o token está assinado com a chave corrente e já expirou.
+     * <p>
+     * Diferente de {@link JwtUtil#isTokenExpired(String, javax.crypto.SecretKey)},
+     * que retorna {@code true} para qualquer falha de JWT, este método retorna
+     * {@code true} apenas quando a assinatura é válida e a expiração passou.
+     * Assinatura inválida, token malformado, tipo divergente ou ausência de
+     * registro são classificados como não-expirados (inválidos), permitindo
+     * ao REST distinguir 401 expirado de 401 inválido.
+     * </p>
+     *
+     * @param token token JWT a verificar
+     * @return {@code true} se a assinatura for válida e o token estiver expirado;
+     *         {@code false} caso contrário (inclusive token nulo/branco)
+     * @since 1.0.0
+     */
+    public boolean isTokenExpired(String token) {
+        if (token == null || token.isBlank()) {
+            return false;
+        }
+        try {
+            Jwts.parser()
+                .verifyWith(signingKey)
+                .build()
+                .parseSignedClaims(token);
+            return false;
+        } catch (ExpiredJwtException e) {
+            return true;
+        } catch (JwtException | IllegalArgumentException e) {
+            return false;
+        }
     }
 
     @Override

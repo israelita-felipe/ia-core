@@ -21,6 +21,15 @@ public interface RefreshTokenHandler {
     void refreshAccessToken(AuthenticationRequest request);
 
     /**
+     * Retorna o refresh token atual, quando disponível.
+     *
+     * @return refresh token atual ou {@code null} se não houver
+     */
+    default String getRefreshToken() {
+        return null;
+    }
+
+    /**
      * Verifica se há refresh token disponível para refresh.
      *
      * @return {@code true} se refresh token estiver disponível, {@code false} caso contrário

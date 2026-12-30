@@ -2,20 +2,17 @@ package com.ia.core.security.service.authentication.event;
 
 import com.ia.core.security.service.jwt.JwtTokenRegistry;
 import org.springframework.context.event.EventListener;
-import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Component;
-import org.springframework.transaction.event.TransactionalEventListener;
 
 import java.time.Instant;
 
 /**
- * Listener que persiste o registro de {@link JwtTokenRecord} sempre que um
- * {@link TokenIssuedEvent} é publicado.
+ * Listener que persiste o registro de {@link com.ia.core.security.model.jwt.JwtTokenRecord}
+ * sempre que um {@link TokenIssuedEvent} é publicado.
  * <p>
- * A publicação ocorre via {@link TransactionalEventListener}, de modo que o
- * registro só é gravado após o commit da transação de emissão do token. Isso
- * garante consistência: sem commit, sem registro; sem registro, não há o que
- * revogar ou validar offline.
+ * O listener é síncrono e executa na mesma transação de escrita da emissão do
+ * token: o registro é gravado antes do retorno do login/refresh e é revertido
+ * junto com a transação em caso de falha de persistência.
  *
  * @author Israel Araújo
  * @since 1.0.0
@@ -32,11 +29,11 @@ public class TokenIssuedEventListener {
     }
 
     /**
-     * Persiste o registro do token emitido após o commit da transação.
+     * Persiste o registro do token emitido na mesma transação da emissão.
      *
      * @param evento evento de token emitido
      */
-    @TransactionalEventListener
+    @EventListener
     public void handle(TokenIssuedEvent evento) {
         registry.register(
             evento.getJti(),

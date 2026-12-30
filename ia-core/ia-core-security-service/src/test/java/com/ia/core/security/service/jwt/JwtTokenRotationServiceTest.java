@@ -40,9 +40,9 @@ class JwtTokenRotationServiceTest {
         when(registry.findByJti(JTI)).thenReturn(java.util.Optional.of(ativo));
 
         JwtTokenRotationService service =
-            new JwtTokenRotationService(registry, mock(ApplicationEventPublisher.class), 10_000);
+            new JwtTokenRotationService(registry, mock(ApplicationEventPublisher.class));
 
-        Instant novoExp = NOW.plusSeconds(7200);
+        Instant novoExp = NOW.plusSeconds(1800);
         service.rotateSameJti(JTI, novoExp);
 
         verify(registry).updateExpiration(JTI, novoExp);
@@ -56,12 +56,12 @@ class JwtTokenRotationServiceTest {
         when(registry.findByJti(JTI)).thenReturn(java.util.Optional.of(ativo));
 
         JwtTokenRotationService service =
-            new JwtTokenRotationService(registry, mock(ApplicationEventPublisher.class), 60);
+            new JwtTokenRotationService(registry, mock(ApplicationEventPublisher.class));
 
         Instant novoExp = NOW.plusSeconds(7200);
         service.rotateSameJti(JTI, novoExp);
 
-        Instant maxEsperado = IAT.plusSeconds(3600);
+        Instant maxEsperado = IAT.plusSeconds(7200);
         verify(registry).updateExpiration(eq(JTI), argThat((Instant exp) ->
             exp.isBefore(maxEsperado.plusSeconds(1)) && exp.isAfter(maxEsperado.minusSeconds(1))));
     }
@@ -73,7 +73,7 @@ class JwtTokenRotationServiceTest {
         JwtTokenRegistry registry = mock(JwtTokenRegistry.class);
         when(registry.findByJti(JTI)).thenReturn(java.util.Optional.of(ativo));
         JwtTokenRotationService service =
-            new JwtTokenRotationService(registry, mock(ApplicationEventPublisher.class), 60);
+            new JwtTokenRotationService(registry, mock(ApplicationEventPublisher.class));
 
         assertThatThrownBy(() -> service.rotateSameJti(JTI, IAT.minusSeconds(100)))
             .isInstanceOf(IllegalStateException.class);
@@ -86,7 +86,7 @@ class JwtTokenRotationServiceTest {
         JwtTokenRegistry registry = mock(JwtTokenRegistry.class);
         when(registry.findByJti(JTI)).thenReturn(java.util.Optional.of(revogado));
         JwtTokenRotationService service =
-            new JwtTokenRotationService(registry, mock(ApplicationEventPublisher.class), 60);
+            new JwtTokenRotationService(registry, mock(ApplicationEventPublisher.class));
 
         assertThatThrownBy(() -> service.rotateSameJti(JTI, FUTURE))
             .isInstanceOf(IllegalStateException.class);

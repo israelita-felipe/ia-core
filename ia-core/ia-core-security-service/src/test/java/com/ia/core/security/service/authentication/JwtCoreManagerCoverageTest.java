@@ -50,7 +50,7 @@ class JwtCoreManagerCoverageTest {
         when(provider.getSecurityProperties()).thenReturn(properties);
         TokenIssuedEventPublisher publisher = mock(TokenIssuedEventPublisher.class);
         validationService = mock(JwtTokenValidationService.class);
-        when(validationService.isValid(anyString())).thenReturn(true);
+        when(validationService.isValid(anyString(), anyString())).thenReturn(true);
         manager = new JwtCoreManager(provider, publisher, validationService);
     }
 
@@ -66,6 +66,10 @@ class JwtCoreManagerCoverageTest {
         assertThat(manager.getExpirationFromToken(token)).isGreaterThan(System.currentTimeMillis());
         assertThat(manager.validateToken(token)).isTrue();
         assertThat(manager.validateRefreshToken(token)).isTrue();
+        org.mockito.Mockito.verify(validationService).isValid(anyString(),
+            org.mockito.ArgumentMatchers.eq(JwtTokenValidationService.TIPO_ACCESS));
+        org.mockito.Mockito.verify(validationService).isValid(anyString(),
+            org.mockito.ArgumentMatchers.eq(JwtTokenValidationService.TIPO_REFRESH));
     }
 
     @Test
@@ -85,13 +89,15 @@ class JwtCoreManagerCoverageTest {
         String token = manager.generateToken("usuario", "Nome", -1_000L, List.of());
 
         assertThat(manager.validateToken(token)).isFalse();
+        assertThat(manager.isTokenExpired(token)).isTrue();
         assertThat(manager.getExpirationFromToken(token)).isLessThan(System.currentTimeMillis());
     }
 
     @Test
-    @DisplayName("Token ilegível é inválido e não fornece claims")
+    @DisplayName("Token ilegível é inválido e não é classificado como expirado")
     void tokenInvalido() {
         assertThat(manager.validateToken("token-invalido")).isFalse();
+        assertThat(manager.isTokenExpired("token-invalido")).isFalse();
         assertThat(manager.getUserCodeFromJWT("token-invalido")).isNull();
         assertThat(manager.getUserNameFromJWT("token-invalido")).isNull();
         assertThat(manager.getFunctionalitiesFromJWT("token-invalido")).isNull();
@@ -99,7 +105,7 @@ class JwtCoreManagerCoverageTest {
     }
 
     @Test
-    @DisplayName("Token assinado com outra chave é inválido")
+    @DisplayName("Token assinado com outra chave é inválido e não expirado")
     void tokenDeOutraChave() {
         SecurityProperties properties = new SecurityProperties();
         byte[] outraChave = new byte[32];
@@ -114,14 +120,16 @@ class JwtCoreManagerCoverageTest {
         String token = outroManager.generateToken("usuario", "Nome", 60_000L, List.of());
 
         assertThat(manager.validateToken(token)).isFalse();
+        assertThat(manager.isTokenExpired(token)).isFalse();
         assertThat(manager.getUserCodeFromJWT(token)).isNull();
     }
 
     @Test
-    @DisplayName("Token nulo é inválido")
+    @DisplayName("Token nulo é inválido e não expirado")
     void tokenNulo() {
         assertThat(manager.validateToken(null)).isFalse();
         assertThat(manager.validateRefreshToken(null)).isFalse();
+        assertThat(manager.isTokenExpired(null)).isFalse();
     }
 
     @Nested

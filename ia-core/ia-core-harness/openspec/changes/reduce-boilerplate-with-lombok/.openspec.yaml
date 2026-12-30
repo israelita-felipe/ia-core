@@ -1,0 +1,31 @@
+schema: spec-driven
+created: 2026-12-30
+goal: Reduzir boilerplate no reactor ia-core com Lombok (@Slf4j, @Getter/@Setter
+  e @RequiredArgsConstructor) apenas em lotes semanticamente equivalentes, preservando
+  APIs, validação, segurança e comportamento
+affected_areas:
+  - ia-core-communication-rest
+  - ia-core-communication-service
+  - ia-core-communication-service-model
+  - ia-core-communication-view
+  - ia-core-flyway-service
+  - ia-core-flyway-service-model
+  - ia-core-flyway-view
+  - ia-core-llm-model
+  - ia-core-llm-service
+  - ia-core-llm-view
+  - ia-core-model
+  - ia-core-nlp
+  - ia-core-quartz-model
+  - ia-core-quartz-service
+  - ia-core-quartz-view
+  - ia-core-resilience4j
+  - ia-core-rest
+  - ia-core-security-model
+  - ia-core-security-service
+  - ia-core-security-view
+  - ia-core-service
+  - ia-core-service-model
+  - ia-core-view
+  - ia-core-harness
+skip_specs: true

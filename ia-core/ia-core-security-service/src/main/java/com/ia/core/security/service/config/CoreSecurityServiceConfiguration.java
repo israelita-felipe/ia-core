@@ -43,6 +43,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.Primary;
 
 
 import java.util.Collection;
@@ -159,64 +160,4 @@ public abstract class CoreSecurityServiceConfiguration {
      */
     protected abstract UserDetailsConsumer userDetailsConsumer();
 
-    // -----------------------------------------------------------------------
-    // Beans do change token-storage-management
-    // -----------------------------------------------------------------------
-
-    /**
-     * Registro de tokens JWT (contrato), implementado por
-     * {@link JwtTokenRegistryService}.
-     */
-    @Bean
-    JwtTokenRegistry jwtTokenRegistry(JwtTokenRecordRepository repository) {
-        log.info("REGISTRANDO JWT TOKEN REGISTRY");
-        return new JwtTokenRegistryService(repository);
-    }
-
-    /**
-     * Serviço de revogação de tokens JWT.
-     */
-    @Bean
-    JwtTokenRevocationService jwtTokenRevocationService(JwtTokenRegistry registry,
-                                                        ApplicationEventPublisher eventPublisher) {
-        log.info("REGISTRANDO JWT TOKEN REVOCATION SERVICE");
-        return new JwtTokenRevocationService(registry, eventPublisher);
-    }
-
-    /**
-     * Publicador de eventos de token emitido.
-     */
-    @Bean
-    TokenIssuedEventPublisher tokenIssuedEventPublisher(ApplicationEventPublisher eventPublisher) {
-        log.info("REGISTRANDO TOKEN ISSUED EVENT PUBLISHER");
-        return new TokenIssuedEventPublisher(eventPublisher);
-    }
-
-    /**
-     * Listener que persiste o registro do token ap\u00f3s a emissão.
-     */
-    @Bean
-    TokenIssuedEventListener tokenIssuedEventListener(JwtTokenRegistry registry) {
-        log.info("REGISTRANDO TOKEN ISSUED EVENT LISTENER");
-        return new TokenIssuedEventListener(registry);
-    }
-
-    /**
-     * Listener que invalida o cache e audita a revogação de token.
-     */
-    @Bean
-    TokenRevokedEventListener tokenRevokedEventListener(JwtTokenValidationService validationService) {
-        log.info("REGISTRANDO TOKEN REVOKED EVENT LISTENER");
-        return new TokenRevokedEventListener(validationService);
-    }
-
-    /**
-     * Servico de rotacao de tokens JWT.
-     */
-    @Bean
-    JwtTokenRotationService jwtTokenRotationService(JwtTokenRegistry registry,
-                                                    ApplicationEventPublisher eventPublisher) {
-        log.info("REGISTRANDO JWT TOKEN ROTATION SERVICE");
-        return new JwtTokenRotationService(registry, eventPublisher);
-    }
 }

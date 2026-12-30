@@ -56,12 +56,27 @@ public class AuthenticationDetails {
    * Renova o token de acesso usando o refresh token atual.
    */
   public void refreshAccessToken() {
+    refreshAccessToken(null);
+  }
+
+  /**
+   * Renova o token de acesso usando o refresh token informado no request ou,
+   * na ausência dele, o refresh token armazenado.
+   *
+   * @param request requisição com o refresh token; pode ser {@code null}
+   */
+  public void refreshAccessToken(AuthenticationRequest request) {
       ensureAuthenticated();
-    if (authentication.getRefreshToken() == null || authentication.getRefreshToken().isEmpty()) {
+    String refreshToken = request != null
+        && request.getRefreshToken() != null
+        && !request.getRefreshToken().isEmpty()
+        ? request.getRefreshToken()
+        : authentication.getRefreshToken();
+    if (refreshToken == null || refreshToken.isEmpty()) {
       throw new IllegalStateException("Refresh token not available");
     }
-    AuthenticationRequest request = new AuthenticationRequest(authentication.getRefreshToken());
-    service.refreshAccessToken(request, this);
+    AuthenticationRequest effectiveRequest = new AuthenticationRequest(refreshToken);
+    service.refreshAccessToken(effectiveRequest, this);
   }
 
   /**
@@ -164,6 +179,9 @@ public class AuthenticationDetails {
     UserDTO user = createUser();
     UsernamePasswordAuthenticationToken authenticated = createAuthenticationToken(user);
     setAuthenticationOnSecurityContext(authenticated);
+    if (tokenRefreshManager != null) {
+      tokenRefreshManager.startProactiveRefresh();
+    }
   }
 
   /**
@@ -177,21 +195,29 @@ public class AuthenticationDetails {
   /**
    * Limpa todo o estado de autenticação: SecurityContext, HttpSession,
    * AuthenticationDetails.authentication e para o TokenRefreshManager.
+   * Funciona também fora de uma requisição/UI Vaadin, sem lançar exceção.
    */
   public void clearAuthentication() {
     // Parar o monitoramento proativo de refresh
-    tokenRefreshManager.clearTokens();
+    if (tokenRefreshManager != null) {
+      tokenRefreshManager.clearTokens();
+    }
 
     // Limpar o SecurityContextHolder
     SecurityContextHolder.clearContext();
 
-    // Invalidar a HttpSession
-    VaadinServletRequest currentRequest = getCurrentRequest();
-    if (currentRequest != null) {
-      HttpSession session = currentRequest.getSession(false);
-      if (session != null) {
-        session.invalidate();
+    // Invalidar a HttpSession quando houver requisição Vaadin disponível
+    try {
+      VaadinServletRequest currentRequest = getCurrentRequest();
+      if (currentRequest != null) {
+        HttpSession session = currentRequest.getSession(false);
+        if (session != null) {
+          session.invalidate();
+        }
       }
+    } catch (Exception e) {
+      org.slf4j.LoggerFactory.getLogger(AuthenticationDetails.class)
+          .debug("Sessão HTTP indisponível ao limpar autenticação: {}", e.getMessage());
     }
 
     // Limpar o token de autenticação

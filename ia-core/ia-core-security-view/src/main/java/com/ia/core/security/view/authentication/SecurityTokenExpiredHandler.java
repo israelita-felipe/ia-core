@@ -1,6 +1,7 @@
 package com.ia.core.security.view.authentication;
 
 import com.ia.core.view.feign.TokenExpiredHandler;
+import com.ia.core.view.feign.UIContextHolder;
 import com.vaadin.flow.component.UI;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -45,13 +46,30 @@ public class SecurityTokenExpiredHandler implements TokenExpiredHandler {
      */
     @Override
     public void handleTokenExpired() {
-        UI ui = UI.getCurrent();
+        // UI.getCurrent() pode ser null em threads assíncronas (ex.: métodos
+        // @Resilient executados no pool do executor). Nesse caso, usa-se a UI
+        // propagada via UIContextHolder pelo mecanismo de contexto da resiliência.
+        UI current = UI.getCurrent();
+        UI ui = current != null ? current : UIContextHolder.getCurrentUI();
         String mensagem = "Sua sessão expirou. Faça login novamente.";
         if (ui == null) {
             log.warn("UI corrente não disponível; executando fallback de logout sem notificação visual");
             tokenRefreshManager.handleRefreshFailure(null, mensagem);
             return;
         }
-        tokenRefreshManager.handleRefreshFailure(ui, mensagem);
+        if (current == ui) {
+            // Já na thread da UI: executa direto (notificação e redirecionamento).
+            tokenRefreshManager.handleRefreshFailure(ui, mensagem);
+            return;
+        }
+        // Thread assíncrona: agenda a limpeza/notificação/redirecionamento na
+        // thread da UI, pois Vaadin só permite manipular a UI a partir dela.
+        log.debug("UI obtida via contexto de resiliência; agendando logout na thread da UI");
+        try {
+            ui.access(() -> tokenRefreshManager.handleRefreshFailure(ui, mensagem));
+        } catch (Exception e) {
+            log.warn("Não foi possível agendar logout na thread da UI: {}", e.getMessage());
+            tokenRefreshManager.handleRefreshFailure(null, mensagem);
+        }
     }
 }

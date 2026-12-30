@@ -1,6 +1,8 @@
 package com.ia.core.security.service.authentication;
 
 import com.ia.core.security.model.authentication.AuthenticationRequest;
+import com.ia.core.security.model.authentication.AuthenticationResponse;
+import com.ia.core.security.service.exception.InvalidPasswordException;
 import com.ia.core.security.service.model.authentication.JwtManager;
 import com.ia.core.security.model.functionality.OperationEnum;
 import com.ia.core.security.model.privilege.PrivilegeOperation;
@@ -18,7 +20,7 @@ import com.ia.core.service.mapper.BaseEntityMapper;
 import lombok.RequiredArgsConstructor;
 
 import java.util.Objects;
-
+import java.util.function.BiFunction;
 import java.util.Set;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
@@ -112,6 +114,41 @@ public class CoreJwtAuthenticationService
     return userRepository.findByUserCode(request.getCodUsuario())
       .map(mapper::toDTO)
       .orElseThrow(() -> new UserNotFountException(request.getCodUsuario()));
+  }
+
+  /**
+   * Autentica o usuário e emite os tokens de acesso e refresh em transação de
+   * escrita, garantindo que os registros de token sejam persistidos antes do
+   * retorno.
+   *
+   * @param request         requisição de autenticação
+   * @param passwordChecker verificador de senha
+   * @return resposta com access token e refresh token
+   * @throws InvalidPasswordException se a senha for inválida
+   * @throws UserNotFountException    se o usuário não for encontrado
+   */
+  @TransactionalWrite
+  @Override
+  public AuthenticationResponse login(AuthenticationRequest request,
+                                      BiFunction<String, String, Boolean> passwordChecker)
+    throws InvalidPasswordException, UserNotFountException {
+    return JwtAuthenticationService.super.login(request, passwordChecker);
+  }
+
+  /**
+   * Renova o access token a partir de um refresh token válido em transação de
+   * escrita, garantindo a persistência do novo token antes do retorno.
+   *
+   * @param request requisição contendo o refresh token
+   * @return resposta com o novo access token e o refresh token original
+   * @throws InvalidPasswordException se o refresh token for inválido ou expirado
+   * @throws UserNotFountException    se o usuário não for encontrado
+   */
+  @TransactionalWrite
+  @Override
+  public AuthenticationResponse refreshToken(AuthenticationRequest request)
+    throws InvalidPasswordException, UserNotFountException {
+    return JwtAuthenticationService.super.refreshToken(request);
   }
 
   /**

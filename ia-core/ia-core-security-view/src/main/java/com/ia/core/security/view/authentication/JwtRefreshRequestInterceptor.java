@@ -8,15 +8,17 @@ import org.springframework.stereotype.Component;
 
 /**
  * Interceptor Feign que adiciona o token JWT de acesso (Bearer) às requisições
- * autenticadas e detecta respostas 401 para disparar renovação automática.
+ * autenticadas.
  * <p>
- * Este interceptor trabalha em conjunto com {@link SecurityRefreshTokenHandler}
- * e {@link SecurityTokenExpiredHandler} para fornecer renovação automática de
- * token com controle de concorrência e fallback de logout quando o refresh falha.
+ * A detecção de respostas 401 e a renovação automática de token são
+ * responsabilidade dos invocation handlers Feign ({@code RefreshTokenFeignInvocationHandler}
+ * e {@code ExpiredTokenFeignInvocationHandler}); este interceptor apenas
+ * propaga o access token atual no cabeçalho {@code Authorization}, em conjunto
+ * com {@link SecurityRefreshTokenHandler} e {@link SecurityTokenExpiredHandler}.
  * <p>
  * O {@link AuthenticationDetails} é resolvido via {@link ObjectProvider} para
  * permitir que este interceptor seja um bean singleton enquanto o
- * {@code BibliaAuthenticationDetails} tem escopo {@code @VaadinSessionScope}.
+ * {@code AuthenticationDetails} tem escopo de sessão Vaadin.
  * A resolução ocorre apenas quando {@link #apply(RequestTemplate)} é executado,
  * ou seja, durante uma requisição real com sessão Vaadin ativa.
  *

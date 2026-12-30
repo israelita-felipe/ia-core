@@ -1,10 +1,10 @@
 package com.ia.core.view.feign;
 
 import feign.InvocationHandlerFactory;
-import org.springframework.beans.factory.ObjectProvider;
 
 import java.lang.reflect.InvocationHandler;
 import java.lang.reflect.Method;
+import java.util.List;
 import java.util.Map;
 
 /**
@@ -24,18 +24,18 @@ import java.util.Map;
 public class ExpiredTokenFeignInvocationHandlerFactory implements InvocationHandlerFactory {
 
     private final InvocationHandlerFactory delegate;
-    private final ObjectProvider<TokenExpiredHandler> tokenExpiredHandlerProvider;
+    private final List<TokenExpiredHandler> tokenExpiredHandlers;
 
     /**
-     * Constrói a factory com delegado e provedor de handler de token expirado.
+     * Constrói a factory com delegado e a lista de handlers de token expirado.
      *
      * @param delegate                    factory original de handlers do Feign
-     * @param tokenExpiredHandlerProvider provedor de {@link TokenExpiredHandler}
+     * @param tokenExpiredHandlers        lista de {@link TokenExpiredHandler} (vazia se nenhum)
      */
     public ExpiredTokenFeignInvocationHandlerFactory(InvocationHandlerFactory delegate,
-                                                     ObjectProvider<TokenExpiredHandler> tokenExpiredHandlerProvider) {
+                                                     List<TokenExpiredHandler> tokenExpiredHandlers) {
         this.delegate = delegate;
-        this.tokenExpiredHandlerProvider = tokenExpiredHandlerProvider;
+        this.tokenExpiredHandlers = tokenExpiredHandlers != null ? List.copyOf(tokenExpiredHandlers) : List.of();
     }
 
     @Override
@@ -43,7 +43,7 @@ public class ExpiredTokenFeignInvocationHandlerFactory implements InvocationHand
         InvocationHandler defaultHandler = delegate.create(target, options);
         return new ExpiredTokenFeignInvocationHandler(
                 defaultHandler,
-                tokenExpiredHandlerProvider
+                tokenExpiredHandlers
         );
     }
 }

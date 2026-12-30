@@ -2,6 +2,7 @@ package com.ia.core.security.service.jwt;
 
 import com.ia.core.security.model.jwt.JwtTokenRecord;
 import com.ia.core.security.model.jwt.JwtTokenStatus;
+import com.ia.core.security.service.jwt.port.JwtTokenRecordRepositoryPort;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -30,7 +31,7 @@ class JwtTokenRegistryServiceTest {
     private static final Instant LATER = Instant.parse("2026-12-29T11:00:00Z");
 
     @Mock
-    private JwtTokenRecordRepository repository;
+    private JwtTokenRecordRepositoryPort repository;
 
     @InjectMocks
     private JwtTokenRegistryService service;
