@@ -26,6 +26,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 import java.util.stream.Collectors;
+import lombok.extern.slf4j.Slf4j;
 
 /**
  * Centralizador de tratamento de exceções para a API REST. Fornece tratamento
@@ -38,9 +39,9 @@ import java.util.stream.Collectors;
  */
 @RestControllerAdvice
 @RequiredArgsConstructor
+@Slf4j
 public class CoreRestControllerAdvice
   extends ResponseEntityExceptionHandler {
-    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(CoreRestControllerAdvice.class);
 
 
   /** Service error header name */

@@ -6,12 +6,11 @@ import com.ia.core.llm.service.model.acp.AcpChatRequest;
 import com.ia.core.llm.service.model.acp.AcpChatResponse;
 import com.ia.core.service.translator.Translator;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.web.client.RestClient;
 import org.springframework.web.client.RestClientException;
+import lombok.extern.slf4j.Slf4j;
 
 
 /**
@@ -66,9 +65,8 @@ import org.springframework.web.client.RestClientException;
  * @see AcpCommunicationException
  * @see LlmConfigurationProvider
  */
+@Slf4j
 public class AcpClientImpl implements AcpClient {
-
-    private static final Logger log = LoggerFactory.getLogger(AcpClientImpl.class);
 
     private static final String CHAT_ENDPOINT = "/chat";
     private static final String HEADER_AUTHORIZATION = "Authorization";

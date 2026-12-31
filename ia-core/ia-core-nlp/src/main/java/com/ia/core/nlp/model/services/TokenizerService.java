@@ -7,6 +7,7 @@ import opennlp.tools.tokenize.TokenizerModel;
 import org.springframework.core.io.Resource;
 
 import java.io.InputStream;
+import lombok.extern.slf4j.Slf4j;
 
 /**
  * Serviço de tokenização de texto usando Apache OpenNLP.
@@ -34,9 +35,9 @@ import java.io.InputStream;
  * @since 1.0.0
  */
 @RequiredArgsConstructor
+@Slf4j
 public class TokenizerService
   implements CoreTokenizerService {
-    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(TokenizerService.class);
 
 
   /** Caminho do modelo de tokenização no classpath. */

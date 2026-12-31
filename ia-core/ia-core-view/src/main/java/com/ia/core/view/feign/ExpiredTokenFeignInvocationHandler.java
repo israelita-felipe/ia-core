@@ -11,6 +11,7 @@ import java.lang.reflect.Method;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Set;
+import lombok.extern.slf4j.Slf4j;
 
 /**
  * InvocationHandler do Feign que trata exceções de token expirado quando o refresh
@@ -32,8 +33,8 @@ import java.util.Set;
  * @see InvocationHandlerFactory
  * @see TokenExpiredHandler
  */
+@Slf4j
 public class ExpiredTokenFeignInvocationHandler implements InvocationHandler {
-    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(ExpiredTokenFeignInvocationHandler.class);
 
     private static final String INVALID_TOKEN_INDICATOR = "invalid token";
     private static final Set<String> AUTH_METHOD_NAMES = Set.of(

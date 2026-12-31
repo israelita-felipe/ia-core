@@ -3,6 +3,7 @@ package com.ia.core.service.event;
 import com.ia.core.model.operation.OperationType;
 import com.ia.core.service.dto.DTO;
 import org.springframework.context.ApplicationEvent;
+import lombok.Getter;
 /**
  * Evento de domínio genérico para serviços.
  * <p>
@@ -14,6 +15,7 @@ import org.springframework.context.ApplicationEvent;
  * @param <D> Tipo do DTO que gerou o evento
  * @author Israel Araújo
  */
+@Getter
 public class BaseServiceEvent<D extends DTO<?>> extends ApplicationEvent {
 
   private static final long serialVersionUID = 1L;
@@ -49,33 +51,6 @@ public class BaseServiceEvent<D extends DTO<?>> extends ApplicationEvent {
     this.dto = dto;
     this.eventType = eventType;
     this.data = data;
-  }
-
-  /**
-   * Retorna o DTO afetado pelo evento.
-   *
-   * @return DTO
-   */
-  public D getDto() {
-    return dto;
-  }
-
-  /**
-   * Retorna o tipo do evento.
-   *
-   * @return Tipo do evento conforme {@link OperationType}
-   */
-  public OperationType getEventType() {
-    return eventType;
-  }
-
-  /**
-   * Retorna dados adicionais do evento, se houver.
-   *
-   * @return Dados adicionais ou null
-   */
-  public Object getData() {
-    return data;
   }
 
   /**

@@ -11,6 +11,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.function.Function;
 import java.util.stream.Collectors;
+import lombok.extern.slf4j.Slf4j;
 
 /**
  * Registro dos {@link ContextProvider} disponíveis.
@@ -21,8 +22,8 @@ import java.util.stream.Collectors;
  * @since 1.0.0
  */
 @Component
+@Slf4j
 public class ContextRegistry {
-    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(ContextRegistry.class);
     private final Map<String, ContextProvider<?>> providers;
 
     public ContextRegistry(List<ContextProvider<?>> providers) {

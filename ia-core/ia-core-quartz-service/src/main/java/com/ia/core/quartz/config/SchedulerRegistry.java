@@ -6,6 +6,7 @@ import jakarta.annotation.PostConstruct;
 import lombok.RequiredArgsConstructor;
 import org.quartz.Scheduler;
 import org.springframework.stereotype.Component;
+import lombok.extern.slf4j.Slf4j;
 
 /**
  * Registrador de schedulers do Quartz.
@@ -20,8 +21,8 @@ import org.springframework.stereotype.Component;
  */
 @Component
 @RequiredArgsConstructor
+@Slf4j
 public class SchedulerRegistry {
-    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(SchedulerRegistry.class);
 
 
     /**

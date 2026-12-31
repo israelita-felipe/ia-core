@@ -6,7 +6,6 @@ import com.ia.core.flyway.service.model.flywayexecution.dto.FlywayMigrationResul
 import com.ia.core.service.dto.request.SearchRequestDTO;
 import com.ia.core.service.usecase.CrudUseCase;
 import org.springframework.data.domain.Page;
-import org.springframework.transaction.annotation.Transactional;
 
 /**
  * Interface de Use Case para FlywayExecution.
@@ -75,7 +74,6 @@ public interface FlywayExecutionUseCase<T extends FlywayExecution, D extends Fly
    * @return resultado da operacao com sucesso/erro e quantidade de migrations
    *         aplicadas
    */
-  @Transactional
   FlywayMigrationResultDTO migrate();
 
   /**
@@ -139,7 +137,6 @@ public interface FlywayExecutionUseCase<T extends FlywayExecution, D extends Fly
    *
    * @return resultado da operacao com sucesso/erro
    */
-  @Transactional
   FlywayMigrationResultDTO clean();
 
 

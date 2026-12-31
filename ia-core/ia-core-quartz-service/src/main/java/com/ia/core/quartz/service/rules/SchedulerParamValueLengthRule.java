@@ -6,6 +6,8 @@ import com.ia.core.service.translator.Translator;
 import com.ia.core.service.validators.ValidationResult;
 import com.ia.core.service.validators.ValidatorScope;
 import lombok.Getter;
+import lombok.extern.slf4j.Slf4j;
+import lombok.RequiredArgsConstructor;
 
 /**
  * Regra de negócio: Valor do parâmetro não pode exceder 4000 caracteres.
@@ -25,20 +27,14 @@ import lombok.Getter;
  * @since 1.1.0
  */
 @ValidatorScope
+@Slf4j
+@RequiredArgsConstructor
 public class SchedulerParamValueLengthRule implements BusinessRule<SchedulerConfigDTO> {
-    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(SchedulerParamValueLengthRule.class);
 
     @Getter
     private final Translator translator;
 
     private static final int MAX_VALUE_LENGTH = 4000;
-
-    /**
-     * @param translator Translator para mensagens i18n
-     */
-    public SchedulerParamValueLengthRule(Translator translator) {
-        this.translator = translator;
-    }
 
     @Override
     public String getCode() {

@@ -1,6 +1,8 @@
 package com.ia.core.view.help.documentation;
 
 import com.vaadin.flow.component.Component;
+import lombok.Getter;
+import lombok.Setter;
 
 /**
  * DTO contendo metadados de um campo de formulário.
@@ -10,6 +12,8 @@ import com.vaadin.flow.component.Component;
  *
  * @author Israel Araújo
  */
+@Getter
+@Setter
 public class FieldMetadata {
 
     private String fieldName;
@@ -20,118 +24,6 @@ public class FieldMetadata {
     private boolean readOnly;
     private String placeholder;
     private String tooltip;
-
-    /**
-     * @return nome/label do campo
-     */
-    public String getFieldName() {
-        return fieldName;
-    }
-
-    /**
-     * @param fieldName nome/label do campo
-     */
-    public void setFieldName(String fieldName) {
-        this.fieldName = fieldName;
-    }
-
-    /**
-     * @return tipo do componente Vaadin
-     */
-    public String getFieldType() {
-        return fieldType;
-    }
-
-    /**
-     * @param fieldType tipo do componente Vaadin
-     */
-    public void setFieldType(String fieldType) {
-        this.fieldType = fieldType;
-    }
-
-    /**
-     * @return texto de ajuda (help online)
-     */
-    public String getHelpText() {
-        return helpText;
-    }
-
-    /**
-     * @param helpText texto de ajuda
-     */
-    public void setHelpText(String helpText) {
-        this.helpText = helpText;
-    }
-
-    /**
-     * @return texto de ajuda inline (helper text)
-     */
-    public String getHelperText() {
-        return helperText;
-    }
-
-    /**
-     * @param helperText texto de ajuda inline
-     */
-    public void setHelperText(String helperText) {
-        this.helperText = helperText;
-    }
-
-    /**
-     * @return se o campo é obrigatório
-     */
-    public boolean isRequired() {
-        return required;
-    }
-
-    /**
-     * @param required se o campo é obrigatório
-     */
-    public void setRequired(boolean required) {
-        this.required = required;
-    }
-
-    /**
-     * @return se o campo é somente leitura
-     */
-    public boolean isReadOnly() {
-        return readOnly;
-    }
-
-    /**
-     * @param readOnly se o campo é somente leitura
-     */
-    public void setReadOnly(boolean readOnly) {
-        this.readOnly = readOnly;
-    }
-
-    /**
-     * @return placeholder do campo
-     */
-    public String getPlaceholder() {
-        return placeholder;
-    }
-
-    /**
-     * @param placeholder placeholder do campo
-     */
-    public void setPlaceholder(String placeholder) {
-        this.placeholder = placeholder;
-    }
-
-    /**
-     * @return tooltip do campo
-     */
-    public String getTooltip() {
-        return tooltip;
-    }
-
-    /**
-     * @param tooltip tooltip do campo
-     */
-    public void setTooltip(String tooltip) {
-        this.tooltip = tooltip;
-    }
 
     /**
      * Cria FieldMetadata a partir de um componente.

@@ -15,6 +15,7 @@ import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
+import lombok.RequiredArgsConstructor;
 
 /**
  * Handles editor view creation and management for page views.
@@ -24,23 +25,12 @@ import java.util.List;
  * @author Israel Araújo
  * @since 1.0.0
  */
+@RequiredArgsConstructor
 public class PageEditor<T extends Serializable> {
 
     private final IPageViewModel<T> viewModel;
     private final ViewFactory viewFactory;
     private IFormEditorView<T> editorView;
-
-    /**
-     * Creates a new PageEditor instance.
-     *
-     * @param viewModel the page view model
-     * @param viewFactory fábrica genérica de diálogos
-     */
-    public PageEditor(IPageViewModel<T> viewModel,
-                      ViewFactory viewFactory) {
-        this.viewModel = viewModel;
-        this.viewFactory = viewFactory;
-    }
 
     /**
      * Creates the editor view for a new/create action.

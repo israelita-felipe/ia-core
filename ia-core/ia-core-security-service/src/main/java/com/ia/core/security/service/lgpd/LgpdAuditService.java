@@ -8,11 +8,12 @@ import com.ia.core.service.CrudService;
 import com.ia.core.service.mapper.SearchRequestMapper;
 import com.ia.core.service.validators.IServiceValidator;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
 import java.util.List;
 import com.ia.core.security.service.lgpd.port.LgpdAuditAccessRepositoryPort;
+import com.ia.core.service.annotations.TransactionalReadOnly;
+import com.ia.core.service.annotations.TransactionalWrite;
 
 /**
  * Serviço para auditoria de operações de tratamento de dados pessoais conforme
@@ -68,7 +69,7 @@ public class LgpdAuditService
      * @param userId identificador do usuário
      * @return lista de registros
      */
-    @Transactional(readOnly = true)
+    @TransactionalReadOnly
     public List<LgpdAuditAccess> getAuditByUser(String userId) {
         return getRepository().findByUserId(userId);
     }
@@ -79,7 +80,7 @@ public class LgpdAuditService
      * @param operation tipo de operação
      * @return lista de registros
      */
-    @Transactional(readOnly = true)
+    @TransactionalReadOnly
     public List<LgpdAuditAccess> getAuditByOperation(LgpdAuditAccess.OperationType operation) {
         return getRepository().findByOperacao(operation);
     }
@@ -91,7 +92,7 @@ public class LgpdAuditService
      * @param end   data final
      * @return lista de registros
      */
-    @Transactional(readOnly = true)
+    @TransactionalReadOnly
     public List<LgpdAuditAccess> getAuditByPeriod(LocalDateTime start, LocalDateTime end) {
         return getRepository().findByOperationTimestampBetween(start, end);
     }
@@ -103,7 +104,7 @@ public class LgpdAuditService
      * @param end   data final
      * @return RopaReportDTO com as operações do período
      */
-    @Transactional(readOnly = true)
+    @TransactionalReadOnly
     public RopaReportDTO generateRopaReport(LocalDateTime start, LocalDateTime end) {
         List<LgpdAuditAccess> records = getAuditByPeriod(start, end);
         List<RopaReportDTO.OperationEntry> operations = records.stream()
@@ -124,7 +125,7 @@ public class LgpdAuditService
      * @param record DTO de auditoria LGPD já construído
      * @return registro persistido
      */
-    @Transactional
+    @TransactionalWrite
     public LgpdAuditAccessDTO log(LgpdAuditAccessDTO record) {
         if (record == null) {
             throw new IllegalArgumentException("LgpdAuditAccessDTO não pode ser nulo");

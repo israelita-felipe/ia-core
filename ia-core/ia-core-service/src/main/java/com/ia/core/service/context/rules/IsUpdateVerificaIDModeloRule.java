@@ -6,6 +6,7 @@ import com.ia.core.service.translator.Translator;
 import com.ia.core.service.validators.Severity;
 import com.ia.core.service.validators.ValidationError;
 import com.ia.core.service.validators.ValidationResult;
+import lombok.RequiredArgsConstructor;
 
 /**
  * RN CTX_003 - IsUpdate Verifica ID do Modelo.
@@ -13,13 +14,10 @@ import com.ia.core.service.validators.ValidationResult;
  * Garante que isUpdate() identifique corretamente operações de atualização.
  * </p>
  */
+@RequiredArgsConstructor
 public class IsUpdateVerificaIDModeloRule implements BusinessRule<ServiceExecutionContext<?, ?>> {
 
     private final Translator translator;
-
-    public IsUpdateVerificaIDModeloRule(Translator translator) {
-        this.translator = translator;
-    }
 
     @Override
     public String getCode() {

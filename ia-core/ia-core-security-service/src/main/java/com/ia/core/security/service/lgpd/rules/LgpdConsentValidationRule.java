@@ -3,6 +3,7 @@ package com.ia.core.security.service.lgpd.rules;
 import com.ia.core.security.model.lgpd.LgpdConsent;
 import com.ia.core.security.service.lgpd.LgpdConsentRepository;
 import org.springframework.stereotype.Component;
+import lombok.RequiredArgsConstructor;
 
 /**
  * Regra de negócio LGPD_CONSENT_001: Consentimento deve ser livre, informado
@@ -15,13 +16,10 @@ import org.springframework.stereotype.Component;
  * @since 1.0.0
  */
 @Component
+@RequiredArgsConstructor
 public class LgpdConsentValidationRule {
 
   private final LgpdConsentRepository consentRepository;
-
-  public LgpdConsentValidationRule(LgpdConsentRepository consentRepository) {
-    this.consentRepository = consentRepository;
-  }
 
   /**
    * Executa validate.

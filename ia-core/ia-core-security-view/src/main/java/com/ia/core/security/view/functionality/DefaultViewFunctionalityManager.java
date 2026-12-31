@@ -8,13 +8,14 @@ import com.ia.core.security.service.model.privilege.PrivilegeDTO;
 import com.ia.core.security.view.privilege.PrivilegeManager;
 import com.ia.core.view.exception.ValidationException;
 import java.util.Collection;
+import lombok.extern.slf4j.Slf4j;
 
 /**
  * @author Israel Araújo
  */
+@Slf4j
 public class DefaultViewFunctionalityManager
     implements FunctionalityManager {
-    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(DefaultViewFunctionalityManager.class);
 
 
     /**

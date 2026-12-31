@@ -9,6 +9,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Component;
 import com.ia.core.security.service.model.user.UserPasswordChangeDTO;
 import com.ia.core.security.service.model.user.UserPasswordResetDTO;
+import lombok.RequiredArgsConstructor;
 
 /**
  * Adapter de entrada Feign para o {@link UserUseCase}.
@@ -22,16 +23,10 @@ import com.ia.core.security.service.model.user.UserPasswordResetDTO;
  * @see UserClient
  */
 @Component
+@RequiredArgsConstructor
 public class UserUseCaseFeignAdapter implements UserUseCase, ValidationUseCase<UserDTO> {
 
   private final UserClient client;
-
-  /**
-   * @param client cliente Feign de usuários
-   */
-  public UserUseCaseFeignAdapter(UserClient client) {
-    this.client = client;
-  }
 
   @Override
   public UserDTO save(UserDTO toSave) {

@@ -10,6 +10,7 @@ import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.Set;
 import java.util.regex.Pattern;
+import lombok.RequiredArgsConstructor;
 
 /**
  * Validador de acessibilidade WCAG 2.2 Nível AA para componentes Vaadin.
@@ -205,18 +206,12 @@ public class ViewAccessibilityValidator {
     /**
      * Resultado de uma validação de acessibilidade.
      */
+    @RequiredArgsConstructor
     public static final class ValidationResult {
         public final String ruleCode;
         public final String message;
         public final String component;
         public final ValidationSeverity severity;
-
-        public ValidationResult(String ruleCode, String message, String component, ValidationSeverity severity) {
-            this.ruleCode = ruleCode;
-            this.message = message;
-            this.component = component;
-            this.severity = severity;
-        }
     }
 
     public enum ValidationSeverity {

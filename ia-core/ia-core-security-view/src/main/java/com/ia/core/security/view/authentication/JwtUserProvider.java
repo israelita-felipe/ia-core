@@ -9,6 +9,7 @@ import com.ia.core.security.view.login.UserProvider;
 
 import java.util.Collection;
 import java.util.stream.Collectors;
+import lombok.NoArgsConstructor;
 /**
  * Provedor de jwt user.
  * <p>
@@ -21,11 +22,9 @@ import java.util.stream.Collectors;
  *
  * @since 1.0
  */
+@NoArgsConstructor
 public class JwtUserProvider
   implements UserProvider<JwtAuthenticationResponseDTO> {
-
-  public JwtUserProvider() {
-  }
 
   @Override
   public UserDTO get(JwtAuthenticationResponseDTO response) {

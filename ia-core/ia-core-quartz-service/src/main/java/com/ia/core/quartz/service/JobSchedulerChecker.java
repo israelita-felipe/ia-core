@@ -6,6 +6,7 @@ import org.quartz.JobExecutionException;
 import org.quartz.PersistJobDataAfterExecution;
 
 import java.time.LocalTime;
+import lombok.extern.slf4j.Slf4j;
 
 /**
  * Job de verificação do scheduler.
@@ -18,9 +19,8 @@ import java.time.LocalTime;
  * @since 1.0
  * @see AbstractJob
  */
+@Slf4j
 public final class JobSchedulerChecker extends AbstractJob {
-
-  private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(JobSchedulerChecker.class);
 
   @Override
   protected void executeJob(JobExecutionContext context)

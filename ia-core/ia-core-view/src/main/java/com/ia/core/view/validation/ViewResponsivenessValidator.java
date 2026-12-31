@@ -17,6 +17,7 @@ import java.util.TreeMap;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Stream;
+import lombok.RequiredArgsConstructor;
 
 /**
  * Validador de responsividade mobile-first para views Vaadin.
@@ -62,6 +63,7 @@ import java.util.stream.Stream;
  * @author Israel Araújo
  * @since 1.0.0
  */
+@RequiredArgsConstructor
 public class ViewResponsivenessValidator {
 
     /** Breakpoints canônicos do Lumo/Vaadin em pixels (B-01). */
@@ -112,15 +114,6 @@ public class ViewResponsivenessValidator {
     private final List<ResponsivenessIssue> issues = new ArrayList<>();
     private final Set<String> reported = new HashSet<>();
     private final Path viewsRoot;
-
-    /**
-     * Cria um validador para um diretório raiz de views.
-     *
-     * @param viewsRoot diretório raiz contendo os fontes de view
-     */
-    public ViewResponsivenessValidator(Path viewsRoot) {
-        this.viewsRoot = viewsRoot;
-    }
 
     /**
      * Valida todos os arquivos .java sob o diretório raiz.

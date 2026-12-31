@@ -1,6 +1,8 @@
 package com.ia.core.security.service.config;
 
 import java.time.Duration;
+import lombok.Getter;
+import lombok.Setter;
 
 /**
  * Propriedades de cache de tokens JWT.
@@ -11,6 +13,8 @@ import java.time.Duration;
  * @since 1.0.0
  */
 @org.springframework.boot.context.properties.ConfigurationProperties("ia-core.security.jwt.cache")
+@Getter
+@Setter
 public class JwtCacheProperties {
 
     /**
@@ -22,20 +26,4 @@ public class JwtCacheProperties {
      * Teto (maximum) de TTL por entrada (default 24 horas).
      */
     private Duration maxTtl = Duration.ofHours(24);
-
-    public Duration getTtl() {
-        return ttl;
-    }
-
-    public void setTtl(Duration ttl) {
-        this.ttl = ttl;
-    }
-
-    public Duration getMaxTtl() {
-        return maxTtl;
-    }
-
-    public void setMaxTtl(Duration maxTtl) {
-        this.maxTtl = maxTtl;
-    }
 }

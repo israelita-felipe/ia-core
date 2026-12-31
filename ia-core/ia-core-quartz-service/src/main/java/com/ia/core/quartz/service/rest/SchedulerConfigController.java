@@ -17,6 +17,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.PostMapping;
+import lombok.RequiredArgsConstructor;
 
 
 /**
@@ -29,21 +30,13 @@ import org.springframework.web.bind.annotation.PostMapping;
  */
 @RestController
 @RequestMapping("${feign.url.quartz}")
+@RequiredArgsConstructor
 public class SchedulerConfigController {
 
     /**
      * Serviço do controlador.
      */
     private final SchedulerConfigService schedulerConfigService;
-
-    /**
-     * Construtor do controlador.
-     *
-     * @param schedulerConfigService Serviço de configuração do scheduler
-     */
-    public SchedulerConfigController(SchedulerConfigService schedulerConfigService) {
-        this.schedulerConfigService = schedulerConfigService;
-    }
 
     /**
      * Obtém uma configuração de scheduler por ID.

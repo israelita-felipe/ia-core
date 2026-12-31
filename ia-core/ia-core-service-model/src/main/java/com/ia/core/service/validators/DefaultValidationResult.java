@@ -6,6 +6,7 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
+import lombok.RequiredArgsConstructor;
 
 /**
  * Default mutable implementation of {@link ValidationResult}.
@@ -20,6 +21,7 @@ import java.util.stream.Collectors;
  * @see ValidationResult#create()
  * @see ValidationResult#of(List)
  */
+@RequiredArgsConstructor
 public final class DefaultValidationResult implements ValidationResult {
 
     private final List<ValidationError> errors;
@@ -27,15 +29,6 @@ public final class DefaultValidationResult implements ValidationResult {
 
     private static final Comparator<ValidationError> SEVERITY_COMPARATOR =
         Comparator.comparingInt(e -> e.getSeverity().getOrder());
-
-    /**
-     * Creates a DefaultValidationResult with a mutable list.
-     *
-     * @param errors The list of errors (can be mutable)
-     */
-    public DefaultValidationResult(List<ValidationError> errors) {
-        this.errors = errors;
-    }
 
     private void updateErrorsByField() {
         if (errorsByField == null) {

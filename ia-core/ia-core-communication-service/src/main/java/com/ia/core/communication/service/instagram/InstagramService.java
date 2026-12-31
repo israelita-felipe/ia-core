@@ -12,6 +12,7 @@ import org.springframework.stereotype.Component;
 import java.time.LocalDateTime;
 import java.util.HashMap;
 import java.util.Map;
+import lombok.extern.slf4j.Slf4j;
 
 /**
  * Serviço de integração com o Instagram.
@@ -21,8 +22,8 @@ import java.util.Map;
  */
 @Component
 @RequiredArgsConstructor
+@Slf4j
 public class InstagramService implements MensagemProvider {
-    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(InstagramService.class);
 
 
     private final InstagramClient instagramClient;

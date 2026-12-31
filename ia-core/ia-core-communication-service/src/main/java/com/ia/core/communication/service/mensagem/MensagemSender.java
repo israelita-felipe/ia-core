@@ -7,6 +7,8 @@ import com.ia.core.communication.service.model.mensagem.dto.MensagemDTO;
 import com.ia.core.resilience4j.annotation.Resilient;
 import com.ia.core.resilience4j.profile.ResilienceProfile;
 import java.util.function.Function;
+import lombok.extern.slf4j.Slf4j;
+import lombok.RequiredArgsConstructor;
 
 /**
  * Enviador de mensagens individuais.
@@ -18,18 +20,13 @@ import java.util.function.Function;
  * @author Israel Araújo
  * @since 1.0.0
  */
+@Slf4j
+@RequiredArgsConstructor
 public class MensagemSender {
-    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(MensagemSender.class);
 
 
     private final EstrategiaEnvioFactory estrategiaEnvioFactory;
     private final Function<MensagemDTO, MensagemDTO> saveFunction;
-
-    public MensagemSender(EstrategiaEnvioFactory estrategiaEnvioFactory,
-                          Function<MensagemDTO, MensagemDTO> saveFunction) {
-        this.estrategiaEnvioFactory = estrategiaEnvioFactory;
-        this.saveFunction = saveFunction;
-    }
 
     /**
      * Envia uma mensagem através do canal especificado.

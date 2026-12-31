@@ -7,6 +7,7 @@ import org.springframework.stereotype.Component;
 
 import java.util.Objects;
 import java.util.function.Supplier;
+import lombok.extern.slf4j.Slf4j;
 
 /**
  * Template method para execução de operações resilientes.
@@ -28,8 +29,8 @@ import java.util.function.Supplier;
  */
 @Component
 @RequiredArgsConstructor
+@Slf4j
 public class ResilienceTemplate {
-    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(ResilienceTemplate.class);
 
 
     private final ResilienceFallbackHandler fallbackHandler;

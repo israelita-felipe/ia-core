@@ -3,6 +3,8 @@ package com.ia.core.service.context;
 import com.ia.core.model.BaseEntity;
 import com.ia.core.service.dto.DTO;
 import java.io.Serializable;
+import lombok.Getter;
+import lombok.RequiredArgsConstructor;
 
 /**
  * Contexto de execução para operações de serviço.
@@ -24,6 +26,8 @@ import java.io.Serializable;
  * @param <D> Tipo do {@link DTO}
  * @since 1.0.0
  */
+@Getter
+@RequiredArgsConstructor
 public class ServiceExecutionContext<T extends BaseEntity, D extends DTO<?>> implements Serializable {
 
   /**
@@ -67,24 +71,6 @@ public class ServiceExecutionContext<T extends BaseEntity, D extends DTO<?>> imp
   private boolean isUpdate;
 
   /**
-   * Construtor padrão que inicializa o contexto com o DTO a ser salvo.
-   *
-   * @param toSave DTO a ser processado
-   */
-  public ServiceExecutionContext(D toSave) {
-    this.toSave = toSave;
-  }
-
-  /**
-   * Retorna o DTO original recebido para operação.
-   *
-   * @return DTO original
-   */
-  public D getToSave() {
-    return toSave;
-  }
-
-  /**
    * Define o modelo convertido.
    *
    * @param model Modelo convertido
@@ -94,15 +80,6 @@ public class ServiceExecutionContext<T extends BaseEntity, D extends DTO<?>> imp
     this.model = model;
     this.isUpdate = model != null && model.getId() != null;
     return this;
-  }
-
-  /**
-   * Retorna o modelo convertido.
-   *
-   * @return Modelo ou null
-   */
-  public T getModel() {
-    return model;
   }
 
   /**
@@ -117,15 +94,6 @@ public class ServiceExecutionContext<T extends BaseEntity, D extends DTO<?>> imp
   }
 
   /**
-   * Retorna a entidade salva.
-   *
-   * @return Entidade salva ou null
-   */
-  public T getSavedEntity() {
-    return savedEntity;
-  }
-
-  /**
    * Define o DTO resultado.
    *
    * @param result DTO resultado
@@ -137,15 +105,6 @@ public class ServiceExecutionContext<T extends BaseEntity, D extends DTO<?>> imp
   }
 
   /**
-   * Retorna o DTO resultado.
-   *
-   * @return DTO resultado ou null
-   */
-  public D getResult() {
-    return result;
-  }
-
-  /**
    * Cancela a operação com reason opcional.
    *
    * @param cancelReason Reason do cancelamento
@@ -153,37 +112,6 @@ public class ServiceExecutionContext<T extends BaseEntity, D extends DTO<?>> imp
   public void cancel(String cancelReason) {
     this.cancelled = true;
     this.cancelReason = cancelReason;
-  }
-
-  /**
-   * Verifica se a operação foi cancelada.
-   *
-   * @return true se cancelada
-   */
-  public boolean isCancelled() {
-    return cancelled;
-  }
-
-  /**
-   * Retorna a reason do cancelamento.
-   *
-   * @return Reason ou null
-   */
-  public String getCancelReason() {
-    return cancelReason;
-  }
-
-  /**
-   * Verifica se é uma operação de atualização.
-   * <p>
-   * Retorna o valor da flag {@code isUpdate} que pode ser configurada
-   * explicitamente via {@link #setIsUpdate(boolean)} ou definida
-   * automaticamente ao chamar {@link #setModel(BaseEntity)}.
-   *
-   * @return true se a operação é uma atualização
-   */
-  public boolean isUpdate() {
-    return this.isUpdate;
   }
 
   /**

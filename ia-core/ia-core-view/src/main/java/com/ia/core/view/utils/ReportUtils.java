@@ -26,23 +26,17 @@ import java.util.Map;
 import java.util.UUID;
 import java.util.function.Supplier;
 import java.util.stream.Stream;
+import lombok.extern.slf4j.Slf4j;
+import lombok.RequiredArgsConstructor;
 
 /**
  * @author Israel Araújo
  */
 @Component
+@Slf4j
+@RequiredArgsConstructor
 public class ReportUtils {
-    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(ReportUtils.class);
     private final FrameDialogViewFactory frameDialogViewFactory;
-
-    /**
-     * Construtor com injeção de fábrica de diálogo de frame.
-     *
-     * @param frameDialogViewFactory fábrica de diálogo de frame
-     */
-    public ReportUtils(FrameDialogViewFactory frameDialogViewFactory) {
-        this.frameDialogViewFactory = frameDialogViewFactory;
-    }
 
     /**
      * Realiza a abertura de um relatório utilizando vaadin

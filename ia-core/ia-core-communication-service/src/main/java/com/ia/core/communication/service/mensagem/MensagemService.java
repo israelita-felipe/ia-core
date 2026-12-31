@@ -30,6 +30,7 @@ import com.ia.core.communication.service.grupocontato.port.GrupoContatoRepositor
 import com.ia.core.communication.service.modelomensagem.port.ModeloMensagemRepositoryPort;
 import com.ia.core.communication.service.contatomensagem.port.ContatoMensagemRepositoryPort;
 import com.ia.core.communication.service.mensagem.port.MensagemRepositoryPort;
+import lombok.extern.slf4j.Slf4j;
 
 /**
  * Serviço para gerenciamento de mensagens de comunicação.
@@ -40,10 +41,10 @@ import com.ia.core.communication.service.mensagem.port.MensagemRepositoryPort;
  * @author Israel Araújo
  */
 @Service
+@Slf4j
 public class MensagemService
   extends CrudSecuredBaseService<Mensagem, MensagemDTO>
   implements MensagemUseCase {
-    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(MensagemService.class);
 
 
     /**

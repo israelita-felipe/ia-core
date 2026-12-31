@@ -5,6 +5,8 @@ import org.springframework.context.event.EventListener;
 import org.springframework.stereotype.Component;
 
 import java.time.Instant;
+import lombok.extern.slf4j.Slf4j;
+import lombok.RequiredArgsConstructor;
 
 /**
  * Listener que reage a eventos de revogação de token ({@link TokenRevokedEvent}).
@@ -18,15 +20,11 @@ import java.time.Instant;
  * @see JwtTokenValidationService#invalidar(String)
  */
 @Component
+@Slf4j
+@RequiredArgsConstructor
 public class TokenRevokedEventListener {
 
-    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(TokenRevokedEventListener.class);
-
     private final JwtTokenValidationService validationService;
-
-    public TokenRevokedEventListener(JwtTokenValidationService validationService) {
-        this.validationService = validationService;
-    }
 
     /**
      * Invalida o cache do token revogado e grava a auditoria LGPD.

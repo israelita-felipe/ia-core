@@ -19,6 +19,7 @@ import java.time.LocalDateTime;
 import java.time.ZoneId;
 import java.util.List;
 import java.util.Objects;
+import lombok.extern.slf4j.Slf4j;
 
 /**
  * Serviço para agendamento e gerenciamento de jobs no scheduler Quartz.
@@ -31,8 +32,8 @@ import java.util.Objects;
  */
 @Service
 @RequiredArgsConstructor
+@Slf4j
 public class SchedulerJobSchedulingService {
-    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(SchedulerJobSchedulingService.class);
 
 
     private final SchedulerConfigServiceConfig config;

@@ -9,6 +9,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
+import lombok.extern.slf4j.Slf4j;
 
 /**
  * Registry responsável por inicializar as configurações padrão dos módulos.
@@ -25,8 +26,8 @@ import java.util.stream.Collectors;
  * @since 1.0.0
  */
 @RequiredArgsConstructor
+@Slf4j
 public abstract class ConfigurationRegistry<T extends ConfiguracaoSistema, D extends ConfiguracaoSistemaDTO<T>> {
-    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(ConfigurationRegistry.class);
 
 
     private final List<ConfigurationProvider> providers;

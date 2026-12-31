@@ -12,6 +12,7 @@ import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
+import lombok.RequiredArgsConstructor;
 
 /**
  * Factory for creating standard {@link PageAction} instances.
@@ -21,21 +22,11 @@ import java.util.List;
  * @author Israel Araújo
  * @since 1.0.0
  */
+@RequiredArgsConstructor
 public class PageActionFactory<T extends Serializable> {
 
     private final IPageViewModel<T> viewModel;
     private final Translator translator;
-
-    /**
-     * Creates a new PageActionFactory.
-     *
-     * @param viewModel the page view model
-     * @param translator the translator for i18n
-     */
-    public PageActionFactory(IPageViewModel<T> viewModel, Translator translator) {
-        this.viewModel = viewModel;
-        this.translator = translator;
-    }
 
     /**
      * Creates the default page actions (new, edit, copy, delete, view, print, filter).

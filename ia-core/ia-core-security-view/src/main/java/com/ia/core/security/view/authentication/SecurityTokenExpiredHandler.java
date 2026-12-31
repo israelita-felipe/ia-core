@@ -4,11 +4,10 @@ import com.ia.core.view.feign.TokenExpiredHandler;
 import com.ia.core.view.feign.UIContextHolder;
 import com.vaadin.flow.component.UI;
 import com.vaadin.flow.server.VaadinSession;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.ObjectProvider;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
+import lombok.extern.slf4j.Slf4j;
+import lombok.RequiredArgsConstructor;
 
 /**
  * Implementação de {@link TokenExpiredHandler} que executa logout limpo
@@ -30,21 +29,11 @@ import org.springframework.stereotype.Component;
  * @see TokenExpiredHandler
  */
 @Component
+@Slf4j
+@RequiredArgsConstructor
 public class SecurityTokenExpiredHandler implements TokenExpiredHandler {
 
-    private static final Logger log = LoggerFactory.getLogger(SecurityTokenExpiredHandler.class);
-
     private final ObjectProvider<TokenRefreshManager> tokenRefreshManagerProvider;
-
-    /**
-     * Constrói o handler com o provedor do gerenciador de refresh de token.
-     *
-     * @param tokenRefreshManagerProvider provedor do gerenciador de refresh da sessão atual
-     */
-    @Autowired
-    public SecurityTokenExpiredHandler(ObjectProvider<TokenRefreshManager> tokenRefreshManagerProvider) {
-        this.tokenRefreshManagerProvider = tokenRefreshManagerProvider;
-    }
 
     /**
      * Resolve o {@link TokenRefreshManager} da sessão corrente.

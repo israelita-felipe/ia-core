@@ -5,8 +5,6 @@ import com.ia.core.quartz.service.model.periodicidade.dto.PeriodicidadeDTO;
 import org.dmfs.rfc5545.DateTime;
 import org.dmfs.rfc5545.recur.RecurrenceRule;
 import org.dmfs.rfc5545.recur.RecurrenceRuleIterator;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
 
 import java.time.Duration;
@@ -21,6 +19,8 @@ import java.util.List;
 import java.util.Optional;
 import java.util.SortedSet;
 import java.util.TreeSet;
+import lombok.extern.slf4j.Slf4j;
+import lombok.NoArgsConstructor;
 /**
  * Implementação do calculador de ocorrências usando a biblioteca libRecur.
  * <p>
@@ -32,17 +32,10 @@ import java.util.TreeSet;
  * @since 1.0.0
  */
 @Component
+@Slf4j
+@NoArgsConstructor
 public class LibRecurOccurrenceCalculator
   implements OccurrenceCalculator {
-
-  private static final Logger log = LoggerFactory
-      .getLogger(LibRecurOccurrenceCalculator.class);
-
-  /**
-   * Construtor público para injeção de dependência Spring.
-   */
-  public LibRecurOccurrenceCalculator() {
-  }
 
   @Override
   public Optional<IntervaloTemporalDTO> nextOccurrence(PeriodicidadeDTO p,

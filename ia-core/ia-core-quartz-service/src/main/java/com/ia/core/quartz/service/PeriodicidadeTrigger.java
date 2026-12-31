@@ -13,6 +13,7 @@ import java.time.ZoneId;
 import java.time.ZonedDateTime;
 import java.util.Date;
 import java.util.Optional;
+import lombok.extern.slf4j.Slf4j;
 
 /**
  * Classe que representa os serviços de negócio para periodicidade trigger.
@@ -23,10 +24,10 @@ import java.util.Optional;
  * @since 1.0
  */
 
+@Slf4j
 public class PeriodicidadeTrigger
     extends AbstractTrigger<PeriodicidadeTrigger>
     implements Serializable {
-    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(PeriodicidadeTrigger.class);
 
     private static final int MISFIRE_INSTRUCTION_DO_NOTHING = 2;
     private transient OccurrenceCalculator calculator;

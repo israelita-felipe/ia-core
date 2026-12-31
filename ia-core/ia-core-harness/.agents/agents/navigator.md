@@ -7,10 +7,10 @@ description: |
 category: orchestration
 when_to_use: Ative para tarefas de exploração de código, busca de padrões, análise de call graph, análise de impacto de mudanças.
 tools:
-  - Read
-  - Grep
-  - Glob
-  - List
+  Read: true
+  Grep: true
+  Glob: true
+  List: true
 schema_version: "1"
 protocol: agent
 readonly: true

@@ -4,6 +4,7 @@ import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Component;
 
 import java.time.Instant;
+import lombok.RequiredArgsConstructor;
 
 /**
  * Publicador de eventos {@link TokenIssuedEvent}.
@@ -20,13 +21,10 @@ import java.time.Instant;
  * @see ApplicationEventPublisher
  */
 @Component
+@RequiredArgsConstructor
 public class TokenIssuedEventPublisher {
 
     private final ApplicationEventPublisher eventPublisher;
-
-    public TokenIssuedEventPublisher(ApplicationEventPublisher eventPublisher) {
-        this.eventPublisher = eventPublisher;
-    }
 
     /**
      * Publica um evento de token emitido, se o publisher estiver disponível.

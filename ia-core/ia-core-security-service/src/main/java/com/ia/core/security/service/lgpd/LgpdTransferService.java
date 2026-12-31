@@ -1,9 +1,12 @@
 package com.ia.core.security.service.lgpd;
 
+import com.ia.core.service.annotations.TransactionalReadOnly;
+import com.ia.core.service.annotations.TransactionalWrite;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
+import lombok.Getter;
+import lombok.RequiredArgsConstructor;
 
 /**
  * Serviço para validação de transferência internacional de dados pessoais
@@ -28,7 +31,7 @@ public class LgpdTransferService {
    * @param hasSafeguards        se há garantias contratuais
    * @return true se a transferência é permitida
    */
-  @Transactional(readOnly = true)
+  @TransactionalReadOnly
   public boolean validateTransfer(String destinationCountry,
                                   TransferHypothesis hypothesis,
                                   boolean hasSafeguards) {
@@ -58,7 +61,7 @@ public class LgpdTransferService {
    * @param dataSubjectId        identificador do titular
    * @return registro de transferência
    */
-  @Transactional
+  @TransactionalWrite
   public TransferRecord recordTransfer(String destinationCountry,
                                        TransferHypothesis hypothesis,
                                        String dataSubjectId) {
@@ -85,46 +88,12 @@ public class LgpdTransferService {
   /**
    * Registro de transferência internacional de dados.
    */
+  @Getter
+  @RequiredArgsConstructor
   public static class TransferRecord {
     private final String destinationCountry;
     private final TransferHypothesis hypothesis;
     private final String dataSubjectId;
     private final LocalDateTime transferDate;
-
-    public TransferRecord(String destinationCountry, TransferHypothesis hypothesis,
-                          String dataSubjectId, LocalDateTime transferDate) {
-      this.destinationCountry = destinationCountry;
-      this.hypothesis = hypothesis;
-      this.dataSubjectId = dataSubjectId;
-      this.transferDate = transferDate;
-    }
-
-    /**
-     * @return país de destino da transferência
-     */
-    public String getDestinationCountry() {
-      return destinationCountry;
-    }
-
-    /**
-     * @return hipótese legal da transferência internacional
-     */
-    public TransferHypothesis getHypothesis() {
-      return hypothesis;
-    }
-
-    /**
-     * @return identificador do titular
-     */
-    public String getDataSubjectId() {
-      return dataSubjectId;
-    }
-
-    /**
-     * @return data da transferência
-     */
-    public LocalDateTime getTransferDate() {
-      return transferDate;
-    }
   }
 }

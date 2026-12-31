@@ -4,12 +4,11 @@ import com.ia.core.model.CoreModel;
 import com.ia.core.model.configuracao.TipoConfiguracao;
 import com.ia.core.service.configuracao.dto.ConfiguracaoSistemaDTO;
 import lombok.Getter;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
 
 import java.util.ArrayList;
 import java.util.List;
+import lombok.extern.slf4j.Slf4j;
 
 
 /**
@@ -21,9 +20,8 @@ import java.util.List;
  * @author Israel Araújo
  */
 @Component
+@Slf4j
 public class CoreConfigurationProvider implements ConfigurationProvider {
-
-    private static final Logger log = LoggerFactory.getLogger(CoreConfigurationProvider.class);
 
     @Getter
     private final List<ConfiguracaoSistemaDTO<?>> configurations;

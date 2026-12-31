@@ -16,6 +16,7 @@ import com.vaadin.flow.component.html.Span;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.server.VaadinService;
 import org.springframework.stereotype.Component;
+import lombok.NoArgsConstructor;
 
 /**
  * Fábrica para diálogos de exceção com detalhes expansíveis.
@@ -32,10 +33,9 @@ import org.springframework.stereotype.Component;
  * @author Israel Araújo
  */
 @Component
+@NoArgsConstructor
 public class ExceptionDialogViewFactory
     implements HasTranslator, HasViewVariants {
-    public ExceptionDialogViewFactory() {
-    }
 
     /**
      * Exibe o diálogo de exceção.

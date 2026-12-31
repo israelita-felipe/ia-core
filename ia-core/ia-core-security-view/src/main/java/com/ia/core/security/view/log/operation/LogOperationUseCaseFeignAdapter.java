@@ -7,6 +7,7 @@ import com.ia.core.service.dto.request.SearchRequestDTO;
 import java.util.Collection;
 import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Component;
+import lombok.RequiredArgsConstructor;
 
 /**
  * Adapter de entrada Feign para o {@link LogOperationUseCase}.
@@ -20,16 +21,10 @@ import org.springframework.stereotype.Component;
  * @see LogOperationClient
  */
 @Component
+@RequiredArgsConstructor
 public class LogOperationUseCaseFeignAdapter implements LogOperationUseCase, ValidationUseCase<LogOperationDTO> {
 
   private final LogOperationClient client;
-
-  /**
-   * @param client cliente Feign de logs de operação
-   */
-  public LogOperationUseCaseFeignAdapter(LogOperationClient client) {
-    this.client = client;
-  }
 
   @Override
   public LogOperationDTO save(LogOperationDTO toSave) {

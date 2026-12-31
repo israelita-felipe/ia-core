@@ -7,6 +7,8 @@ import com.ia.core.service.translator.Translator;
 import com.ia.core.service.validators.ValidationResult;
 import com.ia.core.service.validators.ValidatorScope;
 import lombok.Getter;
+import lombok.extern.slf4j.Slf4j;
+import lombok.RequiredArgsConstructor;
 /**
  * Regra de negócio RN001: Código de usuário único.
  * <p>
@@ -22,19 +24,13 @@ import lombok.Getter;
  * @since 1.0.0
  */
 @ValidatorScope
+@Slf4j
+@RequiredArgsConstructor
 public class UserCodeUnicoRN001 implements BusinessRule<UserDTO> {
-    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(UserCodeUnicoRN001.class);
 
 
     @Getter
     private final Translator translator;
-
-    /**
-     * @param translator Translator para mensagens i18n
-     */
-    public UserCodeUnicoRN001(Translator translator) {
-        this.translator = translator;
-    }
 
     @Override
     public String getCode() {

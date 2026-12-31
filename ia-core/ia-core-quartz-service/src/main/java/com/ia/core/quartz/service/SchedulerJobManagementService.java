@@ -8,6 +8,7 @@ import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.Objects;
+import lombok.extern.slf4j.Slf4j;
 
 /**
  * Serviço para gerenciamento do ciclo de vida de jobs no scheduler Quartz.
@@ -21,8 +22,8 @@ import java.util.Objects;
  */
 @Service
 @RequiredArgsConstructor
+@Slf4j
 public class SchedulerJobManagementService {
-    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(SchedulerJobManagementService.class);
 
 
   private final SchedulerJobSchedulingService schedulingService;

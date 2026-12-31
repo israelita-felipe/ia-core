@@ -3,10 +3,10 @@ package com.ia.core.security.service.jwt;
 import com.ia.core.security.model.jwt.JwtTokenRecord;
 import com.ia.core.security.model.jwt.JwtTokenStatus;
 import com.ia.core.security.service.authentication.event.TokenRotatedEvent;
+import com.ia.core.service.annotations.TransactionalWrite;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
@@ -56,7 +56,7 @@ public class JwtTokenRotationService {
      * @throws IllegalStateException se o token nao existir, nao estiver ativo
      *                               ou ja estiver expirado
      */
-    @Transactional
+    @TransactionalWrite
     public JwtTokenRecord rotateSameJti(String jti, Instant newExp) {
         JwtTokenRecord record =
             registry.findByJti(jti)
@@ -92,7 +92,7 @@ public class JwtTokenRotationService {
      * @param clientId ID do cliente (opcional)
      * @return registro do novo token
      */
-    @Transactional
+    @TransactionalWrite
     public JwtTokenRecord rotateNewJti(String oldJti, String newJti, String sub,
                                        Instant newExp, String reason, String tipo, String clientId) {
         JwtTokenRecord oldRecord =

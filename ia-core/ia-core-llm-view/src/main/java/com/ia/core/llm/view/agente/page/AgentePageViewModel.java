@@ -6,6 +6,7 @@ import com.ia.core.security.view.log.operation.page.EntityPageViewModel;
 import com.ia.core.service.dto.request.SearchRequestDTO;
 import com.ia.core.view.components.form.viewModel.FormViewModelConfig;
 import com.ia.core.view.components.form.viewModel.IFormViewModel;
+import lombok.extern.slf4j.Slf4j;
 /**
  * Model de dados para a view de agentes page.
  * <p>
@@ -15,9 +16,9 @@ import com.ia.core.view.components.form.viewModel.IFormViewModel;
  * @author Israel Araújo
  * @since 1.0.0
  */
+@Slf4j
 public class AgentePageViewModel
   extends EntityPageViewModel<AgenteDTO> {
-    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(AgentePageViewModel.class);
 
 
   /**

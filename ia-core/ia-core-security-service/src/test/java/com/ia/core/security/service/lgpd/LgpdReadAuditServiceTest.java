@@ -1,6 +1,7 @@
 package com.ia.core.security.service.lgpd;
 
 import com.ia.core.security.service.model.lgpd.LgpdAuditAccessDTO;
+import com.ia.core.service.annotations.TransactionalWriteIndependent;
 import io.micrometer.core.instrument.simple.SimpleMeterRegistry;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -53,15 +54,17 @@ class LgpdReadAuditServiceTest {
     }
 
     @Test
-    @DisplayName("logRead roda em REQUIRES_NEW e fora de transação somente leitura")
+    @DisplayName("logRead usa @TransactionalWriteIndependent com REQUIRES_NEW e fora de transação somente leitura")
     void transacaoPropriaForaDeReadOnly() throws NoSuchMethodException {
-        Transactional transactional = LgpdReadAuditService.class
-            .getMethod("logRead", LgpdAuditAccessDTO.class)
-            .getAnnotation(Transactional.class);
+        var method = LgpdReadAuditService.class.getMethod("logRead", LgpdAuditAccessDTO.class);
+        TransactionalWriteIndependent annotation = method.getAnnotation(TransactionalWriteIndependent.class);
+        Transactional meta = TransactionalWriteIndependent.class.getAnnotation(Transactional.class);
 
-        assertThat(transactional).isNotNull();
-        assertThat(transactional.propagation()).isEqualTo(Propagation.REQUIRES_NEW);
-        assertThat(transactional.readOnly()).isFalse();
+        assertThat(annotation).isNotNull();
+        assertThat(method.getAnnotation(Transactional.class)).isNull();
+        assertThat(meta).isNotNull();
+        assertThat(meta.propagation()).isEqualTo(Propagation.REQUIRES_NEW);
+        assertThat(meta.readOnly()).isFalse();
     }
 
     @Test

@@ -9,6 +9,7 @@ import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.dialog.Dialog;
 import com.vaadin.flow.component.html.Div;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
+import lombok.NoArgsConstructor;
 
 /**
  * Fábrica para diálogos de informação com anatomia padronizada:
@@ -18,14 +19,9 @@ import com.vaadin.flow.component.orderedlayout.VerticalLayout;
  * @author Israel Araújo
  */
 @org.springframework.stereotype.Component
+@NoArgsConstructor
 public class InformationDialogViewFactory
     implements HasTranslator {
-
-  /**
-   * Construtor público
-   */
-  public InformationDialogViewFactory() {
-  }
 
   /**
    * Exibe o diálogo de informação com ação.

@@ -12,6 +12,7 @@ import com.vaadin.flow.data.converter.Converter;
 import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
 
 import java.io.Serializable;
+import lombok.RequiredArgsConstructor;
 
 /**
  * Handles search/filter creation and management for page views.
@@ -21,19 +22,11 @@ import java.io.Serializable;
  * @author Israel Araújo
  * @since 1.0.0
  */
+@RequiredArgsConstructor
 public class PageFilters<T extends Serializable> {
 
     private final IPageViewModel<T> viewModel;
     private ISearchRequestView search;
-
-    /**
-     * Creates a new PageFilters instance.
-     *
-     * @param viewModel the page view model
-     */
-    public PageFilters(IPageViewModel<T> viewModel) {
-        this.viewModel = viewModel;
-    }
 
     /**
      * Creates the filter component.

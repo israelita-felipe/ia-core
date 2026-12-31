@@ -7,6 +7,7 @@ import org.quartz.TriggerListener;
 import org.springframework.stereotype.Service;
 
 import java.util.Objects;
+import lombok.extern.slf4j.Slf4j;
 
 /**
  * Serviço para gerenciamento de listeners do scheduler Quartz.
@@ -18,8 +19,8 @@ import java.util.Objects;
  * @since 1.0.0
  */
 @Service
+@Slf4j
 public class SchedulerListenerService {
-    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(SchedulerListenerService.class);
 
 
   /**

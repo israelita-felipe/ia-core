@@ -6,6 +6,7 @@ import com.ia.core.communication.service.model.contatomensagem.dto.ContatoMensag
 import com.ia.core.communication.service.model.contatomensagem.dto.ContatoMensagemTranslator;
 import com.ia.core.security.service.CrudSecuredBaseService;
 import org.springframework.stereotype.Service;
+import lombok.extern.slf4j.Slf4j;
 
 /**
  * Serviço para gerenciamento de contatos de mensagens.
@@ -24,10 +25,10 @@ import org.springframework.stereotype.Service;
  * @since 1.0.0
  */
 @Service
+@Slf4j
 public class ContatoMensagemService
   extends CrudSecuredBaseService<ContatoMensagem, ContatoMensagemDTO>
   implements ContatoMensagemUseCase {
-    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(ContatoMensagemService.class);
 
 
   public ContatoMensagemService(ContatoMensagemServiceConfig config) {

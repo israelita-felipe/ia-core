@@ -17,6 +17,8 @@ import java.util.List;
 import java.util.Objects;
 import com.ia.core.communication.service.grupocontato.port.GrupoContatoRepositoryPort;
 import com.ia.core.communication.service.modelomensagem.port.ModeloMensagemRepositoryPort;
+import lombok.extern.slf4j.Slf4j;
+import lombok.RequiredArgsConstructor;
 
 /**
  * Processador de envio de mensagens em lote (batch).
@@ -29,8 +31,9 @@ import com.ia.core.communication.service.modelomensagem.port.ModeloMensagemRepos
  * @since 1.0.0
  */
 @Component
+@Slf4j
+@RequiredArgsConstructor
 public class MensagemBatchProcessor {
-    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(MensagemBatchProcessor.class);
 
 
     private final GrupoContatoRepositoryPort grupoContatoRepository;
@@ -38,18 +41,6 @@ public class MensagemBatchProcessor {
     private final ContatoMensagemMapper contatoMensagemMapper;
     private final ProcessadorVariaveis processadorVariaveis;
     private final MensagemService mensagemService;
-
-    public MensagemBatchProcessor(GrupoContatoRepositoryPort grupoContatoRepository,
-                                  ModeloMensagemRepositoryPort modeloMensagemRepository,
-                                  ContatoMensagemMapper contatoMensagemMapper,
-                                  ProcessadorVariaveis processadorVariaveis,
-                                  MensagemService mensagemService) {
-        this.grupoContatoRepository = grupoContatoRepository;
-        this.modeloMensagemRepository = modeloMensagemRepository;
-        this.contatoMensagemMapper = contatoMensagemMapper;
-        this.processadorVariaveis = processadorVariaveis;
-        this.mensagemService = mensagemService;
-    }
 
     /**
      * Envia mensagens em lote para todos os contatos de um grupo usando um modelo.

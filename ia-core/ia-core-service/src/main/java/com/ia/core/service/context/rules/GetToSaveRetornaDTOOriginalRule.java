@@ -6,6 +6,7 @@ import com.ia.core.service.translator.Translator;
 import com.ia.core.service.validators.Severity;
 import com.ia.core.service.validators.ValidationError;
 import com.ia.core.service.validators.ValidationResult;
+import lombok.RequiredArgsConstructor;
 
 /**
  * RN CTX_005 - GetToSave Retorna DTO Original.
@@ -13,13 +14,10 @@ import com.ia.core.service.validators.ValidationResult;
  * Garante que getToSave retorne o DTO original fornecido.
  * </p>
  */
+@RequiredArgsConstructor
 public class GetToSaveRetornaDTOOriginalRule implements BusinessRule<ServiceExecutionContext<?, ?>> {
 
     private final Translator translator;
-
-    public GetToSaveRetornaDTOOriginalRule(Translator translator) {
-        this.translator = translator;
-    }
 
     @Override
     public String getCode() {

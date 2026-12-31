@@ -7,6 +7,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.TreeMap;
 import java.util.stream.Collectors;
+import lombok.extern.slf4j.Slf4j;
 
 /**
  * Implementação padrão de um view model para página de configurações.
@@ -17,9 +18,9 @@ import java.util.stream.Collectors;
  * @param <T> Tipo da configuração
  * @author Israel Araújo
  */
+@Slf4j
 public abstract class ConfigurationPageViewModel<T extends ConfiguracaoSistemaDTO<?>>
     extends FormViewModel<ArrayList<T>> {
-    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(ConfigurationPageViewModel.class);
 
 
     /**

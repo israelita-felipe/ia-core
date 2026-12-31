@@ -7,6 +7,7 @@ import com.ia.core.service.dto.request.SearchRequestDTO;
 import java.util.Collection;
 import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Component;
+import lombok.RequiredArgsConstructor;
 
 /**
  * Adapter de entrada Feign para o {@link OntologiaUseCase}.
@@ -17,16 +18,10 @@ import org.springframework.stereotype.Component;
  * @see OntologiaClient
  */
 @Component
+@RequiredArgsConstructor
 public class OntologiaUseCaseFeignAdapter implements OntologiaUseCase, ValidationUseCase<OntologiaDTO> {
 
   private final OntologiaClient client;
-
-  /**
-   * @param client cliente Feign de ontologias
-   */
-  public OntologiaUseCaseFeignAdapter(OntologiaClient client) {
-    this.client = client;
-  }
 
   @Override
   public OntologiaDTO save(OntologiaDTO toSave) {

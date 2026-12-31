@@ -10,6 +10,7 @@ import org.quartz.SchedulerException;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
+import lombok.RequiredArgsConstructor;
 
 /**
  * Adapter de entrada Feign para o {@link QuartzJobUseCase}.
@@ -19,16 +20,10 @@ import java.util.List;
  * @see QuartzJobUseCase
  */
 @Component
+@RequiredArgsConstructor
 public class QuartzJobUseCaseFeignAdapter implements QuartzJobUseCase, ValidationUseCase<QuartzJobDTO> {
 
   private final QuartzJobClient client;
-
-  /**
-   * @param client cliente Feign de jobs do Quartz
-   */
-  public QuartzJobUseCaseFeignAdapter(QuartzJobClient client) {
-    this.client = client;
-  }
 
   @Override
   public List<QuartzJobDTO> findAllJobs() {

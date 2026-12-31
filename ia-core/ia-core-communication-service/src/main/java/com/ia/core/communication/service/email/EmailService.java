@@ -18,6 +18,7 @@ import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.stereotype.Component;
 
 import java.util.Objects;
+import lombok.extern.slf4j.Slf4j;
 
 /**
  * Serviço para envio de e-mails.
@@ -39,9 +40,9 @@ import java.util.Objects;
  */
 @RequiredArgsConstructor
 @Component
+@Slf4j
 public class EmailService
   implements MensagemProvider {
-    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(EmailService.class);
 
 
   private final JavaMailSender mailSender;

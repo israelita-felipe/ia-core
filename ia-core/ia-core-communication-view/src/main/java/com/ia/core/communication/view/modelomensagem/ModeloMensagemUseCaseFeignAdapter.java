@@ -8,6 +8,7 @@ import com.ia.core.communication.service.model.modelomensagem.dto.ModeloMensagem
 import com.ia.core.service.dto.request.SearchRequestDTO;
 import org.springframework.data.domain.Page;
 import java.util.Map;
+import lombok.RequiredArgsConstructor;
 
 /**
  * Adapter de entrada Feign para o {@link ModeloMensagemUseCase}.
@@ -17,16 +18,10 @@ import java.util.Map;
  * @see ModeloMensagemUseCase
  */
 @Component
+@RequiredArgsConstructor
 public class ModeloMensagemUseCaseFeignAdapter implements ModeloMensagemUseCase, ValidationUseCase<ModeloMensagemDTO> {
 
   private final ModeloMensagemClient client;
-
-  /**
-   * @param client cliente Feign
-   */
-  public ModeloMensagemUseCaseFeignAdapter(ModeloMensagemClient client) {
-    this.client = client;
-  }
 
   @Override
   public ModeloMensagemDTO save(ModeloMensagemDTO toSave) {

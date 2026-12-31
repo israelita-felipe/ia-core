@@ -9,6 +9,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Component;
 
 import java.util.Collection;
+import lombok.RequiredArgsConstructor;
 
 /**
  * Adapter de entrada Feign para o {@link PrivilegeUseCase}.
@@ -21,16 +22,10 @@ import java.util.Collection;
  * @see PrivilegeUseCase
  */
 @Component
+@RequiredArgsConstructor
 public class PrivilegeUseCaseFeignAdapter implements PrivilegeUseCase, ValidationUseCase<PrivilegeDTO> {
 
   private final PrivilegeClient client;
-
-  /**
-   * @param client cliente Feign
-   */
-  public PrivilegeUseCaseFeignAdapter(PrivilegeClient client) {
-    this.client = client;
-  }
 
   @Override
   public PrivilegeDTO save(PrivilegeDTO toSave) {

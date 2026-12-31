@@ -8,6 +8,7 @@ import org.springframework.data.domain.Page;
 
 import java.util.List;
 import java.util.Optional;
+import lombok.RequiredArgsConstructor;
 
 /**
  * Adaptador JPA para FlywayExecutionRepositoryPort.
@@ -32,6 +33,7 @@ import java.util.Optional;
  * @author Israel Araújo
  * @since 1.0.0
  */
+@RequiredArgsConstructor
 public class FlywayExecutionJpaRepositoryAdapter<T extends FlywayExecution>
     implements FlywayExecutionRepositoryPort {
 
@@ -39,15 +41,6 @@ public class FlywayExecutionJpaRepositoryAdapter<T extends FlywayExecution>
      * Repositório JPA da entidade de execução de migração.
      */
     private final FlywayExecutionRepository<T> jpaRepository;
-
-    /**
-     * Cria o adaptador associando o repositório JPA que atende a porta de persistência.
-     *
-     * @param jpaRepository repositório JPA da entidade
-     */
-    public FlywayExecutionJpaRepositoryAdapter(FlywayExecutionRepository<T> jpaRepository) {
-        this.jpaRepository = jpaRepository;
-    }
 
     @Override
     public List<FlywayExecution> findAll() {

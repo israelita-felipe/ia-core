@@ -9,6 +9,7 @@ import com.ia.core.service.validators.Severity;
 import com.ia.core.service.validators.ValidationError;
 import com.ia.core.service.validators.ValidationResult;
 import lombok.Getter;
+import lombok.RequiredArgsConstructor;
 
 /**
  * Regra de negócio: Provider e ApiType informados juntos.
@@ -24,14 +25,11 @@ import lombok.Getter;
  * @since 1.0.0
  */
 @ValidatorScope
+@RequiredArgsConstructor
 public class AgenteProviderApiTypeJuntosAcpRule implements BusinessRule<AgenteDTO> {
 
     @Getter
     private final Translator translator;
-
-    public AgenteProviderApiTypeJuntosAcpRule(Translator translator) {
-        this.translator = translator;
-    }
 
     @Override
     public String getCode() {

@@ -2,11 +2,11 @@ package com.ia.core.security.service.lgpd;
 
 import com.ia.core.security.service.lgpd.spi.SubjectDataProvider;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
 import java.util.List;
 import com.ia.core.security.service.lgpd.port.LgpdForgettablePayloadRepositoryPort;
+import com.ia.core.service.annotations.TransactionalReadOnly;
 
 /**
  * Serviço para atendimento de solicitações de acesso do titular (Artigo 18, inciso II)
@@ -37,7 +37,7 @@ public class LgpdAccessService {
    * @param dataSubjectId identificador do titular
    * @return dossiê de dados pessoais do titular
    */
-  @Transactional(readOnly = true)
+  @TransactionalReadOnly
   public SubjectDataDossier requestAccess(String dataSubjectId) {
     SubjectDataDossier dossier = new SubjectDataDossier(dataSubjectId);
 
@@ -61,7 +61,7 @@ public class LgpdAccessService {
    * @param dataSubjectId identificador do titular
    * @return dados em formato portável
    */
-  @Transactional(readOnly = true)
+  @TransactionalReadOnly
   public String requestPortability(String dataSubjectId) {
     SubjectDataDossier dossier = requestAccess(dataSubjectId);
     return dossier.toJson();

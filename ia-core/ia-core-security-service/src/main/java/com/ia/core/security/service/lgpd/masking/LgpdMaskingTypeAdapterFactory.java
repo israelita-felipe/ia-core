@@ -23,6 +23,8 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.util.List;
+import lombok.RequiredArgsConstructor;
+import lombok.AccessLevel;
 
 /**
  * Fábrica de {@link TypeAdapter} do Gson que mascara campos anotados com
@@ -90,15 +92,11 @@ public final class LgpdMaskingTypeAdapterFactory implements TypeAdapterFactory {
      *
      * @param <T> tipo serializado
      */
+    @RequiredArgsConstructor(access = AccessLevel.PRIVATE)
     private static final class LgpdMaskingTypeAdapter<T> extends TypeAdapter<T> {
 
         private final TypeAdapter<T> delegate;
         private final List<MaskedField> maskedFields;
-
-        private LgpdMaskingTypeAdapter(TypeAdapter<T> delegate, List<MaskedField> maskedFields) {
-            this.delegate = delegate;
-            this.maskedFields = maskedFields;
-        }
 
         @Override
         public void write(JsonWriter out, T value) throws IOException {

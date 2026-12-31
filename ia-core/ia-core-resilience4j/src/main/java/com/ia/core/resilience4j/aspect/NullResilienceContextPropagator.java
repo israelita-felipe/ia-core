@@ -1,5 +1,7 @@
 package com.ia.core.resilience4j.aspect;
 
+import lombok.extern.slf4j.Slf4j;
+
 
 /**
  * Implementação padrão de {@link ResilienceAspect.ResilienceAspectContext}.
@@ -42,9 +44,8 @@ package com.ia.core.resilience4j.aspect;
  * @author Israel Araújo
  * @since 1.0.0
  */
+@Slf4j
 public class NullResilienceContextPropagator implements ResilienceAspect.ResilienceAspectContext {
-
-    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(NullResilienceContextPropagator.class);
 
     /**
      * Returns null as no context is captured.

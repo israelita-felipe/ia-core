@@ -5,6 +5,7 @@ import org.springframework.context.event.EventListener;
 import org.springframework.stereotype.Component;
 
 import java.time.Instant;
+import lombok.RequiredArgsConstructor;
 
 /**
  * Listener que persiste o registro de {@link com.ia.core.security.model.jwt.JwtTokenRecord}
@@ -20,13 +21,10 @@ import java.time.Instant;
  * @see JwtTokenRegistry
  */
 @Component
+@RequiredArgsConstructor
 public class TokenIssuedEventListener {
 
     private final JwtTokenRegistry registry;
-
-    public TokenIssuedEventListener(JwtTokenRegistry registry) {
-        this.registry = registry;
-    }
 
     /**
      * Persiste o registro do token emitido na mesma transação da emissão.

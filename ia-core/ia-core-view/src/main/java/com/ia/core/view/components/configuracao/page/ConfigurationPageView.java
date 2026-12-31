@@ -13,6 +13,7 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import lombok.extern.slf4j.Slf4j;
 
 /**
  * Página principal de configurações do sistema.
@@ -25,8 +26,8 @@ import java.util.Map;
  * @author Israel Araújo
  * @since 1.0.0
  */
+@Slf4j
 public abstract class ConfigurationPageView<T extends ConfiguracaoSistemaDTO<?>> extends FormView<ArrayList<T>> {
-    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(ConfigurationPageView.class);
 
     /**
      * Rota padrão

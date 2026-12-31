@@ -10,6 +10,7 @@ import org.springframework.stereotype.Component;
 
 import java.time.Duration;
 import java.util.function.Supplier;
+import lombok.extern.slf4j.Slf4j;
 
 /**
  * Handles rate limiter strategy configuration and execution.
@@ -30,8 +31,8 @@ import java.util.function.Supplier;
  * @since 1.0.0
  */
 @Component
+@Slf4j
 public class RateLimiterStrategyHandler extends AbstractResilienceStrategyHandler<RateLimiter> {
-    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(RateLimiterStrategyHandler.class);
 
 
     /**

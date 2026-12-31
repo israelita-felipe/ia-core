@@ -11,6 +11,7 @@ import org.springframework.scheduling.quartz.SpringBeanJobFactory;
 import org.springframework.stereotype.Component;
 
 import java.util.function.Consumer;
+import lombok.extern.slf4j.Slf4j;
 
 /**
  * Fábrica de jobs do Spring Bean com injeção de dependências.
@@ -25,10 +26,10 @@ import java.util.function.Consumer;
  * @since 1.0
  */
 @Component
+@Slf4j
 public class CoreSpringBeanJobFactory
     extends SpringBeanJobFactory
     implements ApplicationContextAware {
-    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(CoreSpringBeanJobFactory.class);
 
 
     /**

@@ -10,6 +10,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.ai.tool.annotation.Tool;
 import org.springframework.ai.tool.annotation.ToolParam;
 import org.springframework.stereotype.Component;
+import lombok.extern.slf4j.Slf4j;
 
 /**
  * Serviço para envio de mensagens SMS.
@@ -29,9 +30,9 @@ import org.springframework.stereotype.Component;
  */
 @RequiredArgsConstructor
 @Component
+@Slf4j
 public class SmsService
   implements MensagemProvider {
-    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(SmsService.class);
 
 
   private final CommunicationConfigurationProvider communicationConfigurationProvider;

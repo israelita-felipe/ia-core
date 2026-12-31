@@ -24,6 +24,7 @@ import com.ia.core.service.exception.ServiceException;
 import com.ia.core.service.mapper.Mapper;
 import com.ia.core.service.mapper.SearchRequestMapper;
 import com.ia.core.service.translator.Translator;
+import com.ia.core.service.annotations.TransactionalWrite;
 import lombok.Getter;
 import org.flywaydb.core.api.output.MigrateResult;
 import org.springframework.ai.tool.annotation.Tool;
@@ -217,6 +218,7 @@ public abstract class AbstractFlywayExecutionService<T extends FlywayExecution, 
     // =========================================================================
 
     @Override
+    @TransactionalWrite
     @Tool(description = "Executa todas as migrações pendentes do Flyway no banco de dados. " +
         "Aplica todas as migrations ainda não executadas e retorna o resultado " +
         "com sucesso/erro e a quantidade de migrations aplicadas. " +
@@ -298,6 +300,7 @@ public abstract class AbstractFlywayExecutionService<T extends FlywayExecution, 
     }
 
     @Override
+    @TransactionalWrite
     @Tool(description = "Limpa todos os objetos gerenciados pelo Flyway do schema. " +
         "Remove tabelas, views, procedimentos e outros objetos gerenciados. " +
         "<strong>Operacao perigosa e nao reversivel!</strong> " +

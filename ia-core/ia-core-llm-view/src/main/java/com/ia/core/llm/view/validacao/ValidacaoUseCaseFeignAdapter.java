@@ -7,6 +7,7 @@ import com.ia.core.service.dto.request.SearchRequestDTO;
 import java.util.Collection;
 import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Component;
+import lombok.RequiredArgsConstructor;
 
 /**
  * Adapter de entrada Feign para o {@link ValidacaoUseCase}.
@@ -17,16 +18,10 @@ import org.springframework.stereotype.Component;
  * @see ValidacaoClient
  */
 @Component
+@RequiredArgsConstructor
 public class ValidacaoUseCaseFeignAdapter implements ValidacaoUseCase, ValidationUseCase<ResultadoValidacaoDTO> {
 
   private final ValidacaoClient client;
-
-  /**
-   * @param client cliente Feign de validação
-   */
-  public ValidacaoUseCaseFeignAdapter(ValidacaoClient client) {
-    this.client = client;
-  }
 
   @Override
   public ResultadoValidacaoDTO save(ResultadoValidacaoDTO toSave) {

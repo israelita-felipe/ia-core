@@ -9,6 +9,7 @@ import org.springframework.stereotype.Component;
 
 import java.util.List;
 import java.util.Optional;
+import lombok.RequiredArgsConstructor;
 
 /**
  * Adaptador JPA para {@link PeriodicidadeRepositoryPort}.
@@ -21,13 +22,10 @@ import java.util.Optional;
  */
 @ConditionalOnClass(JpaRepository.class)
 @Component
+@RequiredArgsConstructor
 public class PeriodicidadeJpaRepositoryAdapter implements PeriodicidadeRepositoryPort {
 
     private final PeriodicidadeRepository jpaRepository;
-
-    public PeriodicidadeJpaRepositoryAdapter(PeriodicidadeRepository jpaRepository) {
-        this.jpaRepository = jpaRepository;
-    }
 
     @Override
     public List<Periodicidade> findAll() {

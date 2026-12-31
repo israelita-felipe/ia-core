@@ -20,6 +20,7 @@ import org.springframework.stereotype.Component;
 import java.time.Duration;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
+import lombok.extern.slf4j.Slf4j;
 
 /**
  * Registro centralizado de instâncias Resilience4j.
@@ -40,8 +41,8 @@ import java.util.concurrent.ConcurrentHashMap;
  */
 @Component
 @RequiredArgsConstructor
+@Slf4j
 public class ResilienceRegistry {
-    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(ResilienceRegistry.class);
 
 
     private final ResilienceProperties properties;

@@ -7,6 +7,7 @@ import com.ia.core.service.dto.request.SearchRequestDTO;
 import java.util.Collection;
 import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Component;
+import lombok.RequiredArgsConstructor;
 
 /**
  * Adapter de entrada Feign para o {@link RoleUseCase}.
@@ -19,16 +20,10 @@ import org.springframework.stereotype.Component;
  * @see RoleUseCase
  */
 @Component
+@RequiredArgsConstructor
 public class RoleUseCaseFeignAdapter implements RoleUseCase, ValidationUseCase<RoleDTO> {
 
   private final RoleClient client;
-
-  /**
-   * @param client cliente Feign
-   */
-  public RoleUseCaseFeignAdapter(RoleClient client) {
-    this.client = client;
-  }
 
   @Override
   public RoleDTO save(RoleDTO toSave) {

@@ -3,9 +3,9 @@ package com.ia.core.security.service.jwt;
 import com.github.benmanes.caffeine.cache.Cache;
 import com.ia.core.security.model.jwt.JwtTokenRecord;
 import com.ia.core.security.model.jwt.JwtTokenStatus;
+import com.ia.core.service.annotations.TransactionalReadOnly;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
 import java.time.Instant;
 import java.util.Optional;
@@ -53,7 +53,7 @@ public class JwtTokenValidationService {
      * @param tipoEsperado  tipo esperado ({@link #TIPO_ACCESS} ou {@link #TIPO_REFRESH})
      * @return {@code true} se o token estiver ativo, não expirado e do tipo esperado
      */
-    @Transactional(readOnly = true)
+    @TransactionalReadOnly
     public boolean isValid(String jti, String tipoEsperado) {
         if (jti == null || jti.isBlank() || tipoEsperado == null || tipoEsperado.isBlank()) {
             return false;

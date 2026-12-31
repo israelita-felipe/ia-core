@@ -2,11 +2,10 @@ package com.ia.core.security.view.authentication;
 
 import com.ia.core.security.model.authentication.AuthenticationRequest;
 import com.ia.core.view.feign.RefreshTokenHandler;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.ObjectProvider;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
+import lombok.extern.slf4j.Slf4j;
+import lombok.RequiredArgsConstructor;
 
 /**
  * Implementação de {@link RefreshTokenHandler} que usa o
@@ -27,21 +26,11 @@ import org.springframework.stereotype.Component;
  * @see RefreshTokenHandler
  */
 @Component
+@Slf4j
+@RequiredArgsConstructor
 public class SecurityRefreshTokenHandler implements RefreshTokenHandler {
 
-    private static final Logger log = LoggerFactory.getLogger(SecurityRefreshTokenHandler.class);
-
     private final ObjectProvider<AuthenticationDetails> authenticationDetailsProvider;
-
-    /**
-     * Constrói o handler com um provedor de detalhes de autenticação corrente.
-     *
-     * @param authenticationDetailsProvider provedor de detalhes da autenticação corrente
-     */
-    @Autowired
-    public SecurityRefreshTokenHandler(ObjectProvider<AuthenticationDetails> authenticationDetailsProvider) {
-        this.authenticationDetailsProvider = authenticationDetailsProvider;
-    }
 
     /**
      * Realiza o refresh do access token usando o refresh token real do request

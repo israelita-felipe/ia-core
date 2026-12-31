@@ -3,8 +3,9 @@ package com.ia.core.security.service.jwt;
 import com.ia.core.security.model.jwt.JwtTokenRecord;
 import com.ia.core.security.model.jwt.JwtTokenStatus;
 import com.ia.core.security.service.jwt.port.JwtTokenRecordRepositoryPort;
+import com.ia.core.service.annotations.TransactionalReadOnly;
+import com.ia.core.service.annotations.TransactionalWrite;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
 import java.time.Instant;
 import java.util.List;
@@ -35,7 +36,7 @@ public class JwtTokenRegistryService implements JwtTokenRegistry {
     }
 
     @Override
-    @Transactional
+    @TransactionalWrite
     public JwtTokenRecord register(String jti, String sub, String clientId, String tipo,
                                    Instant issuedAt, Instant expiresAt, String scopes,
                                    String tokenHash, String metadata) {
@@ -55,19 +56,19 @@ public class JwtTokenRegistryService implements JwtTokenRegistry {
     }
 
     @Override
-    @Transactional(readOnly = true)
+    @TransactionalReadOnly
     public Optional<JwtTokenRecord> findByJti(String jti) {
         return repository.findByJti(jti);
     }
 
     @Override
-    @Transactional(readOnly = true)
+    @TransactionalReadOnly
     public List<JwtTokenRecord> findBySub(String sub) {
         return repository.findBySub(sub);
     }
 
     @Override
-    @Transactional
+    @TransactionalWrite
     public boolean revokeByJti(String jti, String reason, String by) {
         Optional<JwtTokenRecord> optional = repository.findByJti(jti);
         if (optional.isEmpty()) {
@@ -82,7 +83,7 @@ public class JwtTokenRegistryService implements JwtTokenRegistry {
     }
 
     @Override
-    @Transactional
+    @TransactionalWrite
     public int revokeBySub(String sub, String reason, String by) {
         List<JwtTokenRecord> records = repository.findBySubAndStatus(sub, JwtTokenStatus.ACTIVE);
         int revogados = 0;
@@ -94,7 +95,7 @@ public class JwtTokenRegistryService implements JwtTokenRegistry {
     }
 
     @Override
-    @Transactional
+    @TransactionalWrite
     public int revokeByClientId(String clientId, String reason, String by) {
         List<JwtTokenRecord> records = repository.findByClientId(clientId);
         int revogados = 0;
@@ -108,7 +109,7 @@ public class JwtTokenRegistryService implements JwtTokenRegistry {
     }
 
     @Override
-    @Transactional
+    @TransactionalWrite
     public int revokeByScope(String scope, String reason, String by) {
         List<JwtTokenRecord> records = repository.findByStatus(JwtTokenStatus.ACTIVE);
         int revogados = 0;
@@ -122,7 +123,7 @@ public class JwtTokenRegistryService implements JwtTokenRegistry {
     }
 
     @Override
-    @Transactional
+    @TransactionalWrite
     public boolean updateStatus(String jti, JwtTokenStatus status) {
         Optional<JwtTokenRecord> optional = repository.findByJti(jti);
         if (optional.isEmpty()) {
@@ -135,7 +136,7 @@ public class JwtTokenRegistryService implements JwtTokenRegistry {
     }
 
     @Override
-    @Transactional
+    @TransactionalWrite
     public int expireTokensBefore(Instant before) {
         List<JwtTokenRecord> expirados = repository.findByExpBefore(before);
         int expiradosCount = 0;
@@ -153,7 +154,7 @@ public class JwtTokenRegistryService implements JwtTokenRegistry {
     }
 
     @Override
-    @Transactional
+    @TransactionalWrite
     public boolean updateExpiration(String jti, Instant newExp) {
         Optional<JwtTokenRecord> optional = repository.findByJti(jti);
         if (optional.isEmpty()) {

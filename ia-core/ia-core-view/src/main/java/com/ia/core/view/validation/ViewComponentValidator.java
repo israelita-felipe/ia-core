@@ -9,6 +9,7 @@ import java.util.List;
 import java.util.Set;
 import java.util.regex.Pattern;
 import java.util.stream.Stream;
+import lombok.RequiredArgsConstructor;
 
 /**
  * Validador de padronização de componentes de view.
@@ -36,6 +37,7 @@ import java.util.stream.Stream;
  * @author Israel Araújo
  * @since 1.0.0
  */
+@RequiredArgsConstructor
 public class ViewComponentValidator {
 
     private static final Pattern ROUTE_ANNOTATION = Pattern.compile("@Route\\s*\\(");
@@ -44,15 +46,6 @@ public class ViewComponentValidator {
     private final List<ComponentIssue> issues = new ArrayList<>();
     private final Set<String> reported = new HashSet<>();
     private final Path viewsRoot;
-
-    /**
-     * Cria um validador para um diretório raiz de views.
-     *
-     * @param viewsRoot diretório raiz contendo os fontes de view
-     */
-    public ViewComponentValidator(Path viewsRoot) {
-        this.viewsRoot = viewsRoot;
-    }
 
     /**
      * Valida todos os arquivos .java sob o diretório raiz.

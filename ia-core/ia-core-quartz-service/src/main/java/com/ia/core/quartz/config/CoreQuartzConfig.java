@@ -5,6 +5,7 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.scheduling.quartz.SchedulerFactoryBean;
 
 import javax.sql.DataSource;
+import lombok.extern.slf4j.Slf4j;
 
 /**
  * Configuração principal do Quartz Scheduler para a aplicação.
@@ -23,8 +24,8 @@ import javax.sql.DataSource;
  * @see CoreSpringBeanJobFactory
  * @since 1.0.0
  */
+@Slf4j
 public class CoreQuartzConfig {
-    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(CoreQuartzConfig.class);
 
 
     /**

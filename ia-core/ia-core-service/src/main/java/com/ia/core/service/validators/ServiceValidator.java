@@ -9,6 +9,7 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import lombok.extern.slf4j.Slf4j;
 
 /**
  * Classe que representa a validação de service.
@@ -18,9 +19,9 @@ import java.util.Set;
  *
  * @since 1.0
  */
+@Slf4j
 public abstract class ServiceValidator<T extends Serializable>
   implements IServiceValidator<T> {
-    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(ServiceValidator.class);
 
   /** Conjunto de serviços que possuem validação */
   @Getter

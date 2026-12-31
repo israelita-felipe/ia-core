@@ -1,6 +1,7 @@
 package com.ia.core.security.service.authentication.event;
 
 import java.time.Instant;
+import lombok.Getter;
 
 /**
  * Evento de domínio emitido quando um token JWT é rotacionado (substituído por
@@ -11,6 +12,7 @@ import java.time.Instant;
  * @since 1.0.0
  * @see JwtTokenRotationService
  */
+@Getter
 public class TokenRotatedEvent extends org.springframework.context.ApplicationEvent {
 
     private static final long serialVersionUID = 1L;
@@ -36,38 +38,6 @@ public class TokenRotatedEvent extends org.springframework.context.ApplicationEv
         this.oldExpiresAt = oldExpiresAt;
         this.newExpiresAt = newExpiresAt;
         this.rotatedAt = rotatedAt;
-    }
-
-    public String getOldJti() {
-        return oldJti;
-    }
-
-    public String getNewJti() {
-        return newJti;
-    }
-
-    public String getSub() {
-        return sub;
-    }
-
-    public String getTipo() {
-        return tipo;
-    }
-
-    public String getReason() {
-        return reason;
-    }
-
-    public Instant getOldExpiresAt() {
-        return oldExpiresAt;
-    }
-
-    public Instant getNewExpiresAt() {
-        return newExpiresAt;
-    }
-
-    public Instant getRotatedAt() {
-        return rotatedAt;
     }
 
     @Override

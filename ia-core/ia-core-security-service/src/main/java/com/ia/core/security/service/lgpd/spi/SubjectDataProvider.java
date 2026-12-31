@@ -1,5 +1,8 @@
 package com.ia.core.security.service.lgpd.spi;
 
+import lombok.Getter;
+import lombok.RequiredArgsConstructor;
+
 /**
  * Interface de ponto de extensão para provedor de dados do titular.
  * <p>
@@ -40,37 +43,12 @@ public interface SubjectDataProvider {
   /**
    * Dados pessoais do titular coletados por um provedor.
    */
+  @Getter
+  @RequiredArgsConstructor
   class SubjectData {
     private final String dataSubjectId;
     private final String entityName;
     private final Object data;
-
-    public SubjectData(String dataSubjectId, String entityName, Object data) {
-      this.dataSubjectId = dataSubjectId;
-      this.entityName = entityName;
-      this.data = data;
-    }
-
-    /**
-     * @return identificador do titular
-     */
-    public String getDataSubjectId() {
-      return dataSubjectId;
-    }
-
-    /**
-     * @return nome da entidade de origem dos dados
-     */
-    public String getEntityName() {
-      return entityName;
-    }
-
-    /**
-     * @return dados pessoais coletados
-     */
-    public Object getData() {
-      return data;
-    }
   }
 
   /**

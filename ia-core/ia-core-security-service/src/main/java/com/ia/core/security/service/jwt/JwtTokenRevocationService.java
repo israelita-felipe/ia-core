@@ -1,9 +1,9 @@
 package com.ia.core.security.service.jwt;
 
 import com.ia.core.security.service.authentication.event.TokenRevokedEvent;
+import com.ia.core.service.annotations.TransactionalWrite;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
 import java.time.Instant;
 import java.util.List;
@@ -40,7 +40,7 @@ public class JwtTokenRevocationService {
      * @param by     quem revogou
      * @return {@code true} se revogou, {@code false} se não encontrado ou já revogado/expirado
      */
-    @Transactional
+    @TransactionalWrite
     public boolean revokeByJti(String jti, String reason, String by) {
         if (!registry.revokeByJti(jti, reason, by)) {
             return false;
@@ -57,7 +57,7 @@ public class JwtTokenRevocationService {
      * @param by     quem revogou
      * @return quantidade de tokens revogados
      */
-    @Transactional
+    @TransactionalWrite
     public int revokeBySub(String sub, String reason, String by) {
         int revogados = registry.revokeBySub(sub, reason, by);
         if (revogados > 0 && eventPublisher != null) {

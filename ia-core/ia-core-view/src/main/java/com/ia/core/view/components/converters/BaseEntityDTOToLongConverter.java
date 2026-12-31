@@ -5,6 +5,7 @@ import com.ia.core.view.manager.FindBaseManager;
 import com.vaadin.flow.data.binder.Result;
 import com.vaadin.flow.data.binder.ValueContext;
 import com.vaadin.flow.data.converter.Converter;
+import lombok.RequiredArgsConstructor;
 
 
 /**
@@ -16,18 +17,11 @@ import com.vaadin.flow.data.converter.Converter;
  * @since 1.0
  */
 
+@RequiredArgsConstructor
 public class BaseEntityDTOToLongConverter<T extends BaseEntityDTO<?>>
   implements Converter<T, Long> {
 
   private final FindBaseManager<T> finder;
-
-  /**
-   * @param finder
-   */
-  public BaseEntityDTOToLongConverter(FindBaseManager<T> finder) {
-    super();
-    this.finder = finder;
-  }
 
   @Override
   public Result<Long> convertToModel(T value, ValueContext context) {

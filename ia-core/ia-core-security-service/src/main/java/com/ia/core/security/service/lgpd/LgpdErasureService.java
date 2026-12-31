@@ -6,11 +6,11 @@ import com.ia.core.security.model.lgpd.LgpdForgettablePayload.ProcessingStatus;
 import com.ia.core.security.service.lgpd.spi.ErasureHandler;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
 import java.util.List;
 import com.ia.core.security.service.lgpd.port.LgpdForgettablePayloadRepositoryPort;
+import com.ia.core.service.annotations.TransactionalWrite;
 
 /**
  * Serviço para eliminação, anonimização e bloqueio de dados pessoais conforme
@@ -44,7 +44,7 @@ public class LgpdErasureService {
    * @param legalReason   motivo legal para a eliminação
    * @return resultado da eliminação
    */
-  @Transactional
+  @TransactionalWrite
   public ErasureResult erase(String dataSubjectId, ErasureStrategy strategy, String legalReason) {
     LgpdForgettablePayload payload = LgpdForgettablePayload.builder()
         .dataSubjectId(dataSubjectId)
@@ -84,7 +84,7 @@ public class LgpdErasureService {
    * Verifica dados que atingiram o período de retenção e executa eliminação.
    */
   @Scheduled(cron = "0 0 2 * * *") // Diariamente às 02:00
-  @Transactional
+  @TransactionalWrite
   public void executeRetentionPolicies() {
     // Implementação futura: verificar dados com retenção expirada
     // e executar eliminação conforme @LgpdRetention

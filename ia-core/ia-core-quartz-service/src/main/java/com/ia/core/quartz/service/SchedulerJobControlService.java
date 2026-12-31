@@ -37,6 +37,7 @@ import java.util.Objects;
 import java.util.Set;
 import java.util.function.Predicate;
 import java.util.stream.Collectors;
+import lombok.extern.slf4j.Slf4j;
 
 /**
  * Serviço para controle de jobs no scheduler Quartz.
@@ -49,8 +50,8 @@ import java.util.stream.Collectors;
  */
 @Service
 @RequiredArgsConstructor
+@Slf4j
 public class SchedulerJobControlService implements QuartzJobUseCase {
-    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(SchedulerJobControlService.class);
 
 
   private final SchedulerConfigServiceConfig config;

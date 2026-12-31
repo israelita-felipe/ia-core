@@ -22,6 +22,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
+import lombok.extern.slf4j.Slf4j;
 
 /**
  * Estratégia de migração Flyway multi-módulo.
@@ -47,8 +48,8 @@ import java.util.concurrent.ConcurrentHashMap;
  * @since 1.0.0
  */
 @RequiredArgsConstructor
+@Slf4j
 public class MultiFlywayMigrationStrategy implements FlywayMigrationStrategy {
-    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(MultiFlywayMigrationStrategy.class);
 
 
 

@@ -5,13 +5,14 @@ import com.ia.core.security.service.model.user.UserDTO;
 import com.ia.core.security.view.authentication.AuthenticationDetails;
 import com.ia.core.view.components.form.viewModel.FormViewModel;
 import java.util.function.Consumer;
+import lombok.extern.slf4j.Slf4j;
 
 /**
  * @author Israel Araújo
  */
+@Slf4j
 public abstract class LoginViewModel
   extends FormViewModel<AuthenticationRequest> {
-    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(LoginViewModel.class);
 
 
   /**

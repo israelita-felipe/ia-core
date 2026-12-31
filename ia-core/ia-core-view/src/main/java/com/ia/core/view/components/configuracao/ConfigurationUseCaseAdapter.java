@@ -7,6 +7,7 @@ import org.springframework.data.domain.Page;
 
 import java.util.Collection;
 import java.util.List;
+import lombok.RequiredArgsConstructor;
 
 /**
  * Adapter que implementa o {@link ConfigurationUseCase} delegando ao
@@ -16,17 +17,11 @@ import java.util.List;
  * @author Israel Araújo
  * @since 1.0.0
  */
+@RequiredArgsConstructor
 public class ConfigurationUseCaseAdapter<T extends ConfiguracaoSistemaDTO<?>>
   implements ConfigurationUseCase<T>, ValidationUseCase<T> {
 
   private final ConfigurationClient<T> client;
-
-  /**
-   * @param client cliente de configurações
-   */
-  public ConfigurationUseCaseAdapter(ConfigurationClient<T> client) {
-    this.client = client;
-  }
 
   @Override
   public T save(T toSave) {

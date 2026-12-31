@@ -10,6 +10,7 @@ import com.ia.core.communication.service.twitter.EstrategiaTwitterX;
 import com.ia.core.communication.service.whatsapp.EstrategiaWhatsApp;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
+import lombok.extern.slf4j.Slf4j;
 
 /**
  * Fábrica de estratégias de envio por canal.
@@ -19,8 +20,8 @@ import org.springframework.stereotype.Component;
  */
 @RequiredArgsConstructor
 @Component
+@Slf4j
 public class EstrategiaEnvioFactory {
-    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(EstrategiaEnvioFactory.class);
 
 
   /** Estratégia de envio para WhatsApp */

@@ -8,6 +8,7 @@ import com.ia.core.service.dto.request.SearchRequestDTO;
 import java.util.Collection;
 import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Component;
+import lombok.RequiredArgsConstructor;
 
 /**
  * Adapter de entrada Feign para o {@link ConstrucaoUseCase}.
@@ -18,16 +19,10 @@ import org.springframework.stereotype.Component;
  * @see ConstrucaoClient
  */
 @Component
+@RequiredArgsConstructor
 public class ConstrucaoUseCaseFeignAdapter implements ConstrucaoUseCase, ValidationUseCase<ResultadoConstrucaoOntologiaDTO> {
 
   private final ConstrucaoClient client;
-
-  /**
-   * @param client cliente Feign de construção
-   */
-  public ConstrucaoUseCaseFeignAdapter(ConstrucaoClient client) {
-    this.client = client;
-  }
 
   @Override
   public ResultadoConstrucaoOntologiaDTO iniciar(RequisicaoConstrucaoOntologiaDTO requisicao) {

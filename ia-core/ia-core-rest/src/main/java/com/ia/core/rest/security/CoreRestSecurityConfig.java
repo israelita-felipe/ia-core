@@ -38,6 +38,7 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 
 import java.util.Collections;
 import java.util.Map;
+import lombok.extern.slf4j.Slf4j;
 
 /**
  * Classe abstrata de configuração de segurança para APIs REST que utiliza
@@ -59,9 +60,9 @@ import java.util.Map;
  * @see AuthenticationManager
  * @see CoreAuthorizationManager
  */
+@Slf4j
 public abstract class CoreRestSecurityConfig
     extends CoreSecurityServiceConfiguration {
-    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(CoreRestSecurityConfig.class);
 
     private final JwtCoreManager jwtCoreManager;
 

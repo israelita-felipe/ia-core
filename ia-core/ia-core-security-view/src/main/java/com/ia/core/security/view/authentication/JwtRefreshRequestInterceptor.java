@@ -3,8 +3,8 @@ package com.ia.core.security.view.authentication;
 import feign.RequestInterceptor;
 import feign.RequestTemplate;
 import org.springframework.beans.factory.ObjectProvider;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
+import lombok.RequiredArgsConstructor;
 
 /**
  * Interceptor Feign que adiciona o token JWT de acesso (Bearer) às requisições
@@ -29,24 +29,13 @@ import org.springframework.stereotype.Component;
  * @see SecurityTokenExpiredHandler
  */
 @Component
+@RequiredArgsConstructor
 public class JwtRefreshRequestInterceptor implements RequestInterceptor {
 
     private static final String AUTHORIZATION_HEADER = "Authorization";
     private static final String BEARER_PREFIX = "Bearer ";
 
     private final ObjectProvider<AuthenticationDetails> authenticationDetailsProvider;
-
-    /**
-     * Constrói o interceptor com um provedor de detalhes de autenticação corrente.
-     * O uso de {@link ObjectProvider} permite injeção lazy de um bean com escopo
-     * de sessão Vaadin a partir de um bean singleton.
-     *
-     * @param authenticationDetailsProvider provedor de detalhes da autenticação corrente
-     */
-    @Autowired
-    public JwtRefreshRequestInterceptor(ObjectProvider<AuthenticationDetails> authenticationDetailsProvider) {
-        this.authenticationDetailsProvider = authenticationDetailsProvider;
-    }
 
     /**
      * Adiciona o cabeçalho Authorization com o token JWT Bearer à requisição Feign,

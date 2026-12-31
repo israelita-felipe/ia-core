@@ -7,10 +7,10 @@ description: |
 category: orchestration
 when_to_use: Ative para execução de testes em ambiente isolado (Testcontainers), execução de mutation testing, execução de testes de integração com banco de dados real.
 tools:
-  - Read
-  - Write
-  - Edit
-  - Bash
+  Read: true
+  Write: true
+  Edit: true
+  Bash: true
 schema_version: "1"
 protocol: agent
 readonly: false

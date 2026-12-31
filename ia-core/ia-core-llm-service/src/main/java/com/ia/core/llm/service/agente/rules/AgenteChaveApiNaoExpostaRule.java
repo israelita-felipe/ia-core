@@ -9,6 +9,7 @@ import com.ia.core.service.validators.Severity;
 import com.ia.core.service.validators.ValidationError;
 import com.ia.core.service.validators.ValidationResult;
 import lombok.Getter;
+import lombok.RequiredArgsConstructor;
 
 /**
  * Regra de negócio: Chave de API ACP não exposta (guardrail de governança).
@@ -28,14 +29,11 @@ import lombok.Getter;
  * @since 1.0.0
  */
 @ValidatorScope
+@RequiredArgsConstructor
 public class AgenteChaveApiNaoExpostaRule implements BusinessRule<AgenteDTO> {
 
     @Getter
     private final Translator translator;
-
-    public AgenteChaveApiNaoExpostaRule(Translator translator) {
-        this.translator = translator;
-    }
 
     @Override
     public String getCode() {

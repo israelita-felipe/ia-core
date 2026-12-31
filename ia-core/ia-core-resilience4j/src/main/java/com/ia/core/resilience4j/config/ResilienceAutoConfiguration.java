@@ -18,6 +18,7 @@ import org.springframework.boot.context.properties.EnableConfigurationProperties
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.EnableAspectJAutoProxy;
+import lombok.extern.slf4j.Slf4j;
 
 /**
  * Auto-configuration of the Resilience4j skill.
@@ -31,8 +32,8 @@ import org.springframework.context.annotation.EnableAspectJAutoProxy;
 @Configuration
 @EnableAspectJAutoProxy
 @EnableConfigurationProperties(ResilienceProperties.class)
+@Slf4j
 public class ResilienceAutoConfiguration {
-    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(ResilienceAutoConfiguration.class);
 
 
     /**

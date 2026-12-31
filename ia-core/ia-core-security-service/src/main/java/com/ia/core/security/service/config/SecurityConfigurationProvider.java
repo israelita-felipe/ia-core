@@ -15,6 +15,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Properties;
 import java.util.Set;
+import lombok.extern.slf4j.Slf4j;
 
 /**
  * Provider de configuração para o módulo Security.
@@ -27,8 +28,8 @@ import java.util.Set;
  */
 @Component
 @EnableConfigurationProperties(SecurityProperties.class)
+@Slf4j
 public class SecurityConfigurationProvider implements ConfigurationProvider {
-    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(SecurityConfigurationProvider.class);
 
 
     private static final Set<String> ALLOWED_CHAVES = Set.of(

@@ -14,13 +14,14 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.filter.OncePerRequestFilter;
 
 import java.io.IOException;
+import lombok.extern.slf4j.Slf4j;
 
 /**
  * @author Israel Araújo
  */
+@Slf4j
 public abstract class OncePerRequestAuthenticationFilter
   extends OncePerRequestFilter {
-    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(OncePerRequestAuthenticationFilter.class);
 
 
   private boolean enabled = true;

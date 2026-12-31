@@ -13,6 +13,7 @@ import org.springframework.stereotype.Component;
 
 import java.util.List;
 import java.util.Optional;
+import lombok.RequiredArgsConstructor;
 
 /**
  * Adapter de entrada Feign para o {@link AgenteUseCase}.
@@ -23,16 +24,10 @@ import java.util.Optional;
  * @see AgenteClient
  */
 @Component
+@RequiredArgsConstructor
 public class AgenteUseCaseFeignAdapter implements AgenteUseCase, ValidationUseCase<AgenteDTO> {
 
   private final AgenteClient client;
-
-  /**
-   * @param client cliente Feign de agentes
-   */
-  public AgenteUseCaseFeignAdapter(AgenteClient client) {
-    this.client = client;
-  }
 
   @Override
   public Optional<AgenteDTO> findByIdentificador(String identificador) {

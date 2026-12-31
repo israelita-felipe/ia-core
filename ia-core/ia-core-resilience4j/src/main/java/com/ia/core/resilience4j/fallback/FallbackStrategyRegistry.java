@@ -6,6 +6,7 @@ import org.springframework.stereotype.Component;
 import java.lang.reflect.Method;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
+import lombok.extern.slf4j.Slf4j;
 
 /**
  * Registro de estratégias de fallback por perfil de resiliência.
@@ -17,8 +18,8 @@ import java.util.concurrent.ConcurrentHashMap;
  * @since 1.0.0
  */
 @Component
+@Slf4j
 public class FallbackStrategyRegistry {
-    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(FallbackStrategyRegistry.class);
 
 
     private final Map<ResilienceProfile, FallbackStrategy> strategies = new ConcurrentHashMap<>();

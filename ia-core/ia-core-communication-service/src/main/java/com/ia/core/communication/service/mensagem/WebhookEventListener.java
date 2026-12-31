@@ -5,6 +5,8 @@ import org.springframework.stereotype.Component;
 
 import java.time.LocalDateTime;
 import com.ia.core.communication.service.mensagem.port.MensagemRepositoryPort;
+import lombok.extern.slf4j.Slf4j;
+import lombok.RequiredArgsConstructor;
 
 /**
  * Listener para eventos de mensagens.
@@ -24,15 +26,12 @@ import com.ia.core.communication.service.mensagem.port.MensagemRepositoryPort;
  * @since 1.0.0
  */
 @Component
+@Slf4j
+@RequiredArgsConstructor
 public class WebhookEventListener {
-    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(WebhookEventListener.class);
 
 
   private final MensagemRepositoryPort mensagemRepository;
-
-  public WebhookEventListener(MensagemRepositoryPort mensagemRepository) {
-    this.mensagemRepository = mensagemRepository;
-  }
 
   /**
    * Executa on mensagem enviada.

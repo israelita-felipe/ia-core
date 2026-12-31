@@ -3,6 +3,7 @@ package com.ia.core.security.model.authentication;
 import java.io.Serializable;
 import java.time.Instant;
 import java.util.Objects;
+import lombok.Getter;
 
 /**
  * Wrapper type-safe para tokens JWT.
@@ -22,6 +23,7 @@ import java.util.Objects;
  * @version 1.0.0
  * @since 1.0.0
  */
+@Getter
 public final class JwtToken implements Serializable {
     private static final long serialVersionUID = 1L;
 
@@ -85,33 +87,6 @@ public final class JwtToken implements Serializable {
         if (tokenValue == null || tokenValue.isBlank()) {
             throw new IllegalArgumentException("Token JWT não pode ser nulo ou vazio");
         }
-    }
-
-    /**
-     * Retorna o valor raw do token JWT.
-     *
-     * @return string do token
-     */
-    public String getValue() {
-        return value;
-    }
-
-    /**
-     * Retorna o momento de emissão do token.
-     *
-     * @return Instant de emissão
-     */
-    public Instant getIssuedAt() {
-        return issuedAt;
-    }
-
-    /**
-     * Retorna o momento de expiração do token.
-     *
-     * @return Instant de expiração
-     */
-    public Instant getExpiration() {
-        return expiration;
     }
 
     /**

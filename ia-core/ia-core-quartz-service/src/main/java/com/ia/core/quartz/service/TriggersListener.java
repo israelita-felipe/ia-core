@@ -4,6 +4,7 @@ import org.quartz.JobExecutionContext;
 import org.quartz.JobKey;
 import org.quartz.Trigger;
 import org.quartz.TriggerListener;
+import lombok.extern.slf4j.Slf4j;
 
 /**
  * Implementação de {@link org.quartz.TriggerListener} para monitoramento de triggers.
@@ -30,9 +31,9 @@ import org.quartz.TriggerListener;
  *
  * @since 1.0
  */
+@Slf4j
 public class TriggersListener
   implements TriggerListener {
-    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(TriggersListener.class);
 
 
   /**

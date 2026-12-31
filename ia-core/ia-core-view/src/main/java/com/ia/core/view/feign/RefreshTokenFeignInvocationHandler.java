@@ -11,6 +11,8 @@ import java.lang.reflect.InvocationHandler;
 import java.lang.reflect.Method;
 import java.util.Arrays;
 import java.util.Set;
+import lombok.extern.slf4j.Slf4j;
+import lombok.RequiredArgsConstructor;
 
 /**
  * InvocationHandler do Feign que realiza refresh automático de token quando
@@ -33,8 +35,9 @@ import java.util.Set;
  * @see InvocationHandlerFactory
  * @see RefreshTokenHandler
  */
+@Slf4j
+@RequiredArgsConstructor
 public class RefreshTokenFeignInvocationHandler implements InvocationHandler {
-    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(RefreshTokenFeignInvocationHandler.class);
 
     private static final String INVALID_TOKEN_INDICATOR = "invalid token";
     private static final Set<String> AUTH_METHOD_NAMES = Set.of(
@@ -45,18 +48,6 @@ public class RefreshTokenFeignInvocationHandler implements InvocationHandler {
 
     private final InvocationHandler delegate;
     private final ObjectProvider<RefreshTokenHandler> refreshTokenHandlerProvider;
-
-    /**
-     * Constrói o handler com delegado e provedor de handler de refresh.
-     *
-     * @param delegate                     handler original do Feign
-     * @param refreshTokenHandlerProvider  provedor de {@link RefreshTokenHandler}
-     */
-    public RefreshTokenFeignInvocationHandler(InvocationHandler delegate,
-                                              ObjectProvider<RefreshTokenHandler> refreshTokenHandlerProvider) {
-        this.delegate = delegate;
-        this.refreshTokenHandlerProvider = refreshTokenHandlerProvider;
-    }
 
     @Override
     public Object invoke(Object proxy, Method method, Object[] args) throws Throwable {

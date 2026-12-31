@@ -9,6 +9,8 @@ import com.ia.core.service.validators.ValidationError;
 import com.ia.core.service.validators.ValidationResult;
 import com.ia.core.service.validators.ValidatorScope;
 import lombok.Getter;
+import lombok.extern.slf4j.Slf4j;
+import lombok.RequiredArgsConstructor;
 /**
  * Regra de negócio RN002: Usuário ativo.
  * <p>
@@ -22,19 +24,13 @@ import lombok.Getter;
  * @since 1.0.0
  */
 @ValidatorScope
+@Slf4j
+@RequiredArgsConstructor
 public class UsuarioAtivoRN002 implements BusinessRule<UserDTO> {
-    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(UsuarioAtivoRN002.class);
 
 
     @Getter
     private final Translator translator;
-
-    /**
-     * @param translator Translator para mensagens i18n
-     */
-    public UsuarioAtivoRN002(Translator translator) {
-        this.translator = translator;
-    }
 
     @Override
     public String getCode() {

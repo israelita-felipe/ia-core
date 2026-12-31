@@ -12,6 +12,7 @@ import org.springframework.validation.FieldError;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Set;
+import lombok.RequiredArgsConstructor;
 
 /**
  * Componente de validação de formulários para Views Vaadin.
@@ -23,13 +24,10 @@ import java.util.Set;
  *
  * @author Israel Araújo
  */
+@RequiredArgsConstructor
 public class FormValidator {
 
   private final Validator jakartaValidator;
-
-  public FormValidator(Validator jakartaValidator) {
-    this.jakartaValidator = jakartaValidator;
-  }
 
   /**
    * Valida um objeto DTO usando Jakarta Validation.

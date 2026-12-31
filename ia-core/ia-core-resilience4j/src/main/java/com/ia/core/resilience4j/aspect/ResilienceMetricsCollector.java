@@ -11,6 +11,7 @@ import java.lang.reflect.Method;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.Objects;
+import lombok.extern.slf4j.Slf4j;
 
 /**
  * Collects and records resilience metrics for method executions.
@@ -30,8 +31,8 @@ import java.util.Objects;
  */
 @Component
 @RequiredArgsConstructor
+@Slf4j
 public class ResilienceMetricsCollector {
-    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(ResilienceMetricsCollector.class);
 
 
     private final ResilienceMetrics resilienceMetrics;

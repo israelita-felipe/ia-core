@@ -9,6 +9,8 @@ import com.ia.core.service.validators.ValidationError;
 import com.ia.core.service.validators.ValidationResult;
 import com.ia.core.service.validators.ValidatorScope;
 import lombok.Getter;
+import lombok.extern.slf4j.Slf4j;
+import lombok.RequiredArgsConstructor;
 /**
  * Regra de negócio RN001: Senha deve ter mínimo 8 caracteres.
  * <p>
@@ -23,21 +25,15 @@ import lombok.Getter;
  * @since 1.0.0
  */
 @ValidatorScope
+@Slf4j
+@RequiredArgsConstructor
 public class SenhaMinimaCaracteresRN003 implements BusinessRule<UserDTO> {
-    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(SenhaMinimaCaracteresRN003.class);
 
 
     private static final int MIN_PASSWORD_LENGTH = 8;
 
     @Getter
     private final Translator translator;
-
-    /**
-     * @param translator Translator para mensagens i18n
-     */
-    public SenhaMinimaCaracteresRN003(Translator translator) {
-        this.translator = translator;
-    }
 
     @Override
     public String getCode() {

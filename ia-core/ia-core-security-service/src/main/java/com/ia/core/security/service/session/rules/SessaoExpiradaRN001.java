@@ -8,6 +8,8 @@ import com.ia.core.service.validators.ValidationResult;
 import com.ia.core.service.validators.ValidatorScope;
 import lombok.Getter;
 import java.time.LocalDateTime;
+import lombok.extern.slf4j.Slf4j;
+import lombok.RequiredArgsConstructor;
 
 /**
  * Regra de negócio: Sessão expira após inatividade.
@@ -23,21 +25,15 @@ import java.time.LocalDateTime;
  * @since 1.0.0
  */
 @ValidatorScope
+@Slf4j
+@RequiredArgsConstructor
 public class SessaoExpiradaRN001 implements BusinessRule<UserDTO> {
-    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(SessaoExpiradaRN001.class);
 
 
     private static final int SESSION_TIMEOUT_MINUTES = 30;
 
     @Getter
     private final Translator translator;
-
-    /**
-     * @param translator Translator para mensagens i18n
-     */
-    public SessaoExpiradaRN001(Translator translator) {
-        this.translator = translator;
-    }
 
     @Override
     public String getCode() {

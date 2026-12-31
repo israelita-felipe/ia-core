@@ -16,6 +16,7 @@ import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import lombok.RequiredArgsConstructor;
 
 /**
  * Configuração do servidor MCP do harness.
@@ -34,20 +35,11 @@ import java.util.List;
  * @see McpToolAuthorization
  */
 @Configuration
+@RequiredArgsConstructor
 public class McpServerConfiguration {
 
   private final ApplicationContext applicationContext;
   private final McpToolAuthorization authorization;
-
-  /**
-   * @param applicationContext contexto da aplicação
-   * @param authorization      camada de autorização das tools
-   */
-  public McpServerConfiguration(ApplicationContext applicationContext,
-                                McpToolAuthorization authorization) {
-    this.applicationContext = applicationContext;
-    this.authorization = authorization;
-  }
 
   /**
    * Registra as tools anotadas com {@link Tool} como tools MCP autorizadas.

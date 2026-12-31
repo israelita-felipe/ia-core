@@ -26,14 +26,15 @@ import java.util.function.Function;
 import java.util.function.Supplier;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
+import lombok.extern.slf4j.Slf4j;
 
 /**
  * Classe que implementa o padrão factory para os {@link DataProvider}
  *
  * @author Israel Araújo
  */
+@Slf4j
 public class DataProviderFactory {
-    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(DataProviderFactory.class);
 
 
     /**

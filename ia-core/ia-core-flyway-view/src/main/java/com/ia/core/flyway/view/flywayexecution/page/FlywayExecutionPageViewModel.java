@@ -6,6 +6,7 @@ import com.ia.core.service.dto.request.SearchRequestDTO;
 import com.ia.core.view.components.form.viewModel.FormViewModelConfig;
 import com.ia.core.view.components.form.viewModel.IFormViewModel;
 import com.ia.core.view.components.page.viewModel.PageViewModel;
+import lombok.extern.slf4j.Slf4j;
 /**
  * ViewModel para a página de execuções do Flyway.
  * <p>
@@ -16,9 +17,9 @@ import com.ia.core.view.components.page.viewModel.PageViewModel;
  * @author Israel Araújo
  * @since 1.0.0
  */
+@Slf4j
 public abstract class FlywayExecutionPageViewModel<T extends FlywayExecutionDTO<?>>
     extends PageViewModel<T> {
-    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(FlywayExecutionPageViewModel.class);
 
 
     public FlywayExecutionPageViewModel(FlywayExecutionPageViewModelConfig<T> config) {

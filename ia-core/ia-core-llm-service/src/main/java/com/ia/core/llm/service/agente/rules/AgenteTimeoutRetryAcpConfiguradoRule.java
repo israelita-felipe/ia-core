@@ -10,6 +10,7 @@ import com.ia.core.service.validators.Severity;
 import com.ia.core.service.validators.ValidationError;
 import com.ia.core.service.validators.ValidationResult;
 import lombok.Getter;
+import lombok.RequiredArgsConstructor;
 
 /**
  * Regra de negócio: Timeout e retry do ACP configurados no LlmConfigurationProvider.
@@ -28,17 +29,13 @@ import lombok.Getter;
  * @since 1.0.0
  */
 @ValidatorScope
+@RequiredArgsConstructor
 public class AgenteTimeoutRetryAcpConfiguradoRule implements BusinessRule<AgenteDTO> {
 
     @Getter
     private final Translator translator;
 
     private final LlmConfigurationProvider llmConfigurationProvider;
-
-    public AgenteTimeoutRetryAcpConfiguradoRule(Translator translator, LlmConfigurationProvider llmConfigurationProvider) {
-        this.translator = translator;
-        this.llmConfigurationProvider = llmConfigurationProvider;
-    }
 
     @Override
     public String getCode() {

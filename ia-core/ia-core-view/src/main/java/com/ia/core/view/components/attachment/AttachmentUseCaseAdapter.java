@@ -10,6 +10,7 @@ import org.springframework.data.domain.Page;
 import java.io.IOException;
 import java.util.Collection;
 import java.io.InputStream;
+import lombok.RequiredArgsConstructor;
 
 /**
  * Adapter que implementa o {@link AttachmentUseCase} delegando ao
@@ -19,17 +20,11 @@ import java.io.InputStream;
  * @author Israel Araújo
  * @since 1.0.0
  */
+@RequiredArgsConstructor
 public class AttachmentUseCaseAdapter<T extends AttachmentDTO<?>>
   implements AttachmentUseCase<T>, ValidationUseCase<T> {
 
   private final AttachmentClient<T> client;
-
-  /**
-   * @param client cliente de anexos
-   */
-  public AttachmentUseCaseAdapter(AttachmentClient<T> client) {
-    this.client = client;
-  }
 
   @Override
   public T save(T toSave) {

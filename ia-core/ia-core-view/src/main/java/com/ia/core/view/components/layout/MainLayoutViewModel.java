@@ -4,6 +4,7 @@ import com.ia.core.view.components.layout.menu.AbstractMenuLayoutViewModel;
 import com.ia.core.view.components.properties.HasTranslator;
 import com.ia.core.view.properties.HasErrorHandle;
 import lombok.Getter;
+import lombok.RequiredArgsConstructor;
 
 /**
  * Abstração do view model para um layout
@@ -11,18 +12,11 @@ import lombok.Getter;
  * @author Israel Araújo
  */
 
+@RequiredArgsConstructor
 public abstract class MainLayoutViewModel
   implements HasErrorHandle, HasTranslator {
   /** Menu do layout */
   @Getter
   private final AbstractMenuLayoutViewModel menuViewModel;
-
-  /**
-   * @param menuViewModel menu do layout
-   */
-  public MainLayoutViewModel(AbstractMenuLayoutViewModel menuViewModel) {
-    super();
-    this.menuViewModel = menuViewModel;
-  }
 
 }

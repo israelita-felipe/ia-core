@@ -17,6 +17,7 @@ import java.io.InputStream;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
+import lombok.AllArgsConstructor;
 
 /**
  * Classe base abstrata para geração de relatórios JasperReports.
@@ -33,6 +34,7 @@ import java.util.Objects;
  * @param <T> Tipo de dados do relatório
  * @since 1.0
  */
+@AllArgsConstructor
 public abstract class AbstractJasperReport<T> {
 
   public static enum ExportType {
@@ -84,17 +86,6 @@ public abstract class AbstractJasperReport<T> {
   private final T data;
   @Getter
   private String title;
-
-  /**
-   * Construtor do relatório.
-   *
-   * @param data  Dados do relatório
-   * @param title Título do relatório
-   */
-  public AbstractJasperReport(final T data, final String title) {
-    this.data = data;
-    this.title = title;
-  }
 
   /**
    * Cria a fonte de dados para o relatório.

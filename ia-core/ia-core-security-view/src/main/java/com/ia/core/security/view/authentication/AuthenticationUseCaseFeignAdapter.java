@@ -4,6 +4,7 @@ import com.ia.core.security.model.authentication.AuthenticationRequest;
 import com.ia.core.security.service.model.authentication.AuthenticationUseCase;
 import com.ia.core.security.service.model.authentication.JwtAuthenticationResponseDTO;
 import org.springframework.stereotype.Component;
+import lombok.RequiredArgsConstructor;
 
 /**
  * Adapter de entrada Feign para o {@link AuthenticationUseCase}.
@@ -18,16 +19,10 @@ import org.springframework.stereotype.Component;
  * @see AuthenticationBaseClient
  */
 @Component
+@RequiredArgsConstructor
 public class AuthenticationUseCaseFeignAdapter implements AuthenticationUseCase {
 
   private final AuthenticationBaseClient client;
-
-  /**
-   * @param client cliente de autenticação
-   */
-  public AuthenticationUseCaseFeignAdapter(AuthenticationBaseClient client) {
-    this.client = client;
-  }
 
   @Override
   public JwtAuthenticationResponseDTO authenticate(AuthenticationRequest request) {

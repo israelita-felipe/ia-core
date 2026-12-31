@@ -7,6 +7,8 @@ import com.ia.core.service.validators.ValidationResult;
 import com.ia.core.service.validators.ValidatorScope;
 import lombok.Getter;
 import java.util.Set;
+import lombok.extern.slf4j.Slf4j;
+import lombok.RequiredArgsConstructor;
 
 /**
  * Regra de negócio: Chaves reservadas não podem ser usadas como parâmetros do usuário.
@@ -27,8 +29,9 @@ import java.util.Set;
  * @since 1.1.0
  */
 @ValidatorScope
+@Slf4j
+@RequiredArgsConstructor
 public class SchedulerParamReservedKeyRule implements BusinessRule<SchedulerConfigDTO> {
-    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(SchedulerParamReservedKeyRule.class);
 
     @Getter
     private final Translator translator;
@@ -39,13 +42,6 @@ public class SchedulerParamReservedKeyRule implements BusinessRule<SchedulerConf
         "jobGroup",
         "jobClassName"
     );
-
-    /**
-     * @param translator Translator para mensagens i18n
-     */
-    public SchedulerParamReservedKeyRule(Translator translator) {
-        this.translator = translator;
-    }
 
     @Override
     public String getCode() {

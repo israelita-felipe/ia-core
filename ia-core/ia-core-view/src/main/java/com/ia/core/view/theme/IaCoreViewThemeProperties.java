@@ -1,6 +1,8 @@
 package com.ia.core.view.theme;
 
 import org.springframework.boot.context.properties.ConfigurationProperties;
+import lombok.Getter;
+import lombok.Setter;
 
 /**
  * Propriedades de configuração do tema da camada View.
@@ -16,6 +18,7 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
  * @since 1.0.0
  */
 @ConfigurationProperties(prefix = "ia-core.view")
+@Getter
 public class IaCoreViewThemeProperties {
 
     /** Tema padrão do Vaadin. */
@@ -28,14 +31,8 @@ public class IaCoreViewThemeProperties {
     public static final String THEME_AURA = "aura";
 
     private String theme = THEME_LUMO;
+    @Setter
     private boolean darkMode = false;
-
-    /**
-     * @return tema configurado ({@code lumo}, {@code md3} ou {@code aura})
-     */
-    public String getTheme() {
-        return theme;
-    }
 
     /**
      * Define o tema, normalizando para minúsculas e validando o valor.
@@ -55,19 +52,5 @@ public class IaCoreViewThemeProperties {
                 "ia-core.view.theme inválido: '" + theme + "' (esperado: lumo|md3|aura)");
         }
         this.theme = normalized;
-    }
-
-    /**
-     * @return {@code true} quando a aparência inicial é escura
-     */
-    public boolean isDarkMode() {
-        return darkMode;
-    }
-
-    /**
-     * @param darkMode aparência inicial escura
-     */
-    public void setDarkMode(boolean darkMode) {
-        this.darkMode = darkMode;
     }
 }

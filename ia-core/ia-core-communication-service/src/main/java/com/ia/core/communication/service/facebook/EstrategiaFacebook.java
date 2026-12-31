@@ -8,6 +8,7 @@ import com.ia.core.communication.service.model.mensagem.dto.MensagemDTO;
 import org.springframework.stereotype.Component;
 
 import java.time.LocalDateTime;
+import lombok.extern.slf4j.Slf4j;
 
 /**
  * Estratégia de envio pelo Facebook.
@@ -16,8 +17,8 @@ import java.time.LocalDateTime;
  * @since 1.0.0
  */
 @Component
+@Slf4j
 public class EstrategiaFacebook extends EstrategiaEnvio {
-    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(EstrategiaFacebook.class);
 
 
     public EstrategiaFacebook(FacebookService provider) {

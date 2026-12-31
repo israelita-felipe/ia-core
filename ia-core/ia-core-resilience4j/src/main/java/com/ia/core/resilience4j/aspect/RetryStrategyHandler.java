@@ -13,6 +13,7 @@ import java.time.Duration;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.TimeoutException;
 import java.util.function.Supplier;
+import lombok.extern.slf4j.Slf4j;
 
 /**
  * Handles retry strategy configuration and execution.
@@ -33,8 +34,8 @@ import java.util.function.Supplier;
  * @since 1.0.0
  */
 @Component
+@Slf4j
 public class RetryStrategyHandler extends AbstractResilienceStrategyHandler<Retry> {
-    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(RetryStrategyHandler.class);
 
 
     /**

@@ -12,6 +12,7 @@ import org.springframework.data.domain.Page;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
+import lombok.extern.slf4j.Slf4j;
 
 /**
  * Classe que representa o gerenciamento de core authorization.
@@ -23,9 +24,9 @@ import java.util.List;
  */
 
 @RequiredArgsConstructor
+@Slf4j
 public abstract class CoreAuthorizationManager
     implements CoreSecurityAuthorizationManager {
-    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(CoreAuthorizationManager.class);
 
 
     private InheritableThreadLocal<Boolean> updateEnabled = new InheritableThreadLocal<>();

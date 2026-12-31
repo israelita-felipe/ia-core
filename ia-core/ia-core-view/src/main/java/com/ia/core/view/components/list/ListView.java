@@ -19,8 +19,6 @@ import com.vaadin.flow.data.binder.PropertyDefinition;
 import com.vaadin.flow.data.renderer.ComponentRenderer;
 import com.vaadin.flow.shared.Registration;
 import lombok.Getter;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 
 import java.io.Serializable;
 import java.util.ArrayList;
@@ -30,6 +28,7 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
+import lombok.extern.slf4j.Slf4j;
 
 /**
  * Implementação padrão da uma lista de itens
@@ -43,6 +42,7 @@ import java.util.Optional;
  * @author Israel Araújo
  * @param <T> Tipo de dado da lista
  */
+@Slf4j
 public abstract class ListView<T extends Serializable>
   extends Grid<T>
   implements IListView<T> {
@@ -50,8 +50,6 @@ public abstract class ListView<T extends Serializable>
   private static final long serialVersionUID = -6185281846653265556L;
   /** Classe CSS aplicada ao Grid quando o modo Card está ativo. */
   private static final String CARD_MODE_CLASS = "list-view--card-mode";
-  /** Logger. */
-  private static final Logger log = LoggerFactory.getLogger(ListView.class);
   /** ViewModel da lista */
   @Getter
   private IListViewModel<T> viewModel;

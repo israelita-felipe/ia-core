@@ -7,13 +7,13 @@ description: |
 category: orchestration
 when_to_use: Ative para tarefas de implementação de código, geração de testes, refatoração, aplicação de padrões (ADR-001, ADR-015, ADR-018, ADR-019).
 tools:
-  - Read
-  - Write
-  - Edit
-  - Grep
-  - Glob
-  - List
-  - Bash
+  Read: true
+  Write: true
+  Edit: true
+  Grep: true
+  Glob: true
+  List: true
+  Bash: true
 schema_version: "1"
 protocol: agent
 readonly: false

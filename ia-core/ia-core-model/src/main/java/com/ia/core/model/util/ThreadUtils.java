@@ -1,5 +1,7 @@
 package com.ia.core.model.util;
 
+import lombok.extern.slf4j.Slf4j;
+
 /**
  * Utilitários para manipulação de threads.
  * <p>
@@ -7,8 +9,8 @@ package com.ia.core.model.util;
  *
  * @author Israel Araújo
  */
+@Slf4j
 public class ThreadUtils {
-    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(ThreadUtils.class);
 
   /** Loga o nome da thread atual */
   public static void logThreadName() {

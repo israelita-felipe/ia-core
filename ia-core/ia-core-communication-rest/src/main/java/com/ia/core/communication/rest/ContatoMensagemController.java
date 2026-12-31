@@ -8,6 +8,7 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import com.ia.core.communication.service.model.contatomensagem.ContatoMensagemUseCase;
+import lombok.extern.slf4j.Slf4j;
 
 /**
  * REST Controller para operações de contatos de mensagens.
@@ -29,9 +30,9 @@ import com.ia.core.communication.service.model.contatomensagem.ContatoMensagemUs
      description = "Gerenciamento de contatos de mensagens")
 @RestController
 @RequestMapping("/api/${api.version}/contato/mensagem")
+@Slf4j
 public class ContatoMensagemController
   extends DefaultBaseController<ContatoMensagem, ContatoMensagemDTO> {
-    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(ContatoMensagemController.class);
 
 
   /**

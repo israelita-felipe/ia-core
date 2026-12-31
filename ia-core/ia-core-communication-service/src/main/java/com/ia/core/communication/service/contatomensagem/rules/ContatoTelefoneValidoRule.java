@@ -7,6 +7,7 @@ import com.ia.core.service.validators.Severity;
 import com.ia.core.service.validators.ValidationError;
 import com.ia.core.service.validators.ValidationResult;
 import com.ia.core.service.validators.ValidatorScope;
+import lombok.RequiredArgsConstructor;
 
 /**
  * Regra de negócio que verifica se o telefone do contato é válido.
@@ -17,6 +18,7 @@ import com.ia.core.service.validators.ValidatorScope;
  * @since 1.0.0
  */
 @ValidatorScope
+@RequiredArgsConstructor
 public class ContatoTelefoneValidoRule implements BusinessRule<ContatoMensagemDTO> {
 
   /**
@@ -30,15 +32,6 @@ public class ContatoTelefoneValidoRule implements BusinessRule<ContatoMensagemDT
   private static final int TELEFONE_MAXIMO = 20;
 
   private final Translator translator;
-
-  /**
-   * Construtor com tradutor.
-   *
-   * @param translator tradutor para mensagens de validação
-   */
-  public ContatoTelefoneValidoRule(Translator translator) {
-    this.translator = translator;
-  }
 
   @Override
   public String getCode() {

@@ -9,6 +9,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 import java.util.function.Supplier;
+import lombok.extern.slf4j.Slf4j;
 
 /**
  * Builder para construir a cadeia de execução de handlers de resiliência.
@@ -46,8 +47,8 @@ import java.util.function.Supplier;
  * @since 1.0.0
  */
 @Component
+@Slf4j
 public class ResilienceExecutionChainBuilder {
-    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(ResilienceExecutionChainBuilder.class);
 
 
     private final ResilienceMetricsCollector resilienceMetricsCollector;

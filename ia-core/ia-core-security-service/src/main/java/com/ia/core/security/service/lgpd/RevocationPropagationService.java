@@ -4,10 +4,10 @@ import com.ia.core.security.model.lgpd.RevocationRecord;
 import com.ia.core.security.model.lgpd.RevocationRecord.NotificationStatus;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import com.ia.core.security.service.lgpd.port.RevocationRecordRepositoryPort;
+import com.ia.core.service.annotations.TransactionalWrite;
 
 /**
  * Serviço para propagação de revogação de consentimento a terceiros e
@@ -39,7 +39,7 @@ public class RevocationPropagationService {
    * @param thirdParties   lista de terceiros para notificar
    * @return registros de revogação criados
    */
-  @Transactional
+  @TransactionalWrite
   public List<RevocationRecord> propagateRevocation(Long consentId, String dataSubjectId,
                                                     List<ThirdPartyInfo> thirdParties) {
     List<RevocationRecord> records = thirdParties.stream()
@@ -73,7 +73,7 @@ public class RevocationPropagationService {
    * Execução agendada para retry de notificações falhadas.
    */
   @Scheduled(cron = "0 0 */6 * * *") // A cada 6 horas
-  @Transactional
+  @TransactionalWrite
   public void retryFailedNotifications() {
     List<RevocationRecord> failed = revocationRepository.findByNotificationStatus(
         NotificationStatus.FAILED);

@@ -6,7 +6,6 @@ import com.vaadin.flow.component.UI;
 import com.vaadin.flow.server.VaadinSession;
 import com.vaadin.flow.spring.annotation.VaadinSessionScope;
 import org.springframework.beans.factory.ObjectProvider;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Component;
 
@@ -14,6 +13,8 @@ import java.util.Timer;
 import java.util.TimerTask;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.locks.ReentrantLock;
+import lombok.extern.slf4j.Slf4j;
+import lombok.RequiredArgsConstructor;
 
 /**
  * Gerenciador de refresh token para a camada view.
@@ -39,8 +40,9 @@ import java.util.concurrent.locks.ReentrantLock;
  */
 @Component
 @VaadinSessionScope
+@Slf4j
+@RequiredArgsConstructor
 public class TokenRefreshManager {
-    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(TokenRefreshManager.class);
 
     private static final long REFRESH_THRESHOLD_MINUTES = 5;
     private static final long REFRESH_CHECK_INTERVAL_MINUTES = 1;
@@ -53,20 +55,6 @@ public class TokenRefreshManager {
 
     private volatile Timer refreshTimer;
     private volatile long accessTokenExpirationMillis = -1;
-
-    /**
-     * Constrói o gerenciador com um provedor de detalhes de autenticação corrente
-     * e tradutor.
-     *
-     * @param authenticationDetailsProvider provedor de detalhes da autenticação corrente
-     * @param translator                    tradutor para mensagens internacionalizadas
-     */
-    @Autowired
-    public TokenRefreshManager(ObjectProvider<AuthenticationDetails> authenticationDetailsProvider,
-                               Translator translator) {
-        this.authenticationDetailsProvider = authenticationDetailsProvider;
-        this.translator = translator;
-    }
 
     private AuthenticationDetails getAuthenticationDetails() {
         return authenticationDetailsProvider.getIfAvailable();

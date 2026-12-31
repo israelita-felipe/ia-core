@@ -29,6 +29,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
 import java.util.stream.Collectors;
+import lombok.RequiredArgsConstructor;
 
 /**
  * Controller REST para operações de conformidade LGPD.
@@ -51,22 +52,13 @@ import java.util.stream.Collectors;
 @RestController
 @RequestMapping("/lgpd")
 @PreAuthorize("hasRole('DPO')")
+@RequiredArgsConstructor
 public class LgpdController {
 
   private final LgpdConsentService consentService;
   private final LgpdErasureService erasureService;
   private final LgpdAccessService accessService;
   private final LgpdTransferService transferService;
-
-  public LgpdController(LgpdConsentService consentService,
-                        LgpdErasureService erasureService,
-                        LgpdAccessService accessService,
-                        LgpdTransferService transferService) {
-    this.consentService = consentService;
-    this.erasureService = erasureService;
-    this.accessService = accessService;
-    this.transferService = transferService;
-  }
 
   /**
    * Registra um novo consentimento do titular de dados.

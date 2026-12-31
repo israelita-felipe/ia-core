@@ -7,6 +7,7 @@ import com.ia.core.view.components.IViewModel;
 import org.springframework.stereotype.Component;
 
 import java.util.Objects;
+import lombok.Getter;
 
 /**
  * ViewModel da página de construção de ontologia (F3).
@@ -21,8 +22,11 @@ import java.util.Objects;
 public class ConstrucaoPageViewModel implements IViewModel {
 
   private final ConstrucaoManager manager;
+  @Getter
   private String jobId;
+  @Getter
   private String status;
+  @Getter
   private ResultadoConstrucaoOntologiaDTO ultimoResultado;
   private boolean readOnly;
 
@@ -93,27 +97,6 @@ public class ConstrucaoPageViewModel implements IViewModel {
       this.jobId = resultado.getJobId();
       this.status = resultado.getStatus();
     }
-  }
-
-  /**
-   * @return identificador do job atual
-   */
-  public String getJobId() {
-    return jobId;
-  }
-
-  /**
-   * @return status do job atual
-   */
-  public String getStatus() {
-    return status;
-  }
-
-  /**
-   * @return último resultado recebido
-   */
-  public ResultadoConstrucaoOntologiaDTO getUltimoResultado() {
-    return ultimoResultado;
   }
 
   @Override

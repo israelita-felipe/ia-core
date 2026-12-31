@@ -4,6 +4,9 @@ import com.ia.core.service.dto.request.SearchRequestDTO;
 
 import java.util.ArrayList;
 import java.util.Collection;
+import lombok.Getter;
+import lombok.Setter;
+import lombok.RequiredArgsConstructor;
 
 /**
  * Implementação padrão de uma requisição de busca
@@ -18,43 +21,19 @@ import java.util.Collection;
  *
  * @since 1.0
  */
+@Getter
+@RequiredArgsConstructor
 public class SearchRequestViewModel
   implements ISearchRequestViewModel {
   /** Indicativo de somente leitura */
+  @Setter
   private boolean readOnly = false;
 
   /** Coleção de filtros */
   private Collection<FilterRequestViewModel> filtersViewModel = new ArrayList<>();
   /** modelo */
+  @Setter
   private SearchRequestDTO model;
   /** Tipo de objeto a ser filtrado */
   private final Class<?> objectType;
-
-  public SearchRequestViewModel(Class<?> objectType) {
-    this.objectType = objectType;
-  }
-
-  public boolean isReadOnly() {
-    return readOnly;
-  }
-
-  public void setReadOnly(boolean readOnly) {
-    this.readOnly = readOnly;
-  }
-
-  public Collection<FilterRequestViewModel> getFiltersViewModel() {
-    return filtersViewModel;
-  }
-
-  public SearchRequestDTO getModel() {
-    return model;
-  }
-
-  public void setModel(SearchRequestDTO model) {
-    this.model = model;
-  }
-
-  public Class<?> getObjectType() {
-    return objectType;
-  }
 }

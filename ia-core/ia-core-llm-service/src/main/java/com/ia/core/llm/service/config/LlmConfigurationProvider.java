@@ -13,6 +13,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Properties;
 import java.util.Set;
+import lombok.extern.slf4j.Slf4j;
 
 /**
  * Provider de configuração para o módulo LLM.
@@ -29,6 +30,7 @@ import java.util.Set;
  */
 @Component
 @EnableConfigurationProperties(LlmModuleProperties.class)
+@Slf4j
 public class LlmConfigurationProvider implements ConfigurationProvider {
     /** Chaves cujo valor é booleano. */
     private static final java.util.Set<String> BOOLEAN_KEYS = java.util.Set.of(
@@ -43,8 +45,6 @@ public class LlmConfigurationProvider implements ConfigurationProvider {
         LlmPropertiesConstants.FERRAMENTA_DISCOVERY_REFRESH_ON_STARTUP,
         LlmPropertiesConstants.AUDIT_ENABLED,
         LlmPropertiesConstants.ACP_ENABLED);
-
-    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(LlmConfigurationProvider.class);
 
     private static final Set<String> ALLOWED_CHAVES = Set.of(
         LlmPropertiesConstants.ENABLED,

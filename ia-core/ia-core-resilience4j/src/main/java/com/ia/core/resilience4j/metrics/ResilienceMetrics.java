@@ -7,6 +7,7 @@ import org.springframework.stereotype.Component;
 
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
+import lombok.extern.slf4j.Slf4j;
 
 /**
  * Métricas de resiliência usando Micrometer.
@@ -18,8 +19,8 @@ import java.util.concurrent.ConcurrentHashMap;
  * @since 1.0.0
  */
 @Component
+@Slf4j
 public class ResilienceMetrics {
-    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(ResilienceMetrics.class);
 
 
     private static final String METRIC_PREFIX = "resilience4j";

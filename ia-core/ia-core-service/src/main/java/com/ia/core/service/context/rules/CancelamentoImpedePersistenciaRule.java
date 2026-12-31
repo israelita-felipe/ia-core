@@ -6,6 +6,7 @@ import com.ia.core.service.translator.Translator;
 import com.ia.core.service.validators.Severity;
 import com.ia.core.service.validators.ValidationError;
 import com.ia.core.service.validators.ValidationResult;
+import lombok.RequiredArgsConstructor;
 
 /**
  * RN CTX_002 - Cancelamento Impede Persistência.
@@ -13,13 +14,10 @@ import com.ia.core.service.validators.ValidationResult;
  * Garante que operações canceladas não sejam persistidas.
  * </p>
  */
+@RequiredArgsConstructor
 public class CancelamentoImpedePersistenciaRule implements BusinessRule<ServiceExecutionContext<?, ?>> {
 
     private final Translator translator;
-
-    public CancelamentoImpedePersistenciaRule(Translator translator) {
-        this.translator = translator;
-    }
 
     @Override
     public String getCode() {

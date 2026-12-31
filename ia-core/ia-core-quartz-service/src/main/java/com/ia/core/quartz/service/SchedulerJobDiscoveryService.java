@@ -8,6 +8,7 @@ import org.springframework.stereotype.Service;
 
 import java.util.HashMap;
 import java.util.Map;
+import lombok.extern.slf4j.Slf4j;
 
 /**
  * Serviço para descoberta dinâmica de classes de job disponíveis.
@@ -20,8 +21,8 @@ import java.util.Map;
  */
 @Service
 @RequiredArgsConstructor
+@Slf4j
 public class SchedulerJobDiscoveryService {
-    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(SchedulerJobDiscoveryService.class);
 
 
   private final Translator translator;

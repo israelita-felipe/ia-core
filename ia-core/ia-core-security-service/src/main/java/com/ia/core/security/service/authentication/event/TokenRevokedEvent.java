@@ -1,6 +1,7 @@
 package com.ia.core.security.service.authentication.event;
 
 import java.time.Instant;
+import lombok.Getter;
 
 /**
  * Evento de domínio emitido quando um token JWT (ou conjunto de tokens) é
@@ -14,6 +15,7 @@ import java.time.Instant;
  * @see TokenRevokedEventListener
  * @see JwtTokenRevocationService
  */
+@Getter
 public class TokenRevokedEvent extends org.springframework.context.ApplicationEvent {
 
     private static final long serialVersionUID = 1L;
@@ -57,30 +59,6 @@ public class TokenRevokedEvent extends org.springframework.context.ApplicationEv
         this.reason = reason;
         this.revokedBy = revokedBy;
         this.revokedAt = revokedAt;
-    }
-
-    public String getJti() {
-        return jti;
-    }
-
-    public String getSub() {
-        return sub;
-    }
-
-    public String getTipo() {
-        return tipo;
-    }
-
-    public String getReason() {
-        return reason;
-    }
-
-    public String getRevokedBy() {
-        return revokedBy;
-    }
-
-    public Instant getRevokedAt() {
-        return revokedAt;
     }
 
     @Override

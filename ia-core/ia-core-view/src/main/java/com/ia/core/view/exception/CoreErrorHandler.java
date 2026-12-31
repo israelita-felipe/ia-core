@@ -3,6 +3,7 @@ package com.ia.core.view.exception;
 import com.vaadin.flow.component.UI;
 import com.vaadin.flow.server.ErrorEvent;
 import com.vaadin.flow.server.ErrorHandler;
+import lombok.extern.slf4j.Slf4j;
 /**
  * Classe que representa o manipulador de core error.
  * <p>
@@ -11,9 +12,9 @@ import com.vaadin.flow.server.ErrorHandler;
  *
  * @since 1.0
  */
+@Slf4j
 public abstract class CoreErrorHandler
   implements ErrorHandler {
-    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(CoreErrorHandler.class);
 
   /** Serial UID */
 

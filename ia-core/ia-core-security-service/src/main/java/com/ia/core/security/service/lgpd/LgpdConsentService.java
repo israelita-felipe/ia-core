@@ -4,12 +4,13 @@ import com.ia.core.security.model.lgpd.LgpdConsent;
 import com.ia.core.security.model.lgpd.LgpdConsent.ConsentStatus;
 import com.ia.core.security.service.lgpd.spi.SubjectDataProvider;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 import com.ia.core.security.service.lgpd.port.LgpdConsentRepositoryPort;
+import com.ia.core.service.annotations.TransactionalReadOnly;
+import com.ia.core.service.annotations.TransactionalWrite;
 
 /**
  * Serviço para gerenciamento de consentimento do titular de dados pessoais
@@ -45,7 +46,7 @@ public class LgpdConsentService {
    * @param indicationMethod método de manifestação
    * @return consentimento registrado
    */
-  @Transactional
+  @TransactionalWrite
   public LgpdConsent registerConsent(String dataSubjectId, String dataController,
                                      String purpose, String legalBasis,
                                      com.ia.core.security.model.lgpd.LgpdConsent.IndicationMethod indicationMethod) {
@@ -67,7 +68,7 @@ public class LgpdConsentService {
    * @param dataSubjectId identificador do titular
    * @return consentimento ativo, ou vazio se não existir
    */
-  @Transactional(readOnly = true)
+  @TransactionalReadOnly
   public Optional<LgpdConsent> getActiveConsent(String dataSubjectId) {
     return consentRepository.findByDataSubjectIdAndConsentStatus(
         dataSubjectId, ConsentStatus.GRANTED);
@@ -79,7 +80,7 @@ public class LgpdConsentService {
    * @param dataSubjectId identificador do titular
    * @return consentimento revogado, ou vazio se não existir consentimento ativo
    */
-  @Transactional
+  @TransactionalWrite
   public Optional<LgpdConsent> revokeConsent(String dataSubjectId) {
     return consentRepository.findByDataSubjectIdAndConsentStatus(
             dataSubjectId, ConsentStatus.GRANTED)
@@ -95,7 +96,7 @@ public class LgpdConsentService {
    * @param dataSubjectId identificador do titular
    * @return lista de consentimentos
    */
-  @Transactional(readOnly = true)
+  @TransactionalReadOnly
   public List<LgpdConsent> listConsents(String dataSubjectId) {
     return consentRepository.findByDataSubjectId(dataSubjectId);
   }
@@ -106,7 +107,7 @@ public class LgpdConsentService {
    * @param consentId identificador do consentimento
    * @return comprovante de consentimento em formato JSON
    */
-  @Transactional(readOnly = true)
+  @TransactionalReadOnly
   public String generateConsentReceipt(Long consentId) {
     return consentRepository.findById(consentId)
         .map(consent -> String.format(

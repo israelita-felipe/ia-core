@@ -6,6 +6,7 @@ import com.ia.core.view.manager.DefaultBaseManager;
 import com.ia.core.view.properties.AutoCastable;
 
 import java.io.Serializable;
+import lombok.RequiredArgsConstructor;
 
 
 /**
@@ -17,16 +18,12 @@ import java.io.Serializable;
  * @since 1.0
  */
 
+@RequiredArgsConstructor
 public abstract class PageViewModelConfig<D extends Serializable>
   implements AutoCastable {
   private final DefaultBaseManager<D> service;
   private ListViewModelConfig<D> listViewModelConfig;
   private FormViewModelConfig<D> formViewModelConfig;
-
-
-  public PageViewModelConfig(DefaultBaseManager<D> service) {
-    this.service = service;
-  }
 
   public DefaultBaseManager<D> getService() {
     return service;

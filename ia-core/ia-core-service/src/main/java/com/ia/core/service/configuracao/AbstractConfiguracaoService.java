@@ -6,6 +6,7 @@ import com.ia.core.service.configuracao.dto.ConfiguracaoSistemaDTO;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
+import lombok.extern.slf4j.Slf4j;
 
 /**
  * Serviço genericamente tipado para gerenciamento de configurações do sistema.
@@ -17,9 +18,9 @@ import java.util.Optional;
  * @author Israel Araújo
  * @since 1.0.0
  */
+@Slf4j
 public abstract class AbstractConfiguracaoService<T extends ConfiguracaoSistema, D extends ConfiguracaoSistemaDTO<T>>
     extends CrudBaseService<T, D> {
-    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(AbstractConfiguracaoService.class);
 
 
     /**

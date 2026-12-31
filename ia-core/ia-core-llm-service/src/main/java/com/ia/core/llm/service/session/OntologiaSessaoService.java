@@ -14,12 +14,12 @@ import com.ia.core.service.annotations.TransactionalReadOnly;
 import com.ia.core.service.annotations.TransactionalWrite;
 import com.ia.core.service.exception.ServiceException;
 import org.semanticweb.owlapi.model.OWLException;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
 import java.time.OffsetDateTime;
 import java.util.Optional;
+import lombok.extern.slf4j.Slf4j;
+import lombok.RequiredArgsConstructor;
 
 /**
  * Sessões de ontologia: criação, consulta e atualização da ontologia de uma
@@ -35,22 +35,12 @@ import java.util.Optional;
  * @see DefaultOwlService
  */
 @Service
+@Slf4j
+@RequiredArgsConstructor
 public class OntologiaSessaoService {
-
-  private static final Logger log = LoggerFactory.getLogger(OntologiaSessaoService.class);
 
   private final LlmSessionRepositoryPort llmSessionRepository;
   private final DefaultOwlService owlService;
-
-  /**
-   * @param llmSessionRepository repositório de sessões LLM
-   * @param owlService           serviço OWL
-   */
-  public OntologiaSessaoService(LlmSessionRepositoryPort llmSessionRepository,
-                                DefaultOwlService owlService) {
-    this.llmSessionRepository = llmSessionRepository;
-    this.owlService = owlService;
-  }
 
   /**
    * Cria uma sessão do tipo {@link SessionType#CONVERSA_ONTOLOGIA} com uma

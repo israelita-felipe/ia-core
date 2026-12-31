@@ -11,6 +11,7 @@ import org.flywaydb.core.internal.resolver.sql.SqlMigrationResolver;
 
 import java.util.Collection;
 import java.util.stream.Collectors;
+import lombok.RequiredArgsConstructor;
 
 /**
  * Custom MigrationResolver that creates unique versions by encoding the module prefix
@@ -33,24 +34,11 @@ import java.util.stream.Collectors;
  * @author Israel Araújo
  * @since 1.0.0
  */
+@RequiredArgsConstructor
 public class PrefixedMigrationResolver implements MigrationResolver {
 
     private final MigrationResolver delegate;
     private final String prefix;
-
-    /**
-     * Creates a PrefixedMigrationResolver.
-     * If delegate is null, a default SqlMigrationResolver will be created from the context
-     * without requiring a database connection (suitable for SQL files that do not use
-     * Flyway placeholders like {@code ${user}} or {@code ${defaultSchema}}).
-     *
-     * @param delegate the underlying resolver to delegate migration resolution to, or null
-     * @param prefix   the module prefix (e.g., VBBL, VSEC)
-     */
-    public PrefixedMigrationResolver(MigrationResolver delegate, String prefix) {
-        this.delegate = delegate;
-        this.prefix = prefix;
-    }
 
     @Override
     public Collection<ResolvedMigration> resolveMigrations(Context context) {
@@ -127,14 +115,10 @@ public class PrefixedMigrationResolver implements MigrationResolver {
      * <p>This ensures uniqueness across modules even when they have the same date-based
      * version number, while keeping all migrations in a single shared table.</p>
      */
+    @RequiredArgsConstructor
     private static class PrefixedResolvedMigration implements ResolvedMigration {
         private final ResolvedMigration delegate;
         private final String prefix;
-
-        public PrefixedResolvedMigration(ResolvedMigration delegate, String prefix) {
-            this.delegate = delegate;
-            this.prefix = prefix;
-        }
 
         @Override
         public MigrationVersion getVersion() {

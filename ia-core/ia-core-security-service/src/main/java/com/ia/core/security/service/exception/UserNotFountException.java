@@ -1,6 +1,7 @@
 package com.ia.core.security.service.exception;
 
 import com.ia.core.service.exception.ServiceException;
+import lombok.RequiredArgsConstructor;
 /**
  * Exceção para erros relacionados a user not fount.
  * <p>
@@ -9,17 +10,10 @@ import com.ia.core.service.exception.ServiceException;
  *
  * @since 1.0
  */
+@RequiredArgsConstructor
 public class UserNotFountException
   extends ServiceException {
   private final String userCode;
-
-  /**
-   * @param userCode
-   */
-  public UserNotFountException(String userCode) {
-    super();
-    this.userCode = userCode;
-  }
 
   /**
    * @return {@link #userCode}

@@ -9,6 +9,7 @@ import com.ia.core.service.dto.request.SearchRequestDTO;
 import java.util.Collection;
 import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Component;
+import lombok.RequiredArgsConstructor;
 
 /**
  * Adapter de entrada Feign para o {@link FlywayExecutionUseCase}.
@@ -21,18 +22,12 @@ import org.springframework.stereotype.Component;
  * @see FlywayExecutionClient
  */
 @Component
+@RequiredArgsConstructor
 public class FlywayExecutionUseCaseFeignAdapter<
     T extends FlywayExecution, D extends FlywayExecutionDTO<T>>
     implements FlywayExecutionUseCase<T, D>, ValidationUseCase<D> {
 
   private final FlywayExecutionClient<D> client;
-
-  /**
-   * @param client cliente Feign de execução do Flyway
-   */
-  public FlywayExecutionUseCaseFeignAdapter(FlywayExecutionClient<D> client) {
-    this.client = client;
-  }
 
   @Override
   public int count(SearchRequestDTO requestDTO) {

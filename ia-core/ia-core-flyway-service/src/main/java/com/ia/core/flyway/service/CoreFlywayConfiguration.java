@@ -8,6 +8,7 @@ import org.springframework.boot.flyway.autoconfigure.FlywayMigrationStrategy;
 import org.springframework.context.annotation.Bean;
 
 import javax.sql.DataSource;
+import lombok.extern.slf4j.Slf4j;
 
 /**
  * Configuração dos beans de execução do Flyway.
@@ -16,8 +17,8 @@ import javax.sql.DataSource;
  * @since 1.0.0
  */
 @RequiredArgsConstructor
+@Slf4j
 public abstract class CoreFlywayConfiguration {
-    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(CoreFlywayConfiguration.class);
 
 
     @Getter

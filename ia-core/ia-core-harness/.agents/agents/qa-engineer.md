@@ -7,12 +7,12 @@ description: |
 category: orchestration
 when_to_use: Ative para execução de testes, análise estática, verificação de contratos (OpenAPI, ArchUnit), mutation testing, validação de blast radius gates.
 tools:
-  - Read
-  - Write
-  - Edit
-  - Bash
-  - Grep
-  - Glob
+  Read: true
+  Write: true
+  Edit: true
+  Bash: true
+  Grep: true
+  Glob: true
 schema_version: "1"
 protocol: agent
 readonly: false

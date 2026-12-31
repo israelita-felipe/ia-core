@@ -6,6 +6,7 @@ import com.ia.core.service.translator.Translator;
 import com.ia.core.service.validators.Severity;
 import com.ia.core.service.validators.ValidationError;
 import com.ia.core.service.validators.ValidationResult;
+import lombok.RequiredArgsConstructor;
 
 /**
  * RN CTX_006 - CancelReason Informado.
@@ -13,13 +14,10 @@ import com.ia.core.service.validators.ValidationResult;
  * Garante que o motivo do cancelamento seja registrado.
  * </p>
  */
+@RequiredArgsConstructor
 public class CancelReasonInformadoRule implements BusinessRule<ServiceExecutionContext<?, ?>> {
 
     private final Translator translator;
-
-    public CancelReasonInformadoRule(Translator translator) {
-        this.translator = translator;
-    }
 
     @Override
     public String getCode() {

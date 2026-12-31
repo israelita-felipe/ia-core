@@ -6,13 +6,13 @@ import com.ia.core.service.attachment.dto.AttachmentDTO;
 import com.ia.core.service.dto.DTO;
 import com.ia.core.service.exception.ServiceException;
 import com.ia.core.service.util.ZipUtil;
+import com.ia.core.service.annotations.TransactionalWrite;
 import java.util.Objects;
 
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
 
-import org.springframework.transaction.annotation.Transactional;
 
 /**
  * Serviço para manipulação de anexos/arquivos.
@@ -62,7 +62,7 @@ public class AttachmentService<T extends Attachment, D extends AttachmentDTO<T>>
     super(Objects.requireNonNull(config, "config não pode ser null"));
   }
 
-  @Transactional
+  @TransactionalWrite
   @Override
   public void delete(Long id)
     throws ServiceException {
@@ -151,7 +151,7 @@ public class AttachmentService<T extends Attachment, D extends AttachmentDTO<T>>
     return dto;
   }
 
-  @Transactional(rollbackFor = Exception.class)
+  @TransactionalWrite
   @Override
   public D save(D toSave)
     throws ServiceException {

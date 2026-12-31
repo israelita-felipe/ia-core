@@ -12,6 +12,7 @@ import com.ia.core.communication.model.contato.ContatoMensagem;
 import com.ia.core.communication.service.model.mensagem.dto.MensagemDTO;
 import com.ia.core.service.exception.ServiceException;
 import com.ia.core.communication.service.model.contatomensagem.dto.ContatoMensagemDTO;
+import lombok.extern.slf4j.Slf4j;
 
 /**
  * Serviço para gerenciamento de modelos de mensagens.
@@ -19,10 +20,10 @@ import com.ia.core.communication.service.model.contatomensagem.dto.ContatoMensag
  * @author Israel Araújo
  */
 @Service
+@Slf4j
 public class ModeloMensagemService
   extends CrudSecuredBaseService<ModeloMensagem, ModeloMensagemDTO>
   implements ModeloMensagemUseCase {
-    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(ModeloMensagemService.class);
 
 
   public ModeloMensagemService(ModeloMensagemServiceConfig config) {

@@ -33,6 +33,7 @@ import org.springframework.security.web.SecurityFilterChain;
 
 import java.util.Collections;
 import java.util.List;
+import lombok.extern.slf4j.Slf4j;
 
 /**
  * Configuração de segurança para views do Vaadin integrada com Spring Security.
@@ -41,8 +42,8 @@ import java.util.List;
  */
 @RequiredArgsConstructor
 @Import({SpringSecurityAutoConfiguration.class, SecurityFeignConfig.class})
+@Slf4j
 public abstract class CoreSecurityViewConfiguration {
-    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(CoreSecurityViewConfiguration.class);
 
     /**
      * Path de login

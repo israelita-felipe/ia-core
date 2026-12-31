@@ -13,6 +13,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Properties;
 import java.util.Set;
+import lombok.extern.slf4j.Slf4j;
 
 /**
  * Provider de configuração para o módulo Communication.
@@ -25,8 +26,8 @@ import java.util.Set;
  */
 @Component
 @EnableConfigurationProperties(CommunicationProperties.class)
+@Slf4j
 public class CommunicationConfigurationProvider implements ConfigurationProvider {
-    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(CommunicationConfigurationProvider.class);
 
 
     private static final Set<String> ALLOWED_CHAVES = Set.of(

@@ -2,6 +2,7 @@ package com.ia.core.quartz.service;
 
 import com.ia.core.quartz.service.model.periodicidade.dto.PeriodicidadeDTO;
 import org.quartz.ScheduleBuilder;
+import lombok.RequiredArgsConstructor;
 
 /**
  * Construtor de schedule específico para periodicidades.
@@ -17,6 +18,7 @@ import org.quartz.ScheduleBuilder;
  * @see PeriodicidadeDTO
  * @see org.quartz.ScheduleBuilder
  */
+@RequiredArgsConstructor
 public class PeriodicidadeScheduleBuilder
   extends ScheduleBuilder<PeriodicidadeTrigger> {
 
@@ -24,17 +26,6 @@ public class PeriodicidadeScheduleBuilder
    * Periodicidade usada para construir o schedule.
    */
   private final PeriodicidadeDTO periodicidade;
-
-  /**
-   * Construtor que recebe a periodicidade para construção do schedule.
-   *
-   * @param periodicidade Objeto contendo as informações de periodicidade
-   *                       (não pode ser {@code null})
-   * @since 1.0.0
-   */
-  public PeriodicidadeScheduleBuilder(PeriodicidadeDTO periodicidade) {
-    this.periodicidade = periodicidade;
-  }
 
   /**
    * Constrói o trigger de periodicidade.

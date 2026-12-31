@@ -5,6 +5,7 @@ import com.ia.core.llm.service.model.session.AgentSessionRequestDTO;
 import com.ia.core.llm.service.model.session.AgentSessionResponseDTO;
 import com.ia.core.llm.service.model.session.AgentSessionUseCase;
 import org.springframework.stereotype.Component;
+import lombok.RequiredArgsConstructor;
 
 /**
  * Adapter de entrada Feign para o {@link AgentSessionUseCase}.
@@ -15,16 +16,10 @@ import org.springframework.stereotype.Component;
  * @see AgentSessionClient
  */
 @Component
+@RequiredArgsConstructor
 public class AgentSessionUseCaseFeignAdapter implements AgentSessionUseCase {
 
   private final AgentSessionClient client;
-
-  /**
-   * @param client cliente Feign de sessões do agente
-   */
-  public AgentSessionUseCaseFeignAdapter(AgentSessionClient client) {
-    this.client = client;
-  }
 
   @Override
   public AgentSessionResponseDTO run(AgentSessionRequestDTO request) {

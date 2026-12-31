@@ -10,6 +10,7 @@ import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Stream;
+import lombok.RequiredArgsConstructor;
 
 /**
  * Validador de internacionalização de elementos visuais.
@@ -40,6 +41,7 @@ import java.util.stream.Stream;
  * @author Israel Araújo
  * @since 1.0.0
  */
+@RequiredArgsConstructor
 public class ViewI18nValidator {
 
     private static final Pattern STRING_LITERAL =
@@ -55,15 +57,6 @@ public class ViewI18nValidator {
     private final List<HardcodedString> hardcodedStrings = new ArrayList<>();
     private final Set<String> reported = new HashSet<>();
     private final Path viewsRoot;
-
-    /**
-     * Cria um validador para um diretório raiz de views.
-     *
-     * @param viewsRoot diretório raiz contendo os fontes de view
-     */
-    public ViewI18nValidator(Path viewsRoot) {
-        this.viewsRoot = viewsRoot;
-    }
 
     /**
      * Valida todos os arquivos .java sob o diretório raiz.
@@ -232,15 +225,10 @@ public class ViewI18nValidator {
     /**
      * Representa uma string hardcoded detectada.
      */
+    @RequiredArgsConstructor
     public static final class HardcodedString {
         public final String file;
         public final int line;
         public final String value;
-
-        public HardcodedString(String file, int line, String value) {
-            this.file = file;
-            this.line = line;
-            this.value = value;
-        }
     }
 }

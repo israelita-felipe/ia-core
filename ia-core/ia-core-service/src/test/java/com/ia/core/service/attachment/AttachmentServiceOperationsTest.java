@@ -160,6 +160,19 @@ class AttachmentServiceOperationsTest {
         }
 
         @Test
+        @DisplayName("Deve converter exceção não verificada do repositório em ServiceException")
+        void deveConverterExcecaoNaoVerificadaDoRepositorio() {
+            TestAttachmentDTO toSave = dto(null, "arquivo.txt", null);
+            TestAttachment model = entity(null);
+            when(mapper.toModel(toSave)).thenReturn(model);
+            when(repository.save(model)).thenThrow(new IllegalStateException("falha no repositório"));
+
+            assertThatThrownBy(() -> service.save(toSave))
+                .isInstanceOf(ServiceException.class)
+                .hasCauseInstanceOf(IllegalStateException.class);
+        }
+
+        @Test
         @DisplayName("Deve lançar exceção quando ID do DTO salvo for null")
         void deveLancarQuandoIdSalvoNull() {
             TestAttachmentDTO toSave = dto(null, "arquivo.txt", null);

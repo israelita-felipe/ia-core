@@ -10,6 +10,8 @@ import com.vaadin.flow.component.dialog.DialogVariant;
 import com.vaadin.flow.component.html.IFrame;
 import com.vaadin.flow.server.streams.DownloadHandler;
 import org.springframework.stereotype.Component;
+import lombok.extern.slf4j.Slf4j;
+import lombok.NoArgsConstructor;
 
 /**
  * Fábrica para diálogos de confirmação
@@ -17,6 +19,8 @@ import org.springframework.stereotype.Component;
  * @author Israel Araújo
  */
 @Component
+@Slf4j
+@NoArgsConstructor
 public class FrameDialogViewFactory
   implements HasTranslator {
   /**
@@ -28,15 +32,6 @@ public class FrameDialogViewFactory
   public void show(String title, DownloadHandler src) {
     showFrame(title, src);
   }
-
-  /**
-   * Construtor público
-   */
-  public FrameDialogViewFactory() {
-  }
-
-  private static final org.slf4j.Logger log =
-      org.slf4j.LoggerFactory.getLogger(FrameDialogViewFactory.class);
 
   /**
    * Cria um diálog de confirmação e abre o diálogo

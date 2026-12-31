@@ -5,6 +5,7 @@ import com.ia.core.service.translator.Translator;
 import com.ia.core.view.components.page.viewModel.IPageViewModel;
 
 import java.io.Serializable;
+import lombok.RequiredArgsConstructor;
 
 /**
  * Helper for generating help text for page views.
@@ -14,24 +15,12 @@ import java.io.Serializable;
  * @author Israel Araújo
  * @since 1.0.0
  */
+@RequiredArgsConstructor
 public class PageHelpHelper<T extends Serializable> {
 
     private final IPageViewModel<T> viewModel;
     private final PageActionFactory<T> actionFactory;
     private final Translator translator;
-
-    /**
-     * Creates a new PageHelpHelper.
-     *
-     * @param viewModel     the page view model
-     * @param actionFactory the page action factory
-     * @param translator    the translator
-     */
-    public PageHelpHelper(IPageViewModel<T> viewModel, PageActionFactory<T> actionFactory, Translator translator) {
-        this.viewModel = viewModel;
-        this.actionFactory = actionFactory;
-        this.translator = translator;
-    }
 
     /**
      * Gets the help title.

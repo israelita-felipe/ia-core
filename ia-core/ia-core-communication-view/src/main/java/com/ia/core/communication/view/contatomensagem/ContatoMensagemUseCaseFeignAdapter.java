@@ -7,6 +7,7 @@ import com.ia.core.service.dto.request.SearchRequestDTO;
 import java.util.Collection;
 import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Component;
+import lombok.RequiredArgsConstructor;
 
 /**
  * Adapter de entrada Feign para o {@link ContatoMensagemUseCase}.
@@ -19,16 +20,10 @@ import org.springframework.stereotype.Component;
  * @see ContatoMensagemUseCase
  */
 @Component
+@RequiredArgsConstructor
 public class ContatoMensagemUseCaseFeignAdapter implements ContatoMensagemUseCase, ValidationUseCase<ContatoMensagemDTO> {
 
   private final ContatoMensagemClient client;
-
-  /**
-   * @param client cliente Feign
-   */
-  public ContatoMensagemUseCaseFeignAdapter(ContatoMensagemClient client) {
-    this.client = client;
-  }
 
   @Override
   public ContatoMensagemDTO save(ContatoMensagemDTO toSave) {

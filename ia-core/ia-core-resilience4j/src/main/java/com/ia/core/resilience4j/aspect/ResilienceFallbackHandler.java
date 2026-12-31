@@ -14,6 +14,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
 import java.lang.reflect.Method;
+import lombok.extern.slf4j.Slf4j;
 
 /**
  * Handles fallback execution when resilience patterns prevent method execution.
@@ -26,8 +27,8 @@ import java.lang.reflect.Method;
  */
 @Component
 @RequiredArgsConstructor
+@Slf4j
 public class ResilienceFallbackHandler {
-    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(ResilienceFallbackHandler.class);
 
 
     private final FallbackStrategyRegistry fallbackRegistry;

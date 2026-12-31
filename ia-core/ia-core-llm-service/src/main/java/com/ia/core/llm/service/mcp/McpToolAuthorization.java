@@ -2,8 +2,6 @@ package com.ia.core.llm.service.mcp;
 
 import com.ia.core.llm.service.config.LlmConfigurationProvider;
 import com.ia.core.llm.service.config.LlmModuleProperties;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -14,6 +12,8 @@ import java.util.Deque;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
+import lombok.extern.slf4j.Slf4j;
+import lombok.RequiredArgsConstructor;
 
 /**
  * Camada de autorização das tools expostas pelo servidor MCP.
@@ -35,20 +35,13 @@ import java.util.concurrent.ConcurrentHashMap;
  * @see com.ia.core.llm.service.config.McpServerConfiguration
  */
 @Component
+@Slf4j
+@RequiredArgsConstructor
 public class McpToolAuthorization {
-
-  private static final Logger log = LoggerFactory.getLogger(McpToolAuthorization.class);
   private static final long JANELA_MS = 60_000L;
 
   private final LlmConfigurationProvider configurationProvider;
   private final Map<String, Deque<Long>> chamadasPorUsuario = new ConcurrentHashMap<>();
-
-  /**
-   * @param configurationProvider provedor da configuração do módulo LLM
-   */
-  public McpToolAuthorization(LlmConfigurationProvider configurationProvider) {
-    this.configurationProvider = configurationProvider;
-  }
 
   /**
    * Autoriza (ou nega) a execução de uma tool MCP.

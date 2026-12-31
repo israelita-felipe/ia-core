@@ -7,6 +7,7 @@ import com.ia.core.service.dto.request.SearchRequestDTO;
 import java.util.Collection;
 import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Component;
+import lombok.RequiredArgsConstructor;
 
 /**
  * Adapter de entrada Feign para o {@link GrupoContatoUseCase}.
@@ -19,16 +20,10 @@ import org.springframework.stereotype.Component;
  * @see GrupoContatoUseCase
  */
 @Component
+@RequiredArgsConstructor
 public class GrupoContatoUseCaseFeignAdapter implements GrupoContatoUseCase, ValidationUseCase<GrupoContatoDTO> {
 
   private final GrupoContatoClient client;
-
-  /**
-   * @param client cliente Feign
-   */
-  public GrupoContatoUseCaseFeignAdapter(GrupoContatoClient client) {
-    this.client = client;
-  }
 
   @Override
   public GrupoContatoDTO save(GrupoContatoDTO toSave) {

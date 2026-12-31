@@ -7,13 +7,14 @@ import com.ia.core.security.service.model.functionality.FunctionalityMapper;
 import com.ia.core.security.service.model.functionality.HasFunctionality;
 import com.ia.core.security.service.privilege.port.PrivilegeRepositoryPort;
 import java.util.Collection;
+import lombok.extern.slf4j.Slf4j;
 
 /**
  * @author Israel Araújo
  */
+@Slf4j
 public class DefaultFunctionalityManager
     implements FunctionalityManager {
-    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(DefaultFunctionalityManager.class);
 
 
     /**

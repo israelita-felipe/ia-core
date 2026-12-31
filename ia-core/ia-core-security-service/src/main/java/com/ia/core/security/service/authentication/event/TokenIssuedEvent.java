@@ -1,6 +1,7 @@
 package com.ia.core.security.service.authentication.event;
 
 import java.time.Instant;
+import lombok.Getter;
 
 /**
  * Evento de domínio emitido quando um token JWT (access ou refresh) é gerado e
@@ -16,6 +17,7 @@ import java.time.Instant;
  * @see TokenIssuedEventPublisher
  * @see JwtTokenRegistry
  */
+@Getter
 public class TokenIssuedEvent extends org.springframework.context.ApplicationEvent {
 
     private static final long serialVersionUID = 1L;
@@ -63,26 +65,6 @@ public class TokenIssuedEvent extends org.springframework.context.ApplicationEve
         this.tipo = tipo;
         this.issuedAt = issuedAt;
         this.expiresAt = expiresAt;
-    }
-
-    public String getJti() {
-        return jti;
-    }
-
-    public String getSub() {
-        return sub;
-    }
-
-    public TokenType getTipo() {
-        return tipo;
-    }
-
-    public Instant getIssuedAt() {
-        return issuedAt;
-    }
-
-    public Instant getExpiresAt() {
-        return expiresAt;
     }
 
     @Override

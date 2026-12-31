@@ -6,6 +6,7 @@ import com.ia.core.view.exception.ValidationException;
 import org.springframework.data.domain.Page;
 
 import java.io.Serializable;
+import lombok.extern.slf4j.Slf4j;
 
 /**
  * Classe padrão para criação de um serviço da view com todos os clientes.
@@ -13,11 +14,11 @@ import java.io.Serializable;
  * @author Israel Araújo
  * @param <D> Tipo de dado {@link DTO}
  */
+@Slf4j
 public abstract class DefaultBaseManager<D extends Serializable>
   extends AbstractBaseManager<D>
   implements CountBaseManager<D>, FindBaseManager<D>, DeleteBaseManager<D>,
   ListBaseManager<D>, SaveBaseManager<D> {
-    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(DefaultBaseManager.class);
 
 
   /**

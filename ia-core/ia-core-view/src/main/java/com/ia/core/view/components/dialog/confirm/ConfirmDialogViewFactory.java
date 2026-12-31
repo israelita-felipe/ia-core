@@ -9,6 +9,7 @@ import com.vaadin.flow.component.dialog.Dialog;
 import com.vaadin.flow.component.html.Div;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import org.springframework.stereotype.Component;
+import lombok.NoArgsConstructor;
 
 /**
  * Fábrica para diálogos de confirmação com anatomia padronizada:
@@ -18,14 +19,9 @@ import org.springframework.stereotype.Component;
  * @author Israel Araújo
  */
 @Component
+@NoArgsConstructor
 public class ConfirmDialogViewFactory
     implements HasTranslator {
-
-  /**
-   * Construtor público
-   */
-  public ConfirmDialogViewFactory() {
-  }
 
   /**
    * Exibe o diálogo de confirmação com anatomia padronizada.

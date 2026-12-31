@@ -3,13 +3,13 @@ package com.ia.core.llm.service.tool.owl;
 import com.ia.core.llm.model.tool.OwlToolType;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
 
 import java.time.Instant;
 import java.util.LinkedHashMap;
 import java.util.Map;
+import lombok.extern.slf4j.Slf4j;
+import lombok.AllArgsConstructor;
 
 /**
  * Ferramenta genérica para execução de operações OWL 2 DL.
@@ -33,9 +33,9 @@ import java.util.Map;
 @Component
 @Data
 @NoArgsConstructor
+@Slf4j
+@AllArgsConstructor
 public class OwlTool {
-
-  private static final Logger log = LoggerFactory.getLogger(OwlTool.class);
 
   /** Identificador da ferramenta. */
   private String id;
@@ -51,13 +51,6 @@ public class OwlTool {
    * Pode ser {@code null} até que a execução seja realizada.
    */
   private Map<String, Object> resultado;
-
-  public OwlTool(String id, OwlToolType tipo, Map<String, Object> parametros, Map<String, Object> resultado) {
-    this.id = id;
-    this.tipo = tipo;
-    this.parametros = parametros;
-    this.resultado = resultado;
-  }
 
   // ------------------------------------------------------------------------
   // Métodos de fábrica

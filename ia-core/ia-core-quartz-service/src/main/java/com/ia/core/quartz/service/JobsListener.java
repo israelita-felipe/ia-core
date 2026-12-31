@@ -4,6 +4,7 @@ import org.quartz.JobExecutionContext;
 import org.quartz.JobExecutionException;
 import org.quartz.JobKey;
 import org.quartz.JobListener;
+import lombok.extern.slf4j.Slf4j;
 
 /**
  * Implementação de {@link org.quartz.JobListener} para monitoramento de jobs.
@@ -30,9 +31,9 @@ import org.quartz.JobListener;
  *
  * @since 1.0
  */
+@Slf4j
 public class JobsListener
   implements JobListener {
-    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(JobsListener.class);
 
 
   /**

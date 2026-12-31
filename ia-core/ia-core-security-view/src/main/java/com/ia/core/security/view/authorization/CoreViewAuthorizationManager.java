@@ -5,6 +5,7 @@ import lombok.Setter;
 import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
+import lombok.extern.slf4j.Slf4j;
 /**
  * Classe que representa o gerenciamento de core view authorization.
  * <p>
@@ -14,9 +15,9 @@ import java.util.concurrent.ConcurrentHashMap;
  * @since 1.0
  */
 
+@Slf4j
 public abstract class CoreViewAuthorizationManager
   implements CoreSecurityViewAuthorizationManager {
-    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(CoreViewAuthorizationManager.class);
 
 
   @Getter

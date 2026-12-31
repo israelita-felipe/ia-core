@@ -8,6 +8,7 @@ import org.springframework.data.domain.Page;
 
 import java.util.List;
 import java.util.Optional;
+import lombok.RequiredArgsConstructor;
 
 /**
  * Adaptador JPA para ConfiguracaoRepositoryPort.
@@ -32,6 +33,7 @@ import java.util.Optional;
  * @author Israel Araújo
  * @since 1.0.0
  */
+@RequiredArgsConstructor
 public class ConfiguracaoJpaRepositoryAdapter<T extends ConfiguracaoSistema>
     implements ConfiguracaoRepositoryPort {
 
@@ -39,15 +41,6 @@ public class ConfiguracaoJpaRepositoryAdapter<T extends ConfiguracaoSistema>
      * Repositório JPA da entidade de configuração do sistema.
      */
     private final ConfiguracaoRepository<T> jpaRepository;
-
-    /**
-     * Cria o adaptador associando o repositório JPA que atende a porta de persistência.
-     *
-     * @param jpaRepository repositório JPA da entidade
-     */
-    public ConfiguracaoJpaRepositoryAdapter(ConfiguracaoRepository<T> jpaRepository) {
-        this.jpaRepository = jpaRepository;
-    }
 
     @Override
     public List<ConfiguracaoSistema> findAll() {

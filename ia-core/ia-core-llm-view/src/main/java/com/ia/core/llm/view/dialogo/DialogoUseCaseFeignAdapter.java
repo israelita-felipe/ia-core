@@ -8,6 +8,7 @@ import com.ia.core.service.dto.request.SearchRequestDTO;
 import java.util.Collection;
 import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Component;
+import lombok.RequiredArgsConstructor;
 
 /**
  * Adapter de entrada Feign para o {@link DialogoUseCase}.
@@ -18,16 +19,10 @@ import org.springframework.stereotype.Component;
  * @see DialogoClient
  */
 @Component
+@RequiredArgsConstructor
 public class DialogoUseCaseFeignAdapter implements DialogoUseCase, ValidationUseCase<DialogoResponseDTO> {
 
   private final DialogoClient client;
-
-  /**
-   * @param client cliente Feign de diálogo
-   */
-  public DialogoUseCaseFeignAdapter(DialogoClient client) {
-    this.client = client;
-  }
 
   @Override
   public DialogoResponseDTO dialogar(DialogoRequestDTO request) {

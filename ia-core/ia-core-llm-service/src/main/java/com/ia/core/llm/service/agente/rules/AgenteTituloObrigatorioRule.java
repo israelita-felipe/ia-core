@@ -9,6 +9,8 @@ import com.ia.core.service.validators.Severity;
 import com.ia.core.service.validators.ValidationError;
 import com.ia.core.service.validators.ValidationResult;
 import lombok.Getter;
+import lombok.extern.slf4j.Slf4j;
+import lombok.RequiredArgsConstructor;
 /**
  * Regra de negócio: Título do agente é obrigatório.
  * <p>
@@ -22,19 +24,13 @@ import lombok.Getter;
  * @since 1.0.0
  */
 @ValidatorScope
+@Slf4j
+@RequiredArgsConstructor
 public class AgenteTituloObrigatorioRule implements BusinessRule<AgenteDTO> {
-    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(AgenteTituloObrigatorioRule.class);
 
 
     @Getter
     private final Translator translator;
-
-    /**
-     * @param translator Translator para mensagens i18n
-     */
-    public AgenteTituloObrigatorioRule(Translator translator) {
-        this.translator = translator;
-    }
 
     @Override
     public String getCode() {

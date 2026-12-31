@@ -12,6 +12,7 @@ import java.io.IOException;
 import java.time.Duration;
 import java.util.concurrent.TimeoutException;
 import java.util.function.Supplier;
+import lombok.extern.slf4j.Slf4j;
 
 /**
  * Handles circuit breaker strategy configuration and execution.
@@ -32,8 +33,8 @@ import java.util.function.Supplier;
  * @since 1.0.0
  */
 @Component
+@Slf4j
 public class CircuitBreakerStrategyHandler extends AbstractResilienceStrategyHandler<CircuitBreaker> {
-    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(CircuitBreakerStrategyHandler.class);
 
 
     /**

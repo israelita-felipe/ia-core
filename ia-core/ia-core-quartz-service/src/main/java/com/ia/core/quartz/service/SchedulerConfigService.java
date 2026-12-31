@@ -17,6 +17,7 @@ import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.Map;
+import lombok.extern.slf4j.Slf4j;
 
 /**
  * Serviço para gerenciamento de configurações do agendador Quartz. Responsável
@@ -36,10 +37,10 @@ import java.util.Map;
  * @see SchedulerConfigDTO
  */
 @Service
+@Slf4j
 public class SchedulerConfigService
     extends CrudSecuredBaseService<SchedulerConfig, SchedulerConfigDTO>
     implements SchedulerUseCase {
-    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(SchedulerConfigService.class);
 
 
     private final SchedulerListenerService listenerService;

@@ -7,6 +7,7 @@ import tools.jackson.core.JacksonException;
 import tools.jackson.core.JsonGenerator;
 import tools.jackson.databind.SerializationContext;
 import tools.jackson.databind.ValueSerializer;
+import lombok.RequiredArgsConstructor;
 
 /**
  * Serializer que mascara valores textuais de propriedades anotadas com
@@ -21,21 +22,11 @@ import tools.jackson.databind.ValueSerializer;
  * @since 1.0.0
  * @see LgpdMaskingJacksonModule
  */
+@RequiredArgsConstructor
 public class LgpdMaskingJsonSerializer extends ValueSerializer<Object> {
 
     private final ValueSerializer<Object> delegate;
     private final MaskType maskType;
-
-    /**
-     * Cria o serializer.
-     *
-     * @param delegate serializer original da propriedade, pode ser {@code null}
-     * @param maskType estratégia de mascaramento declarada no campo
-     */
-    public LgpdMaskingJsonSerializer(ValueSerializer<Object> delegate, MaskType maskType) {
-        this.delegate = delegate;
-        this.maskType = maskType;
-    }
 
     @Override
     public void serialize(Object value, JsonGenerator gen, SerializationContext ctxt)

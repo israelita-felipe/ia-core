@@ -11,6 +11,7 @@ import com.ia.core.service.validators.ValidationResult;
 import lombok.Getter;
 import java.net.URI;
 import java.net.URISyntaxException;
+import lombok.RequiredArgsConstructor;
 
 /**
  * Regra de negócio: Base URL válida quando informada.
@@ -25,14 +26,11 @@ import java.net.URISyntaxException;
  * @since 1.0.0
  */
 @ValidatorScope
+@RequiredArgsConstructor
 public class AgenteBaseUrlValidaAcpRule implements BusinessRule<AgenteDTO> {
 
     @Getter
     private final Translator translator;
-
-    public AgenteBaseUrlValidaAcpRule(Translator translator) {
-        this.translator = translator;
-    }
 
     @Override
     public String getCode() {

@@ -17,6 +17,8 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.function.Supplier;
+import lombok.RequiredArgsConstructor;
+import lombok.AccessLevel;
 
 /**
  * {@link TabSheet} da camada view com hierarquia controlada, variante de
@@ -498,6 +500,7 @@ public class IaTabSheet extends TabSheet {
   /**
    * Conteúdo lazy de uma aba: contêiner vazio, fábrica e estado de carga.
    */
+  @RequiredArgsConstructor(access = AccessLevel.PRIVATE)
   private static final class LazyContent implements Serializable {
 
     /**
@@ -519,15 +522,5 @@ public class IaTabSheet extends TabSheet {
      * Indica se o conteúdo real já foi criado.
      */
     private boolean loaded;
-
-    /**
-     * @param placeholder     contêiner da aba
-     * @param contentSupplier fábrica do conteúdo real
-     */
-    private LazyContent(Div placeholder,
-                        Supplier<Component> contentSupplier) {
-      this.placeholder = placeholder;
-      this.contentSupplier = contentSupplier;
-    }
   }
 }

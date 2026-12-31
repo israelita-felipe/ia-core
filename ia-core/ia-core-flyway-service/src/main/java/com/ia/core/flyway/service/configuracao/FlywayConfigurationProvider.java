@@ -15,6 +15,7 @@ import java.util.List;
 import java.util.Properties;
 import java.util.Map;
 import java.util.Set;
+import lombok.extern.slf4j.Slf4j;
 
 
 /**
@@ -28,8 +29,8 @@ import java.util.Set;
  */
 @Component
 @EnableConfigurationProperties(FlywayProperties.class)
+@Slf4j
 public class FlywayConfigurationProvider implements ConfigurationProvider {
-    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(FlywayConfigurationProvider.class);
 
 
     private static final Set<String> ALLOWED_CHAVES = Set.of(

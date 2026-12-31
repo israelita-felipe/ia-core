@@ -5,7 +5,7 @@
 This index is generated from the available `*/SKILL.md` files. Update the skill
 frontmatter, then regenerate this catalog; do not maintain a separate skill list.
 
-**Available skills: 95**
+**Available skills: 98**
 
 | Skill | Description |
 | --- | --- |
@@ -33,6 +33,7 @@ frontmatter, then regenerate this catalog; do not maintain a separate skill list
 | [implementing-vaadin-form-binding](implementing-vaadin-form-binding/SKILL.md) | Implementing Vaadin form binding in Biblia using ia-core FormView and Binder patterns for fields, translation labels, combo boxes, rich text areas, and responsive layout. Use... |
 | [implementing-vaadin-list-view](implementing-vaadin-list-view/SKILL.md) | Implementing Vaadin Grid list views in Biblia following the ia-core list pattern with ListView, IListViewModel, sizing, columns, and CRUD selection behavior. Use when creating... |
 | [implementing-vaadin-page-view](implementing-vaadin-page-view/SKILL.md) | Implementing Vaadin CRUD pages in the Biblia project using the ia-core MVVM pattern with PageView, PageViewModel, FormView, ListView, and route-based navigation. Use when... |
+| [java-junit](java-junit/SKILL.md) | Write, review and fix Java unit tests with JUnit 5 and JUnit 6 (Jupiter), AssertJ and Mockito: assertions, parameterized and nested tests, mocking rules, deterministic time and... |
 | [jooq-persistence](jooq-persistence/SKILL.md) | Builds the persistence layer of a use case (UC-XXX) with jOOQ: one @Repository per aggregate with an injected DSLContext, type-safe queries against the classes jOOQ generates... |
 | [jooq-persistence-test](jooq-persistence-test/SKILL.md) | Writes the persistence layer tests of a use case (UC-XXX) for jOOQ repositories: integration tests against a real database (Testcontainers PostgreSQL or the project's database)... |
 | [managing-architecture-decision-records](managing-architecture-decision-records/SKILL.md) | Managing Architecture Decision Records (ADRs) by identifying architectural patterns, creating new ADRs for technical decisions, and updating existing documentation. Use when... |
@@ -78,6 +79,7 @@ frontmatter, then regenerate this catalog; do not maintain a separate skill list
 | [requirements](requirements/SKILL.md) | Gathers, organizes, and documents software requirements into structured catalogs with functional requirements (user stories), non-functional requirements (measurable quality... |
 | [reverse-engineer](reverse-engineer/SKILL.md) | Reverse-engineers an existing software project into AI Unified Process artifacts: a PlantUML use case diagram, per-use-case specification documents, and an entity model with a... |
 | [spec-review](spec-review/SKILL.md) | Reviews the specification artifacts in docs/ (requirements, use case diagram, use cases, test cases, BPMN models, entity model, glossary, ADRs) against each other: a... |
+| [spring-boot-testing](spring-boot-testing/SKILL.md) | Expert Spring Boot testing specialist that selects the best testing techniques for your situation: test slices, Testcontainers with @ServiceConnection, Failsafe integration... |
 | [spring-client](spring-client/SKILL.md) | Builds the client layer of a use case (UC-XXX) in a Spring Boot application: for every external system its Secondary Actors line names and docs/architecture/stack.md maps under... |
 | [spring-client-test](spring-client-test/SKILL.md) | Writes the client layer tests of a use case (UC-XXX) in a Spring Boot application: for each external system the use case calls, adapter tests against a stub of the provider's... |
 | [spring-rest](spring-rest/SKILL.md) | Implements the REST API layer of a use case (UC-XXX) in a Spring Boot application: @RestController endpoints on top of the service layer, request and response DTO records,... |
@@ -86,6 +88,7 @@ frontmatter, then regenerate this catalog; do not maintain a separate skill list
 | [spring-service-test](spring-service-test/SKILL.md) | Writes the service layer tests of a use case (UC-XXX) in a Spring Boot application: every business rule with its allowed and its rejected case, every alternative flow the... |
 | [stack](stack/SKILL.md) | Records the technical layers of a project in docs/architecture/stack.md, the AI Unified Process stack file: which technology and which layer skill builds and tests the... |
 | [sync-traceability-matrices](sync-traceability-matrices/SKILL.md) | Maintain bidirectional traceability between canonical AIUP requirements, OpenSpec tasks, executable tests, and code. Domain artifacts in docs/ remain canonical; migration is a... |
+| [tdd](tdd/SKILL.md) | Test-driven development. Use when the user wants to build features or fix bugs test-first, mentions "red-green-refactor", or wants integration tests. |
 | [test-case](test-case/SKILL.md) | Creates end-to-end test case documents (TC-*.md) that chain several use cases into one user journey with a step-by-step Flow table, concrete test data, and final validations.... |
 | [test-case-coverage](test-case-coverage/SKILL.md) | Audits an already-automated test case (TC-XXX) — one end-to-end journey across several use cases — against its document and reports a coverage matrix: which Flow rows,... |
 | [test-case-implement](test-case-implement/SKILL.md) | Implements a test case (TC-XXX) as an automated end-to-end test: runs the E2E test skill recorded in docs/architecture/stack.md (vaadin-e2e-test, playwright-e2e-test) with the... |

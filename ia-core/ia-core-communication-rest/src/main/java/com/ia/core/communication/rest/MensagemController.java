@@ -24,6 +24,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import com.ia.core.communication.service.model.mensagem.MensagemUseCase;
+import lombok.extern.slf4j.Slf4j;
 
 // Usando a constante do BaseController para o nome do esquema de segurança JWT
 
@@ -48,9 +49,9 @@ import com.ia.core.communication.service.model.mensagem.MensagemUseCase;
       description = "Gerenciamento de mensagens de comunicação")
 @RestController
 @RequestMapping("/api/${api.version}/mensagem")
+@Slf4j
 public class MensagemController
   extends DefaultBaseController<Mensagem, MensagemDTO> {
-    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(MensagemController.class);
 
 
   /**

@@ -3,10 +3,10 @@ package com.ia.core.security.service.lgpd;
 import com.ia.core.security.model.lgpd.LgpdForgettablePayload;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import com.ia.core.security.service.lgpd.port.LgpdForgettablePayloadRepositoryPort;
+import com.ia.core.service.annotations.TransactionalWrite;
 
 /**
  * Serviço de agendamento para políticas de retenção de dados pessoais
@@ -37,7 +37,7 @@ public class LgpdRetentionScheduler {
    * Identifica dados que atingiram o período de retenção e executa eliminação.
    */
   @Scheduled(cron = "0 0 3 * * *") // Diariamente às 03:00
-  @Transactional
+  @TransactionalWrite
   public void checkRetentionPolicies() {
     // Buscar payloads pendentes de eliminação
     List<LgpdForgettablePayload> pending = payloadRepository.findByProcessingStatus(

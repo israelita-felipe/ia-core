@@ -13,6 +13,7 @@ import java.io.Serializable;
 import java.util.Objects;
 import java.util.Set;
 import java.util.UUID;
+import lombok.extern.slf4j.Slf4j;
 
 /**
  * Classe base para DTO
@@ -25,10 +26,10 @@ import java.util.UUID;
 @SuperBuilder(toBuilder = true)
 @AllArgsConstructor
 @NoArgsConstructor
+@Slf4j
 public abstract class AbstractBaseEntityDTO<T extends Serializable>
     extends AbstractDTO<T>
     implements BaseEntityDTO<T>, Comparable<AbstractBaseEntityDTO<T>> {
-    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(AbstractBaseEntityDTO.class);
 
     /**
      * Serial UID

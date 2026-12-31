@@ -8,6 +8,7 @@ import com.ia.core.service.validators.Severity;
 import com.ia.core.service.validators.ValidationError;
 import com.ia.core.service.validators.ValidationResult;
 import com.ia.core.service.validators.ValidatorScope;
+import lombok.RequiredArgsConstructor;
 
 /**
  * Regra de negócio que verifica se o canal de comunicação é válido para envio.
@@ -18,6 +19,7 @@ import com.ia.core.service.validators.ValidatorScope;
  * @since 1.0.0
  */
 @ValidatorScope
+@RequiredArgsConstructor
 public class MensagemCanalValidoRule implements BusinessRule<MensagemDTO> {
 
   /**
@@ -31,15 +33,6 @@ public class MensagemCanalValidoRule implements BusinessRule<MensagemDTO> {
   };
 
   private final Translator translator;
-
-  /**
-   * Construtor com tradutor.
-   *
-   * @param translator tradutor para mensagens de validação
-   */
-  public MensagemCanalValidoRule(Translator translator) {
-    this.translator = translator;
-  }
 
   @Override
   public String getCode() {

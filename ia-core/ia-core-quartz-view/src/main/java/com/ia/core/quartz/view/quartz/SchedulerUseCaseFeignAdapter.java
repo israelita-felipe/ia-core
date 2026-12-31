@@ -9,6 +9,7 @@ import org.springframework.stereotype.Component;
 
 import java.util.List;
 import java.util.Map;
+import lombok.RequiredArgsConstructor;
 
 /**
  * Adapter de entrada Feign para o {@link SchedulerUseCase}.
@@ -19,16 +20,10 @@ import java.util.Map;
  * @see QuartzClient
  */
 @Component
+@RequiredArgsConstructor
 public class SchedulerUseCaseFeignAdapter implements SchedulerUseCase, ValidationUseCase<SchedulerConfigDTO> {
 
   private final QuartzClient client;
-
-  /**
-   * @param client cliente Feign do Quartz
-   */
-  public SchedulerUseCaseFeignAdapter(QuartzClient client) {
-    this.client = client;
-  }
 
   @Override
   public List<SchedulerConfigDTO> findAtivos() {

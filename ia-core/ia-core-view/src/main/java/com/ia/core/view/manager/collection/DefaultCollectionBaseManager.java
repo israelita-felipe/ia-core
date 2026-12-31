@@ -15,6 +15,7 @@ import java.util.Collection;
 import java.util.Collections;
 import java.util.UUID;
 import java.util.function.BiConsumer;
+import lombok.extern.slf4j.Slf4j;
 
 /**
  * Classe padrão para criação de um serviço da view com todos os clientes.
@@ -22,11 +23,11 @@ import java.util.function.BiConsumer;
  * @author Israel Araújo
  * @param <D> Tipo de dado {@link DTO}
  */
+@Slf4j
 public abstract class DefaultCollectionBaseManager<D extends Serializable>
   extends DefaultBaseManager<D>
   implements CountBaseManager<D>, FindBaseManager<D>, DeleteBaseManager<D>,
   ListBaseManager<D>, SaveBaseManager<D> {
-    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(DefaultCollectionBaseManager.class);
 
 
   /**

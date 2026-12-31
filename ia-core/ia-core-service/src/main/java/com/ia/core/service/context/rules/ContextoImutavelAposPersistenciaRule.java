@@ -7,6 +7,7 @@ import com.ia.core.service.validators.Severity;
 import com.ia.core.service.validators.ValidationError;
 import com.ia.core.service.validators.ValidationResult;
 import java.util.Objects;
+import lombok.RequiredArgsConstructor;
 
 /**
  * RN CTX_001 - Contexto Imutável Após Persistência.
@@ -14,13 +15,10 @@ import java.util.Objects;
  * Garante que o contexto não possa ser modificado após a persistência.
  * </p>
  */
+@RequiredArgsConstructor
 public class ContextoImutavelAposPersistenciaRule implements BusinessRule<ServiceExecutionContext<?, ?>> {
 
     private final Translator translator;
-
-    public ContextoImutavelAposPersistenciaRule(Translator translator) {
-        this.translator = translator;
-    }
 
     @Override
     public String getCode() {

@@ -5,6 +5,7 @@ import jakarta.annotation.PostConstruct;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import java.io.Serializable;
+import lombok.extern.slf4j.Slf4j;
 
 /**
  * Classe abstrata base para um service da view.
@@ -12,18 +13,15 @@ import java.io.Serializable;
  * @author Israel Araújo
  * @param <D> {@link Serializable}
  */
+@Slf4j
+@RequiredArgsConstructor
 public abstract class AbstractBaseManager<D extends Serializable>
   implements BaseManager<D> {
-    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(AbstractBaseManager.class);
 
     /**
      * Serviço do controlador.
      */
     protected final AbstractBaseManagerConfig<D> config;
-
-    public AbstractBaseManager(AbstractBaseManagerConfig<D> config) {
-        this.config = config;
-    }
 
     public AbstractBaseManagerConfig<D> getConfig() {
         return config;

@@ -1,14 +1,13 @@
 package com.ia.core.security.service.lgpd;
 
 import com.ia.core.security.service.model.lgpd.LgpdAuditAccessDTO;
+import com.ia.core.service.annotations.TransactionalWriteIndependent;
 import io.micrometer.core.instrument.Counter;
 import io.micrometer.core.instrument.MeterRegistry;
 import io.micrometer.core.instrument.Timer;
 import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Propagation;
-import org.springframework.transaction.annotation.Transactional;
 
 import java.util.concurrent.TimeUnit;
 
@@ -97,7 +96,7 @@ public class LgpdReadAuditService {
      * @param record DTO de auditoria LGPD já construído pelo handler de leitura
      * @return registro LGPD persistido
      */
-    @Transactional(propagation = Propagation.REQUIRES_NEW, readOnly = false)
+    @TransactionalWriteIndependent
     public LgpdAuditAccessDTO logRead(LgpdAuditAccessDTO record) {
         long start = System.nanoTime();
         try {

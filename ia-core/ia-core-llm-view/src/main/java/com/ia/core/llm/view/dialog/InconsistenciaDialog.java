@@ -14,6 +14,7 @@ import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.component.textfield.TextArea;
 import java.util.List;
+import lombok.extern.slf4j.Slf4j;
 
 /**
  * Dialog para exibição e explicação de inconsistências em ontologias.
@@ -21,9 +22,9 @@ import java.util.List;
  * @author Israel Araújo
  * @since 1.0.0
  */
+@Slf4j
 public class InconsistenciaDialog extends Dialog
   implements HasButtonCreator, HasTextAreaCreator {
-    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(InconsistenciaDialog.class);
 
 
   private final TextArea explicacaoArea;

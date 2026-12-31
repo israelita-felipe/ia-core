@@ -14,6 +14,7 @@ import org.springframework.stereotype.Component;
 import java.lang.reflect.Method;
 import java.util.Objects;
 import java.util.function.Supplier;
+import lombok.extern.slf4j.Slf4j;
 
 /**
  * AOP Aspect that intercepts methods annotated with {@link Resilient}
@@ -49,8 +50,8 @@ import java.util.function.Supplier;
  */
 @Aspect
 @Component
+@Slf4j
 public class ResilienceAspect {
-    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(ResilienceAspect.class);
 
 
     private final ResilienceRegistry resilienceRegistry;
