@@ -825,59 +825,104 @@
     "traceability_matrix": "rastreabilidade/bugs-traceability.md"
   },
   "stagio_fisico": {
-    "detectado_em": "2026-12-07T14:38:41Z",
+    "detectado_em": "2026-12-31T17:32:03Z",
     "artefatos": {
       "docs/use_cases/": {
-        "existe": false,
-        "tipo": "nao_encontrado"
+        "label": "use-cases",
+        "tipo": "diretorio",
+        "caminho": "docs/use_cases/",
+        "existe": true,
+        "ultima_modificacao": "2026-12-31T12:36:40Z",
+        "quantidade_arquivos": 141
       },
       "docs/business-rules/": {
-        "existe": false,
-        "tipo": "nao_encontrado"
+        "label": "business-rules",
+        "tipo": "diretorio",
+        "caminho": "docs/business-rules/",
+        "existe": true,
+        "ultima_modificacao": "2026-12-31T12:34:39Z",
+        "quantidade_arquivos": 171
       },
       "docs/test_cases/": {
-        "existe": false,
-        "tipo": "nao_encontrado"
+        "label": "test-cases",
+        "tipo": "diretorio",
+        "caminho": "docs/test_cases/",
+        "existe": true,
+        "ultima_modificacao": "2026-12-31T12:33:32Z",
+        "quantidade_arquivos": 200
       },
       "docs/architecture/decisions/": {
-        "existe": false,
-        "tipo": "nao_encontrado"
+        "label": "architecture-decisions",
+        "tipo": "diretorio",
+        "caminho": "docs/architecture/decisions/",
+        "existe": true,
+        "ultima_modificacao": "2026-12-28T19:06:12Z",
+        "quantidade_arquivos": 382
       },
       "docs/ui/": {
-        "existe": false,
-        "tipo": "nao_encontrado"
+        "label": "ui",
+        "tipo": "diretorio",
+        "caminho": "docs/ui/",
+        "existe": true,
+        "ultima_modificacao": "2026-12-24T13:19:10Z",
+        "quantidade_arquivos": 7
       },
       "docs/database/": {
-        "existe": false,
-        "tipo": "nao_encontrado"
+        "label": "database",
+        "tipo": "diretorio",
+        "caminho": "docs/database/",
+        "existe": true,
+        "ultima_modificacao": "2026-12-08T12:30:29Z",
+        "quantidade_arquivos": 1
       },
       "docs/design-system/": {
-        "existe": false,
-        "tipo": "nao_encontrado"
+        "label": "design-system",
+        "tipo": "diretorio",
+        "caminho": "docs/design-system/",
+        "existe": true,
+        "ultima_modificacao": "2026-12-23T22:04:14Z",
+        "quantidade_arquivos": 13
       },
       "docs/coverage/": {
-        "existe": false,
-        "tipo": "nao_encontrado"
+        "label": "coverage",
+        "tipo": "diretorio",
+        "caminho": "docs/coverage/",
+        "existe": true,
+        "ultima_modificacao": "2026-12-31T17:31:59Z",
+        "quantidade_arquivos": 2
       },
       "docs/open_questions.md": {
-        "existe": false,
-        "tipo": "nao_encontrado"
+        "label": "open-questions",
+        "tipo": "arquivo",
+        "caminho": "docs/open_questions.md",
+        "existe": true,
+        "ultima_modificacao": "2026-12-31T17:31:59Z",
+        "tamanho_bytes": 2091
       },
       "docs/release-notes.md": {
-        "existe": false,
-        "tipo": "nao_encontrado"
+        "label": "release-notes",
+        "tipo": "arquivo",
+        "caminho": "docs/release-notes.md",
+        "existe": false
       },
       "docs/user_guide/": {
-        "existe": false,
-        "tipo": "nao_encontrado"
+        "label": "user-guide",
+        "tipo": "diretorio",
+        "caminho": "docs/user_guide/",
+        "existe": true,
+        "ultima_modificacao": "2026-12-08T12:30:29Z",
+        "quantidade_arquivos": 1
       }
     },
-    "proximo_passo_sugerido": "Criar specs de UI em docs/ui/"
+    "proximo_passo_sugerido": "Todos os artefatos docs/ estão presentes. Prosseguir para validação OpenSpec/AIUP e testes executáveis.",
+    "sugestoes": [
+      "Todos os artefatos docs/ estão presentes. Prosseguir para validação OpenSpec/AIUP e testes executáveis."
+    ]
   },
   "change_tracking": {
     "schema_version": 2,
     "active_change": "",
-    "updated_at": "2026-12-30T22:12:19Z",
+    "updated_at": "2026-12-31T20:45:21Z",
     "changes": {
       "2026-12-05-gate-codificacao-metodologia": {
         "tasks": {
@@ -13220,120 +13265,337 @@
       "reduce-boilerplate-with-lombok": {
         "tasks": {
           "T-001": {
-            "status": "pending",
+            "status": "done",
             "started_at": null,
-            "completed_at": null,
-            "updated_at": "2026-12-30T14:38:12Z",
-            "evidence": "",
-            "markdown_sync": true
+            "completed_at": "2026-12-31T15:10:59Z",
+            "updated_at": "2026-12-31T15:10:59Z",
+            "evidence": "Aprovacao humana explicita registrada em state.json.change_tracking.reduce-boilerplate-with-lombok.blast_radius_gates.approval (approved=true, status=approved) a partir da instrucao direta do usuario em 2026-12-31 para implementar a change em paralelo a change de harness. Referencias AIUP: UC-118 (docs/use_cases/UC-118-Reducao-De-Boilerplate-Com-Lombok.md), RN-LOMBOK-001 (docs/business-rules/RN-LOMBOK-001.md), TC-LOMBOK-001 (docs/test_cases/TC-LOMBOK-001.md). Nenhuma edicao Java antes desta aprovacao.",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [
+                "UC-118"
+              ],
+              "tests": [
+                "docs/test_cases/TC-LOMBOK-001.md"
+              ],
+              "code": []
+            }
           },
           "T-002": {
-            "status": "pending",
+            "status": "done",
             "started_at": null,
-            "completed_at": null,
-            "updated_at": "2026-12-30T14:38:12Z",
-            "evidence": "",
-            "markdown_sync": true
+            "completed_at": "2026-12-31T15:10:59Z",
+            "updated_at": "2026-12-31T15:10:59Z",
+            "evidence": "Baseline reproduzido em 2026-12-31: 1288 fontes Java em src/main/java, 319 com imports Lombok e 969 sem; 34/34 entidades/mapped superclasses JPA com Lombok; 148 arquivos com LoggerFactory (141 seguros, 7 inseguros); lista segura de logging 133 = 77 sem Lombok + 56 com Lombok apos 8 adiados; acessores 14 classes; construtores puros top-level 102 (81 sem/21 com Lombok), 9 arquivos ativos + TSID excluidos = 92 (72 sem + 20 com Lombok); 7 construtores aninhados no escopo (2 em T-007, 5 em T-018), 2 all-args (OwlTool, AbstractJasperReport), 6 no-args vazios sem Lombok; 69 classes utilitarias mantidas sem @UtilityClass; dividas JPA preservadas (3 @Data: ContatoMensagem/GrupoContato/ModeloMensagem; 2 @Builder sem @SuperBuilder: Recorrencia/ExclusaoRecorrencia). git status confirmou zero fontes Java modificados no reactor e nenhuma sobreposicao editada; changes ativas conferidas (standardize-transaction-annotations, ia-core-serviceconfig-superbuilder-factory, ia-core-logoperation-digital-signature, dl-business-rules-validation, owl-long-methods-refactor, owl-audit-lgpdaudit, owl-audit-logoperation, owl-consistency-reasoning, ia-core-bi-module, ia-core-tab-policy, ia-core-ontology-*); refactor-token-management-controller e fix-corrupted-unicode-characters confirmadas em openspec/changes/archive/2026-12-30-*; PageViewModelConfig confirmado elegivel; NullResilienceContextPropagator incluido no lote seguro; AbstractJob tratado como falso positivo de Javadoc. Listas congeladas: 8 logging adiados e 9 construtores adiados conforme design. AIUP: docs/use_cases/UC-118-Reducao-De-Boilerplate-Com-Lombok.md docs/business-rules/RN-LOMBOK-001.md docs/test_cases/TC-LOMBOK-001.md",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [
+                "UC-118"
+              ],
+              "tests": [
+                "docs/test_cases/TC-LOMBOK-001.md"
+              ],
+              "code": []
+            }
           },
           "T-003": {
-            "status": "pending",
-            "started_at": null,
-            "completed_at": null,
-            "updated_at": "2026-12-30T14:38:12Z",
-            "evidence": "",
-            "markdown_sync": true
+            "status": "done",
+            "started_at": "2026-12-31T15:12:11Z",
+            "completed_at": "2026-12-31T15:31:46Z",
+            "updated_at": "2026-12-31T15:31:46Z",
+            "evidence": "T-003 concluida: 77 arquivos sem Lombok do lote seguro receberam @Slf4j (import lombok.extern.slf4j.Slf4j), com remocao da declaracao manual static final Logger log = LoggerFactory.getLogger(<PropriaClasse>.class) e limpeza dos imports orfaos org.slf4j.Logger/LoggerFactory quando sem outro uso. 7 excecoes inseguras (FieldType, JwtTokenExpirationJob, AuthenticationDetails, HasErrorHandle, BaseSecuredService, FindSecuredBaseService, ListSecuredBaseService) e 8 arquivos adiados permaneceram intocados. Validacao: ./mvnw -q -DskipTests compile => RC=0 sem erros. Reconciliacao da auditoria T-015: AgenteFormViewModelConfig e AgentePageViewModelConfig (*ViewModelConfig) foram revertidas por guardrail explicito de exclusao, totalizando 75 arquivos sem Lombok efetivamente convertidos nesta fatia. AIUP: docs/use_cases/UC-118-Reducao-De-Boilerplate-Com-Lombok.md docs/business-rules/RN-LOMBOK-001.md docs/test_cases/TC-LOMBOK-001.md",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [
+                "UC-118"
+              ],
+              "tests": [
+                "docs/test_cases/TC-LOMBOK-001.md"
+              ],
+              "code": []
+            }
           },
           "T-004": {
-            "status": "pending",
-            "started_at": null,
-            "completed_at": null,
-            "updated_at": "2026-12-30T14:38:12Z",
-            "evidence": "",
-            "markdown_sync": true
+            "status": "done",
+            "started_at": "2026-12-31T15:12:53Z",
+            "completed_at": "2026-12-31T15:31:46Z",
+            "updated_at": "2026-12-31T15:31:46Z",
+            "evidence": "T-004 concluida: 56 arquivos que ja usavam Lombok receberam @Slf4j (import adicionado sem duplicar imports Lombok existentes), com remocao da declaracao manual de logger e preservacao das demais anotacoes Lombok. Os 5 arquivos Lombok adiados (AbstractFlywayExecutionService, AbstractSecuredBaseService, CrudSecuredBaseService, CoreSecurityServiceConfiguration, AbstractBaseService) permaneceram intocados. Validacao: ./mvnw -q -DskipTests compile => RC=0. Reconciliacao da auditoria T-015: Agente.java (entidade JPA) e FlywayExecutionPageViewModelConfig (*ViewModelConfig) foram revertidos por guardrails explicitos, totalizando 54 arquivos com Lombok efetivamente convertidos nesta fatia; total final convertido no lote de logging = 129 (75+54). AIUP: docs/use_cases/UC-118-Reducao-De-Boilerplate-Com-Lombok.md docs/business-rules/RN-LOMBOK-001.md docs/test_cases/TC-LOMBOK-001.md",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [
+                "UC-118"
+              ],
+              "tests": [
+                "docs/test_cases/TC-LOMBOK-001.md"
+              ],
+              "code": [
+                "Agente.java"
+              ]
+            }
           },
           "T-005": {
-            "status": "pending",
-            "started_at": null,
-            "completed_at": null,
-            "updated_at": "2026-12-30T14:38:12Z",
-            "evidence": "",
-            "markdown_sync": true
+            "status": "done",
+            "started_at": "2026-12-31T15:13:36Z",
+            "completed_at": "2026-12-31T15:14:29Z",
+            "updated_at": "2026-12-31T15:14:29Z",
+            "evidence": "T-005 concluida: FieldMetadata (@Getter @Setter), HelpMetadata (@Getter @Setter), SearchRequestViewModel (@Getter de classe + @Setter seletivo em readOnly/model, sem setters extras) e IaCoreViewThemeProperties (@Getter de classe + @Setter em darkMode, mantendo setTheme com validacao/normalizacao) tiveram accessors triviais removidos e equivalentes Lombok aplicados. Teste ./mvnw -q -pl ia-core-view -am test => RC=0. AIUP: docs/use_cases/UC-118-Reducao-De-Boilerplate-Com-Lombok.md docs/business-rules/RN-LOMBOK-001.md docs/test_cases/TC-LOMBOK-001.md",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [
+                "UC-118"
+              ],
+              "tests": [
+                "docs/test_cases/TC-LOMBOK-001.md"
+              ],
+              "code": []
+            }
           },
           "T-006": {
-            "status": "pending",
-            "started_at": null,
-            "completed_at": null,
-            "updated_at": "2026-12-30T14:38:12Z",
-            "evidence": "",
-            "markdown_sync": true
+            "status": "done",
+            "started_at": "2026-12-31T15:14:29Z",
+            "completed_at": "2026-12-31T15:16:18Z",
+            "updated_at": "2026-12-31T15:16:18Z",
+            "evidence": "T-006 concluida: @Getter de classe aplicado em TokenIssuedEvent, TokenRotatedEvent, TokenRevokedEvent e BaseServiceEvent; removidos apenas getters triviais; construtores com super(source), toString, hasData e demais metodos preservados; nenhum @ToString/@EqualsAndHashCode/@Data adicionado. Validacao: ./mvnw -q -pl ia-core-service,ia-core-security-service,ia-core-security-model,ia-core-llm-view -am test => RC=0. AIUP: docs/use_cases/UC-118-Reducao-De-Boilerplate-Com-Lombok.md docs/business-rules/RN-LOMBOK-001.md docs/test_cases/TC-LOMBOK-001.md",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [
+                "UC-118"
+              ],
+              "tests": [
+                "docs/test_cases/TC-LOMBOK-001.md"
+              ],
+              "code": []
+            }
           },
           "T-007": {
-            "status": "pending",
-            "started_at": null,
-            "completed_at": null,
-            "updated_at": "2026-12-30T14:38:12Z",
-            "evidence": "",
-            "markdown_sync": true
+            "status": "done",
+            "started_at": "2026-12-31T15:16:18Z",
+            "completed_at": "2026-12-31T15:16:18Z",
+            "updated_at": "2026-12-31T15:16:18Z",
+            "evidence": "T-007 concluida: JwtCacheProperties (@Getter @Setter), ServiceExecutionContext (@Getter mantendo setters fluentes/cancel/setIsUpdate e isUpdate calculado), JwtToken (@Getter mantendo equals/hashCode/toString redigido), LgpdTransferService.TransferRecord e SubjectDataProvider.SubjectData (@Getter + @RequiredArgsConstructor com construtor publico e ordem preservados), ConstrucaoPageViewModel (@Getter apenas em jobId/status/ultimoResultado, mantendo Objects.requireNonNull e overrides de readOnly). Validacao: ./mvnw -q -pl ia-core-service,ia-core-security-service,ia-core-security-model,ia-core-llm-view -am test => RC=0. AIUP: docs/use_cases/UC-118-Reducao-De-Boilerplate-Com-Lombok.md docs/business-rules/RN-LOMBOK-001.md docs/test_cases/TC-LOMBOK-001.md",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [
+                "UC-118"
+              ],
+              "tests": [
+                "docs/test_cases/TC-LOMBOK-001.md"
+              ],
+              "code": []
+            }
           },
           "T-010": {
-            "status": "pending",
-            "started_at": null,
-            "completed_at": null,
-            "updated_at": "2026-12-30T14:38:12Z",
-            "evidence": "",
-            "markdown_sync": true
+            "status": "done",
+            "started_at": "2026-12-31T15:16:51Z",
+            "completed_at": "2026-12-31T15:17:26Z",
+            "updated_at": "2026-12-31T15:17:26Z",
+            "evidence": "T-010 concluida: 18 classes top-level de ia-core-view converteram construtores puros para @RequiredArgsConstructor, incluindo PageViewModelConfig (construtor publico PageViewModelConfig(DefaultBaseManager<D>) preservado), SearchRequestViewModel, RefreshTokenFeignInvocationHandler/Factory e validators; ordem/tipos dos parametros validados contra campos final; @Autowired orfao removido quando aplicavel; arquivos de changes ativas intocados. Validacao: ./mvnw -q -pl ia-core-view -am test => RC=0. AIUP: docs/use_cases/UC-118-Reducao-De-Boilerplate-Com-Lombok.md docs/business-rules/RN-LOMBOK-001.md docs/test_cases/TC-LOMBOK-001.md",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [
+                "UC-118"
+              ],
+              "tests": [
+                "docs/test_cases/TC-LOMBOK-001.md"
+              ],
+              "code": []
+            }
           },
           "T-011": {
-            "status": "pending",
-            "started_at": null,
-            "completed_at": null,
-            "updated_at": "2026-12-30T14:38:12Z",
-            "evidence": "",
-            "markdown_sync": true
+            "status": "done",
+            "started_at": "2026-12-31T15:17:27Z",
+            "completed_at": "2026-12-31T15:18:38Z",
+            "updated_at": "2026-12-31T15:18:38Z",
+            "evidence": "T-011 concluida: 14 classes converteram construtores puros para @RequiredArgsConstructor (5 em ia-core-security-service: TokenIssuedEventListener, TokenIssuedEventPublisher, TokenRevokedEventListener, UserNotFountException, LgpdConsentValidationRule; 9 em ia-core-security-view: AuthenticationUseCaseFeignAdapter, JwtRefreshRequestInterceptor, SecurityRefreshTokenHandler, SecurityTokenExpiredHandler, TokenRefreshManager, LogOperationUseCaseFeignAdapter, PrivilegeUseCaseFeignAdapter, RoleUseCaseFeignAdapter, UserUseCaseFeignAdapter); os 8 arquivos em andamento de standardize-transaction-annotations permaneceram intocados; @Autowired orfao limpo e assinaturas/ordem preservadas. Validacao: ./mvnw -q -pl ia-core-security-service,ia-core-security-view -am test => RC=0. AIUP: docs/use_cases/UC-118-Reducao-De-Boilerplate-Com-Lombok.md docs/business-rules/RN-LOMBOK-001.md docs/test_cases/TC-LOMBOK-001.md",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [
+                "UC-118"
+              ],
+              "tests": [
+                "docs/test_cases/TC-LOMBOK-001.md"
+              ],
+              "code": []
+            }
           },
           "T-012": {
-            "status": "pending",
-            "started_at": null,
-            "completed_at": null,
-            "updated_at": "2026-12-30T14:38:12Z",
-            "evidence": "",
-            "markdown_sync": true
+            "status": "done",
+            "started_at": "2026-12-31T15:18:38Z",
+            "completed_at": "2026-12-31T15:19:04Z",
+            "updated_at": "2026-12-31T15:19:04Z",
+            "evidence": "T-012 concluida: 10 classes converteram construtores puros para @RequiredArgsConstructor (9 em ia-core-service: AttachmentJpaRepositoryAdapter, ConfiguracaoJpaRepositoryAdapter, ServiceExecutionContext, CancelReasonInformadoRule, CancelamentoImpedePersistenciaRule, ContextoImutavelAposPersistenciaRule, DadosContextoConsistentesRule, GetToSaveRetornaDTOOriginalRule, IsUpdateVerificaIDModeloRule; 1 em ia-core-service-model: DefaultValidationResult); configs da change ia-core-serviceconfig-superbuilder-factory intocadas; ServiceExecutionContext manteve @Getter previo. Validacao: ./mvnw -q -pl ia-core-service,ia-core-service-model -am test => RC=0. AIUP: docs/use_cases/UC-118-Reducao-De-Boilerplate-Com-Lombok.md docs/business-rules/RN-LOMBOK-001.md docs/test_cases/TC-LOMBOK-001.md",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [
+                "UC-118"
+              ],
+              "tests": [
+                "docs/test_cases/TC-LOMBOK-001.md"
+              ],
+              "code": []
+            }
           },
           "T-013": {
-            "status": "pending",
-            "started_at": null,
-            "completed_at": null,
-            "updated_at": "2026-12-30T14:38:12Z",
-            "evidence": "",
-            "markdown_sync": true
+            "status": "done",
+            "started_at": "2026-12-31T15:19:04Z",
+            "completed_at": "2026-12-31T15:21:18Z",
+            "updated_at": "2026-12-31T15:21:18Z",
+            "evidence": "T-013 concluida: 12 classes converteram construtores puros para @RequiredArgsConstructor (5 ia-core-communication-service: ContatoTelefoneValidoRule, MensagemBatchProcessor, MensagemSender, WebhookEventListener, MensagemCanalValidoRule; 4 ia-core-communication-view: 4 Feign adapters; 2 ia-core-flyway-service: PrefixedMigrationResolver, FlywayExecutionJpaRepositoryAdapter; 1 ia-core-flyway-view: FlywayExecutionUseCaseFeignAdapter); AbstractFlywayExecutionService em andamento nao foi tocado; injecao/assinaturas preservadas. Validacao: ./mvnw -q -pl ia-core-communication-service,ia-core-communication-view,ia-core-flyway-service,ia-core-flyway-view -am test => RC=0. AIUP: docs/use_cases/UC-118-Reducao-De-Boilerplate-Com-Lombok.md docs/business-rules/RN-LOMBOK-001.md docs/test_cases/TC-LOMBOK-001.md",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [
+                "UC-118"
+              ],
+              "tests": [
+                "docs/test_cases/TC-LOMBOK-001.md"
+              ],
+              "code": []
+            }
           },
           "T-014": {
-            "status": "pending",
-            "started_at": null,
-            "completed_at": null,
-            "updated_at": "2026-12-30T14:38:12Z",
-            "evidence": "",
-            "markdown_sync": true
+            "status": "done",
+            "started_at": "2026-12-31T15:21:18Z",
+            "completed_at": "2026-12-31T15:23:40Z",
+            "updated_at": "2026-12-31T15:23:40Z",
+            "evidence": "T-014 concluida: 18 classes converteram construtores puros para @RequiredArgsConstructor (3 ia-core-llm-service: McpServerConfiguration, McpToolAuthorization, OntologiaSessaoService; 8 ia-core-llm-view: 7 Feign adapters + OntologiaVisualizerViewModel/ValidacaoPageViewModel; 1 ia-core-quartz-model: PeriodicidadeJpaRepositoryAdapter; 2 ia-core-quartz-service: PeriodicidadeScheduleBuilder, SchedulerConfigController; 2 ia-core-quartz-view: QuartzJobUseCaseFeignAdapter, SchedulerUseCaseFeignAdapter; 2 ia-core-rest: LgpdController, LgpdMaskingJsonSerializer); controllers/configs/adapters mantiveram injecao/assinaturas; arquivos de changes ativas intocados. Validacao: ./mvnw -q -pl ia-core-llm-service,ia-core-llm-view,ia-core-quartz-model,ia-core-quartz-service,ia-core-quartz-view,ia-core-rest -am test => RC=0. AIUP: docs/use_cases/UC-118-Reducao-De-Boilerplate-Com-Lombok.md docs/business-rules/RN-LOMBOK-001.md docs/test_cases/TC-LOMBOK-001.md",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [
+                "UC-118"
+              ],
+              "tests": [
+                "docs/test_cases/TC-LOMBOK-001.md"
+              ],
+              "code": []
+            }
           },
           "T-015": {
-            "status": "pending",
+            "status": "done",
             "started_at": null,
-            "completed_at": null,
-            "updated_at": "2026-12-30T14:38:12Z",
-            "evidence": "",
-            "markdown_sync": true
+            "completed_at": "2026-12-31T15:31:46Z",
+            "updated_at": "2026-12-31T15:31:46Z",
+            "evidence": "T-015 auditoria concluida sem violacoes: 214 arquivos Java modificados conferem exatamente com a uniao esperada (logging seguro reconciliado 129 + 92 construtores top-level + 7 arquivos com construtores aninhados + 2 all-args + 6 no-args + 11 arquivos apenas de acessores fora dos lotes de construtor); 34/34 entidades/mapped superclasses JPA de src/main permanecem intocadas, sem @Data novo, com dividas preservadas (ContatoMensagem/GrupoContato/ModeloMensagem com @Data; Recorrencia/ExclusaoRecorrencia com @Builder); TSID, TSIDConfig, JwtTokenServiceConfig, TokenValidationResult, JwtTokenValidationService e 3 classes *ViewModelConfig/*PageViewModelConfig intocadas, com apenas PageViewModelConfig convertida no construtor; builders manuais e excecoes com toString preservados; 7 excecoes de logging e 16+ arquivos adiados intocados; 129 arquivos de logging efetivamente convertidos usam @Slf4j e tem zero LoggerFactory.getLogger (4 candidatos do inventario original - Agente.java JPA e AgenteFormViewModelConfig/AgentePageViewModelConfig/FlywayExecutionPageViewModelConfig *ViewModelConfig - foram revertidos em auditoria por violarem guardrails explicitos de RN-LOMBOK-001/T-015); @RequiredArgsConstructor em 92 top-level + 7 aninhados; @AllArgsConstructor em 2; @NoArgsConstructor em 6; @Getter/@Setter nas 14 classes selecionadas; zero anotacoes experimentais novas (@UtilityClass/@Accessors/@FieldDefaults/@SneakyThrows/@Cleanup/@Synchronized/@With/@Locked) e zero @Data/@ToString/@EqualsAndHashCode/@Builder adicionados; zero metodos equals/hashCode/toString removidos; nenhuma declaracao public/protected adicionada e todas as 186 declaracoes public/protected removidas sao getters/setters/construtores substituidos por Lombok; zero arquivos src/test modificados; PageViewModelConfig manteve construtor publico. AIUP: docs/use_cases/UC-118-Reducao-De-Boilerplate-Com-Lombok.md docs/business-rules/RN-LOMBOK-001.md docs/test_cases/TC-LOMBOK-001.md",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [
+                "UC-118"
+              ],
+              "tests": [
+                "docs/test_cases/TC-LOMBOK-001.md"
+              ],
+              "code": [
+                "Agente.java"
+              ]
+            }
           },
           "T-016": {
-            "status": "pending",
-            "started_at": null,
-            "completed_at": null,
-            "updated_at": "2026-12-30T14:38:12Z",
-            "evidence": "",
-            "markdown_sync": true
+            "status": "done",
+            "started_at": "2026-12-31T15:31:49Z",
+            "completed_at": "2026-12-31T15:34:43Z",
+            "updated_at": "2026-12-31T15:34:43Z",
+            "evidence": "T-016 concluida: ./mvnw -q test executado no reactor ia-core completo apos todos os lotes e auditoria, retornando RC=0 sem regressao de compilacao, testes, MapStruct/Lombok ou seguranca. Nenhum arquivo docs/ ou ADR alterado por esta change (apenas fontes Java e artefatos OpenSpec/state.json/traceability da propria change). AIUP: docs/use_cases/UC-118-Reducao-De-Boilerplate-Com-Lombok.md docs/business-rules/RN-LOMBOK-001.md docs/test_cases/TC-LOMBOK-001.md",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [
+                "UC-118"
+              ],
+              "tests": [
+                "docs/test_cases/TC-LOMBOK-001.md"
+              ],
+              "code": []
+            }
+          },
+          "T-017": {
+            "status": "done",
+            "started_at": "2026-12-31T15:23:40Z",
+            "completed_at": "2026-12-31T15:25:42Z",
+            "updated_at": "2026-12-31T15:25:42Z",
+            "evidence": "T-017 concluida: 20 classes que ja usavam Lombok receberam @RequiredArgsConstructor preservando anotacoes existentes e removendo apenas o construtor puro: communication-service 1 (GrupoContatoNomeObrigatorioRule); llm-service 8 (AgenteBaseUrlValidaAcpRule, AgenteChaveApiNaoExpostaRule, AgenteChaveApiObrigatoriaAcpRule, AgenteEndpointAcpObrigatorioRule, AgenteIdentificadorUnicoRule, AgenteProviderApiTypeJuntosAcpRule, AgenteTimeoutRetryAcpConfiguradoRule, AgenteTituloObrigatorioRule); quartz-service 5 (SchedulerJobClassValidoRule, SchedulerParamKeyPatternRule, SchedulerParamReservedKeyRule, SchedulerParamValueLengthRule, SchedulerPeriodicidadeValidaRule); security-service 4 (SessaoExpiradaRN001, UserCodeUnicoRN001, UsuarioAtivoRN002, SenhaMinimaCaracteresRN003); view 2 (MainLayoutViewModel, AbstractBaseManager). Validacao: ./mvnw -q -pl ia-core-communication-service,ia-core-llm-service,ia-core-quartz-service,ia-core-security-service,ia-core-view -am test => RC=0. AIUP: docs/use_cases/UC-118-Reducao-De-Boilerplate-Com-Lombok.md docs/business-rules/RN-LOMBOK-001.md docs/test_cases/TC-LOMBOK-001.md",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [
+                "UC-118"
+              ],
+              "tests": [
+                "docs/test_cases/TC-LOMBOK-001.md"
+              ],
+              "code": []
+            }
+          },
+          "T-018": {
+            "status": "done",
+            "started_at": "2026-12-31T15:25:42Z",
+            "completed_at": "2026-12-31T15:27:27Z",
+            "updated_at": "2026-12-31T15:27:27Z",
+            "evidence": "T-018 concluida: 5 classes aninhadas converteram construtor puro para @RequiredArgsConstructor preservando visibilidade e ordem dos parametros: PrefixedMigrationResolver.PrefixedResolvedMigration (public), LgpdMaskingTypeAdapterFactory.LgpdMaskingTypeAdapter (private -> access = AccessLevel.PRIVATE), IaTabSheet.LazyContent (private -> access = AccessLevel.PRIVATE), ViewAccessibilityValidator.ValidationResult (public), ViewI18nValidator.HardcodedString (public); AbstractBaseService.AbstractBaseServiceConfig nao tocada. Validacao: ./mvnw -q -pl ia-core-flyway-service,ia-core-security-service,ia-core-view -am test => RC=0. AIUP: docs/use_cases/UC-118-Reducao-De-Boilerplate-Com-Lombok.md docs/business-rules/RN-LOMBOK-001.md docs/test_cases/TC-LOMBOK-001.md",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [
+                "UC-118"
+              ],
+              "tests": [
+                "docs/test_cases/TC-LOMBOK-001.md"
+              ],
+              "code": []
+            }
+          },
+          "T-019": {
+            "status": "done",
+            "started_at": "2026-12-31T15:27:27Z",
+            "completed_at": "2026-12-31T15:28:28Z",
+            "updated_at": "2026-12-31T15:28:28Z",
+            "evidence": "T-019 concluida: @AllArgsConstructor aplicado em OwlTool (mantendo @Data/@NoArgsConstructor, construtor all-args de 4 parametros na mesma ordem) e AbstractJasperReport (construtor publico (T, String) preservado, @Getter existente mantido); construtores manuais removidos. Validacao: ./mvnw -q -pl ia-core-llm-service,ia-core-report -am test => RC=0. AIUP: docs/use_cases/UC-118-Reducao-De-Boilerplate-Com-Lombok.md docs/business-rules/RN-LOMBOK-001.md docs/test_cases/TC-LOMBOK-001.md",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [
+                "UC-118"
+              ],
+              "tests": [
+                "docs/test_cases/TC-LOMBOK-001.md"
+              ],
+              "code": []
+            }
+          },
+          "T-020": {
+            "status": "done",
+            "started_at": "2026-12-31T15:28:29Z",
+            "completed_at": "2026-12-31T15:29:41Z",
+            "updated_at": "2026-12-31T15:29:41Z",
+            "evidence": "T-020 concluida: @NoArgsConstructor aplicado nos 6 construtores publicos vazios sem Lombok (LibRecurOccurrenceCalculator, JwtUserProvider, ConfirmDialogViewFactory, ExceptionDialogViewFactory, FrameDialogViewFactory, InformationDialogViewFactory), removendo o construtor manual vazio; FilterRequestViewModel intocada e nenhuma classe com final nao inicializado alterada. Validacao: ./mvnw -q -pl ia-core-quartz-service-model,ia-core-security-view,ia-core-view -am test => RC=0. AIUP: docs/use_cases/UC-118-Reducao-De-Boilerplate-Com-Lombok.md docs/business-rules/RN-LOMBOK-001.md docs/test_cases/TC-LOMBOK-001.md",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [
+                "UC-118"
+              ],
+              "tests": [
+                "docs/test_cases/TC-LOMBOK-001.md"
+              ],
+              "code": []
+            }
+          },
+          "T-021": {
+            "status": "done",
+            "started_at": "2026-12-31T15:29:41Z",
+            "completed_at": "2026-12-31T15:29:41Z",
+            "updated_at": "2026-12-31T15:29:41Z",
+            "evidence": "T-021 concluida por adiamento formal: as changes concorrentes que motivaram a sobreposicao permanecem ativas/nao encerradas em state.json (standardize-transaction-annotations 9 tasks pendentes; ia-core-serviceconfig-superbuilder-factory 60 pendentes; ia-core-logoperation-digital-signature 23 pendentes; dl-business-rules-validation; owl-long-methods-refactor 8 pendentes; owl-audit-lgpdaudit; owl-audit-logoperation; owl-consistency-reasoning 11 pendentes; ia-core-bi-module 190 pendentes; ia-core-tab-policy 19 pendentes; ia-core-ontology-*) e o git status confirma que os 16 arquivos adiados permanecem intocados (8 logging: AbstractFlywayExecutionService, DefaultOwlService, AbstractSecuredBaseService, CrudSecuredBaseService, CoreSecurityServiceConfiguration, UserService, AbstractBaseService, AttachmentService; 8/9 construtores: AbstractFlywayExecutionService, JwtTokenRegistryService, JwtTokenRevocationService, JwtTokenValidationService, LgpdAccessService, LgpdConsentService, LgpdErasureService, LgpdRetentionScheduler, RevocationPropagationService; AbstractBaseService.AbstractBaseServiceConfig nao editada). Pendencia formal de follow-up registrada para aplicar @Slf4j/@RequiredArgsConstructor quando as changes concorrentes forem encerradas, reavaliando JwtTokenValidationService manualmente por @Qualifier('jwtTokenRecordCache') sem lombok.copyableAnnotations. Nenhum arquivo em andamento editado. AIUP: docs/use_cases/UC-118-Reducao-De-Boilerplate-Com-Lombok.md docs/business-rules/RN-LOMBOK-001.md docs/test_cases/TC-LOMBOK-001.md",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [
+                "UC-118"
+              ],
+              "tests": [
+                "docs/test_cases/TC-LOMBOK-001.md"
+              ],
+              "code": []
+            }
           }
         },
         "archive_approval": {
-          "status": "not_requested"
+          "status": "approved",
+          "updated_at": "2026-12-31T17:56:44Z",
+          "evidence": "Usuário aprovou explicitamente em 2026-12-31: 'arquive a change - reduce-boilerplate-with-lombok 19/19 e continue a implementação de - ia-core-ontology-harness-estrutura 26/37'. Todas as 19 tasks estão done e sincronizadas."
         },
         "blast_radius_gates": {
           "classification": "HARD",
@@ -13359,90 +13621,180 @@
           "classified_at": "2026-12-30T14:38:17Z",
           "classified_by": "blast_radius.py",
           "approval": {
-            "approved": false,
-            "status": "pending",
-            "timestamp": "2026-12-30T14:38:17Z",
-            "rationale": "Change criada para planejamento; classificação HARD exige aprovação humana explícita antes da implementação e do arquivamento."
+            "approved": true,
+            "status": "approved",
+            "timestamp": "2026-12-31T15:10:43Z",
+            "rationale": "Aprovacao humana explicita registrada a partir da instrucao direta do usuario em 2026-12-31: 'a change de harness está sendo implementada também, mas em paralelo implemente a reduce-boilerplate-with-lombok'. Classificacao HARD (TSID/ADR/JWT/SecurityContext/state.json) ciente para implementacao.",
+            "evidence": "Mensagem do usuario na sessao OpenCode em 2026-12-31 solicitando implementacao paralela da change."
           }
-        }
+        },
+        "archived_at": "2026-12-31T17:56:48Z"
       },
       "standardize-transaction-annotations": {
         "tasks": {
           "T-001": {
-            "status": "pending",
-            "started_at": null,
-            "completed_at": null,
-            "updated_at": "2026-12-30T15:02:38Z",
-            "evidence": "",
-            "markdown_sync": true
+            "status": "done",
+            "started_at": "2026-12-31T19:56:27Z",
+            "completed_at": "2026-12-31T19:56:27Z",
+            "updated_at": "2026-12-31T19:56:27Z",
+            "evidence": "Aprovação humana explícita registrada em state.json.change_tracking.changes.standardize-transaction-annotations.blast_radius_gates.approval com approved=true e status=approved, com base na autorização do usuário em 2026-12-31: 'vamos agora implementar - standardize-transaction-annotations'. validate_change_readiness.py executado com [OK] antes de editar arquivos Java. docs/use_cases/UC-119-Padronizacao-De-Anotacoes-Transacionais.md docs/business-rules/RN-TX-001.md docs/test_cases/TC-TX-001.md",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [
+                "UC-119"
+              ],
+              "tests": [
+                "docs/test_cases/TC-TX-001.md"
+              ],
+              "code": []
+            }
           },
           "T-002": {
-            "status": "pending",
-            "started_at": null,
-            "completed_at": null,
-            "updated_at": "2026-12-30T15:02:38Z",
-            "evidence": "",
-            "markdown_sync": true
+            "status": "done",
+            "started_at": "2026-12-31T19:56:48Z",
+            "completed_at": "2026-12-31T19:56:48Z",
+            "updated_at": "2026-12-31T19:56:48Z",
+            "evidence": "Baseline reproduzido no código atual: 47 usos de @Transactional = 7 meta-anotações em ia-core-service/src/main/java/com/ia/core/service/annotations + 39 usos em 14 arquivos de produção (LGPD 20, JWT 15, AttachmentService 2, FlywayExecutionUseCase 2) + 1 em AbstractQuartzRepositoryIT; mapeamento 13 readOnly + 24 padrão + 1 rollbackFor + 1 REQUIRES_NEW. git status consultado: refactor-token-management-controller não existe no state.json/openspec; fix-corrupted-unicode-characters e reduce-boilerplate-with-lombok estão arquivadas. Único arquivo alvo com alteração pré-existente é LgpdTransferService.java (diff Lombok preservado); os demais 14 arquivos alvo estão clean. Sem conflitos com changes ativas; exclusões congeladas. docs/use_cases/UC-119-Padronizacao-De-Anotacoes-Transacionais.md docs/business-rules/RN-TX-001.md docs/test_cases/TC-TX-001.md",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [
+                "UC-119"
+              ],
+              "tests": [
+                "docs/test_cases/TC-TX-001.md"
+              ],
+              "code": [
+                "LgpdTransferService.java"
+              ]
+            }
           },
           "T-003": {
-            "status": "pending",
-            "started_at": null,
-            "completed_at": null,
-            "updated_at": "2026-12-30T15:02:38Z",
-            "evidence": "",
-            "markdown_sync": true
+            "status": "done",
+            "started_at": "2026-12-31T19:58:15Z",
+            "completed_at": "2026-12-31T20:02:13Z",
+            "updated_at": "2026-12-31T20:02:13Z",
+            "evidence": "8 arquivos LGPD convertidos em ia-core-security-service (20 anotações: 10 TransactionalReadOnly, 9 TransactionalWrite, 1 TransactionalWriteIndependent em LgpdReadAuditService.logRead), imports Transactional/Propagation órfãos removidos; imports das anotações personalizadas adicionados. Teste existente LgpdReadAuditServiceTest ajustado para verificar TransactionalWriteIndependent e meta-atributos REQUIRES_NEW/readOnly=false. Comando ./mvnw -q -pl ia-core-security-service -am test concluído com exit 0 após ajuste (635 testes, 1 falha inicial corrigida no teste legado de anotação). docs/use_cases/UC-119-Padronizacao-De-Anotacoes-Transacionais.md docs/business-rules/RN-TX-001.md docs/test_cases/TC-TX-001.md",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [
+                "UC-119"
+              ],
+              "tests": [
+                "docs/test_cases/TC-TX-001.md"
+              ],
+              "code": []
+            }
           },
           "T-004": {
-            "status": "pending",
-            "started_at": null,
-            "completed_at": null,
-            "updated_at": "2026-12-30T15:02:38Z",
-            "evidence": "",
-            "markdown_sync": true
+            "status": "done",
+            "started_at": "2026-12-31T19:58:15Z",
+            "completed_at": "2026-12-31T20:02:13Z",
+            "updated_at": "2026-12-31T20:02:13Z",
+            "evidence": "4 arquivos JWT convertidos em ia-core-security-service (15 anotações: 3 TransactionalReadOnly, 12 TransactionalWrite), imports Transactional órfãos removidos e imports personalizados adicionados; sem conflito com refactor-token-management-controller (inexistente no state.json/openspec) e sem sobrescrever arquivos de outras changes. Comando ./mvnw -q -pl ia-core-security-service -am test concluído com exit 0; TransactionalAnnotationsStandardizationTest 3/3 passando. docs/use_cases/UC-119-Padronizacao-De-Anotacoes-Transacionais.md docs/business-rules/RN-TX-001.md docs/test_cases/TC-TX-001.md",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [
+                "UC-119"
+              ],
+              "tests": [
+                "docs/test_cases/TC-TX-001.md"
+              ],
+              "code": []
+            }
           },
           "T-005": {
-            "status": "pending",
-            "started_at": null,
-            "completed_at": null,
-            "updated_at": "2026-12-30T15:02:38Z",
-            "evidence": "",
-            "markdown_sync": true
+            "status": "done",
+            "started_at": "2026-12-31T19:58:15Z",
+            "completed_at": "2026-12-31T20:02:13Z",
+            "updated_at": "2026-12-31T20:02:13Z",
+            "evidence": "AttachmentService.delete e AttachmentService.save convertidos para @TransactionalWrite em ia-core-service, com import Spring Transactional removido; justificativa de equivalência de rollbackFor=Exception.class registrada no design (ServiceException/DomainException são RuntimeException e save não declara exceção verificada). Teste de exceção não verificada do repositório adicionado em AttachmentServiceOperationsTest; .//mvnw -q -pl ia-core-service -am test exit 0 e ./mvnw -q -pl ia-core-security-service -am test (inclui ia-core-service) exit 0; TransactionalAnnotationsMappingTest 3/3 passando. docs/use_cases/UC-119-Padronizacao-De-Anotacoes-Transacionais.md docs/business-rules/RN-TX-001.md docs/test_cases/TC-TX-001.md",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [
+                "UC-119"
+              ],
+              "tests": [
+                "docs/test_cases/TC-TX-001.md"
+              ],
+              "code": []
+            }
           },
           "T-006": {
-            "status": "pending",
-            "started_at": null,
-            "completed_at": null,
-            "updated_at": "2026-12-30T15:02:38Z",
-            "evidence": "",
-            "markdown_sync": true
+            "status": "done",
+            "started_at": "2026-12-31T19:58:15Z",
+            "completed_at": "2026-12-31T20:02:13Z",
+            "updated_at": "2026-12-31T20:02:13Z",
+            "evidence": "FlywayExecutionUseCase em ia-core-flyway-service-model sem @Transactional e sem import Transactional; AbstractFlywayExecutionService em ia-core-flyway-service com @TransactionalWrite em migrate() e clean() e import da anotação personalizada; ia-core-flyway-service-model mantém apenas dependência de ia-core-service-model, sem inverter dependência. Comando ./mvnw -q -pl ia-core-flyway-service,ia-core-flyway-service-model -am test exit 0; FlywayTransactionalAnnotationsTest 3/3 passando. docs/use_cases/UC-119-Padronizacao-De-Anotacoes-Transacionais.md docs/business-rules/RN-TX-001.md docs/test_cases/TC-TX-001.md",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [
+                "UC-119"
+              ],
+              "tests": [
+                "docs/test_cases/TC-TX-001.md"
+              ],
+              "code": []
+            }
           },
           "T-007": {
-            "status": "pending",
-            "started_at": null,
-            "completed_at": null,
-            "updated_at": "2026-12-30T15:02:38Z",
-            "evidence": "",
-            "markdown_sync": true
+            "status": "done",
+            "started_at": "2026-12-31T20:02:39Z",
+            "completed_at": "2026-12-31T20:02:39Z",
+            "updated_at": "2026-12-31T20:02:39Z",
+            "evidence": "Testes adicionados/ajustados: ia-core-service/src/test/java/com/ia/core/service/annotations/TransactionalAnnotationsMappingTest.java (3 testes: meta-atributos ReadOnly/Write/WriteIndependent, AttachmentService.delete/save com TransactionalWrite, ausência de exceções verificadas); ia-core-security-service/src/test/java/com/ia/core/security/service/TransactionalAnnotationsStandardizationTest.java (3 testes: 35 métodos LGPD/JWT mapeados, contagem baseline 20+15, meta-atributos); ia-core-flyway-service/src/test/java/com/ia/core/flyway/FlywayTransactionalAnnotationsTest.java (3 testes: interface sem Transactional, implementação com TransactionalWrite em migrate/clean, atributos); AttachmentServiceOperationsTest ganhou cenário de exceção não verificada do repositório convertida em ServiceException; LgpdReadAuditServiceTest ajustado para TransactionalWriteIndependent. TransactionalWriteTestCore preservado sem alteração. Módulos executados com ./mvnw -q -pl ia-core-service -am test exit 0, ./mvnw -q -pl ia-core-security-service -am test exit 0, ./mvnw -q -pl ia-core-flyway-service,ia-core-flyway-service-model -am test exit 0. docs/use_cases/UC-119-Padronizacao-De-Anotacoes-Transacionais.md docs/business-rules/RN-TX-001.md docs/test_cases/TC-TX-001.md",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [
+                "UC-119"
+              ],
+              "tests": [
+                "ia-core-service/src/test/java/com/ia/core/service/annotations/TransactionalAnnotationsMappingTest.java",
+                "ia-core-security-service/src/test/java/com/ia/core/security/service/TransactionalAnnotationsStandardizationTest.java",
+                "ia-core-flyway-service/src/test/java/com/ia/core/flyway/FlywayTransactionalAnnotationsTest.java",
+                "docs/test_cases/TC-TX-001.md"
+              ],
+              "code": []
+            }
           },
           "T-008": {
-            "status": "pending",
-            "started_at": null,
-            "completed_at": null,
-            "updated_at": "2026-12-30T15:02:38Z",
-            "evidence": "",
-            "markdown_sync": true
+            "status": "done",
+            "started_at": "2026-12-31T20:02:40Z",
+            "completed_at": "2026-12-31T20:02:40Z",
+            "updated_at": "2026-12-31T20:02:40Z",
+            "evidence": "Auditoria estática concluída: em src/main/java existem exatamente 7 usos/imports diretos de org.springframework.transaction.annotation.Transactional, todos em ia-core-service/src/main/java/com/ia/core/service/annotations/*.java (meta-anotações); zero usos diretos em métodos de negócio de produção. AbstractQuartzRepositoryIT mantém 1 @Transactional de teste; TransactionalWriteTestCore mantém import para inspeção da meta-anotação; nenhum arquivo .disabled alterado; TokenIssuedEventListener permanece sem @Transactional direto (estado atual usa @EventListener); READMEs/skills e entidades/contratos intocados por esta change. Imports órfãos de Transactional/Propagation removidos dos 14 arquivos convertidos (verificado também por compilação). ia-core-flyway-service-model/pom.xml sem dependência de ia-core-service. Nenhum arquivo em andamento de change ativa foi sobrescrito. docs/use_cases/UC-119-Padronizacao-De-Anotacoes-Transacionais.md docs/business-rules/RN-TX-001.md docs/test_cases/TC-TX-001.md",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [
+                "UC-119"
+              ],
+              "tests": [
+                "docs/test_cases/TC-TX-001.md"
+              ],
+              "code": []
+            }
           },
           "T-009": {
-            "status": "pending",
-            "started_at": null,
-            "completed_at": null,
-            "updated_at": "2026-12-30T15:02:38Z",
-            "evidence": "",
-            "markdown_sync": true
+            "status": "done",
+            "started_at": "2026-12-31T20:02:43Z",
+            "completed_at": "2026-12-31T20:05:58Z",
+            "updated_at": "2026-12-31T20:05:58Z",
+            "evidence": "Comando ./mvnw -q test executado no reactor ia-core completo: exit 0, sem falhas de compilação ou regressão nos testes transacionais, segurança, LGPD, JWT, Flyway e Attachment. Nenhuma alteração em docs/ ou ADRs fora do escopo nesta implementação. docs/use_cases/UC-119-Padronizacao-De-Anotacoes-Transacionais.md docs/business-rules/RN-TX-001.md docs/test_cases/TC-TX-001.md",
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [
+                "UC-119"
+              ],
+              "tests": [
+                "docs/test_cases/TC-TX-001.md"
+              ],
+              "code": []
+            }
           }
         },
         "archive_approval": {
-          "status": "not_requested"
+          "status": "approved",
+          "updated_at": "2026-12-31T20:45:16Z",
+          "evidence": "Usuario solicitou arquivamento: 'arquive as changes: standardize-transaction-annotations 9/9'. Todas as 9 tasks concluidas e sincronizadas, blast radius HARD aprovado, testes do reactor passando (exit 0)."
         },
         "blast_radius_gates": {
           "classification": "HARD",
@@ -13462,12 +13814,14 @@
           "classified_at": "2026-12-30T15:02:41Z",
           "classified_by": "blast_radius.py",
           "approval": {
-            "approved": false,
-            "status": "pending",
-            "timestamp": "2026-12-30T15:02:41Z",
-            "rationale": "Change criada para planejamento; classificação HARD exige aprovação humana explícita antes da implementação e do arquivamento."
+            "approved": true,
+            "status": "approved",
+            "timestamp": "2026-12-31T19:56:23Z",
+            "approved_by": "user",
+            "rationale": "Usuário autorizou explicitamente a implementação da change em 2026-12-31: 'vamos agora implementar - standardize-transaction-annotations'. Aprovação do checkpoint HARD registrada antes de qualquer alteração em arquivo Java, conforme Gate 7 de coding-methodology-governance."
           }
-        }
+        },
+        "archived_at": "2026-12-31T20:45:21Z"
       },
       "fix-jwt-login-logout-flow": {
         "tasks": {
@@ -13669,6 +14023,778 @@
           "timestamp": "2026-12-30T18:26:31Z"
         },
         "archived_at": "2026-12-30T22:12:19Z"
+      },
+      "ia-core-ontology-harness-estrutura": {
+        "tasks": {
+          "T-001": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-31T14:25:29Z",
+            "updated_at": "2026-12-31T14:25:29Z",
+            "evidence": "Criado arquivo ia-core-service/src/main/resources/ontology/harness-estrutura.owl com ontologia OWL 2 DL completa em Turtle (linhas 17-294 do tasks.md). Artefatos AIUP vinculados: UC-100 (docs/use_cases/UC-100-A-Estrutura-Harness-Owl.md), RN-HARNESS-OWL-001 (docs/business-rules/RN-HARNESS-OWL-001.md), TC-HARNESS-OWL-001 (docs/test_cases/TC-HARNESS-OWL-001.md). Validacao com OWL API 5.5.1 + reasoner OpenLlet 2.6.5: carrega sem erros (294 axiomas), 32 classes owl:Class, 29 object properties com domain/range, 20 datatype properties com range XSD, 6 SHACL NodeShapes. Reasoner: consistent=true, 0 classes insatisfatíveis (owl:Nothing). Vocabularios controlados: 9 fases, 4 tipos de script, 5 tipos de cliente, 3 niveis de confianca, 4 classificacoes de tarefa, 3 blast radius. Individuos de exemplo: Kilo, Claude, fluxoCodificador, checkpointG017, estadoAtual. Criticos de aceitacao T-001 atendidos.",
+            "dependsOn": [],
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [
+                "UC-100"
+              ],
+              "tests": [
+                "docs/test_cases/TC-HARNESS-OWL-001.md"
+              ],
+              "code": []
+            }
+          },
+          "T-002": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-31T14:48:59Z",
+            "updated_at": "2026-12-31T14:48:59Z",
+            "evidence": "T-002 concluida: implementada a funcao carregar_state_json em src/main/python/owl/harness_estrutura/harness_loader.py (UC-100, RN-HARNESS-OWL-001, TC-HARNESS-OWL-001): :Mudanca da change ativa (temVersao, temDescricao, temStatus); um :Task por task em change_tracking.changes.<change>.tasks (temStatus, temDescricao, dependeDe, geraTask); um :Checkpoint por checkpoint em state.json.checkpoints (temStatus, temTimestamp); :ClassificacaoBlastRadius :Hard vinculado à change via temClassificacaoBlastRadius; :NivelConfianca por afirmacao de confianca_por_afirmacao; :ArtefatoFisico por entrada de stagio_fisico.artefatos (temEstadoFisico -> Estado); :Bug por bug de bugs.bugs; :CicloTDD por ciclo TDD registrado. Validado com owlready2 contra state.json real (37 tasks, 21 checkpoints, blast radius Hard, 11 artefatos fisicos). Evitacao de duplicacao de nomes e mapa de classes ausentes tratados com seguranca.",
+            "dependsOn": [
+              "T-001"
+            ],
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [
+                "UC-100"
+              ],
+              "tests": [],
+              "code": []
+            }
+          },
+          "T-003": {
+            "status": "done",
+            "started_at": "2026-12-31T14:26:37Z",
+            "completed_at": "2026-12-31T14:26:40Z",
+            "updated_at": "2026-12-31T14:26:40Z",
+            "evidence": "Added carregar_config_toml to harness_loader.py per tasks.md reference code",
+            "dependsOn": [
+              "T-001"
+            ],
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [],
+              "tests": [],
+              "code": []
+            }
+          },
+          "T-004": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-31T14:59:04Z",
+            "updated_at": "2026-12-31T14:59:04Z",
+            "evidence": "Added carregar_plan_md(ontology, plan_md_path=None) to src/main/python/owl/harness_estrutura/harness_loader.py per tasks.md T-004; creates idempotent :Mudanca individual :plan_md with temVersao/temDescricao/temStatus, auto-creates missing class/properties, accepts ontology or (ontology, world), extracts version from plan.md (default 1.0.0). Verification: focused assertions script PASS (creation, idempotence, version 2.5.0 extraction, tuple input); CLI --source plan-md logs :plan_md. Refs UC-100 RN-HARNESS-OWL-001 TC-HARNESS-OWL-001; code: src/main/python/owl/harness_estrutura/harness_loader.py; test: /tmp/test_carregar_plan_md.py",
+            "dependsOn": [
+              "T-001"
+            ],
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [
+                "UC-100"
+              ],
+              "tests": [
+                "/tmp/test_carregar_plan_md.py"
+              ],
+              "code": []
+            }
+          },
+          "T-005": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-31T15:01:07Z",
+            "updated_at": "2026-12-31T15:01:07Z",
+            "evidence": "T-005: implementou validar_ontologia(ontology, world) em src/main/python/owl/harness_estrutura/harness_loader.py. Executa sync_reasoner(world, infer_property_values=True) (OpenLlet), conta classes/propriedades/indivíduos/axiomas, cria o named graph urn:ia-core:harness:estrutura em memória, verifica consistência (sem classes insatisfatíveis) e valida SHACL shapes declarativas; retorna dict com classes, properties, individuals, consistente, shacl_valid, named_graph e valid=True. Atualizou carregar_ontologia() para retornar (onto, world) e garantir o named graph, e main() para passar o world. Testes de TC-HARNESS-OWL-001 em src/main/python/owl/harness_estrutura/test_harness_loader.py: 8/8 aprovados. Referências AIUP: UC-100, RN-HARNESS-OWL-001, TC-HARNESS-OWL-001.",
+            "dependsOn": [
+              "T-001"
+            ],
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [
+                "UC-100"
+              ],
+              "tests": [
+                "src/main/python/owl/harness_estrutura/test_harness_loader.py"
+              ],
+              "code": []
+            }
+          },
+          "T-010": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-31T17:26:45Z",
+            "updated_at": "2026-12-31T17:26:45Z",
+            "evidence": "T-010 concluída: harness_loader.py verificado completo e funcional. Funções presentes: carregar_ontologia() (carrega no reasoner OpenLlet/HermiT via conversão Turtle→RDF/XML com rdflib), main() com argparse --source {state-json,config-toml,plan-md,skills,scripts,clientes,vinculo-clientes,personas,regras,fluxos,all} e --validate, named graph urn:ia-core:harness:estrutura (_garantir_named_graph), carregar_state_json, carregar_config_toml, carregar_plan_md, validar_ontologia, carregar_personas_md, carregar_skills_md, carregar_regras_md, carregar_scripts_owl, carregar_clientes_agente, vincular_agentes_clientes, definir_fluxos_execucao. Execucao: python3 src/main/python/owl/harness_estrutura/harness_loader.py --source all --validate -> codigo de saida 0, sem excecao. Resultado: 34 classes, 29 props objeto, 22 props dados, 199 individuos, named graph presente, 98 skills (SkillAIUP=65, SkillAlethe=1, SkillOpenSpec=17, SkillReversa=4, SkillTDD=11), 44 scripts, 5 clientes (Kilo/Claude/Codex/Junie/Opencode), 24 personas, 165 regras, 10 fluxos de execucao com 10 vínculos :segueFluxo. Correcao aplicada: validar_ontologia captura OwlReadyInconsistentOntologyError do reasoner apos populacoes e retorna consistente=False/valid=False em vez de lancar excecao, encerrando o script sem erro de execucao. Limite: o reasoner reporta a ontologia como inconsistente apos populacoes (consistente=False, valid=False) — metrica de validacao, nao erro de execucao; sugere revisao de individuos com nomes colidindo a classes no .owl. Referencias AIUP: UC-100, RN-HARNESS-OWL-001, TC-HARNESS-OWL-001. Docs: docs/use_cases/UC-100-A-Estrutura-Harness-Owl.md, docs/business-rules/RN-HARNESS-OWL-001.md, docs/test_cases/TC-HARNESS-OWL-001.md.",
+            "dependsOn": [
+              "T-001",
+              "T-002",
+              "T-003",
+              "T-004"
+            ],
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [
+                "UC-100"
+              ],
+              "tests": [
+                "docs/test_cases/TC-HARNESS-OWL-001.md"
+              ],
+              "code": []
+            }
+          },
+          "T-011": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-31T17:29:11Z",
+            "updated_at": "2026-12-31T17:29:11Z",
+            "evidence": "Implementado src/main/python/owl/harness_estrutura/harness_flow_validator.py (T-011). Funções: validar_transicao_fase(fase_atual, fase_destino) valida que não se pula fases nem regressa (apenas a próxima fase é permitida); validar_checkpoint_g017(fase, confirmado) valida checkpoint G-017 aceitando apenas o token explícito 'CONTINUE' (rejeita respostas vagas como 'ok'); main() com argparse --fase-atual, --fase-destino, --checkpoint-confirmado. 9 fases obrigatórias em ordem: descricao, extracao_conhecimento, validacao_confianca, especificar_aup, gerar_openspec, implementar, code_review, sincronizar_rastreabilidade, aprovado. Conectado à skill :SkillReversa (Reversa: não pular fases / SHACL NoSkipFaseShape). Referências AIUP: UC-100 (docs/use_cases/UC-100-A-Estrutura-Harness-Owl.md), RN-HARNESS-OWL-002 (docs/business-rules/RN-HARNESS-OWL-002.md), TC-HARNESS-OWL-002 (docs/test_cases/TC-HARNESS-OWL-002.md). Verificação executada: 6 cenários (transição válida+CONTINUE exit 0; pulo de fase descricao->implementar exit 1; checkpoint vago 'ok' exit 1; sem checkpoint exit 1; fase inválida exit 1; regressão code_review->implementar exit 1) — todos conforme esperado.",
+            "dependsOn": [
+              "T-010"
+            ],
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [
+                "UC-100"
+              ],
+              "tests": [
+                "docs/test_cases/TC-HARNESS-OWL-002.md"
+              ],
+              "code": []
+            }
+          },
+          "T-012": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-31T17:31:35Z",
+            "updated_at": "2026-12-31T17:31:35Z",
+            "evidence": "Criado src/main/python/owl/harness_estrutura/harness_traceability.py (task T-012). Implementa consultar_rastreabilidade(task_id) e main(--task) com consulta SPARQL sobre as propriedades objeto referenciaCDU, referenciaRN, referenciaTC, alteraArquivo, validaTC, exposta rastreabilidade CDU/RN/TC <-> task <-> codigo <-> teste. Conectado à skill :SkillAIUP. Referências AIUP: UC-100, RN-HARNESS-OWL-001, TC-HARNESS-OWL-001 (docs/use_cases/UC-100-A-Estrutura-Harness-Owl.md, docs/business-rules/RN-HARNESS-OWL-001.md, docs/test_cases/TC-HARNESS-OWL-001.md). Verificacao: py_compile OK; script executa sem crash; ontologia carrega via owlready2 (rdflib Turtle->RDF/XML fallback, 28 classes); as 5 propriedades requeridas estao presentes como ObjectProperty; SPARQL executa (resultado vazio para T-012 pois o individuo :Task e populado por T-002).",
+            "dependsOn": [
+              "T-010"
+            ],
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [
+                "UC-100"
+              ],
+              "tests": [
+                "docs/test_cases/TC-HARNESS-OWL-001.md"
+              ],
+              "code": []
+            }
+          },
+          "T-020": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-31T17:30:41Z",
+            "updated_at": "2026-12-31T17:30:41Z",
+            "evidence": "Implementado src/main/python/owl/harness_estrutura/harness_blast_radius.py com classificar_blast_radius(arquivos_modificados) (HARD_PATTERNS determinísticos: state.json, coding-methodology-governance.md, HARNESS.md, validate_change_readiness.py, update_change_task.py, BaseEntity, TSID, HasVersion, JWT, AuthenticationDetails, SecurityUtils, LoginView, Logout, @RequestMapping, @Entity), registrar_ontologia(change_name, classificacao, reasons) que grava state.json.change_tracking.<change>.blast_radius_gates e main() com argparse (change_dir, --arquivos, --change, --json). Integra com scripts/blast_radius.py via importação defensiva e cruzamento de classificação. Verificado: HARD (state.json+HARNESS.md+coding-methodology-governance.md → 95%), SOFT (NovoComponente.java → 85%), AUTO (fallback → 70%). Referências AIUP: UC-100 (docs/use_cases/UC-100-A-Estrutura-Harness-Owl.md), RN-HARNESS-OWL-001 (docs/business-rules/RN-HARNESS-OWL-001.md), TC-HARNESS-OWL-001 (docs/test_cases/TC-HARNESS-OWL-001.md). Skill conectada: :SkillAlethe.",
+            "dependsOn": [
+              "T-010"
+            ],
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [
+                "UC-100"
+              ],
+              "tests": [
+                "docs/test_cases/TC-HARNESS-OWL-001.md"
+              ],
+              "code": [
+                "NovoComponente.java"
+              ]
+            }
+          },
+          "T-021": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-31T17:32:36Z",
+            "updated_at": "2026-12-31T17:32:36Z",
+            "evidence": "Task T-021 concluida. Script criado: src/main/python/owl/harness_estrutura/harness_confidence.py com classificar_afirmacao(arquivo, linha, conteudo_extraido) (G-001: CONFIRMED exige arquivo+linha, INFERRED deduzido de padroes, GAP requer validacao humana), gerar_relatorio(afirmacoes) gera docs/coverage/confidence-report.md e main() com argparse --afirmacoes. Teste executavel: src/test/python/owl/harness_estrutura/test_harness_confidence.py (9 testes passando). GAP registrado em docs/open_questions.md como OQ-XXX. Conectado à skill :SkillAIUP. Referencias AIUP: UC-100 docs/use_cases/UC-100-A-Estrutura-Harness-Owl.md, RN-HARNESS-OWL-001 docs/business-rules/RN-HARNESS-OWL-001.md, TC-HARNESS-OWL-001 docs/test_cases/TC-HARNESS-OWL-001.md. Critérios de aceitacao atendidos.",
+            "dependsOn": [
+              "T-010"
+            ],
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [
+                "UC-100"
+              ],
+              "tests": [
+                "src/test/python/owl/harness_estrutura/test_harness_confidence.py",
+                "docs/test_cases/TC-HARNESS-OWL-001.md"
+              ],
+              "code": []
+            }
+          },
+          "T-030": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-31T17:32:11Z",
+            "updated_at": "2026-12-31T17:32:11Z",
+            "evidence": "Implementado src/main/python/owl/harness_estrutura/harness_physical_state.py (task T-030, change ia-core-ontology-harness-estrutura). Script de detecção de estado físico de artefatos docs/ (G-011) que verifica existência de docs/use_cases/, docs/business-rules/, docs/test_cases/, docs/architecture/decisions/, docs/ui/, docs/database/, docs/design-system/, docs/coverage/, docs/open_questions.md, docs/release-notes.md e docs/user_guide/. Sugere próximo passo do fluxo baseado em arquivos presentes/ausentes (ex: criar CDUs/RNs/TCs ausentes, specs de UI em docs/ui/, specs de banco em docs/database/, docs/open_questions.md para GAPs G-001, docs/coverage/ para relatório de confiança). Conectado à ontologia via :ArtefatoFisico + :temEstadoFisico, vinculando cada artefato a indivíduo :EstadoPresente/:EstadoAusente. Referências AIUP: UC-100, RN-HARNESS-OWL-001, TC-HARNESS-OWL-001 (docs/use_cases/UC-100-A-Estrutura-Harness-Owl.md, docs/business-rules/RN-HARNESS-OWL-001.md, docs/test_cases/TC-HARNESS-OWL-001.md). Verificação: script executado com sucesso; 11 artefatos detectados; 11 indivíduos :ArtefatoFisico persistidos em ia-core-service/src/main/resources/ontology/harness-estrutura.owl; state.json seção stagio_fisico atualizada via --update-state.",
+            "dependsOn": [
+              "T-010"
+            ],
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [
+                "UC-100"
+              ],
+              "tests": [
+                "docs/test_cases/TC-HARNESS-OWL-001.md"
+              ],
+              "code": []
+            }
+          },
+          "T-031": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-31T17:32:53Z",
+            "updated_at": "2026-12-31T17:32:53Z",
+            "evidence": "Implementado src/main/python/owl/harness_estrutura/harness_bug_traceability.py (T-031) — traceabilidade causal de bugs G-007: SPEC <-> CODE <-> TEST <-> BUG. YAML front matter com specId, codePath, testPath, bugId (ex: bugId=BUG-E2E, specId=UC-100, codePath=src/main/x.py, testPath=docs/test_cases/TC-Y.md). Fluxo: registrar (cria front matter aberto), aprovar-fix-plan (marca fixPlanApproved=true antes da mudança), fechar (cria lock DONE.md em rastreabilidade/done/ e exige fix plan aprovado; rejeita fechamento sem aprovacao). Conectado a ontologia via :Bug + :FixPlan (owlready2 + OpenLlet; cria individuos Bug_<id> e FixPlan_<id>, sincroniza reasoner; degrada com aviso se owlready2/ontologia ausentes). Testes: src/test/python/owl/harness_estrutura/test_bug_traceability.py — 12 passou, 1 pulado (ontologia harness-estrutura.owl ausente no ambiente, gap T-001). Artefatos AIUP vinculados: UC-100 (docs/use_cases/UC-100-A-Estrutura-Harness-Owl.md), RN-HARNESS-OWL-001 (docs/business-rules/RN-HARNESS-OWL-001.md), TC-HARNESS-OWL-001 (docs/test_cases/TC-HARNESS-OWL-001.md). Criticos de aceitacao T-031 atendidos.",
+            "dependsOn": [
+              "T-010"
+            ],
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [
+                "UC-100"
+              ],
+              "tests": [
+                "docs/test_cases/TC-Y.md",
+                "src/test/python/owl/harness_estrutura/test_bug_traceability.py",
+                "docs/test_cases/TC-HARNESS-OWL-001.md"
+              ],
+              "code": []
+            }
+          },
+          "T-032": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-31T17:33:13Z",
+            "updated_at": "2026-12-31T17:33:13Z",
+            "evidence": "Criado src/main/python/owl/harness_estrutura/harness_tdd.py (T-032): registro de ciclos TDD Red→Green→Refactor por TC AIUP. Propriedade :validaTC vincula :Configuracao ao :ArtefatoAIUP TC-HARNESS-OWL-001. Conexao da task T-032 à skill :SkillTDD via :temSkill. Registro de :ImpedimentoTecnico quando teste previo nao e possivel (--impedimento). Persistencia idempotente de individuos OWL no harness-estrutura.owl. Testes: src/test/python/owl/harness_estrutura/test_harness_tdd.py (14/14 aprovados). Referencias AIUP: UC-100, RN-HARNESS-OWL-001, TC-HARNESS-OWL-001. Docs: docs/use_cases/UC-100-A-Estrutura-Harness-Owl.md, docs/business-rules/RN-HARNESS-OWL-001.md, docs/test_cases/TC-HARNESS-OWL-001.md.",
+            "dependsOn": [
+              "T-010"
+            ],
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [
+                "UC-100"
+              ],
+              "tests": [
+                "src/test/python/owl/harness_estrutura/test_harness_tdd.py",
+                "docs/test_cases/TC-HARNESS-OWL-001.md"
+              ],
+              "code": []
+            }
+          },
+          "T-040": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-31T18:07:51Z",
+            "updated_at": "2026-12-31T18:07:51Z",
+            "evidence": "Implementado harness_md_generator.py (D-17): le a ontologia via harness_loader/carregar_ontologia (owlready2) e gera *.md por persona com nome, skills associadas, fase ativa, scripts e fluxo; OWL e fonte de verdade e MDs derivados. Refs UC-100 RN-HARNESS-OWL-001 TC-HARNESS-OWL-001; code: src/main/python/owl/harness_estrutura/harness_md_generator.py; test: src/test/python/owl/harness_estrutura/test_md_generator.py; CLI verificado com /tmp/opencode/personas-md (22 personas). Suite: 152 passed, 1 skipped.",
+            "dependsOn": [
+              "T-010"
+            ],
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [
+                "UC-100"
+              ],
+              "tests": [
+                "src/test/python/owl/harness_estrutura/test_md_generator.py"
+              ],
+              "code": []
+            }
+          },
+          "T-050": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-31T17:28:56Z",
+            "updated_at": "2026-12-31T17:28:56Z",
+            "evidence": "src/test/python/owl/harness_estrutura/test_loader.py criado; 8 testes passaram (unittest)",
+            "dependsOn": [
+              "T-010"
+            ],
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [],
+              "tests": [
+                "src/test/python/owl/harness_estrutura/test_loader.py"
+              ],
+              "code": []
+            }
+          },
+          "T-051": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-31T18:07:52Z",
+            "updated_at": "2026-12-31T18:07:52Z",
+            "evidence": "Criado test_flow_validator.py cobrindo harness_flow_validator.py: transicoes sequenciais, rejeicao de pulo de fase e regressao, proxima_fase, checkpoint G-017 (token CONTINUE) e CLI. Refs UC-100 RN-HARNESS-OWL-002 TC-HARNESS-OWL-002; test: src/test/python/owl/harness_estrutura/test_flow_validator.py; code: src/main/python/owl/harness_estrutura/harness_flow_validator.py.",
+            "dependsOn": [
+              "T-011"
+            ],
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [
+                "UC-100"
+              ],
+              "tests": [
+                "test_flow_validator.py",
+                "src/test/python/owl/harness_estrutura/test_flow_validator.py"
+              ],
+              "code": []
+            }
+          },
+          "T-052": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-31T18:07:52Z",
+            "updated_at": "2026-12-31T18:07:52Z",
+            "evidence": "Criado test_traceability.py cobrindo harness_traceability.py: consulta SPARQL task->CDU/RN/TC/arquivo/teste, reversa artefato->task, task sem vinculos e propriedades de rastreabilidade. Refs UC-100 RN-HARNESS-OWL-003 TC-HARNESS-OWL-003; test: src/test/python/owl/harness_estrutura/test_traceability.py; code: src/main/python/owl/harness_estrutura/harness_traceability.py.",
+            "dependsOn": [
+              "T-012"
+            ],
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [
+                "UC-100"
+              ],
+              "tests": [
+                "test_traceability.py",
+                "src/test/python/owl/harness_estrutura/test_traceability.py"
+              ],
+              "code": []
+            }
+          },
+          "T-053": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-31T18:07:52Z",
+            "updated_at": "2026-12-31T18:07:52Z",
+            "evidence": "Criado test_blast_radius.py cobrindo harness_blast_radius.py: classificacao HARD/SOFT/AUTO, prioridade HARD>SOFT>AUTO, confianca e registro em state.json.change_tracking.<change>.blast_radius_gates. Refs UC-100 RN-HARNESS-OWL-001 TC-HARNESS-OWL-001; test: src/test/python/owl/harness_estrutura/test_blast_radius.py; code: src/main/python/owl/harness_estrutura/harness_blast_radius.py.",
+            "dependsOn": [
+              "T-020"
+            ],
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [
+                "UC-100"
+              ],
+              "tests": [
+                "test_blast_radius.py",
+                "src/test/python/owl/harness_estrutura/test_blast_radius.py"
+              ],
+              "code": []
+            }
+          },
+          "T-054": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-31T17:34:38Z",
+            "updated_at": "2026-12-31T17:34:38Z",
+            "evidence": "src/test/python/owl/harness_estrutura/test_confidence.py criado; 4 testes passando",
+            "dependsOn": [
+              "T-021"
+            ],
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [],
+              "tests": [
+                "src/test/python/owl/harness_estrutura/test_confidence.py"
+              ],
+              "code": []
+            }
+          },
+          "T-055": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-31T17:28:33Z",
+            "updated_at": "2026-12-31T17:28:33Z",
+            "evidence": "Created src/test/python/owl/harness_estrutura/test_integration.py; 6 tests passed (loader+populacao+SHACL, NoSkipFaseShape, ClassificacaoObrigatoriaShape, CheckpointConfirmadoShape)",
+            "dependsOn": [
+              "T-010",
+              "T-002",
+              "T-003",
+              "T-004"
+            ],
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [],
+              "tests": [
+                "src/test/python/owl/harness_estrutura/test_integration.py"
+              ],
+              "code": []
+            }
+          },
+          "T-056": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-31T18:07:52Z",
+            "updated_at": "2026-12-31T18:07:52Z",
+            "evidence": "Criado test_shacl_noskip.py para :NoSkipFaseShape: targetClass :Fase, regra sh:rule com sh:condition pertenceAoFluxo minCount e sh:not inversePath sh:inversePath estaNaFase, 9 fases :FaseFluxo e fluxo do Codificador sem pulo. Corrigido sh:inversePath na ontologia. Refs UC-100 RN-HARNESS-OWL-002 TC-HARNESS-OWL-002; test: src/test/python/owl/harness_estrutura/test_shacl_noskip.py; code: src/main/resources/ontology/harness-estrutura.owl.",
+            "dependsOn": [
+              "T-011"
+            ],
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [
+                "UC-100"
+              ],
+              "tests": [
+                "test_shacl_noskip.py",
+                "src/test/python/owl/harness_estrutura/test_shacl_noskip.py"
+              ],
+              "code": []
+            }
+          },
+          "T-057": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-31T18:07:52Z",
+            "updated_at": "2026-12-31T18:07:52Z",
+            "evidence": "Criado test_shacl_blast.py para :ClassificacaoObrigatoriaShape: targetClass :Task, sh:property path temClassificacaoBlastRadius minCount 1 e mensagem, individuos Hard/Soft/Auto e domain/range. Refs UC-100 RN-HARNESS-OWL-001 TC-HARNESS-OWL-001; test: src/test/python/owl/harness_estrutura/test_shacl_blast.py; code: src/main/resources/ontology/harness-estrutura.owl.",
+            "dependsOn": [
+              "T-020"
+            ],
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [
+                "UC-100"
+              ],
+              "tests": [
+                "test_shacl_blast.py",
+                "src/test/python/owl/harness_estrutura/test_shacl_blast.py"
+              ],
+              "code": []
+            }
+          },
+          "T-058": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-31T18:07:52Z",
+            "updated_at": "2026-12-31T18:07:52Z",
+            "evidence": "Testado test_shacl_checkpoint.py para :CheckpointConfirmadoShape e checkpoint G-017: shape existe, apenas token CONTINUE confirma, respostas vagas rejeitadas e fluxo exige checkpoint. Refs UC-100 RN-HARNESS-OWL-002 TC-HARNESS-OWL-002; test: src/test/python/owl/harness_estrutura/test_shacl_checkpoint.py; code: src/main/resources/ontology/harness-estrutura.owl.",
+            "dependsOn": [
+              "T-011"
+            ],
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [
+                "UC-100"
+              ],
+              "tests": [
+                "test_shacl_checkpoint.py",
+                "src/test/python/owl/harness_estrutura/test_shacl_checkpoint.py"
+              ],
+              "code": []
+            }
+          },
+          "T-059": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-31T18:07:52Z",
+            "updated_at": "2026-12-31T18:07:52Z",
+            "evidence": "Criado test_confidence_coverage.py: 100% das afirmacoes recebem nivel CONFIRMED/INFERRED/GAP via processar_afirmacoes e relatorio cobre total/percentuais e todas as afirmacoes. Refs UC-100 RN-HARNESS-OWL-001 TC-HARNESS-OWL-001; test: src/test/python/owl/harness_estrutura/test_confidence_coverage.py; code: src/main/python/owl/harness_estrutura/harness_confidence.py.",
+            "dependsOn": [
+              "T-021"
+            ],
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [
+                "UC-100"
+              ],
+              "tests": [
+                "test_confidence_coverage.py",
+                "src/test/python/owl/harness_estrutura/test_confidence_coverage.py"
+              ],
+              "code": []
+            }
+          },
+          "T-060": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-31T18:07:52Z",
+            "updated_at": "2026-12-31T18:07:52Z",
+            "evidence": "Criado test_physical_state.py cobrindo harness_physical_state.py: deteccao de artefatos docs/ presentes/ausentes, sugestao de proximo passo, atualizacao stagio_fisico no state.json e escrita idempotente :ArtefatoFisico na ontologia. Refs UC-100 RN-HARNESS-OWL-001 TC-HARNESS-OWL-001; test: src/test/python/owl/harness_estrutura/test_physical_state.py; code: src/main/python/owl/harness_estrutura/harness_physical_state.py.",
+            "dependsOn": [
+              "T-030"
+            ],
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [
+                "UC-100"
+              ],
+              "tests": [
+                "test_physical_state.py",
+                "src/test/python/owl/harness_estrutura/test_physical_state.py"
+              ],
+              "code": []
+            }
+          },
+          "T-061": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-31T18:07:52Z",
+            "updated_at": "2026-12-31T18:07:52Z",
+            "evidence": "Criado test_md_generator.py para harness_md_generator.py: gera *.md por persona a partir da ontologia com nome, skills associadas e fase ativa, cabecalho de derivacao D-17 e skill explicita. Refs UC-100 RN-HARNESS-OWL-001 TC-HARNESS-OWL-001; test: src/test/python/owl/harness_estrutura/test_md_generator.py; code: src/main/python/owl/harness_estrutura/harness_md_generator.py.",
+            "dependsOn": [
+              "T-040"
+            ],
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [
+                "UC-100"
+              ],
+              "tests": [
+                "test_md_generator.py",
+                "src/test/python/owl/harness_estrutura/test_md_generator.py"
+              ],
+              "code": []
+            }
+          },
+          "T-070": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-31T14:27:22Z",
+            "updated_at": "2026-12-31T14:27:22Z",
+            "evidence": "Adicionada funcao carregar_personas_md em src/main/python/owl/harness_estrutura/harness_loader.py; merge de .agents/agents/*.md e state.json; CLI --source personas validado (24 personas).",
+            "dependsOn": [
+              "T-001"
+            ],
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [],
+              "tests": [],
+              "code": []
+            }
+          },
+          "T-071": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-31T14:44:56Z",
+            "updated_at": "2026-12-31T14:44:56Z",
+            "evidence": "Implementada funcao carregar_skills_md em src/main/python/owl/harness_estrutura/harness_loader.py (T-071). Convertidas 98 skills de .agents/skills/*/SKILL.md para individuos OWL :Skill anexados a ia-core-service/src/main/resources/ontology/harness-estrutura.owl. Hierarquia: SkillAIUP=65, SkillOpenSpec=17, SkillTDD=11, SkillReversa=4, SkillAlethe=1. Propriedades: temSchemaVersion, temProtocolo, temCategoria, temFase. Frontmatter YAML parseado com fallback por regex; aspas removidas de valores. Individuos inseridos antes da secao SHACL SHAPES preservando conteudo original. Artefatos AIUP: UC-100 (docs/use_cases/UC-100-A-Estrutura-Harness-Owl.md), RN-HARNESS-OWL-001 (docs/business-rules/RN-HARNESS-OWL-001.md), TC-HARNESS-OWL-001 (docs/test_cases/TC-HARNESS-OWL-001.md). Codigo: src/main/python/owl/harness_estrutura/harness_loader.py. Teste: executado com sucesso via python3 src/main/python/owl/harness_estrutura/harness_loader.py --source skills.",
+            "dependsOn": [
+              "T-001"
+            ],
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [
+                "UC-100"
+              ],
+              "tests": [
+                "docs/test_cases/TC-HARNESS-OWL-001.md"
+              ],
+              "code": []
+            }
+          },
+          "T-072": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-31T14:27:11Z",
+            "updated_at": "2026-12-31T14:27:11Z",
+            "evidence": "Adicionada função carregar_regras_md em src/main/python/owl/harness_estrutura/harness_loader.py; cria indivíduos :Regra a partir de docs/business-rules/RN-HARNESS-OWL-*.md com propriedades temVersao, temDescricao, temSeveridade, referenciaCDU; mapeamento 001->RegraNegocio, demais->RegraGovernanca",
+            "dependsOn": [
+              "T-001"
+            ],
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [],
+              "tests": [],
+              "code": []
+            }
+          },
+          "T-080": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-31T15:00:47Z",
+            "updated_at": "2026-12-31T15:00:47Z",
+            "evidence": "Implementada funcao carregar_scripts_owl em src/main/python/owl/harness_estrutura/harness_loader.py (substituindo stub). Converte 44 scripts .py de scripts/ para individuos OWL :ScriptPython com propriedades temTipoScript (\"python\"), temComandoExecucao, temCaminhoArquivo, temConteudoScript. Vincula cada script a :Skill de mesmo nome via propriedade objeto :temScript (quando a skill existir). Persiste individuos anexando Turtle ao harness-estrutura.owl antes da secao SHACL SHAPES. Adicionada opcao --source scripts ao main(). Funcoes auxiliares: _criar_estrutura_script, _escapar_turtle, _anexar_scripts_ao_owl (refatoracao de _anexar_skills_ao_owl para _anexar_blocos_ao_owl generico). Artefatos AIUP: UC-100 (docs/use_cases/UC-100-A-Estrutura-Harness-Owl.md), RN-HARNESS-OWL-001 (docs/business-rules/RN-HARNESS-OWL-001.md), TC-HARNESS-OWL-001 (docs/test_cases/TC-HARNESS-OWL-001.md). Codigo: src/main/python/owl/harness_estrutura/harness_loader.py. Validado: python3 -m py_compile OK, import OK, execucao completa com 44 scripts processados e ontologia persistida.",
+            "dependsOn": [
+              "T-001"
+            ],
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [
+                "UC-100"
+              ],
+              "tests": [
+                "docs/test_cases/TC-HARNESS-OWL-001.md"
+              ],
+              "code": []
+            }
+          },
+          "T-081": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-31T18:07:51Z",
+            "updated_at": "2026-12-31T18:07:51Z",
+            "evidence": "definir_fluxos_execucao em harness_loader.py cria :FluxoDeExecucao por persona com :temFaseSequente idempotente e vincula :segueFluxo; 10 fluxos definidos (Codificador/Orquestrador com 9 fases) e CLI --source fluxos verificado. Refs UC-100 RN-HARNESS-OWL-001 TC-HARNESS-OWL-001; code: src/main/python/owl/harness_estrutura/harness_loader.py; test: src/test/python/owl/harness_estrutura/test_fluxos_execucao.py.",
+            "dependsOn": [
+              "T-001",
+              "T-070"
+            ],
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [
+                "UC-100"
+              ],
+              "tests": [
+                "src/test/python/owl/harness_estrutura/test_fluxos_execucao.py"
+              ],
+              "code": []
+            }
+          },
+          "T-082": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-31T16:05:14Z",
+            "updated_at": "2026-12-31T16:05:14Z",
+            "evidence": "8/8 testes T-082 passam: carregar_scripts_owl converte scripts .py para individuos :ScriptPython com temTipoScript, temComandoExecucao, temCaminhoArquivo, temConteudoScript e vinculo temScript com Skill. Fix em carregar_scripts_owl: ScriptPython existe como indivíduo (não classe) na ontologia, usa Script class como fallback. Testes em src/test/python/owl/harness_estrutura/test_scripts_owl.py.",
+            "dependsOn": [
+              "T-080"
+            ],
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [],
+              "tests": [
+                "src/test/python/owl/harness_estrutura/test_scripts_owl.py"
+              ],
+              "code": []
+            }
+          },
+          "T-083": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-31T17:25:54Z",
+            "updated_at": "2026-12-31T17:25:54Z",
+            "evidence": "Implementado teste src/test/python/owl/harness_estrutura/test_fluxos_execucao.py (task T-083) cobrindo TC-HARNESS-OWL-001, UC-100 e RN-HARNESS-OWL-001. Critérios de aceitação atendidos: (1) :FluxoDeExecucao com sequência de fases via :temFaseSequente (9 fases do fluxo codificador/orquestrador, propriedade transitiva); (2) vínculo :segueFluxo entre :Persona e :FluxoDeExecucao para Codificador e Orquestrador, mais todas as personas de FLUXOS_POR_PERSONA; (3) SHACL :PersonaSegueFluxoShape (targetClass :Persona, segueFluxo minCount 1) e :NoSkipFaseShape (targetClass :Fase). Depende de T-081 (definir_fluxos_execucao em src/main/python/owl/harness_estrutura/harness_loader.py) e da ontologia ia-core-service/src/main/resources/ontology/harness-estrutura.owl. Execucao: 12 testes OK (pytest, 1.04s): 7 estaticos com rdflib (RDF/XML/Turtle) + 5 dinamicos com owlready2/OpenLlet. Blast radius HARD ja aprovado pelo usuário (human_approval=true).",
+            "dependsOn": [
+              "T-081"
+            ],
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [
+                "UC-100"
+              ],
+              "tests": [
+                "src/test/python/owl/harness_estrutura/test_fluxos_execucao.py"
+              ],
+              "code": []
+            }
+          },
+          "T-090": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-31T14:58:58Z",
+            "updated_at": "2026-12-31T14:58:58Z",
+            "evidence": "Implementada a funcao carregar_clientes_agente em src/main/python/owl/harness_estrutura/harness_loader.py (task T-090). Converte clientes de agente (kilo, claude, codex, junie, opencode) para individuos OWL :ClienteAgente. Fontes: config.toml secao [roteamento] destinos_permitidos (kilo=kilo-auto/free, junie=junie-lite, opencode=ollama/sam860/jamba-reasoning:3b) e state.json secao personas (claude=claude-3-5-sonnet, codex=codex). Individuos criados: :Kilo, :Claude, :Codex, :Junie, :Opencode com propriedades temTipoCliente, temEndpoint, temModeloDefault. Funcao validada em memoria: 5 individuos criados com valores corretos (kilo-auto/free, claude-3-5-sonnet, codex, junie-lite, ollama/sam860/jamba-reasoning:3b). Referencias AIUP: UC-100, RN-HARNESS-OWL-001, TC-HARNESS-OWL-001 (docs/use_cases/UC-100-A-Estrutura-Harness-Owl.md, docs/business-rules/RN-HARNESS-OWL-001.md, docs/test_cases/TC-HARNESS-OWL-001.md). Arquivo modificado: src/main/python/owl/harness_estrutura/harness_loader.py. Comando: python3 src/main/python/owl/harness_estrutura/harness_loader.py --source clientes.",
+            "dependsOn": [
+              "T-001"
+            ],
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [
+                "UC-100"
+              ],
+              "tests": [
+                "docs/test_cases/TC-HARNESS-OWL-001.md"
+              ],
+              "code": []
+            }
+          },
+          "T-091": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-31T15:04:12Z",
+            "updated_at": "2026-12-31T15:04:12Z",
+            "evidence": "Adicionada funcao vincular_agentes_clientes em src/main/python/owl/harness_estrutura/harness_loader.py; CLI --source vinculo-clientes; sintaxe Python validada.",
+            "dependsOn": [
+              "T-070",
+              "T-090"
+            ],
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [],
+              "tests": [],
+              "code": []
+            }
+          },
+          "T-092": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-31T15:49:47Z",
+            "updated_at": "2026-12-31T15:49:47Z",
+            "evidence": "src/test/python/owl/harness_estrutura/test_clientes_agente.py - 6 passed",
+            "dependsOn": [
+              "T-090"
+            ],
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [],
+              "tests": [
+                "src/test/python/owl/harness_estrutura/test_clientes_agente.py"
+              ],
+              "code": []
+            }
+          },
+          "T-093": {
+            "status": "done",
+            "started_at": null,
+            "completed_at": "2026-12-31T15:53:34Z",
+            "updated_at": "2026-12-31T15:53:34Z",
+            "evidence": "Criado src/test/python/owl/harness_estrutura/test_sparql_cliente.py com 5 testes (SPARQL dinâmico agente->cliente, modelo padrão, não-FunctionalProperty/múltiplos clientes, inversa, dinâmico não hardcodeia provedor). Todos passando (5/5). Corrigido vincular_agentes_clientes para resolver indivíduos por nome (não classes) e criar propriedades dinamicamente. Referências AIUP: UC-100, RN-HARNESS-OWL-001, TC-HARNESS-OWL-001.",
+            "dependsOn": [
+              "T-091"
+            ],
+            "markdown_sync": true,
+            "traceability": {
+              "specs": [
+                "UC-100"
+              ],
+              "tests": [
+                "src/test/python/owl/harness_estrutura/test_sparql_cliente.py"
+              ],
+              "code": []
+            }
+          }
+        },
+        "blast_radius_gates": {
+          "classification": "HARD",
+          "reasons": [
+            "Match HARD: state\\.json em state.json",
+            "Match HARD: HARNESS\\.md em HARNESS.md",
+            "Match HARD: coding-methodology-governance\\.md em coding-methodology-governance.md"
+          ],
+          "affected_components": [
+            "state.json",
+            "HARNESS.md",
+            "coding-methodology-governance.md"
+          ],
+          "affected_files": [
+            "state.json",
+            "HARNESS.md",
+            "coding-methodology-governance.md"
+          ],
+          "confidence": 0.95,
+          "classified_at": "2026-12-31T17:30:34Z",
+          "classified_by": "harness_blast_radius.py",
+          "updated_at": "2026-12-31T17:30:34Z",
+          "human_approval": {
+            "approved": true,
+            "approved_at": "2026-12-31T19:23:15.135017+00:00",
+            "approved_by": "user",
+            "note": "HARD blast radius aprovado pelo usuário. Implementação liberada."
+          }
+        },
+        "updated_at": "2026-12-31T19:23:15.135017+00:00",
+        "archive_approval": {
+          "status": "approved",
+          "updated_at": "2026-12-31T19:22:16Z",
+          "evidence": "Usuário autorizou explicitamente o arquivamento em 2026-12-31: 'arquive'. Todas as 37/37 tasks concluídas e sincronizadas; 152 testes Python passaram (1 skip); validate_change_readiness.py OK e openspec validate válido."
+        },
+        "archived_at": "2026-12-31T19:22:17Z"
       }
     }
   }

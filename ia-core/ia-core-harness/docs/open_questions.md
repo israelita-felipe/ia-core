@@ -17,6 +17,34 @@ Este documento registra questões em aberto identificadas durante o processo de 
 | OQ-009 | Qual o estágio físico atual dos artefatos em docs/ (use_cases, business-rules, test_cases, ui, design-system, database)? | G-011 | Em Aberto |
 | OQ-010 | Quais decisoes arquiteturais implicitas no codigo precisam de ADR retroativo? | G-012 | Em Aberto |
 
+| OQ-011 | Confiança GAP na afirmação 'C' | G-001 (harness_confidence.py) | Em Aberto |
+
+| OQ-012 | Confiança GAP na afirmação 'C' | G-001 (harness_confidence.py) | Em Aberto |
+
+| OQ-013 | Confiança GAP na afirmação 'C' | G-001 (harness_confidence.py) | Em Aberto |
+
+| OQ-014 | Confiança GAP na afirmação 'C' | G-001 (harness_confidence.py) | Em Aberto |
+
+| OQ-015 | Confiança GAP na afirmação 'C' | G-001 (harness_confidence.py) | Em Aberto |
+
+| OQ-016 | Confiança GAP na afirmação 'C' | G-001 (harness_confidence.py) | Em Aberto |
+
+| OQ-017 | Confiança GAP na afirmação 'C' | G-001 (harness_confidence.py) | Em Aberto |
+
+| OQ-018 | Confiança GAP na afirmação 'C' | G-001 (harness_confidence.py) | Em Aberto |
+
+| OQ-019 | Confiança GAP na afirmação 'C' | G-001 (harness_confidence.py) | Em Aberto |
+
+| OQ-020 | Confiança GAP na afirmação 'C' | G-001 (harness_confidence.py) | Em Aberto |
+
+| OQ-021 | Confiança GAP na afirmação 'C' | G-001 (harness_confidence.py) | Em Aberto |
+
+| OQ-022 | Confiança GAP na afirmação 'C' | G-001 (harness_confidence.py) | Em Aberto |
+
+| OQ-023 | Confiança GAP na afirmação 'C' | G-001 (harness_confidence.py) | Em Aberto |
+
+| OQ-024 | Confiança GAP na afirmação 'C' | G-001 (harness_confidence.py) | Em Aberto |
+
 ## Como Adicionar uma Questão
 
 1. Crie uma nova entrada na tabela acima

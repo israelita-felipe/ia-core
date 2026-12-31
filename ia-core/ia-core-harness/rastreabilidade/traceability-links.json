@@ -2492,5 +2492,781 @@
       "tests": [],
       "code": []
     }
+  },
+  "ia-core-ontology-harness-estrutura:T-001": {
+    "timestamp": "2026-12-31T14:25:29Z",
+    "links": {
+      "specs": [
+        "UC-100"
+      ],
+      "tests": [
+        "docs/test_cases/TC-HARNESS-OWL-001.md"
+      ],
+      "code": []
+    }
+  },
+  "ia-core-ontology-harness-estrutura:T-003": {
+    "timestamp": "2026-12-31T14:26:40Z",
+    "links": {
+      "specs": [],
+      "tests": [],
+      "code": []
+    }
+  },
+  "ia-core-ontology-harness-estrutura:T-072": {
+    "timestamp": "2026-12-31T14:27:11Z",
+    "links": {
+      "specs": [],
+      "tests": [],
+      "code": []
+    }
+  },
+  "ia-core-ontology-harness-estrutura:T-070": {
+    "timestamp": "2026-12-31T14:27:22Z",
+    "links": {
+      "specs": [],
+      "tests": [],
+      "code": []
+    }
+  },
+  "ia-core-ontology-harness-estrutura:T-071": {
+    "timestamp": "2026-12-31T14:44:56Z",
+    "links": {
+      "specs": [
+        "UC-100"
+      ],
+      "tests": [
+        "docs/test_cases/TC-HARNESS-OWL-001.md"
+      ],
+      "code": []
+    }
+  },
+  "ia-core-ontology-harness-estrutura:T-002": {
+    "timestamp": "2026-12-31T14:48:59Z",
+    "links": {
+      "specs": [
+        "UC-100"
+      ],
+      "tests": [],
+      "code": []
+    }
+  },
+  "ia-core-ontology-harness-estrutura:T-090": {
+    "timestamp": "2026-12-31T14:58:58Z",
+    "links": {
+      "specs": [
+        "UC-100"
+      ],
+      "tests": [
+        "docs/test_cases/TC-HARNESS-OWL-001.md"
+      ],
+      "code": []
+    }
+  },
+  "ia-core-ontology-harness-estrutura:T-004": {
+    "timestamp": "2026-12-31T14:59:04Z",
+    "links": {
+      "specs": [
+        "UC-100"
+      ],
+      "tests": [
+        "/tmp/test_carregar_plan_md.py"
+      ],
+      "code": []
+    }
+  },
+  "ia-core-ontology-harness-estrutura:T-080": {
+    "timestamp": "2026-12-31T15:00:47Z",
+    "links": {
+      "specs": [
+        "UC-100"
+      ],
+      "tests": [
+        "docs/test_cases/TC-HARNESS-OWL-001.md"
+      ],
+      "code": []
+    }
+  },
+  "ia-core-ontology-harness-estrutura:T-005": {
+    "timestamp": "2026-12-31T15:01:07Z",
+    "links": {
+      "specs": [
+        "UC-100"
+      ],
+      "tests": [
+        "src/main/python/owl/harness_estrutura/test_harness_loader.py"
+      ],
+      "code": []
+    }
+  },
+  "ia-core-ontology-harness-estrutura:T-091": {
+    "timestamp": "2026-12-31T15:04:12Z",
+    "links": {
+      "specs": [],
+      "tests": [],
+      "code": []
+    }
+  },
+  "reduce-boilerplate-with-lombok:T-001": {
+    "timestamp": "2026-12-31T15:10:59Z",
+    "links": {
+      "specs": [
+        "UC-118"
+      ],
+      "tests": [
+        "docs/test_cases/TC-LOMBOK-001.md"
+      ],
+      "code": []
+    }
+  },
+  "reduce-boilerplate-with-lombok:T-002": {
+    "timestamp": "2026-12-31T15:10:59Z",
+    "links": {
+      "specs": [
+        "UC-118"
+      ],
+      "tests": [
+        "docs/test_cases/TC-LOMBOK-001.md"
+      ],
+      "code": []
+    }
+  },
+  "reduce-boilerplate-with-lombok:T-003": {
+    "timestamp": "2026-12-31T15:31:46Z",
+    "links": {
+      "specs": [
+        "UC-118"
+      ],
+      "tests": [
+        "docs/test_cases/TC-LOMBOK-001.md"
+      ],
+      "code": []
+    }
+  },
+  "reduce-boilerplate-with-lombok:T-004": {
+    "timestamp": "2026-12-31T15:31:46Z",
+    "links": {
+      "specs": [
+        "UC-118"
+      ],
+      "tests": [
+        "docs/test_cases/TC-LOMBOK-001.md"
+      ],
+      "code": [
+        "Agente.java"
+      ]
+    }
+  },
+  "reduce-boilerplate-with-lombok:T-005": {
+    "timestamp": "2026-12-31T15:14:29Z",
+    "links": {
+      "specs": [
+        "UC-118"
+      ],
+      "tests": [
+        "docs/test_cases/TC-LOMBOK-001.md"
+      ],
+      "code": []
+    }
+  },
+  "reduce-boilerplate-with-lombok:T-006": {
+    "timestamp": "2026-12-31T15:16:18Z",
+    "links": {
+      "specs": [
+        "UC-118"
+      ],
+      "tests": [
+        "docs/test_cases/TC-LOMBOK-001.md"
+      ],
+      "code": []
+    }
+  },
+  "reduce-boilerplate-with-lombok:T-007": {
+    "timestamp": "2026-12-31T15:16:18Z",
+    "links": {
+      "specs": [
+        "UC-118"
+      ],
+      "tests": [
+        "docs/test_cases/TC-LOMBOK-001.md"
+      ],
+      "code": []
+    }
+  },
+  "reduce-boilerplate-with-lombok:T-010": {
+    "timestamp": "2026-12-31T15:17:26Z",
+    "links": {
+      "specs": [
+        "UC-118"
+      ],
+      "tests": [
+        "docs/test_cases/TC-LOMBOK-001.md"
+      ],
+      "code": []
+    }
+  },
+  "reduce-boilerplate-with-lombok:T-011": {
+    "timestamp": "2026-12-31T15:18:38Z",
+    "links": {
+      "specs": [
+        "UC-118"
+      ],
+      "tests": [
+        "docs/test_cases/TC-LOMBOK-001.md"
+      ],
+      "code": []
+    }
+  },
+  "reduce-boilerplate-with-lombok:T-012": {
+    "timestamp": "2026-12-31T15:19:04Z",
+    "links": {
+      "specs": [
+        "UC-118"
+      ],
+      "tests": [
+        "docs/test_cases/TC-LOMBOK-001.md"
+      ],
+      "code": []
+    }
+  },
+  "reduce-boilerplate-with-lombok:T-013": {
+    "timestamp": "2026-12-31T15:21:18Z",
+    "links": {
+      "specs": [
+        "UC-118"
+      ],
+      "tests": [
+        "docs/test_cases/TC-LOMBOK-001.md"
+      ],
+      "code": []
+    }
+  },
+  "reduce-boilerplate-with-lombok:T-014": {
+    "timestamp": "2026-12-31T15:23:40Z",
+    "links": {
+      "specs": [
+        "UC-118"
+      ],
+      "tests": [
+        "docs/test_cases/TC-LOMBOK-001.md"
+      ],
+      "code": []
+    }
+  },
+  "reduce-boilerplate-with-lombok:T-017": {
+    "timestamp": "2026-12-31T15:25:42Z",
+    "links": {
+      "specs": [
+        "UC-118"
+      ],
+      "tests": [
+        "docs/test_cases/TC-LOMBOK-001.md"
+      ],
+      "code": []
+    }
+  },
+  "reduce-boilerplate-with-lombok:T-018": {
+    "timestamp": "2026-12-31T15:27:27Z",
+    "links": {
+      "specs": [
+        "UC-118"
+      ],
+      "tests": [
+        "docs/test_cases/TC-LOMBOK-001.md"
+      ],
+      "code": []
+    }
+  },
+  "reduce-boilerplate-with-lombok:T-019": {
+    "timestamp": "2026-12-31T15:28:28Z",
+    "links": {
+      "specs": [
+        "UC-118"
+      ],
+      "tests": [
+        "docs/test_cases/TC-LOMBOK-001.md"
+      ],
+      "code": []
+    }
+  },
+  "reduce-boilerplate-with-lombok:T-020": {
+    "timestamp": "2026-12-31T15:29:41Z",
+    "links": {
+      "specs": [
+        "UC-118"
+      ],
+      "tests": [
+        "docs/test_cases/TC-LOMBOK-001.md"
+      ],
+      "code": []
+    }
+  },
+  "reduce-boilerplate-with-lombok:T-021": {
+    "timestamp": "2026-12-31T15:29:41Z",
+    "links": {
+      "specs": [
+        "UC-118"
+      ],
+      "tests": [
+        "docs/test_cases/TC-LOMBOK-001.md"
+      ],
+      "code": []
+    }
+  },
+  "reduce-boilerplate-with-lombok:T-015": {
+    "timestamp": "2026-12-31T15:31:46Z",
+    "links": {
+      "specs": [
+        "UC-118"
+      ],
+      "tests": [
+        "docs/test_cases/TC-LOMBOK-001.md"
+      ],
+      "code": [
+        "Agente.java"
+      ]
+    }
+  },
+  "reduce-boilerplate-with-lombok:T-016": {
+    "timestamp": "2026-12-31T15:34:43Z",
+    "links": {
+      "specs": [
+        "UC-118"
+      ],
+      "tests": [
+        "docs/test_cases/TC-LOMBOK-001.md"
+      ],
+      "code": []
+    }
+  },
+  "ia-core-ontology-harness-estrutura:T-092": {
+    "timestamp": "2026-12-31T15:49:47Z",
+    "links": {
+      "specs": [],
+      "tests": [
+        "src/test/python/owl/harness_estrutura/test_clientes_agente.py"
+      ],
+      "code": []
+    }
+  },
+  "ia-core-ontology-harness-estrutura:T-093": {
+    "timestamp": "2026-12-31T15:53:34Z",
+    "links": {
+      "specs": [
+        "UC-100"
+      ],
+      "tests": [
+        "src/test/python/owl/harness_estrutura/test_sparql_cliente.py"
+      ],
+      "code": []
+    }
+  },
+  "ia-core-ontology-harness-estrutura:T-082": {
+    "timestamp": "2026-12-31T16:05:14Z",
+    "links": {
+      "specs": [],
+      "tests": [
+        "src/test/python/owl/harness_estrutura/test_scripts_owl.py"
+      ],
+      "code": []
+    }
+  },
+  "ia-core-ontology-harness-estrutura:T-083": {
+    "timestamp": "2026-12-31T17:25:54Z",
+    "links": {
+      "specs": [
+        "UC-100"
+      ],
+      "tests": [
+        "src/test/python/owl/harness_estrutura/test_fluxos_execucao.py"
+      ],
+      "code": []
+    }
+  },
+  "ia-core-ontology-harness-estrutura:T-010": {
+    "timestamp": "2026-12-31T17:26:45Z",
+    "links": {
+      "specs": [
+        "UC-100"
+      ],
+      "tests": [
+        "docs/test_cases/TC-HARNESS-OWL-001.md"
+      ],
+      "code": []
+    }
+  },
+  "ia-core-ontology-harness-estrutura:T-055": {
+    "timestamp": "2026-12-31T17:28:33Z",
+    "links": {
+      "specs": [],
+      "tests": [
+        "src/test/python/owl/harness_estrutura/test_integration.py"
+      ],
+      "code": []
+    }
+  },
+  "ia-core-ontology-harness-estrutura:T-050": {
+    "timestamp": "2026-12-31T17:28:56Z",
+    "links": {
+      "specs": [],
+      "tests": [
+        "src/test/python/owl/harness_estrutura/test_loader.py"
+      ],
+      "code": []
+    }
+  },
+  "ia-core-ontology-harness-estrutura:T-011": {
+    "timestamp": "2026-12-31T17:29:11Z",
+    "links": {
+      "specs": [
+        "UC-100"
+      ],
+      "tests": [
+        "docs/test_cases/TC-HARNESS-OWL-002.md"
+      ],
+      "code": []
+    }
+  },
+  "ia-core-ontology-harness-estrutura:T-020": {
+    "timestamp": "2026-12-31T17:30:41Z",
+    "links": {
+      "specs": [
+        "UC-100"
+      ],
+      "tests": [
+        "docs/test_cases/TC-HARNESS-OWL-001.md"
+      ],
+      "code": [
+        "NovoComponente.java"
+      ]
+    }
+  },
+  "ia-core-ontology-harness-estrutura:T-012": {
+    "timestamp": "2026-12-31T17:31:35Z",
+    "links": {
+      "specs": [
+        "UC-100"
+      ],
+      "tests": [
+        "docs/test_cases/TC-HARNESS-OWL-001.md"
+      ],
+      "code": []
+    }
+  },
+  "ia-core-ontology-harness-estrutura:T-030": {
+    "timestamp": "2026-12-31T17:32:11Z",
+    "links": {
+      "specs": [
+        "UC-100"
+      ],
+      "tests": [
+        "docs/test_cases/TC-HARNESS-OWL-001.md"
+      ],
+      "code": []
+    }
+  },
+  "ia-core-ontology-harness-estrutura:T-021": {
+    "timestamp": "2026-12-31T17:32:36Z",
+    "links": {
+      "specs": [
+        "UC-100"
+      ],
+      "tests": [
+        "src/test/python/owl/harness_estrutura/test_harness_confidence.py",
+        "docs/test_cases/TC-HARNESS-OWL-001.md"
+      ],
+      "code": []
+    }
+  },
+  "ia-core-ontology-harness-estrutura:T-031": {
+    "timestamp": "2026-12-31T17:32:53Z",
+    "links": {
+      "specs": [
+        "UC-100"
+      ],
+      "tests": [
+        "docs/test_cases/TC-Y.md",
+        "src/test/python/owl/harness_estrutura/test_bug_traceability.py",
+        "docs/test_cases/TC-HARNESS-OWL-001.md"
+      ],
+      "code": []
+    }
+  },
+  "ia-core-ontology-harness-estrutura:T-032": {
+    "timestamp": "2026-12-31T17:33:13Z",
+    "links": {
+      "specs": [
+        "UC-100"
+      ],
+      "tests": [
+        "src/test/python/owl/harness_estrutura/test_harness_tdd.py",
+        "docs/test_cases/TC-HARNESS-OWL-001.md"
+      ],
+      "code": []
+    }
+  },
+  "ia-core-ontology-harness-estrutura:T-054": {
+    "timestamp": "2026-12-31T17:34:38Z",
+    "links": {
+      "specs": [],
+      "tests": [
+        "src/test/python/owl/harness_estrutura/test_confidence.py"
+      ],
+      "code": []
+    }
+  },
+  "ia-core-ontology-harness-estrutura:T-040": {
+    "timestamp": "2026-12-31T18:07:51Z",
+    "links": {
+      "specs": [
+        "UC-100"
+      ],
+      "tests": [
+        "src/test/python/owl/harness_estrutura/test_md_generator.py"
+      ],
+      "code": []
+    }
+  },
+  "ia-core-ontology-harness-estrutura:T-081": {
+    "timestamp": "2026-12-31T18:07:51Z",
+    "links": {
+      "specs": [
+        "UC-100"
+      ],
+      "tests": [
+        "src/test/python/owl/harness_estrutura/test_fluxos_execucao.py"
+      ],
+      "code": []
+    }
+  },
+  "ia-core-ontology-harness-estrutura:T-051": {
+    "timestamp": "2026-12-31T18:07:52Z",
+    "links": {
+      "specs": [
+        "UC-100"
+      ],
+      "tests": [
+        "test_flow_validator.py",
+        "src/test/python/owl/harness_estrutura/test_flow_validator.py"
+      ],
+      "code": []
+    }
+  },
+  "ia-core-ontology-harness-estrutura:T-052": {
+    "timestamp": "2026-12-31T18:07:52Z",
+    "links": {
+      "specs": [
+        "UC-100"
+      ],
+      "tests": [
+        "test_traceability.py",
+        "src/test/python/owl/harness_estrutura/test_traceability.py"
+      ],
+      "code": []
+    }
+  },
+  "ia-core-ontology-harness-estrutura:T-053": {
+    "timestamp": "2026-12-31T18:07:52Z",
+    "links": {
+      "specs": [
+        "UC-100"
+      ],
+      "tests": [
+        "test_blast_radius.py",
+        "src/test/python/owl/harness_estrutura/test_blast_radius.py"
+      ],
+      "code": []
+    }
+  },
+  "ia-core-ontology-harness-estrutura:T-056": {
+    "timestamp": "2026-12-31T18:07:52Z",
+    "links": {
+      "specs": [
+        "UC-100"
+      ],
+      "tests": [
+        "test_shacl_noskip.py",
+        "src/test/python/owl/harness_estrutura/test_shacl_noskip.py"
+      ],
+      "code": []
+    }
+  },
+  "ia-core-ontology-harness-estrutura:T-057": {
+    "timestamp": "2026-12-31T18:07:52Z",
+    "links": {
+      "specs": [
+        "UC-100"
+      ],
+      "tests": [
+        "test_shacl_blast.py",
+        "src/test/python/owl/harness_estrutura/test_shacl_blast.py"
+      ],
+      "code": []
+    }
+  },
+  "ia-core-ontology-harness-estrutura:T-058": {
+    "timestamp": "2026-12-31T18:07:52Z",
+    "links": {
+      "specs": [
+        "UC-100"
+      ],
+      "tests": [
+        "test_shacl_checkpoint.py",
+        "src/test/python/owl/harness_estrutura/test_shacl_checkpoint.py"
+      ],
+      "code": []
+    }
+  },
+  "ia-core-ontology-harness-estrutura:T-059": {
+    "timestamp": "2026-12-31T18:07:52Z",
+    "links": {
+      "specs": [
+        "UC-100"
+      ],
+      "tests": [
+        "test_confidence_coverage.py",
+        "src/test/python/owl/harness_estrutura/test_confidence_coverage.py"
+      ],
+      "code": []
+    }
+  },
+  "ia-core-ontology-harness-estrutura:T-060": {
+    "timestamp": "2026-12-31T18:07:52Z",
+    "links": {
+      "specs": [
+        "UC-100"
+      ],
+      "tests": [
+        "test_physical_state.py",
+        "src/test/python/owl/harness_estrutura/test_physical_state.py"
+      ],
+      "code": []
+    }
+  },
+  "ia-core-ontology-harness-estrutura:T-061": {
+    "timestamp": "2026-12-31T18:07:52Z",
+    "links": {
+      "specs": [
+        "UC-100"
+      ],
+      "tests": [
+        "test_md_generator.py",
+        "src/test/python/owl/harness_estrutura/test_md_generator.py"
+      ],
+      "code": []
+    }
+  },
+  "standardize-transaction-annotations:T-001": {
+    "timestamp": "2026-12-31T19:56:27Z",
+    "links": {
+      "specs": [
+        "UC-119"
+      ],
+      "tests": [
+        "docs/test_cases/TC-TX-001.md"
+      ],
+      "code": []
+    }
+  },
+  "standardize-transaction-annotations:T-002": {
+    "timestamp": "2026-12-31T19:56:48Z",
+    "links": {
+      "specs": [
+        "UC-119"
+      ],
+      "tests": [
+        "docs/test_cases/TC-TX-001.md"
+      ],
+      "code": [
+        "LgpdTransferService.java"
+      ]
+    }
+  },
+  "standardize-transaction-annotations:T-003": {
+    "timestamp": "2026-12-31T20:02:13Z",
+    "links": {
+      "specs": [
+        "UC-119"
+      ],
+      "tests": [
+        "docs/test_cases/TC-TX-001.md"
+      ],
+      "code": []
+    }
+  },
+  "standardize-transaction-annotations:T-004": {
+    "timestamp": "2026-12-31T20:02:13Z",
+    "links": {
+      "specs": [
+        "UC-119"
+      ],
+      "tests": [
+        "docs/test_cases/TC-TX-001.md"
+      ],
+      "code": []
+    }
+  },
+  "standardize-transaction-annotations:T-005": {
+    "timestamp": "2026-12-31T20:02:13Z",
+    "links": {
+      "specs": [
+        "UC-119"
+      ],
+      "tests": [
+        "docs/test_cases/TC-TX-001.md"
+      ],
+      "code": []
+    }
+  },
+  "standardize-transaction-annotations:T-006": {
+    "timestamp": "2026-12-31T20:02:13Z",
+    "links": {
+      "specs": [
+        "UC-119"
+      ],
+      "tests": [
+        "docs/test_cases/TC-TX-001.md"
+      ],
+      "code": []
+    }
+  },
+  "standardize-transaction-annotations:T-007": {
+    "timestamp": "2026-12-31T20:02:39Z",
+    "links": {
+      "specs": [
+        "UC-119"
+      ],
+      "tests": [
+        "ia-core-service/src/test/java/com/ia/core/service/annotations/TransactionalAnnotationsMappingTest.java",
+        "ia-core-security-service/src/test/java/com/ia/core/security/service/TransactionalAnnotationsStandardizationTest.java",
+        "ia-core-flyway-service/src/test/java/com/ia/core/flyway/FlywayTransactionalAnnotationsTest.java",
+        "docs/test_cases/TC-TX-001.md"
+      ],
+      "code": []
+    }
+  },
+  "standardize-transaction-annotations:T-008": {
+    "timestamp": "2026-12-31T20:02:40Z",
+    "links": {
+      "specs": [
+        "UC-119"
+      ],
+      "tests": [
+        "docs/test_cases/TC-TX-001.md"
+      ],
+      "code": []
+    }
+  },
+  "standardize-transaction-annotations:T-009": {
+    "timestamp": "2026-12-31T20:05:58Z",
+    "links": {
+      "specs": [
+        "UC-119"
+      ],
+      "tests": [
+        "docs/test_cases/TC-TX-001.md"
+      ],
+      "code": []
+    }
   }
 }
