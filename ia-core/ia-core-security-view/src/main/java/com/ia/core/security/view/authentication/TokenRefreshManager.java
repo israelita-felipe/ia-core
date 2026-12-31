@@ -3,6 +3,8 @@ package com.ia.core.security.view.authentication;
 import com.ia.core.security.service.model.authentication.JwtUtil;
 import com.ia.core.service.translator.Translator;
 import com.vaadin.flow.component.UI;
+import com.vaadin.flow.server.VaadinSession;
+import com.vaadin.flow.spring.annotation.VaadinSessionScope;
 import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -36,6 +38,7 @@ import java.util.concurrent.locks.ReentrantLock;
  * @author Israel Araújo
  */
 @Component
+@VaadinSessionScope
 public class TokenRefreshManager {
     private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(TokenRefreshManager.class);
 

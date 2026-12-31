@@ -3,7 +3,9 @@ package com.ia.core.security.view.authentication;
 import com.ia.core.service.translator.Translator;
 import com.ia.core.view.feign.ExpiredTokenFeignInvocationHandler;
 import com.ia.core.view.feign.TokenExpiredHandler;
+import com.ia.core.view.feign.UIContextHolder;
 import com.vaadin.flow.component.UI;
+import com.vaadin.flow.server.Command;
 import io.jsonwebtoken.ExpiredJwtException;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -24,6 +26,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.Mockito.doAnswer;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -62,6 +65,12 @@ class ExpiredTokenFeignInvocationHandlerDeslogonTest {
     private AuthenticationDetails details;
 
     private ObjectProvider<AuthenticationDetails> provider;
+
+    private static ObjectProvider<TokenRefreshManager> managerProvider(TokenRefreshManager manager) {
+        ObjectProvider<TokenRefreshManager> provider = mock(ObjectProvider.class);
+        when(provider.getIfAvailable()).thenReturn(manager);
+        return provider;
+    }
     private TokenRefreshManager tokenRefreshManager;
     private Method normalMethod;
 
@@ -84,7 +93,7 @@ class ExpiredTokenFeignInvocationHandlerDeslogonTest {
     void aposExcecaoTokenExpiradoAcionaLogoutDaViewESeguraExcecao() throws Throwable {
         UI ui = mock(UI.class);
         UI.setCurrent(ui);
-        TokenExpiredHandler securityHandler = new SecurityTokenExpiredHandler(tokenRefreshManager);
+        TokenExpiredHandler securityHandler = new SecurityTokenExpiredHandler(managerProvider(tokenRefreshManager));
 
         InvocationHandler handler =
             new ExpiredTokenFeignInvocationHandler(delegate, List.of(securityHandler));
@@ -103,9 +112,38 @@ class ExpiredTokenFeignInvocationHandlerDeslogonTest {
     }
 
     @Test
+    @DisplayName("Com UI propagada via UIContextHolder e UI.getCurrent() null, ainda desloga")
+    void comUiPropagadaDeslogaSemUiCurrent() throws Throwable {
+        UI ui = mock(UI.class);
+        UI.setCurrent(null);
+        UIContextHolder.setCurrentUI(ui);
+        doAnswer(invocation -> {
+            ((Command) invocation.getArgument(0)).execute();
+            return null;
+        }).when(ui).access(any(Command.class));
+
+        try {
+            TokenExpiredHandler securityHandler = new SecurityTokenExpiredHandler(managerProvider(tokenRefreshManager));
+            InvocationHandler handler =
+                new ExpiredTokenFeignInvocationHandler(delegate, List.of(securityHandler));
+            ExpiredJwtException expired = new ExpiredJwtException(null, null, "expired");
+            when(delegate.invoke(any(), eq(normalMethod), any())).thenThrow(expired);
+
+            assertThatThrownBy(() -> handler.invoke(null, normalMethod, new Object[]{"x"}))
+                .isSameAs(expired);
+
+            verify(details).clearAuthentication();
+            assertThat(SecurityContextHolder.getContext().getAuthentication()).isNull();
+        } finally {
+            UIContextHolder.clear();
+            UI.setCurrent(null);
+        }
+    }
+
+    @Test
     @DisplayName("Sem UI, o logout também desloga a view sem lançar exceção")
     void semUiTambemDeslogaSemLancarExcecao() throws Throwable {
-        TokenExpiredHandler securityHandler = new SecurityTokenExpiredHandler(tokenRefreshManager);
+        TokenExpiredHandler securityHandler = new SecurityTokenExpiredHandler(managerProvider(tokenRefreshManager));
 
         InvocationHandler handler =
             new ExpiredTokenFeignInvocationHandler(delegate, List.of(securityHandler));

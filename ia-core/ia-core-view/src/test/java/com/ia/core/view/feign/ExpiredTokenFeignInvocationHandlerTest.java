@@ -9,10 +9,13 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.web.bind.annotation.PostMapping;
 
+import com.vaadin.flow.component.UI;
+
 import java.lang.reflect.InvocationHandler;
 import java.lang.reflect.Method;
 import java.util.List;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
@@ -81,6 +84,50 @@ class ExpiredTokenFeignInvocationHandlerTest {
             .isSameAs(expired);
 
         verify(tokenExpiredHandler).handleTokenExpired();
+    }
+
+    @Test
+    @DisplayName("Preserva a UI propagada pelo contexto de resiliência quando UI.getCurrent() é null")
+    void preservaUIIpropagadaQuandoUICurrentEReanull() throws Throwable {
+        UI ui = mock(UI.class);
+        UIContextHolder.setCurrentUI(ui);
+        UI.setCurrent(null);
+        try {
+            InvocationHandler handler = buildHandler(List.of());
+            ExpiredJwtException expired = new ExpiredJwtException(null, null, "expired");
+            when(delegate.invoke(any(), eq(normalMethod), any())).thenThrow(expired);
+
+            assertThatThrownBy(() -> handler.invoke(null, normalMethod, new Object[]{"x"}))
+                .isSameAs(expired);
+
+            verifyNoInteractions(tokenExpiredHandler);
+            assertThat(UIContextHolder.getCurrentUI()).isSameAs(ui);
+        } finally {
+            UIContextHolder.clear();
+            UI.setCurrent(null);
+        }
+    }
+
+    @Test
+    @DisplayName("Restaura a UI anterior após preservar a UI corrente")
+    void restauraUIPrevious() throws Throwable {
+        UI current = mock(UI.class);
+        UI previous = mock(UI.class);
+        UIContextHolder.setCurrentUI(previous);
+        UI.setCurrent(current);
+        try {
+            InvocationHandler handler = buildHandler(List.of());
+            RuntimeException erro = new RuntimeException("erro qualquer");
+            when(delegate.invoke(any(), eq(normalMethod), any())).thenThrow(erro);
+
+            assertThatThrownBy(() -> handler.invoke(null, normalMethod, new Object[]{"x"}))
+                .isSameAs(erro);
+
+            assertThat(UIContextHolder.getCurrentUI()).isSameAs(previous);
+        } finally {
+            UIContextHolder.clear();
+            UI.setCurrent(null);
+        }
     }
 
     @Test

@@ -5,12 +5,14 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.doAnswer;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
 import com.ia.core.view.feign.UIContextHolder;
 import com.vaadin.flow.component.UI;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.beans.factory.ObjectProvider;
 
 /**
  * Testes unitários para {@link SecurityTokenExpiredHandler}.
@@ -23,6 +25,12 @@ import org.mockito.junit.jupiter.MockitoExtension;
 @DisplayName("SecurityTokenExpiredHandler - Testes de Fallback de Logout")
 class SecurityTokenExpiredHandlerTest {
 
+    private static ObjectProvider<TokenRefreshManager> provider(TokenRefreshManager manager) {
+        ObjectProvider<TokenRefreshManager> provider = mock(ObjectProvider.class);
+        when(provider.getIfAvailable()).thenReturn(manager);
+        return provider;
+    }
+
     @Test
     @DisplayName("handleTokenExpired deve chamar handleRefreshFailure do TokenRefreshManager")
     void handleTokenExpiredDeveChamarHandleRefreshFailure() {
@@ -30,7 +38,7 @@ class SecurityTokenExpiredHandlerTest {
         TokenRefreshManager tokenRefreshManager = mock(TokenRefreshManager.class);
         UI ui = mock(UI.class);
         UI.setCurrent(ui);
-        SecurityTokenExpiredHandler handler = new SecurityTokenExpiredHandler(tokenRefreshManager);
+        SecurityTokenExpiredHandler handler = new SecurityTokenExpiredHandler(provider(tokenRefreshManager));
 
         // Act
         handler.handleTokenExpired();
@@ -55,7 +63,7 @@ class SecurityTokenExpiredHandlerTest {
         }).when(ui).access(org.mockito.ArgumentMatchers.any(com.vaadin.flow.server.Command.class));
 
         TokenRefreshManager tokenRefreshManager = mock(TokenRefreshManager.class);
-        SecurityTokenExpiredHandler handler = new SecurityTokenExpiredHandler(tokenRefreshManager);
+        SecurityTokenExpiredHandler handler = new SecurityTokenExpiredHandler(provider(tokenRefreshManager));
 
         // Act
         handler.handleTokenExpired();

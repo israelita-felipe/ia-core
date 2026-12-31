@@ -2,6 +2,8 @@ package com.ia.core.security.view.authentication;
 
 import com.ia.core.security.model.authentication.AuthenticationRequest;
 import com.ia.core.view.feign.RefreshTokenHandler;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
@@ -10,9 +12,8 @@ import org.springframework.stereotype.Component;
  * Implementação de {@link RefreshTokenHandler} que usa o
  * {@link AuthenticationDetails} para renovar o token de acesso.
  * <p>
- * Delegada a renovação real para o {@link TokenRefreshManager}, que
- * implementa controle de concorrência via {@code ReentrantLock}, garantindo
- * que apenas uma renovação de token seja executada por vez.
+ * Delegada a renovação real para o {@link AuthenticationDetails}, que
+ * executa a chamada ao serviço de autenticação.
  * <p>
  * O {@link AuthenticationDetails} é resolvido via {@link ObjectProvider} para
  * permitir que este handler seja um bean singleton enquanto o
@@ -23,27 +24,23 @@ import org.springframework.stereotype.Component;
  * @author Israel Araújo
  * @since 1.0.0
  * @see AuthenticationDetails
- * @see TokenRefreshManager
  * @see RefreshTokenHandler
  */
 @Component
 public class SecurityRefreshTokenHandler implements RefreshTokenHandler {
 
+    private static final Logger log = LoggerFactory.getLogger(SecurityRefreshTokenHandler.class);
+
     private final ObjectProvider<AuthenticationDetails> authenticationDetailsProvider;
-    private final TokenRefreshManager tokenRefreshManager;
 
     /**
-     * Constrói o handler com um provedor de detalhes de autenticação corrente
-     * e o gerenciador de refresh.
+     * Constrói o handler com um provedor de detalhes de autenticação corrente.
      *
      * @param authenticationDetailsProvider provedor de detalhes da autenticação corrente
-     * @param tokenRefreshManager           gerenciador de refresh de token
      */
     @Autowired
-    public SecurityRefreshTokenHandler(ObjectProvider<AuthenticationDetails> authenticationDetailsProvider,
-                                       TokenRefreshManager tokenRefreshManager) {
+    public SecurityRefreshTokenHandler(ObjectProvider<AuthenticationDetails> authenticationDetailsProvider) {
         this.authenticationDetailsProvider = authenticationDetailsProvider;
-        this.tokenRefreshManager = tokenRefreshManager;
     }
 
     /**
@@ -55,7 +52,7 @@ public class SecurityRefreshTokenHandler implements RefreshTokenHandler {
      */
     @Override
     public void refreshAccessToken(AuthenticationRequest request) {
-        AuthenticationDetails authenticationDetails = authenticationDetailsProvider.getIfAvailable();
+        AuthenticationDetails authenticationDetails = getAuthenticationDetails();
         if (authenticationDetails == null) {
             return;
         }
@@ -74,7 +71,7 @@ public class SecurityRefreshTokenHandler implements RefreshTokenHandler {
      */
     @Override
     public String getRefreshToken() {
-        AuthenticationDetails authenticationDetails = authenticationDetailsProvider.getIfAvailable();
+        AuthenticationDetails authenticationDetails = getAuthenticationDetails();
         return authenticationDetails != null ? authenticationDetails.getRefreshToken() : null;
     }
 
@@ -85,7 +82,7 @@ public class SecurityRefreshTokenHandler implements RefreshTokenHandler {
      */
     @Override
     public boolean hasRefreshToken() {
-        AuthenticationDetails authenticationDetails = authenticationDetailsProvider.getIfAvailable();
+        AuthenticationDetails authenticationDetails = getAuthenticationDetails();
         return authenticationDetails != null && authenticationDetails.hasRefreshToken();
     }
 
@@ -96,7 +93,16 @@ public class SecurityRefreshTokenHandler implements RefreshTokenHandler {
      */
     @Override
     public boolean isAuthenticated() {
-        AuthenticationDetails authenticationDetails = authenticationDetailsProvider.getIfAvailable();
+        AuthenticationDetails authenticationDetails = getAuthenticationDetails();
         return authenticationDetails != null && authenticationDetails.isAuthenticated();
+    }
+
+    private AuthenticationDetails getAuthenticationDetails() {
+        try {
+            return authenticationDetailsProvider.getIfAvailable();
+        } catch (RuntimeException e) {
+            log.warn("Sessão Vaadin inativa ao resolver AuthenticationDetails: {}", e.getMessage());
+            return null;
+        }
     }
 }

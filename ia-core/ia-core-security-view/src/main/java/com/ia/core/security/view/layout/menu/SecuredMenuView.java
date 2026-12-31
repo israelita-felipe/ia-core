@@ -110,6 +110,14 @@ public abstract class SecuredMenuView
    */
   protected void bindUser() {
     UserDTO user = getViewModel().getAuthenticatedUser();
+    if (user == null) {
+      // Sessão expirada sem usuário autenticado: redirecionar para login
+      UI ui = UI.getCurrent();
+      if (ui != null) {
+        ui.navigate(getLoginPage());
+      }
+      return;
+    }
     createUserInformationLayout();
     crateUserPicture(user);
     createUsernameField(user.toString());

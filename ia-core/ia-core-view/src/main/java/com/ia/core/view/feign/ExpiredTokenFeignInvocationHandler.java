@@ -70,8 +70,17 @@ public class ExpiredTokenFeignInvocationHandler implements InvocationHandler {
         // Captura a UI corrente antes da chamada Feign assíncrona, para que
         // o SecurityTokenExpiredHandler possa redirecionar para o login mesmo
         // quando UI.getCurrent() for null na thread do CompletableFuture.
+        // Preserva uma UI já propagada pelo contexto de resiliência: quando a
+        // chamada roda em thread de executor, UI.getCurrent() é null e não deve
+        // sobrescrever (nem limpar) a UI definida pelo
+        // SecurityContextPropagatingResilienceAspectContext.
+        UI previousUI = UIContextHolder.getCurrentUI();
         UI currentUI = UI.getCurrent();
-        UIContextHolder.setCurrentUI(currentUI);
+        boolean replaced = false;
+        if (currentUI != null && currentUI != previousUI) {
+            UIContextHolder.setCurrentUI(currentUI);
+            replaced = true;
+        }
         try {
             try {
                 return delegate.invoke(proxy, method, args);
@@ -88,7 +97,13 @@ public class ExpiredTokenFeignInvocationHandler implements InvocationHandler {
                 throw e;
             }
         } finally {
-            UIContextHolder.clear();
+            if (replaced) {
+                if (previousUI != null) {
+                    UIContextHolder.setCurrentUI(previousUI);
+                } else {
+                    UIContextHolder.clear();
+                }
+            }
         }
     }
 

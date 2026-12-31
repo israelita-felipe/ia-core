@@ -17,10 +17,12 @@ import java.util.Date;
 import java.util.Locale;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatCode;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
@@ -113,12 +115,46 @@ class TokenRefreshManagerCoverageTest extends SecurityViewTestSupport {
     UI ui = org.mockito.Mockito.mock(UI.class);
     Page page = org.mockito.Mockito.mock(Page.class);
     when(ui.getPage()).thenReturn(page);
+    when(provider.getIfAvailable()).thenReturn(details);
     TokenRefreshManager manager = manager();
 
     manager.handleRefreshFailure(ui, "Sessão expirada");
 
     verify(page).setLocation("/login");
     assertThat(manager.getAccessTokenExpirationMillis()).isEqualTo(-1);
+  }
+
+  @Test
+  @DisplayName("falhas repetidas continuam limpando o estado e redirecionando")
+  void falhasRepetidasLimpaEstado() {
+    UI ui = org.mockito.Mockito.mock(UI.class);
+    Page page = org.mockito.Mockito.mock(Page.class);
+    when(ui.getPage()).thenReturn(page);
+    when(provider.getIfAvailable()).thenReturn(details);
+
+    TokenRefreshManager manager = manager();
+
+    manager.handleRefreshFailure(ui, "Sessão expirada");
+    manager.handleRefreshFailure(ui, "Sessão expirada");
+
+    verify(page, times(2)).setLocation("/login");
+    verify(details, times(2)).clearAuthentication();
+    assertThat(manager.getAccessTokenExpirationMillis()).isEqualTo(-1);
+  }
+
+  @Test
+  @DisplayName("redireciona para o login mesmo quando a UI não tem sessão")
+  void redirecionaSemSessao() {
+    UI ui = org.mockito.Mockito.mock(UI.class);
+    Page page = org.mockito.Mockito.mock(Page.class);
+    when(ui.getPage()).thenReturn(page);
+    when(provider.getIfAvailable()).thenReturn(details);
+
+    TokenRefreshManager manager = manager();
+
+    assertThatCode(() -> manager.handleRefreshFailure(ui, "Sessão expirada"))
+        .doesNotThrowAnyException();
+    verify(page).setLocation("/login");
   }
 
   @Test
