@@ -1,0 +1,10 @@
+schema: spec-driven
+created: 2026-12-31
+goal: Criar ontologia OWL 2 DL que governe toda a estrutura do harness ia-core-harness (personas, skills, fluxos, fases, checkpoints, tasks, estado, rastreabilidade, blast radius, confiança, estado físico, bugs, TDD), conectando aiup, openspec, alethe e reversa como fonte de verdade semântica unificada
+affected_areas:
+  - ia-core-harness
+  - ia-core-service
+  - ia-core-llm-service
+skip_specs: true
+x-blast_radius_preview: HARD
+x-reason: Modifica state.json, config.toml, plan.md, coding-methodology-governance.md, HARNESS.md — root invariants do harness
